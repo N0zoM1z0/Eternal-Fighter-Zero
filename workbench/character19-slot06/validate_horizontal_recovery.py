@@ -94,7 +94,7 @@ for index,match in enumerate(case_matches):
     end=case_matches[index+1].start() if index+1<len(case_matches) else len(source)
     case_blocks[case]=source[match.start():end]
 for case,(native_size,state,meter_gain,initial_velocity,force_standing) in expected.items():
-    block=case_blocks[case]
+    block=case_blocks[state]
     assert "if ((field000a == 0) && (field000c == 0))" in block
     assert "dashMomentumFlag = 0;" in block
     assert f"meter = meter + {meter_gain};" in block

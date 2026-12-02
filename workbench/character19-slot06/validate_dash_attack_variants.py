@@ -133,7 +133,7 @@ for case, values in expected.items():
     native_size, state, decel, cancel_mode, meter_frame, meter_gain, sound, effect_frame, effect_type, effect_before_cancel = values
     fragment = (ROOT / f"workbench/character19-slot06/Character19Slot06Case{case:02X}.inc").read_text()
     assert f"velocityX = velocityX - {decel};" in fragment
-    if case in (0x4E, 0x50, 0x52):
+    if case in (0x4E, 0x4F, 0x50, 0x52):
         assert "if ((unsigned char)dashMomentumFlag == 0)" in fragment
         assert "(unsigned char)dashMomentumFlag == 1" in fragment
     else:
@@ -214,6 +214,7 @@ for state in (200, 201, 202, 203, 204, 205):
 assert dispatcher.count("Slot06UpdateDashAttack(") == 0
 codegen = {
     0x4E: validate_case_shape(0x4E, 587, 158, exact_operands=True),
+    0x4F: validate_case_shape(0x4F, 434, 118, exact_operands=True),
     0x50: validate_case_shape(0x50, 587, 158, exact_operands=True),
     0x52: validate_case_shape(0x52, 611, 164, exact_operands=True),
 }

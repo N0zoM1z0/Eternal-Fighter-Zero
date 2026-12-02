@@ -117,7 +117,7 @@ for index, match in enumerate(case_matches):
     source_cases[case] = source[match.start():finish]
 for case, values in expected.items():
     native_size, state, vx, vy, gravity, meter, effect, clear_dash, gravity_each, skip_first = values
-    block = source_cases[case]
+    block = source_cases[state]
     assert "++field000c;" in block and "++field000a;" in block
     assert "field000c >= timing.frameDuration" in block
     assert "field000a >= timing.animationFrameCount" in block

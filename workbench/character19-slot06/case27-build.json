@@ -11,9 +11,9 @@
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
     "source_sha256": "e8eabdce5713dc103c66652b52cbcad2d81a7f70e815b8af6d3b99d7fe132568",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "281ba70c071ebf8a3d21f28ac5b142c80243aeb23feb9b75d848cc5ff7b6eb40",
+    "object_sha256": "b02212f19d55c7b043140f7b0b48d5890ca88d304869785af37c1c970b055784",
     "symbol": "?Slot06@Character19@@UAEXXZ",
-    "symbol_size": 59213,
+    "symbol_size": 59188,
     "relocations": 1207,
     "status": "partial-semantic-workbench-not-exact"
   },
@@ -31,8 +31,8 @@
   "status": "semantic-workbench-only-not-exact",
   "dispatcher": {
     "source_sha256": "e8eabdce5713dc103c66652b52cbcad2d81a7f70e815b8af6d3b99d7fe132568",
-    "object_sha256": "281ba70c071ebf8a3d21f28ac5b142c80243aeb23feb9b75d848cc5ff7b6eb40",
-    "symbol_size": 59213,
+    "object_sha256": "b02212f19d55c7b043140f7b0b48d5890ca88d304869785af37c1c970b055784",
+    "symbol_size": 59188,
     "relocations": 1207,
     "implemented_state_ids": 310,
     "unimplemented_state_ids": 0

@@ -91,7 +91,7 @@ assert hashlib.sha256(object_path.read_bytes()).hexdigest() == candidate["object
 sys.path.insert(0, str(ROOT / "scripts"))
 from coff import object_function
 code, relocations = object_function(object_path, "?Slot06@Character19@@UAEXXZ")
-assert len(code) == candidate["symbol_size"] == 59213
+assert len(code) == candidate["symbol_size"] == 59188
 assert len(relocations) == candidate["relocation_count"] == 1207
 assert code[:5] == bytes.fromhex("558bec81ec")
 frame_size = int.from_bytes(code[5:9], "little")
