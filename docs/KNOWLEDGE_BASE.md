@@ -12015,3 +12015,37 @@ The build is serial, one CPU, nice 10, bounded, exit zero. The affected public
 certificate and Exact ledger hashes are taken from this real fresh comparison;
 other historical certificates are not refreshed. No new Exact function or
 coverage is claimed. The downstream CRT free/SEH owner remains open.
+
+### CRT floating dispatch initializer and runtime stores
+
+__cfltcvt_init at 0077834F has a reviewed complete boundary through RET
+00778386, exclusive end 00778387: eight instructions / 56 bytes, no calls,
+branches or local tables. Pinned MT/ST fpinit.obj function-definition auxiliary
+records and separate complete code sections confirm the full extent. All six
+native stores are included; three previously reviewed helper identities agree.
+Code origin and general linked-data acceptance remain open on the other fields.
+
+| Slot | Written field | Assigned symbol | Assigned address |
+| ---: | --- | --- | --- |
+| 0 | 0078F0D0 | __cfltcvt | 0077A011 |
+| 1 | 0078F0D4 | __cropzeros | 00779C9F |
+| 2 | 0078F0D8 | __fassign | 00779D04 |
+| 3 | 0078F0DC | __forcdecpt | 00779C63 |
+| 4 | 0078F0E0 | __positive | 00779CEA |
+| 5 | 0078F0E4 | __cfltcvt | 0077A011 |
+
+The final store reuses EAX loaded for the first slot. Slots zero and five are
+the same dispatcher; the last slot is not a sixth distinct conversion owner.
+cmiscdat.obj separately defines the entire writable 24-byte table with six
+DIR32 references to __fptrap. Every original initialized slot contains
+0077FA1A, whose nine-byte crt0fp.obj candidate calls __amsg_exit at 007789AB.
+That trap/callee identity still needs independent closure; these observed
+fields are not promoted to full initializer or code Exact. Likewise fassign
+needs the conversion parser chain, and forcdecpt needs character classification.
+
+Private reproducer `.analysis/review_crt_float_dispatch.py` and
+`.analysis/crt-origin-review/float-init/dispatch-writer-boundary.json` retain
+all eleven writer fields, all six initializer fields and explicit pending
+statuses. No authored source, Exact row, accepted proof or compiler cohort
+changed. This distinguishes initialized trap state from the later conversion
+assignments without assuming startup order or runtime coverage.

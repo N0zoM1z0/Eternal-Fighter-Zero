@@ -346,6 +346,13 @@ complete callees/data before accepting an owner. In particular:
   `.analysis/review_crt_parser_output_boundaries.py`; private decimal report.
   Output still needs pctype, write helpers, wctomb, malloc/free and cfltcvt_tab;
   the last table initially points six times to the trap, not the converters.
+- __cfltcvt_init 0077834F now has a complete 56-byte boundary (eight
+  instructions). Its six stores assign cfltcvt/cropzeros/fassign/forcdecpt/
+  positive/cfltcvt at 0078F0D0..0078F0E8. Slots zero and five share cfltcvt.
+  The separate 24-byte cmiscdat.obj initializer has six trap references;
+  __fptrap/amsg_exit and two conversion callees remain independently unproved.
+  This closes only the boundary and assignment map, not origin/data Exact.
+  Private reproducer `.analysis/review_crt_float_dispatch.py`; float-init report.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
