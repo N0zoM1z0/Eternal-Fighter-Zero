@@ -2102,3 +2102,14 @@ secondary-reset-local-effect-spawn (106 B), effect-spawn-construct (30 B),
 secondary-set-vertical-shake (43 B), and secondary-set-horizontal-shake
 (63 B) all remain strictly exact, including all declared relocations.
 These are regression checks, not newly recovered leaf functions.
+
+### Kanna Slot07 ledger closure
+
+The previously restored Slot07 source and reviewed manifest existed without
+implemented.csv or matches.csv claims. A fresh selected-unit cold replay
+verified 26,107/26,107 bytes with zero differences (25,787 code and 320
+switch-data bytes), all 265 relocations, and the native vtable/boundary
+identity. Registered Character19::Slot07 with public certificate
+docs/evidence/character-19-slot07-exact.json and checked its proof against
+current inputs. This closes the historical registration gap; no new
+source-body recovery is attributed to this bookkeeping repair.

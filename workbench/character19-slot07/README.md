@@ -30,3 +30,10 @@ The source-level progress includes:
 The complete contribution is now Exact. The native code prefix is 25,787/25,787 bytes; all 55 switch intervals and all 55 jump-table destinations match the native case boundaries; the 100-byte selector table is exact. All 210 code relocation field offsets align with native operands. The manifest binds all 265 relocations (69 REL32, 196 DIR32) to 110 consistent symbols with zero conflicts. The official targeted replay reports 26,107/26,107 bytes matched, difference_count = 0, and 265 accepted relocations. A register-independent diagnostic also reports 100% mean and median instruction-signature similarity across all 55 intervals. Per-case boundaries, source/object hashes, and the accepted replay state are recorded in progress.json. No ASM, padding, or byte patching is used.
 
 Character15::Slot07 and Character23::Slot07 are structural references only; their case behavior is not copied as Kanna behavior.
+
+The existing complete natural-C++ source was cold-replayed again and
+formally registered in the authored source and exact ledgers after
+reviewing the Kanna vtable pointer, complete code/table extent and
+excluded alignment bytes. The public certificate is
+docs/evidence/character-19-slot07-exact.json. The fresh selected replay
+matched 26,107/26,107 bytes and all 265 relocations.
