@@ -568,3 +568,4 @@ address,end,size,status,evidence
 0x0067CF50,0x0068354B,26107,reviewed,workbench/character19-slot07/README.md
 0x0048AB00,0x0048ABA3,163,reviewed,docs/KNOWLEDGE_BASE.md#nanase-exact-alternate-bank-destructor
 0x00667570,0x00675C79,59145,reviewed,workbench/character19-slot06/README.md#complete-native-contribution-and-canonical-candidate
+0x005AEA20,0x005B2D07,17127,reviewed,docs/KNOWLEDGE_BASE.md#minagi-exact-cpu-decision-owner

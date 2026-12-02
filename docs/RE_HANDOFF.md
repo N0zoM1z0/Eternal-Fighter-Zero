@@ -2193,3 +2193,17 @@ to 0.979425; differing instruction groups fall from 89 to 37.
 The 4,398 candidate instructions compare to 4,399 native. The candidate
 still has substantial byte and branch debt; no Exact/source ledger claim.
 Run workbench/minagi-slot05/verify_progress.py --rebuild only.
+
+### Minagi Slot05 complete exact recovery
+
+The initial 17,124-byte candidate is now a complete 17,127-byte
+strictly exact authored unit, character-21-slot05, in
+src/Character21Cpu.cpp. Positive early exits restore the native
+guard/command gates and the two final conditional RNG stores.
+The actual nested forward/vertical distance lifetimes remove the
+last 120 stack-displacement mismatches. Canonical selected cold
+replay matches all 17,127 bytes and all 318 relocations, including
+111 calls and 207 literal references. No ASM, padding, byte patches
+or whole-cohort replay. Public certificate:
+docs/evidence/character-21-slot05-exact.json. The older workbench
+candidate and diagnostic evidence are historical, not a second owner.

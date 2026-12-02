@@ -8962,3 +8962,21 @@ threshold minus the product preserves the native IMUL/SUB shape.
 The resulting 0xFC frame and EBP-0x14 this home agree exactly with
 the original. Compare the full remaining control flow before claiming
 any byte-exact result.
+
+### Minagi exact CPU decision owner
+
+Character21::Slot05 at 005AEA20, selected by vtable slot at 00788954,
+ends with RET at 005B2D06; nine following CC bytes are excluded.
+The natural C++ source in src/Character21Cpu.cpp cold-replays the
+complete 17,127-byte extent with 318 reviewed relocations and zero
+differences (docs/evidence/character-21-slot05-exact.json).
+All 111 direct calls and 207 literal operands agree in original order.
+After the native-width random values and independent range conversions
+were restored, the positive early command exits, integer thresholds and
+x87 predicates restored all 4,399 instruction shapes and lengths.
+The last 120 mismatches were two exchanged stack homes: the forward
+distance belongs at EBP-0x10, the vertical distance at EBP-8. Declaring
+vertical first and forward in a nested scope reproduces these actual
+homes; reversing two flat declarations did not. The frame is 0xFC and
+this is at EBP-0x14. The native apparently contradictory distance
+condition (>800 and <120) is preserved rather than optimized away.
