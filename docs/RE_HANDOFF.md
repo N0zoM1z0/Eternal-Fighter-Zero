@@ -2410,3 +2410,16 @@ open for that owner. Other open CPU owners are Akiko Character16 at
 0x00726F10 (11,685 bytes) and NayukiB Character17 at 0x00742EB0 (17,421 bytes).
 Continue selected owner builds only; Kanna Slot06's 40-byte mismatch and all
 other unaccepted state/action owners remain separate work.
+
+### README graphics aligned with TH10
+
+Replaced the synthetic title card with resources/title-screen.png, captured
+directly from canonical EFZ.exe under headless Wine using the supplied assets.
+The generated progress SVG now matches TH10's two-bar layout and clearly shows
+percentages, byte/function fractions and pending origin/boundary review. Its
+upper bar measures currently classified authored code, with the denominator
+explicitly provisional; it is not whole-game completion. Local tables are
+excluded from code coverage.
+Progress positive/empty/table-exclusion/joint-review cases, a stale-card negative
+check and the real generator smoke passed. No reconstruction source changed
+for these graphics; no compiler cohort or historical proof refresh was run.

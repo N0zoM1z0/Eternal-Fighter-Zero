@@ -4,9 +4,9 @@ Agent workflow: follow the highest-priority requirements in [AGENTS.md](AGENTS.m
 
 <p align="center">
   <img
-    src="resources/title-card.svg"
+    src="resources/title-screen.png"
     width="640"
-    alt="Eternal Fighter Zero -Memorial- source reconstruction">
+    alt="Canonical EFZ executable title screen captured under headless Wine">
 </p>
 
 <p align="center">
@@ -45,6 +45,11 @@ See [target evidence](docs/KNOWLEDGE_BASE.md#target-identity).
 The [generated progress report](docs/PROGRESS.md) and card above derive current
 counts from the reviewed ledgers. Each ledgered exact claim has a complete
 strict comparison with explicit relocation bindings at its last recorded replay.
+The card follows TH10: the upper bar shows exact bytes among currently classified
+authored code, with a provisional denominator; the lower bar shows candidates
+whose origin and complete boundary are both reviewed. Both show percentages,
+fractions and pending work. The title image is a direct 640×480 capture of the
+canonical executable running under headless Wine with the supplied game assets.
 Compiler-generated helpers and standard-library wrappers are recorded separately
 and excluded from authored progress. Automatic Ghidra candidates are not an
 authored-code denominator.

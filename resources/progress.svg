@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="176" role="img" aria-label="EFZ reconstruction: 553 exact functions, 1619735 exact bytes; 580 reviewed boundaries out of 950 candidates">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="176" role="img" aria-label="EFZ reconstruction progress: currently classified authored bytes 92.86% exact, provisional inventory; origin and boundary review 60.53%">
   <rect width="560" height="176" rx="8" fill="#1f2335"/>
   <text x="24" y="28" fill="#f4f4f5" font-family="sans-serif" font-size="16" font-weight="600">EFZ reconstruction progress</text>
-  <text x="24" y="55" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="600">Complete exact code</text>
-  <text x="536" y="55" fill="#c7a4ff" text-anchor="end" font-family="monospace" font-size="13">553 functions / 1619735 bytes</text>
-  <text x="24" y="78" fill="#c8cad2" font-family="sans-serif" font-size="12">Native product and runtime validation remain open</text>
-  <text x="24" y="108" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="600">Reviewed complete boundaries</text>
-  <text x="536" y="108" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">580 / 950 candidates</text>
-  <rect x="24" y="118" width="512" height="12" rx="6" fill="#3b4058"/>
-  <rect x="24" y="118" width="312.59" height="12" rx="0.5" fill="#9b6de3"/>
-  <text x="24" y="154" fill="#c8cad2" font-family="sans-serif" font-size="12">Whole-game authored coverage is not established</text>
+  <text x="24" y="52" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="600">Authored exact bytes</text>
+  <text x="536" y="52" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">92.86% · provisional</text>
+  <rect x="24" y="60" width="512" height="12" rx="6" fill="#3b4058"/>
+  <rect x="24" y="60" width="475.45" height="12" rx="6" fill="#9b6de3"/>
+  <text x="24" y="89" fill="#c8cad2" font-family="sans-serif" font-size="12">553 / 556 functions · 1,619,735 / 1,744,264 bytes</text>
+  <text x="24" y="116" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="600">Origin/boundary reviewed</text>
+  <text x="536" y="116" fill="#f4f4f5" text-anchor="end" font-family="monospace" font-size="13">60.53%</text>
+  <rect x="24" y="124" width="512" height="12" rx="6" fill="#3b4058"/>
+  <rect x="24" y="124" width="309.89" height="12" rx="6" fill="#9b6de3"/>
+  <text x="24" y="153" fill="#c8cad2" font-family="sans-serif" font-size="12">575 / 950 candidates · 375 pending</text>
 </svg>

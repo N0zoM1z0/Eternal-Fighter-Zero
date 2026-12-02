@@ -9192,3 +9192,21 @@ native branch forms and opponent-Y-first x87 comparisons reproduce the
 remaining conditional exits. The existing contradictory predicates remain.
 No shared header changed. Certificate:
 docs/evidence/character-01-slot05-exact.json.
+
+### README title capture and progress card
+
+The README uses resources/title-screen.png, a direct 640x480 capture of the
+canonical resources/EFZ.exe title menu under headless Wine. Assets came from
+the supplied Memorial archive; the original executable and assets were not
+patched. The game used EFZ's existing isolated Wine prefix, one CPU and nice 10.
+WSLg's shared Unix-socket directory prevented a new Xvfb Unix listener, so the
+capture used a private authenticated TCP Xvfb server. This is a title capture,
+not reconstructed-product runtime validation.
+
+The generated card follows TH10's two-bar layout: exact authored code bytes
+over currently classified authored code bytes, and candidates with both origin
+and complete boundary reviewed over all inventory candidates. Both percentages,
+fractions and pending review count are visible. The first denominator remains
+provisional while classification is incomplete. Accepted local tables are
+excluded from both code totals; open authored candidates retain inventory
+code extents. Regenerate both artifacts with scripts/progress.py.
