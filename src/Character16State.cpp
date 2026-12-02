@@ -1,5 +1,5 @@
-// Akiko complete state-update candidate at 0x00712500 (not Exact).
-#include "../../src/CharacterViews.h"
+// Akiko state and animation update at 0x00712500.
+#include "CharacterViews.h"
 void Character16::Slot06()
 {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;

@@ -10998,25 +10998,34 @@ epilogue exits after instruction-shape agreement. State 315 retains positive
 frame-duration/count blocks through the final epilogue. Per-state diagnostics
 cannot establish complete byte equality or Exact acceptance.
 
-### Akiko complete state-update candidate
+### Akiko complete state-update reconstruction
 
-Character16::Slot06 at 00712500 has a complete natural C++ candidate in
-workbench/akiko-state. Original 61,750 code bytes through RET 00721635,
-135 address entries at 00721636 and 319 selectors at 00721852 end at 00721991.
-Vtable operand 00788F70 identifies slot 6. Full decoding and eleven reachable
-CFG partitions cover 16,818 instructions and 1,583 direct local branches.
-All 135 table destinations are distinct native instruction starts, covering
-134 explicit states and the real default at 007125AC. The original frame is
-0x358, receiver EBP-54, with no extra saved registers.
+Character16::Slot06 at 00712500 is strict Exact in src/Character16State.cpp.
+Original 61,750 code bytes through RET 00721635, 135 address entries at
+00721636 and 319 selectors at 00721852 end at 00721991. Vtable operand
+00788F70 identifies slot 6. Full decoding and eleven reachable-CFG partitions
+cover 16,818 instructions and 1,583 direct local branches. All 135 table
+addresses are distinct native instruction starts, covering 134 explicit states
+and 185 default selectors. Default 007125AC has real code. Original frame
+0x358 and EBP-54 receiver are restored; no extra registers are saved. Fifteen
+alignment bytes precede the next owner at 007219A0.
 
-The complete candidate now builds to 62,609 bytes with 1,406 original-bound
-relocations (336 direct calls, 933 binary64 operands and 137 owned labels)
-and 124 conversions. Private complete strict comparison has zero differences;
-final-source canonical replay is pending, without Source/Exact credit. Five
-FadeMusic calls preserve its accepted int/short signature. Context timers use
-state1420c/state1420e and state 319 reads signed selection134e. Preserve actual
-for-loop increment placement, pushback operand order and ordered distance
-intervals. The negated music boolean was byte-neutral; its explicit native
-skip edge joins animation completion and recovers the original jump. Complete
-comparison caught seventeen incorrect local joins. Shared headers are unchanged.
-Continue from the source and private .analysis/akiko-state context.
+Final-source selected native replay compares all 62,609 bytes with zero
+differences and 1,406 original-bound relocations: 336 direct calls, 933
+initialized binary64 operands and 137 owned labels/table operands. Shared
+headers are unchanged. Certificate: docs/evidence/character-16-slot06-exact.json.
+Only character-16-slot06 was replayed; the completed workbench was removed.
+
+Preserve ordered landing/clamp and distance-interval predicates, field-counter
+for-loop increment placement, and actual outgoing-pushback expression order.
+States 250..252 use increment-before-test loop headers. States 263/265/267
+sample opponent X before evaluating the facing displacement, and multiply
+field3138 by 0.01 before multiplying opponent facing. State 254 exits for the
+strict inner distance interval before choosing the next frame. All five
+FadeMusic calls use its accepted int/short signature; context timer writes use
+state1420c/state1420e. State 319 reads signed selection134e and skips music
+restoration through the original edge to animation completion. Negating the
+boolean was byte-neutral; the explicit continuation restores the native jump.
+Complete comparison caught seventeen incorrect local joins instead of direct
+epilogue exits after instruction-shape agreement. Such diagnostics alone do
+not establish Exact acceptance.
