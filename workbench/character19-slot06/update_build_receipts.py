@@ -14,6 +14,9 @@ from native_build import compile_source
 from coff import object_function
 
 workbench = ROOT / "workbench/character19-slot06"
+sys.path.insert(0, str(workbench))
+from case_codegen_support import validate_case_shape
+
 build_dir = ROOT / "build/character19-slot06"
 flags = [
     "/Od", "/G6", "/MT", "/Gy", "/W3",
@@ -56,6 +59,8 @@ main_receipt = compile_source(
 main_body, main_relocations = object_function(
     main_object, "?Slot06@Character19@@UAEXXZ"
 )
+case73_codegen = validate_case_shape(0x73, 2400, 643, exact_operands=True)
+assert case73_codegen["normalized_operands_exact"] is True
 
 renderer = (workbench / "render_partial_slot06.py").read_text()
 match = re.search(r"^implemented\s*=\s*(\{[^\n]+\})", renderer, re.M)
@@ -947,7 +952,12 @@ for filename in (
                 (workbench / "Character19Slot06Case5D.inc").read_bytes()
             ).hexdigest(),
         },
-        "status": "semantic-workbench-only-not-exact",
+        "symbol_size": len(main_body),
+        "relocation_count": len(main_relocations),
+        "case_bytes": 594,
+        "instruction_count": 177,
+        "normalized_operands_exact": True,
+        "status": "inlined-natural-cpp-not-exact",
     },
     "dispatcher": dispatcher_record,
     "compiler_flags": flags,
@@ -1356,6 +1366,17 @@ for case, record in super_state_symbols.items():
         (ROOT / record["inline_source"]).read_bytes()
     ).hexdigest()
     record["candidate_status"] = "inlined-natural-cpp-semantic-candidate"
+    if case_number == 0x73:
+        from case_codegen_support import validate_case_shape
+        record["codegen_shape"] = validate_case_shape(
+            0x73, 2400, 643, exact_operands=True
+        )
+super_state_symbols["0x73"].update({
+    "candidate_bytes": case73_codegen["bytes"],
+    "candidate_instruction_count": case73_codegen["instructions"],
+    "normalized_operands_exact": case73_codegen["normalized_operands_exact"],
+    "candidate_status": "inlined-native-instruction-shape-exact",
+})
 (workbench / "super-move-states-build.json").write_text(json.dumps({
     "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
     "native_cases": super_state_symbols,
@@ -1382,7 +1403,10 @@ for case, record in super_state_symbols.items():
         "object_sha256": main_receipt["object_sha256"],
         "inlined_case_body": "workbench/character19-slot06/Character19Slot06Case73.inc",
         "inlined_case_body_sha256": super_state_symbols["0x73"]["inline_source_sha256"],
-        "status": "natural-cpp-semantic-workbench-not-exact",
+        "case_bytes": case73_codegen["bytes"],
+        "instruction_count": case73_codegen["instructions"],
+        "normalized_operands_exact": case73_codegen["normalized_operands_exact"],
+        "status": "natural-cpp-case-0x73-instruction-shape-exact-boss-not-exact",
     },
     "dispatcher": dispatcher_record,
     "compiler_flags": flags,

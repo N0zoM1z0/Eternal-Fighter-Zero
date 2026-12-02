@@ -8639,13 +8639,12 @@ The active natural-C++ workbench reconstructs all 310 native state IDs through
 native code makes 12 float-to-int helper calls. Across the full dispatcher the
 native `__ftol2` call count is 102. Keep conversions as natural C++ expressions:
 a shared-temporary probe collapsed the frame to 0x1d4, which is smaller than the
-native 0x244 and does not reproduce native lifetime/stack allocation. A
+native 0x244 and does not reproduce native lifetime/stack allocation.
 The dispatcher now uses explicit `this->` member accesses without a
-`Character19 *self = this` alias. VC7.1 saves incoming ECX directly at
-[EBP-0x64], keeps EffectSpawn at [EBP-0x50], stateIndex at [EBP-0x58], and
-the switch selector at [EBP-0x68]. The current candidate frame is 0x230,
-twenty bytes smaller than native. Do not infer source scope from frame size
-alone.
+`Character19 *self = this` alias. VC7.1 saves incoming ECX at [EBP-0x60],
+keeps EffectSpawn at [EBP-0x50], stateIndex at [EBP-0x54], and the switch
+selector at [EBP-0x64]. The current candidate frame is 0x22c, twenty-four
+bytes smaller than native. Do not infer source scope from frame size alone.
 
 Selectors 0x41/0x42 originally reused the dispatcher stateIndex local for
 four position conversions, collapsing their native-distinct stack temporaries
@@ -8664,28 +8663,36 @@ preserves the conditional gravity update, and five dash-attack cancel locals
 became direct predicates. Duplicate nested effect-frame guards were removed
 from selectors 0x4e/0x50/0x52.
 
-The dispatcher frame is now 0x230 versus native 0x244, with 102 __ftol2
+The dispatcher frame is now 0x22c versus native 0x244, with 102 __ftol2
 calls and 98 distinct conversion-result stack slots unchanged. Its COFF
-function symbol is 58,621 bytes (58,149 code + 472 jump-table bytes); the
+function symbol is 58,895 bytes (58,423 code + 472 jump-table bytes); the
 separate 310-byte selector table brings candidate code plus switch data to
-58,931 bytes. Native is 58,363 code + 782 switch bytes (59,145 total), leaving
-214 code bytes. The no-alias form also removes one saved-this copy from the
-prologue. The largest selector 0x73 is still
-2,302 candidate bytes versus 2,400 native bytes, with 624/643 normalized
-instructions and 0.93923 similarity. These are source/compiler experiments;
+59,205 bytes. Native is 58,363 code + 782 switch bytes (59,145 total), leaving
+60 excess candidate code bytes. The no-alias form also removes one saved-this copy from the
+prologue. The largest selector 0x73 now matches 2,400 bytes and all 643 normalized
+instructions and operands. These are source/compiler experiments;
 no ASM or padding was used.
 
 The selector source now mirrors the native branch structure: decrement the
 state ID unconditionally, compare it unsigned against 0x135, enter the
 selector-byte switch only in range, and route selector 0x75 plus out-of-range
 IDs to one shared C++ label. This removes the duplicate default handler.
-The candidate still spills the selector to [EBP-0x68] and checks it against
+The candidate still spills the selector to [EBP-0x64] and checks it against
 0x75 before the jump table; native code keeps it in EAX and dispatches
 directly. VC7.1 /Od probes with register locals and __assume did not remove
-that spill or check. Removing the self alias reduced the frame by four bytes
-but moved the hidden this pointer to [EBP-0x80] and stateIndex to [EBP-0x54],
-away from the native [EBP-0x54]/[EBP-0x58] local ordering; keep the alias until
-a source-level form reproduces both without the extra ECX home slot.
+that spill or check. The no-alias source currently saves ECX at [EBP-0x60]
+and keeps stateIndex at [EBP-0x54]; the native this-pointer and state-index
+slots are [EBP-0x54] and [EBP-0x58]. This remains a source/codegen difference,
+but the direct member-access form reduces both frame size and total function
+code without adding a pointer alias.
+
+The 594-byte selector 0x5d stage-combo interval now matches the native
+177/177 normalized instruction sequence exactly. This required removing the
+local Secondary *target cache, dereferencing opponentSlot at each access,
+using 16-bit prefix increments for both frame counters, and expressing the
+two timer tests in native comparison operand order. Selector 0x6a's 120-byte
+face/pose transition is now inlined into Slot06, with 33/33 instruction
+mnemonics and the former helper/declaration removed.
 
 The EFZ-pinned VC7.1 C2 backend DLL is byte-identical to the TH075-pinned
 C2 DLL (verified against both repositories' toolchain locks). TH075's GDB
@@ -8701,5 +8708,17 @@ A native case-boundary review removed an erroneous frame-4 local effect 0x194
 from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250
 and 0x67/state 253; removing the duplicate restores candidate `__ftol2`
 relocations from 104 to 102. Continue by tracing VC7.1 /Od local lifetimes,
-temporary slot reuse and the remaining 0x94 stack-frame difference against
+temporary slot reuse and the remaining 0x18 stack-frame difference against
 the native prologue, one falsifiable source experiment at a time.
+
+Selector 0x73 (state 309): restoring the eight spawn stores before each of
+0x1b5 and 0x1b6, matching the native per-effect field order, and using the
+positive landing condition (frame > 0x37 and positionY + velocityY > 0)
+reproduces the native 2,400-byte interval and all 643 normalized instruction
+and operand shapes. The positive condition also preserves the native
+unordered x87 comparison behavior (NaN does not trigger landing). The
+health boundary is <= 0 and the frame-0x36 decrement is a 16-bit prefix
+decrement. Two early exits route through the candidate's final case jump,
+rather than directly to the native shared function exit. Stack operands,
+relocations and absolute destinations still require full strict comparison;
+this is not an Exact function certificate.

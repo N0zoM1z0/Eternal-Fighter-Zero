@@ -15,6 +15,7 @@ def _read_text_without_slot06_self_alias(self, *args, **kwargs):
 Path.read_text = _read_text_without_slot06_self_alias
 
 ROOT = Path(__file__).resolve().parents[2]
+from case_codegen_support import validate_case_shape
 native_lines = (ROOT / ".analysis/kanna-slot06/native.c").read_text().splitlines()
 starts = []
 for i, line in enumerate(native_lines):
@@ -265,11 +266,48 @@ for case in (0x70, 0x71, 0x72, 0x73):
 
 inline73 = (ROOT / "workbench/character19-slot06/Character19Slot06Case73.inc").read_text()
 assert inline73.count("ResetFrame();") == 2
-landing_reset = inline73.rindex("ResetFrame();")
-landing_pose = inline73.rindex("ResetPose();")
-landing_y = inline73.rindex("positionY = 0.0;")
-landing_state = inline73.rindex("field0008 = 0x0d;")
-assert landing_reset < landing_pose < landing_y < landing_state
+landing = inline73.split("if ((field000a > 0x37) && ((positionY + velocityY) > 0.0)) {", 1)[1].split("} else {", 1)[0]
+assert landing.index("ResetFrame();") < landing.index("ResetPose();") < landing.index("positionY = 0.0;") < landing.index("field0008 = 0x0d;")
+from case_codegen_support import validate_case_shape
+case73_codegen = validate_case_shape(0x73, 2400, 643, exact_operands=True)
+print(case73_codegen)
+
+# The native 0x1b5/0x1b6 effect calls rebuild the full spawn record after
+# each call, not just the type/layer bytes. Preserve those natural stores.
+for effect_type, layer in ((0x1b5, 0), (0x1b6, 1)):
+    start = inline73.index(f"spawn.type = {hex(effect_type)};")
+    end = inline73.index("EmitLocalEffect(&spawn);", start)
+    effect_setup = inline73[start:end]
+    for expression in (
+        "spawn.x = 0.0;",
+        "spawn.y = 0.0;",
+        "spawn.group = 2;",
+        f"spawn.layer = {layer};",
+        "spawn.owner = 1;",
+        "spawn.payload = 1;",
+        "spawn.flag0018 = 1;",
+        "spawn.field0030 = 1;",
+    ):
+        assert expression in effect_setup, (hex(effect_type), expression)
+
+# C2 /Od now reproduces the complete native 0x73 interval: the 2400-byte
+# handler has the same 643 instruction and normalized operand shapes.
+assert "if ((field000a > 0x37) && ((positionY + velocityY) > 0.0))" in inline73
+assert "((*opponentSlot)->health <= 0)" in inline73
+assert "--field000a;" in inline73
+assert inline73.index("spawn.palette = 0x40;") < inline73.index("spawn.x = ")
+assert inline73.index("spawn.palette = 5;") < inline73.index("spawn.x = ", inline73.index("spawn.type = 9;"))
+for effect_type in ("0x1b2", "0x1b3", "0x1b0"):
+    start = inline73.index(f"spawn.type = {effect_type};")
+    end = inline73.index("EmitLocalEffect(&spawn);", start)
+    effect_setup = inline73[start:end]
+    assert effect_setup.index("spawn.group = 2;") < effect_setup.index("spawn.layer = 1;")
+    if effect_type == "0x1b2":
+        assert effect_setup.index("spawn.layer = 1;") < effect_setup.index("spawn.flag0018 = facing;") < effect_setup.index("spawn.owner = 1;")
+    else:
+        assert effect_setup.index("spawn.layer = 1;") < effect_setup.index("spawn.owner = 1;") < effect_setup.index("spawn.flag0018 = facing;")
+case73_codegen = validate_case_shape(0x73, 2400, 643, exact_operands=True)
+assert case73_codegen["normalized_operands_exact"] is True
 
 dispatcher_source = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()
 assert "EffectSpawn spawn;" in dispatcher_source

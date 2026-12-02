@@ -1647,15 +1647,14 @@ scoped to case 0x70. The selected-unit validators pass after these changes.
 The latest compiler-lifetime pass now uses explicit `this->` member
 accesses throughout the dispatcher and all case fragments; the temporary
 Character19 pointer alias has been removed. The current VC7.1 /Od frame is
-0x230 versus native 0x244. Incoming ECX is saved directly at [ebp-0x64],
-EffectSpawn is at [ebp-0x50], stateIndex at [ebp-0x58], and the switch
-selector at [ebp-0x6c]. The COFF function symbol is 58,621 bytes (58,149 code
+0x22c versus native 0x244. Incoming ECX is saved at [ebp-0x60],
+EffectSpawn is at [ebp-0x50], stateIndex at [ebp-0x54], and the switch
+selector at [ebp-0x64]. The COFF function symbol is 58,895 bytes (58,423 code
 + 472 jump-table bytes); the separate 310-byte selector table brings the
-candidate code plus switch data to 58,931 bytes. The native owner is 58,363
-code + 782 switch data (59,145 total), leaving a 214-byte code difference.
-The large selector 0x73 body is 2,302 bytes versus 2,400 native bytes; its
-normalized instruction-shape diagnostic is 624/643 instructions with 0.93923
-similarity. The six horizontal-recovery cases remain inline and match their
+candidate code plus switch data to 59,205 bytes. The native owner is 58,363
+code + 782 switch data (59,145 total), leaving a 60-byte code surplus.
+The largest selector 0x73 now matches the native 2,400-byte interval and
+all 643 normalized instructions and operands. The six horizontal-recovery cases remain inline and match their
 native instruction sequences.
 
 The stack-frame reduction came from compiler-observed source lifetimes, not
@@ -1669,7 +1668,7 @@ use a short-circuit comma expression to apply gravity only when the initial
 predicates. Duplicate nested effect-frame guards were removed from
 0x4e/0x50/0x52. The dispatcher still has 102 `__ftol2` relocations and 98
 distinct conversion-result stack slots, while its frame shrank from 0x2d4
-to 0x230.
+to 0x22c.
 
 The 0x40-0x42 airborne knockdown variants are now inline natural-C++ cases;
 their normalized instruction shapes match all 78/78, 96/96 and 96/96 native
@@ -1803,12 +1802,19 @@ branch emits context effect 0x1f, grants 45 meter and requests character sound
 102-call __ftol2 count. The shared fallback removed 143 bytes and two
 relocations. The subsequent boolean/local-lifetime pass removed another
 1,226 bytes from the 59,880-byte pre-pass candidate and reduced the frame to
-0x230; the current symbol is 58,621 bytes with 1,203 relocations. The 98
+0x230; the current symbol is 58,895 bytes with 1,207 relocations. The 98
 integer conversion-result slots remain distinct. Focused airborne-bounce,
 dash-attack, knockback, super-state, special-impact and selector-dispatch
 validators pass. The native 0x73 body remains the 2,400-byte largest handler;
 no ASM or padding was used.
 
+Selector 0x5d (stage combo) no longer caches the opponent pointer. Direct
+(*opponentSlot)-> accesses, native-width frame increments and native comparison
+operand order produce a 594-byte candidate interval with 177/177 normalized
+instructions identical to the native owner. Selector 0x6a's 120-byte face/pose
+transition is now inline in the dispatcher; its 33-instruction mnemonic
+sequence and byte length match native. The former
+Slot06UpdateFinalFaceTransition leaf and class declaration were removed.
 The selector dispatch now uses one native-shaped fallback label: the 32-bit
 state ID is decremented, the unsigned 0x135 check branches to the fallback,
 and selector 0x75 jumps to that same block. This removes the duplicated
@@ -1816,6 +1822,19 @@ default body, reducing the dispatcher by 143 bytes. The current remaining
 dispatch mismatch is the VC7.1 switch lowering: it spills the loaded selector
 to [EBP-0x68] and emits a second upper-bound check, whereas native code keeps
 the selector in EAX and jumps directly through the 118-entry table.
+
+
+Selector 0x73 (state 309): restoring the eight spawn stores before each of
+0x1b5 and 0x1b6, matching the native per-effect field order, and using the
+positive landing condition (frame > 0x37 and positionY + velocityY > 0)
+reproduces the native 2,400-byte interval and all 643 normalized instruction
+and operand shapes. The positive condition also preserves the native
+unordered x87 comparison behavior (NaN does not trigger landing). The
+health boundary is <= 0 and the frame-0x36 decrement is a 16-bit prefix
+decrement. Two early exits route through the candidate's final case jump,
+rather than directly to the native shared function exit. Stack operands,
+relocations and absolute destinations still require full strict comparison;
+this is not an Exact function certificate.
 
 ## Kanna (Character19) CPU Slot07 — natural C++ port started — 2026-11-18
 

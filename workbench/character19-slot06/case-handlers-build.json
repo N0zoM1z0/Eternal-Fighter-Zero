@@ -3,7 +3,7 @@
   "source": "workbench/character19-slot06/Character19Slot06Cases.cpp",
   "source_sha256": "242ff545f2e2b9b5266215818f4c8b5b9e9d7440ba77814a2fc9e831a93f0ed5",
   "object": "build/character19-slot06/Character19Slot06Cases.obj",
-  "object_sha256": "f7a01e85906c9400da7f04c6bc2bae56f9476f74b507eb095a3f119f475093fb",
+  "object_sha256": "a77308df680da386a148f8ef647005e47551e132821ece353330148d6e7540b3",
   "compiler_flags": [
     "/Od",
     "/G6",

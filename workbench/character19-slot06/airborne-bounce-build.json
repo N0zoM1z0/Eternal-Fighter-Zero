@@ -32,7 +32,7 @@
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
     "source_sha256": "8ccc2fba64f32bda271a014c5aded4f09777579508ecf4cdef533ff7b0ade555",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "6dae32cbf1a57ea59d413348472ecf7a5c08dd71709454f338e1dc8fee0d690e",
+    "object_sha256": "2abd4f843094385972b99c4e9a4554ac2b2cc8f12f047dc56c74d830994ff656",
     "inlined_case_sources": {
       "workbench/character19-slot06/Character19Slot06Case43.inc": "95957bd8e2c093c64662b6f938a3f95b4e0960c46c4b3ca34de52d97e108e7ff",
       "workbench/character19-slot06/Character19Slot06Case44.inc": "b33082bf431f9a1f894901cbd363a3878e322dd27ce8dc7f3897f57ccedea80b"
@@ -43,10 +43,10 @@
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
     "source_sha256": "8ccc2fba64f32bda271a014c5aded4f09777579508ecf4cdef533ff7b0ade555",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "6dae32cbf1a57ea59d413348472ecf7a5c08dd71709454f338e1dc8fee0d690e",
+    "object_sha256": "2abd4f843094385972b99c4e9a4554ac2b2cc8f12f047dc56c74d830994ff656",
     "symbol": "?Slot06@Character19@@UAEXXZ",
-    "symbol_size": 58797,
-    "relocation_count": 1203,
+    "symbol_size": 58895,
+    "relocation_count": 1207,
     "implemented_state_ids": 310,
     "unimplemented_state_ids": 0,
     "included_sources": {
@@ -114,7 +114,7 @@
       "workbench/character19-slot06/Character19Slot06Case70.inc": "4c66987800adff262d75bd2b00ba9b9588b3b7b0b736526838ffcf651070c20f",
       "workbench/character19-slot06/Character19Slot06Case71.inc": "33487ddf30710ade9cef6402349d13e11608b6d452ef3493397f1510272f2561",
       "workbench/character19-slot06/Character19Slot06Case72.inc": "e1b0a9dfa2dc3eebe11af6c7f53172307c3ede1f5d13ed15037197d251ef7997",
-      "workbench/character19-slot06/Character19Slot06Case73.inc": "8506670b1a89d1d0f8ec39b51a1c6de712a56a6a1610395046a3764f480ef872",
+      "workbench/character19-slot06/Character19Slot06Case73.inc": "35074836dd2c9676a7effcb66985c0bc7fde6bb30caf7a305a934ffc6226478c",
       "workbench/character19-slot06/Character19Slot06Case74.inc": "a25c5c4a7c2291a572facc3285926e0bf20f5c4cc98895763690e92d856a16d1"
     },
     "status": "partial-semantic-workbench-not-exact"
