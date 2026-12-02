@@ -196,6 +196,14 @@ call argument were also byte-neutral. Explicit event-continuation jumps grew
 the owner to 67,448 bytes. These controls were discarded; an invented empty
 condition is not evidence of original source.
 
+A full ordinary-build-equivalent C2 trace now has 7,804 allocation calls,
+7,691 cursor writes and 18,614 emission events. First gap request 7199 emits
+at ED09 / 004AC319 (candidate EAX, original EDX). A result-observing trace pairs
+every call with its result: 108 requests lacking same-opcode emission identity
+all return the EAX descriptor without a cursor write. A logical-NOT event-test
+control was neutral and reverted. The extended trace and complete current
+1,620-binding comparison are in `.analysis/nagamori-state`.
+
 Useful private context remains in `.analysis/nagamori-state`,
 `.analysis/ghidra-nagamori-state`, the matching typed Ghidra partitions, and
 root `.analysis/*nagamori_state*.py` scripts. The source is the baseline;
@@ -235,7 +243,13 @@ cannot justify adding inert expressions to reconstruction source. The current
 complete Shiori trace has 7,307 requests, 7,178 cursor writes and 17,354 backend
 emission events; code and relocations equal the ordinary final-source build.
 First gap request 6012 emits at offset C54E (0041FC1E), with normal ECX cursor
-advance. The sole un-emitted request is much later, between EF11 and EF2E.
+advance. The old claim of one un-emitted request was based on pointer identity
+alone and is superseded: 112 requested MOV addresses later appear only as
+BB table-data nodes, and one has no later pointer occurrence. Kanna has the
+same ambiguity for 28 addresses, plus one with no later occurrence. Match
+event order and opcode as well as pointer; table-data events cannot establish
+that the earlier requested instruction emitted code. The concrete first-gap
+requests remain independently identified by their matching opcode/offset.
 
 For origin/boundary work, use the remaining canonical CRT definitions and
 private `.analysis/crt-origin-review` index/binding context. Independently bind

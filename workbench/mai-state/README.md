@@ -59,8 +59,11 @@ Its complete function code and relocation inventory equal the ordinary pinned
 build. The trace belongs to the candidate, not the original EFZ compilation.
 At the first differences, requests 5131 and 5503 (zero-based) select the normal
 next cursor register for owner offsets 0xA65E and 0xB3E7. Each surrounding
-request maps to an emitted node. The sole request without an emission is late
-in state325, between offsets 0xE616 and 0xE63A, away from either gap.
+request maps to an emitted node with its requested opcode. The old global
+claim of one un-emitted request is superseded: 67 requested MOV-node addresses
+later appear only as BB table-data nodes, and one has no later pointer
+occurrence. Address reuse cannot prove that the earlier instruction emitted.
+The matching first-gap opcode/offset identities are unaffected.
 
 An actual-size isolated direct-member class view produced the same complete
 relocated bytes as the reinterpret-cast view; the probe was discarded.

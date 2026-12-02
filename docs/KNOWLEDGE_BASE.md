@@ -11260,8 +11260,10 @@ The complete candidate now has a bounded C2 hardware trace with 7,057 register
 requests, 6,985 cursor writes and 16,620 emission events. The traced code and
 relocation inventory equal the ordinary full build. Requests 5131/5503
 (zero-based) select the normal cursor registers at owner offsets A65E/B3E7;
-all nearby requests have emitted nodes. The one un-emitted request is late
-in state325, away from both gaps. This is candidate-side evidence only.
+all nearby requests have matching emitted opcode/offset identities. The old
+global one-un-emitted-request count was based on pointer identity alone and is
+superseded by the cross-trace identity correction below. This is candidate-side
+evidence only.
 A verified 0x3458 direct-member view was byte-neutral; an increment-value
 compound assignment widened the native word increment and lost one byte.
 Neither control was retained. The complete current owner remains 189 bytes
@@ -11344,7 +11346,8 @@ launcher: 6,949 allocation requests, 6,918 cursor writes and 16,277 emission
 events. Traced code and relocations equal the ordinary canonical object.
 Request 6096 (zero-based) is the normal ECX receiver allocation at offset C53B,
 following landing-state receiver request 6095. No un-emitted request separates
-them; the sole un-emitted request is late at offsets DCEB..DD17. This replaces
+them. The old global one-un-emitted-request count is superseded by the
+cross-trace identity correction below. This replaces
 the earlier incomplete whole-function trace context. The source and 40-byte
 frontier are unchanged. Full trace paths and the next discriminator are in
 the current workbench README.
@@ -11430,9 +11433,11 @@ compiled code and relocations equal the ordinary final-source build. Request
 6012 (zero-based) emits the first concrete gap at C54E / 0041FC1E: candidate
 ECX versus original EAX. The previous request emits the real sound-store
 receiver at C544; cursor advance is ordinary and no un-emitted request lies
-between. The sole un-emitted request, 7167, occurs much later between emitted
-offsets EF11 and EF2E. This rules out that late event as the immediate cause
-of the state-303 gap; it does not recover the original C++ expression.
+between. Request 7167 has no later pointer occurrence and lies much later
+between emitted offsets EF11 and EF2E. Other requested addresses reappear as
+different-opcode table data, so the former global one-un-emitted-request count
+was incomplete. The correction below separates those identities. This trace
+does not recover the original C++ expression.
 
 One meaningful short-circuit sound assignment moved the first receiver to EDX
 and changed a later CMP to its accumulator-specific form. Both nested and
@@ -11448,3 +11453,61 @@ the existing retained C2 debugger. Read-only TH075 virtual-method probes and
 TH105 action-state sources supplied structural context but no evidence for
 an extra EFZ condition; they cannot justify an allocation-only empty branch.
 No source/Exact ledger credit was added.
+
+### Nagamori full allocation results and cross-trace identity correction
+
+The complete unchanged natural Nagamori state source was rebuilt serially and
+compared with every original operand, branch and table destination. All 18,132
+instruction shapes, 1,661 direct branches, 1,620 relocations, 143 address-table
+entries and 315 selector bytes map completely. Its strict extent still fails:
+67,446 versus 67,445 bytes. Concrete nonbranch/nonlinked differing byte counts
+are 28/84/88/19 across states 306/307/308/309. SUB accumulator encodings at
+004AC3EE/004AC5D5 add one byte each, while 004AC7A7 saves one. The event-test
+logical-NOT control, suggested by TH105's zero-timer idiom, was byte-neutral
+across the full code and actual relocation targets and was reverted. No
+shared header, accepted source, source/Exact ledger or unrelated cohort changed.
+
+A complete ordinary-build-equivalent C2 hardware trace records 7,804 allocation
+calls, 7,691 cursor writes and 18,614 backend emission events. First-gap request
+7199 emits at ED09 / 004AC319, selecting candidate EAX rather than original EDX.
+The preceding vtable-load request 7198 emits at ED01. An extended read-only
+trace additionally observes the post-lookup point and each cursor writer's
+return address. All 7,804 allocation calls pair with results; another 650
+post-lookup hits follow the cached-result path without entering the allocation
+routine. They must not be counted as additional allocation returns. All 7,691
+cursor writes return to 10775BCF inside the allocator.
+
+This exposed a flaw in the old pointer-only analysis: a requested MOV node's
+address can later identify a BB table-data node. A later pointer occurrence
+alone does not prove the earlier instruction emitted. Checking temporal order
+and opcode gives these categories for the four retained complete traces:
+
+| Candidate | Allocation calls | Later same-opcode identity | Later different-opcode identity only | No later pointer occurrence |
+| --- | ---: | ---: | ---: | ---: |
+| Nagamori | 7804 | 7696 | 107 | 1 |
+| Mai | 7057 | 6989 | 67 | 1 |
+| Kanna | 6949 | 6920 | 28 | 1 |
+| Shiori | 7307 | 7194 | 112 | 1 |
+
+Every different-opcode-only case requests opcode 1 and later appears as BB
+inside table data. These categories supersede the old global claims of one
+un-emitted request. Same-opcode identity is a stronger association, not a
+general proof of node lifetime. First-gap instruction identities in all four
+traces agree in opcode and concrete code offset; the address-identity problem
+does not move those independently checked gaps.
+
+For Nagamori, all 108 requests lacking same-opcode emission identity return
+register descriptor 108A9804 (EAX) without advancing the cursor. In particular,
+requests 7189 and 7193 before the first gap have that behavior. They cannot
+supply an unseen cursor rotation. At request 7199 the observed cursor is
+108A9738, the returned EAX descriptor is 108A9804, and the cursor advances to
+108A973C. The original EDX selection still needs a real source explanation;
+no empty condition or fake declaration was introduced.
+
+Private context is `.analysis/nagamori-state`: `compare_complete.py`,
+`trace-results.py`, `c2_debug_results.cpp`, and the complete extended trace.
+The superseded ordinary trace was removed. The existing debugger remains unchanged for the
+older traces; the result observer uses the fourth hardware breakpoint and
+performs no target/compiler code or data writes. The paired-call chronology,
+matching code/relocations and actual returned descriptors establish the
+bounded observation; raw post-lookup hit counts alone do not.

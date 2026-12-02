@@ -77,9 +77,12 @@ writes and 16,277 backend emission events. Its complete function code and
 relocation inventory equal ordinary canonical compilation. At owner offset
 0xC53B (original 00673AAB), request 6096 (zero-based) chooses ECX from the normal
 cursor, following the landing-state receiver request 6095. No un-emitted
-request separates them. The only request with no emission is 6758, late in
-the owner between offsets 0xDCEB and 0xDD17. These candidate records do not
-establish the unavailable original compiler input.
+request separates them. A later identity check supersedes the old claim of
+only one un-emitted request: 28 requested MOV addresses later appear only as
+BB table-data nodes; request 6758 has no later pointer occurrence at all.
+Pointer presence alone cannot establish instruction emission. The first-gap
+requests have matching opcodes/offsets; these candidate records do not establish
+the unavailable original compiler input.
 
 Retain `.analysis/slot06-probes/c2-remote/kanna-full.local.trace`, its launcher
 and the matching `build/character19-slot06/probes/c2-local-kanna-full.obj`.

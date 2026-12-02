@@ -47,6 +47,24 @@ expression was identical in bytes and relocations. Replacing that guard with
 two explicit jumps to the tick continuation instead grew the complete owner
 to 67,448 bytes. These controls do not explain the native allocation gap.
 
+Changing the state-306 event's tick test from `== 0` to logical NOT was also
+neutral across the complete code payload and actual relocation destinations.
+It was reverted. A fresh full comparison binds all 1,620 relocations and both
+tables; its concrete nonbranch/nonlinked differing byte counts are 28/84/88/19
+for states 306/307/308/309. The complete C2 trace reproduces ordinary code and
+relocations: 7,804 allocation calls, 7,691 cursor writes and 18,614 emission
+events. Request 7199 emits at ED09 / 004AC319, choosing EAX instead of original
+EDX. The immediately preceding vtable-load request and cursor advance agree.
+
+Do not equate node-pointer presence with emitted code. In this trace, 107
+requested MOV-node addresses later appear only as opcode BB table-data nodes;
+one other requested address has no later emission. An extended trace pairs
+all 7,804 allocation calls with their actual results and records cursor-write
+callers. All 108 requests lacking a same-opcode emission return the EAX register
+descriptor without advancing the cursor. They cannot explain the gap by an
+unobserved cursor rotation. Private full comparisons and the extended trace
+remain in `.analysis/nagamori-state`; no source/Exact credit was added.
+
 Rebuild the complete candidate serially using the existing bounded frontend:
 
 ```bash
