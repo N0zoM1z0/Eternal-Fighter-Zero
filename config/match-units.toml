@@ -239370,3 +239370,27 @@ symbol = "?Slot02@Character13@@UAEXXZ"
 target_address = 0x0063B660
 size = 4859
 relocations = []
+
+[units.character-16-slot02]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character16Commands.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-16-slot02/Character16Commands.obj"
+symbol = "?Slot02@Character16@@UAEXXZ"
+target_address = 0x00725C00
+size = 4878
+
+[[units.character-16-slot02.relocations]]
+offset = 325
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00725D45 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot02.relocations]]
+offset = 2608
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00726630 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."

@@ -2646,3 +2646,16 @@ backSurface, uses sumBlend[0xE2] at this+1E605 and real x87 run-Y conversions
 at 0040AFD5/0040B09D. These names remain provisional. Natural implementation
 and exact recovery are separate next work. The original body-local register
 loops in the other pixel/fill/conversion kernels remain open.
+
+### Akiko Slot02 complete exact recovery
+
+Character16::Slot02 at 0x00725C00 is strict Exact in
+src/Character16Commands.cpp: 4,878/4,878 bytes, no differences, two reviewed
+original floating operands after canonical selected replay. All fifteen
+priority scans are restored. The 3000-meter 0x5D motion and a separate normal
+motion both require positionY == 0.0; keep the special scan's incompatible-
+button break, unsigned stage/release byte and actual early-success returns.
+Original vtable operand 0x00788F60, 1,412 instructions, 228 local branches,
+complete boundary and 0xC frame are reviewed. Certificate:
+docs/evidence/character-16-slot02-exact.json. No shared-header changes or
+other unit replay. The completed draft was removed.

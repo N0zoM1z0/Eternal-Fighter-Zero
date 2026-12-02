@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte compared without masks",
+  "method": "selected serial pinned VC7.1 native replay; no shared-header edits or whole-cohort replay",
+  "boundary_review": {
+    "address": "0x00725C00",
+    "exclusive_end": "0x00726F0E",
+    "size": 4878,
+    "instructions": 1412,
+    "frame": "0xC",
+    "receiver": "EBP-0xC",
+    "vtable": "0x00788F58",
+    "vtable_slot": 2,
+    "vtable_operand": "0x00788F60",
+    "terminal_return": "0x00726F0D",
+    "following_alignment_bytes": 2,
+    "next_owner": "0x00726F10",
+    "internal_direct_branches": 228,
+    "direct_calls": 0,
+    "relocations": 2,
+    "history_scans": 15
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 4878,
+      "matched_bytes": 4878,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 325,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00725D45 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2608,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00726630 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "c36ccdfcd6c8d5e1127ed100949b666109038ac30c3992ad033b359c662af995",
+      "target_extent_sha256": "c36ccdfcd6c8d5e1127ed100949b666109038ac30c3992ad033b359c662af995",
+      "unit": "character-16-slot02",
+      "symbol": "?Slot02@Character16@@UAEXXZ",
+      "target_address": "0x00725C00",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "021689dd7aa48df4c17b18a21142d085f345f03bfe39cdd35c3f6de4f66b9d38",
+      "object_sha256": "73f08ec96eab4fd06342d2afb7287d70a0f9c358253c8ac31fa4adaff358c408",
+      "source_sha256": "dbd0464b14f62f55b596cd6d696e595310ccc0164ebdf986226ba6c5b4ad3d2e",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0f004524e17eac7e5e51b524f19f2763d9ba0f815148994def4f96213236074f",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "6cdd93f01b1d4998ea9fcebd130f7798ddc5363b25b864254e5d8d581ace7e0e",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

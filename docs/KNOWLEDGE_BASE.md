@@ -9769,3 +9769,26 @@ owned by the same 403-byte contribution. Natural candidates already exist
 in workbench/video-fill and workbench/video-convert-backbuffer; this origin
 review does not turn their unresolved codegen into Exact. No source, header,
 unit recipe or certificate changed, so no native source replay was needed.
+
+### Akiko exact command-recognition owner
+
+Character16::Slot02 at 0x00725C00 is strict Exact in
+src/Character16Commands.cpp: all 4,878 bytes, zero differences and two
+original-bound floating operands after canonical selected replay of
+character-16-slot02. Original vtable operand 0x00788F60 selects the complete
+owner through RET at 0x00726F0D, exclusive end 0x00726F0E; two following CC
+bytes are excluded before 0x00726F10. Reviewed all 1,412 instructions,
+228 local branches, 0xC frame and EBP-0xC receiver. Certificate:
+docs/evidence/character-16-slot02-exact.json.
+
+All fifteen original-priority history scans are restored. The dedicated 0x5D
+motion starts only at meter == 3000 and positionY == 0.0, advances through
+neutral and distinct button stages, and abandons that scan on an incompatible
+0xE0 button combination at stage 3. This is a break to the next scan, not a
+function return or a successful command. A separate normal motion also checks
+positionY == 0.0. Both original QWORD operands at 0x00725D45 and 0x00726630
+bind the independently verified initialized zero at 0x007872F8. Preserve the
+ordered equality semantics, positive command-number terms, single unsigned
+stage byte and explicit == 1 release test. Source uses normal C++ loops and
+fields. Shared headers are unchanged; only this new source unit was replayed.
+The completed draft was removed; large Akiko state/effect owners remain open.
