@@ -11264,3 +11264,15 @@ A verified 0x3458 direct-member view was byte-neutral; an increment-value
 compound assignment widened the native word increment and lost one byte.
 Neither control was retained. The complete current owner remains 189 bytes
 away from Exact; its README identifies the retained trace and next discriminator.
+
+### Kanna allocation context controls
+
+The complete current Character19 candidate remains 59,145 bytes with all
+1,205 original-bound relocations and 40 differing bytes at selector 0x68.
+Returning the real landing-state assignment as a void expression was
+byte-neutral after independently reviewing renamed local labels; it was
+reverted. Global /Zp4 fails the existing Character02 allocation-size assertion,
+so it is not a compatible alternative to the verified shared ABI. The ordinary
+restored candidate was fully replayed again. The workbench README now states
+this current complete frontier instead of obsolete partial-inlining milestones.
+No source, Exact or runtime credit was added.
