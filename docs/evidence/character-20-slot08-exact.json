@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Complete original Kano Character20::Slot08 owner at 0x00657B70 of 765 native code bytes, independently selected by original EFZ.exe vtable entry 0x00788C98, with all 16 original direct-call and IEEE-754 constant addresses reviewed",
-  "method": "Pinned VC7.1 /Od /G6 /MT /Gy /W3 compile of natural C++ src/Character20Slot08.cpp. Strict selected original-bound oracle compares all 765 bytes of one complete owner and binds every original COFF REL32/DIR32 operand (16 total), including double0.001,0.5,0.0,50.0,192.0,-480.0 and original helper calls. The accurate velocityX==0.0 branch parity and combined position/random/192.0 expression reproduce original ESI push/register allocation. No full all-unit cold replay or whole-game runtime/linkage claim.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -161,16 +161,16 @@
       "symbol": "?Slot08@Character20@@UAEXXZ",
       "target_address": "0x00657B70",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "451286b2bea5b2e8e6e90d8e001b5d5c9e2153e2817a70e82eca321250987b94",
-      "object_sha256": "3155dce576938c183491d0bf422a44db53ccb4cab69c737b5e63e85acf608be1",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "2f952a7a0a14ca484043b8e0f943bcf2b7a38b766f8df2b402e4d2f06dab1c93",
       "source_sha256": "f4febac35bf06c523b17b65f784f8ffe79c33379733774e252a5bf20f3e20740",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "925e9ac16dd63dff8970907de2e0e1f35ee1d6b9af834072c2bd671fbb14fd59",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "8491c37f31ba7be32a0591574b84ca02ded7000c51fb187f70210ce5cfa4372a",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

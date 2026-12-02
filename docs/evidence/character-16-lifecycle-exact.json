@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Five complete Akiko Character16 native lifecycle/effect owners selected by canonical EFZ.exe original vtable at 0x00788F58 with independently checked original owner extents and direct-call destinations",
-  "method": "Pinned VC7.1 /Od /G6 /MT /Gy /W3 compiles normal authored C++ src/Character16Lifecycle.cpp. Selected-only strict native oracle restores all five original independently reviewed COFF REL32 call operands and compares every code byte of five complete original functions without masks or skipped regions. Original 361-byte initializer includes full three-array reset. No all-unit cold replay or whole-game linkage/runtime claim.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -26,16 +26,16 @@
       "symbol": "?InitializeState@Character16@@UAEXXZ",
       "target_address": "0x00721BA0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "039eaeb2d43a19d1954cd36ca92f558889579755fe9c2dd9f0db4f96aa758164",
-      "object_sha256": "347ddd3a08c10ef26204df47f1de71b0ac59a1fe5d415a1674ddb7eed65e0c77",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "8650feae32463e937edbd957e9fb921a5d270d73f6eb54da90287edfaa341b38",
       "source_sha256": "401b32f7a8ecf81baf4ce8fd56f31a8d6430aa875ae307e767ff4c1d380fce7a",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "7c91dc78ff619b8d5955258b1b181c2367b4a15d269024ed6ac9a4f08107c689",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "fdd3f64fc2419b5b6bc7118a811a306af5d27afe0fc80abd7cc165c3c7c1251f",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -64,16 +64,16 @@
       "symbol": "?ResetPose@Character16@@UAEXXZ",
       "target_address": "0x00721D10",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "039eaeb2d43a19d1954cd36ca92f558889579755fe9c2dd9f0db4f96aa758164",
-      "object_sha256": "fef293e10e4c62ee3aeaf00ec09c0d309ddfa34a2589f7ecf826021c64a48ae9",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "4de5e096d4c8880ea8a51646cbf50fd7981305b7e982df19e7e497b51aae3c19",
       "source_sha256": "401b32f7a8ecf81baf4ce8fd56f31a8d6430aa875ae307e767ff4c1d380fce7a",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "7c91dc78ff619b8d5955258b1b181c2367b4a15d269024ed6ac9a4f08107c689",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "4db3e14e77c498b783913aff0d69871a23079f315958e97125e6e6adb512eac0",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -102,16 +102,16 @@
       "symbol": "?RemoveLocalEffect@Character16@@UAEXF@Z",
       "target_address": "0x00721D50",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "039eaeb2d43a19d1954cd36ca92f558889579755fe9c2dd9f0db4f96aa758164",
-      "object_sha256": "47ec0c6212439ffe35b6a525d3d41a515d7ad1dced6668407970036e8fc9cc3c",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "f68b813c68a1abfe14a2628af327d119fe8806356d6c513f7910d13c7636ec2c",
       "source_sha256": "401b32f7a8ecf81baf4ce8fd56f31a8d6430aa875ae307e767ff4c1d380fce7a",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "7c91dc78ff619b8d5955258b1b181c2367b4a15d269024ed6ac9a4f08107c689",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "b8d89e4d65887f21a81f4b28f204087caabbdcc09094bd2980f3aadeeeaef514",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -140,16 +140,16 @@
       "symbol": "?Slot03@Character16@@UAEXXZ",
       "target_address": "0x00721DA0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "039eaeb2d43a19d1954cd36ca92f558889579755fe9c2dd9f0db4f96aa758164",
-      "object_sha256": "b89b065418ab613a77cc5f4cc2a3dd6d9ad5b67587914d11e3eefe70d7b30ee6",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "75984864b1197527cf4a319e57da3b47a27718bed96e0f517a75fb1982b3a989",
       "source_sha256": "401b32f7a8ecf81baf4ce8fd56f31a8d6430aa875ae307e767ff4c1d380fce7a",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "7c91dc78ff619b8d5955258b1b181c2367b4a15d269024ed6ac9a4f08107c689",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "7d63a00480b22ce2461b604cf47ffc6206ce6530a616e0a62cb1efb982ffe84d",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -178,16 +178,16 @@
       "symbol": "?EmitLocalEffect@Character16@@UAEXPAUSecondaryEffectSpawn@@@Z",
       "target_address": "0x00725BD0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "039eaeb2d43a19d1954cd36ca92f558889579755fe9c2dd9f0db4f96aa758164",
-      "object_sha256": "afc5319a784097776bf98ace86e28ec2213381d03027c8619a365df3ad712978",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "d7163f2e21e5651694e094f8b7bd7984156f5509bc5593aa13341ad47223bc4a",
       "source_sha256": "401b32f7a8ecf81baf4ce8fd56f31a8d6430aa875ae307e767ff4c1d380fce7a",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "7c91dc78ff619b8d5955258b1b181c2367b4a15d269024ed6ac9a4f08107c689",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "9de2ff98c116dea86f97b8acb7f19f5319c7cea38c6d1d287415e94979a109f0",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

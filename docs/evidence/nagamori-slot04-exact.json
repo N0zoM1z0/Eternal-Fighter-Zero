@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "full pinned VC7.1 natural C++ codegen and strict canonical original 12277-byte function with all 100 original-bound relocations",
-  "method": "Character06::Slot04 at 0x004AE2E0 virtual slot 4 is an original 12277-byte authored owner with no local tables. Natural C++ rebuild reproduces all 3092 original x86 instructions and 20-byte stack frame, with 0 differences after binding every real original relocation: 44 ClearBufferedButtons direct calls, 4 FaceOpponent calls and 52 IEEE-754 double literals (including 500,0, -40, -70,+70,-100,+100,-30,+30). Every constant bit pattern at the original address was independently validated. Full target SHA256 bd59aef64acf8b517eb8075e1a43d4250ef28b95973f47e0132289979f0fe26f, and 11 following INT3 alignment bytes excluded. Previous sibling-character similarity was only a test hypothesis; actual Nagamori-specific 0xD8/0xD1/0xCE/0xD7 guarded action branches restored. No masks, pasted machine bytes, whole cold replay or runtime equivalence claim.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -917,16 +917,16 @@
       "symbol": "?Slot04@Character06@@UAEXXZ",
       "target_address": "0x004AE2E0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "4982889102718f204c11129fc878286ffdb136e1ba6f975d3a996f14217f5ee9",
-      "object_sha256": "751f8d7d0b25f36781adc1bd5da77dfd8eea242abd85c3a89d5309c994fe7c38",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "387e9b5dbd57459851e5b149dd452f7335bb120b458561078e655361ddbdf808",
       "source_sha256": "0a89047fdec18a1e97e32a54cd673e2e29cbe5450bb05aeb3ff0da5f8cecfed6",
       "dependencies": {
-        "src/Engine.h": "bb3b070658a2465fe59b7fbd8b5af5b58fc8072ba87f34bcd719b545ad598f4d",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "c87fd5eb1e6411386daa53d82b20a8584a8fcf382786a214202fd19cc509feda",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "72c34cf7a0cc61c49080a53959bea06d93f5897e3e25bc14a6b781121f4b57e2",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

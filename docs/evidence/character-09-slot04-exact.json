@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Complete authored Character09 Slot04 natural source under pinned native VC7.1, entire 11119-code-byte range and all 95 original-bound COFF relocations; whole-product integration/runtime not claimed",
-  "method": "Original Character09 vtable at 0x00788138 slot4 0x00788148 selects 0x00446780, exact code [0x00446780,0x004492EF). 2815 contiguous x86 instructions and 460 original direct branch destinations land on valid original instruction boundaries; shared return at 0x004492EB and CC alignment at 0x004492EF. Natural C++ reconstructed the full priority of 0x34, 0x62, meter tiers, ground/air special commands, directional A3/A4/A5/A6 dashes, air action count, buffered attack buttons 0/1/2, action families C8-CF, D0-D1, F8, and final C9/DC/CB. Corrected source control scope field015c<2 and inputX versus attack-button byte during reconstruction. VC7.1 /Od /G6 /MT /Gy /W3 produces exactly 11119 original bytes and 2815 original instructions including 0x14 stack frame, with 95 reviewed relocation fields over 12 distinct original symbol targets. All original IEEE-754 payloads and three authored callees independently bound to canonical EFZ.exe operands. Entire relocated output matches 11119/11119 bytes with zero differences; no hand-written machine code, padding, masks or full cold replay.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -872,16 +872,16 @@
       "symbol": "?Slot04@Character09@@UAEXXZ",
       "target_address": "0x00446780",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "da2bd90d15bb9c5d419c30ac58f9fed0cc7fae3d4fa4e095e224eceb0eb9a8d7",
-      "object_sha256": "6876e99da1dd7ff2da06e9fcbba10cc1662100fdc7f9c94b609c24fa37646581",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "c87f512bb2cd1d8a0239d1daea4fd124a2716dd75a665b950a5781d1c316bb2f",
       "source_sha256": "97c45bd38b677a30a615adc0abd7c7d89797acdd592176bcda245576b30df31d",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "073307de6394041232ab51925f661319f4d2abddad301494565ddf327e1c8c9f",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "a950559bb2feef1c91c68db0899ed8e014d121e226497d0a32bb3a4bdbef82a1",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

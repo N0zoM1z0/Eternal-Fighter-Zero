@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Complete native VC7.1 source owner, 1592-byte full original boundary and all 33 canonical PE operands target-bound; no full-game linkage claim",
-  "method": "Original Ikumi Character14::Slot08 vtable 8 code at [0x006AB060,0x006AB698) has exactly 434 i386 instructions and 8 following CC alignment bytes. Original collision effect groups use opponent X converted to int by the original x87 __ftol2 helper at 0x007783B8, then re-converted into double; the earlier rand hypothesis was false. Five natural C++ corrections restore these conversion instructions, while preserving independent effect groups, tint cycle, mode switch and counter gates. All 33 COFF relocations and complete 1592 code bytes have zero differences under pinned VC7.1 /Od /G6 /MT /Gy /W3. The source is src/Character14Effects.cpp; no padding, masks, inline machine code or full cold replay.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -314,16 +314,16 @@
       "symbol": "?Slot08@Character14@@UAEXXZ",
       "target_address": "0x006AB060",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "4bd1c1e2e04aab7086b4894b7aba5e4f429c65d39d04c58cb26f76260477d061",
-      "object_sha256": "a3f793a498834b2cabdfe99cad6dffc543450dd8f5374de1059f660afc2fb886",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "be04df72e9fbf7eefe4bbceca70cfd1489bfd8810ca2bb7a0191c0ffebd935c3",
       "source_sha256": "d9c8ec416bceaed39c17382f8cf4f4c775f7cca2bd6a08c97793752b1b56aadf",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "785834b7e0b1319ae59d5f75cd835bb5e751a144bf42b4261524301557ccb6c2",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "7964d5827dc549bac5a1962b70cc6db2df4c1b06cbcb75cff1f8c8f60dae37df",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

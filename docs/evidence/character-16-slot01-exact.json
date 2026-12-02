@@ -48,321 +48,324 @@
     "draw_api": "All seven calls use Video::DrawSurface with MakeSurfaceRect-generated source/destination rectangles, original surface texture indices and colorKey."
   },
   "natural_cpp_without_assembly_or_padding": true,
-  "replay": {
-    "result": "exact",
-    "size": 3887,
-    "matched_bytes": 3887,
-    "difference_count": 0,
-    "first_differences": [],
-    "relocations": [
-      {
-        "offset": 86,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
+  "reports": [
+    {
+      "result": "exact",
+      "size": 3887,
+      "matched_bytes": 3887,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 86,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 196,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 299,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 553,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 717,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 895,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 1215,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 1352,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 1474,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 1775,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 1912,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 2034,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 2335,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 2472,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 2594,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 2878,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 3015,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 3137,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 3390,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 3552,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 3702,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
+          "addend": 0
+        },
+        {
+          "offset": 451,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
+          "addend": 0
+        },
+        {
+          "offset": 1071,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
+          "addend": 0
+        },
+        {
+          "offset": 1650,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
+          "addend": 0
+        },
+        {
+          "offset": 2210,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
+          "addend": 0
+        },
+        {
+          "offset": 2770,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
+          "addend": 0
+        },
+        {
+          "offset": 3313,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
+          "addend": 0
+        },
+        {
+          "offset": 3878,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
+          "addend": 0
+        },
+        {
+          "offset": 3525,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f50624dd2f1a9fc",
+          "evidence": "Original x87 FMUL absolute operand resolves to the 0.001 double constant at 0x00787FB0.",
+          "addend": 0
+        },
+        {
+          "offset": 3671,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f50624dd2f1a9fc",
+          "evidence": "Original x87 FMUL absolute operand resolves to the 0.001 double constant at 0x00787FB0.",
+          "addend": 0
+        },
+        {
+          "offset": 3530,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original x87 integer-conversion call resolves to the compiler helper at 0x007783B8.",
+          "addend": 0
+        },
+        {
+          "offset": 3676,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original x87 integer-conversion call resolves to the compiler helper at 0x007783B8.",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "1b06e073da69094d3a03575824ae150d755f2447fa6dcc1cad378549d0b57afe",
+      "target_extent_sha256": "1b06e073da69094d3a03575824ae150d755f2447fa6dcc1cad378549d0b57afe",
+      "unit": "character-16-slot01",
+      "symbol": "?Slot01@Character16@@UAEXXZ",
+      "target_address": "0x00724780",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "cc2127c0476fb185b60cc10401adb55117d4e6acba2126a7ca5efea7a96bbf2d",
+      "source_sha256": "6f0b938f39a667c0b12b0434df12ef01b9c67138033d464ea0de6390bfdde0e4",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
-      {
-        "offset": 196,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 299,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 553,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 717,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 895,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 1215,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 1352,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 1474,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 1775,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 1912,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 2034,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 2335,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 2472,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 2594,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 2878,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 3015,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 3137,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 3390,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 3552,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 3702,
-        "target": 4244880,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to MakeSurfaceRect at 0x0040C590.",
-        "addend": 0
-      },
-      {
-        "offset": 451,
-        "target": 4233872,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
-        "addend": 0
-      },
-      {
-        "offset": 1071,
-        "target": 4233872,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
-        "addend": 0
-      },
-      {
-        "offset": 1650,
-        "target": 4233872,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
-        "addend": 0
-      },
-      {
-        "offset": 2210,
-        "target": 4233872,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
-        "addend": 0
-      },
-      {
-        "offset": 2770,
-        "target": 4233872,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
-        "addend": 0
-      },
-      {
-        "offset": 3313,
-        "target": 4233872,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
-        "addend": 0
-      },
-      {
-        "offset": 3878,
-        "target": 4233872,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
-        "evidence": "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x00409A90.",
-        "addend": 0
-      },
-      {
-        "offset": 3525,
-        "target": 7897008,
-        "type": "DIR32",
-        "type_id": 6,
-        "symbol": "__real@3f50624dd2f1a9fc",
-        "evidence": "Original x87 FMUL absolute operand resolves to the 0.001 double constant at 0x00787FB0.",
-        "addend": 0
-      },
-      {
-        "offset": 3671,
-        "target": 7897008,
-        "type": "DIR32",
-        "type_id": 6,
-        "symbol": "__real@3f50624dd2f1a9fc",
-        "evidence": "Original x87 FMUL absolute operand resolves to the 0.001 double constant at 0x00787FB0.",
-        "addend": 0
-      },
-      {
-        "offset": 3530,
-        "target": 7832504,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "__ftol2",
-        "evidence": "Original x87 integer-conversion call resolves to the compiler helper at 0x007783B8.",
-        "addend": 0
-      },
-      {
-        "offset": 3676,
-        "target": 7832504,
-        "type": "REL32",
-        "type_id": 20,
-        "symbol": "__ftol2",
-        "evidence": "Original x87 integer-conversion call resolves to the compiler helper at 0x007783B8.",
-        "addend": 0
-      }
-    ],
-    "relocated_sha256": "1b06e073da69094d3a03575824ae150d755f2447fa6dcc1cad378549d0b57afe",
-    "target_extent_sha256": "1b06e073da69094d3a03575824ae150d755f2447fa6dcc1cad378549d0b57afe",
-    "unit": "character-16-slot01",
-    "symbol": "?Slot01@Character16@@UAEXXZ",
-    "target_address": "0x00724780",
-    "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-    "boundary_ledger_sha256": "a6dc8c4817d6f57140476792690844e1698adc20870e8625239a8e15f4b8bb3e",
-    "object_sha256": "60191a7b366b92527376de3c2e1c674acf08220b51b31a7d4b490bdd8fb678ff",
-    "source_sha256": "6f0b938f39a667c0b12b0434df12ef01b9c67138033d464ea0de6390bfdde0e4",
-    "dependencies": {
-      "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
-      "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-      "src/CharacterViews.h": "67719139719eff631f507727d91d308e8d760f955719822297eb9ad87db1fa4b"
-    },
-    "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-    "units_manifest_sha256": "d74447bc6cf0449c1f48a67b6de5e744ac94773e3e85f21ba52f56f90e62d68c",
-    "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-    "unit_sha256": "51675acc1b09b1e8512f7127c502d4a33fc90ac32cb3d7add174d4cb88116529",
-    "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
-    "acceptance_authority": "complete-function-codegen"
-  }
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "51675acc1b09b1e8512f7127c502d4a33fc90ac32cb3d7add174d4cb88116529",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ],
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated."
 }

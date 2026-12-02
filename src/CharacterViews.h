@@ -304,6 +304,7 @@ public:
     ~Character14();
     void SetAlternateMode(char);
     void LoadAlternatePatterns();
+    void UpdateAlternateEffects();
     virtual void ResetPose();
     virtual void Slot01();
     virtual void Slot02();

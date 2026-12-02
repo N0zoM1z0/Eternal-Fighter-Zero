@@ -16,7 +16,7 @@
     "next_vtable_method": "0x0067CF50; eight 0xCC alignment bytes follow the RET and are outside this owner"
   },
   "origin_review": "Authored virtual Character19 member selected by the Character19 vtable; Ghidra identifies a full non-thunk function body, not a compiler-generated wrapper.",
-  "method": "Selected VC7.1 /Od /G6 /MT /Gy /W3 normal COFF compilation and strict complete original-byte comparison after 298 independently original-bound COFF relocations. No inline ASM, padding, byte edits, masked bytes or full cold replay.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "behavior": "Kanna CPU input generation and AI decision/state selection: cooldown maintenance, input and pulse resets, guard probability gates, opponent-distance and collision decisions, command recognition, ground/air movement and state transitions through the 0x00\u20130x20 state family.",
   "source_findings": "The 17,176-byte natural C++ member preserves 83 Secondary::RandomRange calls, two Secondary::CollisionSide calls, one fabs call, and 41 unique floating-point literal symbols. All 41 literal destinations were checked against their original target bytes. The 298 relocations comprise 212 DIR32 references and 86 REL32 calls across 44 unique symbols. The state-0x0f, 0x11 and 0x1f return edges were shaped to match the native epilogue paths.",
   "natural_cpp_without_asm_padding_or_byte_patches": true,
@@ -2717,16 +2717,16 @@
       "symbol": "?Slot05@Character19@@UAEXXZ",
       "target_address": "0x00678C30",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "41e9dcce96444a27c50ea600614348dd038b7a92a73374221c8097e41c8869dc",
-      "object_sha256": "314d3ec23d33e26436a91b7227742a7019e8d4e0ca24a238e4da221c73df90b4",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "eadca5ee9cbbfa13a01987e317cbde1826654c1b14c8f7886d71a246bd8fe64d",
       "source_sha256": "ad1858352234486a12e399cb93d5bf0c29fb63dda66a767fd4f9698c55c22533",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "67719139719eff631f507727d91d308e8d760f955719822297eb9ad87db1fa4b"
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "bd65692dbf332a778e2eab7c0bc5a95d684aa8ebe55a6f0bbbc88f887958de48",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "297704249bd828be9fd9b91cea79fd7abc0673792b907e538feb85470528eca4",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

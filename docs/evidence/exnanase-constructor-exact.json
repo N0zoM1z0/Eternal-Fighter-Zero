@@ -32,7 +32,7 @@
           "target": 7900632,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62528",
+          "symbol": "$SG62529",
           "evidence": "resources/EFZ.exe @ 0x006CFBE2: verified exact EXnanase NUL resource literal at 0x00788DD8",
           "addend": 0
         },
@@ -52,21 +52,21 @@
       "symbol": "??0Character12@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
       "target_address": "0x006CFBB0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
-      "object_sha256": "73e062a6fec397ae5ea7124bddcfe9c24fce1085476cf54adcd683d01a1b7696",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "89c4618540cba95a90998a4e3ba512292cd4ea7589d196a1fcbc46825b0aee47",
       "source_sha256": "191fe1c1477a112f9597faa78b3972dd6d9096d5581613c9c8e37fac84ff7c91",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "c04b3a7bc36d9635757c822869d04d218cacf2b9e9c7925e0d6f74c4f549f740",
+      "unit_sha256": "7879b42a9d723bae7ec8fee4a1194a105a0a17dbcd8f41e82f71d05b7427b75a",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "method": "Independent canonical EFZ.exe 452-byte complete constructor, reviewed original EXnanase string, character vtable, Secondary base constructor and CRT strcpy; original 0x3460 byte and 0x3454 int retained. No broad cold replay."
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated."
 }

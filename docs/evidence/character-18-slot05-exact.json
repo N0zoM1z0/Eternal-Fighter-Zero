@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "complete native codegen; all owner bytes and every original-bound relocation compared without masks",
-  "method": "selected serial pinned VC7.1 native build; no shared-header changes or whole-cohort replay",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "boundary_review": {
     "address": "0x004D6F50",
     "exclusive_end": "0x004DB160",
@@ -3104,16 +3104,16 @@
       "symbol": "?Slot05@Character18@@UAEXXZ",
       "target_address": "0x004D6F50",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "ff1bc192f858b3d6a4022643e4f80e29b1e3681af257736817cdcafc191d06f0",
-      "object_sha256": "9dbdf7f3fa11a249a5886783dbef4840699aa4729dc2d6e6f7dfaa9fcdb1ea77",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "cef8512b1063dc1a9dff9f00402ddeae677da2d8e0a93cfaef009371b69692ed",
       "source_sha256": "5a6291d78e94b088c0b7ef0384369ab5f9516bfdac32f5fb7c61d19b47409060",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f1ef1754dffe59a68845da84721e5c6494a1e16f951dac5ce402bab792a19ad7",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "f980e7a64aac47441fc7ddfbc87b79a8e21c4a85ef5ad99488cb69e524128159",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

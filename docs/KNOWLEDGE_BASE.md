@@ -10637,3 +10637,33 @@ rising-edge test, despite the provisional decompiler boolean suggesting
 release state. Facing-dependent directions, state-96 command 53 and the
 remaining movement/button priorities remain distinct. No shared-header edits,
 other owner replay or completed draft remains for this unit.
+
+### Ikumi alternate-effect shared declaration integration
+
+The original normal-effect owner at 006B06F0 calls the separate complete
+owner at 006B7900 when the signed alternateMode byte equals 1. The genuine
+nonvirtual `Character14::UpdateAlternateEffects()` declaration is now in
+src/CharacterViews.h. Object layout and the existing vtable are unchanged.
+This shared-header edit required the actual consumer scope: 298 accepted
+owners in 171 source files, plus three unfinished state candidates. All 298
+accepted owners were compiled serially with pinned VC7.1 and compared in
+full against EFZ.exe: 1,916,112 contribution bytes, zero differences. Their
+public certificates and exact ledger rows now contain those actual reports.
+Three older single-report certificates were normalized to the existing
+reports-array format while replacing them with their fresh comparisons.
+
+Adding this declaration advances generated $L/$SG symbol numbers by one.
+Only those aliases changed in 56 consumer recipes; native destinations,
+local offsets, complete extents and compiler profiles did not change. Every
+relocation passed the full comparison. All 25 generated string sections were
+also checked in full against the independently bound native destinations,
+including terminating zero bytes. This was the shared header's actual
+consumer scope, not an unrelated whole-repository cold cohort.
+
+Character10::Slot06, Character19::Slot06 and Character17::Slot06 were each
+compiled before and after the declaration. Their complete COFF contribution
+bytes remained identical at 63,551 / 59,145 / 57,459 bytes, with the same
+1,433 / 1,205 / 1,333 relocation locations, types and destinations. Only
+compiler-generated symbol aliases advanced. Their existing codegen gaps
+remain open; none gained Exact credit. The isolated Nagamori helper header
+was not changed and remains required by its two accepted consumers.

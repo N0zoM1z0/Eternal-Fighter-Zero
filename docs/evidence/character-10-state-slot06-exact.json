@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Complete original-bound Nayuki Character10::Slot06 native code and adjacent local switch tables from canonical EFZ.exe vtable 0x00788288",
-  "method": "Selected one-unit native replay using pinned VC7.1 /Od /G6 /MT /Gy /W3 compiles natural C++ src/Character10State.cpp and restores all 1433 independently reviewed COFF relocations (951 IEEE-754 globals, 342 external REL32 calls, 140 function-local DIR32 symbols). Strict comparison covers all 62693 code bytes, all 138 local four-byte switch destinations (552 bytes), and all 306 selector bytes, without masks or skipped regions. The full 0x2B4 stack, case-order, common return and 137 original live selectors have been checked. No all-unit cold replay; codegen Exact does not establish whole-product linkage or runtime equivalence.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -33,7 +33,7 @@
           "target": 4591453,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64368",
+          "symbol": "$L64369",
           "evidence": "EFZ.exe local DIR32 at 0x004518F2: original target 0x00460F5D matches compiled local offset 0xF70D in complete Slot06 code or switch data",
           "local_target_offset": 63245,
           "addend": 0
@@ -43,7 +43,7 @@
           "target": 4590901,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64560",
+          "symbol": "$L64561",
           "evidence": "EFZ.exe local DIR32 at 0x004518F9: original target 0x00460D35 matches compiled local offset 0xF4E5 in complete Slot06 code or switch data",
           "local_target_offset": 62693,
           "addend": 0
@@ -11672,7 +11672,7 @@
           "target": 4528494,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62493",
+          "symbol": "$L62494",
           "evidence": "EFZ.exe local DIR32 at 0x00460D35: original target 0x0045196E matches compiled local offset 0x11E in complete Slot06 code or switch data",
           "local_target_offset": 286,
           "addend": 0
@@ -11682,7 +11682,7 @@
           "target": 4528632,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62497",
+          "symbol": "$L62498",
           "evidence": "EFZ.exe local DIR32 at 0x00460D39: original target 0x004519F8 matches compiled local offset 0x1A8 in complete Slot06 code or switch data",
           "local_target_offset": 424,
           "addend": 0
@@ -11692,7 +11692,7 @@
           "target": 4528770,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62501",
+          "symbol": "$L62502",
           "evidence": "EFZ.exe local DIR32 at 0x00460D3D: original target 0x00451A82 matches compiled local offset 0x232 in complete Slot06 code or switch data",
           "local_target_offset": 562,
           "addend": 0
@@ -11702,7 +11702,7 @@
           "target": 4528891,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62504",
+          "symbol": "$L62505",
           "evidence": "EFZ.exe local DIR32 at 0x00460D41: original target 0x00451AFB matches compiled local offset 0x2AB in complete Slot06 code or switch data",
           "local_target_offset": 683,
           "addend": 0
@@ -11712,7 +11712,7 @@
           "target": 4529232,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62513",
+          "symbol": "$L62514",
           "evidence": "EFZ.exe local DIR32 at 0x00460D45: original target 0x00451C50 matches compiled local offset 0x400 in complete Slot06 code or switch data",
           "local_target_offset": 1024,
           "addend": 0
@@ -11722,7 +11722,7 @@
           "target": 4529585,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62522",
+          "symbol": "$L62523",
           "evidence": "EFZ.exe local DIR32 at 0x00460D49: original target 0x00451DB1 matches compiled local offset 0x561 in complete Slot06 code or switch data",
           "local_target_offset": 1377,
           "addend": 0
@@ -11732,7 +11732,7 @@
           "target": 4529901,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62529",
+          "symbol": "$L62530",
           "evidence": "EFZ.exe local DIR32 at 0x00460D4D: original target 0x00451EED matches compiled local offset 0x69D in complete Slot06 code or switch data",
           "local_target_offset": 1693,
           "addend": 0
@@ -11742,7 +11742,7 @@
           "target": 4530032,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62532",
+          "symbol": "$L62533",
           "evidence": "EFZ.exe local DIR32 at 0x00460D51: original target 0x00451F70 matches compiled local offset 0x720 in complete Slot06 code or switch data",
           "local_target_offset": 1824,
           "addend": 0
@@ -11752,7 +11752,7 @@
           "target": 4530163,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62535",
+          "symbol": "$L62536",
           "evidence": "EFZ.exe local DIR32 at 0x00460D55: original target 0x00451FF3 matches compiled local offset 0x7A3 in complete Slot06 code or switch data",
           "local_target_offset": 1955,
           "addend": 0
@@ -11762,7 +11762,7 @@
           "target": 4530336,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62539",
+          "symbol": "$L62540",
           "evidence": "EFZ.exe local DIR32 at 0x00460D59: original target 0x004520A0 matches compiled local offset 0x850 in complete Slot06 code or switch data",
           "local_target_offset": 2128,
           "addend": 0
@@ -11772,7 +11772,7 @@
           "target": 4530491,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62543",
+          "symbol": "$L62544",
           "evidence": "EFZ.exe local DIR32 at 0x00460D5D: original target 0x0045213B matches compiled local offset 0x8EB in complete Slot06 code or switch data",
           "local_target_offset": 2283,
           "addend": 0
@@ -11782,7 +11782,7 @@
           "target": 4530789,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62550",
+          "symbol": "$L62551",
           "evidence": "EFZ.exe local DIR32 at 0x00460D61: original target 0x00452265 matches compiled local offset 0xA15 in complete Slot06 code or switch data",
           "local_target_offset": 2581,
           "addend": 0
@@ -11792,7 +11792,7 @@
           "target": 4531087,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62557",
+          "symbol": "$L62558",
           "evidence": "EFZ.exe local DIR32 at 0x00460D65: original target 0x0045238F matches compiled local offset 0xB3F in complete Slot06 code or switch data",
           "local_target_offset": 2879,
           "addend": 0
@@ -11802,7 +11802,7 @@
           "target": 4531373,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62564",
+          "symbol": "$L62565",
           "evidence": "EFZ.exe local DIR32 at 0x00460D69: original target 0x004524AD matches compiled local offset 0xC5D in complete Slot06 code or switch data",
           "local_target_offset": 3165,
           "addend": 0
@@ -11812,7 +11812,7 @@
           "target": 4531677,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62571",
+          "symbol": "$L62572",
           "evidence": "EFZ.exe local DIR32 at 0x00460D6D: original target 0x004525DD matches compiled local offset 0xD8D in complete Slot06 code or switch data",
           "local_target_offset": 3469,
           "addend": 0
@@ -11822,7 +11822,7 @@
           "target": 4532164,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62584",
+          "symbol": "$L62585",
           "evidence": "EFZ.exe local DIR32 at 0x00460D71: original target 0x004527C4 matches compiled local offset 0xF74 in complete Slot06 code or switch data",
           "local_target_offset": 3956,
           "addend": 0
@@ -11832,7 +11832,7 @@
           "target": 4532651,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62597",
+          "symbol": "$L62598",
           "evidence": "EFZ.exe local DIR32 at 0x00460D75: original target 0x004529AB matches compiled local offset 0x115B in complete Slot06 code or switch data",
           "local_target_offset": 4443,
           "addend": 0
@@ -11842,7 +11842,7 @@
           "target": 4533138,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62610",
+          "symbol": "$L62611",
           "evidence": "EFZ.exe local DIR32 at 0x00460D79: original target 0x00452B92 matches compiled local offset 0x1342 in complete Slot06 code or switch data",
           "local_target_offset": 4930,
           "addend": 0
@@ -11852,7 +11852,7 @@
           "target": 4533625,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62623",
+          "symbol": "$L62624",
           "evidence": "EFZ.exe local DIR32 at 0x00460D7D: original target 0x00452D79 matches compiled local offset 0x1529 in complete Slot06 code or switch data",
           "local_target_offset": 5417,
           "addend": 0
@@ -11862,7 +11862,7 @@
           "target": 4534112,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62636",
+          "symbol": "$L62637",
           "evidence": "EFZ.exe local DIR32 at 0x00460D81: original target 0x00452F60 matches compiled local offset 0x1710 in complete Slot06 code or switch data",
           "local_target_offset": 5904,
           "addend": 0
@@ -11872,7 +11872,7 @@
           "target": 4534599,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62649",
+          "symbol": "$L62650",
           "evidence": "EFZ.exe local DIR32 at 0x00460D85: original target 0x00453147 matches compiled local offset 0x18F7 in complete Slot06 code or switch data",
           "local_target_offset": 6391,
           "addend": 0
@@ -11882,7 +11882,7 @@
           "target": 4535062,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62661",
+          "symbol": "$L62662",
           "evidence": "EFZ.exe local DIR32 at 0x00460D89: original target 0x00453316 matches compiled local offset 0x1AC6 in complete Slot06 code or switch data",
           "local_target_offset": 6854,
           "addend": 0
@@ -11892,7 +11892,7 @@
           "target": 4535525,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62673",
+          "symbol": "$L62674",
           "evidence": "EFZ.exe local DIR32 at 0x00460D8D: original target 0x004534E5 matches compiled local offset 0x1C95 in complete Slot06 code or switch data",
           "local_target_offset": 7317,
           "addend": 0
@@ -11902,7 +11902,7 @@
           "target": 4535988,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62685",
+          "symbol": "$L62686",
           "evidence": "EFZ.exe local DIR32 at 0x00460D91: original target 0x004536B4 matches compiled local offset 0x1E64 in complete Slot06 code or switch data",
           "local_target_offset": 7780,
           "addend": 0
@@ -11912,7 +11912,7 @@
           "target": 4536499,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62700",
+          "symbol": "$L62701",
           "evidence": "EFZ.exe local DIR32 at 0x00460D95: original target 0x004538B3 matches compiled local offset 0x2063 in complete Slot06 code or switch data",
           "local_target_offset": 8291,
           "addend": 0
@@ -11922,7 +11922,7 @@
           "target": 4537010,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62715",
+          "symbol": "$L62716",
           "evidence": "EFZ.exe local DIR32 at 0x00460D99: original target 0x00453AB2 matches compiled local offset 0x2262 in complete Slot06 code or switch data",
           "local_target_offset": 8802,
           "addend": 0
@@ -11932,7 +11932,7 @@
           "target": 4537521,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62730",
+          "symbol": "$L62731",
           "evidence": "EFZ.exe local DIR32 at 0x00460D9D: original target 0x00453CB1 matches compiled local offset 0x2461 in complete Slot06 code or switch data",
           "local_target_offset": 9313,
           "addend": 0
@@ -11942,7 +11942,7 @@
           "target": 4537960,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62742",
+          "symbol": "$L62743",
           "evidence": "EFZ.exe local DIR32 at 0x00460DA1: original target 0x00453E68 matches compiled local offset 0x2618 in complete Slot06 code or switch data",
           "local_target_offset": 9752,
           "addend": 0
@@ -11952,7 +11952,7 @@
           "target": 4538387,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62754",
+          "symbol": "$L62755",
           "evidence": "EFZ.exe local DIR32 at 0x00460DA5: original target 0x00454013 matches compiled local offset 0x27C3 in complete Slot06 code or switch data",
           "local_target_offset": 10179,
           "addend": 0
@@ -11962,7 +11962,7 @@
           "target": 4538948,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62770",
+          "symbol": "$L62771",
           "evidence": "EFZ.exe local DIR32 at 0x00460DA9: original target 0x00454244 matches compiled local offset 0x29F4 in complete Slot06 code or switch data",
           "local_target_offset": 10740,
           "addend": 0
@@ -11972,7 +11972,7 @@
           "target": 4539509,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62786",
+          "symbol": "$L62787",
           "evidence": "EFZ.exe local DIR32 at 0x00460DAD: original target 0x00454475 matches compiled local offset 0x2C25 in complete Slot06 code or switch data",
           "local_target_offset": 11301,
           "addend": 0
@@ -11982,7 +11982,7 @@
           "target": 4539998,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62799",
+          "symbol": "$L62800",
           "evidence": "EFZ.exe local DIR32 at 0x00460DB1: original target 0x0045465E matches compiled local offset 0x2E0E in complete Slot06 code or switch data",
           "local_target_offset": 11790,
           "addend": 0
@@ -11992,7 +11992,7 @@
           "target": 4540475,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62812",
+          "symbol": "$L62813",
           "evidence": "EFZ.exe local DIR32 at 0x00460DB5: original target 0x0045483B matches compiled local offset 0x2FEB in complete Slot06 code or switch data",
           "local_target_offset": 12267,
           "addend": 0
@@ -12002,7 +12002,7 @@
           "target": 4540791,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62822",
+          "symbol": "$L62823",
           "evidence": "EFZ.exe local DIR32 at 0x00460DB9: original target 0x00454977 matches compiled local offset 0x3127 in complete Slot06 code or switch data",
           "local_target_offset": 12583,
           "addend": 0
@@ -12012,7 +12012,7 @@
           "target": 4541068,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62831",
+          "symbol": "$L62832",
           "evidence": "EFZ.exe local DIR32 at 0x00460DBD: original target 0x00454A8C matches compiled local offset 0x323C in complete Slot06 code or switch data",
           "local_target_offset": 12860,
           "addend": 0
@@ -12022,7 +12022,7 @@
           "target": 4541548,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62845",
+          "symbol": "$L62846",
           "evidence": "EFZ.exe local DIR32 at 0x00460DC1: original target 0x00454C6C matches compiled local offset 0x341C in complete Slot06 code or switch data",
           "local_target_offset": 13340,
           "addend": 0
@@ -12032,7 +12032,7 @@
           "target": 4541975,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62857",
+          "symbol": "$L62858",
           "evidence": "EFZ.exe local DIR32 at 0x00460DC5: original target 0x00454E17 matches compiled local offset 0x35C7 in complete Slot06 code or switch data",
           "local_target_offset": 13767,
           "addend": 0
@@ -12042,7 +12042,7 @@
           "target": 4542306,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62866",
+          "symbol": "$L62867",
           "evidence": "EFZ.exe local DIR32 at 0x00460DC9: original target 0x00454F62 matches compiled local offset 0x3712 in complete Slot06 code or switch data",
           "local_target_offset": 14098,
           "addend": 0
@@ -12052,7 +12052,7 @@
           "target": 4542637,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62875",
+          "symbol": "$L62876",
           "evidence": "EFZ.exe local DIR32 at 0x00460DCD: original target 0x004550AD matches compiled local offset 0x385D in complete Slot06 code or switch data",
           "local_target_offset": 14429,
           "addend": 0
@@ -12062,7 +12062,7 @@
           "target": 4542944,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62883",
+          "symbol": "$L62884",
           "evidence": "EFZ.exe local DIR32 at 0x00460DD1: original target 0x004551E0 matches compiled local offset 0x3990 in complete Slot06 code or switch data",
           "local_target_offset": 14736,
           "addend": 0
@@ -12072,7 +12072,7 @@
           "target": 4543443,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62896",
+          "symbol": "$L62897",
           "evidence": "EFZ.exe local DIR32 at 0x00460DD5: original target 0x004553D3 matches compiled local offset 0x3B83 in complete Slot06 code or switch data",
           "local_target_offset": 15235,
           "addend": 0
@@ -12082,7 +12082,7 @@
           "target": 4543942,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62909",
+          "symbol": "$L62910",
           "evidence": "EFZ.exe local DIR32 at 0x00460DD9: original target 0x004555C6 matches compiled local offset 0x3D76 in complete Slot06 code or switch data",
           "local_target_offset": 15734,
           "addend": 0
@@ -12092,7 +12092,7 @@
           "target": 4544417,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62921",
+          "symbol": "$L62922",
           "evidence": "EFZ.exe local DIR32 at 0x00460DDD: original target 0x004557A1 matches compiled local offset 0x3F51 in complete Slot06 code or switch data",
           "local_target_offset": 16209,
           "addend": 0
@@ -12102,7 +12102,7 @@
           "target": 4544902,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62936",
+          "symbol": "$L62937",
           "evidence": "EFZ.exe local DIR32 at 0x00460DE1: original target 0x00455986 matches compiled local offset 0x4136 in complete Slot06 code or switch data",
           "local_target_offset": 16694,
           "addend": 0
@@ -12112,7 +12112,7 @@
           "target": 4545448,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62950",
+          "symbol": "$L62951",
           "evidence": "EFZ.exe local DIR32 at 0x00460DE5: original target 0x00455BA8 matches compiled local offset 0x4358 in complete Slot06 code or switch data",
           "local_target_offset": 17240,
           "addend": 0
@@ -12122,7 +12122,7 @@
           "target": 4546029,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62967",
+          "symbol": "$L62968",
           "evidence": "EFZ.exe local DIR32 at 0x00460DE9: original target 0x00455DED matches compiled local offset 0x459D in complete Slot06 code or switch data",
           "local_target_offset": 17821,
           "addend": 0
@@ -12132,7 +12132,7 @@
           "target": 4546610,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62984",
+          "symbol": "$L62985",
           "evidence": "EFZ.exe local DIR32 at 0x00460DED: original target 0x00456032 matches compiled local offset 0x47E2 in complete Slot06 code or switch data",
           "local_target_offset": 18402,
           "addend": 0
@@ -12142,7 +12142,7 @@
           "target": 4547077,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62999",
+          "symbol": "$L63000",
           "evidence": "EFZ.exe local DIR32 at 0x00460DF1: original target 0x00456205 matches compiled local offset 0x49B5 in complete Slot06 code or switch data",
           "local_target_offset": 18869,
           "addend": 0
@@ -12152,7 +12152,7 @@
           "target": 4547559,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63015",
+          "symbol": "$L63016",
           "evidence": "EFZ.exe local DIR32 at 0x00460DF5: original target 0x004563E7 matches compiled local offset 0x4B97 in complete Slot06 code or switch data",
           "local_target_offset": 19351,
           "addend": 0
@@ -12162,7 +12162,7 @@
           "target": 4547738,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63019",
+          "symbol": "$L63020",
           "evidence": "EFZ.exe local DIR32 at 0x00460DF9: original target 0x0045649A matches compiled local offset 0x4C4A in complete Slot06 code or switch data",
           "local_target_offset": 19530,
           "addend": 0
@@ -12172,7 +12172,7 @@
           "target": 4547943,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63025",
+          "symbol": "$L63026",
           "evidence": "EFZ.exe local DIR32 at 0x00460DFD: original target 0x00456567 matches compiled local offset 0x4D17 in complete Slot06 code or switch data",
           "local_target_offset": 19735,
           "addend": 0
@@ -12182,7 +12182,7 @@
           "target": 4548191,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63033",
+          "symbol": "$L63034",
           "evidence": "EFZ.exe local DIR32 at 0x00460E01: original target 0x0045665F matches compiled local offset 0x4E0F in complete Slot06 code or switch data",
           "local_target_offset": 19983,
           "addend": 0
@@ -12192,7 +12192,7 @@
           "target": 4548439,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63041",
+          "symbol": "$L63042",
           "evidence": "EFZ.exe local DIR32 at 0x00460E05: original target 0x00456757 matches compiled local offset 0x4F07 in complete Slot06 code or switch data",
           "local_target_offset": 20231,
           "addend": 0
@@ -12202,7 +12202,7 @@
           "target": 4548604,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63046",
+          "symbol": "$L63047",
           "evidence": "EFZ.exe local DIR32 at 0x00460E09: original target 0x004567FC matches compiled local offset 0x4FAC in complete Slot06 code or switch data",
           "local_target_offset": 20396,
           "addend": 0
@@ -12212,7 +12212,7 @@
           "target": 4548727,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63049",
+          "symbol": "$L63050",
           "evidence": "EFZ.exe local DIR32 at 0x00460E0D: original target 0x00456877 matches compiled local offset 0x5027 in complete Slot06 code or switch data",
           "local_target_offset": 20519,
           "addend": 0
@@ -12222,7 +12222,7 @@
           "target": 4549097,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63060",
+          "symbol": "$L63061",
           "evidence": "EFZ.exe local DIR32 at 0x00460E11: original target 0x004569E9 matches compiled local offset 0x5199 in complete Slot06 code or switch data",
           "local_target_offset": 20889,
           "addend": 0
@@ -12232,7 +12232,7 @@
           "target": 4549467,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63071",
+          "symbol": "$L63072",
           "evidence": "EFZ.exe local DIR32 at 0x00460E15: original target 0x00456B5B matches compiled local offset 0x530B in complete Slot06 code or switch data",
           "local_target_offset": 21259,
           "addend": 0
@@ -12242,7 +12242,7 @@
           "target": 4549837,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63082",
+          "symbol": "$L63083",
           "evidence": "EFZ.exe local DIR32 at 0x00460E19: original target 0x00456CCD matches compiled local offset 0x547D in complete Slot06 code or switch data",
           "local_target_offset": 21629,
           "addend": 0
@@ -12252,7 +12252,7 @@
           "target": 4550183,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63092",
+          "symbol": "$L63093",
           "evidence": "EFZ.exe local DIR32 at 0x00460E1D: original target 0x00456E27 matches compiled local offset 0x55D7 in complete Slot06 code or switch data",
           "local_target_offset": 21975,
           "addend": 0
@@ -12262,7 +12262,7 @@
           "target": 4550529,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63102",
+          "symbol": "$L63103",
           "evidence": "EFZ.exe local DIR32 at 0x00460E21: original target 0x00456F81 matches compiled local offset 0x5731 in complete Slot06 code or switch data",
           "local_target_offset": 22321,
           "addend": 0
@@ -12272,7 +12272,7 @@
           "target": 4550875,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63112",
+          "symbol": "$L63113",
           "evidence": "EFZ.exe local DIR32 at 0x00460E25: original target 0x004570DB matches compiled local offset 0x588B in complete Slot06 code or switch data",
           "local_target_offset": 22667,
           "addend": 0
@@ -12282,7 +12282,7 @@
           "target": 4551147,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63118",
+          "symbol": "$L63119",
           "evidence": "EFZ.exe local DIR32 at 0x00460E29: original target 0x004571EB matches compiled local offset 0x599B in complete Slot06 code or switch data",
           "local_target_offset": 22939,
           "addend": 0
@@ -12292,7 +12292,7 @@
           "target": 4551479,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63128",
+          "symbol": "$L63129",
           "evidence": "EFZ.exe local DIR32 at 0x00460E2D: original target 0x00457337 matches compiled local offset 0x5AE7 in complete Slot06 code or switch data",
           "local_target_offset": 23271,
           "addend": 0
@@ -12302,7 +12302,7 @@
           "target": 4551811,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63138",
+          "symbol": "$L63139",
           "evidence": "EFZ.exe local DIR32 at 0x00460E31: original target 0x00457483 matches compiled local offset 0x5C33 in complete Slot06 code or switch data",
           "local_target_offset": 23603,
           "addend": 0
@@ -12312,7 +12312,7 @@
           "target": 4552087,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63146",
+          "symbol": "$L63147",
           "evidence": "EFZ.exe local DIR32 at 0x00460E35: original target 0x00457597 matches compiled local offset 0x5D47 in complete Slot06 code or switch data",
           "local_target_offset": 23879,
           "addend": 0
@@ -12322,7 +12322,7 @@
           "target": 4552578,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63160",
+          "symbol": "$L63161",
           "evidence": "EFZ.exe local DIR32 at 0x00460E39: original target 0x00457782 matches compiled local offset 0x5F32 in complete Slot06 code or switch data",
           "local_target_offset": 24370,
           "addend": 0
@@ -12332,7 +12332,7 @@
           "target": 4552925,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63169",
+          "symbol": "$L63170",
           "evidence": "EFZ.exe local DIR32 at 0x00460E3D: original target 0x004578DD matches compiled local offset 0x608D in complete Slot06 code or switch data",
           "local_target_offset": 24717,
           "addend": 0
@@ -12342,7 +12342,7 @@
           "target": 4553307,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63180",
+          "symbol": "$L63181",
           "evidence": "EFZ.exe local DIR32 at 0x00460E41: original target 0x00457A5B matches compiled local offset 0x620B in complete Slot06 code or switch data",
           "local_target_offset": 25099,
           "addend": 0
@@ -12352,7 +12352,7 @@
           "target": 4553765,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63196",
+          "symbol": "$L63197",
           "evidence": "EFZ.exe local DIR32 at 0x00460E45: original target 0x00457C25 matches compiled local offset 0x63D5 in complete Slot06 code or switch data",
           "local_target_offset": 25557,
           "addend": 0
@@ -12362,7 +12362,7 @@
           "target": 4554226,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63212",
+          "symbol": "$L63213",
           "evidence": "EFZ.exe local DIR32 at 0x00460E49: original target 0x00457DF2 matches compiled local offset 0x65A2 in complete Slot06 code or switch data",
           "local_target_offset": 26018,
           "addend": 0
@@ -12372,7 +12372,7 @@
           "target": 4554700,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63227",
+          "symbol": "$L63228",
           "evidence": "EFZ.exe local DIR32 at 0x00460E4D: original target 0x00457FCC matches compiled local offset 0x677C in complete Slot06 code or switch data",
           "local_target_offset": 26492,
           "addend": 0
@@ -12382,7 +12382,7 @@
           "target": 4555020,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63236",
+          "symbol": "$L63237",
           "evidence": "EFZ.exe local DIR32 at 0x00460E51: original target 0x0045810C matches compiled local offset 0x68BC in complete Slot06 code or switch data",
           "local_target_offset": 26812,
           "addend": 0
@@ -12392,7 +12392,7 @@
           "target": 4555340,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63245",
+          "symbol": "$L63246",
           "evidence": "EFZ.exe local DIR32 at 0x00460E55: original target 0x0045824C matches compiled local offset 0x69FC in complete Slot06 code or switch data",
           "local_target_offset": 27132,
           "addend": 0
@@ -12402,7 +12402,7 @@
           "target": 4555797,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63257",
+          "symbol": "$L63258",
           "evidence": "EFZ.exe local DIR32 at 0x00460E59: original target 0x00458415 matches compiled local offset 0x6BC5 in complete Slot06 code or switch data",
           "local_target_offset": 27589,
           "addend": 0
@@ -12412,7 +12412,7 @@
           "target": 4556389,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63276",
+          "symbol": "$L63277",
           "evidence": "EFZ.exe local DIR32 at 0x00460E5D: original target 0x00458665 matches compiled local offset 0x6E15 in complete Slot06 code or switch data",
           "local_target_offset": 28181,
           "addend": 0
@@ -12422,7 +12422,7 @@
           "target": 4556679,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63285",
+          "symbol": "$L63286",
           "evidence": "EFZ.exe local DIR32 at 0x00460E61: original target 0x00458787 matches compiled local offset 0x6F37 in complete Slot06 code or switch data",
           "local_target_offset": 28471,
           "addend": 0
@@ -12432,7 +12432,7 @@
           "target": 4556977,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63295",
+          "symbol": "$L63296",
           "evidence": "EFZ.exe local DIR32 at 0x00460E65: original target 0x004588B1 matches compiled local offset 0x7061 in complete Slot06 code or switch data",
           "local_target_offset": 28769,
           "addend": 0
@@ -12442,7 +12442,7 @@
           "target": 4557347,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63304",
+          "symbol": "$L63305",
           "evidence": "EFZ.exe local DIR32 at 0x00460E69: original target 0x00458A23 matches compiled local offset 0x71D3 in complete Slot06 code or switch data",
           "local_target_offset": 29139,
           "addend": 0
@@ -12452,7 +12452,7 @@
           "target": 4557814,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63320",
+          "symbol": "$L63321",
           "evidence": "EFZ.exe local DIR32 at 0x00460E6D: original target 0x00458BF6 matches compiled local offset 0x73A6 in complete Slot06 code or switch data",
           "local_target_offset": 29606,
           "addend": 0
@@ -12462,7 +12462,7 @@
           "target": 4558389,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63339",
+          "symbol": "$L63340",
           "evidence": "EFZ.exe local DIR32 at 0x00460E71: original target 0x00458E35 matches compiled local offset 0x75E5 in complete Slot06 code or switch data",
           "local_target_offset": 30181,
           "addend": 0
@@ -12472,7 +12472,7 @@
           "target": 4559212,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63367",
+          "symbol": "$L63368",
           "evidence": "EFZ.exe local DIR32 at 0x00460E75: original target 0x0045916C matches compiled local offset 0x791C in complete Slot06 code or switch data",
           "local_target_offset": 31004,
           "addend": 0
@@ -12482,7 +12482,7 @@
           "target": 4559937,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63389",
+          "symbol": "$L63390",
           "evidence": "EFZ.exe local DIR32 at 0x00460E79: original target 0x00459441 matches compiled local offset 0x7BF1 in complete Slot06 code or switch data",
           "local_target_offset": 31729,
           "addend": 0
@@ -12492,7 +12492,7 @@
           "target": 4560486,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63408",
+          "symbol": "$L63409",
           "evidence": "EFZ.exe local DIR32 at 0x00460E7D: original target 0x00459666 matches compiled local offset 0x7E16 in complete Slot06 code or switch data",
           "local_target_offset": 32278,
           "addend": 0
@@ -12502,7 +12502,7 @@
           "target": 4561153,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63434",
+          "symbol": "$L63435",
           "evidence": "EFZ.exe local DIR32 at 0x00460E81: original target 0x00459901 matches compiled local offset 0x80B1 in complete Slot06 code or switch data",
           "local_target_offset": 32945,
           "addend": 0
@@ -12512,7 +12512,7 @@
           "target": 4561705,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63452",
+          "symbol": "$L63453",
           "evidence": "EFZ.exe local DIR32 at 0x00460E85: original target 0x00459B29 matches compiled local offset 0x82D9 in complete Slot06 code or switch data",
           "local_target_offset": 33497,
           "addend": 0
@@ -12522,7 +12522,7 @@
           "target": 4562175,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63464",
+          "symbol": "$L63465",
           "evidence": "EFZ.exe local DIR32 at 0x00460E89: original target 0x00459CFF matches compiled local offset 0x84AF in complete Slot06 code or switch data",
           "local_target_offset": 33967,
           "addend": 0
@@ -12532,7 +12532,7 @@
           "target": 4562660,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63477",
+          "symbol": "$L63478",
           "evidence": "EFZ.exe local DIR32 at 0x00460E8D: original target 0x00459EE4 matches compiled local offset 0x8694 in complete Slot06 code or switch data",
           "local_target_offset": 34452,
           "addend": 0
@@ -12542,7 +12542,7 @@
           "target": 4563184,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63490",
+          "symbol": "$L63491",
           "evidence": "EFZ.exe local DIR32 at 0x00460E91: original target 0x0045A0F0 matches compiled local offset 0x88A0 in complete Slot06 code or switch data",
           "local_target_offset": 34976,
           "addend": 0
@@ -12552,7 +12552,7 @@
           "target": 4563557,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63498",
+          "symbol": "$L63499",
           "evidence": "EFZ.exe local DIR32 at 0x00460E95: original target 0x0045A265 matches compiled local offset 0x8A15 in complete Slot06 code or switch data",
           "local_target_offset": 35349,
           "addend": 0
@@ -12562,7 +12562,7 @@
           "target": 4563944,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63509",
+          "symbol": "$L63510",
           "evidence": "EFZ.exe local DIR32 at 0x00460E99: original target 0x0045A3E8 matches compiled local offset 0x8B98 in complete Slot06 code or switch data",
           "local_target_offset": 35736,
           "addend": 0
@@ -12572,7 +12572,7 @@
           "target": 4564527,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63522",
+          "symbol": "$L63523",
           "evidence": "EFZ.exe local DIR32 at 0x00460E9D: original target 0x0045A62F matches compiled local offset 0x8DDF in complete Slot06 code or switch data",
           "local_target_offset": 36319,
           "addend": 0
@@ -12582,7 +12582,7 @@
           "target": 4564816,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63529",
+          "symbol": "$L63530",
           "evidence": "EFZ.exe local DIR32 at 0x00460EA1: original target 0x0045A750 matches compiled local offset 0x8F00 in complete Slot06 code or switch data",
           "local_target_offset": 36608,
           "addend": 0
@@ -12592,7 +12592,7 @@
           "target": 4565082,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63535",
+          "symbol": "$L63536",
           "evidence": "EFZ.exe local DIR32 at 0x00460EA5: original target 0x0045A85A matches compiled local offset 0x900A in complete Slot06 code or switch data",
           "local_target_offset": 36874,
           "addend": 0
@@ -12602,7 +12602,7 @@
           "target": 4565640,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63550",
+          "symbol": "$L63551",
           "evidence": "EFZ.exe local DIR32 at 0x00460EA9: original target 0x0045AA88 matches compiled local offset 0x9238 in complete Slot06 code or switch data",
           "local_target_offset": 37432,
           "addend": 0
@@ -12612,7 +12612,7 @@
           "target": 4566100,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63563",
+          "symbol": "$L63564",
           "evidence": "EFZ.exe local DIR32 at 0x00460EAD: original target 0x0045AC54 matches compiled local offset 0x9404 in complete Slot06 code or switch data",
           "local_target_offset": 37892,
           "addend": 0
@@ -12622,7 +12622,7 @@
           "target": 4566555,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63575",
+          "symbol": "$L63576",
           "evidence": "EFZ.exe local DIR32 at 0x00460EB1: original target 0x0045AE1B matches compiled local offset 0x95CB in complete Slot06 code or switch data",
           "local_target_offset": 38347,
           "addend": 0
@@ -12632,7 +12632,7 @@
           "target": 4567024,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63588",
+          "symbol": "$L63589",
           "evidence": "EFZ.exe local DIR32 at 0x00460EB5: original target 0x0045AFF0 matches compiled local offset 0x97A0 in complete Slot06 code or switch data",
           "local_target_offset": 38816,
           "addend": 0
@@ -12642,7 +12642,7 @@
           "target": 4567531,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63601",
+          "symbol": "$L63602",
           "evidence": "EFZ.exe local DIR32 at 0x00460EB9: original target 0x0045B1EB matches compiled local offset 0x999B in complete Slot06 code or switch data",
           "local_target_offset": 39323,
           "addend": 0
@@ -12652,7 +12652,7 @@
           "target": 4568029,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63615",
+          "symbol": "$L63616",
           "evidence": "EFZ.exe local DIR32 at 0x00460EBD: original target 0x0045B3DD matches compiled local offset 0x9B8D in complete Slot06 code or switch data",
           "local_target_offset": 39821,
           "addend": 0
@@ -12662,7 +12662,7 @@
           "target": 4569044,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63650",
+          "symbol": "$L63651",
           "evidence": "EFZ.exe local DIR32 at 0x00460EC1: original target 0x0045B7D4 matches compiled local offset 0x9F84 in complete Slot06 code or switch data",
           "local_target_offset": 40836,
           "addend": 0
@@ -12672,7 +12672,7 @@
           "target": 4569392,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63662",
+          "symbol": "$L63663",
           "evidence": "EFZ.exe local DIR32 at 0x00460EC5: original target 0x0045B930 matches compiled local offset 0xA0E0 in complete Slot06 code or switch data",
           "local_target_offset": 41184,
           "addend": 0
@@ -12682,7 +12682,7 @@
           "target": 4569740,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63674",
+          "symbol": "$L63675",
           "evidence": "EFZ.exe local DIR32 at 0x00460EC9: original target 0x0045BA8C matches compiled local offset 0xA23C in complete Slot06 code or switch data",
           "local_target_offset": 41532,
           "addend": 0
@@ -12692,7 +12692,7 @@
           "target": 4570270,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63693",
+          "symbol": "$L63694",
           "evidence": "EFZ.exe local DIR32 at 0x00460ECD: original target 0x0045BC9E matches compiled local offset 0xA44E in complete Slot06 code or switch data",
           "local_target_offset": 42062,
           "addend": 0
@@ -12702,7 +12702,7 @@
           "target": 4570647,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63702",
+          "symbol": "$L63703",
           "evidence": "EFZ.exe local DIR32 at 0x00460ED1: original target 0x0045BE17 matches compiled local offset 0xA5C7 in complete Slot06 code or switch data",
           "local_target_offset": 42439,
           "addend": 0
@@ -12712,7 +12712,7 @@
           "target": 4570996,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63713",
+          "symbol": "$L63714",
           "evidence": "EFZ.exe local DIR32 at 0x00460ED5: original target 0x0045BF74 matches compiled local offset 0xA724 in complete Slot06 code or switch data",
           "local_target_offset": 42788,
           "addend": 0
@@ -12722,7 +12722,7 @@
           "target": 4571477,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63725",
+          "symbol": "$L63726",
           "evidence": "EFZ.exe local DIR32 at 0x00460ED9: original target 0x0045C155 matches compiled local offset 0xA905 in complete Slot06 code or switch data",
           "local_target_offset": 43269,
           "addend": 0
@@ -12732,7 +12732,7 @@
           "target": 4571615,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63728",
+          "symbol": "$L63729",
           "evidence": "EFZ.exe local DIR32 at 0x00460EDD: original target 0x0045C1DF matches compiled local offset 0xA98F in complete Slot06 code or switch data",
           "local_target_offset": 43407,
           "addend": 0
@@ -12742,7 +12742,7 @@
           "target": 4571899,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63735",
+          "symbol": "$L63736",
           "evidence": "EFZ.exe local DIR32 at 0x00460EE1: original target 0x0045C2FB matches compiled local offset 0xAAAB in complete Slot06 code or switch data",
           "local_target_offset": 43691,
           "addend": 0
@@ -12752,7 +12752,7 @@
           "target": 4572153,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63742",
+          "symbol": "$L63743",
           "evidence": "EFZ.exe local DIR32 at 0x00460EE5: original target 0x0045C3F9 matches compiled local offset 0xABA9 in complete Slot06 code or switch data",
           "local_target_offset": 43945,
           "addend": 0
@@ -12762,7 +12762,7 @@
           "target": 4572865,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63760",
+          "symbol": "$L63761",
           "evidence": "EFZ.exe local DIR32 at 0x00460EE9: original target 0x0045C6C1 matches compiled local offset 0xAE71 in complete Slot06 code or switch data",
           "local_target_offset": 44657,
           "addend": 0
@@ -12772,7 +12772,7 @@
           "target": 4573452,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63776",
+          "symbol": "$L63777",
           "evidence": "EFZ.exe local DIR32 at 0x00460EED: original target 0x0045C90C matches compiled local offset 0xB0BC in complete Slot06 code or switch data",
           "local_target_offset": 45244,
           "addend": 0
@@ -12782,7 +12782,7 @@
           "target": 4574341,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63803",
+          "symbol": "$L63804",
           "evidence": "EFZ.exe local DIR32 at 0x00460EF1: original target 0x0045CC85 matches compiled local offset 0xB435 in complete Slot06 code or switch data",
           "local_target_offset": 46133,
           "addend": 0
@@ -12792,7 +12792,7 @@
           "target": 4574970,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63819",
+          "symbol": "$L63820",
           "evidence": "EFZ.exe local DIR32 at 0x00460EF5: original target 0x0045CEFA matches compiled local offset 0xB6AA in complete Slot06 code or switch data",
           "local_target_offset": 46762,
           "addend": 0
@@ -12802,7 +12802,7 @@
           "target": 4575691,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63837",
+          "symbol": "$L63838",
           "evidence": "EFZ.exe local DIR32 at 0x00460EF9: original target 0x0045D1CB matches compiled local offset 0xB97B in complete Slot06 code or switch data",
           "local_target_offset": 47483,
           "addend": 0
@@ -12812,7 +12812,7 @@
           "target": 4576388,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63854",
+          "symbol": "$L63855",
           "evidence": "EFZ.exe local DIR32 at 0x00460EFD: original target 0x0045D484 matches compiled local offset 0xBC34 in complete Slot06 code or switch data",
           "local_target_offset": 48180,
           "addend": 0
@@ -12822,7 +12822,7 @@
           "target": 4577191,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63877",
+          "symbol": "$L63878",
           "evidence": "EFZ.exe local DIR32 at 0x00460F01: original target 0x0045D7A7 matches compiled local offset 0xBF57 in complete Slot06 code or switch data",
           "local_target_offset": 48983,
           "addend": 0
@@ -12832,7 +12832,7 @@
           "target": 4577835,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63896",
+          "symbol": "$L63897",
           "evidence": "EFZ.exe local DIR32 at 0x00460F05: original target 0x0045DA2B matches compiled local offset 0xC1DB in complete Slot06 code or switch data",
           "local_target_offset": 49627,
           "addend": 0
@@ -12842,7 +12842,7 @@
           "target": 4578767,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63922",
+          "symbol": "$L63923",
           "evidence": "EFZ.exe local DIR32 at 0x00460F09: original target 0x0045DDCF matches compiled local offset 0xC57F in complete Slot06 code or switch data",
           "local_target_offset": 50559,
           "addend": 0
@@ -12852,7 +12852,7 @@
           "target": 4579285,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63936",
+          "symbol": "$L63937",
           "evidence": "EFZ.exe local DIR32 at 0x00460F0D: original target 0x0045DFD5 matches compiled local offset 0xC785 in complete Slot06 code or switch data",
           "local_target_offset": 51077,
           "addend": 0
@@ -12862,7 +12862,7 @@
           "target": 4579753,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63951",
+          "symbol": "$L63952",
           "evidence": "EFZ.exe local DIR32 at 0x00460F11: original target 0x0045E1A9 matches compiled local offset 0xC959 in complete Slot06 code or switch data",
           "local_target_offset": 51545,
           "addend": 0
@@ -12872,7 +12872,7 @@
           "target": 4579975,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63957",
+          "symbol": "$L63958",
           "evidence": "EFZ.exe local DIR32 at 0x00460F15: original target 0x0045E287 matches compiled local offset 0xCA37 in complete Slot06 code or switch data",
           "local_target_offset": 51767,
           "addend": 0
@@ -12882,7 +12882,7 @@
           "target": 4580642,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63976",
+          "symbol": "$L63977",
           "evidence": "EFZ.exe local DIR32 at 0x00460F19: original target 0x0045E522 matches compiled local offset 0xCCD2 in complete Slot06 code or switch data",
           "local_target_offset": 52434,
           "addend": 0
@@ -12892,7 +12892,7 @@
           "target": 4581309,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63995",
+          "symbol": "$L63996",
           "evidence": "EFZ.exe local DIR32 at 0x00460F1D: original target 0x0045E7BD matches compiled local offset 0xCF6D in complete Slot06 code or switch data",
           "local_target_offset": 53101,
           "addend": 0
@@ -12902,7 +12902,7 @@
           "target": 4581717,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64011",
+          "symbol": "$L64012",
           "evidence": "EFZ.exe local DIR32 at 0x00460F21: original target 0x0045E955 matches compiled local offset 0xD105 in complete Slot06 code or switch data",
           "local_target_offset": 53509,
           "addend": 0
@@ -12912,7 +12912,7 @@
           "target": 4582235,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64025",
+          "symbol": "$L64026",
           "evidence": "EFZ.exe local DIR32 at 0x00460F25: original target 0x0045EB5B matches compiled local offset 0xD30B in complete Slot06 code or switch data",
           "local_target_offset": 54027,
           "addend": 0
@@ -12922,7 +12922,7 @@
           "target": 4582749,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64041",
+          "symbol": "$L64042",
           "evidence": "EFZ.exe local DIR32 at 0x00460F29: original target 0x0045ED5D matches compiled local offset 0xD50D in complete Slot06 code or switch data",
           "local_target_offset": 54541,
           "addend": 0
@@ -12932,7 +12932,7 @@
           "target": 4583416,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64060",
+          "symbol": "$L64061",
           "evidence": "EFZ.exe local DIR32 at 0x00460F2D: original target 0x0045EFF8 matches compiled local offset 0xD7A8 in complete Slot06 code or switch data",
           "local_target_offset": 55208,
           "addend": 0
@@ -12942,7 +12942,7 @@
           "target": 4584681,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64100",
+          "symbol": "$L64101",
           "evidence": "EFZ.exe local DIR32 at 0x00460F31: original target 0x0045F4E9 matches compiled local offset 0xDC99 in complete Slot06 code or switch data",
           "local_target_offset": 56473,
           "addend": 0
@@ -12952,7 +12952,7 @@
           "target": 4585029,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64112",
+          "symbol": "$L64113",
           "evidence": "EFZ.exe local DIR32 at 0x00460F35: original target 0x0045F645 matches compiled local offset 0xDDF5 in complete Slot06 code or switch data",
           "local_target_offset": 56821,
           "addend": 0
@@ -12962,7 +12962,7 @@
           "target": 4585181,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64116",
+          "symbol": "$L64117",
           "evidence": "EFZ.exe local DIR32 at 0x00460F39: original target 0x0045F6DD matches compiled local offset 0xDE8D in complete Slot06 code or switch data",
           "local_target_offset": 56973,
           "addend": 0
@@ -12972,7 +12972,7 @@
           "target": 4584083,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64079",
+          "symbol": "$L64080",
           "evidence": "EFZ.exe local DIR32 at 0x00460F3D: original target 0x0045F293 matches compiled local offset 0xDA43 in complete Slot06 code or switch data",
           "local_target_offset": 55875,
           "addend": 0
@@ -12982,7 +12982,7 @@
           "target": 4585519,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64128",
+          "symbol": "$L64129",
           "evidence": "EFZ.exe local DIR32 at 0x00460F41: original target 0x0045F82F matches compiled local offset 0xDFDF in complete Slot06 code or switch data",
           "local_target_offset": 57311,
           "addend": 0
@@ -12992,7 +12992,7 @@
           "target": 4586116,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64149",
+          "symbol": "$L64150",
           "evidence": "EFZ.exe local DIR32 at 0x00460F45: original target 0x0045FA84 matches compiled local offset 0xE234 in complete Slot06 code or switch data",
           "local_target_offset": 57908,
           "addend": 0
@@ -13002,7 +13002,7 @@
           "target": 4586724,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64169",
+          "symbol": "$L64170",
           "evidence": "EFZ.exe local DIR32 at 0x00460F49: original target 0x0045FCE4 matches compiled local offset 0xE494 in complete Slot06 code or switch data",
           "local_target_offset": 58516,
           "addend": 0
@@ -13012,7 +13012,7 @@
           "target": 4587621,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64203",
+          "symbol": "$L64204",
           "evidence": "EFZ.exe local DIR32 at 0x00460F4D: original target 0x00460065 matches compiled local offset 0xE815 in complete Slot06 code or switch data",
           "local_target_offset": 59413,
           "addend": 0
@@ -13022,7 +13022,7 @@
           "target": 4588518,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64237",
+          "symbol": "$L64238",
           "evidence": "EFZ.exe local DIR32 at 0x00460F51: original target 0x004603E6 matches compiled local offset 0xEB96 in complete Slot06 code or switch data",
           "local_target_offset": 60310,
           "addend": 0
@@ -13032,7 +13032,7 @@
           "target": 4589450,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64272",
+          "symbol": "$L64273",
           "evidence": "EFZ.exe local DIR32 at 0x00460F55: original target 0x0046078A matches compiled local offset 0xEF3A in complete Slot06 code or switch data",
           "local_target_offset": 61242,
           "addend": 0
@@ -13042,7 +13042,7 @@
           "target": 4528381,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62490",
+          "symbol": "$L62491",
           "evidence": "EFZ.exe local DIR32 at 0x00460F59: original target 0x004518FD matches compiled local offset 0xAD in complete Slot06 code or switch data",
           "local_target_offset": 173,
           "addend": 0
@@ -13070,18 +13070,18 @@
       "symbol": "?Slot06@Character10@@UAEXXZ",
       "target_address": "0x00451850",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
-      "object_sha256": "ebc52bcc6800262b29814eece5decaf58ac90ee92e4a914e2f136657ef8d113b",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "de15b2fd5192208c3c4576be0125fdbfd1aba9926c2d67d8885d2241bba2a602",
       "source_sha256": "eca12f10198f7bcd724be2306c86241d3c64e43cf21cead27fbe210702cc68bf",
       "dependencies": {
-        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3",
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "5c6a198468b85b897308c65fe79c484eb9c3ee8702fcfaaa7f7c5424ea63f7f6",
+      "unit_sha256": "33c5932639638cc1403f6d604779bf711ffe22a19afd4d374419c66685ec4f4d",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

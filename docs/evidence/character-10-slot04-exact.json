@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Complete Nayuki Character10 Slot04 original vtable-anchored 10605-byte native code owner, all 86 original COFF relocations and exact byte acceptance under pinned VC7.1; not whole-game runtime/linkage",
-  "method": "Nayuki Character10 vtable slot04 at 0x00788280 selects original function at 0x00461460, complete [0x00461460,0x00463DCD) 10605 x86 instruction bytes / 2690 original x86 instructions, followed by 3 CC alignment bytes. Natural C++ source src/Character10Action.cpp reconstructs the full original prioritized action/command handler: 0x34 cancellation; meter commands 0x61, 0x66/65/64 and 0x70/6F/6E; 0x48/47/46, 0x1E/1F/20, 0x16/15/14, unique 0x0D, 0x0C/0B/0A; Nayuki-specific air dash count limit using field3148 and all four primary button groups. The 0x1E sequence 268 frame limit depends on (field3148>6)*10, with native EBX register allocation and original push/pop; 0x108 and 0x109 exceptions and whole-family state gating are preserved. The A3\u2192E6/E7/E8 attacks and CA\u2192D6 response match canonical exits, with naturally formed 5-byte near JMPs, and the 0xC9 permission and D2 special attack retain original order. Final 4th button produces 0x103 and inputY==1 override 0x118. Original double literals use +-80.0 spacing rather than sibling +-70.0. The original full 0x14 frame and shared return are naturally compiled under VC7.1 /Od /G6 /MT /Gy /W3, producing 10605/10605 strict exact bytes with all 86 COFF relocations to original float payloads or reviewed Secondary::ClearBufferedButtons and FaceOpponent callees, across 11 distinct symbols. Single-owner native strict compare and selected cold replay return Exact, zero differences, SHA equal; no inline asm, byte masks, injected padding, full-game replay or runtime equivalence claim.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -791,16 +791,16 @@
       "symbol": "?Slot04@Character10@@UAEXXZ",
       "target_address": "0x00461460",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "4d71078164fa37dbe561ec1322bf05640cae166d62177e9389978af24bbabd38",
-      "object_sha256": "fac04be91e80dca3b7f9ffb8fd76a4635ebed5198983db72bc28a202860e8bb5",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "1cad5e5089b55fb50ef675059f13b1f613f36eedecf9003d58130606bb2bab63",
       "source_sha256": "9caea829b1552eb256d7fe24372129bcb8e88103a0fa5f691f62e52ebed32e12",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "6cd77dcfd176465468b9d6aadc9f493d0b19811d3dd4f5d69e1348922ab4b228",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "6db94acf55f651cc9a6a564bc755d6df40c456cf9b12b7a06f4a3e45bc6608ff",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

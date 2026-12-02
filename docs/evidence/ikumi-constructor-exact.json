@@ -95,7 +95,7 @@
           "target": 7900504,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62536",
+          "symbol": "$SG62537",
           "evidence": "resources/EFZ.exe @ 0x006A5AB0: exact original ikumi NUL resource literal",
           "addend": 0
         },
@@ -115,21 +115,21 @@
       "symbol": "??0Character14@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
       "target_address": "0x006A59C0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
-      "object_sha256": "c7ce2b719a4a6649c04774816e85587d569fdfd751a3ee63335f8a380fd0a75d",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "af4bbbc8d13aceca87f814ad96f81b6864f949293a0ce308b7a10bbf05f2345c",
       "source_sha256": "41689f45dc96be0ea5cfb1935a4f5e303af9a355b14ba98e56bb0e691a973d13",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "251ed3c065665b48a3c1e2d07b61acad9f1f5dab0c6cc33e708f2e164ccabe8a",
+      "unit_sha256": "ee165636cd22ce368f1530b0a48b34aa70fcae63db3c0eb4f4b7fc173bb48282",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "method": "Complete 647-byte Ikumi source owns two new[505] PatternSequence and SecondarySequence allocations with real vector-constructor relocations plus original SetAlternateMode thiscall; all 11 relocation destinations checked directly against EFZ.exe, no machine-code padding."
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated."
 }

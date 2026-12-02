@@ -3043,3 +3043,23 @@ owners at 006B06F0/006B7900 have existing field views and reviewed complete
 boundaries; inspect their actual shared declarations and call relationship
 before reconstructing them. Do not revive the parked state compiler controls
 without new evidence that predicts a different result.
+
+### Ikumi alternate-effect declaration integrated into the shared view
+
+The real nonvirtual Character14::UpdateAlternateEffects declaration now
+matches the original Slot07 call at 006B0710 to 006B7900. All 298 accepted
+actual consumers of src/CharacterViews.h were replayed serially: 1,916,112
+complete bytes, zero differences. Their public reports/ledger rows were
+refreshed from those comparisons. All 25 generated string sections match
+their complete original contents. VC7.1 generated label numbers advance by
+one; 56 recipes were updated only for those aliases, with no native address,
+offset, extent or profile changes. The three unfinished state candidates
+were compiled before/after and retain identical payloads and relocation
+locations; their existing gaps remain open.
+
+The two Ikumi effect owners at 006B06F0 / 006B7900 still need their final
+source-specific canonical acceptance. Candidate full comparisons are Exact,
+but this checkpoint adds no authored/Exact credit. Use the shared declaration
+for final src/Character14EffectUpdate.cpp and Character14AlternateEffects.cpp;
+remove the temporary Ikumi isolated view after both owners are accepted.
+Keep the unrelated accepted Nagamori helper view. Continue directly on main.

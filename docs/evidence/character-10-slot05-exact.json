@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Full natural VC7.1 codegen of original Nayuki Character10::Slot05 vtable owner, all 13259 x86 bytes and 232 original-bound COFF relocation sites; not whole-game runtime/linkage.",
-  "method": "Original Character10 vtable slot05 at 0x00788284 directly selects 0x004654A0. Canonical complete code owner [0x004654A0,0x0046886B) contains 13259 original code bytes / 3391 i386 instructions and is followed by five CC alignment bytes. Full natural C++ at src/Character10Cpu.cpp reconstructs Nayuki-specific A8/A9 graded commands, AA air combos, CPU states 4..10, FA/FC timed reaction, 0x10C four-button chain, C8/C9/CA/CB/CC/CD/CE/CF/D0/D1 randomized collision-response trees, and generic CPU ground/air and movement policy with original shared return. Differences from Sayuri were reviewed against original x87 opcodes, original branch destinations, 39 unique symbol bindings and full IEEE-754 constants; examples include 35/50 near-range windows, 530-priority action timer with 150/300/20 weighted offsets and constant-first expression to recover original LEA register ordering, grounded rather than aerial final proximity permission, 3.0f/4.0f exact float literals, and 90-frame final movement timer with 40% random branch. Pinned native VC7.1 /Od /G6 /MT /Gy /W3 produces original full 0xC0 frame, 13259/13259 original bytes and exactly 232/232 original-bound COFF relocations across 39 symbols (RandomRange, CRT fabs, CollisionSide, float references). Complete strict compare and selected unit cold replay return Exact, zero differences, SHA-256 equal. No inline assembler, machine byte masks, hand-shaped padding or all-unit cold replay; whole-game runtime/linkage remains a separate task.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -2105,16 +2105,16 @@
       "symbol": "?Slot05@Character10@@UAEXXZ",
       "target_address": "0x004654A0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6f417b29925101ee7f9b83796ba46910df90b717e67d177674dcb6ebcc2d3cb2",
-      "object_sha256": "fc345993823333ab8807c24ec6069472d7095b562166ca409e5b336fd2617623",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "ea49e907be0608c9726fbe244c048c95eb4f5570ce43728093565fad1fb91c44",
       "source_sha256": "0baea26dd39b40c39841b60bc9ed5ff75d180aa3f250dd118e4bea40991a4de2",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "826350ce4b926f5c5ddb1490d80244c4c8fd0a440b322b9613bd867eab794244",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "1eda4b3a4db736262192c02c9047b058a82b11c4ce5ffe05640080e5825048c7",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

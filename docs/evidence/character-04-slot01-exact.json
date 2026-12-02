@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Original Character04 virtual Slot01 at vtable 0x00788B80 selects complete native owner [0x00619D50,0x0061A618) of 2248 code bytes. Each of 16 original REL32 rectangle/draw call sites was independently bound to canonical EFZ.exe target.",
-  "method": "Natural authored C++ src/Character04Render.cpp with a locally scoped original-offset child field view, compiled by pinned VC7.1 /Od /G6 /MT /Gy /W3. Original-bound selected strict replay compares all 2248 complete native code bytes, 12 MakeSurfaceRect direct calls at 0x0040C590 and four Video::DrawSurface calls at 0x00409A90; zero differences. Four distinct original layers patterns41/42 full and patterns43/44 clipped by field3148/10000 or /1200, each with player-dependent destination placement. Critical original codegen requires field3148*frame.width, not the arithmetically equal frame.width*field3148, in the clipped layers; initial inverse order made shorter code. No all-unit cold replay and no assertion of the unaccepted Video callee runtime parity.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -161,16 +161,16 @@
       "symbol": "?Slot01@Character04@@UAEXXZ",
       "target_address": "0x00619D50",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "081516f81522c8efbf26b5d5972858d30e2d250d91ac634479a0144b0dc29915",
-      "object_sha256": "1a62b03728ea35fcd113cabd274bbbefaba6bfb8ab7261bbefd26bd63ef097ac",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "c540f379cac305fa0e17dd35295ee211897b9a005397f51d2046cde573cdfd3b",
       "source_sha256": "1db2c9ac13a956f93e38d04218c2c6c39ee03136496bd05b3e7d0885bfbaf623",
       "dependencies": {
-        "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "e7380d063bf4e91abacd3f37ba2a69fd8ae0673f337868c8e5fd5c6d4dc2f73f",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "96c16ecc45b1c847e8dd761003917d19e9cdc720a71705083e770fa3c6773910",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

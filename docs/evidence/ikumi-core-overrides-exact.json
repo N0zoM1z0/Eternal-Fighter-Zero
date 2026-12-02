@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "complete target-bound native VC7.1 codegen with all direct call relocations",
-  "method": "Two independent Ikumi virtual function extents: ResetPose resets four integer child-state fields before base call (71 bytes) and RemoveLocalEffect clears three 64-element child arrays at signed short index before base call (80 bytes). Both reviewed directly via original Ikumi vtable slot addresses, canonical target, one complete original-bound relocation per source function. No full cold replay.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -26,16 +26,16 @@
       "symbol": "?ResetPose@Character14@@UAEXXZ",
       "target_address": "0x006A6270",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a7b7f55af1618492e202d7f8b6b9b8eec94f47c3a9211aca6fea619e4d3260f",
-      "object_sha256": "9fa3654acfa07c8ecdb4b67960047af9b8a67e87ecd93a9045a1ddab0d2175a1",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "6d1dde9b659be72844e9f7b1823dede3984180450f7f2a252bdb6fc7736dec53",
       "source_sha256": "738814fc5cc3ef5081c247bd453b47f4b0da4ba9534da7a91250f32a7be4a265",
       "dependencies": {
-        "src/Engine.h": "bb3b070658a2465fe59b7fbd8b5af5b58fc8072ba87f34bcd719b545ad598f4d",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "198c1326ce35ee1244340e65bf17d57b7431ae6f4f7806e8d64c4f777b7b1b26",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "da1a7fdc447b8f89469a3aa3ad8a5b682314f1b624e88b6a4fd083844e666bde",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -64,16 +64,16 @@
       "symbol": "?RemoveLocalEffect@Character14@@UAEXF@Z",
       "target_address": "0x006A62C0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a7b7f55af1618492e202d7f8b6b9b8eec94f47c3a9211aca6fea619e4d3260f",
-      "object_sha256": "7f4b6cc9db96e6a179d7c207c6abc0205f4c4d30930406f16b1959ba2c376388",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "6b11bceafba92fc76f2dd10f7ff68779ad47f63499c3648339f031b34982f0e7",
       "source_sha256": "738814fc5cc3ef5081c247bd453b47f4b0da4ba9534da7a91250f32a7be4a265",
       "dependencies": {
-        "src/Engine.h": "bb3b070658a2465fe59b7fbd8b5af5b58fc8072ba87f34bcd719b545ad598f4d",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "198c1326ce35ee1244340e65bf17d57b7431ae6f4f7806e8d64c4f777b7b1b26",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "55382211cc5bba59aacad451395307300935d86ba1a246907835bf888e7376aa",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

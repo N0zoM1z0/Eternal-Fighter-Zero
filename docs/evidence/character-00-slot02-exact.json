@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Canonical Nanase Character00 vtable 0x00788334 slot2 at 0x0078833C selects complete 5,108-byte owner [0x0048E290,0x0048F684), ending at raw RET 0x0048F683 before twelve CC alignment bytes.",
-  "method": "Pinned VC7.1 /Od /G6 /MT /Gy /W3 compiles authored ordinary natural C++ from src/Character00Commands.cpp, preserving all 15 prioritized input-history scans. Strict selected-only original-bound replay matches all 5,108 native executable bytes with zero relocations and zero differences; no ASM, padding or all-unit cold replay.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -16,16 +16,16 @@
       "symbol": "?Slot02@Character00@@UAEXXZ",
       "target_address": "0x0048E290",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
-      "object_sha256": "4a438bcd56a8b0cb6f66ffda4d112d643e5ab5546d060322cf51803ba75f4729",
+      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
+      "object_sha256": "196b1d866af44ca94c822ae69b217adc46a0995dc67c7a6025878f248177d5bd",
       "source_sha256": "b368043283e9433aa1a8c47d084d89aac53a312aa406742275124c6edd8aead5",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
+      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "5e76ea19a5ae029fa6f3d94475d9a59a852447b9904639764c7f557588d11723",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
