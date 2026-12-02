@@ -771,7 +771,7 @@ Evidence: `docs/evidence/character-01-lifecycle-exact.json`; no all-unit cold
 replay or ASM/PADDING. Larger Ayu owners remain open.
 
 Nanase CPU boss is now opened as actual ordinary C++ workbench code:
-`workbench/nanase-cpu/Character00Cpu-natural.cpp`, target `0x0048F690`
+`the former Nanase CPU workbench (now src/Character00Cpu.cpp)`, target `0x0048F690`
 (**14,102 bytes**, original slot5). The native-only bank0 `0xFB` aerial
 intercept and `0xA8` startup pressure branches have been reconstructed with
 original float thresholds and command/button choices. A further native-driven
@@ -780,11 +780,11 @@ C++ revision now restores all six `0xA8/0xA9` close-range follow-up tests,
 Crucially `inputX/inputY` (`0x188/0x189`) were separated from true
 `buttonPulse[]` (`0x18A..0x18D`), fixing semantic byte-field confusion.
 Focused verifier:
-`scripts/repo-python workbench/nanase-cpu/verify_cpu_progress.py --rebuild`.
+`scripts/repo-python scripts/replay-exact-units.py --unit character-00-slot05`.
 Its 15,173-byte candidate is **not Exact** (+1,071 bytes, 0xE0 vs 0xEC
 frame, 298 COFF relocations not yet bound); the additional length reflects
 native-specific branches, not padding. Keep outside the exact ledgers.
-See `docs/evidence/nanase-slot05-cpu-natural-progress.json`.
+See `the historical Nanase CPU progress receipt (superseded by docs/evidence/character-00-slot05-exact.json)`.
 
 Nanase's complete **11,424-byte** action-selection Boss
 `Character00::Slot04` at `0x0048ACA0` is now **strict natural-C++ Exact**.
@@ -2266,7 +2266,7 @@ into the later common block remain open. The full candidate is
 15,662 versus 14,102 native bytes, frame 0xE4 versus 0xEC; register
 and stack displacements remain outside the normalized shape proof.
 Keep this workbench outside Exact ledgers. Rebuild only via
-scripts/repo-python workbench/nanase-cpu/verify_cpu_progress.py --rebuild.
+scripts/repo-python scripts/replay-exact-units.py --unit character-00-slot05.
 
 ### Nanase Slot05 native early decision cluster
 
@@ -2278,3 +2278,15 @@ reproduces its extent, normalized shapes and widths, all 38 ordered RNG
 bounds and 79 actual initialized COFF/PE float operands in interleaved
 order, and 250 local/return edges. Five outgoing edges remain unverified.
 Whole candidate 15,662 bytes, frame 0xE4 vs native 0xEC. No Exact claim.
+
+### Nanase Slot05 complete exact recovery
+
+The natural CPU decision owner is now accepted as character-00-slot05
+in src/Character00Cpu.cpp, 14,102/14,102 bytes and 276/276 relocations
+after a fresh selected cold replay. Original frame 0xEC and all 3,675
+instruction encodings are reproduced. The restored C9..D1/E7 reactions,
+bank-dependent ground/air choices and movement tail removed the
+borrowed sibling logic. A final four-byte x87 predicate correction
+closed the complete extent; no assembly, padding or byte patches.
+The previous 5,736-byte cluster proof is superseded by
+docs/evidence/character-00-slot05-exact.json.

@@ -8319,7 +8319,7 @@ state/action/effects owners remain separately open.
 
 The still-open `Character00::Slot05` 14,102-byte original CPU boss has a
 separately compiled ordinary-C++ prototype at
-`workbench/nanase-cpu/Character00Cpu-natural.cpp`. Native Ghidra review
+`the former Nanase CPU workbench (now src/Character00Cpu.cpp)`. Native Ghidra review
 now covers the `0xFB` air-intercept, the six `0xA8/0xA9` close command
 possibilities (bank-0 and bank-1), native 160/220 forward-distance mid/far
 fallbacks, the `0xA8` startup charge and counter-response pulses, and
@@ -8332,7 +8332,7 @@ with natural stack frame 0xE0 versus original 0xEC and 298 COFF sites.
 character-relative CPU template and needs native branch and relocation
 reconstruction. Selected focused original proof checks 13 native numeric
 literal values and the original slot5 vtable; see
-`docs/evidence/nanase-slot05-cpu-natural-progress.json`. No all-unit
+`the historical Nanase CPU progress receipt (superseded by docs/evidence/character-00-slot05-exact.json)`. No all-unit
 cold replay or ASM/PADDING.
 
 <a id="nanase-action-exact"></a>
@@ -8382,7 +8382,7 @@ Slot05/Slot06/Slot07 have reached whole-owner Exact. No full cold replay,
 
 The **14,102-byte** Nanase `Character00::Slot05` CPU state selector at
 `0x0048F690` (vtable slot5 `0x00788348`) has a compilable pure C++
-workbench prototype at `workbench/nanase-cpu/Character00Cpu-natural.cpp`.
+workbench prototype at `the former Nanase CPU workbench (now src/Character00Cpu.cpp)`.
 It starts from the structurally related Mayu CPU owner but reconstructs
 real Nanase-only behavior: the bank0 `0xFB` interception guard (positive
 opponent X velocity, special `-280/-220/-20/-100` height windows, random
@@ -8395,8 +8395,8 @@ The pinned VC7.1 `/Od /G6 /MT /Gy /W3` prototype compiles to 14,922 bytes,
 **820 bytes longer** than native, with a **0xD4** frame versus native **0xEC**
 and 293 COFF relocations. The code is not byte Exact and still has unresolved
 Mayu-derived decisions in later CPU branches. The diagnostic evidence is
-`docs/evidence/nanase-slot05-cpu-natural-progress.json`, produced only by
-`workbench/nanase-cpu/verify_cpu_progress.py --rebuild`. This candidate is
+`the historical Nanase CPU progress receipt (superseded by docs/evidence/character-00-slot05-exact.json)`, produced only by
+`scripts/replay-exact-units.py --unit character-00-slot05`. This candidate is
 not registered in the formal exact ledgers, never uses ASM or padding,
 and is not evidence of complete Nanase CPU parity. Further natural C++
 source reconstruction is required.
@@ -8994,3 +8994,22 @@ SceneBattle.h passed selected cold replay after the declaration
 change; only three ResetReplay string symbol names changed, with
 unchanged original addresses and independently checked NUL strings.
 See docs/evidence/scene-battle-destructor-exact.json.
+
+### Nanase exact CPU decision owner
+
+Character00::Slot05 at 0048F690 is selected by vtable entry 00788348;
+the terminal RET at 00492DA5 is followed by ten CC alignment bytes.
+The 14,102-byte natural C++ owner in src/Character00Cpu.cpp cold
+replays exactly with 276 original-bound relocations: 85 RandomRange
+calls, two CollisionSide calls, one fabs call and 188 initialized
+floating operands. Replacing the borrowed decision tail with the
+original states C9..D1/E7, the bank-dependent attack ranges and the
+two positive movement-command exits restored the native 0xEC frame,
+EBP-0x14 receiver and full 3,675-instruction extent. The last four
+bytes differed only at 00492876..00492881: the opponent's Y coordinate
+must be the x87 left operand of the strict greater-than comparison
+against this character's Y. Reversing the source expression to
+opponent->positionY > positionY restores the FLD/FCOMP ordering and
+status branch. The original redundant/contradictory conditions are
+retained rather than optimized out. Complete certificate:
+docs/evidence/character-00-slot05-exact.json.

@@ -1,6 +1,5 @@
-// Nanase CPU input reconstruction workbench based on shared engine decision tree.
-// Candidate is NOT exact; character-specific choices need original-native review.
-#include "../../src/CharacterViews.h"
+// Nanase CPU input and command decisions, including the two pattern banks.
+#include "CharacterViews.h"
 #include <math.h>
 
 // Nanase's 0x344C bank flag is not part of Secondary's common layout.
@@ -398,563 +397,420 @@ void Character00::Slot05()
                 }
             }
             if (field0008 == 0xc9) {
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (field3110 < 400)) && (attackCollisionResult == 3)) {
-                    recognizedCommand = 0x14;
+                if ((*opponentSlot)->positionY < 0.0 && field3110 < 200 &&
+                    attackCollisionResult == 3) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x14;
                     return;
                 }
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (400 < field3110)) &&
-                    ((field3110 < 500 && (meter >= 1000)))) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x78;
-                    return;
-                }
-                if (((((*opponentSlot)->positionY < 0.0) &&
-                    (400 < field3110)) && (field3110 < 700)) && (distance.forward < 90.0)
-                    ) {
-                    inputY = 0xff;
+                if ((*opponentSlot)->positionY < 0.0 && field3110 < 200 &&
+                    attackCollisionResult == 3) {
                     inputX = facing;
+                    inputY = -1;
                     return;
                 }
-                if (field3110 < 0x96) {
-                    buttonPulse[2] = 1;
+                if ((*opponentSlot)->positionY < 0.0 && field3110 > 320 &&
+                    field3110 < 600 && distance.forward < 100.0) {
+                    buttonPulse[1] = 1;
                     inputY = 1;
                     return;
                 }
-                if ((0x96 < field3110) && (field3110 < 400)) {
+                if (field3110 < 200 && attackCollisionResult == 3 &&
+                    (*opponentSlot)->positionY == 0.0 && distance.forward < 80.0) {
+                    recognizedCommand = 0x1e;
+                    return;
+                }
+                if (field3110 < 400 && attackCollisionResult == 3 &&
+                    (*opponentSlot)->positionY == 0.0 && distance.forward < 80.0) {
+                    recognizedCommand = 10;
+                    return;
+                }
+                if (field3110 < 350 && (*opponentSlot)->positionY == 0.0) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 10;
+                    return;
+                }
+                if (field3110 > 350 && field3110 < 550 && distance.forward < 90.0) {
                     buttonPulse[1] = 1;
                     inputY = 0;
                     return;
                 }
-                if ((400 < field3110) && (field3110 < 0x226)) {
+                if ((*opponentSlot)->positionY < 0.0 && field3110 > 550 && field3110 < 700) {
                     buttonPulse[2] = 1;
-                    inputY = 0;
+                    inputY = (unsigned short)RandomRange(0, 1) == 0;
                     return;
                 }
-                if ((0x226 < field3110) && (field3110 < 600)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x1e;
-                    return;
-                }
-                if (((600 < field3110) && (field3110 < 0x26c)) &&
-                    (distance.forward > 80.0)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x46;
-                    return;
-                }
-                if (0x398 < field3110) {
+                if (field3110 > 920) {
                     field3114 = 4;
-                    inputY = 0xff;
-                    inputX = (unsigned short)RandomRange(0, 2) + -1;
+                    inputY = -1;
+                    inputX = (unsigned short)RandomRange(0, 2) - 1;
                     return;
                 }
-                if (499 < field3110) {
+                if (field3110 > 700) {
                     field3114 = 1;
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        field3114 = 5;
-                    }
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
+                    if ((unsigned short)RandomRange(0, 1) == 0) {
                         field3114 = 6;
+                        if (distance.forward > 110.0) field3114 = 8;
+                        return;
                     }
-                    if ((unsigned short)RandomRange(0, 3) == 0) {
-                        field3114 = 8;
-                    }
-                    if (distance.forward < 45.0) {
-                        if ((unsigned short)RandomRange(0, 2) == 0) {
-                            field3114 = 10;
-                        }
-                    }
-                    return;
                 }
             }
             if (field0008 == 0xca) {
-                if (((((*opponentSlot)->positionY < 0.0) &&
-                    ((*opponentSlot)->positionY < -50.0)) &&
-                    ((distance.forward < 70.0 && ((field3110 < 200 && (attackCollisionResult == 3))))))
-                    && (meter == 3000)) {
-                    recognizedCommand = 0x7a;
+                if ((*opponentSlot)->positionY < 0.0 && field3110 < 300 &&
+                    attackCollisionResult == 3) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x14;
                     return;
                 }
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (199 < field3110)) && (field3110 < 400)) {
+                if (field3110 < 100) {
                     buttonPulse[2] = 1;
-                    inputY = 0;
+                    inputY = (unsigned short)RandomRange(0, 1) == 0;
                     return;
                 }
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (400 < field3110)) && (field3110 < 500)) {
-                    recognizedCommand = 0xb;
+                if (field3110 > 100 && field3110 < 400 && attackCollisionResult == 3) {
+                    recognizedCommand = 10;
                     return;
                 }
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (399 < field3110)) && ((field3110 < 500 && (attackCollisionResult == 3)))) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 100;
+                if (field3110 > 100 && field3110 < 300) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 10;
                     return;
                 }
-                if (((0 < field3110) && (field3110 < 400)) && (distance.forward < 90.0)) {
-                    buttonPulse[2] = 1;
-                    inputY = 0;
-                    if ((unsigned short)RandomRange(0, 10) < 7) {
-                        inputY = 1;
-                    }
+                if (field3110 > 950) {
+                    field3114 = 4;
+                    inputY = -1;
+                    inputX = (unsigned short)RandomRange(0, 2) - 1;
                     return;
                 }
-                if (((0x1e0 < field3110) && (field3110 < 0x226)) &&
-                    ((attackCollisionResult == 3 && (meter >= 1000)))) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0xaa;
-                    return;
-                }
-                if ((0x226 < field3110) && (field3110 < 600)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x1e;
-                    return;
-                }
-                if (((600 < field3110) && (field3110 < 0x26c)) &&
-                    (distance.forward > 80.0)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x46;
-                    return;
-                }
-                if (0x26c < field3110) {
+                if (field3110 > 700) {
                     field3114 = 1;
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        field3114 = 5;
-                    }
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
+                    if ((unsigned short)RandomRange(0, 1) == 0) {
                         field3114 = 6;
+                        if (distance.forward > 110.0) field3114 = 8;
+                        return;
                     }
-                    if ((unsigned short)RandomRange(0, 3) == 0) {
-                        field3114 = 8;
-                    }
-                    if (distance.forward < 45.0) {
-                        if ((unsigned short)RandomRange(0, 2) == 0) {
-                            field3114 = 10;
-                        }
-                    }
-                    return;
                 }
             }
             if (field0008 == 0xcb) {
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (field3110 < 200)) &&
-                    ((attackCollisionResult == 3 &&
-                    ((distance.vertical < 70.0 && (field0118 > 500.0))))))
-                {
-                    recognizedCommand = 0xc;
+                if (field3110 > 350 && field3110 < 400 && field0118 > 500.0) {
+                    recognizedCommand = 0x34;
                     return;
                 }
-                if ((((0 < field3110) && (field3110 < 100)) && (attackCollisionResult != 3)) &&
-                    (field0118 > 500.0)) {
-                    recognizedCommand = 10;
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        recognizedCommand = 0xb;
-                    }
-                    return;
-                }
-                if ((0xfa < field3110) && (field3110 < 0x226)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x1e;
-                    return;
-                }
-                if (((0x226 < field3110) && (field3110 < 600)) &&
-                    ((attackCollisionResult == 3 &&
-                    ((meter >= 1000 && (distance.forward < 90.0)))))) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0xaa;
-                    return;
-                }
-                if (((600 < field3110) && (field3110 < 0x2a8)) &&
-                    (distance.forward > 80.0)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x46;
-                    return;
-                }
-                if (799 < field3110) {
-                    field3114 = 1;
+                if (field3110 > 0 && field3110 < 400 && C00->field344c == 1) {
+                    recognizedCommand = 0x46;
                     return;
                 }
             }
             if (field0008 == 0xcc) {
-                if (((*opponentSlot)->positionY < 0.0) &&
-                    (field3110 < 0x96)) {
+                if ((*opponentSlot)->positionY < 0.0 && field3110 < 300) {
                     buttonPulse[1] = 1;
                     inputY = 1;
                     return;
                 }
-                if ((distance.forward < 40.0) && (field3110 < 400)) {
+                if (distance.forward < 40.0 && field3110 < 400) {
                     buttonPulse[0] = 1;
                     inputY = 1;
                     return;
                 }
-                if ((distance.forward < 50.0) && (field3110 < 400)) {
+                if (distance.forward < 50.0 && field3110 < 400) {
                     buttonPulse[0] = 1;
                     inputY = 0;
-                    if (attackCollisionResult == 2) {
-                        if ((unsigned short)RandomRange(0, 100) < 20) {
-                            buttonPulse[2] = 1;
-                            inputY = 1;
-                        }
+                    if (attackCollisionResult == 2 &&
+                        (unsigned short)RandomRange(0, 100) < 20) {
+                        buttonPulse[2] = 1;
+                        inputY = 1;
                     }
                     return;
                 }
-                if (((distance.forward < 100.0) && (0x96 < field3110)) && (field3110 < 600)
-                    ) {
+                if (distance.forward < 135.0 && field3110 < 600) {
                     buttonPulse[1] = 1;
                     inputY = 0;
                     return;
                 }
-                if (0x3b6 < field3110) {
+                if (field3110 > 950) {
                     field3114 = 4;
-                    inputY = 0xff;
-                    inputX = (unsigned short)RandomRange(0, 2) + -1;
+                    inputY = -1;
+                    inputX = (unsigned short)RandomRange(0, 2) - 1;
                     return;
                 }
-                if (500 < field3110) {
+                if (field3110 > 699) {
                     field3114 = 1;
-                    if ((unsigned short)RandomRange(0, 4) == 0) {
-                        field3114 = 5;
-                    }
-                    if ((unsigned short)RandomRange(0, 3) == 0) {
-                        field3114 = 6;
-                    }
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        field3114 = 8;
-                    }
-                    if (distance.forward < 45.0) {
-                        if ((unsigned short)RandomRange(0, 3) == 0) {
-                            field3114 = 10;
-                        }
-                    }
+                    if ((unsigned short)RandomRange(0, 1) == 0) field3114 = 5;
                     return;
                 }
             }
             if (field0008 == 0xcd) {
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (field3110 < 400)) && (attackCollisionResult == 3)) {
-                    recognizedCommand = 0x14;
+                if (field3110 < 400 && distance.forward < 80.0 && attackCollisionResult == 3) {
+                    recognizedCommand = 10;
                     return;
                 }
-                if ((((*opponentSlot)->positionY < 0.0) &&
-                    (400 < field3110)) && ((field3110 < 700 && (distance.forward < 90.0)))
-                    ) {
-                    inputY = 0xff;
-                    inputX = facing;
-                    return;
-                }
-                if (field3110 < 200) {
+                if (field3110 < 100 && (*opponentSlot)->positionY == 0.0) {
                     buttonPulse[2] = 1;
                     inputY = 1;
                     return;
                 }
-                if ((200 < field3110) && (field3110 < 0x15e)) {
-                    buttonPulse[1] = 1;
-                    inputY = 0;
-                    return;
-                }
-                if ((0x15e < field3110) && (field3110 < 0x226)) {
+                if (field3110 > 300 && field3110 < 600) {
                     buttonPulse[2] = 1;
-                    inputY = 0;
                     return;
                 }
-                if ((0x226 < field3110) && (field3110 < 600)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x1e;
-                    return;
-                }
-                if (((600 < field3110) && (field3110 < 0x26c)) &&
-                    (distance.forward > 80.0)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x46;
-                    return;
-                }
-                if (0x398 < field3110) {
+                if (field3110 > 900) {
                     field3114 = 4;
-                    inputY = 0xff;
-                    inputX = (unsigned short)RandomRange(0, 2) + -1;
+                    inputY = -1;
+                    inputX = (unsigned short)RandomRange(0, 2) - 1;
                     return;
                 }
-                if (0x28a < field3110) {
+                if (field3110 > 700) {
                     field3114 = 1;
-                    if ((unsigned short)RandomRange(0, 4) == 0) {
-                        field3114 = 5;
-                    }
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        field3114 = 6;
-                    }
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        field3114 = 8;
-                    }
-                    if (distance.forward < 45.0) {
-                        if ((unsigned short)RandomRange(0, 4) == 0) {
-                            field3114 = 10;
-                        }
-                    }
                     return;
                 }
             }
             if (field0008 == 0xce) {
-                if (((field3110 < 200) && (attackCollisionResult == 3)) &&
-                    (field0118 > 500.0)) {
-                    recognizedCommand = 0xc;
+                if (field3110 > 0 && field3110 < 400 && C00->field344c == 1) {
+                    recognizedCommand = 0x46;
                     return;
                 }
-                if (((0 < field3110) && (field3110 < 100)) &&
-                    ((attackCollisionResult != 3 && (field0118 > 500.0)))) {
-                    recognizedCommand = 10;
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        recognizedCommand = 0xb;
-                    }
+                if (field3110 > 0 && field3110 < 300) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 10;
                     return;
                 }
-                if ((0xfa < field3110) && (field3110 < 0x226)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x1e;
+                if (field3110 > 350 && field3110 < 400 && field0118 > 500.0) {
+                    recognizedCommand = 0x34;
                     return;
                 }
-                if ((((0x226 < field3110) && (field3110 < 600)) && (attackCollisionResult == 3))
-                    && ((meter >= 1000 && (distance.forward < 70.0)))) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x78;
+                if (field3110 > 400 && field3110 < 450 && attackCollisionResult == 3 &&
+                    meter >= 1000 && distance.forward < 90.0) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x6e;
                     return;
                 }
-                if (((600 < field3110) && (field3110 < 0x2a8)) &&
-                    (distance.forward > 80.0)) {
-                    recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x46;
-                    return;
-                }
-                if (799 < field3110) {
+                if (field3110 > 700) {
                     field3114 = 1;
                     return;
                 }
             }
             if (field0008 == 0xcf) {
-                if (((*opponentSlot)->positionY < 0.0) &&
-                    (field3110 < 300)) {
+                if ((*opponentSlot)->positionY < 0.0 && field3110 < 300) {
                     buttonPulse[1] = 1;
                     return;
                 }
-                if ((distance.forward < 60.0) && (field3110 < 400)) {
+                if (distance.forward < 60.0 && field3110 < 400) {
                     buttonPulse[0] = 1;
                     return;
                 }
-                if (((distance.forward < 125.0) && (399 < field3110)) && (field3110 < 700))
-                {
+                if (distance.forward < 125.0 && field3110 > 399 && field3110 < 700) {
                     buttonPulse[2] = 1;
                     inputY = 0;
                     return;
                 }
-                if (699 < field3110) {
+                if (field3110 > 699) {
                     field3114 = 1;
-                    if ((unsigned short)RandomRange(0, 4) == 0) {
-                        field3114 = 3;
-                    }
+                    if ((unsigned short)RandomRange(0, 4) == 0) field3114 = 3;
                     return;
                 }
             }
             if (field0008 == 0xd0) {
-                if (((0x14 < field3110) &&
-                    (field3110 < (int)((unsigned int)(attackCollisionResult != 3) * 0x32 + 0x32))) &&
-                    ((*opponentSlot)->positionY < 0.0)) {
-                    recognizedCommand = 0x1e;
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        recognizedCommand = 0x20;
-                    }
-                    return;
-                }
-                if ((0x3c < field3110) && (field3110 < 300)) {
+                if (field3110 > 80 && field3110 < 300) {
                     buttonPulse[2] = 1;
                     return;
                 }
-                if (0x3b6 < field3110) {
-                    inputX = (unsigned short)RandomRange(0, 2) + -1;
+                if (field3110 > 950) {
+                    inputX = (unsigned short)RandomRange(0, 2) - 1;
                     return;
                 }
-                if (0x289 < field3110) {
+                if (field3110 > 649) {
                     field3114 = 3;
                     return;
                 }
             }
             if (field0008 == 0xd1) {
-                if (((0x14 < field3110) &&
-                    (field3110 < (int)((unsigned int)(attackCollisionResult != 3) * 0x32 + 0x32))) &&
-                    ((*opponentSlot)->positionY < 0.0)) {
-                    recognizedCommand = 0x1e;
-                    if ((unsigned short)RandomRange(0, 2) == 0) {
-                        recognizedCommand = 0x20;
-                    }
+                if (field3110 > 950) {
+                    inputX = (unsigned short)RandomRange(0, 2) - 1;
                     return;
                 }
-                if (0x289 < field3110) {
+                if (field3110 > 649) {
                     field3114 = 3;
                     return;
                 }
             }
+            if (field0008 == 0xe7) {
+                if ((*opponentSlot)->positionY < 0.0 && field3110 < 300 &&
+                    attackCollisionResult == 3) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x14;
+                    return;
+                }
+                if (field3110 > 0 && field3110 < 400 && C00->field344c == 1) {
+                    recognizedCommand = 0x46;
+                    return;
+                }
+                if (field3110 > 0 && field3110 < 200) {
+                    recognizedCommand = 10;
+                    return;
+                }
+                if (field3110 > 350 && field3110 < 400 && field0118 > 500.0) {
+                    recognizedCommand = 0x34;
+                    return;
+                }
+                if (field3110 > 400 && field3110 < 700) {
+                    recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x1e;
+                    return;
+                }
+                if (field3110 > 649 && (unsigned short)RandomRange(0, 3) == 0) {
+                    field3114 = 6;
+                    if (distance.forward > 110.0) field3114 = 8;
+                }
+            }
         }
         if ((float)(unsigned short)RandomRange(0, 100) < 25.0f * field00a8) {
+            if (C00->field344c == 1) buttonPulse[3] = 1;
             field3110 = (unsigned short)RandomRange(0, 1000);
             if (positionY == 0.0) {
-                if (((*opponentSlot)->positionY == 0.0) &&
-                    ((*opponentSlot)->field0008 != 99)) {
-                    if ((distance.forward < 40.0) &&
-                        (((*opponentSlot)->positionY == 0.0 &&
-                        (field3110 < 5)))) {
+                if ((*opponentSlot)->positionY == 0.0 && (*opponentSlot)->field0008 != 99) {
+                    if (distance.forward < 40.0 && (*opponentSlot)->positionY == 0.0 &&
+                        field3110 < 3) {
                         buttonPulse[2] = 1;
                         inputX = -facing;
                         inputY = 0;
                         return;
                     }
-                    if (distance.forward < 35.0) {
-                        if (field3110 <
-                            (int)(((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 156 ? 1 : 0) * 0x1e + 0x19 +
-                            (unsigned int)((*opponentSlot)->field0008 < 0x31) * 0x14)) {
-                            buttonPulse[0] = 1;
-                            inputY = 1;
-                            return;
-                        }
+                    if (distance.forward < 50.0 && (*opponentSlot)->positionY == 0.0 &&
+                        field3110 < 8) {
+                        recognizedCommand = 0x46;
+                        return;
                     }
-                    if ((distance.forward < 50.0) && (0x3c < field3110)) {
-                        if (field3110 <
-                            (int)(((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 156 ? 1 : 0) * 0x1e + 0x50 +
-                            (unsigned int)((*opponentSlot)->field0008 < 0x31) * 0x14)) {
-                            buttonPulse[0] = 1;
-                            inputY = 0;
-                            return;
-                        }
+                    if (distance.forward < (double)(100 - (C00->field344c == 1) * 30) &&
+                        field3110 < 20) {
+                        buttonPulse[0] = 1;
+                        inputY = 1;
+                        return;
                     }
-                    if ((distance.forward < 70.0) && (0x82 < field3110)) {
-                        if (field3110 <
-                            (int)(((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 156 ? 1 : 0) * 0x1e + 0x91 +
-                            (unsigned int)((*opponentSlot)->field0008 < 0x31) * 0x14)) {
-                            buttonPulse[1] = 1;
-                            inputY = 1;
-                            return;
-                        }
+                    if (distance.forward < 80.0 && field3110 < 30) {
+                        buttonPulse[0] = 1;
+                        inputY = 0;
+                        return;
                     }
-                    if ((distance.forward < 100.0) && (200 < field3110)) {
-                        if (field3110 <
-                            (int)(((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 156 ? 1 : 0) * 0x1e + 0xeb +
-                            (unsigned int)((*opponentSlot)->field0008 < 0x31) * 0x14)) {
-                            buttonPulse[1] = 1;
-                            inputY = 0;
-                            return;
-                        }
+                    if (distance.forward < (double)(100 + (C00->field344c == 1) * 10) &&
+                        distance.forward > 70.0 && field3110 < 15) {
+                        buttonPulse[1] = 1;
+                        inputY = 1;
+                        return;
                     }
-                    if ((((distance.forward < 120.0) && (distance.forward > 100.0)) &&
-                        (300 < field3110)) && (field3110 < 0x136)) {
+                    if (distance.forward < (double)(140 - (C00->field344c == 1) * 40) &&
+                        field3110 < 20) {
+                        buttonPulse[1] = 1;
+                        inputY = 0;
+                        return;
+                    }
+                    if (distance.forward > 160.0 && field3110 < 26) {
+                        field3114 = 8;
+                        return;
+                    }
+                    if (distance.forward > 160.0 && field3110 < 32) {
+                        field3114 = 10;
+                        return;
+                    }
+                    if (distance.forward < (double)(170 - (C00->field344c == 1) * 60) &&
+                        distance.forward > (double)(120 - (C00->field344c == 1) * 40) &&
+                        field3110 < 37) {
                         buttonPulse[2] = 1;
+                        inputY = 1;
                         return;
                     }
-                    if (((distance.forward > 80.0) && (field3110 < 0x154)) &&
-                        (0x140 < field3110)) {
-                        recognizedCommand = 0x1e;
+                    if (distance.forward < 220.0 && distance.forward > 70.0 && field3110 < 40) {
+                        buttonPulse[2] = 1;
+                        inputY = 0;
                         return;
                     }
-                    if (((distance.forward > 150.0) && (field3110 < 0x172)) &&
-                        (0x15e < field3110)) {
-                        recognizedCommand = 0x20;
+                    if (distance.forward < 80.0 && field3110 < 42 && field3110 > 40) {
+                        recognizedCommand = 0x14;
                         return;
                     }
-                    if (((field3110 < 400) && (0x1a4 < field3110)) &&
-                        (distance.forward > 150.0)) {
+                    if (field3110 < 42 && field3110 > 50) {
                         recognizedCommand = (short)facing;
                         field3114 = 5;
                         return;
                     }
-                    if (((field3110 <
-                        (int)(((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 156 ? 1 : 0) * 100 + 0x1e0 +
-                        (unsigned int)((*opponentSlot)->field0008 < 0x31) * 0x14)) &&
-                        (0x1c2 < field3110)) && (distance.forward < 100.0)) {
-                        field3114 = 6;
-                        return;
-                    }
-                    if (((field3110 <
-                        (int)(((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 156 ? 1 : 0) * 100 + 0x276 +
-                        (unsigned int)((*opponentSlot)->field0008 < 0x31) * 0x14)) &&
-                        (600 < field3110)) && (distance.forward < 100.0)) {
-                        field3114 = 6;
-                        return;
-                    }
-                    if (((distance.forward < 220.0) && (field3110 < 700)) &&
-                        ((0x2c6 < field3110 && (field0118 > 500.0))))
-                    {
-                        recognizedCommand = 0xc;
+                    if (distance.forward > 180.0 && field3110 > 250 && field3110 < 252 &&
+                        meter >= 1000) {
+                        recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x6e;
                         return;
                     }
                 }
                 if ((*opponentSlot)->positionY < 0.0) {
                     if ((*opponentSlot)->velocityY < 0.0) {
-                        if (((distance.forward < 80.0) && (distance.vertical < 120.0)) &&
-                            (field3110 < 10)) {
-                            inputY = 0xff;
+                        if (distance.forward < 80.0 && distance.vertical < 120.0 && field3110 < 10) {
+                            inputY = -1;
                             inputX = -facing;
                             return;
                         }
-                        if (((((distance.forward < distance.vertical * 0.5) && (distance.vertical > 50.0)) &&
-                            (distance.vertical < 180.0)) &&
-                            ((0x28 < field3110 && (field3110 < 0x46)))) &&
-                            (meter >= 1000)) {
-                            recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x78;
+                        if (distance.forward < 120.0 && field3110 < 30 && C00->field344c == 0) {
+                            buttonPulse[1] = 1;
+                            inputY = 1;
+                            return;
+                        }
+                        if (distance.forward > 80.0 && distance.forward < 120.0 &&
+                            distance.vertical > 70.0 && field3110 < 30 && C00->field344c == 1) {
+                            buttonPulse[1] = 1;
+                            inputY = 1;
+                            return;
+                        }
+                        if (distance.forward > 120.0 && distance.forward < 180.0 &&
+                            distance.vertical > 90.0 && field3110 < 30 && C00->field344c == 1) {
+                            field3114 = 10;
+                            return;
+                        }
+                        if (distance.forward < 80.0 && distance.vertical < 120.0 && field3110 < 35) {
+                            recognizedCommand = 0x15;
                             return;
                         }
                     }
                     if ((*opponentSlot)->velocityY > 0.0) {
-                        if (((distance.forward < 140.0) && (distance.vertical < 110.0)) &&
-                            ((distance.vertical > 80.0 && (field3110 < 0x28)))) {
+                        if (distance.forward < 80.0 && distance.vertical < 120.0) {
+                            if (field3110 < (int)(field0118 > 500.0 || field0120 > 0) * 5 + 6) {
+                                recognizedCommand = 0x14;
+                                return;
+                            }
+                        }
+                        if (distance.forward < 90.0 && distance.vertical < 120.0 &&
+                            distance.vertical > 90.0 && field3110 < 15) {
                             buttonPulse[1] = 1;
-                            inputY = 0;
+                            inputY = 1;
                             return;
                         }
-                        if (((((distance.forward < distance.vertical * 0.5) && (distance.vertical > 50.0)) &&
-                            (distance.vertical < 180.0)) &&
-                            ((0x28 < field3110 && (field3110 < 0x46)))) &&
-                            (meter >= 1000)) {
-                            recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x78;
-                            return;
-                        }
-                        if (((distance.forward < 80.0) && (distance.vertical > 130.0)) &&
-                            ((distance.vertical < 160.0 &&
-                            ((0x46 < field3110 && (field3110 < 0x50)))))) {
-                            recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x14;
+                        if (distance.forward < 120.0 && distance.vertical < 100.0 &&
+                            field3110 < 17 && meter == 3000) {
+                            recognizedCommand = 0x99;
                             return;
                         }
                     }
                 }
             }
-            if ((positionY < 0.0) && (field3114 != 3)) {
+            if (positionY < 0.0 && field3114 != 3) {
                 if ((*opponentSlot)->positionY == 0.0) {
-                    if ((((distance.forward < 70.0) && (distance.vertical < 60.0)) &&
-                        (positionY < (*opponentSlot)->positionY)) &&
-                        (field3110 < 200)) {
+                    if (distance.forward < 100.0 && distance.vertical < 100.0 &&
+                        field3110 < ((*opponentSlot)->positionY == 0.0) * 100 + 100) {
                         buttonPulse[0] = 1;
                         return;
                     }
-                    if (((distance.forward < 50.0) && (distance.vertical < 100.0)) &&
-                        (field3110 < 400)) {
+                    if (distance.forward < 120.0 && distance.vertical < 100.0 &&
+                        field3110 > 200 && field3110 < 260) {
                         buttonPulse[1] = 1;
                         return;
                     }
-                    if (((distance.forward < 80.0) && (distance.vertical > 40.0)) &&
-                        ((distance.vertical < 60.0 &&
-                        ((((*opponentSlot)->positionY > positionY &&
-                        (400 < field3110)) && (field3110 < 0x26c)))))) {
+                    if (distance.forward < 140.0 && distance.forward > 80.0 &&
+                        distance.vertical > 40.0 && distance.vertical < 80.0 &&
+                        field3110 > 260 && field3110 < 265) {
                         buttonPulse[2] = 1;
-                        return;
-                    }
-                    if ((0x28a < field3110) && (field3110 < 0x294)) {
-                        recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x1e;
                         return;
                     }
                 }
                 if ((*opponentSlot)->positionY < 0.0) {
-                    if (((distance.forward < 70.0) && (distance.vertical < 60.0)) &&
-                        ((positionY < (*opponentSlot)->positionY &&
-                        (field3110 < 200)))) {
+                    if (distance.forward < 120.0 && distance.vertical < 90.0 &&
+                        (*opponentSlot)->positionY > positionY && field3110 < 110) {
                         buttonPulse[0] = 1;
                         return;
                     }
-                    if (((distance.forward < 50.0) && (distance.vertical < 100.0)) &&
-                        (field3110 < 400)) {
+                    if (distance.forward < 120.0 && distance.vertical < 90.0 && field3110 < 310) {
                         buttonPulse[1] = 1;
                         return;
                     }
-                    if (((distance.forward < 80.0) && (distance.vertical > 40.0)) &&
-                        (((distance.vertical < 60.0 &&
-                        (((*opponentSlot)->positionY > positionY &&
-                        (400 < field3110)))) && (field3110 < 0x26c)))) {
+                    if (distance.forward < 150.0 && distance.forward > 100.0 &&
+                        distance.vertical < 90.0 && field3110 < 400) {
                         buttonPulse[2] = 1;
-                        return;
-                    }
-                    if ((0x28a < field3110) && (field3110 < 700)) {
-                        recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x1e;
                         return;
                     }
                 }
@@ -962,9 +818,16 @@ void Character00::Slot05()
         }
         if (field0008 < 50 &&
             (((*opponentSlot)->field0008 > 149 && (*opponentSlot)->field0008 < 156) ||
-            ((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 59)) &&
-            positionY == 0.0 && (float)(unsigned short)RandomRange(0, 100) < 1.0f * field00a8) {
-            if (distance.forward < 100.0) { recognizedCommand = (unsigned short)(facing == 1); }
+             ((*opponentSlot)->field0008 > 49 && (*opponentSlot)->field0008 < 59)) &&
+            positionY == 0.0 &&
+            (float)(unsigned short)RandomRange(0, 100) < 3.0f * field00a8) {
+            recognizedCommand = (unsigned short)(facing == 1);
+            return;
+        }
+        if (field0008 < 50 && (*opponentSlot)->field0008 < 50 &&
+            distance.forward > 60.0 && distance.forward < 100.0 &&
+            (float)(unsigned short)RandomRange(0, 100) < 1.0f * field00a8) {
+            recognizedCommand = (unsigned short)(facing != 1);
             return;
         }
         if ((unsigned short)RandomRange(0, 1000) < 2) {
@@ -974,61 +837,57 @@ void Character00::Slot05()
         if ((unsigned short)RandomRange(0, 100) < 2) {
             if ((float)(unsigned short)RandomRange(0, 100) < 8.0f * field00a8) {
                 field3114 = 3;
-            } else { field3114 = 0; }
-            if (((distance.forward > 240.0) && (positionY == 0.0)) &&
-                ( (unsigned short)RandomRange(0, 100) < 2)) {
+            } else {
+                field3114 = 0;
+            }
+            if (distance.forward > 160.0 && positionY == 0.0 &&
+                (unsigned short)RandomRange(0, 100) < 2) {
                 inputX = 0;
-                inputY = 0xff;
+                inputY = -1;
                 return;
             }
-            if (((distance.forward < 80.0) && (positionY == 0.0)) &&
-                ( (unsigned short)RandomRange(0, 100) < 2)) {
+            if (distance.forward < 100.0 && positionY == 0.0 &&
+                (unsigned short)RandomRange(0, 100) < 2) {
                 inputX = 0;
-                inputY = 0xff;
+                inputY = -1;
                 return;
             }
-            if ((distance.forward < 140.0) && (positionY == 0.0)) {
+            if (distance.forward < 170.0 && distance.forward > 120.0 && positionY == 0.0) {
                 inputX = facing;
-                inputY = 0xff;
+                inputY = -1;
                 return;
             }
         }
         if (cpuMoveRightFrames > 0) {
-            if ((CollisionSide() != '\0') && (0xf < cpuMoveRightFrames)) {
-                cpuMoveRightFrames = 0xf;
-            }
+            if (CollisionSide() != 0 && cpuMoveRightFrames > 15) cpuMoveRightFrames = 15;
             inputX = 1;
             return;
         }
         if (cpuMoveLeftFrames > 0) {
-            if ((CollisionSide() != '\0') && (0xf < cpuMoveLeftFrames)) {
-                cpuMoveLeftFrames = 0xf;
-            }
-            inputX = 0xff;
+            if (CollisionSide() != 0 && cpuMoveLeftFrames > 15) cpuMoveLeftFrames = 15;
+            inputX = -1;
             return;
         }
-        if (((unsigned short)RandomRange(0, 100) < 0x28) && (distance.forward < 60.0)) {
-            if (facing == '\x01') {
-                cpuMoveLeftFrames = ((unsigned short)RandomRange(0, 200)) + 0x1e;
-            }
-            else {
-                cpuMoveRightFrames = ((unsigned short)RandomRange(0, 200)) + 0x1e;
-            }
-        }
-        if ((unsigned short)RandomRange(0, 100) < 0x50) {
-            if (facing == '\x01') {
-                cpuMoveRightFrames = ((unsigned short)RandomRange(0, 200)) + 0x1e;
-            }
-            else {
-                cpuMoveLeftFrames = ((unsigned short)RandomRange(0, 200)) + 0x1e;
+        if ((unsigned short)RandomRange(0, 100) < 50 && distance.forward < 120.0) {
+            if (facing == 1) {
+                cpuMoveLeftFrames = (unsigned short)RandomRange(0, 200) + 60;
+            } else {
+                cpuMoveRightFrames = (unsigned short)RandomRange(0, 200) + 60;
             }
         }
-        else if (facing == -1) {
-            cpuMoveRightFrames = ((unsigned short)RandomRange(0, 200)) + 0x1e;
+        if ((unsigned short)RandomRange(0, 100) < 60) {
+            if (facing == 1) {
+                cpuMoveRightFrames = (unsigned short)RandomRange(0, 200) + 30;
+            } else {
+                cpuMoveLeftFrames = (unsigned short)RandomRange(0, 200) + 30;
+            }
+            return;
         }
-        else {
-            cpuMoveLeftFrames = ((unsigned short)RandomRange(0, 200)) + 0x1e;
+        if (facing == -1) {
+            cpuMoveRightFrames = (unsigned short)RandomRange(0, 200) + 30;
+            return;
         }
+        cpuMoveLeftFrames = (unsigned short)RandomRange(0, 200) + 30;
     }
     return;
 }
