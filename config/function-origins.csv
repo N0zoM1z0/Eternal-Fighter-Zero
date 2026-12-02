@@ -680,6 +680,7 @@ address,origin,status,evidence
 0x00778CC6,unknown,unreviewed,
 0x00778CD8,unknown,unreviewed,
 0x00778CE1,unknown,unreviewed,
+0x00778CFE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x00778D11,unknown,unreviewed,
 0x00778EB4,unknown,unreviewed,
 0x00778EC0,unknown,unreviewed,
@@ -763,6 +764,7 @@ address,origin,status,evidence
 0x0077B7E4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077B820,unknown,unreviewed,
 0x0077B9C1,unknown,unreviewed,
+0x0077B9FA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x0077BA26,unknown,unreviewed,
 0x0077BBA5,unknown,unreviewed,
 0x0077BC02,unknown,unreviewed,

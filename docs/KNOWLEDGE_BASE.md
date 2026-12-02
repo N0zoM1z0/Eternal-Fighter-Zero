@@ -11581,3 +11581,60 @@ remaining __umatherr blockers include __set_errno and __matherr. The canonical
 __errno at 0077FC10 calls the still-open __getptd at 00778D11; TLS/FLS globals
 and the exception-action table require their own ownership evidence. No new
 compiler cohort was needed for this pinned-library origin/boundary review.
+
+### CRT default exception table and two complete helpers
+
+The entire pinned MT winxfltr.obj .data contribution matches one location in
+canonical EFZ.exe: 136 writable initialized bytes at 0078F308..0078F390,
+flags C0400040, no relocations. The complete ST definition is rejected:
+its final two DWORDs differ, although its first 128 bytes agree. No prefix
+acceptance or masking is used. This establishes this MT data contribution,
+not an inference about every CRT input or whole-product threading behavior.
+
+The first 120 bytes contain ten twelve-byte exception/signal/handler records.
+All initial handler values are zero. Exception codes and signal numbers, in
+original order, are C0000005/11, C000001D/4, C0000096/4, C000008D/8,
+C000008E/8, C000008F/8, C0000090/8, C0000091/8, C0000092/8 and C0000093/8.
+The four trailing definitions are independently anchored by this full section:
+
+| Input symbol | Offset | Original address | Initial value |
+| --- | ---: | --- | ---: |
+| __XcptActTab | 0 | 0078F308 | ten records / 120 bytes |
+| __First_FPE_Indx | 120 | 0078F380 | 3 |
+| __Num_FPE | 124 | 0078F384 | 7 |
+| __XcptActTabSize | 128 | 0078F388 | 120 |
+| __XcptActTabCount | 132 | 0078F38C | 10 |
+
+These data definitions close two complete helper origin/boundary reviews:
+
+| Symbol | Entry | Exclusive end | Bytes | Instructions | Local branches |
+| --- | --- | --- | ---: | ---: | ---: |
+| __initptd | 00778CFE | 00778D11 | 19 | 4 | 0 |
+| _xcptlookup | 0077B9FA | 0077BA26 | 44 | 19 | 4 |
+
+Both owners were missing from the old inventory. Each full COFF function extent
+is supplied by its function-definition auxiliary record. After binding its one
+absolute data operand through the separate complete initializer, each entire
+relocated function has a unique original code occurrence and compares with
+zero differences. Every local branch lands at an original instruction start;
+each final RET is included. No authored source or Exact row was added.
+
+__initptd stores the table address at thread-data offset 0x54 and random seed one
+at offset 0x14. Its ordinary stack argument is independently visible. The private
+_xcptlookup consumes original ESI/EDX values and walks twelve-byte records up
+to the reviewed count, returning a matching record or zero. Its optimized
+internal register contract must not be replaced by an invented public ABI.
+
+The old unreviewed FUN_007782bd span bridges disjoint body ranges and happens
+to cover __initptd's address numerically; neither recorded body interval owns
+these bytes. The new complete owners intersect no recorded inventory body or
+reviewed complete boundary. The old provisional span was not silently shrunk
+or promoted. Neighbors start directly at __getptd / __XcptFilter respectively.
+
+The writable table can be changed at runtime. This finding establishes its
+whole initializer and exported definition offsets, not immutability, SEH source
+acceptance or a complete __getptd implementation. TLS/FLS resolver globals,
+allocation/error callees and exception filters remain separate open work.
+Reproducer `.analysis/review_crt_exception_defaults.py` verifies locked member
+bytes, both complete input initializers, full helper code and every relocation;
+private reports and disassembly are in `.analysis/crt-origin-review/tls`.

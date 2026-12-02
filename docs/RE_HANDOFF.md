@@ -273,7 +273,16 @@ complete callees/data before accepting an owner. In particular:
   inventory import. Reproducer `.analysis/review_crt_fname.py` and the private
   fp-status report retain the full code/data evidence. __umatherr remains open
   on __set_errno/__matherr; __errno needs the separate __getptd TLS/FLS globals
-  and exception-action-table review. Do not bind those from a caller alone.
+  and allocation/error callees. Do not bind those from a caller alone.
+- The complete MT exception default section is now independently bound at
+  0078F308..0078F390: ten records and four control DWORDs, all 136 bytes exact.
+  The complete ST initializer differs and is rejected. This closes the missing
+  __initptd owner at 00778CFE (19 bytes) and private _xcptlookup at 0077B9FA
+  (44 bytes), each including every data operand and full native boundary.
+  Source/Exact credit is unchanged. Reproducer and private report are
+  `.analysis/review_crt_exception_defaults.py` and `.analysis/crt-origin-review/tls`.
+  __getptd still needs TLS/FLS resolver-state and allocation/error-callee evidence;
+  exception-filter and SEH source closure remain open.
 - XAMtoTagTab's sixteen bytes match, but trandisp1/2 still need their input
   descriptors and computed destination sets reviewed.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
