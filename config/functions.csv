@@ -727,7 +727,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077A011,81,0x0077A061,81,__cfltcvt,false,0x0077A011:0x0077A061,unreviewed
 0x0077A062,18,0x0077A073,18,__setdefaultprecision,false,0x0077A062:0x0077A073,reviewed
 0x0077A074,64,0x0077A0B3,64,__ms_p5_test_fdiv,false,0x0077A074:0x0077A0B3,reviewed
-0x0077A0B4,41,0x0077A0DC,41,__ms_p5_mp_test_fdiv,false,0x0077A0B4:0x0077A0DC,unreviewed
+0x0077A0B4,41,0x0077A0DC,41,__ms_p5_mp_test_fdiv,false,0x0077A0B4:0x0077A0DC,reviewed
 0x0077A0DD,677,0x0077A381,677,__raise_exc,false,0x0077A0DD:0x0077A381,reviewed
 0x0077A382,548,0x0077A5A5,548,__handle_exc,false,0x0077A382:0x0077A5A5,unreviewed
 0x0077A5A6,40,0x0077A5CD,40,__set_errno,false,0x0077A5A6:0x0077A5CD,unreviewed

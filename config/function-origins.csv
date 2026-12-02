@@ -727,7 +727,7 @@ address,origin,status,evidence
 0x0077A011,unknown,unreviewed,
 0x0077A062,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
 0x0077A074,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
-0x0077A0B4,unknown,unreviewed,
+0x0077A0B4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-dynamic-fdiv-feature-entry
 0x0077A0DD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077A382,unknown,unreviewed,
 0x0077A5A6,unknown,unreviewed,

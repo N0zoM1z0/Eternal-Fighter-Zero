@@ -10243,3 +10243,27 @@ with the original `_` and `.` strings at 0078C6E0/0078C6DC. The return and
 tail boundaries agree with complete library definitions, independently of
 the provisional inventory names. Mutable CRT globals, unresolved callees,
 EH and other linked-data cases remain open.
+
+### CRT dynamic fdiv feature entry
+
+__ms_p5_mp_test_fdiv at 0077A0B4 also matches its complete 41-byte pinned
+libcmt.lib testfdiv.obj function-definition auxiliary extent after all five
+original-bound relocations, with zero differences. The thirteen instructions
+include two local conditional branches and the final tail jump at 0077A0D8
+to independently reviewed __ms_p5_test_fdiv at 0077A074. Exclusive end is
+0077A0DD. This adds standard-library origin/boundary review only, with no
+new source or Exact unit.
+
+The canonical named IAT entries bind GetModuleHandleA at 007870C4 and
+GetProcAddress at 007870F8. Complete initialized readonly COFF strings match
+`KERNEL32` at 0078BF8C and `IsProcessorFeaturePresent` at 0078BF70, including
+both terminators. The routine calls the returned function pointer with zero
+only after both resolver results succeed; either failure takes the reviewed
+fdiv-test tail. The RET at 0077A0D7 does not terminate the complete owner.
+
+A separate inspection found the full sixteen XAMtoTagTab bytes at 0078F0BC
+agree with the initialized tail of 87disp.obj's .data section. The candidate
+__trandisp1/__trandisp2 routines mask AL to 0x0F before XLAT and finish with
+an indirect jump through the input descriptor at [EDX + tag + 0x10]. Their
+computed destination set and descriptor ownership remain unreviewed; the
+table match alone does not close those owners. They retain unreviewed status.

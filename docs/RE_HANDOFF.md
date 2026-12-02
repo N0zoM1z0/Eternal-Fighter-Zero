@@ -2866,3 +2866,17 @@ floating/string bindings. The Knowledge Base records all full extents,
 literals and independently reviewed callees. Keep the parser's success tail
 after its early RET inside the owner. This adds origin/boundary review only;
 no authored source or Exact credit, and no native cohort replay.
+
+### CRT dynamic fdiv wrapper follow-up
+
+The newly reviewed fdiv test closes __ms_p5_mp_test_fdiv at 0077A0B4:
+41 complete bytes, five original-bound relocations and zero differences.
+Canonical named IAT entries and complete readonly resolver strings bind
+its dynamic feature call; failed lookups tail-jump to the reviewed test.
+The final tail is inside the full owner, beyond its earlier RET. Origin and
+boundary review only, without source/Exact credit or a native cohort.
+
+The sixteen XAMtoTagTab bytes at 0078F0BC match 87disp.obj, but __trandisp1
+and __trandisp2 still tail-jump through an input descriptor. Review the
+actual descriptor ownership and computed targets before accepting those
+boundaries. Their origin/boundary rows remain unreviewed.
