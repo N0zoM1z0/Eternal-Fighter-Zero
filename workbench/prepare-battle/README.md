@@ -156,3 +156,17 @@ VC7.1 profile; no variant changed the selected tracked source. The updated
 relocation-bound receipts are in
 `docs/evidence/prepare-battle-natural-cpp-progress-v2.json` and
 `docs/evidence/prepare-battle-ifelse-natural-progress.json`.
+
+### Background receiver type recovery
+
+The isolated Context view now uses BattleBackground* for the pointer at
++0x137c; the four new expressions assign the derived background objects
+directly. The production battle-loop consumers already dispatch Update and
+Render through this type. The shared production Engine.h was not changed.
+Both scoped builds pass their prior diagnostics (4,029 bytes / 87 differing
+bytes in the aligned variant; 4,031 bytes / 48 differences only after the
+separately reported two-byte diagnostic alignment in the if/else variant).
+An initial 80-byte measurement incorrectly used original operands at the
+candidate's reordered scale-constant coordinates. Correct symbol-bound
+comparison retains 87 differences; the pointer-type recovery is not a
+byte-debt reduction. No Exact claim is made.

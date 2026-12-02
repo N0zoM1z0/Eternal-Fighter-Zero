@@ -10,9 +10,9 @@
   },
   "candidate": {
     "source": "workbench/prepare-battle/SceneLoading.cpp",
-    "source_sha256": "f2a360b3e39d2b9d6a97d84ed04b9da8a2513d99cedde803123f07a67a69f02c",
+    "source_sha256": "98a0defa27ee7f23b8f54fd506b7bb0b87d2fca4125e116ca989c8432240314a",
     "object": "build/scene-loading/PrepareBattle.default-first-comparison.obj",
-    "object_sha256": "040a05a7be0b6d672d336461ae9262a9da539d2dd2fce85cc14bb06ae2909de8",
+    "object_sha256": "e3cc689a26775dd2dabd4109ba4b683604e6306b90e8ec0c89fa4e740315f280",
     "owner_bytes": 4029,
     "code_bytes": 3893,
     "code_size_delta": 0,
@@ -28,7 +28,7 @@
   },
   "baseline": {
     "object": "build/scene-loading/PrepareBattle.ifelse-comparison.obj",
-    "object_sha256": "4d98f1d3f72f1bee7af19d21822b10af0a0617fbf3f0794525785d2042284225",
+    "object_sha256": "c561f1764ff3d79627c0f15c2b752e3070f837bda8f519d6a8f85b54dffd42c9",
     "code_bytes": 3895,
     "extra_receiver_move_va": "0x76d883",
     "compiler_flags": [
@@ -359,15 +359,15 @@
   "source_has_inline_assembly": false,
   "qualification": "Natural-C++ candidate has the exact original owner and code extents. Both switch tables and selector are exact after relocation materialization. The code still differs at 87 bytes in 37 runs; this is progress evidence, not a codegen Exact certificate.",
   "improvement_from_previous_candidate": {
-    "previous_code_bytes": 3895,
-    "previous_owner_bytes": 4031,
-    "previous_relocation_aware_code_mismatch_bytes": 269,
-    "previous_mismatch_runs": 64,
+    "previous_code_bytes": 3893,
+    "previous_owner_bytes": 4029,
+    "previous_relocation_aware_code_mismatch_bytes": 87,
+    "previous_mismatch_runs": 37,
     "current_code_bytes": 3893,
     "current_owner_bytes": 4029,
     "current_relocation_aware_code_mismatch_bytes": 87,
     "current_mismatch_runs": 37,
-    "owner_extent_gap_closed": true,
-    "mismatch_bytes_reduced_by": 182
+    "owner_extent_gap_closed": false,
+    "mismatch_bytes_reduced_by": 0
   }
 }

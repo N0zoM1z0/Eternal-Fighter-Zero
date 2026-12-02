@@ -79,6 +79,7 @@ public:
     void Shutdown();
 };
 class Context;
+class BattleBackground;
 class PatternSequence;
 struct SecondaryEffectSpawn;
 struct SecondaryFrame {
@@ -495,7 +496,7 @@ public:
 private:
     unsigned char unknown_137a[2];
 public:
-    unsigned char *blob;
+    BattleBackground *blob;
     short field1380, field1382;
     int effectActive[640], effectOwner[640];
     char effectFlags[640];

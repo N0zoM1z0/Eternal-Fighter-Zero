@@ -12,9 +12,9 @@
   },
   "candidate": {
     "source": "workbench/prepare-battle/SceneLoading-ifelse.cpp",
-    "source_sha256": "0c3fc197de257b15f8c25309459cb895228efbae28ad1b60f8d676703e3f2a02",
+    "source_sha256": "59443ee385df8e2200053f7e3fb3410475622ec51addff0944e8c3ee32e17001",
     "object": "build/scene-loading/PrepareBattle.ifelse-natural.obj",
-    "object_sha256": "87a49da3dc4666fb50fecbc31e6571143e6ac3fb3925e56f1c330209e49a2a49",
+    "object_sha256": "61a099fa48b2600a84ab1b837ec387e9c4eea35e342a3c795790ddd82626906e",
     "owner_bytes": 4031,
     "code_bytes": 3895,
     "owner_size_delta": 2,
@@ -612,7 +612,7 @@
     },
     {
       "candidate_offset": "0x7d8",
-      "symbol": "$L61668",
+      "symbol": "$L61664",
       "target": "0x76d985",
       "type": "DIR32"
     },
@@ -810,13 +810,13 @@
     },
     {
       "candidate_offset": "0xcd5",
-      "symbol": "$L61660",
+      "symbol": "$L61656",
       "target": "0x76d9fd",
       "type": "DIR32"
     },
     {
       "candidate_offset": "0xcdc",
-      "symbol": "$L61669",
+      "symbol": "$L61665",
       "target": "0x76d9e9",
       "type": "DIR32"
     },
@@ -1068,19 +1068,19 @@
     },
     {
       "candidate_offset": "0xf9f",
-      "symbol": "$L61589",
+      "symbol": "$L61588",
       "target": "0x76d772",
       "type": "DIR32"
     },
     {
       "candidate_offset": "0xfa3",
-      "symbol": "$L61594",
+      "symbol": "$L61592",
       "target": "0x76d7b4",
       "type": "DIR32"
     },
     {
       "candidate_offset": "0xfa7",
-      "symbol": "$L61599",
+      "symbol": "$L61596",
       "target": "0x76d7f3",
       "type": "DIR32"
     },

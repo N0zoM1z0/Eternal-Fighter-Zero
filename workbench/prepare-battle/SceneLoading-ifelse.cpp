@@ -209,10 +209,10 @@ void Scene2::PrepareBattle()
                 videoOwner->LoadSurface(&contextOwner->extraB, path, 175);
             }
             switch (contextOwner->flag0f32) {
-            case 1: { contextOwner->blob = reinterpret_cast<unsigned char *>(new Background01(videoOwner)); break; }
-            case 10: { contextOwner->blob = reinterpret_cast<unsigned char *>(new Background10(videoOwner)); break; }
-            case 12: { contextOwner->blob = reinterpret_cast<unsigned char *>(new Background12(videoOwner)); break; }
-            case 16: { contextOwner->blob = reinterpret_cast<unsigned char *>(new Background16(videoOwner)); break; }
+            case 1: { contextOwner->blob = new Background01(videoOwner); break; }
+            case 10: { contextOwner->blob = new Background10(videoOwner); break; }
+            case 12: { contextOwner->blob = new Background12(videoOwner); break; }
+            case 16: { contextOwner->blob = new Background16(videoOwner); break; }
             }
             if (contextOwner->flag0f32 == 16) contextOwner->backgroundScale = 0.125;
             else contextOwner->backgroundScale = 1.0;

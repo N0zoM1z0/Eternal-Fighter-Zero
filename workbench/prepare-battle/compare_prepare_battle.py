@@ -233,16 +233,16 @@ def main() -> None:
             "not a codegen Exact certificate."
         ),
         "improvement_from_previous_candidate": {
-            "previous_code_bytes": 3895,
-            "previous_owner_bytes": 4031,
-            "previous_relocation_aware_code_mismatch_bytes": 269,
-            "previous_mismatch_runs": 64,
+            "previous_code_bytes": 3893,
+            "previous_owner_bytes": 4029,
+            "previous_relocation_aware_code_mismatch_bytes": 87,
+            "previous_mismatch_runs": 37,
             "current_code_bytes": 3893,
             "current_owner_bytes": 4029,
             "current_relocation_aware_code_mismatch_bytes": mismatch_bytes,
             "current_mismatch_runs": len(runs),
-            "owner_extent_gap_closed": True,
-            "mismatch_bytes_reduced_by": 182,
+            "owner_extent_gap_closed": False,
+            "mismatch_bytes_reduced_by": 0,
         },
     }
     EVIDENCE.write_text(json.dumps(evidence, indent=2) + "\n")
