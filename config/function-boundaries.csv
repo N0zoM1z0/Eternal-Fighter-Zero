@@ -705,3 +705,11 @@ address,end,size,status,evidence
 0x0077D7DA,0x0077D8B6,220,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077D8B6,0x0077D904,78,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077A0B4,0x0077A0DD,41,reviewed,docs/KNOWLEDGE_BASE.md#crt-dynamic-fdiv-feature-entry
+0x00777F17,0x00777F55,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
+0x00777F55,0x00777F7F,42,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
+0x00777F7F,0x00777FA6,39,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
+0x00777FA6,0x00777FC0,26,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
+0x00777FC0,0x0077802D,109,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
+0x0077802D,0x0077805E,49,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
+0x0077805E,0x00778079,27,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
+0x00781F68,0x00781F86,30,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review

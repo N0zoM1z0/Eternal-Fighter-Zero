@@ -2977,3 +2977,17 @@ Continue directly on main. Kano Slot07 at 0065CD30 is a substantial effect
 owner with an existing field view. MizukaB Slot06 at 004C04B0 and Nagamori's
 state owner at 0049D610 remain open; the parked state register gaps and CRT
 computed descriptor targets are separate unfinished work.
+
+### CRT static conversion and readonly locale array follow-up
+
+Reviewed the complete _xtoa / _x64toa@20 helpers, five conversion wrappers
+and _TestDefaultCountry: 384 bytes, seven original-bound relocations,
+176 instructions and 23 local branches. Helper definitions and actual
+register/stack contracts close the wrappers independently; __aulldvrm at
+00779640 is already reviewed. The full twenty-byte language-ID array at
+0078D464 closes the country test, including its tail beyond the first RET.
+
+Added the missing __ultoa entry at 00777FA6 from its complete 26-byte pinned
+COFF definition and original callee binding. Candidate count may grow during
+review. No authored/Exact credit, native replay or old certificate refresh.
+CRT descriptor dispatch, mutable linked globals and EH remain open.

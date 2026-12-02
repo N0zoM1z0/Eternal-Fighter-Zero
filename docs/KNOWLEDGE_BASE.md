@@ -10485,3 +10485,53 @@ removed. TH075/TH105 effect ownership and early-exit findings are useful
 hypotheses, but this acceptance comes from EFZ's full original bytes and
 independently bound operands. Large state owners and CRT dynamic descriptors
 remain open independently.
+
+### CRT static integer conversion and locale array review
+
+Eight complete pinned VC7.1 libcmt.lib definitions now have reviewed
+standard-library origins and complete boundaries: 384 code bytes, seven
+independently bound relocations, 176 decoded instructions and 23 direct
+local branches. Every byte agrees after materializing all original operands.
+These are origin/boundary findings, without authored source or Exact credit.
+
+| Symbol | Entry | Exclusive end | Bytes | Relocations | Library member |
+| --- | --- | --- | ---: | ---: | --- |
+| _xtoa | 00777F17 | 00777F55 | 62 | 0 | xtoa.obj |
+| _x64toa@20 | 00777FC0 | 0077802D | 109 | 1 | xtoa.obj |
+| __itoa | 00777F55 | 00777F7F | 42 | 1 | xtoa.obj |
+| __ltoa | 00777F7F | 00777FA6 | 39 | 1 | xtoa.obj |
+| __ultoa | 00777FA6 | 00777FC0 | 26 | 1 | xtoa.obj |
+| __i64toa | 0077802D | 0077805E | 49 | 1 | xtoa.obj |
+| __ui64toa | 0077805E | 00778079 | 27 | 1 | xtoa.obj |
+| _TestDefaultCountry | 00781F68 | 00781F86 | 30 | 1 | getqloc.obj |
+
+Both static helper extents come from COFF function-definition auxiliary
+records. _xtoa takes the value in EAX and buffer in ECX, with radix/sign on
+the stack. The original wrappers supply those actual locations and use the
+same helper for signed and unsigned 32-bit conversion. _x64toa@20 takes its
+buffer in EAX and four stack DWORDs, returning with RET 0x10 despite its
+symbol suffix. Its only call binds independently reviewed __aulldvrm at
+00779640. Preserve these observed optimized internal contracts; the decorated
+name alone does not justify a conventional external ABI declaration.
+
+The five wrapper calls bind these already fully reviewed helpers, rather
+than inferring helper identities from the wrappers' expected names. All
+conversion loops, digit reversal branches and complete return cleanup were
+inspected. __ultoa at 00777FA6 was absent from the Ghidra inventory; its full
+26-byte named definition and original callee binding establish the gap
+between __ltoa and _x64toa. Its instruction interval intersects no existing
+body range. It was added manually to the three ledgers, without reimporting
+private inventory or claiming runtime reachability. Static symbol review
+also resolves the old xtoa/FID-conflict x64toa provisional names. Matching
+library definitions do not establish a unique original translation unit.
+
+_TestDefaultCountry compares its incoming WORD against all ten entries of
+___rglangidNotDefault, then returns zero on a match and one otherwise. Its
+complete twenty-byte relocation-free readonly COFF section at offset zero
+matches the actual original operand 0078D464:
+`0c0c1a0c071036040c082d0403040c1010081d08`.
+The ten WORDs are 0C0C, 0C1A, 1007, 0436, 080C, 042D, 0403, 100C, 0810,
+081D. The final false-return block at 00781F83..00781F85 follows the earlier
+RET at 00781F82 and remains inside the complete owner. The next function
+begins at 00781F86. No mutable CRT global or computed descriptor target was
+bound speculatively; those unrelated review gaps remain open.
