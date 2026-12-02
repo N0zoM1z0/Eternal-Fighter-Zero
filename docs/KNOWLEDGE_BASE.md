@@ -10783,3 +10783,48 @@ are excluded from both owned extents. Eight following CC bytes at
 00778178..0077817F separate the complete owner from the already reviewed
 __strnset at 00778180. The old inventory names were corrected in place;
 no private inventory import or candidate-count expansion was needed.
+
+### Ikumi complete exact action selection
+
+Character14::Slot04 at 006A6330 is strict Exact in src/Character14Action.cpp:
+12,470/12,470 bytes, 95 independently original-bound relocations and zero
+differences after canonical selected replay of the final source. All 3,112
+instructions and 522 local branches are decoded and reviewed. The complete
+RET at 006A93E5 is followed by ten excluded CC bytes before Slot01 at
+006A93F0. Original vtable operand 00788D84 in vtable 00788D74, the 0x14
+frame and receiver at EBP-0x4 establish the owner. Certificate:
+docs/evidence/character-14-slot04-exact.json.
+
+All 90 calls retain their actual order: 45 virtual pose resets, 41 buffered
+button clears and four facing updates. Every one of the 45 direct-call and
+50 initialized floating operands binds independently to the canonical PE.
+No owned tables, linked-data guesses or unsupported relocations are hidden.
+The existing Character14 field view suffices; no shared-header changes or
+other-owner replay were needed.
+
+Preserve the native health <3333 super gate, meter thresholds, signed-byte
+buffer timer, collision-two comparisons after the distinct initial cancel,
+ordered x87 conditions and facing-relative subtraction/product order.
+Seven special-action branches select a stronger state when field314c >5 or
+field3150 >0, otherwise a middle state when field314c >2. Both consume one
+field314c only when field3150 ==0. Preserve each successful branch's return
+and the default branch's return: collapsing them loses seven native jumps.
+The field315c special chooses state 315, then overrides to 316 or 317 for
+values two or three, with a positive conditional store before its return.
+
+The third attack-button path handles the dash attack first, then the air
+branch, then ground crouch/standing selection. Its air throw requires facing
+input, neutral vertical input, strict X offsets inside (-100,100) and an
+airborne opponent. It then checks sequence priority, opponent state outside
+50..156, frame flags and cancellation in that order. The ground throw uses
+strict (-30,30)
+X bounds, nonzero horizontal input and the same excluded opponent-state
+interval; preserve its distinct test ordering. Failed throws fall back to
+states 209 or 203 under their independent priority/cancel gates. Reversing
+Ghidra's negative clauses into positive native branches recovers the ordered
+NaN-sensitive x87 comparisons and complete original layout.
+
+The completed action draft was removed. The selected final-source comparison
+closes only this owner; Ikumi Slot01 at 006A93F0 and larger state candidates
+remain independently open. Cross-game and other-character action structures
+supplied hypotheses; the full EFZ owner bytes remain acceptance authority.

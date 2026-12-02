@@ -3086,3 +3086,19 @@ the boundaries; nine internal alignment bytes and eight following CC bytes
 are excluded from owned code. Both origins are now standard-library,
 without source/Exact credit, compiler replay or old certificate hash edits.
 Other mutable-global and computed CRT descriptor gaps remain open.
+
+### Ikumi Slot04 complete exact recovery
+
+Character14::Slot04 at 006A6330 is strict Exact in
+src/Character14Action.cpp: 12,470 bytes, 95 original-bound relocations,
+zero differences after final-source canonical selected replay. All 3,112
+instructions, 522 local branches, 90 actual calls, original vtable operand
+00788D84, 0x14 frame and full return/alignment boundary are reviewed.
+Preserve health <3333, native collision comparison immediates, seven paired
+resource-state branches with their separate returns, field315c state
+selection and the final third-button dash/air/ground order. Air/ground throws
+use strict X ranges and exclude opponent states 50..156. Certificate:
+docs/evidence/character-14-slot04-exact.json. No shared-header edits or other
+owner replay; the completed workbench draft was removed. Slot01 at 006A93F0
+is the next bounded Ikumi owner; parked state register gaps and mutable or
+computed CRT targets remain separate unfinished work.
