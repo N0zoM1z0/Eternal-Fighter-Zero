@@ -3152,3 +3152,17 @@ acceptance. Build/compare src/Character14AlternateState.cpp first, then
 src/Character14State.cpp with the shared header. Remove the temporary
 workbench/ikumi-state context only after both are accepted. Keep the unrelated
 accepted Nagamori helper header. Continue directly on main.
+
+### Ikumi alternate state canonically accepted
+
+Character14::UpdateAlternateState at 00694D00 is strict Exact in
+src/Character14AlternateState.cpp: 68,796 complete bytes, 1,524 original-bound
+relocations, zero differences after final-source canonical selected replay.
+All 18,587 instructions, 1,661 branches, 779 calls, 140 explicit states,
+both owned tables, 0x3E8 frame and full return/alignment boundary are reviewed.
+Certificate: docs/evidence/character-14-alternate-state-exact.json. Preserve
+its fourteen original epilogue exits, state-178 second velocity store,
+state-249/300 repeat returns and state-308 overwritten random-facing branch.
+The genuine shared declaration and its 302 accepted actual consumers are
+already verified. Finish src/Character14State.cpp's canonical comparison,
+then remove workbench/ikumi-state. Other state gaps remain independently open.

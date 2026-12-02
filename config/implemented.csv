@@ -586,3 +586,4 @@ address,name,source,symbol,status,evidence
 0x006B06F0,Character14::Slot07,src/Character14EffectUpdate.cpp,?Slot07@Character14@@UAEXXZ,complete,docs/evidence/character-14-slot07-exact.json
 0x006A6330,Character14::Slot04,src/Character14Action.cpp,?Slot04@Character14@@UAEXXZ,complete,docs/evidence/character-14-slot04-exact.json
 0x006A93F0,Character14::Slot01,src/Character14Render.cpp,?Slot01@Character14@@UAEXXZ,complete,docs/evidence/character-14-slot01-exact.json
+0x00694D00,Character14::UpdateAlternateState,src/Character14AlternateState.cpp,?UpdateAlternateState@Character14@@QAEXXZ,complete,docs/evidence/character-14-alternate-state-exact.json

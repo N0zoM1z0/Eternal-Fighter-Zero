@@ -10926,3 +10926,49 @@ This shared-header checkpoint adds no source/Exact ledger credit by itself.
 Finish source-specific canonical acceptance of both promoted state owners
 before removing the temporary Ikumi workbench context. The separate accepted
 Nagamori helper view is unchanged and remains required by its consumers.
+
+### Ikumi complete exact state pair
+
+The alternate state owner at 00694D00 is now strict Exact in
+src/Character14AlternateState.cpp: 68,796/68,796 complete bytes, 1,524
+independently original-bound relocations and zero differences after canonical
+selected replay of the final source using the integrated shared declaration.
+Its 67,912 code bytes end at RET 006A5647. The complete 141-entry address
+table at 006A5648 and 320-byte selector at 006A587C end at 006A59BC;
+four following CC bytes are excluded before the constructor at 006A59C0.
+There are 140 explicit states, 180 default selectors, 18,587 instructions
+and 1,661 reviewed local branches. The native frame is 0x3E8, with the
+receiver at EBP-0x54 and saved ESI. Certificate:
+docs/evidence/character-14-alternate-state-exact.json.
+
+All 779 actual calls retain their original receivers, arguments and order:
+464 direct calls, 208 virtual pose resets and 107 virtual local emissions.
+Direct calls include 193 floating conversions, 64 frame resets, 64 facing
+updates, fifty Context emissions and fifteen RandomRange calls. All 917
+initialized floating operands and 143 local relocations are independently
+bound and included in the full comparison. Normal Slot06's signed mode-byte
+equality and direct alternate dispatch remain separate source acceptance.
+
+Preserve the original ordered landing/proximity gates, actual comparison
+immediates, independent completion exits and per-mode resource behavior.
+The final 28 private byte differences were fourteen epilogue destinations,
+not register differences: source returns after the thirteen observed virtual
+resets and the state-249 repeat path recover those original destinations.
+State 300 also returns immediately after its repeat adjustment; joining
+that path after the else changes its jump target and instruction width.
+
+State 178 really stores the updated velocity twice before the clamp; the
+second original store is retained directly, rather than changing its field
+access order through a compound-assignment expression. Alternate state 308
+really chooses a random facing, then unconditionally overwrites it before
+emission at 006A2F1A. Its RNG call, branch, both first stores and final store
+are all included. Ghidra removed that overwritten branch even with corrected
+callee types. Original consecutive sound-slot writes are retained too.
+These are observed native operations, without synthetic storage or code.
+
+The TH075 Marisa Advance source and TH105 giant-action recovery notes provide
+useful hypotheses about direct member updates and independent event exits.
+EFZ's actual parallel pattern/frame arrays, signed/unsigned accesses, x87
+comparisons, VC7.1 lifetimes and complete original bytes establish this result.
+Normal state-source canonical acceptance remains pending; the isolated
+workbench context is retained until that acceptance completes.
