@@ -10857,3 +10857,24 @@ original jump destinations. Shared headers and the accepted isolated Nanase
 header are unchanged, so only the new source-specific unit was replayed.
 The completed draft was removed. Both Nanase effect owners are now accepted;
 their normal/alternate state owners and whole-product closure remain open.
+
+### Mai complete local-effect reconstruction
+
+The complete Character04::Slot07 candidate at 0061F750 is in
+workbench/mai-effects/Character04Effects.cpp. Original code ends at RET 0062A48D;
+58 address entries begin at 0062A48E and 99 selectors at 0062A576, ending at
+0062A5D9 before seven CC bytes and state owner 0062A5E0. Vtable operand 00788B98
+selects slot 7. The 44,350-byte body has 9,747 decoded instructions, 739 direct
+local branches, a 0x200 frame, receiver at EBP-5C and saved EBX/ESI. All address
+entries are distinct original instruction starts. There are 57 explicit cases
+starting at type 401, not 400; the native subtraction immediate is 0x191.
+
+The formatted complete candidate is 44,681 bytes with 437 relocations and zero
+differences in the standalone strict oracle: 98 direct calls, 279 independently
+verified initialized binary64 operands and 60 owned label/table relocations.
+Keep all actual early function returns, direct ring exits, unsigned frame/tick
+arithmetic, subtraction order in direction-specific proximity tests, and the
+three observed chained spawn-flag writes in type 409. Types 497/498 sample two
+integer and six floating rand expressions in the original order; their velocity
+sums add the negative base after the three samples. No shared header changed.
+Source/Exact credit awaits the canonical final-source unit recipe and replay.

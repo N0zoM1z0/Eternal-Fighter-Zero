@@ -81,6 +81,14 @@ nonvirtual MarkEffectCollision declaration without changing object size;
 it has not been integrated into the shared view. The new state candidate
 uses it too. Do not replace accepted shared headers with provisional copies.
 
+## Mai effects ready for canonical replay
+
+The complete Slot07 candidate is in `workbench/mai-effects/Character04Effects.cpp`.
+Standalone strict comparison is zero differences for all 44,681 bytes and 437
+original-bound relocations, including both tables. Shared headers are unchanged.
+Move it into `src/`, add the explicit unit recipe, replay only that unit, then
+record Source/Exact and regenerate progress. See the final Mai knowledge note.
+
 ## Immediate candidate: Nagamori Slot06
 
 Checkpoint `bb96e24` preserves
