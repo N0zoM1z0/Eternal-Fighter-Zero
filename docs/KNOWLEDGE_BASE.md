@@ -12124,3 +12124,42 @@ comparisons in `.analysis/crt-origin-review/ctype/ctype-defaults.json`.
 The parser/output boundary review now records __pctype as independently bound;
 other call, locale/EH and FP dispatch dependencies remain open. No source,
 match recipe or accepted historical proof changed; no compiler cohort was run.
+
+### CRT complete float/double format records and wrappers
+
+The entire writable, relocation-free 48-byte intrncvt.obj format carrier has
+one original-file occurrence at 0078F7DC..0078F80C. Both pinned MT/ST inputs
+compare exactly. Private static symbols _DoubleFormat / _FloatFormat are
+definitions at offsets zero / 24; all six signed DWORDs of each complete record
+are retained, without replacing them with selected precision constants:
+
+| Private symbol | Address | Full bytes | Six signed DWORD values in input order |
+| --- | --- | ---: | --- |
+| _DoubleFormat | 0078F7DC | 24 | 1024, -1023, 53, 11, 64, 1023 |
+| _FloatFormat | 0078F7F4 | 24 | 128, -127, 24, 8, 32, 127 |
+
+This independently closes two complete standard-library origin/boundary
+reviews. Each input function-definition auxiliary record covers all 22 bytes;
+each native body decodes as six instructions: three pushes, one call, argument
+cleanup and RET. There are no local branches, tables or EH contributions.
+
+| Actual symbol | Entry | Exclusive end | Full bytes | Relocations |
+| --- | --- | --- | ---: | ---: |
+| __ld12tod | 0077F3D2 | 0077F3E8 | 22 | 2 |
+| __ld12tof | 0077F3E8 | 0077F3FE | 22 | 2 |
+
+The first DIR32 operand selects its distinct full format definition; REL32 at
+offset 14 binds the previously reviewed complete 344-byte __ld12cvt owner at
+0077F27A. All four fields and all 44 wrapper bytes compare strictly in MT/ST.
+The former duplicated FID_conflict:__ld12tod inventory names are replaced by
+the actual double/float symbols. The second wrapper must not be treated as a
+second double conversion or given its output width by that provisional name.
+They are contiguous with the reviewed ld12told owner beginning at 0077F3FE.
+
+Private reproducer `.analysis/review_crt_format_records.py` saves archive/data/
+code identity and full boundary review in
+`.analysis/crt-origin-review/float-init/conversion-format-records.json`.
+The format records have actual writable C0300040 flags; static storage does
+not imply runtime immutability. No authored source or Exact credit is added.
+The atof/assignment parser chain and general linked-data source acceptance
+remain open. No compiler cohort or historical proof refresh was run.

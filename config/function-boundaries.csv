@@ -742,3 +742,5 @@ address,end,size,status,evidence
 0x0077ACE8,0x0077B4E2,2042,reviewed,docs/KNOWLEDGE_BASE.md#crt-parser-and-output-complete-code-table-boundaries
 0x0078309E,0x007834D2,1076,reviewed,docs/KNOWLEDGE_BASE.md#crt-parser-and-output-complete-code-table-boundaries
 0x0077834F,0x00778387,56,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-dispatch-initializer-and-runtime-stores
+0x0077F3D2,0x0077F3E8,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
+0x0077F3E8,0x0077F3FE,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers

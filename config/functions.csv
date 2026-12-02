@@ -831,8 +831,8 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077F1E6,25,0x0077F1FE,25,__IsZeroMan,false,0x0077F1E6:0x0077F1FE,reviewed
 0x0077F1FF,123,0x0077F279,123,__ShrMan,false,0x0077F1FF:0x0077F279,reviewed
 0x0077F27A,344,0x0077F3D1,344,__ld12cvt,false,0x0077F27A:0x0077F3D1,reviewed
-0x0077F3D2,22,0x0077F3E7,22,FID_conflict:__ld12tod,false,0x0077F3D2:0x0077F3E7,unreviewed
-0x0077F3E8,22,0x0077F3FD,22,FID_conflict:__ld12tod,false,0x0077F3E8:0x0077F3FD,unreviewed
+0x0077F3D2,22,0x0077F3E7,22,__ld12tod,false,0x0077F3D2:0x0077F3E7,reviewed
+0x0077F3E8,22,0x0077F3FD,22,__ld12tof,false,0x0077F3E8:0x0077F3FD,reviewed
 0x0077F3FE,124,0x0077F479,124,__ld12told,false,0x0077F3FE:0x0077F479,reviewed
 0x0077F47A,61,0x0077F4B6,61,FID_conflict:__atodbl,false,0x0077F47A:0x0077F4B6,unreviewed
 0x0077F4B7,62,0x0077F4F4,62,__atoldbl,false,0x0077F4B7:0x0077F4F4,unreviewed

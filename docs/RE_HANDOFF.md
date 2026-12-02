@@ -360,6 +360,12 @@ complete callees/data before accepting an owner. In particular:
   Narrow/wide flags are distinct (181 differing slots among indices 0..255).
   Reproducer `.analysis/review_crt_ctype.py`; private ctype report. Two complete
   six-byte getters are auxiliary controls only, without new candidate credit.
+- Full private intrncvt.obj format storage is exact in MT/ST: 48 initialized
+  bytes at 0078F7DC..0078F80C, two complete 24-byte records with distinct
+  double/float parameters. This closes __ld12tod 0077F3D2 and __ld12tof
+  0077F3E8, all 22 bytes/two fields each, and corrects duplicated FID names.
+  Both call the reviewed full __ld12cvt. Source/Exact credit is unchanged.
+  Reproducer `.analysis/review_crt_format_records.py`; float-init report.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
