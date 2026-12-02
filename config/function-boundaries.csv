@@ -369,10 +369,10 @@ address,end,size,status,evidence
 0x007783B8,0x0077842D,117,reviewed,docs/KNOWLEDGE_BASE.md#vc71-x87-floating-to-integer-helper
 0x00401850,0x004018ED,157,reviewed,docs/evidence/frame-thread-exact.json
 0x0040A440,0x0040A7A1,865,reviewed,docs/KNOWLEDGE_BASE.md#character-surface-rendering-kernels; raw RET 0x30 at 0x0040A79E and next Video method at 0x0040A7B0 after INT3 alignment
-0x00409A90,0x00409DAF,799,reviewed,docs/KNOWLEDGE_BASE.md#character-surface-rendering-kernels; Ghidra body inventory 799 bytes, raw RET 0x2C at 0x00409DAC and next Video method at 0x00409DB0 after INT3 alignment
-0x0040A0B0,0x0040A431,897,reviewed,docs/KNOWLEDGE_BASE.md#character-surface-rendering-kernels; Ghidra body inventory 897 bytes, raw RET 0x30 at 0x0040A42E and next Video method at 0x0040A440 after INT3 alignment
-0x0040A7B0,0x0040AAD6,806,reviewed,docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; Ghidra body inventory 806 bytes, raw RET 0x30 at 0x0040AAD3 and next Video method at 0x0040AAE0 after 10 INT3 alignment
-0x0040AAE0,0x0040AE08,808,reviewed,docs/KNOWLEDGE_BASE.md#character-surface-rendering-kernels; Ghidra body inventory 808 bytes, raw RET 0x2C at 0x0040AE05 and next Video method at 0x0040AE10 after 8 INT3 alignment
+0x00409A90,0x00409DAF,799,reviewed,"docs/KNOWLEDGE_BASE.md#character-surface-rendering-kernels; Ghidra body inventory 799 bytes, raw RET 0x2C at 0x00409DAC and next Video method at 0x00409DB0 after INT3 alignment"
+0x0040A0B0,0x0040A431,897,reviewed,"docs/KNOWLEDGE_BASE.md#character-surface-rendering-kernels; Ghidra body inventory 897 bytes, raw RET 0x30 at 0x0040A42E and next Video method at 0x0040A440 after INT3 alignment"
+0x0040A7B0,0x0040AAD6,806,reviewed,"docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; Ghidra body inventory 806 bytes, raw RET 0x30 at 0x0040AAD3 and next Video method at 0x0040AAE0 after 10 INT3 alignment"
+0x0040AAE0,0x0040AE08,808,reviewed,"docs/KNOWLEDGE_BASE.md#character-surface-rendering-kernels; Ghidra body inventory 808 bytes, raw RET 0x2C at 0x0040AE05 and next Video method at 0x0040AE10 after 8 INT3 alignment"
 0x0076CA50,0x0076DA0D,4029,reviewed,docs/KNOWLEDGE_BASE.md#scene2-preparebattle-owner-boundary
 0x006AB6A0,0x006AB7A1,257,reviewed,docs/KNOWLEDGE_BASE.md#ikumi-alternate-mode-exact
 0x006AB060,0x006AB698,1592,reviewed,docs/KNOWLEDGE_BASE.md#ikumi-slot08-effects-owner
@@ -522,8 +522,8 @@ address,end,size,status,evidence
 0x00703B70,0x00703C8B,283,reviewed,docs/KNOWLEDGE_BASE.md#akane-initialize; original Akane vtable slot12 owner with native RET 0x00703C8A; CC excluded
 0x00706AD0,0x00707E45,4981,reviewed,docs/KNOWLEDGE_BASE.md#akane-command-recognition; complete 4981-byte owner native RET at 0x00707E44 and eleven following CC alignment bytes excluded
 0x00703D40,0x00706A80,11584,reviewed,docs/evidence/character-02-slot04-exact.json; original Character02 vtable slot 4 at 0x00788EC0 selects the complete native owner and RET 0x00706A7F
-0x005AD550,0x005AEA12,5314,reviewed,docs/evidence/character-21-slot02-exact.json; original Minagi Character21 vtable slot 2 at 0x00788948 binds complete native owner [0x005AD550,0x005AEA12) and RET 0x005AEA11; following alignment excluded
-0x005AA3F0,0x005AD4F9,12553,reviewed,docs/evidence/character-21-slot04-exact.json; original Minagi vtable slot4 0x00788950 selects full native C++ action owner [0x005AA3F0,0x005AD4F9) ending RET 0x005AD4F8; seven subsequent CC alignment bytes excluded
+0x005AD550,0x005AEA12,5314,reviewed,"docs/evidence/character-21-slot02-exact.json; original Minagi Character21 vtable slot 2 at 0x00788948 binds complete native owner [0x005AD550,0x005AEA12) and RET 0x005AEA11; following alignment excluded"
+0x005AA3F0,0x005AD4F9,12553,reviewed,"docs/evidence/character-21-slot04-exact.json; original Minagi vtable slot4 0x00788950 selects full native C++ action owner [0x005AA3F0,0x005AD4F9) ending RET 0x005AD4F8; seven subsequent CC alignment bytes excluded"
 0x0075D8D0,0x0075D962,146,reviewed,docs/evidence/scene6-palette-fades-exact.json
 0x0075D970,0x0075DA25,181,reviewed,docs/evidence/scene6-palette-fades-exact.json
 0x0075DA30,0x0075DB6E,318,reviewed,docs/evidence/scene6-settings-slide-exact.json
@@ -589,3 +589,45 @@ address,end,size,status,evidence
 0x00594EA0,0x0059C495,30197,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-local-effect-owner
 0x005736D0,0x0058830C,85052,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-state-update-owner
 0x00730710,0x0073E783,57459,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-complete-state-candidate
+0x00434060,0x004463D2,74610,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0044DB60,0x0045184B,15595,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0046D970,0x0047C130,59328,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0047C130,0x0048A71E,58862,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00492DB0,0x00497537,18311,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00497540,0x0049D609,24777,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0049D610,0x004ADD85,67445,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x004B6680,0x004C047D,40445,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x004C04B0,0x004D2848,74648,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x004D2BB0,0x004D59D0,11808,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x004D5AD0,0x004D6F4D,5245,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x004DB160,0x004E7EB8,52568,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0059C4A0,0x005A9F97,56055,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x005B2D10,0x005C857E,88174,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00607930,0x006163A8,60024,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00616770,0x00619D4C,13788,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0061F750,0x0062A5D9,44681,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0062A5E0,0x00638D89,59305,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006390E0,0x0063B608,9512,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0063B660,0x0063C95B,4859,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00640710,0x006429C0,8880,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006429C0,0x00653A15,69717,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00653E80,0x006574F6,13942,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00657EA0,0x00659245,5029,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0065CD30,0x0066756A,43066,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00683550,0x00694CF5,71589,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00694D00,0x006A59BC,68796,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006A6330,0x006A93E6,12470,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006A93F0,0x006AB058,7272,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006B06F0,0x006B78F8,29192,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006B7900,0x006BE9B6,28854,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006BE9C0,0x006CFBA5,70117,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006CFF80,0x006D23F5,9333,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006D6E40,0x006D93F0,9648,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006D93F0,0x006E8130,60736,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006EF410,0x006F2F1E,15118,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x006F2F20,0x007039CB,68267,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x0070BC00,0x007124FD,26877,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00712500,0x00721991,62609,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00725C00,0x00726F0E,4878,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x00729CC0,0x00730706,27206,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
+0x007472C0,0x00750D29,39529,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review

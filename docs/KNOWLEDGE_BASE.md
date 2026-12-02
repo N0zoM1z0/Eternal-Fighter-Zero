@@ -9484,3 +9484,84 @@ are retained. Unbracing the first state-257 frame condition, folding the
 were byte-neutral and reverted. Park those controls until new evidence
 explains the register cursor transition. The complete selected unit and
 workbench README preserve the current falsifiable mismatch.
+
+### Remaining character owner review
+
+Reviewed the remaining large character contributions directly against canonical
+EFZ.exe, independently of source recovery and Exact acceptance. The original
+constructor vptr operands identify each 13-slot child table; its actual slot
+operand identifies each virtual owner below. The four alternate-mode helpers
+are selected by original direct calls with the unchanged ECX receiver, followed
+by an exit from the outer owner. Nanase tests signed byte field3458 == 1;
+Ikumi tests signed byte field3460 == 1. These helper extents are separate
+contributions and are not part of the outer owner or inherited vtable entries.
+
+Every listed code interval decodes contiguously through its final RET; every
+direct local branch and address-table entry targets an original instruction
+start inside that interval. Each compact dispatch's original unsigned range
+check determines its selector extent, and its maximum selector determines the
+complete address-table extent. Tables immediately follow the code and precede
+only 0..15 CC alignment bytes or the next independently entered owner. All
+address entries are distinct in this batch. All entries, prologues, saved
+registers, epilogues, table transitions and following entries were checked.
+An end below is exclusive and includes all owned tables, excluding padding.
+This establishes boundary and authored origin only: no source or Exact credit.
+
+| Owner | Entry | Vtable operand / direct call | Code bytes | Address entries | Selector bytes | Complete end | Frame |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Character09::Slot06 | 00434060 | 00788150 | 73774 | 130 | 316 | 004463D2 | 0x51C |
+| Character09::Slot07 | 0044DB60 | 00788154 | 15383 | 28 | 100 | 0045184B | 0x184 |
+| Character00::Slot06 | 0046D970 | 0078834C | 58518 | 125 | 310 | 0047C130 | 0x37C |
+| Character00::UpdateAlternateState | 0047C130 | call 0046D98F | 58052 | 125 | 310 | 0048A71E | 0x3E0 |
+| Character00::Slot07 | 00492DB0 | 00788350 | 18115 | 24 | 100 | 00497537 | 0x268 |
+| Character00::UpdateAlternateEffects | 00497540 | call 00492DD1 | 24545 | 33 | 100 | 0049D609 | 0x2F0 |
+| Character06::Slot06 | 0049D610 | 00788414 | 66558 | 143 | 315 | 004ADD85 | 0x394 |
+| Character06::Slot07 | 004B6680 | 00788418 | 40101 | 61 | 100 | 004C047D | 0x1B0 |
+| Character18::Slot06 | 004C04B0 | 00788508 | 73741 | 147 | 319 | 004D2848 | 0x430 |
+| Character18::Slot04 | 004D2BB0 | 00788500 | 11808 | 0 | 0 | 004D59D0 | 0x14 |
+| Character18::Slot02 | 004D5AD0 | 007884F8 | 5245 | 0 | 0 | 004D6F4D | 0xC |
+| Character18::Slot07 | 004DB160 | 0078850C | 52180 | 72 | 100 | 004E7EB8 | 0x22C |
+| Character21::Slot06 | 0059C4A0 | 00788958 | 55130 | 151 | 321 | 005A9F97 | 0x258 |
+| Character21::Slot07 | 005B2D10 | 0078895C | 87798 | 69 | 100 | 005C857E | 0x1BC |
+| Character04::Slot06 | 00607930 | 00788B94 | 59143 | 139 | 325 | 006163A8 | 0x2E8 |
+| Character04::Slot04 | 00616770 | 00788B8C | 13788 | 0 | 0 | 00619D4C | 0x14 |
+| Character04::Slot07 | 0061F750 | 00788B98 | 44350 | 58 | 99 | 0062A5D9 | 0x200 |
+| Character13::Slot06 | 0062A5E0 | 00788C10 | 58461 | 132 | 316 | 00638D89 | 0x294 |
+| Character13::Slot04 | 006390E0 | 00788C08 | 9512 | 0 | 0 | 0063B608 | 0x14 |
+| Character13::Slot02 | 0063B660 | 00788C00 | 4859 | 0 | 0 | 0063C95B | 0xC |
+| Character13::Slot07 | 00640710 | 00788C14 | 8708 | 18 | 100 | 006429C0 | 0x14C |
+| Character20::Slot06 | 006429C0 | 00788C90 | 68853 | 137 | 316 | 00653A15 | 0x4A4 |
+| Character20::Slot04 | 00653E80 | 00788C88 | 13942 | 0 | 0 | 006574F6 | 0x14 |
+| Character20::Slot02 | 00657EA0 | 00788C80 | 5029 | 0 | 0 | 00659245 | 0xC |
+| Character20::Slot07 | 0065CD30 | 00788C94 | 42714 | 63 | 100 | 0066756A | 0x26C |
+| Character14::Slot06 | 00683550 | 00788D8C | 70695 | 143 | 322 | 00694CF5 | 0x440 |
+| Character14::UpdateAlternateState | 00694D00 | call 0068356F | 67912 | 141 | 320 | 006A59BC | 0x3E8 |
+| Character14::Slot04 | 006A6330 | 00788D84 | 12470 | 0 | 0 | 006A93E6 | 0x14 |
+| Character14::Slot01 | 006A93F0 | 00788D78 | 7272 | 0 | 0 | 006AB058 | 0x4B4 |
+| Character14::Slot07 | 006B06F0 | 00788D90 | 28880 | 53 | 100 | 006B78F8 | 0x1E4 |
+| Character14::UpdateAlternateEffects | 006B7900 | call 006B0710 | 28542 | 53 | 100 | 006BE9B6 | 0x1E4 |
+| Character12::Slot06 | 006BE9C0 | 00788DFC | 69257 | 135 | 320 | 006CFBA5 | 0x41C |
+| Character12::Slot04 | 006CFF80 | 00788DF4 | 9333 | 0 | 0 | 006D23F5 | 0x14 |
+| Character12::Slot07 | 006D6E40 | 00788E00 | 9448 | 25 | 100 | 006D93F0 | 0x124 |
+| Character01::Slot06 | 006D93F0 | 00788E64 | 59898 | 130 | 318 | 006E8130 | 0x384 |
+| Character01::Slot07 | 006EF410 | 00788E68 | 14906 | 28 | 100 | 006F2F1E | 0x168 |
+| Character02::Slot06 | 006F2F20 | 00788EC8 | 67400 | 138 | 315 | 007039CB | 0x3A8 |
+| Character02::Slot07 | 0070BC00 | 00788ECC | 26637 | 35 | 100 | 007124FD | 0x1C0 |
+| Character16::Slot06 | 00712500 | 00788F70 | 61750 | 135 | 319 | 00721991 | 0x358 |
+| Character16::Slot02 | 00725C00 | 00788F60 | 4878 | 0 | 0 | 00726F0E | 0xC |
+| Character16::Slot07 | 00729CC0 | 00788F74 | 26946 | 40 | 100 | 00730706 | 0x2E8 |
+| Character17::Slot07 | 007472C0 | 00788FD4 | 39269 | 40 | 100 | 00750D29 | 0x268 |
+
+Useful next targets are Kaori Slot02 (4,859 bytes), Akiko Slot02 (4,878 bytes),
+Kaori Slot07 (8,880 bytes including tables), and EX Nanase Slot07 (9,648 bytes
+including tables). Their existing command/effect siblings provide falsifiable
+source hypotheses; EFZ's own bytes remain the authority. Larger state owners
+can reuse the bounded native-reachable group analysis used for Mio and NayukiB.
+Minagi Slot07 is the largest open effect owner and should not be mistaken for
+a small leaf. The unusually 99-byte Mai effect selector ends at case 498;
+assuming a universal 100-byte selector would include unrelated padding.
+
+Only inventory names, reviewed origin/boundary ledgers and generated progress
+changed for this review. No source, exact recipe or historical certificate was
+changed or replayed. Remaining early rendering helpers and the CRT region
+still need independent attribution and complete-boundary review.

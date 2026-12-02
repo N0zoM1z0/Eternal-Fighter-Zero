@@ -2560,3 +2560,26 @@ Next substantial owner: NayukiB Character17::Slot07 at 0x007472C0,
 39,269 inventory code bytes, original vtable operand 0x00788FD4. Review its
 complete code/table contribution and build a full candidate with local scripts.
 The state register gap and Kanna's separate 40-byte gap remain open.
+
+### Expand origin and complete-boundary review
+
+The remaining-character batch reviewed 42 complete owners against original
+constructor/vtable operands or the actual mode-gated direct calls. It covers
+1,575,800 code bytes plus all 17,365 owned table bytes. Entries, contiguous
+code, actual local branch destinations, all 31 compact dispatches, every table
+destination, final RETs and excluded CC alignment were checked. The Knowledge
+Base's remaining-character table records each original operand and full extent.
+There is no new source or Exact credit. No native source replay was needed.
+
+Nanase field3458 == 1 and Ikumi field3460 == 1 select separately owned alternate
+state/effect handlers: 0047C130/00497540 and 00694D00/006B7900. Preserve those
+boundaries rather than merging them into the virtual dispatchers. Mai's effects
+have 99 selector bytes, not the common 100. Useful bounded next reconstruction
+targets: Kaori Slot02, Akiko Slot02, Kaori Slot07 and EX Nanase Slot07. Continue
+origin/boundary review of the remaining early renderer helpers and CRT region;
+do not classify from provisional names alone. NayukiB's complete state draft
+and its register-allocation gap remain unchanged.
+
+Commit messages now use gpt-6.1-sol: with the user's configured Git author and
+committer. The accidental GPT Web identities were corrected locally without
+changing trees, messages or dates; no remote was changed.
