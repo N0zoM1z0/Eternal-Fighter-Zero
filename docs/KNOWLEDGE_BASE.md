@@ -10339,3 +10339,35 @@ the complete codegen. B-button close range uses +/-70, ground C throw uses
 strict +/-40, and the airborne C group tries throw 248, forward action 210
 and ordinary action 209 in that order. Shared headers are unchanged; only
 this new unit was replayed and the completed draft was removed.
+
+### MizukaB exact command recognition
+
+Character18::Slot02 at 0x004D5AD0 is strict Exact in
+src/Character18Commands.cpp: all 5,245 bytes and five independently bound
+double-zero operands compare with zero differences after final promoted-source
+canonical selected replay of character-18-slot02. Original vtable operand
+007884F8, 1,518 instructions, 246 direct local branches, 0x0C frame,
+EBP-0xC receiver, EBP-0x4 index, EBP-0x5 buttons and EBP-0x6 stage are reviewed.
+RET at 004D6F4C ends the owner; three CC bytes precede the CPU owner at
+004D6F50. There are no calls or owned tables. Certificate:
+docs/evidence/character-18-slot02-exact.json.
+
+The function resets recognizedCommand to 99 and preserves all sixteen
+priority-ordered scans through the 180-frame history. The initial 135-frame
+scan recognizes command 0x5A through six stages, with grounded Y required at
+its first stage and actual competing-button cancellation gates. The action
+owner separately enforces that command's health/meter/grounded requirements.
+Remaining scans cover facing-sensitive motions, a five-frame release edge,
+four attack buttons and the two movement commands. Keep their actual window
+starts, direction arithmetic and high-button result weights. All five
+original floating operands bind initialized double zero at 007872F8.
+
+The fifth scan has an original asymmetric result: after reaching stage three,
+a later attack button returns a 0x50-based result, while a button on the final
+direction frame returns a 0x14-based result. Both paths use the same three
+button-mask weights. The sixth scan uses 0x14 on both paths. Do not normalize
+the fifth scan to its neighbor or another character; the complete original
+code comparison verifies these distinct stores. One real unsigned-byte stage
+represents both motion stages and the release scan's zero/one state without
+extra locals. Shared headers are unchanged; only this new unit was replayed
+and the completed draft was removed.

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "selected serial pinned VC7.1 native replay; no shared-header edits or whole-cohort replay",
+  "boundary_review": {
+    "address": "0x004D5AD0",
+    "exclusive_end": "0x004D6F4D",
+    "size": 5245,
+    "instructions": 1518,
+    "frame": "0x0C",
+    "receiver": "EBP-0xC",
+    "index": "EBP-0x4",
+    "buttons": "EBP-0x5",
+    "stage": "EBP-0x6",
+    "vtable": "0x007884F0",
+    "vtable_slot": 2,
+    "vtable_operand": "0x007884F8",
+    "terminal_return": "0x004D6F4C",
+    "following_alignment_bytes": 3,
+    "next_owner": "0x004D6F50",
+    "internal_direct_branches": 246,
+    "direct_calls": 0,
+    "local_tables": 0,
+    "history_scans": 16,
+    "history_capacity": 180,
+    "relocations": 5,
+    "initialized_floating_operands": 5
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 5245,
+      "matched_bytes": 5245,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 394,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 004D5C5A original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 866,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 004D5E32 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1772,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 004D61BC original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2555,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 004D64CB original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3345,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 004D67E1 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "842484391db10d8b5f08ceeddc8b705567f9cf858a2c0a5f33b1adfcea2eee85",
+      "target_extent_sha256": "842484391db10d8b5f08ceeddc8b705567f9cf858a2c0a5f33b1adfcea2eee85",
+      "unit": "character-18-slot02",
+      "symbol": "?Slot02@Character18@@UAEXXZ",
+      "target_address": "0x004D5AD0",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "4fa5a5a083db33027a6cf29cc74677d4ccd47913b9b7ba77bcbe597d715e76b5",
+      "object_sha256": "01f2dda2b8898c32cc8e8aa97f874d0d6988ceada2a1703644c52d6f22b8ae6e",
+      "source_sha256": "f3c82c32f5fa001c55345bff760c921b2351e8975af3157c8671bd440425f1b4",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "9040e3728c84a0fb2cab9bec55058f5ee671e2dbeaf67d99274fb0ac297a7e40",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "06e2b1c3da3ff8db8287de75a3de9a3a8029fafd8fa674b9c9009dc56922ed4c",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

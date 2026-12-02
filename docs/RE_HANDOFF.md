@@ -2916,3 +2916,21 @@ clears and four facing calls are restored. Certificate:
 docs/evidence/character-18-slot04-exact.json. No shared-header changes or
 other owner replay; the completed draft was removed. Slot02 at 004D5AD0 is
 the next useful bounded owner for this character.
+
+### MizukaB Slot02 complete exact recovery
+
+Character18::Slot02 at 0x004D5AD0 is strict Exact in
+src/Character18Commands.cpp: 5,245/5,245 bytes, five original-bound double-zero
+operands and zero differences after final-source canonical selected replay.
+All sixteen history scans, 1,518 instructions, 246 local branches, 0x0C frame,
+original vtable operand 007884F8 and complete return/alignment boundary are
+reviewed. Keep the initial command-0x5A scan, default sentinel 99, actual scan
+windows and the fifth scan's 0x50/0x14 result asymmetry. Certificate:
+docs/evidence/character-18-slot02-exact.json. No shared-header changes or
+other owner replay; the completed draft was removed.
+
+MizukaB's remaining substantial owners are Slot06 at 004C04B0 and Slot07 at
+004DB160; their reviewed complete boundaries and existing field view are
+available. Other large open effects include Nagamori Slot07 at 004B6680 and
+Mai Slot07 at 0061F750. Preserve selected replay and original-byte authority;
+the larger state gaps and CRT descriptor targets remain open independently.

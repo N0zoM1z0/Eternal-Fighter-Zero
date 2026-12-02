@@ -251459,3 +251459,48 @@ type = "REL32"
 symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
 target = 0x0040F170
 evidence = "EFZ.exe 004D59BF original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[units.character-18-slot02]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character18Commands.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-18-slot02/Character18Commands.obj"
+symbol = "?Slot02@Character18@@UAEXXZ"
+target_address = 0x004D5AD0
+size = 5245
+
+[[units.character-18-slot02.relocations]]
+offset = 394
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 004D5C5A original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-18-slot02.relocations]]
+offset = 866
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 004D5E32 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-18-slot02.relocations]]
+offset = 1772
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 004D61BC original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-18-slot02.relocations]]
+offset = 2555
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 004D64CB original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-18-slot02.relocations]]
+offset = 3345
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 004D67E1 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
