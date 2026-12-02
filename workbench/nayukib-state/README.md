@@ -39,3 +39,48 @@ comparison with the literal on the left were byte-neutral controls. They
 were reverted and are parked until new evidence predicts different codegen.
 Next work on this candidate should explain the actual register allocation
 transition rather than repeat those source-style controls.
+
+## Read-only allocator result trace
+
+The complete ordinary selected replay still has 157 differences. The local
+four-breakpoint C2 observer reproduces exactly the ordinary 57,459-byte code
+and all 1,333 relocations. It records 6,627 requests, 6,563 cursor writes,
+15,819 emission events and 7,208 post-lookup hits. Pairing each request with its
+next post-lookup event accounts for all requests; the other 581 hits are cached
+paths, not additional allocation returns.
+
+The first divergent receiver at owner offset A9EA / 0073B0FA is request 5194
+(zero-based): kind1 returns the EAX descriptor 108A9804 and advances cursor
+108A9738 to 108A973C. Original code uses EDX. Request 5193 emits the matching
+receiver before the attackCollisionResult clear at offset A9DD, returns EDX
+and advances to EAX; no intervening request appears before 5194.
+
+Pointer-only emission matching is insufficient here too: 60 requested node
+addresses later appear only as kindBB owned address-table data, and one has no
+later pointer occurrence. All 61 return EAX without a cursor write. Three other
+no-advance requests return ECX and correspond to emitted virtual-call receiver
+loads. They must not be counted as missing instructions.
+
+A bounded real-operation control rewrites only state257's conditional clear as
+`(field000a < 2) && (attackCollisionResult = 0);`. Its full code/table comparison
+still has 157 differences in the same positions; all 15,357 normalized instruction forms,
+lengths, addresses and non-register operands agree. The inverse-guard OR form
+produces identical complete code and relocations and was retired as a duplicate.
+
+The control's matched instrumented build has 6,628 requests / 6,564 cursor
+writes, with the same 15,819 emissions and 581 cached hits. Its extra request
+5194 returns EAX and advances the cursor; there is no later MOV-kind emission
+for that request, while the pointer later holds owned table data. The following
+receiver is request 5195 and becomes ECX, still not original EDX. Thus this
+real conditional-expression lowering can advance allocation without adding a
+machine instruction; the earlier Nagamori result about its own no-advance
+requests must not be generalized to every source form. This failed control is
+not a reason to add inert boolean operations or branches to the reconstruction.
+
+The baseline source/headers/recipe remain unchanged. Private reproducers
+`.analysis/nayukib-state-iteration/trace-results.py` and `analyze-c2-results.py`
+retain both complete traces, validated ordinary/instrumented identity, the
+conditional-clear control and paired summaries. Native jobs were serial,
+one CPU, nice 10, bounded to 120 seconds and exited zero. The production
+backend variant remains unproved; next work needs a source/producer distinction
+that predicts original EDX, without repeating these allocator rotations.

@@ -12049,3 +12049,36 @@ all eleven writer fields, all six initializer fields and explicit pending
 statuses. No authored source, Exact row, accepted proof or compiler cohort
 changed. This distinguishes initialized trap state from the later conversion
 assignments without assuming startup order or runtime coverage.
+
+### NayukiB complete allocator returns and real conditional-clear control
+
+The complete Character17 Slot06 candidate remains unaccepted: selected native
+replay compares all 57,459 bytes and 1,333 fields with 157 differences. A fresh
+read-only C2 result trace equals ordinary code/relocations. All 6,627 requests
+pair with their next post-lookup return; 581 other hits are cached paths.
+
+The first mismatch at 0073B0FA / offset A9EA is request 5194: EAX result with
+normal cursor advance, while original code uses EDX. Previous request 5193
+emits the matching receiver before attackCollisionResult's clear at A9DD;
+no intervening request appears. Sixty requested pointers later hold only owned
+kindBB table data and one has no later occurrence; these 61 return EAX without
+advancing. Three other no-advance requests do emit virtual-call receiver loads
+and return ECX. Pointer-only matching and no-advance are not emission proofs.
+
+A real conditional-clear short-circuit control adds one advancing request at
+5194, without a later MOV-kind emission for that request; its pointer is reused
+for table data at DEB5. The next receiver becomes ECX, not original EDX. The
+full comparison still differs at the same 157 positions; all 15,357 normalized
+instruction forms, lengths, addresses and non-register operands agree. The
+inverse-guard OR control generates identical complete code/relocations and
+its duplicate products were removed. Neither control changes the baseline.
+
+This advancing request differs from the no-advance requests measured in the
+retained Nagamori experiment. Keep both findings owner-specific; no original
+backend stream or Standard-producer cause is proved, and inert source must
+not compensate for the gap. Details and parked controls are in
+[the NayukiB workbench](../workbench/nayukib-state/README.md#read-only-allocator-result-trace).
+Private `c2-results-analysis.json` and reproducers under
+`.analysis/nayukib-state-iteration` retain paired observations, full comparisons
+and bounded single-CPU/nice-10 exit logs. Source, shared headers, Exact entries
+and historical certificates remain unchanged.
