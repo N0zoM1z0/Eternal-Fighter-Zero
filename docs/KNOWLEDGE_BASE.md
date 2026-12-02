@@ -9983,3 +9983,32 @@ ___mtold12 references the independently bound cookie at 0078F050, calls
 ___shl_12 at 00782F65 four times and ___add_12 at 00782F07 twice, and finishes
 with @__security_check_cookie@4 at 007781DC. All fifteen relocation fields,
 including the actual COFF addends, agree in the complete 506-byte comparison.
+
+### Kaori exact action selection
+
+Character13::Slot04 at 0x006390E0 is strict Exact in
+src/Character13Action.cpp: 9,512/9,512 bytes, all eighty original-bound
+relocations and zero differences after final promoted-source canonical replay
+of character-13-slot04. The original vtable operand 0x00788C08, 2,420
+instructions, 389 local branches, 0x14 frame, EBP-0x4 receiver and complete
+RET at 0x0063B607 are reviewed. Eight CC alignment bytes precede the next
+owner at 0x0063B610; this function owns no table or EH tail. Certificate:
+docs/evidence/character-13-slot04-exact.json.
+
+The source restores all 37 virtual pose resets, 33 buffered-button clears and
+four opponent-facing calls. Thirty-seven direct call operands and 43 floating
+operands bind actual canonical destinations and initialized data. Kaori's
+0x5D special command requires health below 0xD05, meter >= 3000, grounded Y,
+frame flag 8, collision result != 6 and sequence-315 priority; its collision
+gate differs from the ordinary cancel gates. The command-0x34 gate retains
+the actual duplicated > 1 tests, while later cancels compare against >= 2.
+
+Preserve byte increments for dash/action counters, the native < 1 air-counter
+thresholds, (1 - recognizedCommand * 2) direction math and multiplication by
+-1 for reversed facing. Floating distance is evaluated before multiplying by
+the converted direction. Airborne normal-button branches use positive gates
+with common returns; the C-button tree tests airborne actions first, and its
+ground throw evaluates both X-distance bounds before opponent Y equality.
+These condition and operand orders reproduce the native x87 and branch flow.
+Shared headers are unchanged; only this new source unit was replayed. The
+completed workbench candidate was removed.

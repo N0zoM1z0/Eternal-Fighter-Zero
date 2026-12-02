@@ -2747,3 +2747,17 @@ were checked. Previously reviewed string, mantissa, floating-control and /GS
 destinations close the bindings. The Knowledge Base records every extent,
 member and nonlocal symbol. This adds standard-library origin/boundary review
 only, with no authored source or Exact credit and no native cohort replay.
+
+### Kaori Slot04 complete exact recovery
+
+Character13::Slot04 at 0x006390E0 is strict Exact in
+src/Character13Action.cpp: 9,512/9,512 bytes, eighty original-bound relocations
+and zero differences after final promoted-source canonical selected replay.
+The original vtable operand 0x00788C08, 2,420 instructions, 389 local branches,
+0x14 frame and complete return/alignment boundary are reviewed. Preserve the
+special collision thresholds, byte counter increments, direction arithmetic
+and native floating condition order. All 37 pose resets, 33 buffered-button
+clears and four facing calls are restored. Certificate:
+docs/evidence/character-13-slot04-exact.json. No shared-header changes or
+other owner replay; the completed workbench draft was removed. Continue with
+EX Nanase Slot04 at 006CFF80 or the separately parked larger state owners.
