@@ -1,5 +1,5 @@
 // Complete Mai local-effect update at 0x0061F750.
-#include "../../src/CharacterViews.h"
+#include "CharacterViews.h"
 #include <cstdlib>
 struct MaiEffectFields {
     unsigned char inherited[0x3138];

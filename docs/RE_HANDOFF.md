@@ -60,7 +60,10 @@ order are restored. Shared headers are unchanged; Ayu state remains open.
 
 Mai Slot04 is accepted in `src/Character04Action.cpp`: 13,788 complete bytes,
 106 original-bound relocations, zero differences after final-source selected
-native replay. Shared headers are unchanged. Mai state and effects remain open.
+native replay. Mai Slot07 is also accepted in `src/Character04Effects.cpp`:
+44,681 complete bytes including both tables, 437 original-bound relocations,
+zero differences after selected native replay. Shared headers are unchanged;
+Mai state remains open.
 
 MizukaB Slot06 is accepted in `src/Character18State.cpp`: 74,648 complete bytes,
 1,596 original-bound relocations, zero differences (`adeef14`). Both Ikumi
@@ -80,14 +83,6 @@ The accepted Nagamori proximity/effect units use
 nonvirtual MarkEffectCollision declaration without changing object size;
 it has not been integrated into the shared view. The new state candidate
 uses it too. Do not replace accepted shared headers with provisional copies.
-
-## Mai effects ready for canonical replay
-
-The complete Slot07 candidate is in `workbench/mai-effects/Character04Effects.cpp`.
-Standalone strict comparison is zero differences for all 44,681 bytes and 437
-original-bound relocations, including both tables. Shared headers are unchanged.
-Move it into `src/`, add the explicit unit recipe, replay only that unit, then
-record Source/Exact and regenerate progress. See the final Mai knowledge note.
 
 ## Immediate candidate: Nagamori Slot06
 

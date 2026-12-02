@@ -1,0 +1,4076 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "Final-source selected serial pinned VC7.1 native replay of character-04-slot07; complete original instructions, both tables, all branches and original-bound relocations reviewed.",
+  "boundary_review": {
+    "address": "0x0061F750",
+    "exclusive_end": "0x0062A5D9",
+    "size": 44681,
+    "code_size": 44350,
+    "instructions": 9747,
+    "internal_direct_branches": 739,
+    "frame": "0x200",
+    "receiver": "EBP-0x5C",
+    "saved_registers": [
+      "EBX",
+      "ESI"
+    ],
+    "vtable_operand": "0x00788B98",
+    "terminal_return": "0x0062A48D",
+    "following_alignment_bytes": 7,
+    "next_owner": "0x0062A5E0",
+    "direct_calls": 98,
+    "virtual_emit_calls": 22,
+    "virtual_remove_calls": 52,
+    "floating_conversion_calls": 60,
+    "rand_calls": 16,
+    "random_range_calls": 1,
+    "floating_operands": 279,
+    "owned_label_relocations": 60,
+    "table_entries": 58,
+    "selector_bytes": 99,
+    "explicit_cases": 57,
+    "default_selectors": 42,
+    "sha256": "7ba5efe7731836d49bed5ed90b7b2103a9931e7d693f30f77b33ac705b92cf15"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 44681,
+      "matched_bytes": 44681,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 55,
+          "target": 4215952,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0EffectSpawn@@QAE@XZ",
+          "evidence": "Original call operand 0061F787; independently established native destination 00405490 for ??0EffectSpawn@@QAE@XZ, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 288,
+          "target": 4272272,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z",
+          "evidence": "Original call operand 0061F870; independently established native destination 00413090 for ?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 343,
+          "target": 6464886,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63576",
+          "evidence": "Original code/table operand 0061F8A7; reviewed owned compiler label $L63576 at owner offset AE26.",
+          "local_target_offset": 44582,
+          "addend": 0
+        },
+        {
+          "offset": 350,
+          "target": 6464654,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63702",
+          "evidence": "Original code/table operand 0061F8AE; reviewed owned compiler label $L63702 at owner offset AD3E.",
+          "local_target_offset": 44350,
+          "addend": 0
+        },
+        {
+          "offset": 417,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 0061F8F1 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 449,
+          "target": 7896344,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f947ae147ae147b",
+          "evidence": "Original operand 0061F911 addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 493,
+          "target": 7896328,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfb999999999999a",
+          "evidence": "Original operand 0061F93D addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 525,
+          "target": 7896344,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f947ae147ae147b",
+          "evidence": "Original operand 0061F95D addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 569,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 0061F989 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 601,
+          "target": 7896344,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f947ae147ae147b",
+          "evidence": "Original operand 0061F9A9 addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 645,
+          "target": 7896328,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfb999999999999a",
+          "evidence": "Original operand 0061F9D5 addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 677,
+          "target": 7896344,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f947ae147ae147b",
+          "evidence": "Original operand 0061F9F5 addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 721,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 0061FA21 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 753,
+          "target": 7896328,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfb999999999999a",
+          "evidence": "Original operand 0061FA41 addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 778,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0061FA5A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 810,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 0061FA7A addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 842,
+          "target": 7896328,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfb999999999999a",
+          "evidence": "Original operand 0061FA9A addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 867,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0061FAB3 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 921,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0061FAE9 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 946,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0061FB02 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 978,
+          "target": 7896624,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c03e000000000000",
+          "evidence": "Original operand 0061FB22 addresses 00787E30; canonical PE binary64 bits and initialized COFF __real@c03e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1015,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0061FB47; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 1048,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0061FB68; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 1111,
+          "target": 4223232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z",
+          "evidence": "Original call operand 0061FBA7; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 2500,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00620114 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2525,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 0062012D addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2550,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620146 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2582,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00620166 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2607,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 0062017F addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2632,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620198 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2958,
+          "target": 7896432,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c000000000000000",
+          "evidence": "Original operand 006202DE addresses 00787D70; canonical PE binary64 bits and initialized COFF __real@c000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2983,
+          "target": 7896432,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c000000000000000",
+          "evidence": "Original operand 006202F7 addresses 00787D70; canonical PE binary64 bits and initialized COFF __real@c000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3008,
+          "target": 7897048,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa999999999999a",
+          "evidence": "Original operand 00620310 addresses 00787FD8; canonical PE binary64 bits and initialized COFF __real@3fa999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3171,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006203B3 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3196,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006203CC addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3228,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006203EC addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3253,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620405 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3729,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006205E1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3754,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006205FA addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4058,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062072A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4083,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620743 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4645,
+          "target": 7900096,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082700000000000",
+          "evidence": "Original operand 00620975 addresses 00788BC0; canonical PE binary64 bits and initialized COFF __real@4082700000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4695,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006209A7 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4727,
+          "target": 7896760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4049000000000000",
+          "evidence": "Original operand 006209C7 addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4777,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006209F9 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4809,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620A19 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4834,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620A32 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4866,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620A52 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4891,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620A6B addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5040,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620B00 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5065,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620B19 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5214,
+          "target": 7897200,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4004000000000000",
+          "evidence": "Original operand 00620BAE addresses 00788070; canonical PE binary64 bits and initialized COFF __real@4004000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5239,
+          "target": 7898216,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bf8eb851eb851eb8",
+          "evidence": "Original operand 00620BC7 addresses 00788468; canonical PE binary64 bits and initialized COFF __real@bf8eb851eb851eb8 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5281,
+          "target": 7893736,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3feccccccccccccd",
+          "evidence": "Original operand 00620BF1 addresses 007872E8; canonical PE binary64 bits and initialized COFF __real@3feccccccccccccd agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5306,
+          "target": 7897808,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfa1eb851eb851ec",
+          "evidence": "Original operand 00620C0A addresses 007882D0; canonical PE binary64 bits and initialized COFF __real@bfa1eb851eb851ec agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5898,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620E5A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5923,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00620E73 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 6066,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00620F02; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 6100,
+          "target": 7898056,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4048800000000000",
+          "evidence": "Original operand 00620F24 addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 6105,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00620F29; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 6774,
+          "target": 7896760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4049000000000000",
+          "evidence": "Original operand 006211C6 addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 6846,
+          "target": 4981888,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?VectorAngle@SecondaryPose@@QAENNN@Z",
+          "evidence": "Original call operand 0062120E; independently established native destination 004C0480 for ?VectorAngle@SecondaryPose@@QAENNN@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 6851,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00621213; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 6870,
+          "target": 7898632,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bf81eb851eb851ec",
+          "evidence": "Original operand 00621226 addresses 00788608; canonical PE binary64 bits and initialized COFF __real@bf81eb851eb851ec agree.",
+          "addend": 0
+        },
+        {
+          "offset": 6919,
+          "target": 4407312,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z",
+          "evidence": "Original call operand 00621257; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 7001,
+          "target": 7896856,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff6666666666666",
+          "evidence": "Original operand 006212A9 addresses 00787F18; canonical PE binary64 bits and initialized COFF __real@3ff6666666666666 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 7050,
+          "target": 4407312,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z",
+          "evidence": "Original call operand 006212DA; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 7743,
+          "target": 4227264,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetSceneTimer@Context@@QAEXH@Z",
+          "evidence": "Original call operand 0062158F; independently established native destination 004080C0 for ?SetSceneTimer@Context@@QAEXH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8000,
+          "target": 4262672,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetTint@Secondary@@QAEXEH@Z",
+          "evidence": "Original call operand 00621690; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8063,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006216CF; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8097,
+          "target": 7896976,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404a000000000000",
+          "evidence": "Original operand 006216F1 addresses 00787F90; canonical PE binary64 bits and initialized COFF __real@404a000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8102,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006216F6; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8141,
+          "target": 4223232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z",
+          "evidence": "Original call operand 0062171D; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8418,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00621832; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8458,
+          "target": 7898056,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4048800000000000",
+          "evidence": "Original operand 0062185A addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8463,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062185F; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8650,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062191A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8690,
+          "target": 7898056,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4048800000000000",
+          "evidence": "Original operand 00621942 addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8695,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00621947; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8882,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00621A02; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 8922,
+          "target": 7898056,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4048800000000000",
+          "evidence": "Original operand 00621A2A addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8927,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00621A2F; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 9032,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00621A98 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9057,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00621AB1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9652,
+          "target": 7896256,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa70a3d70a3d70a",
+          "evidence": "Original operand 00621D04 addresses 00787CC0; canonical PE binary64 bits and initialized COFF __real@3fa70a3d70a3d70a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9930,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00621E1A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9955,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00621E33 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9980,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00621E4C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10735,
+          "target": 7896304,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f847ae147ae147b",
+          "evidence": "Original operand 0062213F addresses 00787CF0; canonical PE binary64 bits and initialized COFF __real@3f847ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10747,
+          "target": 7897784,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c04e000000000000",
+          "evidence": "Original operand 0062214B addresses 007882B8; canonical PE binary64 bits and initialized COFF __real@c04e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10777,
+          "target": 4407312,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z",
+          "evidence": "Original call operand 00622169; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 10820,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00622194 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10845,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006221AD addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11721,
+          "target": 7896504,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe3333333333333",
+          "evidence": "Original operand 00622519 addresses 00787DB8; canonical PE binary64 bits and initialized COFF __real@3fe3333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11884,
+          "target": 7896328,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfb999999999999a",
+          "evidence": "Original operand 006225BC addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11909,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006225D5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12511,
+          "target": 7896304,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f847ae147ae147b",
+          "evidence": "Original operand 0062282F addresses 00787CF0; canonical PE binary64 bits and initialized COFF __real@3f847ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12523,
+          "target": 7896624,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c03e000000000000",
+          "evidence": "Original operand 0062283B addresses 00787E30; canonical PE binary64 bits and initialized COFF __real@c03e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12553,
+          "target": 4407312,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z",
+          "evidence": "Original call operand 00622859; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 12596,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00622884 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12621,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062289D addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14554,
+          "target": 7896520,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff199999999999a",
+          "evidence": "Original operand 0062302A addresses 00787DC8; canonical PE binary64 bits and initialized COFF __real@3ff199999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14579,
+          "target": 7896248,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff0000000000000",
+          "evidence": "Original operand 00623043 addresses 00787CB8; canonical PE binary64 bits and initialized COFF __real@bff0000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14604,
+          "target": 7896312,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa47ae147ae147b",
+          "evidence": "Original operand 0062305C addresses 00787CF8; canonical PE binary64 bits and initialized COFF __real@3fa47ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14737,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006230E1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15097,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 00623249 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15129,
+          "target": 7898016,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4089000000000000",
+          "evidence": "Original operand 00623269 addresses 007883A0; canonical PE binary64 bits and initialized COFF __real@4089000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15161,
+          "target": 7898296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c07e000000000000",
+          "evidence": "Original operand 00623289 addresses 007884B8; canonical PE binary64 bits and initialized COFF __real@c07e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15312,
+          "target": 7896448,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe999999999999a",
+          "evidence": "Original operand 00623320 addresses 00787D80; canonical PE binary64 bits and initialized COFF __real@3fe999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15337,
+          "target": 7896424,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfe0000000000000",
+          "evidence": "Original operand 00623339 addresses 00787D68; canonical PE binary64 bits and initialized COFF __real@bfe0000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15362,
+          "target": 7896224,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9eb851eb851eb8",
+          "evidence": "Original operand 00623352 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15631,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 0062345F addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15663,
+          "target": 7898016,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4089000000000000",
+          "evidence": "Original operand 0062347F addresses 007883A0; canonical PE binary64 bits and initialized COFF __real@4089000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15695,
+          "target": 7896760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4049000000000000",
+          "evidence": "Original operand 0062349F addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15891,
+          "target": 7896256,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa70a3d70a3d70a",
+          "evidence": "Original operand 00623563 addresses 00787CC0; canonical PE binary64 bits and initialized COFF __real@3fa70a3d70a3d70a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16169,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623679 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16194,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623692 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16219,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006236AB addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16805,
+          "target": 7896256,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa70a3d70a3d70a",
+          "evidence": "Original operand 006238F5 addresses 00787CC0; canonical PE binary64 bits and initialized COFF __real@3fa70a3d70a3d70a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17083,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623A0B addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17108,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623A24 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17133,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623A3D addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17518,
+          "target": 4227264,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetSceneTimer@Context@@QAEXH@Z",
+          "evidence": "Original call operand 00623BBE; independently established native destination 004080C0 for ?SetSceneTimer@Context@@QAEXH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 17545,
+          "target": 4262672,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetTint@Secondary@@QAEXEH@Z",
+          "evidence": "Original call operand 00623BD9; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 17570,
+          "target": 7897048,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa999999999999a",
+          "evidence": "Original operand 00623BF2 addresses 00787FD8; canonical PE binary64 bits and initialized COFF __real@3fa999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17614,
+          "target": 7896328,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfb999999999999a",
+          "evidence": "Original operand 00623C1E addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17639,
+          "target": 7896328,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bfb999999999999a",
+          "evidence": "Original operand 00623C37 addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17831,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "Original operand 00623CF7 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17856,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623D10 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18055,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00623DD7; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 18095,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00623DFF addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18100,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00623E04; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 18138,
+          "target": 4223232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z",
+          "evidence": "Original call operand 00623E2A; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 18191,
+          "target": 4262672,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetTint@Secondary@@QAEXEH@Z",
+          "evidence": "Original call operand 00623E5F; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 18460,
+          "target": 7897032,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ffb333333333333",
+          "evidence": "Original operand 00623F6C addresses 00787FC8; canonical PE binary64 bits and initialized COFF __real@3ffb333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18492,
+          "target": 7896536,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa1eb851eb851ec",
+          "evidence": "Original operand 00623F8C addresses 00787DD8; canonical PE binary64 bits and initialized COFF __real@3fa1eb851eb851ec agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18536,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623FB8 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18561,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00623FD1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18593,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00623FF1 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18643,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00624023 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18668,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062403C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18700,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 0062405C addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18750,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 0062408E addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18775,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006240A7 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19631,
+          "target": 7897032,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ffb333333333333",
+          "evidence": "Original operand 006243FF addresses 00787FC8; canonical PE binary64 bits and initialized COFF __real@3ffb333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19663,
+          "target": 7896376,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9999999999999a",
+          "evidence": "Original operand 0062441F addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19707,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 0062444B addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19732,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 00624464 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19764,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00624484 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19814,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 006244B6 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19839,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006244CF addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19871,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 006244EF addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19921,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00624521 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19946,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062453A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20783,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "Original operand 0062487F addresses 00787328; canonical PE binary64 bits and initialized COFF __real@4000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20815,
+          "target": 7896376,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9999999999999a",
+          "evidence": "Original operand 0062489F addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20859,
+          "target": 7896512,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fd999999999999a",
+          "evidence": "Original operand 006248CB addresses 00787DC0; canonical PE binary64 bits and initialized COFF __real@3fd999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20884,
+          "target": 7896512,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fd999999999999a",
+          "evidence": "Original operand 006248E4 addresses 00787DC0; canonical PE binary64 bits and initialized COFF __real@3fd999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20916,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00624904 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20941,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 0062491D addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20966,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00624936 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20998,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00624956 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 21023,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 0062496F addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 21048,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00624988 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 21884,
+          "target": 7896232,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff4cccccccccccd",
+          "evidence": "Original operand 00624CCC addresses 00787CA8; canonical PE binary64 bits and initialized COFF __real@3ff4cccccccccccd agree.",
+          "addend": 0
+        },
+        {
+          "offset": 21916,
+          "target": 7896376,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9999999999999a",
+          "evidence": "Original operand 00624CEC addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 21960,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 00624D18 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 21985,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "Original operand 00624D31 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 22017,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00624D51 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 22042,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00624D6A addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 22067,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00624D83 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 22099,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00624DA3 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 22124,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00624DBC addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 22149,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00624DD5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 22755,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625033 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 23060,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00625164; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 23100,
+          "target": 7896760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4049000000000000",
+          "evidence": "Original operand 0062518C addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 23105,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00625191; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 23197,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 006251ED addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 23222,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00625206 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 23247,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062521F addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 23279,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 0062523F addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 23304,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00625258 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 23329,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625271 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 24497,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625701 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 24571,
+          "target": 7900088,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4015000000000000",
+          "evidence": "Original operand 0062574B addresses 00788BB8; canonical PE binary64 bits and initialized COFF __real@4015000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 24628,
+          "target": 7896512,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fd999999999999a",
+          "evidence": "Original operand 00625784 addresses 00787DC0; canonical PE binary64 bits and initialized COFF __real@3fd999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 24672,
+          "target": 7893760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc999999999999a",
+          "evidence": "Original operand 006257B0 addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 24697,
+          "target": 7893760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc999999999999a",
+          "evidence": "Original operand 006257C9 addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 24740,
+          "target": 7893864,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@405e000000000000",
+          "evidence": "Original operand 006257F4 addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 24882,
+          "target": 7893864,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@405e000000000000",
+          "evidence": "Original operand 00625882 addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25013,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00625905 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25038,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 0062591E addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25063,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625937 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25095,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00625957 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25120,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00625970 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25145,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625989 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25575,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625B37 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25824,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625C30 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25953,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00625CB1; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 25993,
+          "target": 7896296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404e000000000000",
+          "evidence": "Original operand 00625CD9 addresses 00787CE8; canonical PE binary64 bits and initialized COFF __real@404e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 25998,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00625CDE; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 26090,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00625D3A addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 26115,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00625D53 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 26140,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625D6C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 26172,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00625D8C addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 26197,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00625DA5 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 26222,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625DBE addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 26652,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00625F6C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 26833,
+          "target": 7896552,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe6666666666666",
+          "evidence": "Original operand 00626021 addresses 00787DE8; canonical PE binary64 bits and initialized COFF __real@3fe6666666666666 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27014,
+          "target": 7899816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4087200000000000",
+          "evidence": "Original operand 006260D6 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27046,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 006260F6 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27625,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "Original operand 00626339 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27657,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00626359 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27689,
+          "target": 7896224,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9eb851eb851eb8",
+          "evidence": "Original operand 00626379 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27733,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006263A5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27765,
+          "target": 7896376,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9999999999999a",
+          "evidence": "Original operand 006263C5 addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27809,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006263F1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27834,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062640A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27866,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062642A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 27891,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00626443 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 28020,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006264C4; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 28060,
+          "target": 7896184,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404c800000000000",
+          "evidence": "Original operand 006264EC addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 28065,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006264F1; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 28538,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006266CA addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 28830,
+          "target": 4262672,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetTint@Secondary@@QAEXEH@Z",
+          "evidence": "Original call operand 006267EE; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 28864,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00626810; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 28903,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00626837; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 28951,
+          "target": 4223232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z",
+          "evidence": "Original call operand 00626867; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 29096,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006268F8; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 29136,
+          "target": 7896184,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404c800000000000",
+          "evidence": "Original operand 00626920 addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 29141,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00626925; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 29706,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00626B5A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 29838,
+          "target": 7897536,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4006666666666666",
+          "evidence": "Original operand 00626BDE addresses 007881C0; canonical PE binary64 bits and initialized COFF __real@4006666666666666 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30007,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00626C87 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30044,
+          "target": 7899816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4087200000000000",
+          "evidence": "Original operand 00626CAC addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30076,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 00626CCC addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30469,
+          "target": 7896840,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4010000000000000",
+          "evidence": "Original operand 00626E55 addresses 00787F08; canonical PE binary64 bits and initialized COFF __real@4010000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30530,
+          "target": 7896536,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa1eb851eb851ec",
+          "evidence": "Original operand 00626E92 addresses 00787DD8; canonical PE binary64 bits and initialized COFF __real@3fa1eb851eb851ec agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30574,
+          "target": 7894464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff0000000000000",
+          "evidence": "Original operand 00626EBE addresses 007875C0; canonical PE binary64 bits and initialized COFF __real@3ff0000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30599,
+          "target": 7894464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff0000000000000",
+          "evidence": "Original operand 00626ED7 addresses 007875C0; canonical PE binary64 bits and initialized COFF __real@3ff0000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30739,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00626F63 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30776,
+          "target": 7899816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4087200000000000",
+          "evidence": "Original operand 00626F88 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 30808,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 00626FA8 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31318,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "Original operand 006271A6 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31350,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006271C6 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31382,
+          "target": 7896224,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9eb851eb851eb8",
+          "evidence": "Original operand 006271E6 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31426,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00627212 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31458,
+          "target": 7896376,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9999999999999a",
+          "evidence": "Original operand 00627232 addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31502,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062725E addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31527,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00627277 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31559,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00627297 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31584,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006272B0 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31713,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00627331; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 31753,
+          "target": 7896184,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404c800000000000",
+          "evidence": "Original operand 00627359 addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 31758,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062735E; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32231,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00627537 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 32523,
+          "target": 4262672,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetTint@Secondary@@QAEXEH@Z",
+          "evidence": "Original call operand 0062765B; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32557,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062767D; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32596,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006276A4; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32644,
+          "target": 4223232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z",
+          "evidence": "Original call operand 006276D4; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32789,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00627765; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32845,
+          "target": 7897296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@403b000000000000",
+          "evidence": "Original operand 0062779D addresses 007880D0; canonical PE binary64 bits and initialized COFF __real@403b000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 32850,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006277A2; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32906,
+          "target": 7900080,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4055c00000000000",
+          "evidence": "Original operand 006277DA addresses 00788BB0; canonical PE binary64 bits and initialized COFF __real@4055c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 32911,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006277DF; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 32967,
+          "target": 7897296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@403b000000000000",
+          "evidence": "Original operand 00627817 addresses 007880D0; canonical PE binary64 bits and initialized COFF __real@403b000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 32972,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062781C; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 33028,
+          "target": 7900080,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4055c00000000000",
+          "evidence": "Original operand 00627854 addresses 00788BB0; canonical PE binary64 bits and initialized COFF __real@4055c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 33033,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00627859; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 33598,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00627A8E addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 33730,
+          "target": 7897176,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@400c000000000000",
+          "evidence": "Original operand 00627B12 addresses 00788058; canonical PE binary64 bits and initialized COFF __real@400c000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 33791,
+          "target": 7899816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4087200000000000",
+          "evidence": "Original operand 00627B4F addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 33823,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 00627B6F addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 34175,
+          "target": 7896232,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff4cccccccccccd",
+          "evidence": "Original operand 00627CCF addresses 00787CA8; canonical PE binary64 bits and initialized COFF __real@3ff4cccccccccccd agree.",
+          "addend": 0
+        },
+        {
+          "offset": 34344,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00627D78 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 34381,
+          "target": 7899816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4087200000000000",
+          "evidence": "Original operand 00627D9D addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 34413,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 00627DBD addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 34923,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "Original operand 00627FBB addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 34955,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00627FDB addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 34987,
+          "target": 7896224,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9eb851eb851eb8",
+          "evidence": "Original operand 00627FFB addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35031,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00628027 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35063,
+          "target": 7896376,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9999999999999a",
+          "evidence": "Original operand 00628047 addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35107,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00628073 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35132,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062808C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35164,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006280AC addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35189,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006280C5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35318,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00628146; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 35358,
+          "target": 7896184,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404c800000000000",
+          "evidence": "Original operand 0062816E addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 35363,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00628173; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 35836,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062834C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 36128,
+          "target": 4262672,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SetTint@Secondary@@QAEXEH@Z",
+          "evidence": "Original call operand 00628470; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 36162,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00628492; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 36201,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006284B9; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 36249,
+          "target": 4223232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z",
+          "evidence": "Original call operand 006284E9; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 36394,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062857A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 36434,
+          "target": 7894440,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@405ac00000000000",
+          "evidence": "Original operand 006285A2 addresses 007875A8; canonical PE binary64 bits and initialized COFF __real@405ac00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 36452,
+          "target": 4262048,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?RandomRange@Secondary@@QAEFFF@Z",
+          "evidence": "Original call operand 006285B4; independently established native destination 004108A0 for ?RandomRange@Secondary@@QAEFFF@Z, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 36478,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006285CE; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 37043,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00628803 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 37175,
+          "target": 7898200,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4010cccccccccccd",
+          "evidence": "Original operand 00628887 addresses 00788458; canonical PE binary64 bits and initialized COFF __real@4010cccccccccccd agree.",
+          "addend": 0
+        },
+        {
+          "offset": 37236,
+          "target": 7899816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4087200000000000",
+          "evidence": "Original operand 006288C4 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 37268,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 006288E4 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 37620,
+          "target": 7897672,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ffe666666666666",
+          "evidence": "Original operand 00628A44 addresses 00788248; canonical PE binary64 bits and initialized COFF __real@3ffe666666666666 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 37789,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00628AED addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 37826,
+          "target": 7899816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4087200000000000",
+          "evidence": "Original operand 00628B12 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 37858,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "Original operand 00628B32 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 38604,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00628E1C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 38678,
+          "target": 7896840,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4010000000000000",
+          "evidence": "Original operand 00628E66 addresses 00787F08; canonical PE binary64 bits and initialized COFF __real@4010000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 38735,
+          "target": 7897016,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc3333333333333",
+          "evidence": "Original operand 00628E9F addresses 00787FB8; canonical PE binary64 bits and initialized COFF __real@3fc3333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 38779,
+          "target": 7893760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc999999999999a",
+          "evidence": "Original operand 00628ECB addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 38804,
+          "target": 7893760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc999999999999a",
+          "evidence": "Original operand 00628EE4 addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 38847,
+          "target": 7893864,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@405e000000000000",
+          "evidence": "Original operand 00628F0F addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 38989,
+          "target": 7893864,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@405e000000000000",
+          "evidence": "Original operand 00628F9D addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 39120,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00629020 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 39145,
+          "target": 7897280,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4082c00000000000",
+          "evidence": "Original operand 00629039 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 39170,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00629052 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 39202,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 00629072 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 39227,
+          "target": 7896288,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4044000000000000",
+          "evidence": "Original operand 0062908B addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 39252,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 006290A4 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 39682,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00629252 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 40533,
+          "target": 7896864,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bf947ae147ae147b",
+          "evidence": "Original operand 006295A5 addresses 00787F20; canonical PE binary64 bits and initialized COFF __real@bf947ae147ae147b agree.",
+          "addend": 0
+        },
+        {
+          "offset": 40932,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629734; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 40970,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062975A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41037,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062979D; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41075,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006297C3; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41142,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629806; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41180,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062982C; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41247,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062986F; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41273,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629889; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41337,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006298C9; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41375,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006298EF; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41442,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629932; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41480,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629958; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41547,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 0062999B; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41585,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 006299C1; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41652,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629A04; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41690,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629A2A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41757,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629A6D; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41793,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629A91; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41860,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629AD4; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 41898,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "Original call operand 00629AFA; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42293,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629C85; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42311,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629C97; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42375,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629CD7; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42403,
+          "target": 7897040,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff3333333333333",
+          "evidence": "Original operand 00629CF3 addresses 00787FD0; canonical PE binary64 bits and initialized COFF __real@3ff3333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42414,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629CFE; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42442,
+          "target": 7896552,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe6666666666666",
+          "evidence": "Original operand 00629D1A addresses 00787DE8; canonical PE binary64 bits and initialized COFF __real@3fe6666666666666 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42459,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629D2B; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42487,
+          "target": 7897032,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ffb333333333333",
+          "evidence": "Original operand 00629D47 addresses 00787FC8; canonical PE binary64 bits and initialized COFF __real@3ffb333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42499,
+          "target": 7896464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bffccccccccccccd",
+          "evidence": "Original operand 00629D53 addresses 00787D90; canonical PE binary64 bits and initialized COFF __real@bffccccccccccccd agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42523,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629D6B; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42551,
+          "target": 7896504,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe3333333333333",
+          "evidence": "Original operand 00629D87 addresses 00787DB8; canonical PE binary64 bits and initialized COFF __real@3fe3333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42562,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629D92; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42590,
+          "target": 7893736,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3feccccccccccccd",
+          "evidence": "Original operand 00629DAE addresses 007872E8; canonical PE binary64 bits and initialized COFF __real@3feccccccccccccd agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42607,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 00629DBF; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 42635,
+          "target": 7896856,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff6666666666666",
+          "evidence": "Original operand 00629DDB addresses 00787F18; canonical PE binary64 bits and initialized COFF __real@3ff6666666666666 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42647,
+          "target": 7896264,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff3333333333333",
+          "evidence": "Original operand 00629DE7 addresses 00787CC8; canonical PE binary64 bits and initialized COFF __real@bff3333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42691,
+          "target": 7897048,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa999999999999a",
+          "evidence": "Original operand 00629E13 addresses 00787FD8; canonical PE binary64 bits and initialized COFF __real@3fa999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42735,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00629E3F addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 42767,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 00629E5F addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43217,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A021; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43235,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A033; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43299,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A073; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43332,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A094; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43360,
+          "target": 7896144,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe0000000000000",
+          "evidence": "Original operand 0062A0B0 addresses 00787C50; canonical PE binary64 bits and initialized COFF __real@3fe0000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43377,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A0C1; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43405,
+          "target": 7896392,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff8000000000000",
+          "evidence": "Original operand 0062A0DD addresses 00787D48; canonical PE binary64 bits and initialized COFF __real@3ff8000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43417,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "Original operand 0062A0E9 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43441,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A101; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43469,
+          "target": 7896144,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe0000000000000",
+          "evidence": "Original operand 0062A11D addresses 00787C50; canonical PE binary64 bits and initialized COFF __real@3fe0000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43480,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A128; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43508,
+          "target": 7896448,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe999999999999a",
+          "evidence": "Original operand 0062A144 addresses 00787D80; canonical PE binary64 bits and initialized COFF __real@3fe999999999999a agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43525,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "Original call operand 0062A155; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers.",
+          "addend": 0
+        },
+        {
+          "offset": 43553,
+          "target": 7897040,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff3333333333333",
+          "evidence": "Original operand 0062A171 addresses 00787FD0; canonical PE binary64 bits and initialized COFF __real@3ff3333333333333 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43565,
+          "target": 7896248,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff0000000000000",
+          "evidence": "Original operand 0062A17D addresses 00787CB8; canonical PE binary64 bits and initialized COFF __real@bff0000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43609,
+          "target": 7896224,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9eb851eb851eb8",
+          "evidence": "Original operand 0062A1A9 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43653,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062A1D5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 43685,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "Original operand 0062A1F5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 44350,
+          "target": 6420658,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62558",
+          "evidence": "Original code/table operand 0062A48E; reviewed owned compiler label $L62558 at owner offset 0162.",
+          "local_target_offset": 354,
+          "addend": 0
+        },
+        {
+          "offset": 44354,
+          "target": 6423167,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62609",
+          "evidence": "Original code/table operand 0062A492; reviewed owned compiler label $L62609 at owner offset 0B2F.",
+          "local_target_offset": 2863,
+          "addend": 0
+        },
+        {
+          "offset": 44358,
+          "target": 6424006,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62629",
+          "evidence": "Original code/table operand 0062A496; reviewed owned compiler label $L62629 at owner offset 0E76.",
+          "local_target_offset": 3702,
+          "addend": 0
+        },
+        {
+          "offset": 44362,
+          "target": 6424335,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62638",
+          "evidence": "Original code/table operand 0062A49A; reviewed owned compiler label $L62638 at owner offset 0FBF.",
+          "local_target_offset": 4031,
+          "addend": 0
+        },
+        {
+          "offset": 44366,
+          "target": 6424651,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62646",
+          "evidence": "Original code/table operand 0062A49E; reviewed owned compiler label $L62646 at owner offset 10FB.",
+          "local_target_offset": 4347,
+          "addend": 0
+        },
+        {
+          "offset": 44370,
+          "target": 6425968,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62673",
+          "evidence": "Original code/table operand 0062A4A2; reviewed owned compiler label $L62673 at owner offset 1620.",
+          "local_target_offset": 5664,
+          "addend": 0
+        },
+        {
+          "offset": 44374,
+          "target": 6426903,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62697",
+          "evidence": "Original code/table operand 0062A4A6; reviewed owned compiler label $L62697 at owner offset 19C7.",
+          "local_target_offset": 6599,
+          "addend": 0
+        },
+        {
+          "offset": 44378,
+          "target": 6428010,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62726",
+          "evidence": "Original code/table operand 0062A4AA; reviewed owned compiler label $L62726 at owner offset 1E1A.",
+          "local_target_offset": 7706,
+          "addend": 0
+        },
+        {
+          "offset": 44382,
+          "target": 6429792,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62775",
+          "evidence": "Original code/table operand 0062A4AE; reviewed owned compiler label $L62775 at owner offset 2510.",
+          "local_target_offset": 9488,
+          "addend": 0
+        },
+        {
+          "offset": 44386,
+          "target": 6430376,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62784",
+          "evidence": "Original code/table operand 0062A4B2; reviewed owned compiler label $L62784 at owner offset 2758.",
+          "local_target_offset": 10072,
+          "addend": 0
+        },
+        {
+          "offset": 44390,
+          "target": 6430670,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62789",
+          "evidence": "Original code/table operand 0062A4B6; reviewed owned compiler label $L62789 at owner offset 287E.",
+          "local_target_offset": 10366,
+          "addend": 0
+        },
+        {
+          "offset": 44394,
+          "target": 6431633,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62820",
+          "evidence": "Original code/table operand 0062A4BA; reviewed owned compiler label $L62820 at owner offset 2C41.",
+          "local_target_offset": 11329,
+          "addend": 0
+        },
+        {
+          "offset": 44398,
+          "target": 6432448,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62836",
+          "evidence": "Original code/table operand 0062A4BE; reviewed owned compiler label $L62836 at owner offset 2F70.",
+          "local_target_offset": 12144,
+          "addend": 0
+        },
+        {
+          "offset": 44402,
+          "target": 6433396,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62867",
+          "evidence": "Original code/table operand 0062A4C2; reviewed owned compiler label $L62867 at owner offset 3324.",
+          "local_target_offset": 13092,
+          "addend": 0
+        },
+        {
+          "offset": 44406,
+          "target": 6433610,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62871",
+          "evidence": "Original code/table operand 0062A4C6; reviewed owned compiler label $L62871 at owner offset 33FA.",
+          "local_target_offset": 13306,
+          "addend": 0
+        },
+        {
+          "offset": 44410,
+          "target": 6433824,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62875",
+          "evidence": "Original code/table operand 0062A4CA; reviewed owned compiler label $L62875 at owner offset 34D0.",
+          "local_target_offset": 13520,
+          "addend": 0
+        },
+        {
+          "offset": 44414,
+          "target": 6434038,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62879",
+          "evidence": "Original code/table operand 0062A4CE; reviewed owned compiler label $L62879 at owner offset 35A6.",
+          "local_target_offset": 13734,
+          "addend": 0
+        },
+        {
+          "offset": 44418,
+          "target": 6434252,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62883",
+          "evidence": "Original code/table operand 0062A4D2; reviewed owned compiler label $L62883 at owner offset 367C.",
+          "local_target_offset": 13948,
+          "addend": 0
+        },
+        {
+          "offset": 44422,
+          "target": 6434524,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62891",
+          "evidence": "Original code/table operand 0062A4D6; reviewed owned compiler label $L62891 at owner offset 378C.",
+          "local_target_offset": 14220,
+          "addend": 0
+        },
+        {
+          "offset": 44426,
+          "target": 6434796,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62899",
+          "evidence": "Original code/table operand 0062A4DA; reviewed owned compiler label $L62899 at owner offset 389C.",
+          "local_target_offset": 14492,
+          "addend": 0
+        },
+        {
+          "offset": 44430,
+          "target": 6435497,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62908",
+          "evidence": "Original code/table operand 0062A4DE; reviewed owned compiler label $L62908 at owner offset 3B59.",
+          "local_target_offset": 15193,
+          "addend": 0
+        },
+        {
+          "offset": 44434,
+          "target": 6436031,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62915",
+          "evidence": "Original code/table operand 0062A4E2; reviewed owned compiler label $L62915 at owner offset 3D6F.",
+          "local_target_offset": 15727,
+          "addend": 0
+        },
+        {
+          "offset": 44438,
+          "target": 6436615,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62924",
+          "evidence": "Original code/table operand 0062A4E6; reviewed owned compiler label $L62924 at owner offset 3FB7.",
+          "local_target_offset": 16311,
+          "addend": 0
+        },
+        {
+          "offset": 44442,
+          "target": 6436909,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62929",
+          "evidence": "Original code/table operand 0062A4EA; reviewed owned compiler label $L62929 at owner offset 40DD.",
+          "local_target_offset": 16605,
+          "addend": 0
+        },
+        {
+          "offset": 44446,
+          "target": 6437519,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62940",
+          "evidence": "Original code/table operand 0062A4EE; reviewed owned compiler label $L62940 at owner offset 433F.",
+          "local_target_offset": 17215,
+          "addend": 0
+        },
+        {
+          "offset": 44450,
+          "target": 6437813,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62945",
+          "evidence": "Original code/table operand 0062A4F2; reviewed owned compiler label $L62945 at owner offset 4465.",
+          "local_target_offset": 17509,
+          "addend": 0
+        },
+        {
+          "offset": 44454,
+          "target": 6438525,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62961",
+          "evidence": "Original code/table operand 0062A4F6; reviewed owned compiler label $L62961 at owner offset 472D.",
+          "local_target_offset": 18221,
+          "addend": 0
+        },
+        {
+          "offset": 44458,
+          "target": 6439696,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62991",
+          "evidence": "Original code/table operand 0062A4FA; reviewed owned compiler label $L62991 at owner offset 4BC0.",
+          "local_target_offset": 19392,
+          "addend": 0
+        },
+        {
+          "offset": 44462,
+          "target": 6440848,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63018",
+          "evidence": "Original code/table operand 0062A4FE; reviewed owned compiler label $L63018 at owner offset 5040.",
+          "local_target_offset": 20544,
+          "addend": 0
+        },
+        {
+          "offset": 44466,
+          "target": 6441950,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63042",
+          "evidence": "Original code/table operand 0062A502; reviewed owned compiler label $L63042 at owner offset 548E.",
+          "local_target_offset": 21646,
+          "addend": 0
+        },
+        {
+          "offset": 44470,
+          "target": 6443091,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63068",
+          "evidence": "Original code/table operand 0062A506; reviewed owned compiler label $L63068 at owner offset 5903.",
+          "local_target_offset": 22787,
+          "addend": 0
+        },
+        {
+          "offset": 44474,
+          "target": 6444064,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63089",
+          "evidence": "Original code/table operand 0062A50A; reviewed owned compiler label $L63089 at owner offset 5CD0.",
+          "local_target_offset": 23760,
+          "addend": 0
+        },
+        {
+          "offset": 44478,
+          "target": 6444348,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63094",
+          "evidence": "Original code/table operand 0062A50E; reviewed owned compiler label $L63094 at owner offset 5DEC.",
+          "local_target_offset": 24044,
+          "addend": 0
+        },
+        {
+          "offset": 44482,
+          "target": 6444562,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63098",
+          "evidence": "Original code/table operand 0062A512; reviewed owned compiler label $L63098 at owner offset 5EC2.",
+          "local_target_offset": 24258,
+          "addend": 0
+        },
+        {
+          "offset": 44486,
+          "target": 6445911,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63122",
+          "evidence": "Original code/table operand 0062A516; reviewed owned compiler label $L63122 at owner offset 6407.",
+          "local_target_offset": 25607,
+          "addend": 0
+        },
+        {
+          "offset": 44490,
+          "target": 6446988,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63147",
+          "evidence": "Original code/table operand 0062A51A; reviewed owned compiler label $L63147 at owner offset 683C.",
+          "local_target_offset": 26684,
+          "addend": 0
+        },
+        {
+          "offset": 44494,
+          "target": 6447712,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63161",
+          "evidence": "Original code/table operand 0062A51E; reviewed owned compiler label $L63161 at owner offset 6B10.",
+          "local_target_offset": 27408,
+          "addend": 0
+        },
+        {
+          "offset": 44498,
+          "target": 6448874,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63187",
+          "evidence": "Original code/table operand 0062A522; reviewed owned compiler label $L63187 at owner offset 6F9A.",
+          "local_target_offset": 28570,
+          "addend": 0
+        },
+        {
+          "offset": 44502,
+          "target": 6450042,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63216",
+          "evidence": "Original code/table operand 0062A526; reviewed owned compiler label $L63216 at owner offset 742A.",
+          "local_target_offset": 29738,
+          "addend": 0
+        },
+        {
+          "offset": 44506,
+          "target": 6450673,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63229",
+          "evidence": "Original code/table operand 0062A52A; reviewed owned compiler label $L63229 at owner offset 76A1.",
+          "local_target_offset": 30369,
+          "addend": 0
+        },
+        {
+          "offset": 44510,
+          "target": 6451405,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63243",
+          "evidence": "Original code/table operand 0062A52E; reviewed owned compiler label $L63243 at owner offset 797D.",
+          "local_target_offset": 31101,
+          "addend": 0
+        },
+        {
+          "offset": 44514,
+          "target": 6452567,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63269",
+          "evidence": "Original code/table operand 0062A532; reviewed owned compiler label $L63269 at owner offset 7E07.",
+          "local_target_offset": 32263,
+          "addend": 0
+        },
+        {
+          "offset": 44518,
+          "target": 6453934,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63313",
+          "evidence": "Original code/table operand 0062A536; reviewed owned compiler label $L63313 at owner offset 835E.",
+          "local_target_offset": 33630,
+          "addend": 0
+        },
+        {
+          "offset": 44522,
+          "target": 6454379,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63323",
+          "evidence": "Original code/table operand 0062A53A; reviewed owned compiler label $L63323 at owner offset 851B.",
+          "local_target_offset": 34075,
+          "addend": 0
+        },
+        {
+          "offset": 44526,
+          "target": 6455010,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63336",
+          "evidence": "Original code/table operand 0062A53E; reviewed owned compiler label $L63336 at owner offset 8792.",
+          "local_target_offset": 34706,
+          "addend": 0
+        },
+        {
+          "offset": 44530,
+          "target": 6456172,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63362",
+          "evidence": "Original code/table operand 0062A542; reviewed owned compiler label $L63362 at owner offset 8C1C.",
+          "local_target_offset": 35868,
+          "addend": 0
+        },
+        {
+          "offset": 44534,
+          "target": 6457379,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63394",
+          "evidence": "Original code/table operand 0062A546; reviewed owned compiler label $L63394 at owner offset 90D3.",
+          "local_target_offset": 37075,
+          "addend": 0
+        },
+        {
+          "offset": 44538,
+          "target": 6457824,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63404",
+          "evidence": "Original code/table operand 0062A54A; reviewed owned compiler label $L63404 at owner offset 9290.",
+          "local_target_offset": 37520,
+          "addend": 0
+        },
+        {
+          "offset": 44542,
+          "target": 6458455,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63417",
+          "evidence": "Original code/table operand 0062A54E; reviewed owned compiler label $L63417 at owner offset 9507.",
+          "local_target_offset": 38151,
+          "addend": 0
+        },
+        {
+          "offset": 44546,
+          "target": 6458669,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63421",
+          "evidence": "Original code/table operand 0062A552; reviewed owned compiler label $L63421 at owner offset 95DD.",
+          "local_target_offset": 38365,
+          "addend": 0
+        },
+        {
+          "offset": 44550,
+          "target": 6460018,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63444",
+          "evidence": "Original code/table operand 0062A556; reviewed owned compiler label $L63444 at owner offset 9B22.",
+          "local_target_offset": 39714,
+          "addend": 0
+        },
+        {
+          "offset": 44554,
+          "target": 6460443,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63455",
+          "evidence": "Original code/table operand 0062A55A; reviewed owned compiler label $L63455 at owner offset 9CCB.",
+          "local_target_offset": 40139,
+          "addend": 0
+        },
+        {
+          "offset": 44558,
+          "target": 6460823,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63462",
+          "evidence": "Original code/table operand 0062A55E; reviewed owned compiler label $L63462 at owner offset 9E47.",
+          "local_target_offset": 40519,
+          "addend": 0
+        },
+        {
+          "offset": 44562,
+          "target": 6461119,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63467",
+          "evidence": "Original code/table operand 0062A562; reviewed owned compiler label $L63467 at owner offset 9F6F.",
+          "local_target_offset": 40815,
+          "addend": 0
+        },
+        {
+          "offset": 44566,
+          "target": 6462520,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63530",
+          "evidence": "Original code/table operand 0062A566; reviewed owned compiler label $L63530 at owner offset A4E8.",
+          "local_target_offset": 42216,
+          "addend": 0
+        },
+        {
+          "offset": 44570,
+          "target": 6463444,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63545",
+          "evidence": "Original code/table operand 0062A56A; reviewed owned compiler label $L63545 at owner offset A884.",
+          "local_target_offset": 43140,
+          "addend": 0
+        },
+        {
+          "offset": 44574,
+          "target": 6464362,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L63560",
+          "evidence": "Original code/table operand 0062A56E; reviewed owned compiler label $L63560 at owner offset AC1A.",
+          "local_target_offset": 44058,
+          "addend": 0
+        },
+        {
+          "offset": 44578,
+          "target": 6464621,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62550",
+          "evidence": "Original code/table operand 0062A572; reviewed owned compiler label $L62550 at owner offset AD1D.",
+          "local_target_offset": 44317,
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "7ba5efe7731836d49bed5ed90b7b2103a9931e7d693f30f77b33ac705b92cf15",
+      "target_extent_sha256": "7ba5efe7731836d49bed5ed90b7b2103a9931e7d693f30f77b33ac705b92cf15",
+      "code_size": 44350,
+      "local_data_bytes": 331,
+      "local_data": [
+        {
+          "offset": 44350,
+          "size": 232,
+          "kind": "switch-address-table",
+          "evidence": "All 58 entries at 0062A48E reviewed against original decoded instruction starts; final entry is the default ring continuation at 0062A46D."
+        },
+        {
+          "offset": 44582,
+          "size": 99,
+          "kind": "switch-index-table",
+          "evidence": "Original dispatch at 0061F88E subtracts type 401 and bounds the 99 selectors at 0062A576; 57 explicit cases and 42 default selectors are reviewed."
+        }
+      ],
+      "unit": "character-04-slot07",
+      "symbol": "?Slot07@Character04@@UAEXXZ",
+      "target_address": "0x0061F750",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "44b073265d7b0436cddd0ec3cbdfa937b7911c853da6af22c9b841ecbab44913",
+      "object_sha256": "8af53c7515c6528e118766cef3a5c14c43718f7ddb37aeca90526fe582174966",
+      "source_sha256": "78e958484b18f742ec727aefb1597e7529677bf3ef72d331b35285ab88b47fd7",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "3b8810c490806eb6641538f388a20eb931ce3bac4787016bce3d24a140dd55c9",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "ef728dd744f7655f0d13fdb34c0c022d0472966661bbc0d3b7d432fc9cdbe5b4",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

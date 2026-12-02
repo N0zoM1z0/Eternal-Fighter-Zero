@@ -298584,3 +298584,3085 @@ type = "DIR32"
 symbol = "$L61558"
 target = 0x0049D4FF
 evidence = "Original code/table operand 0049D5A1; reviewed owned compiler label $L61558 at owner offset 5FBF."
+
+[units.character-04-slot07]
+source = "src/Character04Effects.cpp"
+symbol = "?Slot07@Character04@@UAEXXZ"
+object = "build/match-units/character-04-slot07/Character04Effects.obj"
+target_address = 0x0061F750
+size = 44681
+code_size = 44350
+profile = "vc71-od-static"
+artifact_kind = "coff"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+
+[[units.character-04-slot07.local_data]]
+offset = 44350
+size = 232
+kind = "switch-address-table"
+evidence = "All 58 entries at 0062A48E reviewed against original decoded instruction starts; final entry is the default ring continuation at 0062A46D."
+
+[[units.character-04-slot07.local_data]]
+offset = 44582
+size = 99
+kind = "switch-index-table"
+evidence = "Original dispatch at 0061F88E subtracts type 401 and bounds the 99 selectors at 0062A576; 57 explicit cases and 42 default selectors are reviewed."
+
+[[units.character-04-slot07.relocations]]
+offset = 55
+type = "REL32"
+symbol = "??0EffectSpawn@@QAE@XZ"
+target = 0x00405490
+evidence = "Original call operand 0061F787; independently established native destination 00405490 for ??0EffectSpawn@@QAE@XZ, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 288
+type = "REL32"
+symbol = "?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z"
+target = 0x00413090
+evidence = "Original call operand 0061F870; independently established native destination 00413090 for ?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 343
+type = "DIR32"
+symbol = "$L63576"
+target = 0x0062A576
+evidence = "Original code/table operand 0061F8A7; reviewed owned compiler label $L63576 at owner offset AE26."
+
+[[units.character-04-slot07.relocations]]
+offset = 350
+type = "DIR32"
+symbol = "$L63702"
+target = 0x0062A48E
+evidence = "Original code/table operand 0061F8AE; reviewed owned compiler label $L63702 at owner offset AD3E."
+
+[[units.character-04-slot07.relocations]]
+offset = 417
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 0061F8F1 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 449
+type = "DIR32"
+symbol = "__real@3f947ae147ae147b"
+target = 0x00787D18
+evidence = "Original operand 0061F911 addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 493
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "Original operand 0061F93D addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 525
+type = "DIR32"
+symbol = "__real@3f947ae147ae147b"
+target = 0x00787D18
+evidence = "Original operand 0061F95D addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 569
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 0061F989 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 601
+type = "DIR32"
+symbol = "__real@3f947ae147ae147b"
+target = 0x00787D18
+evidence = "Original operand 0061F9A9 addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 645
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "Original operand 0061F9D5 addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 677
+type = "DIR32"
+symbol = "__real@3f947ae147ae147b"
+target = 0x00787D18
+evidence = "Original operand 0061F9F5 addresses 00787D18; canonical PE binary64 bits and initialized COFF __real@3f947ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 721
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 0061FA21 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 753
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "Original operand 0061FA41 addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 778
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0061FA5A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 810
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 0061FA7A addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 842
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "Original operand 0061FA9A addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 867
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0061FAB3 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 921
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0061FAE9 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 946
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0061FB02 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 978
+type = "DIR32"
+symbol = "__real@c03e000000000000"
+target = 0x00787E30
+evidence = "Original operand 0061FB22 addresses 00787E30; canonical PE binary64 bits and initialized COFF __real@c03e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 1015
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0061FB47; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 1048
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0061FB68; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 1111
+type = "REL32"
+symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
+target = 0x00407100
+evidence = "Original call operand 0061FBA7; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 2500
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00620114 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 2525
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 0062012D addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 2550
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620146 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 2582
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00620166 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 2607
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 0062017F addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 2632
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620198 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 2958
+type = "DIR32"
+symbol = "__real@c000000000000000"
+target = 0x00787D70
+evidence = "Original operand 006202DE addresses 00787D70; canonical PE binary64 bits and initialized COFF __real@c000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 2983
+type = "DIR32"
+symbol = "__real@c000000000000000"
+target = 0x00787D70
+evidence = "Original operand 006202F7 addresses 00787D70; canonical PE binary64 bits and initialized COFF __real@c000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 3008
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "Original operand 00620310 addresses 00787FD8; canonical PE binary64 bits and initialized COFF __real@3fa999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 3171
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006203B3 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 3196
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006203CC addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 3228
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006203EC addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 3253
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620405 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 3729
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006205E1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 3754
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006205FA addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4058
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062072A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4083
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620743 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4645
+type = "DIR32"
+symbol = "__real@4082700000000000"
+target = 0x00788BC0
+evidence = "Original operand 00620975 addresses 00788BC0; canonical PE binary64 bits and initialized COFF __real@4082700000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4695
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006209A7 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4727
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "Original operand 006209C7 addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4777
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006209F9 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4809
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620A19 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4834
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620A32 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4866
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620A52 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 4891
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620A6B addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5040
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620B00 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5065
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620B19 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5214
+type = "DIR32"
+symbol = "__real@4004000000000000"
+target = 0x00788070
+evidence = "Original operand 00620BAE addresses 00788070; canonical PE binary64 bits and initialized COFF __real@4004000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5239
+type = "DIR32"
+symbol = "__real@bf8eb851eb851eb8"
+target = 0x00788468
+evidence = "Original operand 00620BC7 addresses 00788468; canonical PE binary64 bits and initialized COFF __real@bf8eb851eb851eb8 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5281
+type = "DIR32"
+symbol = "__real@3feccccccccccccd"
+target = 0x007872E8
+evidence = "Original operand 00620BF1 addresses 007872E8; canonical PE binary64 bits and initialized COFF __real@3feccccccccccccd agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5306
+type = "DIR32"
+symbol = "__real@bfa1eb851eb851ec"
+target = 0x007882D0
+evidence = "Original operand 00620C0A addresses 007882D0; canonical PE binary64 bits and initialized COFF __real@bfa1eb851eb851ec agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5898
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620E5A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 5923
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00620E73 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 6066
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00620F02; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 6100
+type = "DIR32"
+symbol = "__real@4048800000000000"
+target = 0x007883C8
+evidence = "Original operand 00620F24 addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 6105
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00620F29; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 6774
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "Original operand 006211C6 addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 6846
+type = "REL32"
+symbol = "?VectorAngle@SecondaryPose@@QAENNN@Z"
+target = 0x004C0480
+evidence = "Original call operand 0062120E; independently established native destination 004C0480 for ?VectorAngle@SecondaryPose@@QAENNN@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 6851
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00621213; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 6870
+type = "DIR32"
+symbol = "__real@bf81eb851eb851ec"
+target = 0x00788608
+evidence = "Original operand 00621226 addresses 00788608; canonical PE binary64 bits and initialized COFF __real@bf81eb851eb851ec agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 6919
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "Original call operand 00621257; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 7001
+type = "DIR32"
+symbol = "__real@3ff6666666666666"
+target = 0x00787F18
+evidence = "Original operand 006212A9 addresses 00787F18; canonical PE binary64 bits and initialized COFF __real@3ff6666666666666 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 7050
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "Original call operand 006212DA; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 7743
+type = "REL32"
+symbol = "?SetSceneTimer@Context@@QAEXH@Z"
+target = 0x004080C0
+evidence = "Original call operand 0062158F; independently established native destination 004080C0 for ?SetSceneTimer@Context@@QAEXH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8000
+type = "REL32"
+symbol = "?SetTint@Secondary@@QAEXEH@Z"
+target = 0x00410B10
+evidence = "Original call operand 00621690; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8063
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006216CF; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8097
+type = "DIR32"
+symbol = "__real@404a000000000000"
+target = 0x00787F90
+evidence = "Original operand 006216F1 addresses 00787F90; canonical PE binary64 bits and initialized COFF __real@404a000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 8102
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006216F6; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8141
+type = "REL32"
+symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
+target = 0x00407100
+evidence = "Original call operand 0062171D; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8418
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00621832; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8458
+type = "DIR32"
+symbol = "__real@4048800000000000"
+target = 0x007883C8
+evidence = "Original operand 0062185A addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 8463
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062185F; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8650
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062191A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8690
+type = "DIR32"
+symbol = "__real@4048800000000000"
+target = 0x007883C8
+evidence = "Original operand 00621942 addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 8695
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00621947; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8882
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00621A02; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 8922
+type = "DIR32"
+symbol = "__real@4048800000000000"
+target = 0x007883C8
+evidence = "Original operand 00621A2A addresses 007883C8; canonical PE binary64 bits and initialized COFF __real@4048800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 8927
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00621A2F; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 9032
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00621A98 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 9057
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00621AB1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 9652
+type = "DIR32"
+symbol = "__real@3fa70a3d70a3d70a"
+target = 0x00787CC0
+evidence = "Original operand 00621D04 addresses 00787CC0; canonical PE binary64 bits and initialized COFF __real@3fa70a3d70a3d70a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 9930
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00621E1A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 9955
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00621E33 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 9980
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00621E4C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 10735
+type = "DIR32"
+symbol = "__real@3f847ae147ae147b"
+target = 0x00787CF0
+evidence = "Original operand 0062213F addresses 00787CF0; canonical PE binary64 bits and initialized COFF __real@3f847ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 10747
+type = "DIR32"
+symbol = "__real@c04e000000000000"
+target = 0x007882B8
+evidence = "Original operand 0062214B addresses 007882B8; canonical PE binary64 bits and initialized COFF __real@c04e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 10777
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "Original call operand 00622169; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 10820
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00622194 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 10845
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006221AD addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 11721
+type = "DIR32"
+symbol = "__real@3fe3333333333333"
+target = 0x00787DB8
+evidence = "Original operand 00622519 addresses 00787DB8; canonical PE binary64 bits and initialized COFF __real@3fe3333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 11884
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "Original operand 006225BC addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 11909
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006225D5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 12511
+type = "DIR32"
+symbol = "__real@3f847ae147ae147b"
+target = 0x00787CF0
+evidence = "Original operand 0062282F addresses 00787CF0; canonical PE binary64 bits and initialized COFF __real@3f847ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 12523
+type = "DIR32"
+symbol = "__real@c03e000000000000"
+target = 0x00787E30
+evidence = "Original operand 0062283B addresses 00787E30; canonical PE binary64 bits and initialized COFF __real@c03e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 12553
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "Original call operand 00622859; independently established native destination 00434010 for ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 12596
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00622884 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 12621
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062289D addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 14554
+type = "DIR32"
+symbol = "__real@3ff199999999999a"
+target = 0x00787DC8
+evidence = "Original operand 0062302A addresses 00787DC8; canonical PE binary64 bits and initialized COFF __real@3ff199999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 14579
+type = "DIR32"
+symbol = "__real@bff0000000000000"
+target = 0x00787CB8
+evidence = "Original operand 00623043 addresses 00787CB8; canonical PE binary64 bits and initialized COFF __real@bff0000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 14604
+type = "DIR32"
+symbol = "__real@3fa47ae147ae147b"
+target = 0x00787CF8
+evidence = "Original operand 0062305C addresses 00787CF8; canonical PE binary64 bits and initialized COFF __real@3fa47ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 14737
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006230E1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15097
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 00623249 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15129
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "Original operand 00623269 addresses 007883A0; canonical PE binary64 bits and initialized COFF __real@4089000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15161
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "Original operand 00623289 addresses 007884B8; canonical PE binary64 bits and initialized COFF __real@c07e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15312
+type = "DIR32"
+symbol = "__real@3fe999999999999a"
+target = 0x00787D80
+evidence = "Original operand 00623320 addresses 00787D80; canonical PE binary64 bits and initialized COFF __real@3fe999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15337
+type = "DIR32"
+symbol = "__real@bfe0000000000000"
+target = 0x00787D68
+evidence = "Original operand 00623339 addresses 00787D68; canonical PE binary64 bits and initialized COFF __real@bfe0000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15362
+type = "DIR32"
+symbol = "__real@3f9eb851eb851eb8"
+target = 0x00787CA0
+evidence = "Original operand 00623352 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15631
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 0062345F addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15663
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "Original operand 0062347F addresses 007883A0; canonical PE binary64 bits and initialized COFF __real@4089000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15695
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "Original operand 0062349F addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 15891
+type = "DIR32"
+symbol = "__real@3fa70a3d70a3d70a"
+target = 0x00787CC0
+evidence = "Original operand 00623563 addresses 00787CC0; canonical PE binary64 bits and initialized COFF __real@3fa70a3d70a3d70a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 16169
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623679 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 16194
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623692 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 16219
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006236AB addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 16805
+type = "DIR32"
+symbol = "__real@3fa70a3d70a3d70a"
+target = 0x00787CC0
+evidence = "Original operand 006238F5 addresses 00787CC0; canonical PE binary64 bits and initialized COFF __real@3fa70a3d70a3d70a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17083
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623A0B addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17108
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623A24 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17133
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623A3D addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17518
+type = "REL32"
+symbol = "?SetSceneTimer@Context@@QAEXH@Z"
+target = 0x004080C0
+evidence = "Original call operand 00623BBE; independently established native destination 004080C0 for ?SetSceneTimer@Context@@QAEXH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 17545
+type = "REL32"
+symbol = "?SetTint@Secondary@@QAEXEH@Z"
+target = 0x00410B10
+evidence = "Original call operand 00623BD9; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 17570
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "Original operand 00623BF2 addresses 00787FD8; canonical PE binary64 bits and initialized COFF __real@3fa999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17614
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "Original operand 00623C1E addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17639
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "Original operand 00623C37 addresses 00787D08; canonical PE binary64 bits and initialized COFF __real@bfb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17831
+type = "DIR32"
+symbol = "__real@bff8000000000000"
+target = 0x00787D98
+evidence = "Original operand 00623CF7 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 17856
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623D10 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18055
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00623DD7; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 18095
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00623DFF addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18100
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00623E04; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 18138
+type = "REL32"
+symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
+target = 0x00407100
+evidence = "Original call operand 00623E2A; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 18191
+type = "REL32"
+symbol = "?SetTint@Secondary@@QAEXEH@Z"
+target = 0x00410B10
+evidence = "Original call operand 00623E5F; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 18460
+type = "DIR32"
+symbol = "__real@3ffb333333333333"
+target = 0x00787FC8
+evidence = "Original operand 00623F6C addresses 00787FC8; canonical PE binary64 bits and initialized COFF __real@3ffb333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18492
+type = "DIR32"
+symbol = "__real@3fa1eb851eb851ec"
+target = 0x00787DD8
+evidence = "Original operand 00623F8C addresses 00787DD8; canonical PE binary64 bits and initialized COFF __real@3fa1eb851eb851ec agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18536
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623FB8 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18561
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00623FD1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18593
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00623FF1 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18643
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00624023 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18668
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062403C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18700
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 0062405C addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18750
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 0062408E addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 18775
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006240A7 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19631
+type = "DIR32"
+symbol = "__real@3ffb333333333333"
+target = 0x00787FC8
+evidence = "Original operand 006243FF addresses 00787FC8; canonical PE binary64 bits and initialized COFF __real@3ffb333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19663
+type = "DIR32"
+symbol = "__real@3f9999999999999a"
+target = 0x00787D38
+evidence = "Original operand 0062441F addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19707
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 0062444B addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19732
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 00624464 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19764
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00624484 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19814
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 006244B6 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19839
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006244CF addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19871
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 006244EF addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19921
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00624521 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 19946
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062453A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20783
+type = "DIR32"
+symbol = "__real@4000000000000000"
+target = 0x00787328
+evidence = "Original operand 0062487F addresses 00787328; canonical PE binary64 bits and initialized COFF __real@4000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20815
+type = "DIR32"
+symbol = "__real@3f9999999999999a"
+target = 0x00787D38
+evidence = "Original operand 0062489F addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20859
+type = "DIR32"
+symbol = "__real@3fd999999999999a"
+target = 0x00787DC0
+evidence = "Original operand 006248CB addresses 00787DC0; canonical PE binary64 bits and initialized COFF __real@3fd999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20884
+type = "DIR32"
+symbol = "__real@3fd999999999999a"
+target = 0x00787DC0
+evidence = "Original operand 006248E4 addresses 00787DC0; canonical PE binary64 bits and initialized COFF __real@3fd999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20916
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00624904 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20941
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 0062491D addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20966
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00624936 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 20998
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00624956 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 21023
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 0062496F addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 21048
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00624988 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 21884
+type = "DIR32"
+symbol = "__real@3ff4cccccccccccd"
+target = 0x00787CA8
+evidence = "Original operand 00624CCC addresses 00787CA8; canonical PE binary64 bits and initialized COFF __real@3ff4cccccccccccd agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 21916
+type = "DIR32"
+symbol = "__real@3f9999999999999a"
+target = 0x00787D38
+evidence = "Original operand 00624CEC addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 21960
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 00624D18 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 21985
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "Original operand 00624D31 addresses 00787FB0; canonical PE binary64 bits and initialized COFF __real@3fb999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 22017
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00624D51 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 22042
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00624D6A addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 22067
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00624D83 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 22099
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00624DA3 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 22124
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00624DBC addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 22149
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00624DD5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 22755
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625033 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 23060
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00625164; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 23100
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "Original operand 0062518C addresses 00787EB8; canonical PE binary64 bits and initialized COFF __real@4049000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 23105
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00625191; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 23197
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 006251ED addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 23222
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00625206 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 23247
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062521F addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 23279
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 0062523F addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 23304
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00625258 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 23329
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625271 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 24497
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625701 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 24571
+type = "DIR32"
+symbol = "__real@4015000000000000"
+target = 0x00788BB8
+evidence = "Original operand 0062574B addresses 00788BB8; canonical PE binary64 bits and initialized COFF __real@4015000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 24628
+type = "DIR32"
+symbol = "__real@3fd999999999999a"
+target = 0x00787DC0
+evidence = "Original operand 00625784 addresses 00787DC0; canonical PE binary64 bits and initialized COFF __real@3fd999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 24672
+type = "DIR32"
+symbol = "__real@3fc999999999999a"
+target = 0x00787300
+evidence = "Original operand 006257B0 addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 24697
+type = "DIR32"
+symbol = "__real@3fc999999999999a"
+target = 0x00787300
+evidence = "Original operand 006257C9 addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 24740
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "Original operand 006257F4 addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 24882
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "Original operand 00625882 addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25013
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00625905 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25038
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 0062591E addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25063
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625937 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25095
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00625957 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25120
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00625970 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25145
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625989 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25575
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625B37 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25824
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625C30 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25953
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00625CB1; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 25993
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "Original operand 00625CD9 addresses 00787CE8; canonical PE binary64 bits and initialized COFF __real@404e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 25998
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00625CDE; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 26090
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00625D3A addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 26115
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00625D53 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 26140
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625D6C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 26172
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00625D8C addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 26197
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00625DA5 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 26222
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625DBE addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 26652
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00625F6C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 26833
+type = "DIR32"
+symbol = "__real@3fe6666666666666"
+target = 0x00787DE8
+evidence = "Original operand 00626021 addresses 00787DE8; canonical PE binary64 bits and initialized COFF __real@3fe6666666666666 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27014
+type = "DIR32"
+symbol = "__real@4087200000000000"
+target = 0x00788AA8
+evidence = "Original operand 006260D6 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27046
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 006260F6 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27625
+type = "DIR32"
+symbol = "__real@bff8000000000000"
+target = 0x00787D98
+evidence = "Original operand 00626339 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27657
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00626359 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27689
+type = "DIR32"
+symbol = "__real@3f9eb851eb851eb8"
+target = 0x00787CA0
+evidence = "Original operand 00626379 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27733
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006263A5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27765
+type = "DIR32"
+symbol = "__real@3f9999999999999a"
+target = 0x00787D38
+evidence = "Original operand 006263C5 addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27809
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006263F1 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27834
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062640A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27866
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062642A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 27891
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00626443 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 28020
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006264C4; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 28060
+type = "DIR32"
+symbol = "__real@404c800000000000"
+target = 0x00787C78
+evidence = "Original operand 006264EC addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 28065
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006264F1; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 28538
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006266CA addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 28830
+type = "REL32"
+symbol = "?SetTint@Secondary@@QAEXEH@Z"
+target = 0x00410B10
+evidence = "Original call operand 006267EE; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 28864
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00626810; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 28903
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00626837; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 28951
+type = "REL32"
+symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
+target = 0x00407100
+evidence = "Original call operand 00626867; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 29096
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006268F8; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 29136
+type = "DIR32"
+symbol = "__real@404c800000000000"
+target = 0x00787C78
+evidence = "Original operand 00626920 addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 29141
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00626925; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 29706
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00626B5A addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 29838
+type = "DIR32"
+symbol = "__real@4006666666666666"
+target = 0x007881C0
+evidence = "Original operand 00626BDE addresses 007881C0; canonical PE binary64 bits and initialized COFF __real@4006666666666666 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30007
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00626C87 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30044
+type = "DIR32"
+symbol = "__real@4087200000000000"
+target = 0x00788AA8
+evidence = "Original operand 00626CAC addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30076
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 00626CCC addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30469
+type = "DIR32"
+symbol = "__real@4010000000000000"
+target = 0x00787F08
+evidence = "Original operand 00626E55 addresses 00787F08; canonical PE binary64 bits and initialized COFF __real@4010000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30530
+type = "DIR32"
+symbol = "__real@3fa1eb851eb851ec"
+target = 0x00787DD8
+evidence = "Original operand 00626E92 addresses 00787DD8; canonical PE binary64 bits and initialized COFF __real@3fa1eb851eb851ec agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30574
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875C0
+evidence = "Original operand 00626EBE addresses 007875C0; canonical PE binary64 bits and initialized COFF __real@3ff0000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30599
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875C0
+evidence = "Original operand 00626ED7 addresses 007875C0; canonical PE binary64 bits and initialized COFF __real@3ff0000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30739
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00626F63 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30776
+type = "DIR32"
+symbol = "__real@4087200000000000"
+target = 0x00788AA8
+evidence = "Original operand 00626F88 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 30808
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 00626FA8 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31318
+type = "DIR32"
+symbol = "__real@bff8000000000000"
+target = 0x00787D98
+evidence = "Original operand 006271A6 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31350
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006271C6 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31382
+type = "DIR32"
+symbol = "__real@3f9eb851eb851eb8"
+target = 0x00787CA0
+evidence = "Original operand 006271E6 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31426
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00627212 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31458
+type = "DIR32"
+symbol = "__real@3f9999999999999a"
+target = 0x00787D38
+evidence = "Original operand 00627232 addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31502
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062725E addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31527
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00627277 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31559
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00627297 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31584
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006272B0 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31713
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00627331; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 31753
+type = "DIR32"
+symbol = "__real@404c800000000000"
+target = 0x00787C78
+evidence = "Original operand 00627359 addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 31758
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062735E; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32231
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00627537 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 32523
+type = "REL32"
+symbol = "?SetTint@Secondary@@QAEXEH@Z"
+target = 0x00410B10
+evidence = "Original call operand 0062765B; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32557
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062767D; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32596
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006276A4; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32644
+type = "REL32"
+symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
+target = 0x00407100
+evidence = "Original call operand 006276D4; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32789
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00627765; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32845
+type = "DIR32"
+symbol = "__real@403b000000000000"
+target = 0x007880D0
+evidence = "Original operand 0062779D addresses 007880D0; canonical PE binary64 bits and initialized COFF __real@403b000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 32850
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006277A2; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32906
+type = "DIR32"
+symbol = "__real@4055c00000000000"
+target = 0x00788BB0
+evidence = "Original operand 006277DA addresses 00788BB0; canonical PE binary64 bits and initialized COFF __real@4055c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 32911
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006277DF; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 32967
+type = "DIR32"
+symbol = "__real@403b000000000000"
+target = 0x007880D0
+evidence = "Original operand 00627817 addresses 007880D0; canonical PE binary64 bits and initialized COFF __real@403b000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 32972
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062781C; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 33028
+type = "DIR32"
+symbol = "__real@4055c00000000000"
+target = 0x00788BB0
+evidence = "Original operand 00627854 addresses 00788BB0; canonical PE binary64 bits and initialized COFF __real@4055c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 33033
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00627859; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 33598
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00627A8E addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 33730
+type = "DIR32"
+symbol = "__real@400c000000000000"
+target = 0x00788058
+evidence = "Original operand 00627B12 addresses 00788058; canonical PE binary64 bits and initialized COFF __real@400c000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 33791
+type = "DIR32"
+symbol = "__real@4087200000000000"
+target = 0x00788AA8
+evidence = "Original operand 00627B4F addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 33823
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 00627B6F addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 34175
+type = "DIR32"
+symbol = "__real@3ff4cccccccccccd"
+target = 0x00787CA8
+evidence = "Original operand 00627CCF addresses 00787CA8; canonical PE binary64 bits and initialized COFF __real@3ff4cccccccccccd agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 34344
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00627D78 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 34381
+type = "DIR32"
+symbol = "__real@4087200000000000"
+target = 0x00788AA8
+evidence = "Original operand 00627D9D addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 34413
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 00627DBD addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 34923
+type = "DIR32"
+symbol = "__real@bff8000000000000"
+target = 0x00787D98
+evidence = "Original operand 00627FBB addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 34955
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00627FDB addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 34987
+type = "DIR32"
+symbol = "__real@3f9eb851eb851eb8"
+target = 0x00787CA0
+evidence = "Original operand 00627FFB addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35031
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00628027 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35063
+type = "DIR32"
+symbol = "__real@3f9999999999999a"
+target = 0x00787D38
+evidence = "Original operand 00628047 addresses 00787D38; canonical PE binary64 bits and initialized COFF __real@3f9999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35107
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00628073 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35132
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062808C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35164
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006280AC addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35189
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006280C5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35318
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00628146; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 35358
+type = "DIR32"
+symbol = "__real@404c800000000000"
+target = 0x00787C78
+evidence = "Original operand 0062816E addresses 00787C78; canonical PE binary64 bits and initialized COFF __real@404c800000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 35363
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00628173; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 35836
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062834C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 36128
+type = "REL32"
+symbol = "?SetTint@Secondary@@QAEXEH@Z"
+target = 0x00410B10
+evidence = "Original call operand 00628470; independently established native destination 00410B10 for ?SetTint@Secondary@@QAEXEH@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 36162
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00628492; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 36201
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006284B9; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 36249
+type = "REL32"
+symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
+target = 0x00407100
+evidence = "Original call operand 006284E9; independently established native destination 00407100 for ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 36394
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062857A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 36434
+type = "DIR32"
+symbol = "__real@405ac00000000000"
+target = 0x007875A8
+evidence = "Original operand 006285A2 addresses 007875A8; canonical PE binary64 bits and initialized COFF __real@405ac00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 36452
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "Original call operand 006285B4; independently established native destination 004108A0 for ?RandomRange@Secondary@@QAEFFF@Z, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 36478
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006285CE; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 37043
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00628803 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 37175
+type = "DIR32"
+symbol = "__real@4010cccccccccccd"
+target = 0x00788458
+evidence = "Original operand 00628887 addresses 00788458; canonical PE binary64 bits and initialized COFF __real@4010cccccccccccd agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 37236
+type = "DIR32"
+symbol = "__real@4087200000000000"
+target = 0x00788AA8
+evidence = "Original operand 006288C4 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 37268
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 006288E4 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 37620
+type = "DIR32"
+symbol = "__real@3ffe666666666666"
+target = 0x00788248
+evidence = "Original operand 00628A44 addresses 00788248; canonical PE binary64 bits and initialized COFF __real@3ffe666666666666 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 37789
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00628AED addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 37826
+type = "DIR32"
+symbol = "__real@4087200000000000"
+target = 0x00788AA8
+evidence = "Original operand 00628B12 addresses 00788AA8; canonical PE binary64 bits and initialized COFF __real@4087200000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 37858
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "Original operand 00628B32 addresses 007875C8; canonical PE binary64 bits and initialized COFF __real@c059000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 38604
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00628E1C addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 38678
+type = "DIR32"
+symbol = "__real@4010000000000000"
+target = 0x00787F08
+evidence = "Original operand 00628E66 addresses 00787F08; canonical PE binary64 bits and initialized COFF __real@4010000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 38735
+type = "DIR32"
+symbol = "__real@3fc3333333333333"
+target = 0x00787FB8
+evidence = "Original operand 00628E9F addresses 00787FB8; canonical PE binary64 bits and initialized COFF __real@3fc3333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 38779
+type = "DIR32"
+symbol = "__real@3fc999999999999a"
+target = 0x00787300
+evidence = "Original operand 00628ECB addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 38804
+type = "DIR32"
+symbol = "__real@3fc999999999999a"
+target = 0x00787300
+evidence = "Original operand 00628EE4 addresses 00787300; canonical PE binary64 bits and initialized COFF __real@3fc999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 38847
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "Original operand 00628F0F addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 38989
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "Original operand 00628F9D addresses 00787368; canonical PE binary64 bits and initialized COFF __real@405e000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 39120
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00629020 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 39145
+type = "DIR32"
+symbol = "__real@4082c00000000000"
+target = 0x007880C0
+evidence = "Original operand 00629039 addresses 007880C0; canonical PE binary64 bits and initialized COFF __real@4082c00000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 39170
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00629052 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 39202
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 00629072 addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 39227
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "Original operand 0062908B addresses 00787CE0; canonical PE binary64 bits and initialized COFF __real@4044000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 39252
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 006290A4 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 39682
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00629252 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 40533
+type = "DIR32"
+symbol = "__real@bf947ae147ae147b"
+target = 0x00787F20
+evidence = "Original operand 006295A5 addresses 00787F20; canonical PE binary64 bits and initialized COFF __real@bf947ae147ae147b agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 40932
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629734; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 40970
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062975A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41037
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062979D; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41075
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006297C3; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41142
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629806; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41180
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062982C; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41247
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062986F; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41273
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629889; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41337
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006298C9; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41375
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006298EF; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41442
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629932; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41480
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629958; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41547
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 0062999B; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41585
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 006299C1; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41652
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629A04; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41690
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629A2A; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41757
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629A6D; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41793
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629A91; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41860
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629AD4; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 41898
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "Original call operand 00629AFA; independently established native destination 007783B8 for __ftol2, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42293
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629C85; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42311
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629C97; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42375
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629CD7; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42403
+type = "DIR32"
+symbol = "__real@3ff3333333333333"
+target = 0x00787FD0
+evidence = "Original operand 00629CF3 addresses 00787FD0; canonical PE binary64 bits and initialized COFF __real@3ff3333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42414
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629CFE; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42442
+type = "DIR32"
+symbol = "__real@3fe6666666666666"
+target = 0x00787DE8
+evidence = "Original operand 00629D1A addresses 00787DE8; canonical PE binary64 bits and initialized COFF __real@3fe6666666666666 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42459
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629D2B; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42487
+type = "DIR32"
+symbol = "__real@3ffb333333333333"
+target = 0x00787FC8
+evidence = "Original operand 00629D47 addresses 00787FC8; canonical PE binary64 bits and initialized COFF __real@3ffb333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42499
+type = "DIR32"
+symbol = "__real@bffccccccccccccd"
+target = 0x00787D90
+evidence = "Original operand 00629D53 addresses 00787D90; canonical PE binary64 bits and initialized COFF __real@bffccccccccccccd agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42523
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629D6B; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42551
+type = "DIR32"
+symbol = "__real@3fe3333333333333"
+target = 0x00787DB8
+evidence = "Original operand 00629D87 addresses 00787DB8; canonical PE binary64 bits and initialized COFF __real@3fe3333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42562
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629D92; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42590
+type = "DIR32"
+symbol = "__real@3feccccccccccccd"
+target = 0x007872E8
+evidence = "Original operand 00629DAE addresses 007872E8; canonical PE binary64 bits and initialized COFF __real@3feccccccccccccd agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42607
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 00629DBF; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 42635
+type = "DIR32"
+symbol = "__real@3ff6666666666666"
+target = 0x00787F18
+evidence = "Original operand 00629DDB addresses 00787F18; canonical PE binary64 bits and initialized COFF __real@3ff6666666666666 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42647
+type = "DIR32"
+symbol = "__real@bff3333333333333"
+target = 0x00787CC8
+evidence = "Original operand 00629DE7 addresses 00787CC8; canonical PE binary64 bits and initialized COFF __real@bff3333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42691
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "Original operand 00629E13 addresses 00787FD8; canonical PE binary64 bits and initialized COFF __real@3fa999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42735
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00629E3F addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 42767
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 00629E5F addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43217
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A021; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43235
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A033; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43299
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A073; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43332
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A094; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43360
+type = "DIR32"
+symbol = "__real@3fe0000000000000"
+target = 0x00787C50
+evidence = "Original operand 0062A0B0 addresses 00787C50; canonical PE binary64 bits and initialized COFF __real@3fe0000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43377
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A0C1; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43405
+type = "DIR32"
+symbol = "__real@3ff8000000000000"
+target = 0x00787D48
+evidence = "Original operand 0062A0DD addresses 00787D48; canonical PE binary64 bits and initialized COFF __real@3ff8000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43417
+type = "DIR32"
+symbol = "__real@bff8000000000000"
+target = 0x00787D98
+evidence = "Original operand 0062A0E9 addresses 00787D98; canonical PE binary64 bits and initialized COFF __real@bff8000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43441
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A101; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43469
+type = "DIR32"
+symbol = "__real@3fe0000000000000"
+target = 0x00787C50
+evidence = "Original operand 0062A11D addresses 00787C50; canonical PE binary64 bits and initialized COFF __real@3fe0000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43480
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A128; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43508
+type = "DIR32"
+symbol = "__real@3fe999999999999a"
+target = 0x00787D80
+evidence = "Original operand 0062A144 addresses 00787D80; canonical PE binary64 bits and initialized COFF __real@3fe999999999999a agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43525
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "Original call operand 0062A155; independently established native destination 00777D61 for _rand, also bound by accepted EFZ consumers."
+
+[[units.character-04-slot07.relocations]]
+offset = 43553
+type = "DIR32"
+symbol = "__real@3ff3333333333333"
+target = 0x00787FD0
+evidence = "Original operand 0062A171 addresses 00787FD0; canonical PE binary64 bits and initialized COFF __real@3ff3333333333333 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43565
+type = "DIR32"
+symbol = "__real@bff0000000000000"
+target = 0x00787CB8
+evidence = "Original operand 0062A17D addresses 00787CB8; canonical PE binary64 bits and initialized COFF __real@bff0000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43609
+type = "DIR32"
+symbol = "__real@3f9eb851eb851eb8"
+target = 0x00787CA0
+evidence = "Original operand 0062A1A9 addresses 00787CA0; canonical PE binary64 bits and initialized COFF __real@3f9eb851eb851eb8 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43653
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062A1D5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 43685
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "Original operand 0062A1F5 addresses 007872F8; canonical PE binary64 bits and initialized COFF __real@0000000000000000 agree."
+
+[[units.character-04-slot07.relocations]]
+offset = 44350
+type = "DIR32"
+symbol = "$L62558"
+target = 0x0061F8B2
+evidence = "Original code/table operand 0062A48E; reviewed owned compiler label $L62558 at owner offset 0162."
+
+[[units.character-04-slot07.relocations]]
+offset = 44354
+type = "DIR32"
+symbol = "$L62609"
+target = 0x0062027F
+evidence = "Original code/table operand 0062A492; reviewed owned compiler label $L62609 at owner offset 0B2F."
+
+[[units.character-04-slot07.relocations]]
+offset = 44358
+type = "DIR32"
+symbol = "$L62629"
+target = 0x006205C6
+evidence = "Original code/table operand 0062A496; reviewed owned compiler label $L62629 at owner offset 0E76."
+
+[[units.character-04-slot07.relocations]]
+offset = 44362
+type = "DIR32"
+symbol = "$L62638"
+target = 0x0062070F
+evidence = "Original code/table operand 0062A49A; reviewed owned compiler label $L62638 at owner offset 0FBF."
+
+[[units.character-04-slot07.relocations]]
+offset = 44366
+type = "DIR32"
+symbol = "$L62646"
+target = 0x0062084B
+evidence = "Original code/table operand 0062A49E; reviewed owned compiler label $L62646 at owner offset 10FB."
+
+[[units.character-04-slot07.relocations]]
+offset = 44370
+type = "DIR32"
+symbol = "$L62673"
+target = 0x00620D70
+evidence = "Original code/table operand 0062A4A2; reviewed owned compiler label $L62673 at owner offset 1620."
+
+[[units.character-04-slot07.relocations]]
+offset = 44374
+type = "DIR32"
+symbol = "$L62697"
+target = 0x00621117
+evidence = "Original code/table operand 0062A4A6; reviewed owned compiler label $L62697 at owner offset 19C7."
+
+[[units.character-04-slot07.relocations]]
+offset = 44378
+type = "DIR32"
+symbol = "$L62726"
+target = 0x0062156A
+evidence = "Original code/table operand 0062A4AA; reviewed owned compiler label $L62726 at owner offset 1E1A."
+
+[[units.character-04-slot07.relocations]]
+offset = 44382
+type = "DIR32"
+symbol = "$L62775"
+target = 0x00621C60
+evidence = "Original code/table operand 0062A4AE; reviewed owned compiler label $L62775 at owner offset 2510."
+
+[[units.character-04-slot07.relocations]]
+offset = 44386
+type = "DIR32"
+symbol = "$L62784"
+target = 0x00621EA8
+evidence = "Original code/table operand 0062A4B2; reviewed owned compiler label $L62784 at owner offset 2758."
+
+[[units.character-04-slot07.relocations]]
+offset = 44390
+type = "DIR32"
+symbol = "$L62789"
+target = 0x00621FCE
+evidence = "Original code/table operand 0062A4B6; reviewed owned compiler label $L62789 at owner offset 287E."
+
+[[units.character-04-slot07.relocations]]
+offset = 44394
+type = "DIR32"
+symbol = "$L62820"
+target = 0x00622391
+evidence = "Original code/table operand 0062A4BA; reviewed owned compiler label $L62820 at owner offset 2C41."
+
+[[units.character-04-slot07.relocations]]
+offset = 44398
+type = "DIR32"
+symbol = "$L62836"
+target = 0x006226C0
+evidence = "Original code/table operand 0062A4BE; reviewed owned compiler label $L62836 at owner offset 2F70."
+
+[[units.character-04-slot07.relocations]]
+offset = 44402
+type = "DIR32"
+symbol = "$L62867"
+target = 0x00622A74
+evidence = "Original code/table operand 0062A4C2; reviewed owned compiler label $L62867 at owner offset 3324."
+
+[[units.character-04-slot07.relocations]]
+offset = 44406
+type = "DIR32"
+symbol = "$L62871"
+target = 0x00622B4A
+evidence = "Original code/table operand 0062A4C6; reviewed owned compiler label $L62871 at owner offset 33FA."
+
+[[units.character-04-slot07.relocations]]
+offset = 44410
+type = "DIR32"
+symbol = "$L62875"
+target = 0x00622C20
+evidence = "Original code/table operand 0062A4CA; reviewed owned compiler label $L62875 at owner offset 34D0."
+
+[[units.character-04-slot07.relocations]]
+offset = 44414
+type = "DIR32"
+symbol = "$L62879"
+target = 0x00622CF6
+evidence = "Original code/table operand 0062A4CE; reviewed owned compiler label $L62879 at owner offset 35A6."
+
+[[units.character-04-slot07.relocations]]
+offset = 44418
+type = "DIR32"
+symbol = "$L62883"
+target = 0x00622DCC
+evidence = "Original code/table operand 0062A4D2; reviewed owned compiler label $L62883 at owner offset 367C."
+
+[[units.character-04-slot07.relocations]]
+offset = 44422
+type = "DIR32"
+symbol = "$L62891"
+target = 0x00622EDC
+evidence = "Original code/table operand 0062A4D6; reviewed owned compiler label $L62891 at owner offset 378C."
+
+[[units.character-04-slot07.relocations]]
+offset = 44426
+type = "DIR32"
+symbol = "$L62899"
+target = 0x00622FEC
+evidence = "Original code/table operand 0062A4DA; reviewed owned compiler label $L62899 at owner offset 389C."
+
+[[units.character-04-slot07.relocations]]
+offset = 44430
+type = "DIR32"
+symbol = "$L62908"
+target = 0x006232A9
+evidence = "Original code/table operand 0062A4DE; reviewed owned compiler label $L62908 at owner offset 3B59."
+
+[[units.character-04-slot07.relocations]]
+offset = 44434
+type = "DIR32"
+symbol = "$L62915"
+target = 0x006234BF
+evidence = "Original code/table operand 0062A4E2; reviewed owned compiler label $L62915 at owner offset 3D6F."
+
+[[units.character-04-slot07.relocations]]
+offset = 44438
+type = "DIR32"
+symbol = "$L62924"
+target = 0x00623707
+evidence = "Original code/table operand 0062A4E6; reviewed owned compiler label $L62924 at owner offset 3FB7."
+
+[[units.character-04-slot07.relocations]]
+offset = 44442
+type = "DIR32"
+symbol = "$L62929"
+target = 0x0062382D
+evidence = "Original code/table operand 0062A4EA; reviewed owned compiler label $L62929 at owner offset 40DD."
+
+[[units.character-04-slot07.relocations]]
+offset = 44446
+type = "DIR32"
+symbol = "$L62940"
+target = 0x00623A8F
+evidence = "Original code/table operand 0062A4EE; reviewed owned compiler label $L62940 at owner offset 433F."
+
+[[units.character-04-slot07.relocations]]
+offset = 44450
+type = "DIR32"
+symbol = "$L62945"
+target = 0x00623BB5
+evidence = "Original code/table operand 0062A4F2; reviewed owned compiler label $L62945 at owner offset 4465."
+
+[[units.character-04-slot07.relocations]]
+offset = 44454
+type = "DIR32"
+symbol = "$L62961"
+target = 0x00623E7D
+evidence = "Original code/table operand 0062A4F6; reviewed owned compiler label $L62961 at owner offset 472D."
+
+[[units.character-04-slot07.relocations]]
+offset = 44458
+type = "DIR32"
+symbol = "$L62991"
+target = 0x00624310
+evidence = "Original code/table operand 0062A4FA; reviewed owned compiler label $L62991 at owner offset 4BC0."
+
+[[units.character-04-slot07.relocations]]
+offset = 44462
+type = "DIR32"
+symbol = "$L63018"
+target = 0x00624790
+evidence = "Original code/table operand 0062A4FE; reviewed owned compiler label $L63018 at owner offset 5040."
+
+[[units.character-04-slot07.relocations]]
+offset = 44466
+type = "DIR32"
+symbol = "$L63042"
+target = 0x00624BDE
+evidence = "Original code/table operand 0062A502; reviewed owned compiler label $L63042 at owner offset 548E."
+
+[[units.character-04-slot07.relocations]]
+offset = 44470
+type = "DIR32"
+symbol = "$L63068"
+target = 0x00625053
+evidence = "Original code/table operand 0062A506; reviewed owned compiler label $L63068 at owner offset 5903."
+
+[[units.character-04-slot07.relocations]]
+offset = 44474
+type = "DIR32"
+symbol = "$L63089"
+target = 0x00625420
+evidence = "Original code/table operand 0062A50A; reviewed owned compiler label $L63089 at owner offset 5CD0."
+
+[[units.character-04-slot07.relocations]]
+offset = 44478
+type = "DIR32"
+symbol = "$L63094"
+target = 0x0062553C
+evidence = "Original code/table operand 0062A50E; reviewed owned compiler label $L63094 at owner offset 5DEC."
+
+[[units.character-04-slot07.relocations]]
+offset = 44482
+type = "DIR32"
+symbol = "$L63098"
+target = 0x00625612
+evidence = "Original code/table operand 0062A512; reviewed owned compiler label $L63098 at owner offset 5EC2."
+
+[[units.character-04-slot07.relocations]]
+offset = 44486
+type = "DIR32"
+symbol = "$L63122"
+target = 0x00625B57
+evidence = "Original code/table operand 0062A516; reviewed owned compiler label $L63122 at owner offset 6407."
+
+[[units.character-04-slot07.relocations]]
+offset = 44490
+type = "DIR32"
+symbol = "$L63147"
+target = 0x00625F8C
+evidence = "Original code/table operand 0062A51A; reviewed owned compiler label $L63147 at owner offset 683C."
+
+[[units.character-04-slot07.relocations]]
+offset = 44494
+type = "DIR32"
+symbol = "$L63161"
+target = 0x00626260
+evidence = "Original code/table operand 0062A51E; reviewed owned compiler label $L63161 at owner offset 6B10."
+
+[[units.character-04-slot07.relocations]]
+offset = 44498
+type = "DIR32"
+symbol = "$L63187"
+target = 0x006266EA
+evidence = "Original code/table operand 0062A522; reviewed owned compiler label $L63187 at owner offset 6F9A."
+
+[[units.character-04-slot07.relocations]]
+offset = 44502
+type = "DIR32"
+symbol = "$L63216"
+target = 0x00626B7A
+evidence = "Original code/table operand 0062A526; reviewed owned compiler label $L63216 at owner offset 742A."
+
+[[units.character-04-slot07.relocations]]
+offset = 44506
+type = "DIR32"
+symbol = "$L63229"
+target = 0x00626DF1
+evidence = "Original code/table operand 0062A52A; reviewed owned compiler label $L63229 at owner offset 76A1."
+
+[[units.character-04-slot07.relocations]]
+offset = 44510
+type = "DIR32"
+symbol = "$L63243"
+target = 0x006270CD
+evidence = "Original code/table operand 0062A52E; reviewed owned compiler label $L63243 at owner offset 797D."
+
+[[units.character-04-slot07.relocations]]
+offset = 44514
+type = "DIR32"
+symbol = "$L63269"
+target = 0x00627557
+evidence = "Original code/table operand 0062A532; reviewed owned compiler label $L63269 at owner offset 7E07."
+
+[[units.character-04-slot07.relocations]]
+offset = 44518
+type = "DIR32"
+symbol = "$L63313"
+target = 0x00627AAE
+evidence = "Original code/table operand 0062A536; reviewed owned compiler label $L63313 at owner offset 835E."
+
+[[units.character-04-slot07.relocations]]
+offset = 44522
+type = "DIR32"
+symbol = "$L63323"
+target = 0x00627C6B
+evidence = "Original code/table operand 0062A53A; reviewed owned compiler label $L63323 at owner offset 851B."
+
+[[units.character-04-slot07.relocations]]
+offset = 44526
+type = "DIR32"
+symbol = "$L63336"
+target = 0x00627EE2
+evidence = "Original code/table operand 0062A53E; reviewed owned compiler label $L63336 at owner offset 8792."
+
+[[units.character-04-slot07.relocations]]
+offset = 44530
+type = "DIR32"
+symbol = "$L63362"
+target = 0x0062836C
+evidence = "Original code/table operand 0062A542; reviewed owned compiler label $L63362 at owner offset 8C1C."
+
+[[units.character-04-slot07.relocations]]
+offset = 44534
+type = "DIR32"
+symbol = "$L63394"
+target = 0x00628823
+evidence = "Original code/table operand 0062A546; reviewed owned compiler label $L63394 at owner offset 90D3."
+
+[[units.character-04-slot07.relocations]]
+offset = 44538
+type = "DIR32"
+symbol = "$L63404"
+target = 0x006289E0
+evidence = "Original code/table operand 0062A54A; reviewed owned compiler label $L63404 at owner offset 9290."
+
+[[units.character-04-slot07.relocations]]
+offset = 44542
+type = "DIR32"
+symbol = "$L63417"
+target = 0x00628C57
+evidence = "Original code/table operand 0062A54E; reviewed owned compiler label $L63417 at owner offset 9507."
+
+[[units.character-04-slot07.relocations]]
+offset = 44546
+type = "DIR32"
+symbol = "$L63421"
+target = 0x00628D2D
+evidence = "Original code/table operand 0062A552; reviewed owned compiler label $L63421 at owner offset 95DD."
+
+[[units.character-04-slot07.relocations]]
+offset = 44550
+type = "DIR32"
+symbol = "$L63444"
+target = 0x00629272
+evidence = "Original code/table operand 0062A556; reviewed owned compiler label $L63444 at owner offset 9B22."
+
+[[units.character-04-slot07.relocations]]
+offset = 44554
+type = "DIR32"
+symbol = "$L63455"
+target = 0x0062941B
+evidence = "Original code/table operand 0062A55A; reviewed owned compiler label $L63455 at owner offset 9CCB."
+
+[[units.character-04-slot07.relocations]]
+offset = 44558
+type = "DIR32"
+symbol = "$L63462"
+target = 0x00629597
+evidence = "Original code/table operand 0062A55E; reviewed owned compiler label $L63462 at owner offset 9E47."
+
+[[units.character-04-slot07.relocations]]
+offset = 44562
+type = "DIR32"
+symbol = "$L63467"
+target = 0x006296BF
+evidence = "Original code/table operand 0062A562; reviewed owned compiler label $L63467 at owner offset 9F6F."
+
+[[units.character-04-slot07.relocations]]
+offset = 44566
+type = "DIR32"
+symbol = "$L63530"
+target = 0x00629C38
+evidence = "Original code/table operand 0062A566; reviewed owned compiler label $L63530 at owner offset A4E8."
+
+[[units.character-04-slot07.relocations]]
+offset = 44570
+type = "DIR32"
+symbol = "$L63545"
+target = 0x00629FD4
+evidence = "Original code/table operand 0062A56A; reviewed owned compiler label $L63545 at owner offset A884."
+
+[[units.character-04-slot07.relocations]]
+offset = 44574
+type = "DIR32"
+symbol = "$L63560"
+target = 0x0062A36A
+evidence = "Original code/table operand 0062A56E; reviewed owned compiler label $L63560 at owner offset AC1A."
+
+[[units.character-04-slot07.relocations]]
+offset = 44578
+type = "DIR32"
+symbol = "$L62550"
+target = 0x0062A46D
+evidence = "Original code/table operand 0062A572; reviewed owned compiler label $L62550 at owner offset AD1D."
