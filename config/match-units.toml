@@ -410330,3 +410330,820 @@ type = "DIR32"
 symbol = "$L62511"
 target = 0x006079DC
 evidence = "Original code/table operand 0061625F; reviewed owned compiler label $L62511 at owner offset AC."
+
+[units.scene-prepare-battle]
+artifact_kind = "coff"
+profile = "vc71-od-static-gs"
+source = "workbench/prepare-battle/SceneLoading.cpp"
+dependencies = ["workbench/prepare-battle/Engine.h", "workbench/prepare-battle/Input.h", "workbench/prepare-battle/Backgrounds.h"]
+object = "build/match-units/scene-prepare-battle/SceneLoading.obj"
+symbol = "?PrepareBattle@Scene2@@QAEXXZ"
+target_address = 0x0076CA50
+size = 4029
+code_size = 3893
+local_data = [{ offset = 3893, size = 100, kind = "switch-address-table", evidence = "Reviewed original 25-entry address table at 0076D985; complete code/table boundary in prepare-battle-boundary-review.json." }, { offset = 3993, size = 20, kind = "switch-address-table", evidence = "Reviewed original five-entry background-dispatch table at 0076D9E9; all original destinations are code instruction starts." }, { offset = 4013, size = 16, kind = "switch-index-table", evidence = "Reviewed original compact background selector at 0076D9FD; complete 16 bytes end at 0076DA0D." }]
+
+[[units.scene-prepare-battle.relocations]]
+offset = 10
+type = "DIR32"
+symbol = "___security_cookie"
+target = 0x0078F050
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CA5A resolves to 0078F050; Original EFZ PE 0x0075D667 independently reviewed ___security_cookie operand target 0x0078F050"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 62
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CA8E resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 194
+type = "REL32"
+symbol = "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z"
+target = 0x0076DA20
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CB12 resolves to 0076DA20; Independently accepted complete owner scene-loading-character."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 218
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CB2A resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 350
+type = "REL32"
+symbol = "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z"
+target = 0x0076DA20
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CBAE resolves to 0076DA20; Independently accepted complete owner scene-loading-character."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 468
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CC24 resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 633
+type = "DIR32"
+symbol = "?loadingReplayPrefix@@3QBDB"
+target = 0x0078961C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingReplayPrefix at 0078961C; complete NUL-terminated payload 7265706c61795c6461746100 agrees with original operand 0076CCC9 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 642
+type = "REL32"
+symbol = "_strcpy"
+target = 0x00778080
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CCD2 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 673
+type = "REL32"
+symbol = "__itoa"
+target = 0x00777F55
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CCF1 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 689
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD01 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 697
+type = "DIR32"
+symbol = "?loadingReplaySeparator@@3QBDB"
+target = 0x00789628
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingReplaySeparator at 00789628; complete NUL-terminated payload 2d00 agrees with original operand 0076CD09 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 706
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD12 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 737
+type = "REL32"
+symbol = "__itoa"
+target = 0x00777F55
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD31 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 753
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD41 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 761
+type = "DIR32"
+symbol = "?loadingReplayExtension@@3QBDB"
+target = 0x0078962C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingReplayExtension at 0078962C; complete NUL-terminated payload 2e72657000 agrees with original operand 0076CD49 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 770
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD52 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 816
+type = "REL32"
+symbol = "?OpenRead@WordFile@@QAEIPBD@Z"
+target = 0x00405E90
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD80 resolves to 00405E90; EFZ original PE operand at 0x00771019 targeting ?OpenRead@WordFile@@QAEIPBD@Z at 0x00405E90"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 833
+type = "REL32"
+symbol = "?ReadWord@WordFile@@QAEGXZ"
+target = 0x00405FB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD91 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 858
+type = "REL32"
+symbol = "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z"
+target = 0x0076DA20
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDAA resolves to 0076DA20; Independently accepted complete owner scene-loading-character."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 875
+type = "REL32"
+symbol = "?ReadWord@WordFile@@QAEGXZ"
+target = 0x00405FB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDBB resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 900
+type = "REL32"
+symbol = "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z"
+target = 0x0076DA20
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDD4 resolves to 0076DA20; Independently accepted complete owner scene-loading-character."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 917
+type = "REL32"
+symbol = "?ReadWord@WordFile@@QAEGXZ"
+target = 0x00405FB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDE5 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 988
+type = "REL32"
+symbol = "?ReadWord@WordFile@@QAEGXZ"
+target = 0x00405FB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CE2C resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1032
+type = "REL32"
+symbol = "?ReadWord@WordFile@@QAEGXZ"
+target = 0x00405FB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CE58 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1063
+type = "REL32"
+symbol = "?ReadWord@WordFile@@QAEGXZ"
+target = 0x00405FB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CE77 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1125
+type = "REL32"
+symbol = "?OpenWrite@WordFile@@QAEXPBD@Z"
+target = 0x00405F00
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CEB5 resolves to 00405F00; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 007662AB; explicit reviewed word-file-open-write destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1159
+type = "REL32"
+symbol = "?WriteWord@WordFile@@QAEXG@Z"
+target = 0x00406020
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CED7 resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1193
+type = "REL32"
+symbol = "?WriteWord@WordFile@@QAEXG@Z"
+target = 0x00406020
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CEF9 resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1212
+type = "REL32"
+symbol = "?WriteWord@WordFile@@QAEXG@Z"
+target = 0x00406020
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF0C resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1244
+type = "REL32"
+symbol = "?WriteWord@WordFile@@QAEXG@Z"
+target = 0x00406020
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF2C resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1278
+type = "REL32"
+symbol = "?WriteWord@WordFile@@QAEXG@Z"
+target = 0x00406020
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF4E resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1312
+type = "REL32"
+symbol = "?WriteWord@WordFile@@QAEXG@Z"
+target = 0x00406020
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF70 resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1427
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CFE3 resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1786
+type = "REL32"
+symbol = "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z"
+target = 0x0076DA20
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D14A resolves to 0076DA20; Independently accepted complete owner scene-loading-character."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 1899
+type = "REL32"
+symbol = "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z"
+target = 0x0076DA20
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D1BB resolves to 0076DA20; Independently accepted complete owner scene-loading-character."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2008
+type = "DIR32"
+symbol = "$L61664"
+target = 0x0076D987
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61664 at candidate offset F37. Original corresponding destination 0076D985; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2436
+type = "REL32"
+symbol = "__itoa"
+target = 0x00777F55
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D3D4 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2462
+type = "DIR32"
+symbol = "?loadingBgZeroDat@@3QBDB"
+target = 0x00789634
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgZeroDat at 00789634; complete NUL-terminated payload 73797374656d5c62675c62673000 agrees with original operand 0076D3EE and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2471
+type = "REL32"
+symbol = "_strcpy"
+target = 0x00778080
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D3F7 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2481
+type = "DIR32"
+symbol = "?loadingBgDat@@3QBDB"
+target = 0x00789644
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgDat at 00789644; complete NUL-terminated payload 73797374656d5c62675c626700 agrees with original operand 0076D401 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2490
+type = "REL32"
+symbol = "_strcpy"
+target = 0x00778080
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D40A resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2506
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D41A resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2527
+type = "DIR32"
+symbol = "?loadingBgExtension@@3QBDB"
+target = 0x00789654
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgExtension at 00789654; complete NUL-terminated payload 2e64617400 agrees with original operand 0076D42F and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2536
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D438 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2632
+type = "REL32"
+symbol = "?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z"
+target = 0x00406DB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D498 resolves to 00406DB0; Original EFZ PE 0x0075D7CA independently reviewed ?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z operand target 0x00406DB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2666
+type = "REL32"
+symbol = "?LoadPalette@Video@@QAEHPAEPBDHHH@Z"
+target = 0x0040B760
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D4BA resolves to 0040B760; Original EFZ PE 0x0075D7E9 independently reviewed ?LoadPalette@Video@@QAEHPAEPBDHHH@Z operand target 0x0040B760"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2691
+type = "REL32"
+symbol = "__itoa"
+target = 0x00777F55
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D4D3 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2717
+type = "DIR32"
+symbol = "?loadingBgLayerZeroDat@@3QBDB"
+target = 0x0078965C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerZeroDat at 0078965C; complete NUL-terminated payload 73797374656d5c62675c62673000 agrees with original operand 0076D4ED and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2726
+type = "REL32"
+symbol = "_strcpy"
+target = 0x00778080
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D4F6 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2736
+type = "DIR32"
+symbol = "?loadingBgLayerPrefixDat@@3QBDB"
+target = 0x0078966C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerPrefixDat at 0078966C; complete NUL-terminated payload 73797374656d5c62675c626700 agrees with original operand 0076D500 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2745
+type = "REL32"
+symbol = "_strcpy"
+target = 0x00778080
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D509 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2761
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D519 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2769
+type = "DIR32"
+symbol = "?loadingBgLayerDat@@3QBDB"
+target = 0x0078967C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerDat at 0078967C; complete NUL-terminated payload 622e64617400 agrees with original operand 0076D521 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2778
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D52A resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2876
+type = "REL32"
+symbol = "?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z"
+target = 0x00406DB0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D58C resolves to 00406DB0; Original EFZ PE 0x0075D7CA independently reviewed ?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z operand target 0x00406DB0"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2886
+type = "DIR32"
+symbol = "?loadingBgBitmapExtension@@3QBDB"
+target = 0x00789684
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgBitmapExtension at 00789684; complete NUL-terminated payload 2e626d7000 agrees with original operand 0076D596 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2895
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D59F resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 2993
+type = "REL32"
+symbol = "?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z"
+target = 0x00408D00
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D601 resolves to 00408D00; Original EFZ PE 0x0075D81B independently reviewed ?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z operand target 0x00408D00"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3027
+type = "REL32"
+symbol = "?LoadBitmapPalette@Video@@QAEHPAEPBDHHH@Z"
+target = 0x0040B640
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D623 resolves to 0040B640; Original EFZ PE 0x0075D83A independently reviewed ?LoadBitmapPalette@Video@@QAEHPAEPBDHHH@Z operand target 0x0040B640"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3052
+type = "REL32"
+symbol = "__itoa"
+target = 0x00777F55
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D63C resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3078
+type = "DIR32"
+symbol = "?loadingBgZeroBmp@@3QBDB"
+target = 0x0078968C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgZeroBmp at 0078968C; complete NUL-terminated payload 73797374656d5c62675c62673000 agrees with original operand 0076D656 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3087
+type = "REL32"
+symbol = "_strcpy"
+target = 0x00778080
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D65F resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3097
+type = "DIR32"
+symbol = "?loadingBgBmp@@3QBDB"
+target = 0x0078969C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgBmp at 0078969C; complete NUL-terminated payload 73797374656d5c62675c626700 agrees with original operand 0076D669 and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3106
+type = "REL32"
+symbol = "_strcpy"
+target = 0x00778080
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D672 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3122
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D682 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3130
+type = "DIR32"
+symbol = "?loadingBgLayerBmp@@3QBDB"
+target = 0x007896AC
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerBmp at 007896AC; complete NUL-terminated payload 622e626d7000 agrees with original operand 0076D68A and the documented loading path."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3139
+type = "REL32"
+symbol = "_strcat"
+target = 0x00778090
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D693 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3240
+type = "REL32"
+symbol = "?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z"
+target = 0x00408D00
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D6F8 resolves to 00408D00; Original EFZ PE 0x0075D81B independently reviewed ?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z operand target 0x00408D00"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3285
+type = "DIR32"
+symbol = "$L61656"
+target = 0x0076D9FF
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61656 at candidate offset FAF. Original corresponding destination 0076D9FD; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3292
+type = "DIR32"
+symbol = "$L61665"
+target = 0x0076D9EB
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61665 at candidate offset F9B. Original corresponding destination 0076D9E9; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3299
+type = "REL32"
+symbol = "??2@YAPAXI@Z"
+target = 0x00777D46
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D733 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3326
+type = "REL32"
+symbol = "??0Background01@@QAE@PAVVideo@@@Z"
+target = 0x00751370
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D74E resolves to 00751370; Independently accepted complete owner background-01-ctor."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3365
+type = "REL32"
+symbol = "??2@YAPAXI@Z"
+target = 0x00777D46
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D775 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3392
+type = "REL32"
+symbol = "??0Background10@@QAE@PAVVideo@@@Z"
+target = 0x00751A40
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D790 resolves to 00751A40; Independently accepted complete owner background-10-ctor."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3431
+type = "REL32"
+symbol = "??2@YAPAXI@Z"
+target = 0x00777D46
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D7B7 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3458
+type = "REL32"
+symbol = "??0Background12@@QAE@PAVVideo@@@Z"
+target = 0x007520B0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D7D2 resolves to 007520B0; Independently accepted complete owner background-12-ctor."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3494
+type = "REL32"
+symbol = "??2@YAPAXI@Z"
+target = 0x00777D46
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D7F6 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3521
+type = "REL32"
+symbol = "??0Background16@@QAE@PAVVideo@@@Z"
+target = 0x00752900
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D811 resolves to 00752900; Independently accepted complete owner background-16-ctor."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3587
+type = "DIR32"
+symbol = "__real@3fc0000000000000"
+target = 0x007886F8
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D853 resolves to 007886F8; docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original 64-bit double operand at 0x7886f8; literal 0.125 and native COFF payload independently verified"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3607
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875C0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D867 resolves to 007875C0; EFZ.exe 006E3246 original x87 operand 007875C0; initialized COFF and PE bytes 000000000000f03f agree."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3706
+type = "DIR32"
+symbol = "__real@3fc00000"
+target = 0x007896C0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; complete initialized readonly COFF __real@3fc00000 equals original operand 0076D8C8 destination 007896C0, all 4 bytes 0000c03f."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3751
+type = "DIR32"
+symbol = "__real@3fc00000"
+target = 0x007896C0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; complete initialized readonly COFF __real@3fc00000 equals original operand 0076D8F5 destination 007896C0, all 4 bytes 0000c03f."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3856
+type = "REL32"
+symbol = "?ResetState@Context@@QAEXXZ"
+target = 0x00406440
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D95E resolves to 00406440; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766371; explicit reviewed context-reset-state destination; original complete call receiver/arguments and result width"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3879
+type = "REL32"
+symbol = "?BuildBlendTables@Video@@QAEXPAE@Z"
+target = 0x0040B8A0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D975 resolves to 0040B8A0; Independently accepted complete owner video-build-blend-tables."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3887
+type = "REL32"
+symbol = "@__security_check_cookie@4"
+target = 0x007781DC
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D97D resolves to 007781DC; Original EFZ PE 0x0075D8BF independently reviewed @__security_check_cookie@4 operand target 0x007781DC"
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3895
+type = "DIR32"
+symbol = "$L61542"
+target = 0x0076D22C
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61542 at candidate offset 7DC. Original corresponding destination 0076D22C; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3899
+type = "DIR32"
+symbol = "$L61543"
+target = 0x0076D23E
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61543 at candidate offset 7EE. Original corresponding destination 0076D23E; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3903
+type = "DIR32"
+symbol = "$L61544"
+target = 0x0076D250
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61544 at candidate offset 800. Original corresponding destination 0076D250; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3907
+type = "DIR32"
+symbol = "$L61545"
+target = 0x0076D262
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61545 at candidate offset 812. Original corresponding destination 0076D262; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3911
+type = "DIR32"
+symbol = "$L61546"
+target = 0x0076D274
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61546 at candidate offset 824. Original corresponding destination 0076D274; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3915
+type = "DIR32"
+symbol = "$L61547"
+target = 0x0076D286
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61547 at candidate offset 836. Original corresponding destination 0076D286; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3919
+type = "DIR32"
+symbol = "$L61548"
+target = 0x0076D298
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61548 at candidate offset 848. Original corresponding destination 0076D298; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3923
+type = "DIR32"
+symbol = "$L61549"
+target = 0x0076D2AA
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61549 at candidate offset 85A. Original corresponding destination 0076D2AA; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3927
+type = "DIR32"
+symbol = "$L61550"
+target = 0x0076D2BC
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61550 at candidate offset 86C. Original corresponding destination 0076D2BC; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3931
+type = "DIR32"
+symbol = "$L61551"
+target = 0x0076D2CE
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61551 at candidate offset 87E. Original corresponding destination 0076D2CE; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3935
+type = "DIR32"
+symbol = "$L61552"
+target = 0x0076D2E0
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61552 at candidate offset 890. Original corresponding destination 0076D2E0; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3939
+type = "DIR32"
+symbol = "$L61553"
+target = 0x0076D2F2
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61553 at candidate offset 8A2. Original corresponding destination 0076D2F2; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3943
+type = "DIR32"
+symbol = "$L61554"
+target = 0x0076D304
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61554 at candidate offset 8B4. Original corresponding destination 0076D304; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3947
+type = "DIR32"
+symbol = "$L61555"
+target = 0x0076D316
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61555 at candidate offset 8C6. Original corresponding destination 0076D316; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3951
+type = "DIR32"
+symbol = "$L61556"
+target = 0x0076D328
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61556 at candidate offset 8D8. Original corresponding destination 0076D328; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3955
+type = "DIR32"
+symbol = "$L61557"
+target = 0x0076D33A
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61557 at candidate offset 8EA. Original corresponding destination 0076D33A; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3959
+type = "DIR32"
+symbol = "$L61558"
+target = 0x0076D349
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61558 at candidate offset 8F9. Original corresponding destination 0076D349; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3963
+type = "DIR32"
+symbol = "$L61559"
+target = 0x0076D358
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61559 at candidate offset 908. Original corresponding destination 0076D358; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3967
+type = "DIR32"
+symbol = "$L61560"
+target = 0x0076D367
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61560 at candidate offset 917. Original corresponding destination 0076D367; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3971
+type = "DIR32"
+symbol = "$L61561"
+target = 0x0076D376
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61561 at candidate offset 926. Original corresponding destination 0076D376; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3975
+type = "DIR32"
+symbol = "$L61562"
+target = 0x0076D385
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61562 at candidate offset 935. Original corresponding destination 0076D385; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3979
+type = "DIR32"
+symbol = "$L61563"
+target = 0x0076D394
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61563 at candidate offset 944. Original corresponding destination 0076D394; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3983
+type = "DIR32"
+symbol = "$L61487"
+target = 0x0076D3BF
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61487 at candidate offset 96F. Original corresponding destination 0076D3BF; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3987
+type = "DIR32"
+symbol = "$L61564"
+target = 0x0076D3A3
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61564 at candidate offset 953. Original corresponding destination 0076D3A3; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3991
+type = "DIR32"
+symbol = "$L61565"
+target = 0x0076D3B2
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61565 at candidate offset 962. Original corresponding destination 0076D3B2; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3995
+type = "DIR32"
+symbol = "$L61584"
+target = 0x0076D730
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61584 at candidate offset CE0. Original corresponding destination 0076D730; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3999
+type = "DIR32"
+symbol = "$L61588"
+target = 0x0076D772
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61588 at candidate offset D22. Original corresponding destination 0076D772; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 4003
+type = "DIR32"
+symbol = "$L61592"
+target = 0x0076D7B4
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61592 at candidate offset D64. Original corresponding destination 0076D7B4; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 4007
+type = "DIR32"
+symbol = "$L61596"
+target = 0x0076D7F3
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61596 at candidate offset DA3. Original corresponding destination 0076D7F3; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 4011
+type = "DIR32"
+symbol = "$L61581"
+target = 0x0076D839
+evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61581 at candidate offset DE9. Original corresponding destination 0076D839; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."

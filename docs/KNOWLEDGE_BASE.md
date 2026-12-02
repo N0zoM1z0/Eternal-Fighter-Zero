@@ -6073,63 +6073,24 @@ uses inherited LoadResources at 0x410B70; other virtual bodies remain unaccepted
 The partial class view is local to the loading creation source. No new character
 behavior/layout claim is inferred beyond the reviewed allocation and accesses.
 
-PrepareBattle at 0x76CA50 remains OPEN for codegen Exact. The complete target is
-4,029 bytes: 3,893 code +100 address-table +20 address-table +16 selector
-bytes, ending at 0x76DA0D. The current complete natural-C++ candidate is also
-4,029 bytes with 115 relocations (82 external, 33 local); after materializing
-all relocations, both address tables and the selector match. The code still
-differs at 87 bytes across 37 runs, first differing byte 0x76D744 (the first
-constructor instruction begins at 0x76D743). The four constructor branches
-retain a cyclic scratch-register rotation; the first LoadResources dispatch
-uses a different register shuffle: at 0x76D881 the candidate emits
-mov ecx, edx where native emits mov eax, [eax]; the call itself remains at
-0x76D883. The second dispatch sequence matches. The former 4,031-byte / 269-byte-difference candidate is historical.
-A separate condition-first natural-C++ alternative now lives at
-`workbench/prepare-battle/SceneLoading-ifelse.cpp`. Its scoped verifier is
-`scripts/repo-python workbench/prepare-battle/compare_prepare_battle_ifelse.py`.
-It compiles to 4,031 bytes (+2), materializes all 115 relocations and keeps
-both switch tables/selector exact. It has a candidate-only `mov ecx, edx` at
-0x0076D883. After explicitly deleting that two-byte instruction for diagnostic
-alignment only, and rebasing local targets, it has **48 differing code bytes
-in 48 runs**. This is not a strict comparison or Exact result; the extra move
-remains a real mismatch. The previous 45-byte diagnostic count was superseded
-by the corrected local-target relocation mapping. The 4,029-byte default-first
-candidate remains the selected strict-extent variant at 87 bytes / 37 runs.
+PrepareBattle at 0076CA50 remains open. Its reviewed complete target owns
+4,029 bytes, including both tables and the selector. The current natural
+source uses the original condition-first scale selection; the former
+extent-matching default-first candidate changed the write sequence and is
+superseded. Canonical unit `scene-prepare-battle` now reports the real complete
+4,031-byte candidate against that target without deleting its extra receiver
+copy or rebasing local destinations. The latest strict report and native
+source findings are recorded in the later section
+"PrepareBattle original scale order and strict selected unit" below.
 
-Pointer casts/views, destructor declarations, case scopes, base/type changes,
-and additional receiver/local aliases were byte-neutral or worse; do not repeat
-them without new evidence. The complete draft in workbench/prepare-battle/
-includes random/replay/CPU/stage preparation and the disabled BMP branch. The
-confirmed background scale for stage 16 is 0.125, otherwise 1.0; CPU division
-is by 1.5f. Reproduce the current comparison with
-scripts/repo-python workbench/prepare-battle/compare_prepare_battle.py.
-
-### PrepareBattle follow-up compiler experiments (2026-11-21)
-
-A fresh selected rebuild reproduced the 4,029-byte default-first candidate at
-87 code-byte differences / 37 runs with all 115 relocations and both tables
-materialized. The alternate condition-first candidate remains 4,031 bytes; only
-a diagnostic deletion of its two-byte candidate-only `mov ecx, edx` at
-0x76D883, with local target rebasing, yields 48 differences / 48 runs. Neither
-candidate is strict Exact.
-
-The remaining constructor differences are now localized to scratch-register
-selection for the four `videoOwner` constructor arguments. Native pairs are
-(ECX,EDX), (EAX,ECX), (EDX,EAX), (ECX,EDX); default-first candidate pairs are
-(EDX,EAX), (ECX,EDX), (EAX,ECX), (EDX,EAX). Allocation pointers, constructor
-targets, null paths, result temporaries, Context137C stores and both switch
-tables already agree. The first LoadResources call retains a separate receiver
-shuffle; the second call sequence agrees.
-
-A fresh focused sweep also rejected `BattleBackground *` and `void *` Context
-views with direct derived `new` assignment (same 4,029-byte / 87-run result),
-explicit `this->videoOwner` (same), per-case Video* locals (4,094-byte owner),
-slot-index call spelling (same if/else +2-byte result), ternary scale (4,036
-bytes), inverted scale predicate (4,031 bytes), and explicit goto scale (4,033
-bytes). These experiments are recorded in
-`workbench/prepare-battle/README.md`; none changed the tracked candidate.
-Updated scoped comparison receipts are `docs/evidence/prepare-battle-natural-cpp-progress-v2.json`
-and `docs/evidence/prepare-battle-ifelse-natural-progress.json`.
+The former duplicate source, instruction-deleting comparator and normalized
+mismatch reports were removed. The old 48-byte normalized figure was not an
+Exact result and is no longer the current diagnostic. Pointer/base views,
+receiver aliases, actual-size background types, ternary/switch/goto scale
+forms, case order and per-case video locals supplied no exact owner; park them
+until new evidence predicts a different result. Native DAT/BMP branches and
+all complete target tables remain part of reconstruction. No accepted
+background-family proof or shared source/header was refreshed.
 
 ## Animated background owners
 
@@ -6268,11 +6229,11 @@ The entire 10,464-byte result, not a normalized instruction diagnostic, is the
 acceptance authority.
 
 PrepareBattle was tested with the accepted real background layout, base
-inheritance and declarations; changing those types did not improve the earlier
-4,031-byte candidate. The current default-first source form closes the owner
-extent gap (4,029/4,029), but 87 code bytes remain different and the first
-differing byte is 0x76D744. Do not repeat the type/layout hypothesis without
-new evidence.
+inheritance and declarations; changing those types did not improve the
+candidate. The original condition-first scale order is now the source baseline;
+its complete 4,031-byte result remains unaccepted against the 4,029-byte owner.
+The old default-first extent match and normalized comparison are superseded.
+Do not repeat the type/layout hypothesis without new evidence.
 
 ## Mizuka circular command recognition
 
@@ -11638,3 +11599,65 @@ allocation/error callees and exception filters remain separate open work.
 Reproducer `.analysis/review_crt_exception_defaults.py` verifies locked member
 bytes, both complete input initializers, full helper code and every relocation;
 private reports and disassembly are in `.analysis/crt-origin-review/tls`.
+
+### PrepareBattle original scale order and strict selected unit
+
+Canonical bytes at 0076D839..0076D871 first read the stage flag and test 16,
+then write either 0.125 or 1.0 to Context+14258. The former default-first
+candidate wrote 1.0 before reading the flag and overwrote it for stage 16.
+That form happened to have the same total extent, but did not restore the
+native write sequence. The main source now preserves the actual if/else
+order. It remains unaccepted: 4,031 candidate bytes versus 4,029 target bytes,
+including the real extra receiver copy at candidate E33.
+
+The new canonical `scene-prepare-battle` recipe uses the existing pinned
+vc71-od-static-gs profile, isolated source/headers, reviewed 4,029-byte target
+boundary and all three original local-data extents. Every one of its 115
+actual relocations is explicit: 82 external and 33 local. Calls and the
+security-cookie operand use independently accepted definitions/bindings;
+all thirteen full NUL-terminated loading path strings and four initialized
+COFF floating operands agree with the canonical PE. Source-local labels retain
+their compiled offsets. They are not rebound to original addresses to hide
+the two-byte layout shift. No source or Exact ledger row was added.
+
+The comparison tool now builds that one selected recipe once, validates its
+complete receipt and boundary, and compares all bytes in both full extents.
+It reports a real size mismatch and 419 differing byte positions across their
+union. The first raw difference, 0076D228, is a local table-address displacement;
+the first concrete constructor-register difference remains 0076D744. The full
+private report is `.analysis/prepare-battle/complete-comparison.json`. When
+sizes agree, the tool uses the standard strict oracle. No instruction is
+deleted and no target, local pointer, size or byte is normalized for acceptance.
+The old normalized 48-byte figure is superseded and is not comparable to this
+complete raw count.
+
+All five other functions emitted by this edited translation unit were also
+compared completely against their accepted recipes: Scene2 constructor 74,
+destructor 69, Step 488, Slot0 203 and PollKeyboard 11 bytes, all zero differences.
+Their accepted source/header files and historical certificates are unchanged.
+The canonical build and a bounded result-observing C2 trace have identical
+code and relocation inventories for all six emitted functions. The full-TU
+trace records 585 allocation calls, 568 cursor writes, 1,422 emission events
+and 630 post-lookup hits, of which 45 take the cached path. These are TU
+counts, not isolated PrepareBattle instruction counts.
+
+Allocation call 513 (zero-based in that TU) selects the EDX descriptor at
+candidate CF3 / 0076D743; the original receiver uses ECX. Immediately preceding
+call 512 emits the real selector MOVZX at CD2 and advances ECX to EDX. The
+retained trace constrains where to inspect register availability and lifetime;
+it is not evidence for an extra empty condition or the unavailable original
+source. Trace context: `.analysis/prepare-battle/trace-results.py` and
+`prepare-results.local.trace`, reusing the retained read-only C2 result observer.
+
+The tool's real smoke preserves the full mismatch and all 115 bindings. Negative
+cases reject a stale dependency receipt before relocation replay and reject a
+missing object/receipt without an alternate-object fallback. CLI comparison
+clears an old private report before building/inspection, so a failure cannot
+leave a stale result presented as current. Full fast CI passes.
+
+The duplicate alternate source, obsolete instruction-deleting comparator,
+old mismatch JSON reports and outdated experiment summary were removed. The
+concise workbench README retains useful failed hypotheses. No unrelated
+native cohort, shared-header replay, accepted-proof refresh or new reporting
+framework was introduced. This function and whole-product reconstruction
+remain open.
