@@ -10157,3 +10157,44 @@ an opaque body. Original operands read an int array at this+3150 and a scalar
 at this+3148. Recover its complete layout before using named fields, and
 compare the actual shared-header consumers if that header changes. This turn
 left the shared header unchanged and completed Akiko independently.
+
+### Akane exact local-effect owner
+
+Character02::Slot07 at 0x0070BC00 is strict Exact in
+src/Character02Effects.cpp. Final promoted-source canonical selected replay
+of character-02-slot07 compares all 26,877 bytes and 300 original-bound
+relocations with zero differences: 26,637 code bytes through RET at 0071240C,
+the 140-byte/35-entry address table at 0071240D and 100 selector bytes at
+00712499. The contribution ends at 007124FD, followed by three CC bytes before
+00712500. Original vtable operand 00788ECC, 5,880 instructions, 410 direct
+local branches, all 35 distinct table destinations, 34 explicit cases,
+66 default selectors, 0x1C0 frame, EBP-0x5C receiver and saved EBX/ESI are
+reviewed. Certificate: docs/evidence/character-02-slot07-exact.json.
+
+The 58 direct calls comprise 28 __ftol2 casts, sixteen rand calls, eight
+RandomRange calls, two context emissions, the spawn constructor/reset helper,
+SetSceneTimer(15) and StartFade(20, 120, 20). Both Context methods use the
+original Context receiver; the untyped decompiler omitted StartFade's ECX.
+All 205 floating operands agree with initialized COFF and canonical data;
+37 local relocations cover both dispatch addresses and every table entry.
+The twelve virtual emissions and 33 removals preserve actual call order.
+
+State 405 evaluates each predicted opponent position before its random
+horizontal offset. Preserve the facing conversion before the height
+expression, division before the facing product, and all three native x87
+spills across RandomRange. Four random AX results have lifetimes independent
+of frameDuration; do not turn Ghidra's merged variable into duration stores.
+States 406..408 use one ordered Y >= (field314c[i] - 15) comparison and a
+frame >= 1 gate, rather than the decompiler's boolean inequality or != 0.
+
+State 410's landing emits a Context-owned palette-7 effect and writes 1.5
+at Secondary +0xE8. A typed reference into the existing opaque storage
+represents that observed double without changing shared headers. States
+418/419 retain the original impossible frame == 7 && frame == 12 sound
+condition. State 428 uses signed Context selection and player bytes; its
+winning freeze uses frame = frame - 1 and clears the opponent's KO delay.
+State 496 clears field3148 after the burst, unlike siblings that clear
+field3144. Keep all 25 restored early switch exits to 007123EC. The final
+RNG cases retain this owner's native X/Y weights and accumulation order,
+including negative offset additions and state 498's unmultiplied first X
+term. Only this new source unit was replayed; the completed draft was removed.

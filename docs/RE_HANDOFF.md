@@ -2831,3 +2831,26 @@ its actual consumers compared. Other substantial effect owners with existing
 field views include Character02::Slot07 at 0070BC00 and Character09::Slot07
 at 0044DB60.
 The large state owners and separately parked register gaps remain open.
+
+### Akane Slot07 complete exact recovery
+
+Character02::Slot07 at 0x0070BC00 is strict Exact in
+src/Character02Effects.cpp: 26,877/26,877 bytes including the complete
+140-byte address table and 100-byte selector, 300 original-bound relocations
+and zero differences after final promoted-source canonical selected replay.
+Original vtable operand 00788ECC, 5,880 instructions, 410 local branches,
+34 cases, all 35 destinations, 0x1C0 frame and complete return/alignment
+boundary are reviewed. All 28 casts, eight random-range calls, sixteen RNG
+calls, twelve virtual emissions, 33 removals and Context timer/fade/emission
+calls retain original receivers and order. Preserve state 405's geometry
+before RNG, ordered landing tests, the observed double write at +E8, signed
+selection bytes, state 496's field3148 clear and all 25 early switch exits.
+Certificate: docs/evidence/character-02-slot07-exact.json. No shared-header
+edits or other owner replay; the completed workbench draft was removed.
+
+Continue directly on main. Character09::Slot07 at 0044DB60 is another
+substantial effect owner with an existing field view. Ayu's opaque layout
+still needs recovery and selected consumer comparisons before expansion.
+The large state candidates remain open independently. CRT review still
+requires complete contributions and independently bound callees/data; do
+not credit relocation-free spans or invent bindings to increase counts.
