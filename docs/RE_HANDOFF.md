@@ -2290,3 +2290,16 @@ borrowed sibling logic. A final four-byte x87 predicate correction
 closed the complete extent; no assembly, padding or byte patches.
 The previous 5,736-byte cluster proof is superseded by
 docs/evidence/character-00-slot05-exact.json.
+
+### Video fill leaf: native descriptor and HRESULT homes
+
+The scoped, indexed Video::FillRectangle candidate is 329 bytes versus
+the previous 338 and the native 308. Actual VC7.1 locals now reproduce
+frame 0x84, this at EBP-0x84, DDSURFACEDESC at EBP-0x70, and HRESULT at
+EBP-0x80. Forty-five clipping/Lock prefix instructions agree, including
+the original stack operands; only two shared-return displacements differ
+and both targets are checked. The indexed row/column loop avoids
+advancing a clipped surface pointer beyond its last row. Six independent
+clipping and pitched-buffer index checks pass; these do not execute
+the game. The native EDI save and register loop remain unmatched,
+so no Exact claim. Run workbench/video-fill/verify_progress.py only.

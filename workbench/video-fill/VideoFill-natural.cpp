@@ -22,25 +22,28 @@ int Video::FillRectangle(SurfaceRect rectangle, unsigned char fillColor)
 
     DDSURFACEDESC description;
     description.dwSize = sizeof(description);
-    HRESULT result = backSurface->Lock(
-        reinterpret_cast<RECT *>(&rectangle), &description, 1, 0);
-    if (result != DD_OK) {
-        if (result == DDERR_SURFACELOST) return 0;
+    {
+        HRESULT result;
+        unsigned char *pixels;
+        int row;
+        int column;
+        result = backSurface->Lock(
+            reinterpret_cast<RECT *>(&rectangle), &description, 1, 0);
+        if (result != DD_OK) {
+            if (result == DDERR_SURFACELOST) return 0;
+            return 1;
+        }
+
+        pixels = static_cast<unsigned char *>(description.lpSurface);
+        row = 0;
+        do {
+            column = rectangle.right - rectangle.left - 1;
+            do {
+                pixels[row * description.lPitch + column] = fillColor;
+            } while (--column >= 0);
+            ++row;
+        } while (row < rectangle.bottom - rectangle.top);
+        result = backSurface->Unlock(description.lpSurface);
         return 1;
     }
-
-    int rows = rectangle.bottom - rectangle.top - 1;
-    unsigned char *pixels = static_cast<unsigned char *>(description.lpSurface);
-    do {
-        int columns = rectangle.right - rectangle.left - 1;
-        do {
-            pixels[columns] = fillColor;
-            --columns;
-        } while (columns >= 0);
-        pixels += description.lPitch;
-        --rows;
-    } while (rows >= 0);
-
-    backSurface->Unlock(description.lpSurface);
-    return 1;
 }

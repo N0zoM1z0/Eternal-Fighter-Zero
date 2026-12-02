@@ -51,6 +51,20 @@ def main():
         raise AssertionError(('DirectDraw Lock/Unlock dispatch changed',native_com,candidate_com))
     if len(n)!=93 or len(c)!=93:
         raise AssertionError(('native or candidate instruction count unexpected',len(n),len(c)))
+    # Scope layout restores the native receiver, descriptor and HRESULT
+    # homes. The native compiler also saves EDI around its register loop;
+    # the ordinary indexed loop does not need it.
+    assert code[:9] == native[:9] and int.from_bytes(code[5:9], 'little') == 0x84
+    native_prefix = [row for row in n if 0xa <= row[0] <= 0xb2]
+    candidate_prefix = [row for row in c if 9 <= row[0] <= 0xb1]
+    assert len(native_prefix) == len(candidate_prefix) == 45
+    for (no, nb, na), (co, cb, ca) in zip(native_prefix, candidate_prefix):
+        if no in (0x25, 0x79):
+            assert nb[0] == cb[0] == 0xe9
+            assert no+5+struct.unpack('<i',nb[1:])[0] == 0x12d
+            assert co+5+struct.unpack('<i',cb[1:])[0] == len(code)-6
+        else:
+            assert nb == cb, (hex(no), na, ca)
     if len(code)==NATIVE_SIZE and code==native:
         raise AssertionError('unexpected Exact candidate: promote through strict oracle instead')
     receipt=json.loads(OBJ.with_suffix('.build.json').read_text())
@@ -61,14 +75,16 @@ def main():
         'status':'video-fill-clipped-directdraw-rect-natural-cpp-prototype-not-exact',
         'original':{'address':hex(START),'size':NATIVE_SIZE,
                     'sha256':hashlib.sha256(native).hexdigest(),
-                    'instruction_count':len(n),
+                    'instruction_count':len(n), 'stack_frame_bytes':0x84,
                     'ordered_com_vtable_offsets':[hex(x) for x in native_com]},
         'candidate':{'source':str(SOURCE.relative_to(ROOT)),'source_sha256':sha256(SOURCE),
                      'code_sha256':hashlib.sha256(code).hexdigest(),'size':len(code),
                      'native_size_delta':len(code)-NATIVE_SIZE,
-                     'instruction_count':len(c),
+                     'instruction_count':len(c), 'stack_frame_bytes':0x84,
+                     'clipping_and_lock_prefix_instructions_verified':45,
                      'relocation_count':len(relocs),
                      'ordered_com_vtable_offsets':[hex(x) for x in candidate_com],
+                     'native_descriptor_and_hresult_homes_verified':True,
                      'toolchain_lock_sha256':receipt['toolchain_lock_sha256']},
         'source_contains_inline_assembly_or_padding':False,
         'strict_function_exact':False,
@@ -77,7 +93,9 @@ def main():
             'Complete ordinary C++ rectangle clipping, DirectDraw Lock/Unlock, '
             'and 8-bit pitch-sensitive row-fill candidate for 308-byte Video '
             'owner. All virtual COM call offsets and full candidate compilation '
-            'are verified; original loop uses EDI register codegen that has not '
+            'are verified, including the native receiver, descriptor and HRESULT stack homes. '
+            'The clipping/Lock prefix matches all 45 instructions except two checked '
+            'return displacements. The original loop uses EDI register codegen that has not '
             'yet been recovered. Machine bytes and equivalence remain unproven. '
             'Keep outside the implemented/Exact ledger until strict oracle proof.'
         )
