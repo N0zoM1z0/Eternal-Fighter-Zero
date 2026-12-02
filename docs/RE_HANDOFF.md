@@ -3187,3 +3187,17 @@ native replay; the completed candidate was removed. Continue on main with
 Nagamori Slot06 at 0049D610 (66,558 code bytes), or a bounded unresolved CRT
 origin/boundary question with independently bindable library evidence. The
 parked state register gaps still need a new falsifiable hypothesis.
+
+### Four unnamed CRT helpers reviewed
+
+Reviewed complete native/library definitions for the shared _abs/_labs
+implementation at 00778984, __convertTOStoQNaN at 00779AAC,
+__checkTOS_withFB at 00779B08 and __FillZeroMan at 0077F1DA: 70 bytes,
+27 instructions, three local branches and one original-bound relocation,
+zero differences. Both abs/labs public spellings have identical full code,
+so their alias ambiguity is retained. All 68 readonly common.obj literal bytes
+bind One at 0078BF10 for the conversion helper. No authored source or Exact
+credit, and no compiler replay. Do not accept the separate 23-byte
+__startTwoArgErrorHandling prefix: its jump enters a shared neighboring tail
+and __87except remains independently unbound. Continue with bounded complete
+owners; mutable-global and computed-descriptor cases remain open.

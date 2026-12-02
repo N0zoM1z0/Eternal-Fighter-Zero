@@ -670,7 +670,7 @@ address,origin,status,evidence
 0x007785C2,unknown,unreviewed,
 0x00778600,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x00778970,unknown,unreviewed,
-0x00778984,unknown,unreviewed,
+0x00778984,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x007789AB,unknown,unreviewed,
 0x007789D0,unknown,unreviewed,
 0x00778A4A,unknown,unreviewed,
@@ -711,9 +711,9 @@ address,origin,status,evidence
 0x007798B0,unknown,unreviewed,
 0x00779917,unknown,unreviewed,
 0x00779A73,unknown,unreviewed,
-0x00779AAC,unknown,unreviewed,
+0x00779AAC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x00779AC5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x00779B08,unknown,unreviewed,
+0x00779B08,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x00779B2B,unknown,unreviewed,
 0x00779C10,unknown,unreviewed,
 0x00779C27,unknown,unreviewed,
@@ -822,7 +822,7 @@ address,origin,status,evidence
 0x0077F100,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F14D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x0077F1BF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077F1DA,unknown,unreviewed,
+0x0077F1DA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x0077F1E6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077F1FF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077F27A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees

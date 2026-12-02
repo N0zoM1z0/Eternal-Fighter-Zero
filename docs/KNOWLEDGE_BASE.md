@@ -11041,3 +11041,41 @@ headers were sufficient, so no unrelated consumer replay was needed. The
 completed workbench draft was removed. Nagamori Slot06 at 0049D610 remains
 a substantial next owner with an existing field view; other unfinished state
 candidates and CRT origin/boundary questions remain open separately.
+
+### Unnamed CRT integer and mantissa helpers
+
+Four previously unnamed candidates now have reviewed complete boundaries and
+standard-library origins. Their full original bytes agree with pinned VC7.1
+libcmt.lib function-definition auxiliary extents: 70 bytes, 27 instructions,
+three local branches and one independently bound relocation, zero differences.
+Every branch targets a decoded instruction start in its own complete body;
+all return tails are included and the intervals are disjoint from other
+inventory body ranges. No source, Exact row or native replay is added.
+
+| Original interval, exclusive end | Pinned definition | Member | Bytes |
+| --- | --- | --- | ---: |
+| 00778984..0077898F | _abs / _labs | abs.obj / labs.obj | 11 |
+| 00779AAC..00779AC5 | __convertTOStoQNaN | common.obj | 25 |
+| 00779B08..00779B1E | __checkTOS_withFB | common.obj | 22 |
+| 0077F1DA..0077F1E6 | __FillZeroMan | intrncvt.obj | 12 |
+
+Both abs.obj and labs.obj define exactly the same five instructions and full
+extent at the integer helper. The binary establishes their common CRT
+implementation but does not distinguish which public spelling supplied it;
+its existing inventory name is retained. FillZeroMan saves/restores EDI and
+performs all three 32-bit zero stores. checkTOS_withFB includes both returns,
+ending immediately before the separate runtime tail at 00779B1E.
+
+convertTOStoQNaN tests bit 0x80000 in EAX: one branch returns 7; the other
+adds 1.0 to ST(0) and returns 1. Its original FADD operand at 00779ABB binds
+the static symbol One at 0078BF10. The entire initialized, relocation-free,
+readonly 68-byte common.obj .rdata section matches 0078BF10..0078BF53,
+including One's first eight bytes `000000000000f03f`; this is not a zero-filled
+mutable-global guess. This closes the complete 25-byte body, without linked
+data or game-source credit.
+
+The distinct __startTwoArgErrorHandling candidate at 00779C10 has a 23-byte
+COFF extent but jumps into 00779C30 in the neighboring one-argument handler.
+That prefix cannot establish its complete owner. It remains unreviewed until
+the shared tail and independent __87except destination are resolved. Computed
+math descriptors, mutable globals and EH owners remain open as recorded.
