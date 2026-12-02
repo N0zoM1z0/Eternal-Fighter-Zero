@@ -11972,9 +11972,10 @@ ___wnullstring offset four. This complete relocated pair is independently
 unique too. All 118 data bytes match in MT/ST inputs; no pointer immutability
 or unique original TU is inferred.
 
-Full-code acceptance is explicitly withheld. Output still has sixteen fields
-with eight independently unresolved identities: __pctype, _write_char,
-_write_multi_char, _write_string, _wctomb, _malloc, _free and __cfltcvt_tab.
+Full-code acceptance is explicitly withheld. After the complete CTYPE carrier
+review below, output still has fifteen fields with seven independently unresolved
+identities: _write_char, _write_multi_char, _write_string, _wctomb, _malloc,
+_free and __cfltcvt_tab.
 The last table's file initializer contains six pointers to the same trap
 entry at 0077FA1A; its later runtime bindings cannot be inferred by assuming
 the initialized pointers already name the conversion functions. strgtold12
@@ -12082,3 +12083,44 @@ Private `c2-results-analysis.json` and reproducers under
 `.analysis/nayukib-state-iteration` retain paired observations, full comparisons
 and bounded single-CPU/nice-10 exit logs. Source, shared headers, Exact entries
 and historical certificates remain unchanged.
+
+### CRT complete CTYPE default carriers
+
+Read-only TH075 R124/R134 research suggested the complete carrier to inspect;
+EFZ identity is established independently from its locked archive and canonical
+PE. Both MT/ST ctype.obj inputs match the whole relocation-free 1,284-byte
+readonly section at 0078C7C0..0078CCC4, with one complete original-file occurrence.
+Actual exported definitions are ___newctype at input offset zero / 0078C7C0
+and __wctype at offset 768 / 0078CAC0. No guessed array length or prefix replaces
+the complete defining section, including its nonzero final bytes.
+
+Both relocations of the entire writable eight-byte pointer initializer also
+compare exactly. After binding the two readonly definitions first, the complete
+relocated pair has one original-file occurrence at 0078FC00..0078FC08:
+
+| Defined pointer | Original field | Input destination symbol | Addend | Initialized value |
+| --- | --- | --- | ---: | --- |
+| __pctype | 0078FC00 | ___newctype / 0078C7C0 | 0x100 | 0078C8C0 |
+| __pwctype | 0078FC04 | __wctype / 0078CAC0 | 2 | 0078CAC2 |
+
+This independently binds output's __pctype operand without using that caller
+to derive the global identity. Neither relocation nor either addend is masked.
+The readonly carrier and writable pointers have their actual input section
+flags 40400040 / C0300040. Readonly default flags do not establish pointer
+immutability or the current runtime locale.
+
+The two defined flag windows at indices 0..255 differ in 181 WORD values.
+Narrow bit4 occurs exactly at ASCII 0x30..0x39; wide bit4 additionally occurs at
+0xB2, 0xB3 and 0xB9. These are hexadecimal character indices and observed default
+flags, not a new character-input safety or full Unicode classification claim.
+The narrow/wide tables must not be substituted for one another.
+
+Two complete auxiliary getters corroborate the independently fixed pointer
+pair: ___pwctype_func at 0078028C and ___pctype_func at 00780292, six bytes and
+one original-bound field each, both zero difference in MT/ST. They are retained
+as controls, with no new inventory/function or authored Exact credit. Private
+reproducer `.analysis/review_crt_ctype.py` saves the entire data/relocation
+comparisons in `.analysis/crt-origin-review/ctype/ctype-defaults.json`.
+The parser/output boundary review now records __pctype as independently bound;
+other call, locale/EH and FP dispatch dependencies remain open. No source,
+match recipe or accepted historical proof changed; no compiler cohort was run.

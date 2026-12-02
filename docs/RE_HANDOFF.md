@@ -344,7 +344,7 @@ complete callees/data before accepting an owner. In particular:
   output lookup (89 bytes), null strings (21) and writable pointer pair (8,
   two independent relocations) also match MT/ST. Reproducer
   `.analysis/review_crt_parser_output_boundaries.py`; private decimal report.
-  Output still needs pctype, write helpers, wctomb, malloc/free and cfltcvt_tab;
+  Output still needs write helpers, wctomb, malloc/free and cfltcvt_tab;
   the last table initially points six times to the trap, not the converters.
 - __cfltcvt_init 0077834F now has a complete 56-byte boundary (eight
   instructions). Its six stores assign cfltcvt/cropzeros/fassign/forcdecpt/
@@ -353,6 +353,13 @@ complete callees/data before accepting an owner. In particular:
   __fptrap/amsg_exit and two conversion callees remain independently unproved.
   This closes only the boundary and assignment map, not origin/data Exact.
   Private reproducer `.analysis/review_crt_float_dispatch.py`; float-init report.
+- Complete CTYPE defaults are independently bound in MT/ST: all 1,284
+  readonly bytes at 0078C7C0..0078CCC4 and the entire eight-byte mutable pointer
+  pair at 0078FC00. Both addends remain explicit: newctype+0x100 and wctype+2.
+  This closes output's pctype identity, not the runtime locale/EH chain.
+  Narrow/wide flags are distinct (181 differing slots among indices 0..255).
+  Reproducer `.analysis/review_crt_ctype.py`; private ctype report. Two complete
+  six-byte getters are auxiliary controls only, without new candidate credit.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
