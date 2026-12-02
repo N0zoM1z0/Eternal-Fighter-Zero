@@ -8,12 +8,19 @@ at `0x00638A3D`, and 316 selectors at `0x00638C4D`. Native frame is 0x294
 with ESI saved. Seven CC bytes precede the next owner at `0x00638D90`.
 
 Read-only typed original CFG recovery covers all 16,038 instructions and
-1,586 direct branches. The first complete pinned VC7.1 build has 59,275 bytes
-versus original 59,305, 1,415 relocations and all 125 floating conversions.
-Fourteen RandomRange calls use the real AX return, zero-extended by the
-caller; preserve original coordinate conversion before random generation.
-The six scene timer stores map actual Context word members, including the
-opponent context. This candidate has no source or Exact ledger credit.
+1,586 direct branches. The complete candidate now reproduces all 59,305 original bytes after
+independently binding all 1,415 relocations: 373 direct calls, 908 initialized
+floating constants and 134 owned labels. The private strict comparison has
+zero differences. Final accepted-source replay and ledger registration remain
+pending, so this workbench is not yet credited as Exact.
+
+The native x87 ordered predicates, integer comparison immediates and physical
+positive branch order were restored from original instructions. State162 keeps
+two pose resets; state178 keeps the original velocity self-assignment. All
+fourteen random calls preserve original coordinate conversion before generation.
+Six scene timer stores use actual Context word members. Twenty-three original
+epilogue exits needed explicit returns; nine had shrunk to short local jumps,
+which accounted for the final 27-byte extent difference.
 
 Compile only this source with the existing serial, one-CPU frontend:
 
