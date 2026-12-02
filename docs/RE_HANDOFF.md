@@ -2680,3 +2680,25 @@ EX Nanase Slot07 at 006D6E40 (9,648 bytes including tables), Kaori Slot04 at
 006390E0, or the complete NayukiB Slot07 at 007472C0. Use original bytes and
 selected comparisons; do not repeat parked register/scope controls without
 new evidence.
+
+### Closed CRT binding and inline-table batch
+
+Reviewed eleven complete standard-library contributions against pinned VC7.1
+libcmt.lib function-definition extents, replaying all original-bound relocations
+with no omitted bytes. Nonlocal symbols use prior independent native bindings,
+verified zero-relocation helpers or canonical named IAT entries. The Knowledge
+Base records all members, external destinations and copy tables. This adds
+origin/boundary review only; no authored source or Exact claim, and no cohort.
+
+Memcpy at 00778600 and memmove at 0077F540 each own 829 bytes, including six
+interleaved tables (120 bytes), 709 code/alignment bytes and 46 local relocations.
+All thirty destinations per owner are actual local instruction starts. Keep
+original -4/+16/+28 table-base addends. Decoding those address bytes as code
+invented bad instructions, FS accesses and INT3; the complete table partition
+resolves them. The inventory's 672 reachable body bytes omit alignment and were
+preserved independently of the reviewed complete contribution.
+
+The attested project's query returned no xrefs for empty thiscall 006D2410;
+that is not proof of no computed callers or of authored/compiler origin.
+Its attribution remains open. Remaining CRT hypotheses need independently
+closed destinations and local data rather than name-based classification.

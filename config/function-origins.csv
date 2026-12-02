@@ -667,7 +667,7 @@ address,origin,status,evidence
 0x007784E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077856B,unknown,unreviewed,
 0x007785C2,unknown,unreviewed,
-0x00778600,unknown,unreviewed,
+0x00778600,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x00778970,unknown,unreviewed,
 0x00778984,unknown,unreviewed,
 0x007789AB,unknown,unreviewed,
@@ -705,7 +705,7 @@ address,origin,status,evidence
 0x0077951F,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077961E,unknown,unreviewed,
 0x00779640,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x007796D5,unknown,unreviewed,
+0x007796D5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077973B,unknown,unreviewed,
 0x007798B0,unknown,unreviewed,
 0x00779917,unknown,unreviewed,
@@ -728,7 +728,7 @@ address,origin,status,evidence
 0x0077A062,unknown,unreviewed,
 0x0077A074,unknown,unreviewed,
 0x0077A0B4,unknown,unreviewed,
-0x0077A0DD,unknown,unreviewed,
+0x0077A0DD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077A382,unknown,unreviewed,
 0x0077A5A6,unknown,unreviewed,
 0x0077A5EE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -782,7 +782,7 @@ address,origin,status,evidence
 0x0077C5F6,unknown,unreviewed,
 0x0077C621,unknown,unreviewed,
 0x0077C939,unknown,unreviewed,
-0x0077C9F0,unknown,unreviewed,
+0x0077C9F0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077CAF6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077CEA6,unknown,unreviewed,
 0x0077D21A,unknown,unreviewed,
@@ -791,7 +791,7 @@ address,origin,status,evidence
 0x0077D605,unknown,unreviewed,
 0x0077D622,unknown,unreviewed,
 0x0077D6F2,unknown,unreviewed,
-0x0077D7B6,unknown,unreviewed,
+0x0077D7B6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077D7DA,unknown,unreviewed,
 0x0077D8B6,unknown,unreviewed,
 0x0077D904,unknown,unreviewed,
@@ -818,7 +818,7 @@ address,origin,status,evidence
 0x0077EFE4,unknown,unreviewed,
 0x0077F0AC,unknown,unreviewed,
 0x0077F0CE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077F100,unknown,unreviewed,
+0x0077F100,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F14D,unknown,unreviewed,
 0x0077F1BF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077F1DA,unknown,unreviewed,
@@ -831,7 +831,7 @@ address,origin,status,evidence
 0x0077F47A,unknown,unreviewed,
 0x0077F4B7,unknown,unreviewed,
 0x0077F4F5,unknown,unreviewed,
-0x0077F540,unknown,unreviewed,
+0x0077F540,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F87D,unknown,unreviewed,
 0x0077F8F4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077F9AE,unknown,unreviewed,
@@ -839,7 +839,7 @@ address,origin,status,evidence
 0x0077FA4E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077FAE0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077FB6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
-0x0077FBC8,unknown,unreviewed,
+0x0077FBC8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077FBFA,unknown,unreviewed,
 0x0077FC10,unknown,unreviewed,
 0x0077FC19,unknown,unreviewed,
@@ -857,7 +857,7 @@ address,origin,status,evidence
 0x00780265,unknown,unreviewed,
 0x00780298,unknown,unreviewed,
 0x0078035F,unknown,unreviewed,
-0x007803A8,unknown,unreviewed,
+0x007803A8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x007803B8,unknown,unreviewed,
 0x00780443,unknown,unreviewed,
 0x007804C2,unknown,unreviewed,
@@ -900,7 +900,7 @@ address,origin,status,evidence
 0x00782A8C,unknown,unreviewed,
 0x00782E48,unknown,unreviewed,
 0x00782EE6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x00782F07,unknown,unreviewed,
+0x00782F07,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x00782F65,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F93,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782FC0,unknown,unreviewed,
@@ -927,7 +927,7 @@ address,origin,status,evidence
 0x00784E15,unknown,unreviewed,
 0x00784E94,unknown,unreviewed,
 0x00784ED7,unknown,unreviewed,
-0x007850A0,unknown,unreviewed,
+0x007850A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x007852D2,unknown,unreviewed,
 0x00785358,unknown,unreviewed,
 0x007854B1,unknown,unreviewed,

@@ -681,3 +681,14 @@ address,end,size,status,evidence
 0x0040AE10,0x0040B109,761,reviewed,docs/KNOWLEDGE_BASE.md#remaining-renderer-origin-and-boundary-review
 0x0040B300,0x0040B434,308,reviewed,docs/KNOWLEDGE_BASE.md#remaining-renderer-origin-and-boundary-review
 0x0040B440,0x0040B5D3,403,reviewed,docs/KNOWLEDGE_BASE.md#remaining-renderer-origin-and-boundary-review
+0x00778600,0x0077893D,829,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x007796D5,0x0077973B,102,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077A0DD,0x0077A382,677,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077C9F0,0x0077CAF6,262,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077D7B6,0x0077D7DA,36,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077F100,0x0077F14D,77,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077F540,0x0077F87D,829,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077FBC8,0x0077FBFA,50,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x007803A8,0x007803B8,16,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x00782F07,0x00782F65,94,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x007850A0,0x007852D2,562,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review

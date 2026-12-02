@@ -9831,3 +9831,88 @@ code/table comparison established acceptance, rather than instruction counts
 or abstract shapes. Shared headers are unchanged; only this new owner was
 replayed. The completed workbench draft was removed. Kaori's large state and
 action owners, the open NayukiB state draft and whole-game closure remain open.
+
+### Closed CRT symbol and table review
+
+Eleven further complete bodies reproduce named pinned VC7.1 libcmt.lib
+function-definition auxiliary extents after replaying every original-bound
+COFF relocation. Each nonlocal destination is independently established by a
+previous reviewed native symbol binding, a complete zero-relocation runtime
+member, or the canonical PE's actual named IAT entry. COFF addends remain
+part of the relocation; no byte or operand is omitted. This closes these
+origin/boundary reviews as standard-library code. No authored source, Exact
+ledger row, unit recipe or certificate is added, and no native cohort is run.
+Byte identity does not establish a unique original source translation unit.
+
+| Symbol | Entry | Exclusive end | Full bytes | Relocations | Library member |
+| --- | --- | --- | ---: | ---: | --- |
+| _memcpy | 00778600 | 0077893D | 829 | 46 | memcpy.obj |
+| ___security_init_cookie | 007796D5 | 0077973B | 102 | 8 | seccinit.obj |
+| __raise_exc | 0077A0DD | 0077A382 | 677 | 3 | fpexcept.obj |
+| ___sbh_alloc_new_group | 0077C9F0 | 0077CAF6 | 262 | 1 | sbheap.obj |
+| __strcats | 0077D7B6 | 0077D7DA | 36 | 1 | setlocal.obj |
+| __IncMan | 0077F100 | 0077F14D | 77 | 2 | intrncvt.obj |
+| _memmove | 0077F540 | 0077F87D | 829 | 46 | memmove.obj |
+| __control87 | 0077FBC8 | 0077FBFA | 50 | 2 | ieee87.obj |
+| ___crtInitCritSecNoSpinCount@8 | 007803A8 | 007803B8 | 16 | 1 | initcrit.obj |
+| ___add_12 | 00782F07 | 00782F65 | 94 | 4 | mantold.obj |
+| ___ld12mul | 007850A0 | 007852D2 | 562 | 5 | tenpow.obj |
+
+The non-copy routines decode through their complete definition boundaries;
+all actual direct branches stay within those bodies. Their external bindings
+are listed below. The cookie at 0078F050 and check helper at 007781DC were
+already independently bound by accepted /GS callers. The floating control and
+mantissa helpers were previously verified against complete zero-relocation
+library bodies. Kernel32 names and IAT destinations were reread from the
+canonical import directory, rather than inferred from a Ghidra label.
+
+| Owner | Original nonlocal bindings |
+| --- | --- |
+| ___security_init_cookie | ___security_cookie -> 0078F050; __imp__GetSystemTimeAsFileTime@4 -> 007870BC; __imp__GetCurrentProcessId@0 -> 00787118; __imp__GetCurrentThreadId@0 -> 007870E0; __imp__GetTickCount@0 -> 00787114; __imp__QueryPerformanceCounter@4 -> 00787110 |
+| __raise_exc | __statfp -> 0077AA91; __clrfp -> 0077AA9C; __imp__RaiseException@16 -> 00787120 |
+| ___sbh_alloc_new_group | __imp__VirtualAlloc@16 -> 00787164 |
+| __strcats | _strcat -> 00778090 |
+| __IncMan | ___addl -> 00782EE6 |
+| __control87 | __abstract_cw -> 0077FA4E; __hw_cw -> 0077FAE0 |
+| ___crtInitCritSecNoSpinCount@8 | __imp__InitializeCriticalSection@4 -> 00787088 |
+| ___add_12 | ___addl -> 00782EE6 |
+| ___ld12mul | ___security_cookie -> 0078F050; ___addl -> 00782EE6; ___shl_12 -> 00782F65; ___shr_12 -> 00782F93; @__security_check_cookie@4 -> 007781DC |
+
+Memcpy and memmove each own 829 bytes, including six interleaved address tables
+(120 bytes) and 709 code/alignment bytes. Excluding those six data intervals
+leaves 251 decoded instructions, fourteen direct local branches and sixteen
+indirect dispatches per owner. All thirty table destinations are original
+instruction starts inside the same owner. Thirty relocation fields are table
+entries and sixteen are code-to-table operands, all replayed. The following
+reviewed table scopes account for every inline data byte:
+
+| Owner | Table symbol | Original start | Bytes | Original destination entries |
+| --- | --- | --- | ---: | --- |
+| _memcpy | LeadUpVec | 00778664 | 12 | 00778670, 0077869C, 007786C0 |
+| _memcpy | UnwindUpVec | 007786E0 | 32 | 00778743, 00778730, 00778728, 00778720, 00778718, 00778710, 00778708, 00778700 |
+| _memcpy | TrailUpVec | 0077874C | 16 | 0077875C, 00778764, 00778770, 00778784 |
+| _memcpy | LeadDownVec | 007787F0 | 12 | 007787FC, 00778820, 00778848 |
+| _memcpy | UnwindDownVec | 0077887C | 32 | 0077889C, 007788A4, 007788AC, 007788B4, 007788BC, 007788C4, 007788CC, 007788DF |
+| _memcpy | TrailDownVec | 007788E8 | 16 | 007788F8, 00778900, 00778910, 00778924 |
+| _memmove | LeadUpVec | 0077F5A4 | 12 | 0077F5B0, 0077F5DC, 0077F600 |
+| _memmove | UnwindUpVec | 0077F620 | 32 | 0077F683, 0077F670, 0077F668, 0077F660, 0077F658, 0077F650, 0077F648, 0077F640 |
+| _memmove | TrailUpVec | 0077F68C | 16 | 0077F69C, 0077F6A4, 0077F6B0, 0077F6C4 |
+| _memmove | LeadDownVec | 0077F730 | 12 | 0077F73C, 0077F760, 0077F788 |
+| _memmove | UnwindDownVec | 0077F7BC | 32 | 0077F7DC, 0077F7E4, 0077F7EC, 0077F7F4, 0077F7FC, 0077F804, 0077F80C, 0077F81F |
+| _memmove | TrailDownVec | 0077F828 | 16 | 0077F838, 0077F840, 0077F850, 0077F864 |
+
+Some indirect operands intentionally bias a vector base by -4, +16 or +28;
+these are the original COFF addends used by the lead/trail/unwind dispatches.
+Do not replace an operand with an unadjusted table start or decode the table
+entries as x86 instructions. Linear decoding of the entire 829-byte envelope
+produces false bad instructions, apparent FS access and INT3 from address
+bytes. The original inventory's 672 reachable body bytes exclude additional
+alignment instructions; its provisional body ranges were preserved. Complete
+boundary review covers the full 829-byte code/data contribution, including
+that alignment, independently of the inventory's reachable-body count.
+
+Other relocated runtime hypotheses remain open until all original targets and
+local data close. The empty 13-byte thiscall at 006D2410 still has unproven
+origin: the attested Ghidra project reports no xrefs, which does not prove
+absence of computed callers or identify its source owner. Adjacency and an
+empty method template are insufficient grounds to classify it.
