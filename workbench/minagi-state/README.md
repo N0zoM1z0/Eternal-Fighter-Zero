@@ -7,12 +7,18 @@ default for the original owner at `0x0059C4A0`. Canonical vtable operand
 at `0x005A9BFA`, and 321 selectors at `0x005A9E56`. Frame size is 0x258.
 
 Read-only typed Ghidra partitions independently cover all 14,946 native
-instructions and 1,471 direct branches. The first complete pinned VC7.1
-`/Od /G6 /MT /Gy /W3` build has 56,031 bytes versus original 56,055,
-1,297 relocations and all 112 original floating conversions. Most remaining
-shape differences are native positive landing/collision branches, exact
-integer comparison operands and original expression evaluation order.
-This candidate has no source or Exact ledger credit.
+instructions and 1,471 direct branches. The complete candidate now reproduces all 56,055 original bytes after
+independently binding all 1,297 relocations: 337 direct calls, 807 initialized
+floating constants and 153 owned labels. The private strict comparison has
+zero differences. Final accepted-source replay and ledger registration remain
+pending, so this workbench is not yet credited as Exact.
+
+The native ordered x87 predicates, integer immediates and positive landing
+branches were restored from actual instructions. State162 preserves two pose
+resets; state178 preserves its velocity self-assignment. Thirteen real exits
+needed explicit returns: shape-only diagnostics had hidden their incorrect
+local joins. State315's corrected exit also restores its original near JMP,
+closing the final three-byte extent difference.
 
 Compile only this candidate with the existing serial, one-CPU frontend:
 
