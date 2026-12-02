@@ -80,10 +80,10 @@ source = (ROOT / "workbench/character19-slot06/Character19Slot06Cases.cpp").read
 assert "void Character19::Slot06UpdateDashAttackSustain" not in source
 fragment = (ROOT / "workbench/character19-slot06/Character19Slot06Case53.inc").read_text()
 for expression in (
-    "if ((dashMomentumFlag == 0) && (field000a == 0) && (field000c == 0))",
+    "if (((unsigned char)dashMomentumFlag == 0) && (field000a == 0) && (field000c == 0))",
     "velocityX = 0.0;",
     "velocityY = 0.0;",
-    "(velocityX <= 0.0) || (dashMomentumFlag != 1) || (field000a > 2)",
+    "(velocityX > 0.0) && ((unsigned char)dashMomentumFlag == 1) && (field000a < 3)",
     "dashMomentumFlag = 0;",
     "velocityX = velocityX - 0.03;",
     "if (velocityX < 0.0)",

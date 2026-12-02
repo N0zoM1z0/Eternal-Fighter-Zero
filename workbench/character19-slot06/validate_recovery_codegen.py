@@ -1,0 +1,22 @@
+"""Compare native recovery/landing and follow-up case instruction shapes."""
+from case_codegen_support import (
+    NATIVE, OBJECT, candidate_case_ranges, instruction_shapes, native_case_range,
+)
+
+CASES = (
+    *range(0x13, 0x25), 0x27, 0x28, 0x2c, 0x2d, 0x2e,
+    0x47, 0x4d, 0x51, 0x53, 0x54, 0x5e, 0x5f, 0x61, 0x62, 0x74,
+)
+ranges = candidate_case_ranges()
+same_length = 0
+for case in CASES:
+    native_start, native_end = native_case_range(case)
+    candidate_start, candidate_end = ranges[case]
+    native = instruction_shapes(NATIVE, native_start, native_end)
+    candidate = instruction_shapes(OBJECT, candidate_start, candidate_end)
+    assert native == candidate, f"case {case:02x}: instruction shape mismatch"
+    native_size = native_end - native_start
+    candidate_size = candidate_end - candidate_start
+    same_length += native_size == candidate_size
+    print(f"{case:02x} {native_size}/{candidate_size} bytes {len(native)} normalized instructions")
+print(f"{len(CASES)} matching normalized case shapes; {same_length} equal lengths")

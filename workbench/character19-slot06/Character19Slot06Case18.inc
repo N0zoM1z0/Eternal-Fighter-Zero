@@ -31,11 +31,11 @@ if (((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0))) {
     this->outgoingPushbackVelocityX = 0.0;
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
-    if (timing.animationFrameCount <= this->field000a) {
+    ++this->field000a;
+    if (this->field000a >= timing.animationFrameCount) {
                 this->field0008 = 0;
         if (this->inputY == 1) {
             this->field0008 = 3;

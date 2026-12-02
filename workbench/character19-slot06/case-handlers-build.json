@@ -11,31 +11,31 @@
     "evidence": "docs/evidence/secondary-frame-exact.json",
     "dispatcher_call_relocations": [
       {
-        "offset": 19093,
+        "offset": 19111,
         "type_id": 20,
         "type": "REL32",
         "symbol": "?CollisionSide@Secondary@@QAEDXZ"
       },
       {
-        "offset": 19654,
+        "offset": 19672,
         "type_id": 20,
         "type": "REL32",
         "symbol": "?CollisionSide@Secondary@@QAEDXZ"
       },
       {
-        "offset": 20215,
+        "offset": 20233,
         "type_id": 20,
         "type": "REL32",
         "symbol": "?CollisionSide@Secondary@@QAEDXZ"
       },
       {
-        "offset": 20704,
+        "offset": 20722,
         "type_id": 20,
         "type": "REL32",
         "symbol": "?CollisionSide@Secondary@@QAEDXZ"
       },
       {
-        "offset": 21241,
+        "offset": 21259,
         "type_id": 20,
         "type": "REL32",
         "symbol": "?CollisionSide@Secondary@@QAEDXZ"

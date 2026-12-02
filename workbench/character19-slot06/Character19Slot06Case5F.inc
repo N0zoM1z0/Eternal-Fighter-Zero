@@ -7,8 +7,8 @@ if (this->velocityX < 0.0) {
 }
 
 if ((this->field000a == 0) && (this->field000c == 0)) {
-    this->velocityX = 2.0;
     this->velocityY = 0.0;
+    this->velocityX = 2.0;
 }
 
 if ((this->field000a == 2) && (this->field000c == 0)) {
@@ -17,14 +17,14 @@ if ((this->field000a == 2) && (this->field000c == 0)) {
     this->remainingHitCount = 1;
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
+    ++this->field000a;
     if (this->field000a < 3) {
         this->attackCollisionResult = 0;
     }
-    if (timing.animationFrameCount <= this->field000a) {
+    if (this->field000a >= timing.animationFrameCount) {
         this->field0008 = 0;
         this->ResetPose();
     }

@@ -1922,3 +1922,30 @@ and 782 switch data), against 59,145 native bytes. Frame 0x22c,
 1,207 relocations, 102 floating-to-integer calls. The net code-size
 difference is now -171 bytes; size alone is not an exactness measure.
 All 40 targeted Slot06 validators pass. No whole-function Exact claim.
+
+### Kanna Slot06: knockback control flow and native-width recovery timers
+
+The selected VC7.1 compile probe for selectors 0x13–0x24, 0x27,
+0x28 and the later recovery/attack families establishes 33 complete
+normalized instruction/operand matches, 30 with equal native byte
+extents. The native knockback clamp compares velocityY against the
+lower and upper limits in that order. A nonpositive velocity sets
+animation frame 1 without the candidate's extra frame-index gate;
+the nonnegative transition to frame 2 checks frame <= 1. Both
+knockdown landing outcomes have their own ResetPose vcall. The
+interrupting variants check frame > 0 before CollisionSide. The
+special state 70 also restores the two distinct landing calls.
+
+Native 16-bit prefix increments and left-to-right timing comparisons
+restore the counter/recovery families. The remaining two dash attacks
+0x4d/0x51, sustained dash 0x53 and airborne follow-up 0x54 use the
+observed unsigned-byte loads, positive predicates and increment widths.
+The trail variants preserve their individual flag/velocity store
+orders. State 310 now has its native timer shape.
+
+The three residual extent differences in this set are 0x27 (474/480)
+and 0x2c/0x2d (500/509 each), despite matching normalized instruction
+sequences. Stack displacement encodings are still unresolved; no raw
+byte-exact claim is made. The contribution is now 59,026 bytes
+(58,244 code + 782 switch data), versus 59,145 native. All 41 scoped
+Slot06 validators pass. No full cold replay was run.

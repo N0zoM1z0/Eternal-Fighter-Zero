@@ -84,7 +84,7 @@ for expression in (
     "contextOwner->EmitEffect(&spawn);",
     "field000a == 2",
     "spawn.type = 4;",
-    "field000c = field000c + 1;",
+    "++field000c;",
     "attackCollisionResult = 0;",
     "field0008 = 0;",
     "FaceOpponent();",

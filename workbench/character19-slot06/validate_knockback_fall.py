@@ -104,14 +104,15 @@ for case, (lower, clamp, blend, gravity, interrupt, native_size, state) in expec
         "meter = meter + 30;",
         "velocityX = knockbackVelocityX;",
         "if ((field000a == 0) && (field000c == 0))",
-        "field000a < 2",
+        "if (velocityY <= 0.0)",
+        "field000a <= 1",
         "velocityY = velocityY + gravity;",
-        "field000c = field000c + 1;",
+        "++field000c;",
         "timing.frameDuration",
         "timing.animationFrameCount",
         "(positionY + velocityY) >= 0.0",
         "positionY = 0.0;",
-        "if (knockdownOnLanding == 0)",
+        "if (knockdownOnLanding != 0)",
         "field0008 = 0x62;",
         "field0008 = 0x61;",
         "ResetPose();",
@@ -123,14 +124,14 @@ for case, (lower, clamp, blend, gravity, interrupt, native_size, state) in expec
     else:
         assert f"velocityY = velocityY * {blend} + knockbackVelocityY;" in fragment
     if clamp:
-        assert f"if ({lower} <= velocityY)" in fragment
-        assert "if (-0.5 < velocityY)" in fragment
+        assert f"if (velocityY < {lower})" in fragment
+        assert "if (velocityY > -0.5)" in fragment
         assert "velocityY = -0.5;" in fragment
         assert f"velocityY = {lower};" in fragment
     else:
         assert "velocityY = -0.5;" not in fragment
     if interrupt:
-        assert "(field000a != 0)" in fragment
+        assert "(field000a > 0)" in fragment
         assert "CollisionSide()" in fragment
         assert "field0008 = 0x46;" in fragment
         assert "return;" in fragment
