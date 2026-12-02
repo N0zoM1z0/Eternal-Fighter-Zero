@@ -11,9 +11,9 @@
   },
   "candidate": {
     "source": "workbench/nanase-cpu/Character00Cpu-natural.cpp",
-    "source_sha256": "55e43dfce43c7ec9eb87291973176567cbd9a71e837acf1cc5e54ec972be336f",
+    "source_sha256": "e26697e7ae4b2c59dcc849393fe42368db18abfaf06f32ee2b7947a14b8c181c",
     "object": "build/nanase-cpu/Character00Cpu-natural.obj",
-    "object_sha256": "51ba526d28fc7a8f5506c428f71b104c82d6b2566247ee1c261574d225832652",
+    "object_sha256": "055fe711401ab2ffddf669a885db3a760ef7ab33af01008387d35c6a82600c80",
     "compiler_flags": [
       "/Od",
       "/G6",
@@ -21,10 +21,10 @@
       "/Gy",
       "/W3"
     ],
-    "bytes": 15173,
-    "size_delta": 1071,
-    "stack_frame_bytes": 224,
-    "coff_relocations": 298,
+    "bytes": 15662,
+    "size_delta": 1560,
+    "stack_frame_bytes": 228,
+    "coff_relocations": 303,
     "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287"
   },
   "native_double_operand_sites_verified": [
@@ -79,11 +79,42 @@
     {
       "address": "0x787ef0",
       "native_double": 150.0
+    },
+    {
+      "address": "0x787e70",
+      "native_double": 200.0
+    },
+    {
+      "address": "0x787c50",
+      "native_double": 0.5
+    },
+    {
+      "address": "0x7872f0",
+      "native_double": 0.3
+    },
+    {
+      "address": "0x787ea8",
+      "native_double": 125.0
     }
   ],
+  "restored_native_cluster": {
+    "original_start": "0x48fb71",
+    "original_bytes": 5736,
+    "candidate_bytes": 5736,
+    "original_instructions": 1517,
+    "candidate_instructions": 1517,
+    "ordered_rng_bounds_verified": 38,
+    "ordered_initialized_float_operands_verified": 79,
+    "interleaved_events_equal": true,
+    "normalized_instruction_shapes_equal": true,
+    "instruction_widths_equal": true,
+    "verified_internal_and_return_branches": 250,
+    "external_branch_targets_unverified": 5,
+    "strict_exact": false
+  },
   "prototype_has_original_bank0_air_intercept": true,
   "prototype_has_original_a8_startup_pulse_choices": true,
   "source_has_inline_asm_or_emitted_opcodes": false,
   "whole_owner_byte_exact": false,
-  "qualification": "The original native 0xFB bank0 velocity/height/air-intercept and 0xA8 startup button/command decisions were reconstructed as C++. The rest of the owner is still based on the Mayu CPU architecture and contains unresolved Nanase-specific decisions. Neither 14,102-byte codegen nor frame layout nor original bound COFF relocations currently match. This is a workbench only, not a formal Exact receipt."
+  "qualification": "The original native 0xFB bank0 velocity/height/air-intercept and 0xA8 startup button/command decisions, opponent startup reactions, command-0x34 gates, CPU sequence states 5..12 and state-200 hit response were reconstructed as C++. The rest of the owner is still based on the Mayu CPU architecture and contains unresolved Nanase-specific decisions. Neither 14,102-byte codegen nor frame layout nor original bound COFF relocations currently match. This is a workbench only, not a formal Exact receipt."
 }

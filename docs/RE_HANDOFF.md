@@ -2250,3 +2250,20 @@ differences. The three renamed ResetReplay string symbols were
 independently checked against their original NUL-terminated payloads
 before changing the manifest; no destination changed. Historical
 unrelated proofs were not refreshed.
+
+### Nanase Slot05 startup/hit-response closure at structural level
+
+Character00Cpu-natural.cpp now restores the contiguous native decision
+interval 0048FB71..004911D9: 5,736/5,736 bytes, 1,517/1,517 instruction
+widths and normalized shapes, 38 ordered RNG bounds and 79 initialized
+float operands in the original interleaved sequence. Previously this
+interval was 5,249 candidate bytes with 35 ordered RNG matches and 67
+ordered literal matches. The actual native +0x38 velocity field is
+vertical, not horizontal. The recovered reactions include both 0x34
+command gates, action sequences 5..12 and state-200 hit response.
+250 internal/return branch destinations pass; five outgoing edges
+into the later common block remain open. The full candidate is
+15,662 versus 14,102 native bytes, frame 0xE4 versus 0xEC; register
+and stack displacements remain outside the normalized shape proof.
+Keep this workbench outside Exact ledgers. Rebuild only via
+scripts/repo-python workbench/nanase-cpu/verify_cpu_progress.py --rebuild.
