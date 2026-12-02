@@ -10817,8 +10817,7 @@ branch, then ground crouch/standing selection. Its air throw requires facing
 input, neutral vertical input, strict X offsets inside (-100,100) and an
 airborne opponent. It then checks sequence priority, opponent state outside
 50..156, frame flags and cancellation in that order. The ground throw uses
-strict (-30,30)
-X bounds, nonzero horizontal input and the same excluded opponent-state
+strict (-30,30) X bounds, nonzero horizontal input and the same excluded opponent-state
 interval; preserve its distinct test ordering. Failed throws fall back to
 states 209 or 203 under their independent priority/cancel gates. Reversing
 Ghidra's negative clauses into positive native branches recovers the ordered
@@ -10828,3 +10827,49 @@ The completed action draft was removed. The selected final-source comparison
 closes only this owner; Ikumi Slot01 at 006A93F0 and larger state candidates
 remain independently open. Cross-game and other-character action structures
 supplied hypotheses; the full EFZ owner bytes remain acceptance authority.
+
+### Ikumi complete exact resource-gauge renderer
+
+Character14::Slot01 at 006A93F0 is strict Exact in src/Character14Render.cpp:
+7,272/7,272 bytes, 48 independently original-bound call relocations and
+zero differences after canonical selected replay of the final source. The
+full owner has 1,965 instructions, 61 local branches, 36 MakeSurfaceRect
+calls and twelve DrawSurface calls. All destinations bind the original
+0040C590 and 00409A90 helpers. Original vtable operand 00788D78 in vtable
+00788D74, the 0x4B4 frame, receiver at EBP-0x4B4 and saved ESI are reviewed.
+RET 006AB057 ends the owner at 006AB058; eight excluded CC bytes precede
+Slot08 at 006AB060. Certificate: docs/evidence/character-14-slot01-exact.json.
+
+The actual field3150 gates select the normal or alternate gauge. Zero draws
+the pattern-43 backdrop and pattern-38 partial icon, with width
+field3148 * frame.width /100. Positive values draw pattern 44 and a
+pattern-42 fill with width field3150 * frame.width /1260. Negative values
+pass neither gate. Normal partial position follows the completed icon count:
+left field314c *8 +50 -u; right 270 -field314c *8 +u -clipped_width.
+All gauge draws use Y=31-v and the original texture/colorKey operands.
+
+Eight separate normal icon slots retain their native per-slot gates and
+8-pixel spacing: left X bases 50..106, right bases 270..214. Each eligible
+slot selects pattern 41 when count <9, then overrides to pattern 40 at <6
+and pattern 39 at <3. Preserve all three independent assignments, the outer
+positive-count gate and the first slot's own positive-count gate. These
+are complete original branches, not a newly introduced generic icon loop.
+The width clipping applies equally to source and destination rectangles,
+including the mirrored right-side origin.
+
+Natural nested lifetimes for destination SurfaceRect, PatternFrame and source
+SurfaceRect reproduce all original temporary copies and the entire frame.
+Keep field *frame.width multiplication order: the reversed spelling removes
+ten original register moves in VC7.1 /Od. Likewise use the native
+270 -field314c *8 subtraction before adding u, rather than multiplying by
+negative eight; that alternative changes both arithmetic and register code.
+No padding, fake ABI, assembly or byte patches were introduced. No shared
+header or other accepted source changed, and only this owner was replayed.
+The completed renderer draft was removed. The remaining Ikumi state pair is
+separate: Slot06 at 00683550 owns 71,589 bytes including its complete tables;
+its alternate owner at 00694D00 owns 68,796 bytes. Normal Slot06 calls the
+alternate member at 0068356F only when the signed mode byte equals 1, then
+returns. Both complete reviewed boundaries are already in the ledger. The
+real UpdateAlternateState declaration is still absent from the shared view;
+recover the complete candidates before planning that declaration's actual
+consumer replay. Do not accept either inventory code-size-only interval.

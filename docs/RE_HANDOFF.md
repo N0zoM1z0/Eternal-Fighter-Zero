@@ -3102,3 +3102,23 @@ docs/evidence/character-14-slot04-exact.json. No shared-header edits or other
 owner replay; the completed workbench draft was removed. Slot01 at 006A93F0
 is the next bounded Ikumi owner; parked state register gaps and mutable or
 computed CRT targets remain separate unfinished work.
+
+### Ikumi Slot01 complete exact recovery
+
+Character14::Slot01 at 006A93F0 is strict Exact in
+src/Character14Render.cpp: 7,272 complete bytes, 48 original-bound call
+relocations, zero differences after final-source canonical selected replay.
+All 1,965 instructions, 61 local branches, 36 rectangle constructions,
+twelve draws, vtable operand 00788D78, 0x4B4 frame and full return/alignment
+boundary are reviewed. Certificate: docs/evidence/character-14-slot01-exact.json.
+Keep real nested geometry/frame lifetimes, field-first width products,
+mirrored subtraction order, the independent 1260/100 scales and all eight
+normal icon-slot gates. No shared-header edits or other-owner replay; the
+completed draft was removed. Next substantial Ikumi owners are the state
+pair: normal Slot06 at 00683550 (71,589 complete bytes) and
+UpdateAlternateState at 00694D00 (68,796 complete bytes). The original normal
+call at 0068356F dispatches only when the signed mode byte equals 1. The
+real alternate-state declaration is still absent from the shared view; first
+recover the complete candidates, including owned tables, before integrating
+it with actual consumer comparisons. Parked state register gaps and CRT
+mutable/computed targets remain open independently. Continue on main.

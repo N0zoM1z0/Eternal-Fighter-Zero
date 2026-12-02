@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and all original-bound call relocations compared without masks",
+  "method": "selected serial pinned VC7.1 native replay of final source; no shared-header changes or other-owner replay",
+  "boundary_review": {
+    "address": "0x006A93F0",
+    "exclusive_end": "0x006AB058",
+    "size": 7272,
+    "code_size": 7272,
+    "instructions": 1965,
+    "frame": "0x4B4",
+    "receiver": "EBP-0x4B4",
+    "saved_registers": [
+      "ESI"
+    ],
+    "vtable": "0x00788D74",
+    "vtable_slot": 1,
+    "vtable_operand": "0x00788D78",
+    "terminal_return": "0x006AB057",
+    "following_alignment_bytes": 8,
+    "next_owner": "0x006AB060",
+    "internal_direct_branches": 61,
+    "direct_calls": 48,
+    "rectangle_calls": 36,
+    "draw_surface_calls": 12,
+    "relocations": 48,
+    "local_tables": 0,
+    "normal_icon_slots": 8,
+    "pattern_indices": [
+      43,
+      44,
+      42,
+      38,
+      41,
+      40,
+      39
+    ],
+    "alternate_gauge_denominator": 1260,
+    "normal_partial_denominator": 100
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 7272,
+      "matched_bytes": 7272,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 86,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9446 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 196,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A94B4 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 299,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A951B original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 451,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006A95B3 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 528,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9600 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 665,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9689 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 792,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9708 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 968,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006A97B8 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 1070,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A981E original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 1234,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A98C2 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 1412,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9974 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 1588,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006A9A24 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 1688,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9A88 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 1866,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9B3A original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 2060,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9BFC original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 2236,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006A9CAC original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 2441,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9D79 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 2578,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9E02 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 2705,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9E81 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 2881,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006A9F31 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 3067,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006A9FEB original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 3204,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA074 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 3331,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA0F3 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 3507,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006AA1A3 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 3693,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA25D original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 3830,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA2E6 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 3957,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA365 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 4133,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006AA415 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 4319,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA4CF original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 4456,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA558 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 4583,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA5D7 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 4759,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006AA687 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 4945,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA741 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 5082,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA7CA original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 5209,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA849 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 5385,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006AA8F9 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 5571,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AA9B3 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 5708,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AAA3C original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 5835,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AAABB original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 6011,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006AAB6B original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 6197,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AAC25 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 6334,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AACAE original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 6461,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AAD2D original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 6637,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006AADDD original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 6823,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AAE97 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 6960,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AAF20 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 7087,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "EFZ.exe 006AAF9F original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 7263,
+          "target": 4233872,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+          "evidence": "EFZ.exe 006AB04F original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z.",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "ef6c8b9c9b61289ec5261900318a5b442de29b82a74a67345e22d39c8d2b1e7e",
+      "target_extent_sha256": "ef6c8b9c9b61289ec5261900318a5b442de29b82a74a67345e22d39c8d2b1e7e",
+      "unit": "character-14-slot01",
+      "symbol": "?Slot01@Character14@@UAEXXZ",
+      "target_address": "0x006A93F0",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "842c7d85754c5a63d4adacca6b88d61427f90a3ddd6b114d7addbb9ed8422a67",
+      "source_sha256": "541b0985d682b1a57b009d13017ad4afe7eb22ac69329a05baafd670b9c720e7",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "d2606879ab95c19bcb6a2a030aa49afe2bea34613d13fd62a2754a5a768666b9",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "2d0f5982dd80aa337680e15f1584791916a3688f45a167d2e9ea560489d89aec",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

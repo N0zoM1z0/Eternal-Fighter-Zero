@@ -268366,3 +268366,349 @@ type = "REL32"
 symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
 target = 0x0040F170
 evidence = "EFZ.exe 006A93D5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[units.character-14-slot01]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character14Render.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-14-slot01/Character14Render.obj"
+symbol = "?Slot01@Character14@@UAEXXZ"
+target_address = 0x006A93F0
+size = 7272
+
+[[units.character-14-slot01.relocations]]
+offset = 86
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9446 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 196
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A94B4 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 299
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A951B original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 451
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006A95B3 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 528
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9600 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 665
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9689 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 792
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9708 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 968
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006A97B8 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 1070
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A981E original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 1234
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A98C2 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 1412
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9974 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 1588
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006A9A24 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 1688
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9A88 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 1866
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9B3A original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 2060
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9BFC original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 2236
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006A9CAC original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 2441
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9D79 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 2578
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9E02 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 2705
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9E81 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 2881
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006A9F31 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 3067
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006A9FEB original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 3204
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA074 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 3331
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA0F3 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 3507
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006AA1A3 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 3693
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA25D original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 3830
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA2E6 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 3957
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA365 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 4133
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006AA415 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 4319
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA4CF original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 4456
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA558 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 4583
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA5D7 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 4759
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006AA687 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 4945
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA741 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 5082
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA7CA original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 5209
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA849 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 5385
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006AA8F9 original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 5571
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AA9B3 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 5708
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AAA3C original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 5835
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AAABB original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 6011
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006AAB6B original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 6197
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AAC25 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 6334
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AACAE original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 6461
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AAD2D original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 6637
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006AADDD original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 6823
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AAE97 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 6960
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AAF20 original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 7087
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "EFZ.exe 006AAF9F original direct call to 0040C590; established canonical symbol ?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z."
+
+[[units.character-14-slot01.relocations]]
+offset = 7263
+type = "REL32"
+symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
+target = 0x00409A90
+evidence = "EFZ.exe 006AB04F original direct call to 00409A90; established canonical symbol ?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z."
