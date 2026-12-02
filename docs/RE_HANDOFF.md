@@ -91,7 +91,17 @@ nonvirtual MarkEffectCollision declaration without changing object size;
 it has not been integrated into the shared view. The new state candidate
 uses it too. Do not replace accepted shared headers with provisional copies.
 
-## Immediate candidate: Nagamori Slot06
+## Current candidate: Sayuri Slot06
+
+The complete natural source is in `workbench/sayuri-state`; see its README.
+Native 00434060 has 74,610 complete bytes including both tables. The current
+candidate is 74,613 bytes with the original 0x51C frame, EBP-54 receiver, saved
+ESI and 1,736 relocations. No Source/Exact credit or canonical recipe exists.
+Full native CFG and bounded typed partitions are retained privately. Repair
+remaining per-state expression/control discrepancies before complete original-
+bound relocation replay. Shared headers are unchanged.
+
+## Parked candidate: Nagamori Slot06
 
 Checkpoint `bb96e24` preserves
 [the complete candidate and build instructions](../workbench/nagamori-state/README.md).
@@ -122,6 +132,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 | Owner | Current location / limitation |
 | --- | --- |
+| Sayuri Slot06, 00434060 | `workbench/sayuri-state`; complete natural candidate, currently +3 bytes; see current candidate above. |
 | Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, last build 63,133 vs 63,132 bytes; state-304 register joins remain open. |
 | Kanna Slot06, 00667570 | `workbench/character19-slot06`; canonical unaccepted unit `character-19-slot06`; concrete-register gap around selector 0x68. |
 | Kano Slot06, 006429C0 | `workbench/kano-state`; unfinished natural source, including the state-250 allocation frontier. |
@@ -131,7 +142,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 | Video fill / conversion | `workbench/video-fill`, `workbench/video-convert-backbuffer`; natural candidates without whole-owner Exact. |
 
 Other substantial owners have reviewed boundaries but no accepted source,
-including Sayuri state, Nanase normal/alternate state, Minagi state,
+including Nanase normal/alternate state, Minagi state,
 Kaori state, EX Nanase state, Ayu state, Akane state
 and Akiko state. Derive the complete current list by joining authored origins
 and inventory against `config/matches.csv`; do not infer completion from a

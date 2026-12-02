@@ -10909,3 +10909,25 @@ landing, repeat, removal and scene-finalization paths must bypass case-local
 joins. Types 454..456 retain indexed-position-first RNG operands and type 456
 makes the first decision before the second call without a named sample local.
 The obsolete semantic checker/report was removed; it supplied no Exact credit.
+
+### Sayuri complete state-update candidate
+
+Character09::Slot06 at 00434060 now has a complete natural C++ candidate in
+workbench/sayuri-state/Character09State-natural.cpp. The canonical contribution
+has 73,774 code bytes, 130 address entries at 0044608E and 316 selectors at
+00446296, ending at 004463D2. Vtable operand 00788150 identifies slot 6.
+Full decoding covers 20,227 contiguous instructions and 1,718 direct local
+branches; all table destinations are distinct native instruction starts.
+The 129 explicit cases and 187 default selectors are covered by fourteen
+bounded CFG partitions without patching target bytes. State 299 is physically
+before 258. The original frame is 0x51C, receiver EBP-54, with saved ESI.
+
+The complete candidate builds to 74,613 bytes, three more than the original,
+with the original frame/receiver and 1,736 relocations. Strict acceptance is
+open and no Source/Exact credit was added. Keep native ordered clamp tests,
+positive collision/landing paths, unsigned dash-momentum reads and actual
+word comparison immediates. State 162 really calls ResetPose twice; state 178
+really reloads/stores velocityX after its decrement. These are original
+operations, not proposed allocator controls. No accepted shared header changed.
+Continue from the current source and private .analysis/sayuri-state diagnostics;
+the generator/refinement scripts are not idempotent edits to this baseline.
