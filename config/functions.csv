@@ -725,7 +725,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00779F15,98,0x00779F76,98,__cftof,false,0x00779F15:0x00779F76,unreviewed
 0x00779F77,154,0x0077A010,154,__cftog,false,0x00779F77:0x0077A010,unreviewed
 0x0077A011,81,0x0077A061,81,__cfltcvt,false,0x0077A011:0x0077A061,unreviewed
-0x0077A062,18,0x0077A073,18,__setdefaultprecision,false,0x0077A062:0x0077A073,unreviewed
+0x0077A062,18,0x0077A073,18,__setdefaultprecision,false,0x0077A062:0x0077A073,reviewed
 0x0077A074,64,0x0077A0B3,64,__ms_p5_test_fdiv,false,0x0077A074:0x0077A0B3,unreviewed
 0x0077A0B4,41,0x0077A0DC,41,__ms_p5_mp_test_fdiv,false,0x0077A0B4:0x0077A0DC,unreviewed
 0x0077A0DD,677,0x0077A381,677,__raise_exc,false,0x0077A0DD:0x0077A381,reviewed
@@ -824,10 +824,10 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077F1DA,12,0x0077F1E5,12,FUN_0077f1da,false,0x0077F1DA:0x0077F1E5,unreviewed
 0x0077F1E6,25,0x0077F1FE,25,__IsZeroMan,false,0x0077F1E6:0x0077F1FE,reviewed
 0x0077F1FF,123,0x0077F279,123,__ShrMan,false,0x0077F1FF:0x0077F279,reviewed
-0x0077F27A,344,0x0077F3D1,344,__ld12cvt,false,0x0077F27A:0x0077F3D1,unreviewed
+0x0077F27A,344,0x0077F3D1,344,__ld12cvt,false,0x0077F27A:0x0077F3D1,reviewed
 0x0077F3D2,22,0x0077F3E7,22,FID_conflict:__ld12tod,false,0x0077F3D2:0x0077F3E7,unreviewed
 0x0077F3E8,22,0x0077F3FD,22,FID_conflict:__ld12tod,false,0x0077F3E8:0x0077F3FD,unreviewed
-0x0077F3FE,124,0x0077F479,124,__ld12told,false,0x0077F3FE:0x0077F479,unreviewed
+0x0077F3FE,124,0x0077F479,124,__ld12told,false,0x0077F3FE:0x0077F479,reviewed
 0x0077F47A,61,0x0077F4B6,61,FID_conflict:__atodbl,false,0x0077F47A:0x0077F4B6,unreviewed
 0x0077F4B7,62,0x0077F4F4,62,__atoldbl,false,0x0077F4B7:0x0077F4F4,unreviewed
 0x0077F4F5,61,0x0077F531,61,FID_conflict:__atodbl,false,0x0077F4F5:0x0077F531,unreviewed

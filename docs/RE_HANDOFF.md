@@ -2761,3 +2761,12 @@ clears and four facing calls are restored. Certificate:
 docs/evidence/character-13-slot04-exact.json. No shared-header changes or
 other owner replay; the completed workbench draft was removed. Continue with
 EX Nanase Slot04 at 006CFF80 or the separately parked larger state owners.
+
+### CRT mantissa conversion callee review
+
+Reviewed __setdefaultprecision at 0077A062, __ld12cvt at 0077F27A and
+__ld12told at 0077F3FE against complete pinned libcmt.lib definitions:
+486 bytes, eleven original-bound relocations, 192 instructions and sixteen
+local branches. Previously verified __controlfp, __RoundMan and the other
+mantissa helpers close every external binding. The Knowledge Base records
+all extents and callees. Origin/boundary review only; no source or Exact claim.

@@ -697,3 +697,6 @@ address,end,size,status,evidence
 0x0077F87D,0x0077F8F4,119,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x0077FBFA,0x0077FC10,22,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x00782FC0,0x0078309E,222,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
+0x0077A062,0x0077A074,18,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
+0x0077F27A,0x0077F3D2,344,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
+0x0077F3FE,0x0077F47A,124,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees

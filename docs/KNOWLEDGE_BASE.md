@@ -10012,3 +10012,25 @@ ground throw evaluates both X-distance bounds before opponent Y equality.
 These condition and operand orders reproduce the native x87 and branch flow.
 Shared headers are unchanged; only this new source unit was replayed. The
 completed workbench candidate was removed.
+
+### CRT mantissa conversion callees
+
+Three complete pinned VC7.1 libcmt.lib function-definition extents agree
+with the canonical image after all eleven independently bound relocations.
+The review covers 486 bytes, 192 decoded instructions and sixteen direct
+local branches through the actual terminal returns; no owned tables or EH
+contributions are omitted. These establish standard-library origin/boundary
+review only, with no authored source or Exact ledger credit.
+
+| Symbol | Entry | Exclusive end | Full bytes | Relocations | Library member |
+| --- | --- | --- | ---: | ---: | --- |
+| __setdefaultprecision | 0077A062 | 0077A074 | 18 | 1 | fp8.obj |
+| __ld12cvt | 0077F27A | 0077F3D2 | 344 | 9 | intrncvt.obj |
+| __ld12told | 0077F3FE | 0077F47A | 124 | 1 | intrncvt.obj |
+
+__setdefaultprecision calls __controlfp at 0077FBFA with 00010000 and
+00030000 arguments. __ld12cvt calls __IsZeroMan at 0077F1E6 once,
+__CopyMan at 0077F1BF twice, __RoundMan at 0077F14D twice and __ShrMan at
+0077F1FF four times. __ld12told calls __RoundMan once. Those full callee
+contributions were previously compared and reviewed independently; names or
+matching relocation-free spans alone are not the basis for this attribution.

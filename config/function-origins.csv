@@ -725,7 +725,7 @@ address,origin,status,evidence
 0x00779F15,unknown,unreviewed,
 0x00779F77,unknown,unreviewed,
 0x0077A011,unknown,unreviewed,
-0x0077A062,unknown,unreviewed,
+0x0077A062,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
 0x0077A074,unknown,unreviewed,
 0x0077A0B4,unknown,unreviewed,
 0x0077A0DD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
@@ -824,10 +824,10 @@ address,origin,status,evidence
 0x0077F1DA,unknown,unreviewed,
 0x0077F1E6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077F1FF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077F27A,unknown,unreviewed,
+0x0077F27A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
 0x0077F3D2,unknown,unreviewed,
 0x0077F3E8,unknown,unreviewed,
-0x0077F3FE,unknown,unreviewed,
+0x0077F3FE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
 0x0077F47A,unknown,unreviewed,
 0x0077F4B7,unknown,unreviewed,
 0x0077F4F5,unknown,unreviewed,
