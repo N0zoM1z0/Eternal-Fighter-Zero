@@ -2336,3 +2336,15 @@ internal branch targets are reviewed. The shared Mizuka source structure
 was independently checked against this owner's original calls and constant
 payloads. No shared-header changes or all-unit replay. Certificate:
 docs/evidence/character-18-slot05-exact.json. The large state/action owners remain open.
+
+### Kaori Slot05 complete exact recovery
+
+Character13::Slot05 at 0x0063C960 is now strict Exact in
+src/Character13Cpu.cpp: 15,781/15,781 bytes and 298 independently original-bound
+COFF relocations. The full 4,093-instruction owner, 717 internal branches,
+0xF8 frame and EBX save are reviewed. Original character-specific reactions,
+CPU sequence choices and movement scheduling are restored. A final selected
+canonical replay after source relocation/formatting still has zero differences.
+No shared-header edits or whole-cohort replay. Certificate:
+docs/evidence/character-13-slot05-exact.json. The completed temporary Kaori
+candidate was removed; its accepted source is the sole current owner.

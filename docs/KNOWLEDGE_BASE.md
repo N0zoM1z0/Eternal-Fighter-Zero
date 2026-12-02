@@ -9080,3 +9080,28 @@ selected-replays all 16,912 bytes and 341 relocations with zero differences.
 No shared header or existing consumer source changed. Complete certificate:
 docs/evidence/character-18-slot05-exact.json. This closes the CPU owner only; larger state/action owners remain
 open.
+
+### Kaori exact CPU decision owner
+
+Character13::Slot05 at 0x0063C960 is selected by the original vtable entry
+0x00788C0C. The complete owner is 15,781 bytes / 4,093 instructions, with
+RET at 0x00640704 and eleven excluded CC alignment bytes before 0x00640710.
+All 717 internal direct branches end on reviewed instruction boundaries;
+there is no local switch data. The native 0xF8 frame and saved EBX are
+reproduced by ordinary C++ in src/Character13Cpu.cpp. All 298 COFF references
+are independently bound: 119 RandomRange calls, two CollisionSide calls,
+one fabs call and 176 full initialized floating constants.
+
+The original ground/air startup reactions, distinct command-0x34 resource
+and opponent-state gate, CPU sequence states 4..20, C8..D1/109/EB/FB hit
+responses, guard-range conversion factors and movement scheduling differ
+from the Misuzu template. Native source forms matter: multiply field00a8
+by 2.0f rather than loading it twice; use positive nested range/RNG choices
+instead of negative early returns; express range-derived limits as a
+positive constant minus the boolean product. The saved facing register in
+state D0 multiplies the direct RandomRange(0,2) == 0 boolean, not one minus
+a not-equal boolean. Preserve x87 comparison operand order, including
+positionY > opponent->positionY in the last airborne branch. Contradictory
+native conditions remain present. Canonical selected native replay matches
+the complete owner with zero differences. No shared header changed.
+Certificate: docs/evidence/character-13-slot05-exact.json.

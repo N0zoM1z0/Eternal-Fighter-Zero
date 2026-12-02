@@ -406,7 +406,7 @@ address,origin,status,evidence
 0x0063B620,authored,reviewed,docs/KNOWLEDGE_BASE.md#kaori-character13-lifecycle-and-virtual-delegates
 0x0063B630,authored,reviewed,docs/KNOWLEDGE_BASE.md#kaori-character13-lifecycle-and-virtual-delegates
 0x0063B660,unknown,unreviewed,
-0x0063C960,unknown,unreviewed,
+0x0063C960,authored,reviewed,docs/KNOWLEDGE_BASE.md#kaori-exact-cpu-decision-owner
 0x00640710,unknown,unreviewed,
 0x006429C0,unknown,unreviewed,
 0x00653A20,authored,reviewed,docs/KNOWLEDGE_BASE.md#character-constructor-allocation-review
