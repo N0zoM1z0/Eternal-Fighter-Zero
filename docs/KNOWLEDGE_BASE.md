@@ -12588,8 +12588,9 @@ Five complete standalone owners close origin/boundary review:
 
 Four were missing from inventory. The old provisional cos fragment at
 007782BD incorrectly included fast_exit's remote thirteen-byte body range.
-That attachment is removed; the remaining 145-byte cos fragment stays
-unreviewed. The independent public __fast_exit definition restores the saved
+That attachment is removed; the remaining 145-byte cos computation belongs
+to its separate complete 174-byte primary reviewed below. The independent
+public __fast_exit definition restores the saved
 control word when needed, pops EDX and returns. This is a boundary correction,
 not another thirteen bytes of authored coverage or acceptance of the cos tail.
 
@@ -12678,3 +12679,61 @@ The existing full context-update-effect object still compares exactly without
 rebuild or public proof refresh. No source/profile/header changed; no native
 cohort or authored Exact credit is added. Fpmath/format-writer implementation
 is not promoted by its bound code identity and initialized pointer.
+
+
+### CRT complete sine/cosine primaries and public C entries
+
+Both complete pinned MT trigonometric contributions now close library
+origin/boundary review: 348 code bytes, all 28 original-bound fields and both
+entire writable four-byte private name carriers, zero differences. The actual
+source auxiliary definitions cover 174 bytes each; all instructions are
+reachable from their two public entries when the internal ordinary call is
+included. These are complete multi-entry contributions, not nine-byte C stubs.
+
+| Source primary | Complete interval, exclusive end | Public C entry | Shared computation |
+| --- | --- | --- | --- |
+| __CIsin | 007781F0..0077829E | _sin 00778204 / +20 | 0077820D / +29 |
+| __CIcos | 007782A0..0077834E | _cos 007782B4 / +20 | 007782BD / +29 |
+
+The intrinsic entries reserve twelve stack bytes, save ST(0), call the full
+classification helper, then call their shared computation at +29 before
+releasing twelve bytes and returning. The public C entries are actual global
+source definitions at +20: they load EDX from ESP+4, call the complete
+fload_withFB helper and fall through to +29. EAX/EFLAGS classification results
+are part of that native protocol. The +29 computation has no separate public
+source function definition; its ordinary call/fallthrough and every instruction
+start are verified inside the complete source extent.
+
+Each old twenty-byte primary expands to its full 174-byte contribution.
+The four provisional nine/145-byte interior candidates are folded into their
+actual owners. Both real public C aliases remain explicit above and in the
+private proof; accepted game call targets stay at +20. This neither creates
+standalone overlap credit nor changes source declarations, ABI or destinations.
+TH075's complete elementary-math parent review supplied a useful ownership
+cross-check; every EFZ byte, source offset and original operand is proved here
+against the canonical EFZ target and its pinned archive, with no borrowed address.
+
+Each owner retains all exceptional paths, FPREM1 range-reduction loop, saved
+control-word handling and both native returns. External tail destinations are
+the already complete fast_exit/math_exit owners; the error call binds the
+complete one-argument bridge. Common's whole 68-byte carrier supplies the
+actual default control word and FP80 pi/2-to-61; tran's whole 44-byte carrier
+supplies its distinct indefinite value. Fastflag uses the separately reviewed
+full defining initialized/BSS graph, not a field guessed from these new owners.
+Current FP state, fast mode and runtime equivalence remain unverified.
+
+The private _NAME_ definitions are whole writable data sections at
+0078F060 (sin) and 0078F070 (cos), four bytes each. Each is unique in initialized
+.data. Similar readonly operation-name strings are not aliases for these
+private writable objects. No constants, local tables, relocations or trailing
+instructions are omitted. The two original CC alignment bytes after sine are
+outside its owned extent; cosine ends immediately before the separate one-byte
+fpclear definition at 0077834E, without an invented alignment gap.
+
+Reproducer `.analysis/review_crt_trig.py` saves the full strict comparisons,
+actual public definitions, every external tail/internal call, both name
+carriers and complete CFGs in
+`.analysis/crt-origin-review/fp-status/trig-origin.json`. The existing complete
+context-update-effect object confirms the public game call anchors without
+another native build or public proof refresh. No source/profile/header changes,
+compiler cohort or authored Exact credit are added.

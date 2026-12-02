@@ -439,7 +439,8 @@ implementation, as with accepted runtime callers. In particular:
   0078F978=9876 and complete prior name/errno/numeric dependencies agree.
   Fabs owns the accepted shared double-one at 007875C0, not private One.
   Reproducer `.analysis/review_crt_math_error_chain.py`; fp-status report.
-  Sin/cos implementations/fast state remain open; no authored Exact credit.
+  Sin/cos implementation closure is recorded below; current fast state remains
+  open. No authored Exact credit.
 - startTwoArgErrorHandling's 23-byte prefix jumps into the neighboring shared
   tail. The whole 83-byte bridge now compares exactly, but the prefix alone
   still receives no standalone origin/boundary credit.
@@ -447,7 +448,8 @@ implementation, as with accepted runtime callers. In particular:
   68-byte readonly carrier exact. Five standalone reviews include the full
   163-byte range exit, math exit and three small x87/control helpers. Four
   missing entries are added; fast_exit's 13-byte range is removed from the
-  erroneous remote attachment to the still-unreviewed cos fragment. Overflow
+  erroneous remote attachment to the cos computation. Its full primary is
+  reviewed separately below. Overflow
   exit's 20-byte prefix shares the range tail and receives no standalone credit.
   Reproducer `.analysis/review_crt_common.py`; private fp-status report.
 - Full MT C/intrinsic dispatch closes all 640 bytes/fourteen fields and
@@ -460,6 +462,15 @@ implementation, as with accepted runtime callers. In particular:
   Zeros follow loader geometry, not file-byte comparison; current state is open.
   Complete setfflag 00778387 / 16 bytes closes too. Reproducer
   `.analysis/review_crt_c_dispatch.py`; fp-status report. No authored Exact credit.
+- Full MT sin/cos primaries close: 174 bytes/fourteen fields each, plus
+  complete distinct writable four-byte names at 0078F060/0078F070. The former
+  twenty-byte primaries expand to 174; fold their four interior nine/145-byte
+  fragments into the source-defined owners. Real public C entries remain at
+  +20 (00778204/007782B4), shared computation at +29; game call targets do not
+  change. Both returns, internal calls, exceptional/range loops and complete
+  external tail owners are included. TH075 supplies an ownership hypothesis,
+  not EFZ bytes/addresses. Reproducer `.analysis/review_crt_trig.py`; fp-status
+  report. Runtime FP state and authored Exact credit are unchanged.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention

@@ -655,12 +655,8 @@ address,origin,status,evidence
 0x00778180,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007781AB,unknown,unreviewed,
 0x007781DC,unknown,unreviewed,
-0x007781F0,unknown,unreviewed,
-0x00778204,unknown,unreviewed,
-0x0077820D,unknown,unreviewed,
-0x007782A0,unknown,unreviewed,
-0x007782B4,unknown,unreviewed,
-0x007782BD,unknown,unreviewed,
+0x007781F0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
+0x007782A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
 0x0077834F,unknown,unreviewed,
 0x00778387,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x00778397,unknown,unreviewed,
