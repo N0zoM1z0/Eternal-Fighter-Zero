@@ -12614,3 +12614,67 @@ all input contributions and prefix/CFG distinctions in
 `.analysis/crt-origin-review/fp-status/common-origin.json`. No source, profile,
 match recipe or historical certificate changed; no compiler cohort or authored
 Exact credit is added. Floating runtime/control state remains unverified.
+
+
+### CRT complete C dispatch and defining fast-flag storage
+
+The complete pinned MT C/intrinsic dispatch contribution now matches all 640
+code bytes at 0077B5A0..0077B820, fourteen explicit fields and its full
+48-byte readonly private carrier at 0078C0E0..0078C110. Five source auxiliary
+extents cover the entire code section; the already reviewed __fload remains
+a control without new credit. Four existing owners and one missing setter
+close origin/boundary review:
+
+| Actual symbol | Entry | Exclusive end | Complete bytes |
+| --- | --- | --- | ---: |
+| __cintrindisp2 | 0077B5A0 | 0077B5DE | 62 |
+| __cintrindisp1 | 0077B5DE | 0077B61B | 61 |
+| __ctrandisp2 | 0077B61B | 0077B7B1 | 406 |
+| __ctrandisp1 | 0077B7B1 | 0077B7E4 | 51 |
+| ___setfflag | 00778387 | 00778397 | 16 |
+
+The old 72/7/327 split is corrected to the complete 406-byte __ctrandisp2.
+Actual source labels ctranexit at 0077B663 and cintrinexit at 0077B66A have
+storage class 6/type zero, not public function definitions. The internal
+ordinary call reaches both tails; every instruction in the complete owner
+is reachable when that call edge is included. The two provisional candidates
+are folded into this owner, with no discarded code or new standalone leaf
+credit. Other dispatchers' fixed same-section calls reach these whole verified
+shared targets. Both returns and all trailing branches remain included.
+
+The private constant carrier requires an independent placement check. All
+48 bytes occur at both 0078BF24 and 0078C0E0, but the defining non-COMDAT
+COFF section requires sixteen-byte alignment. The first occurrence is a
+common.obj suffix at offset twenty and violates that alignment; the complete
+aligned carrier is unique. Its actual private definitions are DblMax 0,
+DblMin 8, IeeeAdjO 16, IeeeAdjU 24, infinity 32 and zero 40. All six code
+references retain those distinct definitions; equal values do not create
+aliases between the two modules.
+
+Fast-flag storage is established outside this new caller. Both independently
+accepted sin/cos entries name ___fastflag at 007B1294 in their whole 174-byte
+contexts. The complete fpinit.obj initialized carrier is independently placed
+at 0078F074..0078F088 by its source constants 0x9875/0x9873; all twenty bytes
+and three code pointers then compare strictly. Its actual definitions are
+fltused +0, ldused +4, FPinit +8 and FPmtinit/FPmtterm +12/+16. The last two
+point to the same complete one-byte fpclear definition; FPinit points to the
+whole thirty-byte fpmath context at 00778397. The prefix is selection evidence,
+not acceptance in place of the complete initializer or pointer contexts.
+
+The source's entire eight-byte BSS defines fastflag at offset zero and
+adjust_fdiv at four. The independently placed initializer/fpmath context
+stores to the actual companion at 007B1298, corroborating the pair beyond
+sin/cos and the new dispatch caller. Both DWORDs lie inside canonical .data
+loader zero-fill 00791000..007B2B14. Initial zeros are derived from that PE
+geometry, not compared with nonexistent file bytes or a runtime snapshot.
+Setfflag's complete sixteen bytes/two fields return the previous fast flag
+and store its new argument. Current values, scheduling and FP state remain open.
+
+Private reproducer `.analysis/review_crt_c_dispatch.py` records complete code,
+the full aligned carrier and rejected suffix, initialized/BSS defining groups,
+actual source labels and every owner CFG in
+`.analysis/crt-origin-review/fp-status/c-dispatch-origin.json`.
+The existing full context-update-effect object still compares exactly without
+rebuild or public proof refresh. No source/profile/header changed; no native
+cohort or authored Exact credit is added. Fpmath/format-writer implementation
+is not promoted by its bound code identity and initialized pointer.

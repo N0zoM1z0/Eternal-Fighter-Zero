@@ -450,8 +450,16 @@ implementation, as with accepted runtime callers. In particular:
   erroneous remote attachment to the still-unreviewed cos fragment. Overflow
   exit's 20-byte prefix shares the range tail and receives no standalone credit.
   Reproducer `.analysis/review_crt_common.py`; private fp-status report.
-- Next math scope: the full 640-byte C/intrinsic dispatch module and its
-  defining fast-flag BSS state; shared tails need their own complete review.
+- Full MT C/intrinsic dispatch closes all 640 bytes/fourteen fields and
+  the complete 48-byte aligned carrier at 0078C0E0. The duplicate full bytes
+  at common+20 violate the defining sixteen-byte alignment. Correct ctrandisp2
+  to its full 406-byte auxiliary extent; fold the old 7/327-byte private labels
+  into that owner. All internal calls/tails and five source extents are included.
+  Independent accepted sin/cos contexts plus full fpinit initialized twenty
+  bytes/three pointers bind the whole fastflag/adjust_fdiv BSS pair at 007B1294.
+  Zeros follow loader geometry, not file-byte comparison; current state is open.
+  Complete setfflag 00778387 / 16 bytes closes too. Reproducer
+  `.analysis/review_crt_c_dispatch.py`; fp-status report. No authored Exact credit.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention

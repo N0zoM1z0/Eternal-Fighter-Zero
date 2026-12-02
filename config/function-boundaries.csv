@@ -771,3 +771,8 @@ address,end,size,status,evidence
 0x00779B1E,0x00779B2B,13,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
 0x00779B2B,0x00779B55,42,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
 0x00779B69,0x00779C0C,163,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
+0x0077B5A0,0x0077B5DE,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
+0x0077B5DE,0x0077B61B,61,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
+0x0077B61B,0x0077B7B1,406,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
+0x0077B7B1,0x0077B7E4,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
+0x00778387,0x00778397,16,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage

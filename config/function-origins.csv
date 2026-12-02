@@ -662,6 +662,7 @@ address,origin,status,evidence
 0x007782B4,unknown,unreviewed,
 0x007782BD,unknown,unreviewed,
 0x0077834F,unknown,unreviewed,
+0x00778387,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x00778397,unknown,unreviewed,
 0x007783B8,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-x87-floating-to-integer-helper
 0x0077842D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
@@ -761,12 +762,10 @@ address,origin,status,evidence
 0x0077AC92,unknown,unreviewed,
 0x0077ACE8,unknown,unreviewed,
 0x0077B55C,unknown,unreviewed,
-0x0077B5A0,unknown,unreviewed,
-0x0077B5DE,unknown,unreviewed,
-0x0077B61B,unknown,unreviewed,
-0x0077B663,unknown,unreviewed,
-0x0077B66A,unknown,unreviewed,
-0x0077B7B1,unknown,unreviewed,
+0x0077B5A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
+0x0077B5DE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
+0x0077B61B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
+0x0077B7B1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x0077B7E4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077B820,unknown,unreviewed,
 0x0077B9C1,unknown,unreviewed,
