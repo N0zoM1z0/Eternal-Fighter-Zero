@@ -26,14 +26,14 @@ if (this->field000a > 3) {
 }
 
 ++this->field000c;
-if (this->field000c >= timing.frameDuration) {
+if (this->field000c >= frameDuration) {
     this->field000c = 0;
     ++this->field000a;
     if ((this->field000a == 4) && (this->field3138 < 8)) {
         this->field000a = 0;
         this->field3138 = this->field3138 + 1;
     }
-    if (this->field000a >= timing.animationFrameCount) {
+    if (this->field000a >= animationFrameCount) {
         this->field000a = this->field000a - 2;
     }
 }

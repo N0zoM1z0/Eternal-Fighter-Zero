@@ -67,7 +67,7 @@ if ((this->field000a > 0x0d) && (this->field000a < 0x11)) {
 }
 
 ++this->field000c;
-if (this->field000c >= timing.frameDuration) {
+if (this->field000c >= frameDuration) {
     this->field000c = 0;
     ++this->field000a;
     this->attackCollisionResult = 0;
@@ -77,7 +77,7 @@ if (this->field000c >= timing.frameDuration) {
         this->field3138 = this->field3138 + 1;
         break;
     }
-    if (this->field000a >= timing.animationFrameCount) {
+    if (this->field000a >= animationFrameCount) {
         this->FaceOpponent();
         this->ResetPose();
         this->field0008 = 0;

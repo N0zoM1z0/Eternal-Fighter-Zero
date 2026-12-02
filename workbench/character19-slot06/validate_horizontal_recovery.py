@@ -107,8 +107,8 @@ for case,(native_size,state,meter_gain,initial_velocity,force_standing) in expec
     assert "639.0 <= positionX + 20.0" in block
     assert "outgoingPushbackVelocityX = velocityX;" in block
     assert "++field000c;" in block and "++field000a;" in block
-    assert "field000c >= timing.frameDuration" in block
-    assert "field000a >= timing.animationFrameCount" in block
+    assert "field000c >= frameDuration" in block
+    assert "field000a >= animationFrameCount" in block
     assert "FaceOpponent();" in block and "ResetPose();" in block
     if force_standing:
         assert "field0008 = 3;" in block

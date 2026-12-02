@@ -107,8 +107,8 @@ for case in (0x31, 0x32):
         "if (velocityX > 0.0)",
         "ResetPose();",
         "FaceOpponent();",
-        "timing.frameDuration",
-        "timing.animationFrameCount",
+        "frameDuration",
+        "animationFrameCount",
     ):
         assert expression in fragment, (hex(case), expression)
     assert f'#include "Character19Slot06Case{case:02X}.inc"' in (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()

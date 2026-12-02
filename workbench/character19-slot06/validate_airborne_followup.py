@@ -133,8 +133,8 @@ for case, launch_frame, initial_vx in ((0x45, 3, "2.0"), (0x46, 2, "-2.0")):
         "pendingContextSoundSlot = 9;",
         "FaceOpponent();",
         "field0008 = 0x0d;",
-        "timing.frameDuration",
-        "timing.animationFrameCount",
+        "frameDuration",
+        "animationFrameCount",
     ):
         assert expression in source, (hex(case), expression)
     assert f"field000a == {launch_frame}" in source

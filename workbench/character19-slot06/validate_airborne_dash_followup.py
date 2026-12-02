@@ -146,8 +146,8 @@ for case, values in expected.items():
         "field0008 = 13;",
         f"field000a < {clear_frame}",
         "field0008 = 9;",
-        "timing.frameDuration",
-        "timing.animationFrameCount",
+        "frameDuration",
+        "animationFrameCount",
     ):
         assert expression in fragment, (hex(case), expression)
     assert "field3138" not in fragment

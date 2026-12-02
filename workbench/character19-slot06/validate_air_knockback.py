@@ -74,8 +74,8 @@ for expression in (
     "field000a == 1",
     "field0008 = 0x61;",
     "field0008 = 0x62;",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in fragment, expression
 

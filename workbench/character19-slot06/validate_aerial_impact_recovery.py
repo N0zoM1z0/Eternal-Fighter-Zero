@@ -147,8 +147,8 @@ for expression in (
     "contextOwner->EmitEffect(&spawn);",
     "field0008 = 0xd6;",
     "field000a = field000a - 2;",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in slam_helper, expression
 assert "spawn.owner = 1;" not in slam_helper

@@ -99,8 +99,8 @@ for expression in (
     "field0008 = 3;",
     "FaceOpponent();",
     "ResetPose();",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in fragment, expression
 

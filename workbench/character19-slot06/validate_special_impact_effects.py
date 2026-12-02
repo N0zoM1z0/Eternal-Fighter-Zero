@@ -197,8 +197,8 @@ for expression in (
     "field000a < 5)",
     "field0008 = 0;",
     "ResetPose();",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in pair_helper, expression
 assert pair_helper.count("spawn.owner = 1;") == 1
@@ -252,8 +252,8 @@ for expression in (
     "spawn.type = 0x1ab;",
     "field000a < 5)",
     "field0008 = 0;",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in combo_helper, expression
 assert "spawn.type = 0x194;" not in combo_helper

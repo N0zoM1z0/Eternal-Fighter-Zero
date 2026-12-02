@@ -160,11 +160,11 @@ dispatcher = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_
 case_6a = dispatcher.split("case 259:", 1)[1].split("case 263:", 1)[0]
 for expression in (
     "++field000c;",
-    "if (field000c >= timing.frameDuration)",
+    "if (field000c >= frameDuration)",
     "field000c = 0;",
     "++field000a;",
     "attackCollisionResult = 0;",
-    "if (field000a >= timing.animationFrameCount)",
+    "if (field000a >= animationFrameCount)",
     "field0008 = 3;",
     "FaceOpponent();",
     "ResetPose();",
@@ -209,7 +209,7 @@ for expression in (
     assert expression in bounce, expression
 assert bounce.index("++field000c;") < bounce.index("++field000a;")
 assert bounce.index("++field000a;") < bounce.index("if (field000a == 3)")
-assert bounce.index("if (field000a == 3)") < bounce.index("if (field000a >= timing.animationFrameCount)")
+assert bounce.index("if (field000a == 3)") < bounce.index("if (field000a >= animationFrameCount)")
 assert bounce.index("spawn.type = 0x1b9;") < bounce.index("spawn.owner = 1;")
 
 # Native FUN_00405490 zeroes the shared 0x48-byte spawn record before dispatch.
@@ -249,8 +249,8 @@ for expression in (
     "ResetPose();",
     "field0008 = 9;",
     "field0008 = 0x103;",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in combo_helper, expression
 assert combo_helper.count("contextOwner->EmitEffect(&spawn);") == 1

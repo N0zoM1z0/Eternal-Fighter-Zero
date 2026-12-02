@@ -261,8 +261,8 @@ for case in (0x70, 0x71, 0x72, 0x73):
     body = (ROOT / f"workbench/character19-slot06/Character19Slot06Case{case:02X}.inc").read_text()
     assert "ResetLocalEffectSpawn" not in body
     assert "EffectSpawn spawn" not in body
-    assert "timing.frameDuration" in body
-    assert "timing.animationFrameCount" in body
+    assert "frameDuration" in body
+    assert "animationFrameCount" in body
 
 inline73 = (ROOT / "workbench/character19-slot06/Character19Slot06Case73.inc").read_text()
 assert inline73.count("ResetFrame();") == 2

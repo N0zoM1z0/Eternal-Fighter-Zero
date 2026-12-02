@@ -109,7 +109,7 @@ for expression in (
 
 face = (ROOT / "workbench/character19-slot06/Character19Slot06Case36.inc").read_text()
 for expression in (
-    "field000a == timing.animationFrameCount - 1", "FaceOpponent();",
+    "field000a == animationFrameCount - 1", "FaceOpponent();",
     "field0008 = 7;", "inputY == 1", "field0008 = 3;", "ResetPose();",
     "++field000c;", "++field000a;",
 ):
@@ -120,7 +120,7 @@ for expression in (
     "(health > 0) && (field000c > 60) && (field000a == 0)",
     "dashMomentumFlag = 0;", "field0008 = 0x60;", "ResetPose();",
     "++field000c;", "++field000a;",
-    "field000a == timing.animationFrameCount", "FaceOpponent();",
+    "field000a == animationFrameCount", "FaceOpponent();",
 ):
     assert expression in wait, expression
 

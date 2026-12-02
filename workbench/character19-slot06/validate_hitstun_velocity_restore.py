@@ -192,8 +192,8 @@ for expression in (
     "velocityY = (double)field313c * 0.01;",
     "gravity = 0.035;",
     "ResetPose();",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in defeat_source, expression
 assert defeat_source.count("contextOwner->EmitEffect(&spawn);") == 2

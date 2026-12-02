@@ -168,8 +168,8 @@ for expression in (
     "spawn.group = 2;",
     "spawn.layer = 1;",
     "contextOwner->EmitEffect(&spawn);",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in capture_helper, expression
 assert "(*opponentSlot)->field0008 = 0x6e" not in capture_helper
@@ -197,8 +197,8 @@ for expression in (
     "field0008 = 0;",
     "FaceOpponent();",
     "ResetPose();",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in stage_helper, expression
 for wrong in ("SetHorizontalShake", "airActionDisabled", "knockbackVelocity", "field0008 = 0x3b"):

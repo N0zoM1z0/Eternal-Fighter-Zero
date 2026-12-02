@@ -117,8 +117,8 @@ for case, values in expected.items():
         "velocityY = velocityY + gravity;",
         "(positionY + velocityY) > 0.0",
         "++field000c;",
-        "timing.frameDuration",
-        "timing.animationFrameCount",
+        "frameDuration",
+        "animationFrameCount",
     ):
         assert expression in fragment, (hex(case), expression)
     assert "int continueAirborne" not in fragment

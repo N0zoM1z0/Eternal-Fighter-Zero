@@ -56,7 +56,7 @@ for expression in (
     "(health > 0) && (field000c > 60) && (field000a == 0)",
     "field0008 = 0x60;", "ResetPose();", "dashMomentumFlag = 0;",
     "++field000c;", "++field000a;",
-    "field000a == timing.animationFrameCount", "FaceOpponent();",
+    "field000a == animationFrameCount", "FaceOpponent();",
 ):
     assert expression in wait, expression
 

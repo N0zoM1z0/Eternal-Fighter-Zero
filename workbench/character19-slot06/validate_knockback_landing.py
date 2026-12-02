@@ -62,8 +62,8 @@ for case, interrupt in ((0x25, True), (0x26, False)):
     for expression in (
         "field0118 = field0118 - 1.5;", "meter = meter + 3;",
         "velocityX = knockbackVelocityX;", "velocityY = knockbackVelocityY;",
-        "++field000c;", "field000c >= timing.frameDuration",
-        "++field000a;", "field000a >= timing.animationFrameCount",
+        "++field000c;", "field000c >= frameDuration",
+        "++field000a;", "field000a >= animationFrameCount",
         "field000a = field000a - 2;", "positionY + velocityY) >= 0.0",
         "positionY = 0.0;", "knockdownOnLanding != 0",
         "field0008 = 0x62;", "field0008 = 0x61;", "ResetPose();",

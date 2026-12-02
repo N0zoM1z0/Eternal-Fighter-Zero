@@ -134,8 +134,8 @@ for case, (size, state, entry, meter_frame, meter_gain, sound, collision_clear_f
         f"field000a < {collision_clear_frame}",
         f"field0008 = {completion_state};",
         "ResetPose();",
-        "timing.frameDuration",
-        "timing.animationFrameCount",
+        "frameDuration",
+        "animationFrameCount",
     ):
         assert expression in fragment, (hex(case), expression)
     assert "FaceOpponent" not in fragment

@@ -650,3 +650,25 @@ the candidate allocation behavior, not the unavailable original
 compiler input. No inert expression was retained to steer allocation.
 The temporary local trace source and logs are under
 .analysis/slot06-probes/c2-remote in the live analysis environment.
+
+### Native scalar timing lifetimes
+
+The two 16-bit animation counters now have ordinary nested local
+declarations: frameDuration, animationFrameCount, then EffectSpawn.
+Five flat declaration variants allocated frame 0x248; putting the
+scalars in successive lexical scopes recovers the native 0x244 frame,
+this at EBP-0x54, duration at EBP-4 and count at EBP-8. Reversing the
+scalar order preserves frame size but swaps their observed offsets.
+The selected scalar version emits identical complete COFF code to the
+former aligned FrameTiming aggregate. The 120 generated local symbol
+names changed; each new symbol retains its previous original relative
+offset and reviewed destination. All 41 local validators pass; the
+canonical selected replay remains 59,105/59,145 with 40 differing bytes
+in case 0x68 and all 1,205 relocations applied. No alignment attribute,
+dummy local, assembly, padding or byte patch is needed.
+
+Further state-256 probes combined the real airborne crossing condition
+with prefix/postfix/comma timer expressions and early return/break arms.
+The six combined forms reproduced the same 40-byte frontier. Explicit
+local goto joins changed the native case size. These negative controls
+are not retained in the dispatcher.

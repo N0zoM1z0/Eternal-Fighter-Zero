@@ -80,9 +80,9 @@ for expression in (
     "EmitLocalEffect(&spawn);",
     "++field000c;",
     "++field000a;",
-    "if (field000c >= timing.frameDuration)",
+    "if (field000c >= frameDuration)",
     "if (field000a < 5)",
-    "if (field000a >= timing.animationFrameCount)",
+    "if (field000a >= animationFrameCount)",
     "field0008 = 0;",
     "ResetPose();",
 ):

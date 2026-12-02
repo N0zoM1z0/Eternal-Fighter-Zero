@@ -126,8 +126,8 @@ for case, (meter_gain, launch_scale, decay, force_standing) in expected.items():
         "639.0 <= positionX + 20.0",
         "outgoingPushbackVelocityX =",
         "++field000c;",
-        "if (field000c >= timing.frameDuration)",
-        "if (field000a >= timing.animationFrameCount)",
+        "if (field000c >= frameDuration)",
+        "if (field000a >= animationFrameCount)",
         "ResetPose();",
     ):
         assert expression in fragment, (hex(case), expression)

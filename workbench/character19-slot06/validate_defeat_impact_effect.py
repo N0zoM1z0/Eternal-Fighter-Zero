@@ -89,8 +89,8 @@ for expression in (
     "field0008 = 0;",
     "FaceOpponent();",
     "ResetPose();",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in defeat, expression
 assert defeat.count("contextOwner->EmitEffect(&spawn);") == 2

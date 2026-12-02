@@ -8935,3 +8935,16 @@ Secondary destructor twice. As in the exact Character14 destructor,
 the first is an explicit base-destructor call in the source and the
 second is compiler-emitted. Character00 now exposes the four actual
 typed bank pointers and retains its 0x3470-byte allocation extent.
+
+### VC7.1 scalar declaration lifetime and alignment
+
+Kanna Slot06's two frame metadata words occupy distinct four-byte
+homes at EBP-4 and EBP-8 before the 0x48-byte EffectSpawn. Flat scalar
+declarations expand the full candidate stack by four bytes, even
+with explicit alignment. Nesting duration, count, and spawn in that
+order reproduces the aligned aggregate's native stack allocation and
+entire emitted code, without an alignment attribute. Reverse-order
+nesting swaps the two scalar home offsets, despite matching frame
+size. This provides an experimentally verified ordinary declaration
+form; it does not eliminate the remaining case-0x68 scratch-register
+rotation.

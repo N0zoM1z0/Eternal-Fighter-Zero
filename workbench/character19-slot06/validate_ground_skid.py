@@ -101,11 +101,11 @@ for case, (native_size, state, force_standing) in expected.items():
         "(*opponentSlot)->positionY < 0.0",
         "outgoingPushbackVelocityX =",
         "++field000c;",
-        "if (field000c >= timing.frameDuration)",
-        "if (field000a >= timing.animationFrameCount)",
+        "if (field000c >= frameDuration)",
+        "if (field000a >= animationFrameCount)",
         "ResetPose();",
-        "timing.frameDuration",
-        "timing.animationFrameCount",
+        "frameDuration",
+        "animationFrameCount",
     ):
         assert expression in fragment, (hex(case), expression)
     if force_standing:

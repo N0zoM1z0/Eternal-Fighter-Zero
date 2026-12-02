@@ -2160,3 +2160,15 @@ IntegerPowerAsDouble (30 bytes, one reviewed call relocation) were absent
 from the exact ledger despite their historical evidence and source mapping.
 A fresh selected cold replay of both normal COFF owners passes completely;
 registered both without changing source or claiming new body recovery.
+
+### Kanna ordinary scalar timing layout
+
+The scoped-duration/count/spawn experiment recovered the native
+0x244 local frame and identical complete COFF code without the
+provisional aligned FrameTiming struct. Promoted the ordinary
+unsigned-short nested declarations in the workbench and synchronized
+the case fragments and source checks. The native offsets and all
+1,205 relocation coordinates are unchanged; the 120 local labels
+were individually rebound to the same reviewed destinations.
+Canonical selected replay reports exactly 40 differing bytes at
+0x68, and all 41 scoped validators pass. No Exact claim.

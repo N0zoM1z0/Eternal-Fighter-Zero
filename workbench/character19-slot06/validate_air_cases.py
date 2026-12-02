@@ -99,8 +99,8 @@ for case in range(0x0b, 0x12):
     assert "pendingContextSoundSlot = 9;" in body
     assert "soundSlots[49]" not in body
     assert "++airActionCount;" in body
-    assert "timing.frameDuration" in body
-    assert "timing.animationFrameCount" in body
+    assert "frameDuration" in body
+    assert "animationFrameCount" in body
     assert "Slot06TryAirAction" not in body
     assert "Slot06UpdateAirMovement" not in body
     assert "if (0)" not in body and "if (1)" not in body
@@ -125,8 +125,8 @@ legacy_cases = {
 for case, expressions in legacy_cases.items():
     body = (ROOT / f"workbench/character19-slot06/Character19Slot06Case{case:02X}.inc").read_text()
     assert f'#include "Character19Slot06Case{case:02X}.inc"' in dispatcher
-    assert "timing.frameDuration" in body
-    assert "timing.animationFrameCount" in body
+    assert "frameDuration" in body
+    assert "animationFrameCount" in body
     assert "struct FrameTiming" not in body
     assert "patterns[" not in body
     for expression in expressions:

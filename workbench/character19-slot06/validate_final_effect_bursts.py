@@ -141,8 +141,8 @@ for expression in (
     "pendingCharacterSoundSlot = 2;",
     "field0008 = 0;",
     "ResetPose();",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in pair_helper, expression
 assert pair_helper.count("spawn.owner = 1;") == 2
@@ -177,8 +177,8 @@ for expression in (
     "pendingCharacterSoundSlot = 2;",
     "field0008 = 0;",
     "ResetPose();",
-    "timing.frameDuration",
-    "timing.animationFrameCount",
+    "frameDuration",
+    "animationFrameCount",
 ):
     assert expression in trail_helper, expression
 assert trail_helper.count("spawn.owner = 1;") == 1

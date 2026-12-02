@@ -102,7 +102,7 @@ for case, completion in ((0x48, 0), (0x49, 3)):
     assert body.count("guardInputFrames = 0;") == 1
     for expression in (
         "++field000c;", "++field000a;",
-        "field000a == timing.animationFrameCount", "FaceOpponent();",
+        "field000a == animationFrameCount", "FaceOpponent();",
         f"field0008 = {completion};", "ResetPose();",
     ):
         assert expression in body, (hex(case), expression)

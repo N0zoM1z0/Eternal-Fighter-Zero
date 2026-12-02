@@ -23,10 +23,10 @@ this->meter = this->meter + 30;
 
 this->velocityY = this->velocityY + 0.04;
 ++this->field000c;
-if (this->field000c >= timing.frameDuration) {
+if (this->field000c >= frameDuration) {
     this->field000c = 0;
     ++this->field000a;
-    if (this->field000a >= timing.animationFrameCount) {
+    if (this->field000a >= animationFrameCount) {
         this->field0008 = 0;
 this->ResetPose();
 this->FaceOpponent();

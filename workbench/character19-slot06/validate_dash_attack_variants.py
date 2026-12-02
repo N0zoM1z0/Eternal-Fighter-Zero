@@ -143,8 +143,8 @@ for case, values in expected.items():
     assert f"meter = meter + {meter_gain};" in fragment
     assert f"pendingContextSoundSlot = (char){sound};" in fragment
     assert "remainingHitCount = 1;" in fragment
-    assert "timing.frameDuration" in fragment
-    assert "timing.animationFrameCount" in fragment
+    assert "frameDuration" in fragment
+    assert "animationFrameCount" in fragment
     if cancel_mode:
         if cancel_mode == 1:
             predicate = "attackCollisionResult >= 2"
