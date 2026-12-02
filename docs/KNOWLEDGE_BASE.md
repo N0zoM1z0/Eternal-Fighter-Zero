@@ -10034,3 +10034,32 @@ __CopyMan at 0077F1BF twice, __RoundMan at 0077F14D twice and __ShrMan at
 0077F1FF four times. __ld12told calls __RoundMan once. Those full callee
 contributions were previously compared and reviewed independently; names or
 matching relocation-free spans alone are not the basis for this attribution.
+
+### EX Nanase exact action selection
+
+Character12::Slot04 at 0x006CFF80 is strict Exact in
+src/Character12Action.cpp: 9,333/9,333 bytes, all 79 original-bound
+relocations and zero differences after final promoted-source canonical replay
+of character-12-slot04. Original vtable operand 0x00788DF4, 2,386 instructions,
+381 local branches, 0x14 frame, EBP-0x4 receiver and terminal RET at
+0x006D23F4 are reviewed. Eleven CC alignment bytes precede the next owner
+at 0x006D2400; there are no owned tables or EH tails. Certificate:
+docs/evidence/character-12-slot04-exact.json.
+
+All 37 virtual pose resets, 33 buffered-button clears and four opponent-facing
+calls preserve their actual order. Thirty-seven direct call operands and
+42 initialized floating operands bind the canonical destinations. The two
+1000-meter command groups deliberately compare frame flag 8 against > 1;
+keep those native comparisons. The 0x14 command also checks grounded Y twice.
+Air back-dash requires Y < -40.0; its forward counterpart has no such height
+check. Ground backward dash selects sequence 163 and increments momentum,
+while forward dash selects 164 without that increment.
+
+The ground C-button tree tries throw 220, then forward-facing sequence 210,
+then ordinary sequence 203. Unlike Kaori, this ground throw has no opponent-Y
+equality gate; its airborne throw still requires opponent Y < 0.0. Preserve
+these owner-specific conditions alongside the original direction arithmetic,
+byte increments and positive airborne branches with common returns. Final
+complete codegen was independently compared with this owner's original bytes;
+sibling similarity supplied hypotheses only. Shared headers are unchanged,
+only this new source unit was replayed, and its completed draft was removed.

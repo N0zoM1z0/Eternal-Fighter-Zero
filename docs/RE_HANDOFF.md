@@ -2770,3 +2770,20 @@ __ld12told at 0077F3FE against complete pinned libcmt.lib definitions:
 local branches. Previously verified __controlfp, __RoundMan and the other
 mantissa helpers close every external binding. The Knowledge Base records
 all extents and callees. Origin/boundary review only; no source or Exact claim.
+
+### EX Nanase Slot04 complete exact recovery
+
+Character12::Slot04 at 0x006CFF80 is strict Exact in
+src/Character12Action.cpp: 9,333/9,333 bytes, 79 original-bound relocations
+and zero differences after final promoted-source canonical selected replay.
+Original vtable operand 0x00788DF4, 2,386 instructions, 381 local branches,
+0x14 frame and complete return/alignment boundary are reviewed. Preserve the
+two > 1 frame-flag gates, duplicated grounded-Y test, Y < -40.0 back-dash
+threshold, unequal ground dash momentum updates and forward C-button action.
+Certificate: docs/evidence/character-12-slot04-exact.json. No shared-header
+changes or other owner replay; the completed draft was removed.
+
+Useful next substantial owner: NayukiB Slot07 at 007472C0 (39,529 bytes
+including tables). EX Nanase's large state owner and the independently parked
+register-allocation gaps remain open. CRT callee closure currently produces
+no further complete matches without new independently bound symbols or data.
