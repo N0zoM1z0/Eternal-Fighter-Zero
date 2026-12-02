@@ -23,7 +23,7 @@ if ((self->field000a == 0) && (self->field000c == 0)) {
     self->gravity = 0.032;
 }
 
-if (((self->velocityY < 0.0) != (self->velocityY == 0.0)) &&
+if ((self->velocityY <= 0.0) &&
     (self->field000a < 2)) {
     self->field000a = 1;
     self->field000c = 0;

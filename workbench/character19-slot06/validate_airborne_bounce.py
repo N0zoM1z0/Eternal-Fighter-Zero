@@ -113,14 +113,15 @@ for case, values in expected.items():
         f"velocityY = {vy};",
         f"gravity = {gravity};",
         "pendingCharacterSoundSlot = 0;",
-        "int continueAirborne = (positionY >= 0.0);",
-        "velocityY = velocityY + gravity;",
+        "if ((positionY >= 0.0) ||",
+        "((velocityY = velocityY + gravity),",
         "positionY + velocityY <= 0.0",
         "field000c = field000c + 1;",
         "timing.frameDuration",
         "timing.animationFrameCount",
     ):
         assert expression in fragment, (hex(case), expression)
+    assert "int continueAirborne" not in fragment
     if brake:
         assert f"velocityX = velocityX - {brake};" in fragment
     else:

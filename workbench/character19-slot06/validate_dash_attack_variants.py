@@ -142,8 +142,10 @@ for case, values in expected.items():
     assert "timing.animationFrameCount" in fragment
     if cancel_mode:
         predicate = "attackCollisionResult > 1" if cancel_mode == 1 else "attackCollisionResult == 3"
-        assert "int cancel = 0;" in fragment
-        assert "(inputY == -1)" in fragment
+        assert "int cancel = 0;" not in fragment
+        assert "cancel = 1;" not in fragment
+        assert "if (cancel)" not in fragment
+        assert "if ((inputY == -1)" in fragment
         assert "(field000a > 0)" in fragment
         assert "(field015c < 3)" in fragment
         assert predicate in fragment
@@ -178,8 +180,12 @@ for case, values in expected.items():
 # checks cancellation first and suppresses its late effect when cancelled.
 fragment_4e = (ROOT / "workbench/character19-slot06/Character19Slot06Case4E.inc").read_text()
 fragment_50 = (ROOT / "workbench/character19-slot06/Character19Slot06Case50.inc").read_text()
-assert fragment_4e.index("spawn.type = 0x1a4;") < fragment_4e.index("int cancel = 0;")
-assert fragment_50.index("int cancel = 0;") < fragment_50.index("spawn.type = 0x1a8;")
+assert fragment_4e.index("spawn.type = 0x1a4;") < fragment_4e.index("if ((inputY == -1)")
+assert fragment_50.index("if ((inputY == -1)") < fragment_50.index("spawn.type = 0x1a8;")
+for case, effect_frame in ((0x4E, 1), (0x50, 6), (0x52, 1)):
+    fragment = (ROOT / f"workbench/character19-slot06/Character19Slot06Case{case:02X}.inc").read_text()
+    effect_gate = f"if ((field000a == {effect_frame}) && (field000c == 0))"
+    assert fragment.count(effect_gate) == 1
 
 analog15 = (ROOT / "src/Character15State.cpp").read_text()
 for expression in (

@@ -32,20 +32,20 @@
   },
   "candidate": {
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
-    "source_sha256": "d468ecc57eedd5ac7450b3be8d2f1ad65556965fc0d551d6ecd4f639a2732cb6",
+    "source_sha256": "2ce3f1dd576673c562ea2224863491360bf77a9a7ff15802382bf23137fb90d4",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "754d519ee5009209da802ecd9f782cfbc5ee3d054b71b288beb338b7182dfb56",
+    "object_sha256": "0c50f7da1bec251c24639289af2faf05be99bab435bd0f63f24f2ef43a5fd975",
     "inlined_case_sources": {
-      "workbench/character19-slot06/Character19Slot06Case1C.inc": "403b47794dcad62596253a1997d56f0ebfb7bb71d3f9ef8dec5b122f570d52bc",
-      "workbench/character19-slot06/Character19Slot06Case1D.inc": "c836d2d22dfd2657ca73e6eb61821da04721bb8e5ec3c5acccb7cc6da722725f",
-      "workbench/character19-slot06/Character19Slot06Case1E.inc": "f4511adc38ee0e4c6091c98a8c3b2d26763e7cf13d61432aa87ab0474353467e",
-      "workbench/character19-slot06/Character19Slot06Case1F.inc": "356d9e1fb1138482f0db277af6a1b0ee36e54067d8368874f733439cccbafc9a",
-      "workbench/character19-slot06/Character19Slot06Case20.inc": "5efbe48341e309380104c5a24bbb43cc8b46de83c4c8200bc612a97c2d154522",
-      "workbench/character19-slot06/Character19Slot06Case21.inc": "1d01201c953681089cd29691330c67025d33fac5d7fc04d177f0096ac700f249",
-      "workbench/character19-slot06/Character19Slot06Case22.inc": "b6443b48ac3c9b2364359892cbfaac21a5b56b0b6d3a8347008336a12b2612f6",
-      "workbench/character19-slot06/Character19Slot06Case23.inc": "c9fd0dfcbf8dc42297d8c0e00715664840a61a96499a822152798d2115ce1f5a",
-      "workbench/character19-slot06/Character19Slot06Case24.inc": "58821faf91da952a6432de396c385c0a792c677175734021eb2c8cf63694d5a0",
-      "workbench/character19-slot06/Character19Slot06Case28.inc": "b5c37b0e7b35288c6094e6e44048268771f47ff0929f95aa3d9c24f8bef28601"
+      "workbench/character19-slot06/Character19Slot06Case1C.inc": "0a7aa42be730220b8d07c6dc7911a8630859aa3df0b072234876216b06830721",
+      "workbench/character19-slot06/Character19Slot06Case1D.inc": "47c605486fc32cb0f948357672be1747c57f908d1ea3ecd956ca7e8ecba99bab",
+      "workbench/character19-slot06/Character19Slot06Case1E.inc": "ebe23007a7712348c284524e1dffc0b026cdb81423a1286ec55ed3ae71b35417",
+      "workbench/character19-slot06/Character19Slot06Case1F.inc": "30fc97e3f68cf7cc5fd6503446e85c9411c0c1c2c0bc0fe21d5b53673f595e88",
+      "workbench/character19-slot06/Character19Slot06Case20.inc": "0f074bcc78a49e0addc739833fa7b9b7cdd2d9e781cfe51cdacdfc711913141e",
+      "workbench/character19-slot06/Character19Slot06Case21.inc": "afd90c0c46c23261a27c9bb41d27372e42fa038051f48556b3c487f5f5f1ff9c",
+      "workbench/character19-slot06/Character19Slot06Case22.inc": "0e6f16a563c2b4b35d1525c67d9da580c071be29c0c6148b7e7755b1085599b7",
+      "workbench/character19-slot06/Character19Slot06Case23.inc": "22e02d2c35757ee1abb3edb6a694665b43c5021a548bb18ae8cb65a353d56938",
+      "workbench/character19-slot06/Character19Slot06Case24.inc": "194ce0060fc468071a55ea600aca40d79406b24eee403cf5b54771dab1022681",
+      "workbench/character19-slot06/Character19Slot06Case28.inc": "18219c4d5668e8cacf0e6d7032b2b4be37a6422b31b78b2e232cc3a134eaf9f8"
     },
     "range_helper": {
       "symbol": "?Slot06OpponentWithinKnockbackRange@Character19@@QAECXZ",
@@ -54,10 +54,10 @@
     "status": "semantic-workbench-only-not-exact"
   },
   "dispatcher": {
-    "source_sha256": "d468ecc57eedd5ac7450b3be8d2f1ad65556965fc0d551d6ecd4f639a2732cb6",
-    "object_sha256": "754d519ee5009209da802ecd9f782cfbc5ee3d054b71b288beb338b7182dfb56",
-    "symbol_size": 59879,
-    "relocations": 1213,
+    "source_sha256": "2ce3f1dd576673c562ea2224863491360bf77a9a7ff15802382bf23137fb90d4",
+    "object_sha256": "0c50f7da1bec251c24639289af2faf05be99bab435bd0f63f24f2ef43a5fd975",
+    "symbol_size": 58636,
+    "relocations": 1203,
     "implemented_state_ids": 310,
     "unimplemented_state_ids": 0
   },

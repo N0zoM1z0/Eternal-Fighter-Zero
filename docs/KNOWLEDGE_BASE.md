@@ -8640,22 +8640,36 @@ native code makes 12 float-to-int helper calls. Across the full dispatcher the
 native `__ftol2` call count is 102. Keep conversions as natural C++ expressions:
 a shared-temporary probe collapsed the frame to 0x1d4, which is smaller than the
 native 0x244 and does not reproduce native lifetime/stack allocation. A
-`Character19 *self = this` alias places frequently used
-`self` at [EBP-0x54] and EffectSpawn at [EBP-0x50], but VC7.1 still saves incoming ECX at
-[EBP-0x84] and spills the switch selector at [EBP-0x88]; the current
-candidate frame is 0x2d4. Do not infer source scope from frame size alone.
+`Character19 *self = this` alias currently places `self` at [EBP-0x54]
+(the native this-pointer slot) and EffectSpawn at [EBP-0x50]; VC7.1 first
+spills incoming ECX at [EBP-0x68], stateIndex at [EBP-0x60], and the switch
+selector at [EBP-0x74]. The current candidate frame is 0x234, sixteen bytes
+smaller than native. Do not infer source scope from frame size alone.
 
 Selectors 0x41/0x42 originally reused the dispatcher stateIndex local for
 four position conversions, collapsing their native-distinct stack temporaries
 to one [EBP-0x58] slot. Rewriting only those four expressions as natural
 (double)(int) casts yields four independent candidate temporaries, keeps the
 full dispatcher __ftol2 count at 102, and restores both case intervals to
-342 bytes / 96 instructions each. The full candidate stack frame grows from
-0x2c8 to 0x2d8, a deliberate correction toward the native lifetime pattern,
-not a padding adjustment. The shared-fallback rewrite then reduced the frame
-to 0x2d4 and the dispatcher symbol to 59,879 bytes (59,097 code plus 782
-switch bytes), down 143 bytes from the duplicated-fallback version. Native
-code is 58,363 bytes plus the same 782 switch bytes.
+342 bytes / 96 instructions each. The shared-fallback rewrite removed the
+duplicated default body and two relocations. The subsequent boolean and local
+lifetime experiments removed 18 materialized comparison-result slots by
+rewriting (velocityY < 0.0) != (velocityY == 0.0) as the equivalent ordered
+velocityY <= 0.0 predicate. Nine position-below-ground conversions reuse the
+existing stateIndex scratch after selector dispatch (its value is dead), with
+explicit if/else assignments instead of nine independent VC7.1 temporaries.
+Two continueAirborne locals became a short-circuit comma expression that
+preserves the conditional gravity update, and five dash-attack cancel locals
+became direct predicates. Duplicate nested effect-frame guards were removed
+from selectors 0x4e/0x50/0x52.
+
+The dispatcher frame is now 0x234 versus native 0x244, with 102 __ftol2
+calls and 98 distinct conversion-result stack slots unchanged. Its COFF symbol
+is 58,636 bytes (57,854 code + 782 switch bytes), versus native 58,363 code +
+782 switch bytes: 509 code bytes remain. The largest selector 0x73 is still
+2,302 candidate bytes versus 2,400 native bytes, with 624/643 normalized
+instructions and 0.93923 similarity. These are source/compiler experiments;
+no ASM or padding was used.
 
 The selector source now mirrors the native branch structure: decrement the
 state ID unconditionally, compare it unsigned against 0x135, enter the

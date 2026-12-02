@@ -10,13 +10,9 @@ if ((self->field000a == 3) && (self->field000c == 0)) {
     self->pendingCharacterSoundSlot = 0;
 }
 
-int continueAirborne = (self->positionY >= 0.0);
-if (!continueAirborne) {
-    self->velocityY = self->velocityY + self->gravity;
-    continueAirborne = (self->positionY + self->velocityY <= 0.0);
-}
-
-if (continueAirborne) {
+if ((self->positionY >= 0.0) ||
+    ((self->velocityY = self->velocityY + self->gravity),
+     (self->positionY + self->velocityY <= 0.0))) {
     if (self->field000a > 6) {
     self->velocityX = self->velocityX - 0.04;
     if (self->velocityX < 0.0) {

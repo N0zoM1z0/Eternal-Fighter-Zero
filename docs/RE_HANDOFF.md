@@ -1644,18 +1644,31 @@ native decrement and unsigned 0x135 range check before the selector-byte
 lookup. The shared fallback and large 0x73 body use 16-bit frame-counter
 increments and native comparison operand order; the randomValue temporary is
 scoped to case 0x70. The selected-unit validators pass after these changes.
-The latest pass keeps one explicit Character19 pointer alias for member
-access throughout the dispatcher and all case fragments. This places the
-frequently used self pointer at [ebp-0x54], matching the native this-pointer
-operand, and the local EffectSpawn at [ebp-0x50]. VC7.1 still stores the
-incoming this pointer separately at [ebp-0x84] and spills the switch selector
-at [ebp-0x88], so the current candidate stack allocation is 0x2d4 versus
-native 0x244. The COFF symbol is 59,879 bytes (59,097 code + 782 switch data),
-while the native owner is 58,363 code + 782 switch data. The large selector
+The latest compiler-lifetime pass keeps one explicit Character19 pointer
+alias for member access throughout the dispatcher and all case fragments.
+The current VC7.1 /Od frame is 0x234 versus native 0x244. Incoming ECX is
+spilled at [ebp-0x68], self is aliased at [ebp-0x54] (the native this-pointer
+slot), EffectSpawn is at [ebp-0x50], stateIndex at [ebp-0x60], and the switch
+selector at [ebp-0x74]. The COFF symbol is 58,636 bytes (57,854 code + 782
+switch data), while the native owner is 58,363 code + 782 switch data. The
+candidate is 509 code bytes shorter than the native owner. The large selector
 0x73 body is 2,302 bytes versus 2,400 native bytes; its normalized
 instruction-shape diagnostic is 624/643 instructions with 0.93923 similarity.
 The six horizontal-recovery cases remain inline and match their native
 instruction sequences.
+
+The stack-frame reduction came from compiler-observed source lifetimes, not
+manual layout: ten paired negative/zero velocity tests now use the equivalent
+ordered `velocityY <= 0.0` predicate, eliminating 18 boolean spill slots.
+Nine position-below-ground conversions reuse the existing `stateIndex`
+scratch after selector dispatch (its value is dead), with explicit if/else
+assignments rather than nine separate locals. The 0x43/0x44 airborne handlers
+use a short-circuit comma expression to apply gravity only when the initial
+`positionY >= 0.0` test fails; five dash-attack cancel locals became direct
+predicates. Duplicate nested effect-frame guards were removed from
+0x4e/0x50/0x52. The dispatcher still has 102 `__ftol2` relocations and 98
+distinct conversion-result stack slots, while its frame shrank from 0x2d4
+to 0x234.
 
 The 0x40-0x42 airborne knockdown variants are now inline natural-C++ cases;
 their normalized instruction shapes match all 78/78, 96/96 and 96/96 native
@@ -1772,8 +1785,8 @@ frame-count face-opponent event and completion reset. The case matches its
 186-byte native interval and all 55/55 normalized instructions; its former
 192-byte helper and class declaration were removed. All 38 targeted Slot06
 validators pass. The dispatcher is still not Exact: its current code extent
-is 59,097 bytes versus the native 58,363-byte extent, with the remaining
-difference requiring further source-level/codegen work.
+is 57,854 bytes versus the native 58,363-byte extent, with 509 bytes of
+source-level/codegen difference remaining.
 
 Selector 0x5A (state 213, aerial kickback) is now inline natural C++. It
 preserves gravity integration before the frame-0 launch override, the
@@ -1784,15 +1797,16 @@ declaration were removed. All 38 targeted Slot06 validators pass.
 
 A native-vs-source review corrected selector 0x66 (state 251): its frame-4
 branch emits context effect 0x1f, grants 45 meter and requests character sound
-1, but does not emit local effect 0x194. That local effect belongs to selector
-0x65 (state 250) and selector 0x67 (state 253). Removing the duplicate 0x194
-block from `Character19Slot06Case66.inc` brings the candidate's VC7.1
-`__ftol2` relocation count from 104 back to the native 102; the dispatcher
-COFF symbol was 59,998 bytes with 1,215 relocations before the shared
-fallback rewrite. The current candidate is 59,879 bytes with 1,213 relocations.
-The focused special-impact, five-super-state and selector-dispatch validators
-pass. The native 0x73 body remains the 2,400-byte largest handler; no ASM or
-padding was used.
+1, but does not emit local effect 0x194. That local effect belongs to selectors
+0x65/state 250 and 0x67/state 253; removing the duplicate restored the native
+102-call __ftol2 count. The shared fallback removed 143 bytes and two
+relocations. The subsequent boolean/local-lifetime pass removed another
+1,226 bytes from the 59,880-byte pre-pass candidate and reduced the frame to
+0x234; the current symbol is 58,636 bytes with 1,203 relocations. The 98
+integer conversion-result slots remain distinct. Focused airborne-bounce,
+dash-attack, knockback, super-state, special-impact and selector-dispatch
+validators pass. The native 0x73 body remains the 2,400-byte largest handler;
+no ASM or padding was used.
 
 The selector dispatch now uses one native-shaped fallback label: the 32-bit
 state ID is decremented, the unsigned 0x135 check branches to the fallback,

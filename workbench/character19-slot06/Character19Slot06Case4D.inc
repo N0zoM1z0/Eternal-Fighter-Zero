@@ -12,13 +12,8 @@ if ((self->velocityX > 0.0) && (self->dashMomentumFlag == 1)) {
 
 
 
-int cancel = 0;
-if ((self->inputY == -1) && (self->field000a > 0) && (self->field015c < 3) &&
-    (self->attackCollisionResult > 1)) {
-    cancel = 1;
-}
-
-if (cancel) {
+if ((self->inputY == -1) && (self->field000a > 0) &&
+    (self->field015c < 3) && (self->attackCollisionResult > 1)) {
     self->field0008 = 4;
     if (self->inputX == self->facing) {
         self->field0008 = 5;

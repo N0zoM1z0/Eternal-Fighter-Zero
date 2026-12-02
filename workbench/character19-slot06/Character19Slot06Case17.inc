@@ -20,8 +20,13 @@ if (self->velocityX > 0.0) {
 }
 
 if (((self->positionX - 20.0 <= 0.0) || (639.0 <= self->positionX + 20.0))) {
+    if (self->positionY < 0.0) {
+        stateIndex = 1;
+    } else {
+        stateIndex = 0;
+    }
     self->outgoingPushbackVelocityX =
-        (1.0 - (double)(self->positionY < 0.0) * 0.2) * self->velocityX;
+        (1.0 - (double)stateIndex * 0.2) * self->velocityX;
 } else {
     self->outgoingPushbackVelocityX = 0.0;
 }

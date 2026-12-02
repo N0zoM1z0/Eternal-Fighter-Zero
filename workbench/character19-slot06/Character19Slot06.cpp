@@ -38,6 +38,7 @@ void Character19::Slot06()
     }
 
     EffectSpawn spawn;
+    // stateIndex is dead after selector dispatch and reused by later cases.
     int stateIndex;
     struct FrameTiming {
         __declspec(align(4)) unsigned short animationFrameCount;
