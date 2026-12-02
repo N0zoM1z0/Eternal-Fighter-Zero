@@ -746,7 +746,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077AA91,11,0x0077AA9B,11,__statfp,false,0x0077AA91:0x0077AA9B,reviewed
 0x0077AA9C,12,0x0077AAA7,12,__clrfp,false,0x0077AA9C:0x0077AAA7,reviewed
 0x0077AAA8,36,0x0077AACB,36,__ctrlfp,false,0x0077AAA8:0x0077AACB,reviewed
-0x0077AACC,86,0x0077AB21,86,FUN_0077aacc,false,0x0077AACC:0x0077AB21,unreviewed
+0x0077AACC,86,0x0077AB21,86,__set_statfp,false,0x0077AACC:0x0077AB21,reviewed
 0x0077AB22,281,0x0077AC3A,281,__flsbuf,false,0x0077AB22:0x0077AC3A,unreviewed
 0x0077AC3B,51,0x0077AC6D,51,write_char,false,0x0077AC3B:0x0077AC6D,unreviewed
 0x0077AC6E,36,0x0077AC91,36,write_multi_char,false,0x0077AC6E:0x0077AC91,unreviewed

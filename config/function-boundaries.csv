@@ -723,3 +723,4 @@ address,end,size,status,evidence
 0x00779AAC,0x00779AC5,25,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x00779B08,0x00779B1E,22,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x0077F1DA,0x0077F1E6,12,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
+0x0077AACC,0x0077AB22,86,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-status-helper-and-private-initialized-operands

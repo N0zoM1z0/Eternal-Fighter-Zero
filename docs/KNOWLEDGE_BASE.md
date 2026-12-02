@@ -11276,3 +11276,45 @@ so it is not a compatible alternative to the verified shared ABI. The ordinary
 restored candidate was fully replayed again. The workbench README now states
 this current complete frontier instead of obsolete partial-inlining milestones.
 No source, Exact or runtime credit was added.
+
+### CRT floating-status helper and private initialized operands
+
+`__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending
+at 0077AB22, with RET at 0077AB21. Both locked VC7.1 libcmt.lib and libc.lib
+`fpctrl.obj` definitions have the same complete function-definition auxiliary
+extent and compare with zero differences after all three independently bound
+absolute operands. All 34 original instructions decode contiguously; each of
+five direct branches lands at an original instruction start in this body.
+Original direct CALLs at 0077A3A2, 0077A3BC, 0077A3DE, 0077A577 and 0077A592
+independently establish its entry. No authored source or Exact ledger row was
+added; identical MT/ST definitions do not identify the original threading flavor.
+
+The three operands reference two private static definitions in the same input
+module's complete, relocation-free 24-byte initialized data section:
+
+| Static symbol | Input offset | Original slot | Slot bytes | FLD TBYTE sites |
+| --- | ---: | --- | ---: | --- |
+| _over | 0 | 0078F1F8 | 12 | 0077AAD7, 0077AAEA |
+| _under | 12 | 0078F204 | 12 | 0077AAFC |
+
+Each slot contains a ten-byte extended operand and two initializer padding
+bytes. The entire section through 0078F210 compares exactly, including those
+padding bytes. COFF storage class 3 establishes translation-unit-private names.
+Exhaustive input-module relocation inspection finds only these three runtime
+references, all direct FLD TBYTE reads within this function. Four additional
+SECTION/SECREL references belong to discardable CodeView metadata and are
+recorded separately, rather than counted as executable accesses.
+
+The input .data section has writable flags C0300040. This review establishes
+its complete initializer and private input-reference set, not whole-program
+immutability or general linked-data source acceptance. The helper uses the
+requested flag byte to raise x87 status through integer conversion, extended
+overflow/underflow operands, division and precision conversion. Mutable exported
+CRT globals, __handle_exc's separately defined numeric globals, the remaining
+fabs/except1 chain, EH and whole-product linkage remain open.
+
+The locked archives are the retained inputs. Reproducible private extraction
+and full code/data reports are under `.analysis/crt-origin-review/fp-status`,
+using `.analysis/review_fp_status_defs.py` and
+`.analysis/review_fp_status_owner.py`; generated disassembly and object inputs
+remain outside Git. No compiler cohort was replayed for this origin review.

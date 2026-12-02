@@ -746,7 +746,7 @@ address,origin,status,evidence
 0x0077AA91,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077AA9C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077AAA8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077AACC,unknown,unreviewed,
+0x0077AACC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-status-helper-and-private-initialized-operands
 0x0077AB22,unknown,unreviewed,
 0x0077AC3B,unknown,unreviewed,
 0x0077AC6E,unknown,unreviewed,
