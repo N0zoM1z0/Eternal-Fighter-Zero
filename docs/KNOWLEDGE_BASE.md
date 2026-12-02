@@ -8669,6 +8669,16 @@ but moved the hidden this pointer to [EBP-0x80] and stateIndex to [EBP-0x54],
 away from the native [EBP-0x54]/[EBP-0x58] local ordering; keep the alias until
 a source-level form reproduces both without the extra ECX home slot.
 
+The EFZ-pinned VC7.1 C2 backend DLL is byte-identical to the TH075-pinned
+C2 DLL (verified against both repositories' toolchain locks). TH075's GDB
+trace therefore provides version-matched C2 instrumentation points:
+register-request entry 0x10775ACC, scratch-cursor advance 0x10776893,
+machine-code emission 0x107B1490, and scratch cursor 0x108A7D0C. Its trace
+records C2 request opcodes 0x01 and 0xC5. These addresses are valid only for
+that exact C2 build. The trace has not yet been run on EFZ Slot06; next capture
+the dispatch-prologue span and compare C2 register requests around the
+selector spill at [EBP-0x88] against the native EAX-only jump-table dispatch.
+
 A native case-boundary review removed an erroneous frame-4 local effect 0x194
 from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250
 and 0x67/state 253; removing the duplicate restores candidate `__ftol2`
