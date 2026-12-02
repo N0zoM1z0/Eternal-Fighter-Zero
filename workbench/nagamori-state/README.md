@@ -40,6 +40,13 @@ them without new evidence. Compiler-generated label spelling can change
 without changing the payload or original destinations. No probe header is
 needed to reproduce the current candidate.
 
+The state-306 final event guard was also tested as nested frame/tick tests;
+the complete payload stayed identical (only local label names changed).
+Moving the real field0030 assignment into the emission argument's comma
+expression was identical in bytes and relocations. Replacing that guard with
+two explicit jumps to the tick continuation instead grew the complete owner
+to 67,448 bytes. These controls do not explain the native allocation gap.
+
 Rebuild the complete candidate serially using the existing bounded frontend:
 
 ```bash

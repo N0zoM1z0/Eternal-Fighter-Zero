@@ -10698,3 +10698,12 @@ exits. The +0xF2 short stores use the existing unknown byte storage. Postfix
 tick spelling, an explicit base receiver and a same-size typed +0xF2 header
 were byte-neutral controls and were reverted. The workbench README contains
 the complete build command and remaining frontier; no probe header is needed.
+
+The final state-306 emission guard was tested with nested frame/tick tests,
+and with the actual field0030 store in the emission argument's comma
+expression. Both full native builds keep the baseline's 67,446-byte payload;
+nesting only renames local labels. Explicit failed-event jumps to the tick
+continuation instead grow the complete owner to 67,448 bytes. These controls
+are discarded. TH075's version-matched Meiling/Alice compiler traces explain
+how eliminated conditions can consume scratch requests, but do not establish
+an absent EFZ condition. Do not invent an empty branch to rotate registers.

@@ -78,6 +78,10 @@ Postfix tick spelling, an explicit base receiver and a typed +0xF2 declaration
 in an isolated same-size header were byte-neutral and reverted. Do not repeat
 these controls without a new discriminator. Preserve the real palette writes,
 integer helper arguments, opponent-position-first additions and early exits.
+Nested state-306 event tests and moving its actual field0030 store into the
+call argument were also byte-neutral. Explicit event-continuation jumps grew
+the owner to 67,448 bytes. These controls were discarded; an invented empty
+condition is not evidence of original source.
 
 Useful private context remains in `.analysis/nagamori-state`,
 `.analysis/ghidra-nagamori-state`, the matching typed Ghidra partitions, and
