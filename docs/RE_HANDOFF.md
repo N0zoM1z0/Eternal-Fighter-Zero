@@ -43,6 +43,10 @@ recorded hashes; never edit those hashes to manufacture freshness.
 
 ## Latest completed reconstruction
 
+Mai Slot04 is accepted in `src/Character04Action.cpp`: 13,788 complete bytes,
+106 original-bound relocations, zero differences after final-source selected
+native replay. Shared headers are unchanged. Mai state and effects remain open.
+
 MizukaB Slot06 is accepted in `src/Character18State.cpp`: 74,648 complete bytes,
 1,596 original-bound relocations, zero differences (`adeef14`). Both Ikumi
 state owners are also accepted: normal Slot06, 71,589 bytes, and alternate
@@ -104,7 +108,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 Other substantial owners have reviewed boundaries but no accepted source,
 including Sayuri state, Nanase normal/alternate state and effects, Minagi state,
-Mai action/effects, Kaori state, EX Nanase state, Ayu state/effects, Akane state
+Mai effects, Kaori state, EX Nanase state, Ayu state/effects, Akane state
 and Akiko state. Derive the complete current list by joining authored origins
 and inventory against `config/matches.csv`; do not infer completion from a
 sibling owner or a complete workbench draft. Seven surface-transfer renderers

@@ -10707,3 +10707,29 @@ continuation instead grow the complete owner to 67,448 bytes. These controls
 are discarded. TH075's version-matched Meiling/Alice compiler traces explain
 how eliminated conditions can consume scratch requests, but do not establish
 an absent EFZ condition. Do not invent an empty branch to rotate registers.
+
+### Mai complete exact action selection
+
+Character04::Slot04 at 00616770 is strict Exact in src/Character04Action.cpp:
+13,788 complete bytes, 106 original-bound relocations, zero differences after
+final-source selected native replay. The complete body has 3,467 instructions,
+581 internal direct branches, a 0x14 frame and receiver at EBP-4. Its original
+vtable operand is 00788B8C. RET at 00619D4B ends the owner before four CC bytes
+and the next function at 00619D50; no local tables are owned. Certificate:
+docs/evidence/character-04-slot04-exact.json.
+
+Retain all 48 buffered-button clears, four facing updates and 52 virtual pose
+resets. Every direct call and all 54 initialized floating operands are bound
+to original destinations. Preserve the byte counter increments/decrement,
+actual integer thresholds, != 0 buffered-mask tests and > 0 frame-flag tests.
+The native dash expression evaluates opponent X minus this X before converting
+1 - command * 2; its opposite direction uses multiplication by -1. Algebraic
+rewriting changes both instruction order and encoding under VC7.1 /Od.
+
+The three ordinary airborne button paths return even when their animation or
+cancel guard fails. Their successful-selection tests and the final state-260
+selection precede the fallback in native order. Keep the character-specific
+mode/resource gates and the original distinct special-cancel hit predicates.
+An observed local field view suffices; shared headers and accepted consumers
+are unchanged. The completed draft was removed. Mai state and effects remain
+unaccepted independently of this action owner.
