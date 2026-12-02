@@ -11079,3 +11079,29 @@ COFF extent but jumps into 00779C30 in the neighboring one-argument handler.
 That prefix cannot establish its complete owner. It remains unreviewed until
 the shared tail and independent __87except destination are resolved. Computed
 math descriptors, mutable globals and EH owners remain open as recorded.
+
+### Nagamori complete state candidate
+
+Character06::Slot06 at 0049D610 now has a complete natural candidate in
+workbench/nagamori-state/Character06State-natural.cpp, using the unchanged
+isolated Nagamori helper declaration. Its reviewed contribution is 67,445
+bytes: 66,558 code bytes, 572 address-table bytes and 315 selectors. Full
+inspection covers 18,132 instructions, 1,661 direct local branches, all 143
+table destinations and 142 explicit cases. The native frame is 0x394,
+receiver EBP-0x54, with no saved scratch register.
+
+The latest complete pinned VC7.1 build is 67,446 bytes with 1,620 relocations
+and 207 floating conversions. The normal oracle rejects the one-byte extent
+mismatch; no source or Exact ledger credit is claimed. A cyclic scratch
+allocation gap begins at 004AC319 in state 306 and ends after 004AC7D3 in
+state 309, with 204 differing instruction operand strings under full case
+mapping. Both complete tables and every actual branch are reviewed, but
+instruction-shape agreement does not establish byte equality.
+
+Keep the three original palette-2 stores before their palette-0x16 overwrites,
+opponent-position-first additions in 221/303/304/305, integer coordinate
+conversions before the four-short helper arguments, and all restored early
+exits. The +0xF2 short stores use the existing unknown byte storage. Postfix
+tick spelling, an explicit base receiver and a same-size typed +0xF2 header
+were byte-neutral controls and were reverted. The workbench README contains
+the complete build command and remaining frontier; no probe header is needed.

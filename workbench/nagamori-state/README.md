@@ -1,0 +1,62 @@
+# Nagamori complete state-update candidate
+
+Character06::Slot06 at `0x0049D610` has a complete natural C++ candidate in
+`Character06State-natural.cpp`. It is **not Exact** and has no source or
+Exact ledger credit. The existing isolated helper declaration at
+`../nagamori-helper/CharacterViews.h` is required; no accepted header changed.
+
+The reviewed original contribution is 67,445 bytes: 66,558 code bytes through
+RET at `0x004ADA0D`, a 143-entry address table at `0x004ADA0E`, and 315 selector
+bytes at `0x004ADC4A`, ending at `0x004ADD85`. It dispatches states 1..315 through
+142 explicit cases and a default. Vtable operand `0x00788414` identifies the
+owner. Full decoding covers 18,132 instructions and 1,661 direct local branches.
+
+With the pinned VC7.1 `vc71-od-static` flags, the candidate contributes
+67,446 bytes with the original `0x394` frame, receiver at EBP-0x54 and no saved
+scratch register. It has 1,620 relocations and 207 floating integer conversions.
+All instructions align by case and all actual branch destinations agree under
+that mapping. This diagnostic mapping is not byte-equality acceptance.
+
+The remaining concrete EAX/ECX/EDX allocation rotation starts at the tick
+increment at `0x004AC319` in state 306 and resynchronizes at the conversion call
+following `0x004AC7D3` in state 309. There are 204 differing instruction operand
+strings across states 306..309. Different accumulator encodings make states
+307/308 one byte longer each and 309 one byte shorter, leaving the complete
+candidate one byte too long. The normal oracle rejects this extent mismatch;
+no padding, masks or partial acceptance are used.
+
+Keep unsigned momentum reads, native integer comparison immediates, early
+landing/collision exits, 24 independently restored epilogue exits, integer
+coordinate casts before the four-short MarkEffectCollision calls, and the
+original opponent-position-first additions in 221/303/304/305. States 303..305
+really write palette 2 before overwriting it with 0x16. The three short stores
+at +0xF2 are explicit typed accesses to the existing unknown byte storage.
+
+Changing the state-306 tick increment to postfix, explicitly using the base
+receiver for its emission, and replacing the three +0xF2 accesses with a real
+short declaration in an isolated same-size header all retained identical
+complete instruction payloads. These controls were reverted; do not repeat
+them without new evidence. Compiler-generated label spelling can change
+without changing the payload or original destinations. No probe header is
+needed to reproduce the current candidate.
+
+Rebuild the complete candidate serially using the existing bounded frontend:
+
+```bash
+scripts/repo-python scripts/verify-target.py
+scripts/repo-python scripts/verify-toolchain.py --check
+scripts/repo-python - <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0, 'scripts')
+from native_build import compile_source
+from coff import object_function
+source = Path('workbench/nagamori-state/Character06State-natural.cpp').resolve()
+obj = Path('build/nagamori-state/Character06State-natural.obj').resolve()
+compile_source(source, obj, ['/Od', '/G6', '/MT', '/Gy', '/W3'],
+               Path('.analysis/build/nagamori-state-natural.log').resolve())
+code, relocations = object_function(obj, '?Slot06@Character06@@UAEXXZ')
+print('Complete contribution:', len(code), 'expected:', 67445,
+      'relocations:', len(relocations))
+PY
+```
