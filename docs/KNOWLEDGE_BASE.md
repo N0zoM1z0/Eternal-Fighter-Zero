@@ -11868,3 +11868,43 @@ a compiler cohort or refresh historical certificates. ___strgtold12 remains
 open on the independently unresolved _isdigit/TLS-locale dependency; the
 separator initializer is now established. Its owned 48-byte table must still
 be included in any eventual complete 1,076-byte acceptance.
+
+### CRT format postprocessing and dispatch owners
+
+Three complete cvt.obj owners compare exactly in both pinned MT/ST inputs,
+including every relocation and all reachable blocks. The cropzeros and
+positive entries were absent from inventory; these rows are added by explicit
+complete review, not analyzer inventory import. No authored source, Exact
+entry or historical certificate changes.
+
+| Input symbol | Entry | Exclusive end | Bytes | Relocations | Instructions / branches / returns |
+| --- | --- | --- | ---: | ---: | --- |
+| __cropzeros | 00779C9F | 00779CEA | 75 | 1 | 38 / 11 / 1 |
+| __positive | 00779CEA | 00779D04 | 26 | 1 | 11 / 1 / 2 |
+| __cfltcvt | 0077A011 | 0077A062 | 81 | 3 | 29 / 4 / 2 |
+
+The complete DIR32-only cropzeros and positive bodies each have one full
+original-file occurrence after independently binding their defined operands.
+They fill exactly the gap after the sixty-byte forcdecpt candidate and before
+fassign at 00779D04. Their actual body ranges and complete reviewed boundaries
+do not overlap other owners. All three input functions occupy their own full
+code section and own no local tables or EH data.
+
+cropzeros binds the independently reviewed twelve-byte nlsdata1.obj separator
+at 0078F7D4. It finds the separator, scans to NUL/e/E, removes trailing zeroes
+and an empty separator, then copies the complete exponent/NUL suffix forward.
+positive binds the complete readonly double zero at 007872F8, already fixed by
+accepted callers and verified against the input's entire eight-byte definition.
+Its actual FCOMP/status-bit branch returns one for values ordered at least
+zero and zero for less-than/unordered comparisons; its name must not be
+translated into a strict greater-than-zero test. No broader floating exception
+or runtime-equivalence claim is made.
+
+cfltcvt dispatches e/E to reviewed cftoe 00779E0D, f to cftof 00779F15, and its
+remaining path to cftog 00779F77. Both RETs and the second path's shared stack
+cleanup are included. The wrapper's actual default route must not be narrowed
+to only g/G without caller evidence. Reproducer
+`.analysis/review_crt_format_post.py` and private decimal report retain all
+five independent bindings, complete comparisons and reachable boundary checks.
+The large output owner and strgtold12 still need their external dependencies;
+these complete helpers do not establish those callers' origin or Exactness.

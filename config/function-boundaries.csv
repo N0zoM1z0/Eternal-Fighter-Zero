@@ -736,3 +736,6 @@ address,end,size,status,evidence
 0x00779E79,0x00779F15,156,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
 0x00779F15,0x00779F77,98,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
 0x00779F77,0x0077A011,154,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
+0x00779C9F,0x00779CEA,75,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
+0x00779CEA,0x00779D04,26,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
+0x0077A011,0x0077A062,81,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners

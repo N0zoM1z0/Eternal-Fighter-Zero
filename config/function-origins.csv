@@ -719,6 +719,8 @@ address,origin,status,evidence
 0x00779C10,unknown,unreviewed,
 0x00779C27,unknown,unreviewed,
 0x00779C63,unknown,unreviewed,
+0x00779C9F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
+0x00779CEA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x00779D04,unknown,unreviewed,
 0x00779D42,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x00779D5F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
@@ -726,7 +728,7 @@ address,origin,status,evidence
 0x00779E79,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
 0x00779F15,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
 0x00779F77,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
-0x0077A011,unknown,unreviewed,
+0x0077A011,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x0077A062,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
 0x0077A074,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077A0B4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-dynamic-fdiv-feature-entry

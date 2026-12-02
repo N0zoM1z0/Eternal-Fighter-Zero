@@ -719,6 +719,8 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00779C10,23,0x00779C26,23,FUN_00779c10,false,0x00779C10:0x00779C26,unreviewed
 0x00779C27,60,0x00779C62,60,__startOneArgErrorHandling,false,0x00779C27:0x00779C62,unreviewed
 0x00779C63,60,0x00779C9E,60,FUN_00779c63,false,0x00779C63:0x00779C9E,unreviewed
+0x00779C9F,75,0x00779CE9,75,__cropzeros,false,0x00779C9F:0x00779CE9,reviewed
+0x00779CEA,26,0x00779D03,26,__positive,false,0x00779CEA:0x00779D03,reviewed
 0x00779D04,62,0x00779D41,62,__fassign,false,0x00779D04:0x00779D41,unreviewed
 0x00779D42,29,0x00779D5E,29,__shift,false,0x00779D42:0x00779D5E,reviewed
 0x00779D5F,174,0x00779E0C,174,__cftoe2,false,0x00779D5F:0x00779E0C,reviewed
@@ -726,7 +728,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00779E79,156,0x00779F14,156,__cftof2,false,0x00779E79:0x00779F14,reviewed
 0x00779F15,98,0x00779F76,98,__cftof,false,0x00779F15:0x00779F76,reviewed
 0x00779F77,154,0x0077A010,154,__cftog,false,0x00779F77:0x0077A010,reviewed
-0x0077A011,81,0x0077A061,81,__cfltcvt,false,0x0077A011:0x0077A061,unreviewed
+0x0077A011,81,0x0077A061,81,__cfltcvt,false,0x0077A011:0x0077A061,reviewed
 0x0077A062,18,0x0077A073,18,__setdefaultprecision,false,0x0077A062:0x0077A073,reviewed
 0x0077A074,64,0x0077A0B3,64,__ms_p5_test_fdiv,false,0x0077A074:0x0077A0B3,reviewed
 0x0077A0B4,41,0x0077A0DC,41,__ms_p5_mp_test_fdiv,false,0x0077A0B4:0x0077A0DC,reviewed

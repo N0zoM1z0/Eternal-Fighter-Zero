@@ -321,6 +321,16 @@ complete callees/data before accepting an owner. In particular:
   The complete six-byte exponent string is independently bound too. No authored
   Source/Exact credit. Reproducer `.analysis/review_crt_cvt.py`; private decimal
   report. The initializer is writable; runtime immutability remains unproved.
+- Format postprocessing is closed in MT/ST: __cropzeros 00779C9F (75 bytes),
+  __positive 00779CEA (26), and __cfltcvt 0077A011 (81), with all five operands
+  exact. The first two complete owners were missing from inventory and now
+  fill the reviewed gap before fassign. positive includes equality to zero;
+  cfltcvt's default routes to cftog, not just an assumed g/G restriction.
+  Reproducer `.analysis/review_crt_format_post.py`; private decimal report.
+  _isdigit's dependencies contain SEH in locale update and calloc; they remain
+  open rather than being bound from a caller alone. The larger __output has
+  a complete input extent of 2,042 bytes, including a 32-byte table omitted
+  by its provisional 2,010-byte code inventory; review that full extent next.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
