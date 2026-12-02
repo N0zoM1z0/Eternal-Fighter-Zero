@@ -2537,3 +2537,26 @@ excluded from code coverage.
 Progress positive/empty/table-exclusion/joint-review cases, a stale-card negative
 check and the real generator smoke passed. No reconstruction source changed
 for these graphics; no compiler cohort or historical proof refresh was run.
+
+### NayukiB complete state candidate, register gap open
+
+Character17::Slot06 at 0x00730710 now has the complete natural candidate in
+workbench/nayukib-state/Character17State-natural.cpp and selected unit
+character-17-state-slot06. Canonical replay compares all 57,459 bytes,
+including the complete 512-byte address and 310-byte selector tables, with
+1,333 original-bound relocations. It correctly fails with 157 differing bytes:
+153 cyclic register operands in states 257/258, from instruction 0x0073B0FA
+through 0x0073B482; allocation agrees again at 0x0073B486. All actual branches,
+calls, initialized floating operands and tables agree. No Exact or source
+credit was added. Boundary and authored origin are independently reviewed.
+
+The default has its own frame-6/frame-20 counter loop. Keep all 46 restored
+epilogue exits. Braces, increment-in-condition and literal-left controls were
+byte-neutral and reverted; do not repeat them without new evidence. See the
+workbench README and Knowledge Base for the complete scope and reproduction.
+Shared headers are unchanged and only this unit was replayed.
+
+Next substantial owner: NayukiB Character17::Slot07 at 0x007472C0,
+39,269 inventory code bytes, original vtable operand 0x00788FD4. Review its
+complete code/table contribution and build a full candidate with local scripts.
+The state register gap and Kanna's separate 40-byte gap remain open.

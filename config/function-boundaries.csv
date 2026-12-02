@@ -588,3 +588,4 @@ address,end,size,status,evidence
 0x00741BF0,0x00742EAF,4799,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-exact-command-recognition-owner
 0x00594EA0,0x0059C495,30197,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-local-effect-owner
 0x005736D0,0x0058830C,85052,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-state-update-owner
+0x00730710,0x0073E783,57459,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-complete-state-candidate

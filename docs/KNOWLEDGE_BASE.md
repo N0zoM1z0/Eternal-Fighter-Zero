@@ -9453,3 +9453,34 @@ All thirteen declared Character11 constructor/virtual owners now have strict
 Exact ledger entries. Only the new state owner was replayed for this change;
 shared headers were unchanged. Other characters' large state owners and
 whole-product reconstruction remain open.
+
+### NayukiB complete state candidate
+
+Character17::Slot06 at 0x00730710, original vtable operand 0x00788FD0,
+has a complete natural candidate in
+workbench/nayukib-state/Character17State-natural.cpp. The reviewed contribution
+is 57,459 bytes: 56,637 code bytes through RET at 0x0073E44C, 512 address-table
+bytes at 0x0073E44D and 310 selector bytes at 0x0073E64D, ending at 0x0073E783.
+Thirteen following CC bytes are excluded. Reviewed all 15,357 instructions,
+1,483 direct branches, 128 distinct original table targets, 127 explicit
+states and the default, 0x27C frame and EBP-0x54 receiver. Boundary and authored
+origin are reviewed independently; there is no Exact or source credit.
+
+Canonical selected replay of character-17-state-slot06 reports 57,302 matched
+bytes and 157 differing bytes. All 1,333 relocations independently bind 319
+direct calls (126 floating conversions), 884 initialized floating operands
+and 130 local operands. Actual branches, callees, literals and complete tables
+agree. The remaining 153 instruction operands reflect a cyclic EAX/ECX/EDX
+allocation shift in states 257/258, first instruction 0x0073B0FA / byte
+0x0073B0FB, resynchronizing at 0x0073B486. Equal instruction shapes and complete
+size do not establish Exact. Shared headers are unchanged.
+
+The default's frame-6 loop increments field3138 below 15 and restarts frame 0;
+frame 20 subtracts five with a zero clamp and restarts frame 7. Restore this
+native body rather than borrowing Mio's default. Sixteen bounded read-only
+Ghidra groups recovered all states. All 46 actual epilogue exit corrections
+are retained. Unbracing the first state-257 frame condition, folding the
+257/258 frame increments into their conditions, and literal-left comparison
+were byte-neutral and reverted. Park those controls until new evidence
+explains the register cursor transition. The complete selected unit and
+workbench README preserve the current falsifiable mismatch.
