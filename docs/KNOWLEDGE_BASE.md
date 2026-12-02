@@ -10791,3 +10791,37 @@ inert storage to force a saved register. The local same-size Character00 view
 adds the real UpdateAlternateEffects declaration without touching accepted
 shared headers. See the workbench README for complete reproduction; private
 native/case diagnostics remain in .analysis/nanase-effects.
+
+### Nanase complete exact normal effects
+
+The preceding candidate is now accepted in src/Character00Effects.cpp:
+18,311 complete bytes, 290 independently original-bound relocations, zero
+differences after final-source selected replay of character-00-slot07. The
+complete 18,115-byte code body, 24 address entries and 100 selectors retain
+all 4,154 instructions and 186 local branches. RET at 00497472 precedes the
+address table at 00497473 and selector at 004974D3, ending at 00497537 before
+nine CC bytes. Original vtable operand 00788350 selects this owner.
+Certificate: docs/evidence/character-00-slot07-exact.json.
+
+Keep the original 0x268 frame, EBP-5C receiver and saved EBX/ESI/EDI. In case
+429, the indexed X operand must be evaluated before the randomized integer
+offset; this naturally keeps the index in ESI and signed facing in EDI across
+RandomRange. The previous reversed sum did not need EDI. Cases 420/428 likewise
+retain indexed-X-first addition before conversion. No inert storage or
+register hints are used. The positive landing/emission branches precede the
+animation continuations, preserving the original x87 predicates, including
+unordered behavior. Actual comparison immediates remain unchanged.
+
+All 82 conversions, 44 RandomRange calls, sixteen CRT rand calls, 41 virtual
+emissions and twenty virtual removals are retained. The replay includes 150
+direct calls, 114 initialized floating operands and 26 owned label/table
+relocations. The remaining three differing jumps were the case-429 repeat,
+case-423 removal and case-431 expiration exits directly to the effect-ring
+continuation. Their explicit switch exits recover the original destinations.
+
+The isolated workbench/nanase-effects/CharacterViews.h remains a required
+accepted dependency: it adds the real UpdateAlternateEffects declaration for
+the mode-one call at 00492DD1 to independently boundary-reviewed 00497540.
+Accepted shared headers are unchanged; no unrelated consumers were replayed.
+The completed draft was removed. Nanase state and alternate effects remain
+unaccepted independently of this normal effect owner.

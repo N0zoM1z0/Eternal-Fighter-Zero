@@ -43,6 +43,13 @@ recorded hashes; never edit those hashes to manufacture freshness.
 
 ## Latest completed reconstruction
 
+Nanase normal Slot07 is accepted in `src/Character00Effects.cpp`: 18,311
+complete bytes including both tables, 290 original-bound relocations, zero
+differences after final-source selected native replay. Retain its isolated
+`workbench/nanase-effects/CharacterViews.h`: it supplies the actual nonvirtual
+alternate-effects declaration without changing accepted shared headers.
+The separate alternate-effects owner at 00497540 remains open.
+
 Ayu Slot07 is accepted in `src/Character01Effects.cpp`: 15,118 complete bytes
 including both owned tables, 194 original-bound relocations, zero differences.
 The 64-slot ring, all 27 explicit effect cases and randomized particle call
@@ -108,12 +115,11 @@ No EFZ compiler or analyzer job was left running at handoff.
 | Mai Slot06, 00607930 | `workbench/character04-state`; legacy assembly-bearing behavioral reference, not acceptable native C++ codegen. Old patched-image validators were removed. |
 | NayukiB Slot06, 00730710 | `workbench/nayukib-state`; unit `character-17-state-slot06`; last full comparison has 157 differing bytes across states 257/258, with 1,333 original-bound relocations. |
 | Minagi Slot07, 005B2D10 | `workbench/minagi-slot07`; unfinished complete effect candidate; its progress checker is diagnostic. |
-| Nanase normal Slot07, 00492DB0 | `workbench/nanase-effects`; complete natural candidate, 18,285 vs 18,311 bytes, correct 0x268 frame and direct-call counts; landing branch order and missing EDI use remain open. See its README for the isolated header and complete build. |
 | Scene2 preparation, 0076CA50 | `workbench/prepare-battle`; isolated unfinished 4,029-byte candidate, including owned tables; original TU/receiver allocation remains unresolved. |
 | Video fill / conversion | `workbench/video-fill`, `workbench/video-convert-backbuffer`; natural candidates without whole-owner Exact. |
 
 Other substantial owners have reviewed boundaries but no accepted source,
-including Sayuri state, Nanase normal/alternate state and effects, Minagi state,
+including Sayuri state, Nanase normal/alternate state and alternate effects, Minagi state,
 Mai effects, Kaori state, EX Nanase state, Ayu state, Akane state
 and Akiko state. Derive the complete current list by joining authored origins
 and inventory against `config/matches.csv`; do not infer completion from a
