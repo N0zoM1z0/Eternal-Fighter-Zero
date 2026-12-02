@@ -100,7 +100,7 @@ for case in (0x31, 0x32):
         "velocityX = -0.8;",
         "meter = meter + 30;",
         "velocityY = velocityY + 0.04;",
-        "(positionY + velocityY) <= 0.0",
+        "(velocityY + positionY) > 0.0",
         "velocityX = velocityX + 0.01;",
         "velocityX = -2.0;",
         "velocityX = velocityX + 0.06;",

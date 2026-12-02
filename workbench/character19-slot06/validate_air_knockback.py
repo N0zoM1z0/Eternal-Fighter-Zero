@@ -69,7 +69,7 @@ for expression in (
     "velocityX = velocityX + 0.02;",
     "velocityY = velocityY + gravity;",
     "if (velocityX > 0.0)",
-    "field000a = field000a - 1;",
+    "--field000a;",
     "(positionY + velocityY) >= 0.0",
     "field000a == 1",
     "field0008 = 0x61;",

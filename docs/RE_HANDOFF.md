@@ -1962,3 +1962,20 @@ three non-native named locals. The 0x5c capture body now matches its
 480-byte extent and 131 normalized instructions. Contribution 59,072
 bytes, 1,206 relocations, 41 scoped validators passing. Whole-function
 Exact still requires remaining instruction/branch/relocation recovery.
+
+### Kanna Slot06: rebound and independent landing exits
+
+The native intervals 0x2f–0x34 now match all six lengths and normalized
+instruction/operand sequences (485, 546, 581, 581, 467, 482 bytes).
+Use prefix animation-counter increments and the native left operand
+for timing comparisons; 0x2f also uses a 16-bit decrement. The two
+landing outcomes must each invoke ResetPose rather than merging their
+virtual call. For 0x31/0x32 the original positive, short-circuit
+ground-crossing condition tests the frame first and evaluates
+velocityY + positionY > 0.0; the landing path precedes the progression
+path. This also handles unordered x87 comparisons consistently with
+the native jump. Rebuilding the whole Slot06 candidate retains the
+0x244 frame and 1,206 relocations, and closes 51 bytes of the previous
+extent gap (59,123/59,145 bytes including switch tables).
+All 41 scoped validators pass. Normalized shape matching alone is
+not a whole-function Exact certificate.
