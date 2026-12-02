@@ -1,13 +1,12 @@
-// Minagi complete state-update candidate at 0x0059C4A0 (not Exact).
-#include "../../src/CharacterViews.h"
+// Original Minagi complete state update at 0x0059C4A0.
+#include "CharacterViews.h"
 void Character21::Slot06() {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;
     EffectSpawn effect;
     struct FrameTiming {
         __declspec(align(4)) unsigned short animationFrameCount;
         __declspec(align(4)) unsigned short frameDuration;
-    }
-    timing;
+    } timing;
     timing.frameDuration = patterns[field0008].frames[field000a].duration;
     timing.animationFrameCount = patterns[field0008].count;
     ResetLocalEffectSpawn(&effect);

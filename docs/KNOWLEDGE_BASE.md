@@ -11044,3 +11044,30 @@ operations. State250 cancel/else nesting with its return retained is byte
 neutral; removing that return changes the original cancel JMP destination.
 Both controls were rejected. See the workbench README for the precise
 frontier and next action; no accepted source, header or ledger changed.
+
+### Minagi exact complete state update
+
+`src/Character21State.cpp` restores `Character21::Slot06`, selected by original
+vtable operand 00788958. Its complete reviewed interval is
+[0059C4A0,005A9F97): 55,130 code bytes through RET 005A9BF9, the 151-entry
+address table at 005A9BFA (604 bytes) and 321 selectors at 005A9E56. All
+150 explicit states and the real default 0059C54C are implemented. Original
+0x258 frame, 14,946 instructions and 1,471 direct branches were reviewed.
+Nine CC alignment bytes precede the next owner at 005A9FA0.
+
+Final-source selected pinned VC7.1 replay of `character-21-slot06` compares
+all 56,055 bytes with zero differences. Every relocation is independently
+original-bound: 337 direct calls, 807 initialized floating constants and
+153 owned labels. See `docs/evidence/character-21-slot06-exact.json`.
+Shared headers are unchanged; no unrelated unit was replayed. The completed
+workbench was removed; the normal source, unit recipe and strict oracle
+reproduce the result. This does not establish whole-product/runtime closure.
+
+Codegen required actual x87 ordered predicates and physical positive branch
+order, exact integer comparison immediates, and subtraction of positive
+facing displacements. State162 retains its two pose resets and state178 its
+original velocity self-assignment. Shape agreement initially hid thirteen
+incorrect local joins where the target directly exits to the shared epilogue.
+Explicit natural returns reproduce those edges; state315's original near JMP
+accounts for the final three-byte extent correction. No register masking,
+byte wrappers, artificial storage or target patching was used.
