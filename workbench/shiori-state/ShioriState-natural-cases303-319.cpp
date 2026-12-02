@@ -4536,7 +4536,11 @@ void Character08::Slot06()
         field02c8 = 4;
       }
       if (field000a == 3) {
-        if (field000c == 0) field02c8 = 3;
+        if (field000c == 0) {
+          field02c8 = 3;
+        } else if (field000c > 0) {
+          // Continue this frame without repeating its startup sound.
+        }
       }
       ++field000c;
       if (field000c >= frameDuration) {

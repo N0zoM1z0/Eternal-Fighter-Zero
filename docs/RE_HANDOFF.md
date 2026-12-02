@@ -2222,3 +2222,19 @@ padded-pitch index-formula check agrees with the out-of-place expansion
 including untouched padding; this is not game runtime validation.
 Native extent 403 bytes; 92 bytes net size difference remains.
 No Exact claim or code patching.
+
+### Shiori Slot06 case-303 continuation
+
+Use only ShioriState-natural-cases303-319.cpp for the 63KB natural
+dispatcher; the historical assembly-bearing draft is not an accepted
+source. The first mismatch at 0041FC1E follows the frame-three sound.
+An explicit non-first-tick continuation restores state 303's scratch
+rotation and improves state 304. The prior verifier reports 993 vs
+1,082 late-case differing bytes; an additional branch-index-aligned
+encoding diagnostic reports 976 vs 1,065. Owner extent remains +1.
+The reduced C2 hardware trace proves two extra register requests
+(86->88), no added emission events (205 each), and identical traced
+versus ordinary COFF code and relocations for each source. This is a
+source hypothesis grounded in the real first-tick sound/continuation
+paths, not an Exact claim. All 1,374 relocation destinations and
+1,568 direct branch destinations pass the existing structural audit.

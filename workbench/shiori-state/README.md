@@ -234,3 +234,28 @@ whole owner is therefore **not Exact** and remains outside `matches.csv` and
 `implemented.csv`. Keep the natural candidate separate from the pinned exact
 baseline; continue with ordinary C++ source changes, never assembly or padding.
 Evidence: `docs/evidence/shiori-slot06-natural-cases303-319-progress.json`.
+
+### Case 303 sound-frame continuation (2026-12-02)
+
+The natural source distinguishes the first tick of animation frame 3
+from its subsequent ticks, which continue without repeating the sound.
+The explicit continuation arm restores the original scratch-register
+sequence beginning at 0041FC1E; state 303 now has no instruction-encoding
+differences once the correctly mapped shared-return displacement is
+accounted for. Its following state 304 also has 52 fewer diagnostic
+encoding differences. The whole owner still has a one-byte extent gap
+(63,133 vs 63,132), and the existing 17-case audit reports 993 rather than
+1,082 differing instruction bytes. All 16,876 instruction shapes,
+1,568 branch destinations, 1,374 relocation bindings and the selector
+remain verified.
+
+In a reduced natural case-303 compile, the local C2 hardware-breakpoint
+debugger observed 86 register requests / 84 cursor updates without the
+explicit continuation and 88 / 86 with it; both emit 205 backend nodes.
+The two additional requests are backend opcodes 0xC3 and 0x1 in the
+condition path, advancing the scratch cursor without additional emitted
+instructions. Both traced builds reproduce their ordinary COFF code and
+relocation records. This is the same allocation phenomenon documented
+in TH075's Meiling action 997/998 trace, not an injected byte sequence.
+The full natural owner is not Exact. Other cooldown/decrement controls
+in state 304 have not yet reproduced its first remaining join.

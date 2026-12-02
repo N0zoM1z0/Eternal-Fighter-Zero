@@ -12,9 +12,9 @@
   },
   "candidate": {
     "source": "workbench/shiori-state/ShioriState-natural-cases303-319.cpp",
-    "source_sha256": "06592161de9fba972fa9217c447602b55237e82511552d60cbac3091ed60de19",
+    "source_sha256": "6090dc07aab224b8ca4dadfed95aa89cc9033b4db5ad0a8e7267455440682382",
     "object": "build/shiori-state/ShioriState-natural-cases303-319.obj",
-    "object_sha256": "0ffa16bf618b79022ca1d63819d509264167f55e8f1ca8ee46c11d8b60f47133",
+    "object_sha256": "8127931c7ad19f4a9f57616bdecbec93e2eca67db1fed3a39175c0af9313e83c",
     "owner_bytes": 63133,
     "code_bytes": 62274,
     "compiler_flags": [
@@ -1183,7 +1183,7 @@
     "case_instruction_shapes_equal": 17,
     "case_bodies_byte_exact": 1,
     "case_instruction_length_mismatches": 3,
-    "case_instruction_byte_differences_after_relocation_binding": 1082,
+    "case_instruction_byte_differences_after_relocation_binding": 993,
     "case_extent_mismatch_bytes": 1,
     "candidate_code_size_delta": 1,
     "candidate_owner_size_delta": 1
@@ -1201,14 +1201,14 @@
       "candidate_instruction_count": 160,
       "instruction_shape_equal_after_gpr_and_relocation_normalization": true,
       "instruction_length_mismatches": 0,
-      "instruction_byte_differences_after_relocation_binding": 38,
+      "instruction_byte_differences_after_relocation_binding": 1,
       "first_instruction_mismatch": {
-        "instruction_in_case": 112,
-        "native_va": "0x41fc1e",
-        "native_length": 3,
-        "candidate_length": 3,
-        "native_hex": "8b45ac",
-        "candidate_hex": "8b4dac"
+        "instruction_in_case": 159,
+        "native_va": "0x41fcc9",
+        "native_length": 5,
+        "candidate_length": 5,
+        "native_hex": "e93d2d0000",
+        "candidate_hex": "e93e2d0000"
       },
       "coff_relocations": 9,
       "relocation_targets_verified": 9,
@@ -1309,14 +1309,14 @@
       "candidate_instruction_count": 203,
       "instruction_shape_equal_after_gpr_and_relocation_normalization": true,
       "instruction_length_mismatches": 0,
-      "instruction_byte_differences_after_relocation_binding": 105,
+      "instruction_byte_differences_after_relocation_binding": 53,
       "first_instruction_mismatch": {
-        "instruction_in_case": 0,
-        "native_va": "0x41fcce",
+        "instruction_in_case": 138,
+        "native_va": "0x41fefc",
         "native_length": 3,
         "candidate_length": 3,
-        "native_hex": "8b4dac",
-        "candidate_hex": "8b45ac"
+        "native_hex": "8b45ac",
+        "candidate_hex": "8b4dac"
       },
       "coff_relocations": 9,
       "relocation_targets_verified": 9,
