@@ -97,6 +97,18 @@ nonvirtual MarkEffectCollision declaration without changing object size;
 it has not been integrated into the shared view. The new state candidate
 uses it too. Do not replace accepted shared headers with provisional copies.
 
+## Current candidate: EX Nanase Slot06
+
+The complete natural source is in `workbench/exnanase-state`; see its README.
+Original 006BE9C0 has 70,117 complete bytes including both tables. The current
+candidate is 70,073 bytes with the original 0x41C frame, EBP-54 receiver,
+saved EBX/ESI, 1,546 relocations and 146 floating conversions. The original
+positive counter-first timing expression restores actual SHL/SUB and EBX use.
+Strict comparison rejects the extent mismatch; no Source/Exact credit exists.
+Full native CFG and thirteen bounded typed partitions are retained privately.
+Shared headers are unchanged. Repair remaining per-state control/expression
+differences before original-bound relocation replay.
+
 ## Parked candidate: Nagamori Slot06
 
 Checkpoint `bb96e24` preserves
@@ -128,6 +140,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 | Owner | Current location / limitation |
 | --- | --- |
+| EX Nanase Slot06, 006BE9C0 | `workbench/exnanase-state`; complete natural candidate, currently -44 bytes; see above. |
 | Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, last build 63,133 vs 63,132 bytes; state-304 register joins remain open. |
 | Kanna Slot06, 00667570 | `workbench/character19-slot06`; canonical unaccepted unit `character-19-slot06`; concrete-register gap around selector 0x68. |
 | Kano Slot06, 006429C0 | `workbench/kano-state`; unfinished natural source, including the state-250 allocation frontier. |
@@ -138,7 +151,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 Other substantial owners have reviewed boundaries but no accepted source,
 including Nanase normal/alternate state, Minagi state,
-Kaori state, EX Nanase state, Ayu state, Akane state
+Kaori state, Ayu state, Akane state
 and Akiko state. Derive the complete current list by joining authored origins
 and inventory against `config/matches.csv`; do not infer completion from a
 sibling owner or a complete workbench draft. Seven surface-transfer renderers

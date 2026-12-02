@@ -10935,3 +10935,23 @@ state 178 reloads/stores velocityX after its decrement. Both are original
 operations. Instruction-shape diagnostics concealed 18 direct exits to local
 joins instead of the original epilogue; complete relocated comparison caught
 them. Per-state shape/size agreement cannot establish Exact acceptance.
+
+### EX Nanase complete state-update candidate
+
+Character12::Slot06 at 006BE9C0 has a complete natural C++ candidate in
+workbench/exnanase-state. Reviewed 69,257 code bytes through RET 006CF848,
+135 address entries at 006CF849 and 320 selectors at 006CFA65 end at 006CFBA5.
+Vtable operand 00788DFC identifies slot 6. Full native decoding and thirteen
+reachable-CFG partitions cover 18,947 instructions, 1,691 direct local branches,
+134 explicit cases and the real default at 006BEA6E. All table addresses are
+distinct native instruction starts. Original frame 0x41C, EBP-54 receiver and
+saved EBX/ESI are restored. Shared headers are unchanged.
+
+The current complete build is 70,073 versus 70,117 original bytes, with 1,546
+relocations and 146 conversions. Strict extent rejection remains open; no
+Source/Exact credit. Counter-first duration - (field3454 == 1) * 2 comparisons
+recover the native SHL/SUB and EBX usage; equivalent negative multiplication
+changed register allocation and instruction encoding. TH075 Meiling Advance
+and TH105 FighterMovementActionState were read-only structural references;
+their coordinates, frame fields and reset APIs cannot establish EFZ codegen.
+Continue from the current source and private .analysis/exnanase-state context.
