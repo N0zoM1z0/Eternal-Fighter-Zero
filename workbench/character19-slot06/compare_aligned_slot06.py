@@ -12,7 +12,7 @@ import json
 import re
 import struct
 
-from case_codegen_support import ROOT, OBJECT, candidate_case_ranges, native_case_range
+from case_codegen_support import ROOT, OBJECT, candidate_case_ranges, native_case_range, verified_candidate
 from coff import coff_object, object_function
 from common import load_toml, number, sha256, target_bytes, verify_target
 from oracle import replay_relocations
@@ -41,6 +41,7 @@ def literal_bytes(data, sections, symbols, name):
 
 
 def compare():
+    verified_candidate()
     base, size = 0x667570, 59145
     pe = verify_target()
     original = target_bytes(pe, base, size)

@@ -11318,3 +11318,30 @@ and full code/data reports are under `.analysis/crt-origin-review/fp-status`,
 using `.analysis/review_fp_status_defs.py` and
 `.analysis/review_fp_status_owner.py`; generated disassembly and object inputs
 remain outside Git. No compiler cohort was replayed for this origin review.
+
+### Kanna diagnostic input correction
+
+The case-inspection tools still referenced `build/character19-slot06` and
+separate partial-build snapshots after the canonical recipe moved to
+`build/match-units/character-19-slot06`. They now derive the object from that
+recipe and reuse the existing oracle compiler-receipt validation before reading
+it. Source/fragment/header changes must have matching compilation evidence;
+there is no fallback to an older object. The obsolete snapshot generator and
+partial-build JSONs were removed, with their two remaining readers moved to
+the canonical receipt.
+
+The real complete diagnostic still checks all 59,145 bytes, 118 case intervals
+and 1,205 original-bound relocations and reports the same 40 differences in
+selector 0x68. Stale-dependency and missing-object cases are rejected. The two
+changed selector/knockback inspectors pass on the actual canonical artifact.
+These diagnostics remain without Exact acceptance authority; source is unchanged.
+
+The full current Kanna hardware trace also completes within the bounded local
+launcher: 6,949 allocation requests, 6,918 cursor writes and 16,277 emission
+events. Traced code and relocations equal the ordinary canonical object.
+Request 6096 (zero-based) is the normal ECX receiver allocation at offset C53B,
+following landing-state receiver request 6095. No un-emitted request separates
+them; the sole un-emitted request is late at offsets DCEB..DD17. This replaces
+the earlier incomplete whole-function trace context. The source and 40-byte
+frontier are unchanged. Full trace paths and the next discriminator are in
+the current workbench README.

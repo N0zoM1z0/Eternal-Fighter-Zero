@@ -1,7 +1,5 @@
 """Validate Kanna's native airborne knockdown selectors 0x40-0x42."""
 import csv
-import hashlib
-import json
 import re
 import struct
 import subprocess
@@ -154,15 +152,8 @@ assert "Slot06UpdateAirborneKnockdown(" not in source
 # Re-check the two repaired native intervals in the freshly built VC7.1 object.
 # The source-level check above is not enough: these two bodies were previously
 # 12 bytes short because one stateIndex local reused the conversion result.
-object_path = ROOT / "build/character19-slot06/Character19Slot06.obj"
-receipt_path = ROOT / "workbench/character19-slot06/knockback-followup-build.json"
-receipt = json.loads(receipt_path.read_text())["candidate"]
-source_hash = hashlib.sha256(
-    (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_bytes()
-).hexdigest()
-object_hash = hashlib.sha256(object_path.read_bytes()).hexdigest()
-assert receipt["source_sha256"] == source_hash
-assert receipt["object_sha256"] == object_hash
+from case_codegen_support import verified_candidate
+object_path = verified_candidate()
 
 from case_codegen_support import candidate_case_ranges
 case_ranges = candidate_case_ranges()

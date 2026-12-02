@@ -6,12 +6,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OBJECT = ROOT / "build/character19-slot06/Character19Slot06.obj"
 NATIVE = ROOT / "resources/EFZ.exe"
 JUMP_TABLE_BYTES = 118 * 4
 SELECTOR_BYTES = 310
 sys.path.insert(0, str(ROOT / "scripts"))
 from coff import object_function
+from common import load_units
+from oracle import verify_receipt
+
+UNIT_NAME = "character-19-slot06"
+_UNIT = load_units()[UNIT_NAME]
+OBJECT = ROOT / _UNIT["object"]
+
+
+def verified_candidate():
+    """Use the canonical recipe's object only while its compiler inputs agree."""
+    verify_receipt(UNIT_NAME, _UNIT, OBJECT)
+    return OBJECT
 
 
 def _output(args):
@@ -28,7 +39,7 @@ def native_case_range(case_index):
 
 
 def candidate_switch_tables():
-    code, relocations = object_function(OBJECT, "?Slot06@Character19@@UAEXXZ")
+    code, relocations = object_function(verified_candidate(), _UNIT["symbol"])
     table_base = len(code) - JUMP_TABLE_BYTES - SELECTOR_BYTES
     selector_base = table_base + JUMP_TABLE_BYTES
     rows = list(csv.DictReader((ROOT / "workbench/character19-slot06/case-map.csv").open()))

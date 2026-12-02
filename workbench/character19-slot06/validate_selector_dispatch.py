@@ -1,7 +1,5 @@
 """Validate Kanna Slot06's 310-byte selector and 118-entry target tables."""
 import csv
-import hashlib
-import json
 import re
 import struct
 import subprocess
@@ -78,21 +76,16 @@ assert [resolve_state(state) for state in (0, 1, 10, 11, 310, 311, 0xFFFF)] == [
 fallback_count = len([value for value in selector if value == 0x75])
 assert fallback_count == 193
 
-# The selector/case checks above are semantic. Also pin the current VC7.1 /Od
-# codegen evidence so local-lifetime regressions cannot silently regrow the
-# boss-function frame or collapse the integer conversion-result slots.
-object_path = ROOT / "build/character19-slot06/Character19Slot06.obj"
-source_path = ROOT / "workbench/character19-slot06/Character19Slot06.cpp"
-receipt = json.loads((ROOT / "workbench/character19-slot06/slot06-build.json").read_text())
-candidate = receipt["partial_candidate"]
-assert hashlib.sha256(source_path.read_bytes()).hexdigest() == candidate["source_sha256"]
-assert hashlib.sha256(object_path.read_bytes()).hexdigest() == candidate["object_sha256"]
+# Verify the canonical compiler inputs before inspecting frame and temporary
+# allocation; the semantic selector checks do not establish current codegen.
+from case_codegen_support import verified_candidate
+object_path = verified_candidate()
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from coff import object_function
 code, relocations = object_function(object_path, "?Slot06@Character19@@UAEXXZ")
-assert len(code) == candidate["symbol_size"] == 59145
-assert len(relocations) == candidate["relocation_count"] == 1205
+assert len(code) == 59145
+assert len(relocations) == 1205
 assert code[:5] == bytes.fromhex("558bec81ec")
 frame_size = int.from_bytes(code[5:9], "little")
 assert frame_size == 0x244, hex(frame_size)

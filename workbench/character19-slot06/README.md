@@ -59,3 +59,30 @@ Next: use a specific compiler value-lifetime or availability prediction near
 `case_codegen_support.py` and the existing scoped diagnostics provide local
 inspection; their abstract forms and semantic checks do not replace strict
 complete-function comparison.
+
+## Diagnostic inputs
+
+Case inspection and the aligned-byte diagnostic now use the object selected
+by the canonical `character-19-slot06` recipe. The existing oracle compiler
+receipt checks source, fragment/header dependencies, profile and object identity
+before disassembly. Missing objects and stale dependencies are errors; an old
+workbench object is not a fallback. The separate partial-build JSON snapshots
+and their generator were removed. Build through the selected unit command
+above before inspecting changed source.
+
+## Full current compiler trace
+
+The bounded full trace now completes: 6,949 register requests, 6,918 cursor
+writes and 16,277 backend emission events. Its complete function code and
+relocation inventory equal ordinary canonical compilation. At owner offset
+0xC53B (original 00673AAB), request 6096 (zero-based) chooses ECX from the normal
+cursor, following the landing-state receiver request 6095. No un-emitted
+request separates them. The only request with no emission is 6758, late in
+the owner between offsets 0xDCEB and 0xDD17. These candidate records do not
+establish the unavailable original compiler input.
+
+Retain `.analysis/slot06-probes/c2-remote/kanna-full.local.trace`, its launcher
+and the matching `build/character19-slot06/probes/c2-local-kanna-full.obj`.
+`.analysis/kanna-join/analyze-trace.py` inspects the full allocation window.
+Use explicit source and canonical ordinary-object arguments with the existing
+launcher, which now enforces one CPU, nice 10 and a 120-second bound.
