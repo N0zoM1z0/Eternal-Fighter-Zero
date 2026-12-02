@@ -650,8 +650,8 @@ address,origin,status,evidence
 0x00777FC0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
 0x0077802D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
 0x0077805E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
-0x00778080,unknown,unreviewed,
-0x00778090,unknown,unreviewed,
+0x00778080,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-strcpy-and-strcat-shared-copy-owner
+0x00778090,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-strcpy-and-strcat-shared-copy-owner
 0x00778180,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007781AB,unknown,unreviewed,
 0x007781DC,unknown,unreviewed,

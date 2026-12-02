@@ -10748,3 +10748,38 @@ changed. The completed Ikumi workbench sources and temporary isolated view
 were removed. The separately accepted Nagamori helper view remains required.
 Ikumi Slot04 at 006A6330 and Slot01 at 006A93F0 are substantial open owners
 with existing fields; unrelated large state codegen gaps remain open.
+
+### CRT strcpy and strcat shared copy owner
+
+The pinned VC7.1 libcmt.lib member strcat.obj independently establishes both
+standard-library origins and complete boundaries below. Its entire 248-byte,
+relocation-free .text contribution equals canonical EFZ.exe at 00778080,
+including the internal alignment interval. Both symbol extents come from
+COFF function-definition auxiliary records, rather than the first RET or
+Ghidra's provisional FUN names. These are origin/boundary findings only;
+no authored source or Exact credit was added.
+
+| Symbol | Entry | Exclusive end | Owned bytes | Instructions | Direct branches |
+| --- | --- | --- | ---: | ---: | ---: |
+| _strcpy | 00778080 | 00778087 | 7 | 3 | 1 |
+| _strcat | 00778090 | 00778178 | 232 | 85 | 22 |
+
+_strcpy saves EDI, loads the original destination and jumps from 00778085
+to the named copy_start label at 007780F5 inside the complete _strcat owner.
+This external tail is explicitly reviewed with its owning function; the
+seven-byte entry is not a self-contained copying loop. Both entry contracts
+reach the same source load at [ESP+0xC], preserve the saved EDI and return
+the original destination from [ESP+8]. _strcat first scans its destination
+with aligned/unaligned paths, then enters the same shared copy loop.
+
+All aligned scanning, source-alignment, word-copy and zero-byte tail paths
+were decoded. Every one of _strcat's 22 direct branches targets a reviewed
+instruction start. Its RET blocks at 00778159, 00778166, 0077816F and
+00778177 all belong to the complete owner, including the three tails after
+the first return. Neither definition has calls, indirect dispatch, linked
+operands or relocations. Full-section equality also checks every named local
+COFF label and the nine alignment bytes at 00778087..0077808F; those bytes
+are excluded from both owned extents. Eight following CC bytes at
+00778178..0077817F separate the complete owner from the already reviewed
+__strnset at 00778180. The old inventory names were corrected in place;
+no private inventory import or candidate-count expansion was needed.

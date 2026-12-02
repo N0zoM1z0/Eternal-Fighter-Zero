@@ -3074,3 +3074,15 @@ Keep the unrelated accepted Nagamori helper view. Ikumi Slot04 at 006A6330
 and Slot01 at 006A93F0 are useful next substantial owners with existing fields.
 Continue directly on main with selected comparisons; parked register gaps
 and computed CRT descriptor review remain separately open.
+
+### CRT strcpy / strcat provenance and shared-tail boundary reviewed
+
+The complete pinned libcmt.lib/strcat.obj .text contribution matches all
+248 original bytes at 00778080. Reviewed _strcpy's seven-byte entry and
+_strcat's complete 232-byte owner, including all four return tails and the
+shared copy_start at 007780F5 reached by _strcpy's external jump. COFF
+function-definition extents, all 88 instructions and 23 branches establish
+the boundaries; nine internal alignment bytes and eight following CC bytes
+are excluded from owned code. Both origins are now standard-library,
+without source/Exact credit, compiler replay or old certificate hash edits.
+Other mutable-global and computed CRT descriptor gaps remain open.
