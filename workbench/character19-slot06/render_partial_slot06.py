@@ -844,6 +844,42 @@ def qualify_this_members(text):
     return this_member_pattern.sub(lambda match: "this->" + match.group(1), text)
 
 main_source = qualify_this_members("\n".join(lines) + "\n")
+# Let VC7.1 lower the original sparse state switch. The internal selector
+# indices above only identify the recovered case fragments; the C++ uses
+# real state IDs in the original executable's case-body order.
+main_source = re.sub(
+    r"static const unsigned char Character19Slot06SelectorCases\[0x136\] = \{.*?\};\n\n",
+    "", main_source, flags=re.S,
+)
+prefix, tail = main_source.split("    stateIndex = (int)this->field0008;", 1)
+arms = re.split(r"(?m)^    case (\d+):\n", tail)
+cases = {int(arms[i]): arms[i + 1] for i in range(1, len(arms), 2)}
+assert set(cases) == implemented
+fallback = cases[0x75].split("slot06FallbackState75:\n", 1)[1].rsplit("    }\n}", 1)[0]
+prefix = prefix.replace(
+    "    if (this->hitstopFrames > 0) {\n        return;\n    }\n"
+    "    if ((*this->opponentSlot)->hitstunFrames > 0) {\n        return;\n    }",
+    "    if (this->hitstopFrames > 0 || (*this->opponentSlot)->hitstunFrames > 0) {\n"
+    "        return;\n    }",
+)
+prefix = prefix.replace(
+    "// State IDs are grouped using the native 310-byte selector table.",
+    "// VC7.1 generates the native 310-byte selector table from the state switch.",
+).replace(
+    "// stateIndex is dead after selector dispatch and reused by later cases.",
+    "// Integer scratch reused by movement cases.",
+)
+body = []
+for row in sorted(rows, key=lambda row: int(row["native_entry"], 16)):
+    selector_case = int(row["case_index"], 16)
+    if selector_case == 0x75:
+        body.append("    default:\n" + fallback + "        break;\n\n")
+    else:
+        body.append("".join(f"    case {state}:\n"
+                            for state in states_by_case[selector_case])
+                    + cases[selector_case])
+main_source = prefix + "    switch (this->field0008) {\n" + "".join(body) + "    }\n}\n"
+
 signature = "void Character19::Slot06()\n{"
 assert main_source.count(signature) == 1
 # Keep the hand-reconstructed, compiler-verified sources authoritative.

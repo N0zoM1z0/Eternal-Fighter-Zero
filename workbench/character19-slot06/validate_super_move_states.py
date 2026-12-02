@@ -343,8 +343,8 @@ reset = (ROOT / "src/SecondaryState.cpp").read_text()
 assert "void Secondary::ResetFrame()" in reset
 
 renderer = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()
-for selector_case in (0x70, 0x71, 0x72, 0x73, 0x74):
-    assert f"case {selector_case}:" in renderer
+for selector_case, state in ((0x70, 300), (0x71, 303), (0x72, 306), (0x73, 309), (0x74, 310)):
+    assert f"case {state}:" in renderer
     assert f'#include "Character19Slot06Case{selector_case:02X}.inc"' in renderer
 
 # The native RandomRange helper consumes the same CRT/replay word and scales by 32768.

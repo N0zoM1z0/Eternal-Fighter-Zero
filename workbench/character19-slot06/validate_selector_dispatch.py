@@ -41,27 +41,14 @@ assert tuple(case_targets) == native_targets
 
 source = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()
 source = source.replace("self->", "").replace("this->", "")
-match = re.search(
-    r"static const unsigned char Character19Slot06SelectorCases\[0x136\] = \{(.*?)\};",
-    source,
-    re.S,
-)
-assert match is not None
-compiled_literals = [int(value, 16) for value in re.findall(r"0x([0-9a-fA-F]{2})", match.group(1))]
-assert compiled_literals == selector
-assert "switch (Character19Slot06SelectorCases[stateIndex])" in source
-assert "stateIndex = (int)field0008;" in source
-assert "--stateIndex;" in source
-assert "if ((unsigned int)stateIndex <= 0x135) {" in source
-assert "goto slot06FallbackState75;" in source
-assert "case 117:\n        goto slot06FallbackState75;" in source
-assert "slot06FallbackState75:" in source
-assert "switch (field0008)" not in source
-switch_body = source.split(
-    "switch (Character19Slot06SelectorCases[stateIndex]) {", 1
-)[1].split("slot06FallbackState75:", 1)[0]
-assert "default:" not in switch_body
-fallback_body = source.split("slot06FallbackState75:", 1)[1]
+assert "Character19Slot06SelectorCases" not in source
+assert "switch (field0008)" in source
+assert "if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0)" in source
+assert "slot06FallbackState75" not in source
+switch_body = source.split("switch (field0008) {", 1)[1]
+assert switch_body.strip().startswith("default:")
+assert switch_body.count("default:") == 1
+fallback_body = switch_body.split("default:", 1)[1].split("case 1:", 1)[0]
 for expression in (
     "dashMomentumFlag = 0;",
     "velocityX = 0.0;",
@@ -71,11 +58,14 @@ for expression in (
     "field000a = 0;",
 ):
     assert expression in fallback_body, expression
-
 labels = [int(value) for value in re.findall(r"^    case (\d+):$", source, re.M)]
-assert sorted(set(labels)) == list(range(118))
-assert len(labels) == 118
-assert "case 300:" not in source and "case 310:" not in source
+assert labels == [state for state in range(1, 311) if selector[state - 1] != 0x75]
+assert len(labels) == 117
+
+from case_codegen_support import candidate_switch_tables
+table_base, candidate_targets, candidate_selector = candidate_switch_tables()
+assert candidate_selector == native_selector
+assert candidate_targets[0x75] == 0xAC
 
 def resolve_state(state_id):
     if state_id == 0 or state_id > 0x136:
@@ -101,7 +91,7 @@ assert hashlib.sha256(object_path.read_bytes()).hexdigest() == candidate["object
 sys.path.insert(0, str(ROOT / "scripts"))
 from coff import object_function
 code, relocations = object_function(object_path, "?Slot06@Character19@@UAEXXZ")
-assert len(code) == candidate["symbol_size"] == 58926
+assert len(code) == candidate["symbol_size"] == 59213
 assert len(relocations) == candidate["relocation_count"] == 1207
 assert code[:5] == bytes.fromhex("558bec81ec")
 frame_size = int.from_bytes(code[5:9], "little")
@@ -136,8 +126,12 @@ print({
     "selector_table_bytes": len(selector),
     "selector_table_matches_native": True,
     "case_target_entries": len(native_targets),
-    "case_targets_match_native": True,
-    "switch_cases": len(set(labels)),
+    "native_case_map_matches_target": True,
+    "candidate_selector_matches_native": True,
+    "candidate_case_order_matches_native": True,
+    "candidate_code_bytes": table_base,
+    "first_case_offset": candidate_targets[0x75],
+    "switch_cases": len(set(labels)) + 1,
     "fallback_state_ids": fallback_count,
     "codegen_frame_bytes": frame_size,
     "codegen_symbol_bytes": len(code),

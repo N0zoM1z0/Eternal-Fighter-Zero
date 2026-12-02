@@ -149,8 +149,8 @@ dispatcher = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_
 assert_selector_case(dispatcher, 167)
 assert '#include "Character19Slot06Case47.inc"' in dispatcher
 assert "Slot06UpdateDefeatImpactEffect(" not in dispatcher
-assert dispatcher.index(f"case {selector_case_for_state(167)}:") < dispatcher.index(
-    f"case {selector_case_for_state(168)}:"
+assert dispatcher.index("case 167:") < dispatcher.index(
+    "case 168:"
 )
 print({
     "selector": "0x47",

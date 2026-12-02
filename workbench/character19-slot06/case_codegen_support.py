@@ -2,12 +2,16 @@
 import csv
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OBJECT = ROOT / "build/character19-slot06/Character19Slot06.obj"
 NATIVE = ROOT / "resources/EFZ.exe"
 JUMP_TABLE_BYTES = 118 * 4
+SELECTOR_BYTES = 310
+sys.path.insert(0, str(ROOT / "scripts"))
+from coff import object_function
 
 
 def _output(args):
@@ -23,29 +27,42 @@ def native_case_range(case_index):
     return int(row["native_entry"], 16), int(row["native_end_exclusive"], 16)
 
 
-def candidate_case_ranges():
-    sections = _output(["objdump", "-h", str(OBJECT)])
-    match = re.search(r"^\s*\d+\s+\.text\s+([0-9a-fA-F]+)", sections, re.M)
-    assert match is not None, "Slot06 COFF .text section not found"
-    text_size = int(match.group(1), 16)
-    table_base = text_size - JUMP_TABLE_BYTES
-
-    symbols = {}
-    for line in _output(["objdump", "-t", str(OBJECT)]).splitlines():
-        match = re.search(r"0x([0-9a-fA-F]+)\s+(\$L\d+)$", line)
-        if match:
-            symbols[match.group(2)] = int(match.group(1), 16)
-
+def candidate_switch_tables():
+    code, relocations = object_function(OBJECT, "?Slot06@Character19@@UAEXXZ")
+    table_base = len(code) - JUMP_TABLE_BYTES - SELECTOR_BYTES
+    selector_base = table_base + JUMP_TABLE_BYTES
+    rows = list(csv.DictReader((ROOT / "workbench/character19-slot06/case-map.csv").open()))
+    selector = [None] * SELECTOR_BYTES
+    for row in rows:
+        case = int(row["case_index"], 16)
+        for state in row["state_ids"].split(";"):
+            if state:
+                selector[int(state) - 1] = case
+    assert bytes(code[selector_base:]) == bytes(selector), "compiler selector map differs"
     entries = {}
-    for line in _output(["objdump", "-r", str(OBJECT)]).splitlines():
-        match = re.match(r"\s*([0-9a-fA-F]+)\s+dir32\s+(\$L\d+)", line, re.I)
-        if match:
-            offset = int(match.group(1), 16)
-            if table_base <= offset < text_size:
-                case_index = (offset - table_base) // 4
-                entries[case_index] = symbols[match.group(2)]
+    for relocation in relocations:
+        offset = relocation["offset"]
+        if table_base <= offset < selector_base:
+            assert (offset - table_base) % 4 == 0
+            assert relocation["type"] == "DIR32"
+            entries[(offset - table_base) // 4] = relocation["local_target_offset"]
+    assert set(entries) == set(range(118)), len(entries)
+    assert len(set(entries.values())) == 118
+    assert all(0 <= address < table_base for address in entries.values())
+    ordered = sorted(entries, key=entries.get)
+    native_order = [int(row["case_index"], 16)
+                    for row in sorted(rows, key=lambda row: int(row["native_entry"], 16))]
+    assert ordered == native_order, "compiler case-body order differs"
+    # Prologue references the selector and jump table directly, not a
+    # separately defined data object or a second switch.
+    prologue_refs = {r["offset"]: r["local_target_offset"] for r in relocations
+                     if r["offset"] < entries[0x75] and "local_target_offset" in r}
+    assert prologue_refs == {0xA1: selector_base, 0xA8: table_base}
+    return table_base, entries, bytes(code[selector_base:])
 
-    assert len(entries) == 118, len(entries)
+
+def candidate_case_ranges():
+    table_base, entries, _ = candidate_switch_tables()
     ordered = sorted((address, case) for case, address in entries.items())
     return {
         case: (address, ordered[i + 1][0] if i + 1 < len(ordered) else table_base)

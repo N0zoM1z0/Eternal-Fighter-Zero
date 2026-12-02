@@ -83,7 +83,7 @@ dispatcher = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_
 assert_selector_case(dispatcher, 81)
 assert '#include "Character19Slot06Case2F.inc"' in dispatcher
 assert "Slot06UpdateAirKnockback(" not in dispatcher
-assert dispatcher.index("ResetLocalEffectSpawn(&spawn);") < dispatcher.index("switch (Character19Slot06SelectorCases[stateIndex])")
+assert dispatcher.index("ResetLocalEffectSpawn(&spawn);") < dispatcher.index("switch (field0008)")
 
 # Independently recovered characters share the same state-81 semantics.
 analog = (ROOT / "src/Character23State.cpp").read_text()

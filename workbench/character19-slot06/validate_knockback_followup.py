@@ -164,38 +164,9 @@ object_hash = hashlib.sha256(object_path.read_bytes()).hexdigest()
 assert receipt["source_sha256"] == source_hash
 assert receipt["object_sha256"] == object_hash
 
-sections = subprocess.run(
-    ["objdump", "-h", str(object_path)],
-    check=True, capture_output=True, text=True,
-).stdout
-text_match = re.search(r"^\s*\d+\s+\.text\s+([0-9a-fA-F]+)", sections, re.M)
-assert text_match is not None
-text_size = int(text_match.group(1), 16)
-local_relocations = subprocess.run(
-    ["objdump", "-r", str(object_path)],
-    check=True, capture_output=True, text=True,
-).stdout
-switch_entries = {}
-for line in local_relocations.splitlines():
-    match = re.match(r"\s*([0-9a-fA-F]+)\s+dir32\s+(\$L\d+)", line, re.I)
-    if match:
-        switch_entries[int(match.group(1), 16)] = match.group(2)
-switch_table_base = text_size - (118 * 4)
-assert sum(switch_table_base <= offset < text_size for offset in switch_entries) == 118
-symbols = subprocess.run(
-    ["objdump", "-t", str(object_path)],
-    check=True, capture_output=True, text=True,
-).stdout
-local_symbols = {}
-for line in symbols.splitlines():
-    match = re.search(r"0x([0-9a-fA-F]+)\s+(\$L\d+)$", line)
-    if match:
-        local_symbols[match.group(2)] = int(match.group(1), 16)
-
-candidate_intervals = []
-for case in (0x41, 0x42, 0x43):
-    target = switch_entries[switch_table_base + case * 4]
-    candidate_intervals.append(local_symbols[target])
+from case_codegen_support import candidate_case_ranges
+case_ranges = candidate_case_ranges()
+candidate_intervals = [case_ranges[case][0] for case in (0x41, 0x42, 0x43)]
 assert candidate_intervals[1] - candidate_intervals[0] == 342
 assert candidate_intervals[2] - candidate_intervals[1] == 342
 

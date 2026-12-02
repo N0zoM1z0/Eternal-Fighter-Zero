@@ -18,8 +18,8 @@ def selector_case_for_state(state_id):
 
 def assert_selector_case(dispatcher_source, state_id):
     selector = selector_case_for_state(state_id)
-    marker = f"    case {selector}:"
+    marker = "    default:" if selector == 0x75 else f"    case {state_id}:"
     assert marker in dispatcher_source, (
-        f"state {state_id} must route through selector case {selector:#x}"
+        f"state {state_id} must route through native selector case {selector:#x}"
     )
     return True

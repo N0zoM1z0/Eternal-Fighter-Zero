@@ -157,7 +157,7 @@ for address, expected_value in (
     assert actual == expected_value, (hex(address), actual, expected_value)
 
 dispatcher = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()
-case_6a = dispatcher.split("case 106:", 1)[1].split("case 107:", 1)[0]
+case_6a = dispatcher.split("case 259:", 1)[1].split("case 263:", 1)[0]
 for expression in (
     "++field000c;",
     "if (field000c >= timing.frameDuration)",
@@ -267,7 +267,7 @@ for state, name in (
     assert_selector_case(dispatcher, state)
     assert f'#include "{name}"' in dispatcher
 assert_selector_case(dispatcher, 259)
-assert "case 106:" in dispatcher
+assert "case 259:" in dispatcher
 
 print({
     "variants": 6,

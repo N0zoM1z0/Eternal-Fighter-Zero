@@ -8732,3 +8732,7 @@ canonical source directly. Removing the redundant declaration renumbered
 119 compiler-local labels without changing any target offsets. A before/after
 COFF comparison confirmed identical raw code and all non-leaf relocation
 bindings. The dispatcher is still not Exact.
+
+### Kanna Slot06 checkpoint: two more native-shaped handlers (2026-12-02)
+
+The current Slot06 boss candidate is 58,926 bytes with a 0x22c VC7.1 /Od frame and 1,207 relocations. The 310-byte selector table plus the 472-byte jump table leave a 91-byte total code surplus against the native owner; the 102 __ftol2 calls and 98 distinct conversion-result slots remain preserved. Selector 0x65/state 250 now matches 465/465 bytes and 127/127 normalized instruction/operand shapes after restoring two separate frame-4 effect gates and the native owner/facing store order. Selector 0x73/state 309 matches 2,400/2,400 bytes and 643/643 normalized instruction/operand shapes after restoring per-emission spawn initialization and native field-store order. Selectors 0x5d and 0x6a also retain their 594/594 and 120/120-byte matches. These are case-level normalized codegen matches, not a claim that the whole Slot06 boss is byte-exact.
