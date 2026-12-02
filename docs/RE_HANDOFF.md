@@ -297,6 +297,13 @@ complete callees/data before accepting an owner. In particular:
   exception-filter and SEH source closure remain open.
 - XAMtoTagTab's sixteen bytes match, but trandisp1/2 still need their input
   descriptors and computed destination sets reviewed.
+- ___multtenpow12 at 007852D2 now has complete CRT origin/boundary review:
+  all 134 bytes and five operands exact in MT/ST. The full independent
+  constpow.obj initializer at 0078FE30..007900EC compares across 700 bytes,
+  including two 29x12-byte arrays and their four inter-array bytes. CodeView
+  independently supplies the array/element extents. Writable flags remain
+  explicit; this adds no authored source/Exact credit. Reproducer and private
+  report are `.analysis/review_crt_powers.py` and `.analysis/crt-origin-review/powers`.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.

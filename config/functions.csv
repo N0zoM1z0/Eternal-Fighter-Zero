@@ -932,7 +932,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00784E94,67,0x00784ED6,67,___ansicp,false,0x00784E94:0x00784ED6,unreviewed
 0x00784ED7,457,0x0078509F,434,___convertcp,false,0x00784ED7:0x00784FA8|0x00784FC0:0x0078509F,unreviewed
 0x007850A0,562,0x007852D1,562,___ld12mul,false,0x007850A0:0x007852D1,reviewed
-0x007852D2,134,0x00785357,134,___multtenpow12,false,0x007852D2:0x00785357,unreviewed
+0x007852D2,134,0x00785357,134,___multtenpow12,false,0x007852D2:0x00785357,reviewed
 0x00785358,76,0x007853A3,76,FUN_00785358,false,0x00785358:0x007853A3,unreviewed
 0x007854B1,129,0x00785531,129,__getenv_lk,false,0x007854B1:0x00785531,unreviewed
 0x00785571,304,0x007856A0,281,___crtGetLocaleInfoW,false,0x00785571:0x00785628|0x00785640:0x007856A0,unreviewed

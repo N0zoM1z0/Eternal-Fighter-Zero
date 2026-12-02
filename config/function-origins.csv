@@ -932,7 +932,7 @@ address,origin,status,evidence
 0x00784E94,unknown,unreviewed,
 0x00784ED7,unknown,unreviewed,
 0x007850A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
-0x007852D2,unknown,unreviewed,
+0x007852D2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-multtenpow12-and-complete-power-constant-storage
 0x00785358,unknown,unreviewed,
 0x007854B1,unknown,unreviewed,
 0x00785571,unknown,unreviewed,

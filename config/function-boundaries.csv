@@ -728,3 +728,4 @@ address,end,size,status,evidence
 0x0077A5CE,0x0077A5EE,32,reviewed,docs/KNOWLEDGE_BASE.md#crt-operation-name-owner-and-complete-private-records
 0x00778CFE,0x00778D11,19,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x0077B9FA,0x0077BA26,44,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
+0x007852D2,0x00785358,134,reviewed,docs/KNOWLEDGE_BASE.md#crt-multtenpow12-and-complete-power-constant-storage

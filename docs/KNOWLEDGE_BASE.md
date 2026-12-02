@@ -11714,3 +11714,53 @@ ledgers remain unchanged. Existing complete zero-difference comparisons retain
 their codegen evidence. The required next discriminator is a genuine RTM
 Standard backend compiling the same complete affected owner, including every
 table and relocation, before attributing the gap or adding any new profile.
+
+### CRT multtenpow12 and complete power constant storage
+
+___multtenpow12 at 007852D2 has a reviewed complete standard-library origin
+and 134-byte boundary through RET 00785357, exclusive end 00785358. Both
+locked MT/ST tenpow.obj definitions compare exactly after all five original-
+bound relocations. All 54 instructions, seven internal branches and both calls
+are decoded; each branch lands at an original instruction start. The function
+starts directly after reviewed ___ld12mul's complete 562-byte owner. No
+local tables, SEH storage, authored source or Exact ledger row were added.
+
+The two formerly unresolved power arrays are defined in constpow.obj's entire
+700-byte, relocation-free .data section. It has one complete original-file
+occurrence at 0078FE30..007900EC. Both MT/ST initializers agree across all
+700 bytes, including the four bytes between the arrays:
+
+| Symbol / storage | Input offset | Original address | Complete size |
+| --- | ---: | --- | ---: |
+| __pow10pos | 0 | 0078FE30 | 348 |
+| Inter-array initializer bytes | 348 | 0078FF8C | 4 zero bytes |
+| __pow10neg | 352 | 0078FF90 | 348 |
+
+The input CodeView definitions establish both arrays' type, independently of
+size division: LF_ARRAY type1001 has 348 bytes of _LDBL12 elements; the complete
+_LDBL12 structure type1004 has twelve bytes. Both S_GDATA32 records use that
+same array type. Thus each array contains 29 full twelve-byte operands. These
+are original initialized input bytes, including compiler alignment, not added
+source padding. The section flags C0400040 are writable, and the globals are
+externally visible; complete initialization does not establish immutability.
+
+The code operands at owner offsets 13/36 bind the separately located positive/
+negative definitions. The cookie load binds 0078F050; direct calls bind the
+reviewed ___ld12mul at 007850A0 and established fastcall cookie checker at
+007781DC. All five original operands are compared, with no masks or extent
+override. A zero exponent goes directly to the common checked return. Negative
+exponents select the negative table. A nonzero exponent with third argument
+zero clears the input's first WORD. The loop consumes three exponent bits per
+iteration and advances its table group by 0x54. When the selected operand's
+first WORD is at least 0x8000, it copies all twelve bytes to its real stack local
+and decrements the WORD at local offset two before multiplication. No extra
+input guard or exponent-range safety claim is introduced.
+
+Private reproducer `.analysis/review_crt_powers.py` verifies the locked code/
+data member bytes, complete arrays and CodeView sizes, all original-bound
+relocations, the full code and final boundary. Reports and disassembly are in
+`.analysis/crt-origin-review/powers`. MT/ST equality here does not identify
+the original threading flavor or resolve the separate C++ producer-variant
+hypothesis. The initializer evidence closes this existing CRT owner only;
+other conversion callees, linked-data source acceptance and whole-product
+closure remain open. No compiler cohort or accepted proof refresh was run.
