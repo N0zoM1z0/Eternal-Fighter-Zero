@@ -30,20 +30,21 @@ accepted opponent SetCharacterTint(unsigned char,int) helper at 00410AC0.
 The old `../character04-state` assembly-bearing reference is not used for
 codegen or acceptance; retain it only until this natural replacement converges.
 
-Compile only this complete source through the serial one-CPU frontend:
+The canonical unaccepted recipe is `character-04-slot06`. Reproduce only this
+complete owner through the serial one-CPU frontend:
 
 ```bash
-scripts/repo-python - <<'PYBUILD'
-from pathlib import Path
-import sys
-sys.path.insert(0, 'scripts')
-from native_build import compile_source
-compile_source(Path('workbench/mai-state/Character04State-natural.cpp'),
-               Path('build/mai-state/Character04State-natural.obj'),
-               ['/Od', '/G6', '/MT', '/Gy', '/W3'],
-               Path('.analysis/build/mai-state-natural.log'))
-PYBUILD
+scripts/repo-python scripts/replay-exact-units.py --unit character-04-slot06
 ```
+
+It currently exits nonzero with the strict 189-byte mismatch; its report is
+`.analysis/exact/character-04-slot06.json`. This is an unfinished diagnostic
+recipe, not an entry in either acceptance ledger.
+
+Additional bounded controls were reverted: switch breaks instead of returns
+and nested ResetFrame/charge tests were byte-neutral. Explicit startup/charge
+continuation gotos emitted extra jumps. Making startup/gravity an else-if grew
+the owner by two bytes and one jump. None resolved the original joins.
 
 Next: resolve the two original register-allocation joins, then rerun the
 complete strict comparison. Private Mai CFG, binding and build context remains

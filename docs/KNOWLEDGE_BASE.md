@@ -2411,7 +2411,9 @@ original-bound relocations. Strict comparison still has 189 register-byte
 differences across states255/256 and 262/263. The two gaps start at 00611F8E
 and 00612D17. Increment/condition fusion, nested equivalent tests and reversed
 integer comparison operands were byte-neutral and reverted. The README records
-current repro context. This replacement is not Exact and receives no ledger credit.
+current repro context. Canonical selected replay of unaccepted unit
+`character-04-slot06` reproduces all 189 differences and 59,835 matched bytes.
+This replacement is not Exact and receives no ledger credit.
 
 ### Character04 Slot01: 2,248-byte four-layer native Exact renderer
 
