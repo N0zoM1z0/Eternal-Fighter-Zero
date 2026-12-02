@@ -12421,3 +12421,57 @@ and pointer closure are useful research context, not EFZ proof. Full member
 hashes, source defining values and the negative native comparison are retained
 in `.analysis/crt-origin-review/fp-status/matherr-default-negative.json`.
 No origin/boundary/Exact row is added for this rejected hypothesis.
+
+
+### CRT complete x87 dispatch module and tag carrier
+
+Pinned MT tran.obj now compares as a complete contribution: all 458 code
+bytes at 007798B0..00779A7A, all four DIR32 fields, and the entire 44-byte
+writable initialized carrier at 0078F0A0..0078F0CC. The data has one full-file
+occurrence, selected without any code operands; its real defining offsets are:
+
+| Symbol | Offset | Address | Full storage |
+| --- | ---: | --- | ---: |
+| __indefinite | 0 | 0078F0A0 | 10-byte FP80 value |
+| __piby2 | 10 | 0078F0AA | 10-byte FP80 value |
+| One | 20 | 0078F0B4 | 8-byte double |
+| XAMtoTagTab | 28 | 0078F0BC | 16 tag bytes |
+
+Both dispatch fields bind the actual tag definition. The other fields bind
+One and indefinite inside the complete private 215-byte helper contribution
+at 007799A3. The unused-in-this-code pi/2 definition remains included in the
+full data comparison. ST's different 45-byte carrier adds __cpower at offset
+28 and moves the tag table to 29; its complete initializer has no native
+occurrence. It is rejected without prefix comparison or layout substitution.
+
+Three existing inventory entries receive complete origin/boundary review:
+
+| Actual public symbol | Entry | Exclusive end | Bytes | Instructions |
+| --- | --- | --- | ---: | ---: |
+| __trandisp1 | 007798B0 | 00779917 | 103 | 29 |
+| __trandisp2 | 00779917 | 007799A3 | 140 | 43 |
+| __rtchsifneg | 00779A73 | 00779A7A | 7 | 4 |
+
+The first two auxiliary function extents are complete dispatchers ending in
+JMP [EBX], not truncated routines missing a RET. All their direct branches
+remain internal and every instruction is reachable. They select/adjust the
+x87 control word, classify one or two operands via FXAM/XLAT, and tail-transfer
+through a descriptor supplied in EDX. The sixteen actual tag bytes are
+8,4,8,8,8,4,8,8,0,4,12,8,0,4,12,8. Two-operand dispatch combines both tags;
+no static target or owned callback table is invented for this input descriptor.
+
+The final seven-byte public definition __rtchsifneg tests CL, conditionally
+changes ST(0)'s sign and returns. Its provisional FUN name is corrected using
+the actual public COFF symbol. Verification covers the entire encompassing
+215-byte multi-entry helper and all nineteen public instruction-start labels;
+that auxiliary extent is not recast as a single-entry function or counted as
+another standalone inventory owner. Its internal calls/branches all land at
+reviewed instruction starts. No local table or EH contribution is omitted.
+
+Private reproducer `.analysis/review_crt_trandisp.py` saves the complete data,
+whole code, three entry comparisons and ST negative result in
+`.analysis/crt-origin-review/fp-status/trandisp-origin.json`. No authored source,
+match recipe, compiler profile or historical certificate changes; no compiler
+cohort was run. External runtime frame/callback state and the blocked matherr
+chain remain open. These vendor-input origin proofs do not authorize assembly
+wrappers or target-byte arrays in reconstruction source.

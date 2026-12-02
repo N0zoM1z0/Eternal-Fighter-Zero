@@ -754,3 +754,6 @@ address,end,size,status,evidence
 0x0077FC22,0x0077FC95,115,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x0077A5A6,0x0077A5CE,40,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x007813C8,0x00781558,400,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-time-string-release-owner
+0x007798B0,0x00779917,103,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
+0x00779917,0x007799A3,140,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
+0x00779A73,0x00779A7A,7,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier

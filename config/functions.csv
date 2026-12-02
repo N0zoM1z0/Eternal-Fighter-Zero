@@ -709,9 +709,9 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00779640,149,0x007796D4,149,__aulldvrm,false,0x00779640:0x007796D4,reviewed
 0x007796D5,102,0x0077973A,102,___security_init_cookie,false,0x007796D5:0x0077973A,reviewed
 0x0077973B,328,0x00779882,319,___security_error_handler,false,0x0077973B:0x00779772|0x0077977C:0x00779882,unreviewed
-0x007798B0,103,0x00779916,103,__trandisp1,false,0x007798B0:0x00779916,unreviewed
-0x00779917,140,0x007799A2,140,__trandisp2,false,0x00779917:0x007799A2,unreviewed
-0x00779A73,7,0x00779A79,7,FUN_00779a73,false,0x00779A73:0x00779A79,unreviewed
+0x007798B0,103,0x00779916,103,__trandisp1,false,0x007798B0:0x00779916,reviewed
+0x00779917,140,0x007799A2,140,__trandisp2,false,0x00779917:0x007799A2,reviewed
+0x00779A73,7,0x00779A79,7,__rtchsifneg,false,0x00779A73:0x00779A79,reviewed
 0x00779AAC,25,0x00779AC4,25,__convertTOStoQNaN,false,0x00779AAC:0x00779AC4,reviewed
 0x00779AC5,67,0x00779B07,67,__fload_withFB,false,0x00779AC5:0x00779B07,reviewed
 0x00779B08,22,0x00779B1D,22,__checkTOS_withFB,false,0x00779B08:0x00779B1D,reviewed

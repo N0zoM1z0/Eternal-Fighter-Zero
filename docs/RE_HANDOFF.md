@@ -415,6 +415,14 @@ implementation, as with accepted runtime callers. In particular:
   code at 0077FC95 does not repair that disagreement. Fpexcept's COMMON
   declaration does not prove linked selection; umatherr/qnan/fabs remain open.
   Private fp-status/matherr-default-negative.json retains the full inputs.
+- Complete MT tran.obj is exact: 458 code bytes/four fields at 007798B0,
+  whole unique 44-byte mutable FP80/One/tag carrier at 0078F0A0. ST's full
+  45-byte carrier is rejected; no prefix substitution. This closes existing
+  __trandisp1 / 103, __trandisp2 / 140 and __rtchsifneg / 7 entry reviews.
+  Dispatchers end in genuine indirect descriptor transfers; no callback table
+  identity is invented. The complete 215-byte multi-entry helper is an
+  auxiliary control, not a new aggregate function. Reproducer
+  `.analysis/review_crt_trandisp.py`; private fp-status report.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
