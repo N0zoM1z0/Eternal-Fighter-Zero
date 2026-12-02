@@ -2991,3 +2991,21 @@ Added the missing __ultoa entry at 00777FA6 from its complete 26-byte pinned
 COFF definition and original callee binding. Candidate count may grow during
 review. No authored/Exact credit, native replay or old certificate refresh.
 CRT descriptor dispatch, mutable linked globals and EH remain open.
+
+### Kano Slot07 complete exact recovery
+
+Character20::Slot07 at 0x0065CD30 is strict Exact in
+src/Character20Effects.cpp: 43,066/43,066 bytes including both complete
+tables, 508 original-bound relocations and zero differences after final-source
+canonical selected replay. Original vtable operand 00788C94, 10,017 instructions,
+596 local branches, 62 cases, all 63 table targets, 0x26C frame and complete
+return/alignment boundary are reviewed. All 98 casts, 48 angle calls,
+thirty RNG calls, 54 emissions, eighty removals, six polar updates and four
+shakes retain actual receivers/order. Keep corrected homing, the distinct
+440 versus 441/442 launch gates, native 445-before-444 case order and the
+early switch exits. Certificate: docs/evidence/character-20-slot07-exact.json.
+
+No shared-header edits or other owner replay; the completed effect draft was
+removed. Kano Slot04 at 00653E80 and Slot02 at 00657EA0 are useful substantial
+owners with the existing field view. Larger state candidates and the remaining
+origin/boundary reviews remain open independently.

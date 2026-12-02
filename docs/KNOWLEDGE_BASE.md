@@ -10535,3 +10535,52 @@ The ten WORDs are 0C0C, 0C1A, 1007, 0436, 080C, 042D, 0403, 100C, 0810,
 RET at 00781F82 and remains inside the complete owner. The next function
 begins at 00781F86. No mutable CRT global or computed descriptor target was
 bound speculatively; those unrelated review gaps remain open.
+
+### Kano exact local-effect update
+
+Character20::Slot07 at 0x0065CD30 is strict Exact in
+src/Character20Effects.cpp. Final-source selected replay of character-20-slot07
+compares all 43,066 bytes and 508 original-bound relocations with zero
+differences: 42,714 code bytes through RET at 00667409, the complete 252-byte
+address table at 0066740A and 100-byte selector at 00667506. Exclusive end
+0066756A precedes six CC bytes and the next owner at 00667570. Original
+vtable operand 00788C94, 10,017 instructions, 596 direct local branches,
+all 63 distinct table targets, 62 explicit cases, 38 default selectors,
+0x26C frame, EBP-0x5C receiver and saved EBX/ESI are reviewed. Certificate:
+docs/evidence/character-20-slot07-exact.json.
+
+All 190 direct calls retain original receivers and arguments: 98 floating
+conversions, 48 pose-angle calls, fourteen RandomRange calls, sixteen rand
+calls, six effect-slot polar updates, four vertical shakes, one damage call,
+one Context emission and the spawn constructor/reset helper. All 253
+initialized x87 literals and 65 local relocations match their actual PE
+destinations. Fifty-four virtual emissions and eighty removals remain in
+original order. No shared declaration changed; only this owner was replayed.
+
+Preserve the following original-byte findings:
+
+- States 414..418 steer around opponent Y minus 50.0 and clamp strictly
+  outside +/-1.5. The subtract branch requires effect Y above that adjusted
+  opponent Y. Positive collisions except value six, or positive effect Y,
+  transition before clocking only while effect frame < 14.
+- State 431 keeps ordered player Y == 0.0 and strict X +/-30 bounds, its
+  separate pose/hold early exits, and the original >2400 / >9 counter gates.
+  State 423 converts the full RandomRange WORD without sign extension;
+  random-result lifetimes are separate from animation duration/count.
+- State 440 launches after counter >2 at tick zero. States 441/442 instead
+  use counter >2 and their independent timer >15, with burst limits two/four.
+  Each preserves all sixteen physical angle calls, original X operand order,
+  repeated side tests and thresholds 70/55/40/25 versus 110/125/140/165.
+- Native case 445 precedes 444. States 443/444/445 exit immediately after
+  repeated-frame counter updates. Collision transitions in 404/412/435..439
+  and negative lifetimes in 497/498 also exit before the common clock.
+  Other removal sites still perform subsequent original statements.
+- State 455 retains X plus the facing product in the original x87 evaluation
+  order, and the two consecutive sound writes (28 then 6). State 456 emits
+  Context type 52 at Y -87, sets opponent state 101/hitstop 9999 and calls
+  ApplyDamage(5000, 850.0). RNG draws, multipliers and negative floating
+  additions in 497/498 retain their original order.
+
+The completed workbench draft was removed. Kano's large state candidate
+remains independently unfinished; accepting this effect owner does not close
+that register gap or whole-product/runtime work.
