@@ -1,6 +1,6 @@
 # EFZ receiving-agent handoff
 
-Updated 2026-12-02. Start with this file, [AGENTS.md](../AGENTS.md),
+Updated 2026-12-03. Start with this file, [AGENTS.md](../AGENTS.md),
 [generated progress](PROGRESS.md), then the relevant source and ledger rows.
 This is the current state, not a session transcript. The reconstruction is
 incomplete; a successful diagnostic or unit does not complete the game.
@@ -391,6 +391,14 @@ implementation, as with accepted runtime callers. In particular:
   Its full 113-byte code/cleanup and twelve-byte scope are corroborated; heap,
   SEH and SafeSEH implementation remain open, without a free origin/Exact row.
   Reproducer `.analysis/review_crt_locale_release.py`; private locale report.
+- Independently accepted startup srand / replay-aware rand calls now anchor
+  __getptd call identity at 00778D11 through both complete MT primitive bodies.
+  srand 00777D54 / 13 and rand 00777D61 / 34 close full origin/byte review;
+  no new candidate or authored Exact credit. Getptd's full 113-byte boundary
+  is reviewed, but six TLS/FLS/allocation/error fields and its implementation
+  remain open. Other callers may use the independently bound call identity
+  without pretending that implementation is closed. Reproducer
+  `.analysis/review_crt_random_contract.py`; private TLS contract report.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.

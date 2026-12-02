@@ -12295,3 +12295,43 @@ saves full new comparisons and qualified callee evidence in
 review can now use independently bound free call identity while leaving that
 implementation open. Whole-product runtime and general linked-data closure
 are unchanged.
+
+### CRT random primitives and independent thread-getter identity
+
+Two already accepted game entry anchors independently identify _srand at
+00777D54 and _rand at 00777D61. The existing startup-main (1,638 bytes) and
+secondary-random-range (148) objects/receipts still compare fully with zero
+differences, without rebuild or public certificate refresh. The pinned MT
+rand.obj defines both complete routines; each calls __getptd at 00778D11.
+The two distinct entry anchors and source definitions agree on that getter,
+so neither new primitive supplies its sole callee identity in isolation.
+
+| Source symbol | Entry | Exclusive end | Bytes | Instructions | Relocations |
+| --- | --- | --- | ---: | ---: | ---: |
+| _srand | 00777D54 | 00777D61 | 13 | 4 | 1 |
+| _rand | 00777D61 | 00777D83 | 34 | 9 | 1 |
+
+All 47 bytes and both original-bound fields compare exactly. The provisional
+FUN_00777d54 name is corrected to _srand. Both access the DWORD at returned
+thread-data offset 0x14. srand stores its argument; rand updates that DWORD
+with 32-bit multiply 0x343FD and add 0x269EC3, then returns the upper word
+masked by 0x7FFF. The source shape and getter route do not establish current
+seeds, scheduling or original/reconstructed runtime equivalence.
+
+The referenced __getptd has a complete reviewed 113-byte boundary through RET
+00778D81, exclusive end 00778D82: all 37 native instructions are reachable,
+all direct branches remain internal, and it owns no local table or EH data.
+The full pinned tidtable.obj auxiliary extent agrees with that boundary.
+Actual GetLastError, GetCurrentThreadId and SetLastError IAT fields plus the
+whole independently reviewed 136-byte exception-default table corroborate
+four original fields. Six fields remain pending: two TLS-index uses, FLS get/
+set state, allocation and error exit. Its origin/code implementation is not
+accepted by boundary-layout agreement or a bound call contract.
+
+This identity is available independently to other CRT callers while TLS/FLS
+state and allocation/error implementations remain open. It does not establish
+callee implementations or whole-product startup order. Private reproducer
+`.analysis/review_crt_random_contract.py` retains full primitive comparisons,
+original game call anchors, all ten getter fields and complete CFG review in
+`.analysis/crt-origin-review/tls/random-thread-contract.json`. No authored
+source or Exact count changes, no unrelated native cohort or proof refresh.

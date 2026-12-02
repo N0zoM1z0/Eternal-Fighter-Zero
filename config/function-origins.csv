@@ -633,8 +633,8 @@ address,origin,status,evidence
 0x00777A70,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
 0x00777D40,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
 0x00777D46,unknown,unreviewed,
-0x00777D54,unknown,unreviewed,
-0x00777D61,unknown,unreviewed,
+0x00777D54,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
+0x00777D61,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
 0x00777D83,unknown,unreviewed,
 0x00777DC0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00777E20,unknown,unreviewed,

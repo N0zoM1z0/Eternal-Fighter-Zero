@@ -746,3 +746,6 @@ address,end,size,status,evidence
 0x0077F3E8,0x0077F3FE,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
 0x007815EA,0x00781649,95,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
 0x00781849,0x00781922,217,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
+0x00777D54,0x00777D61,13,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
+0x00777D61,0x00777D83,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
+0x00778D11,0x00778D82,113,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
