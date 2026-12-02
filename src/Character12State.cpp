@@ -1,5 +1,5 @@
-// EX Nanase complete state-update candidate at 0x006BE9C0 (not Exact).
-#include "../../src/CharacterViews.h"
+// EX Nanase state and animation update at 0x006BE9C0.
+#include "CharacterViews.h"
 void Character12::Slot06()
 {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;

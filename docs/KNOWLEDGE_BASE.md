@@ -10936,26 +10936,35 @@ operations. Instruction-shape diagnostics concealed 18 direct exits to local
 joins instead of the original epilogue; complete relocated comparison caught
 them. Per-state shape/size agreement cannot establish Exact acceptance.
 
-### EX Nanase complete state-update candidate
+### EX Nanase complete state-update reconstruction
 
-Character12::Slot06 at 006BE9C0 has a complete natural C++ candidate in
-workbench/exnanase-state. Reviewed 69,257 code bytes through RET 006CF848,
-135 address entries at 006CF849 and 320 selectors at 006CFA65 end at 006CFBA5.
-Vtable operand 00788DFC identifies slot 6. Full native decoding and thirteen
-reachable-CFG partitions cover 18,947 instructions, 1,691 direct local branches,
-134 explicit cases and the real default at 006BEA6E. All table addresses are
-distinct native instruction starts. Original frame 0x41C, EBP-54 receiver and
-saved EBX/ESI are restored. Shared headers are unchanged.
+Character12::Slot06 at 006BE9C0 is strict Exact in src/Character12State.cpp.
+Original 69,257 code bytes through RET 006CF848, 135 address entries at
+006CF849 and 320 selectors at 006CFA65 end at 006CFBA5. Vtable operand
+00788DFC identifies slot 6. Full native decoding and thirteen reachable-CFG
+partitions cover 18,947 instructions and 1,691 direct local branches.
+All 135 table addresses are distinct native instruction starts, covering
+134 explicit states and 186 default selectors. Default 006BEA6E has real code.
+Original frame 0x41C, EBP-54 receiver and saved EBX/ESI are restored. Eleven
+alignment bytes precede the next owner at 006CFBB0.
 
-The current complete build is 70,117 bytes, with 1,546 original-bound
-relocations (432 direct calls, 977 binary64 operands and 137 owned labels)
-and 146 conversions. Private complete strict comparison has zero differences;
-final-source canonical replay is pending and no Source/Exact credit is added.
-Complete comparison caught 17 incorrect local joins instead of original
-direct epilogue exits. Preserve actual command priority and the native state-178
-velocity reload/store. Counter-first duration - (field3454 == 1) * 2 comparisons
-recover the native SHL/SUB and EBX usage; equivalent negative multiplication
-changed register allocation and instruction encoding. TH075 Meiling Advance
-and TH105 FighterMovementActionState were read-only structural references;
-their coordinates, frame fields and reset APIs cannot establish EFZ codegen.
-Continue from the current source and private .analysis/exnanase-state context.
+Final-source selected native replay compares all 70,117 bytes with zero
+differences and 1,546 original-bound relocations: 432 direct calls, 977
+initialized binary64 operands and 137 owned labels/table operands. Shared
+headers are unchanged. Certificate: docs/evidence/character-12-slot06-exact.json.
+Only character-12-slot06 was replayed; the completed workbench was removed.
+
+Counter-first duration - (field3454 == 1) * 2 comparisons recover the native
+SHL/SUB and real EBX use; addition of a negative multiplier changed allocation
+and encoding. Preserve positive ordered landing/clamp tests, subtraction of
+positive facing offsets, actual counter immediates and command priorities.
+State 254 has separate direct exits for command/counter branches; state 300
+has two ordered positive command gates, followed by normal animation. State
+178 reloads/stores velocityX after its decrement. These are native operations.
+Complete comparison caught 17 incorrect local joins instead of original direct
+epilogue exits after instruction-shape agreement. Such diagnostics do not
+establish Exact acceptance.
+
+TH075 Meiling Advance and TH105 FighterMovementActionState were read-only
+structural references. Their coordinates, frame fields and reset APIs cannot
+establish EFZ source/codegen; all accepted expressions follow canonical EFZ.
