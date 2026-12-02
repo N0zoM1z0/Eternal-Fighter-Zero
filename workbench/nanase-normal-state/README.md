@@ -8,11 +8,19 @@ at `0x0047BE06`, and 310 selectors at `0x0047BFFA`. Native frame is 0x37C
 with saved ESI. The next independent owner is UpdateAlternateState at 0047C130.
 
 Read-only typed CFG recovery covers 16,024 original instructions and 1,491
-direct branches. The first complete pinned VC7.1 build has 59,338 bytes versus
-59,328 original, frame 0x380 versus 0x37C, 1,413 relocations and all 164
-floating conversions. Remaining differences include positive branch order,
-original event exits and state252 expression codegen. No source or Exact
-ledger credit is claimed.
+direct branches. The complete candidate now reproduces all 59,328 original bytes after
+independently binding 1,413 relocations: 411 direct calls, 875 initialized
+floating constants and 127 owned labels. The private strict comparison has
+zero differences and the native 0x37C frame with saved ESI. Final accepted-
+source replay and registration remain pending; no ledger credit is claimed.
+
+State252 uses an outer frame/tick event, then a sound assignment and a nested
+opponent-Y range check. Combining that sound assignment and the range boolean
+in a comma expression makes VC7.1 materialize a temporary boolean, adding
+27 code bytes and four frame bytes. The actual nested conditions restore
+both. Twenty-four native epilogue exits need explicit returns; seven wrong
+local joins had shrunk to short JMPs. Every original event and real helper
+call remains present, including all 36 random calls and 164 conversions.
 
 The entry uses signed byte alternateMode == 1 to call the independently
 accepted UpdateAlternateState and return. The accepted constructor's actual
