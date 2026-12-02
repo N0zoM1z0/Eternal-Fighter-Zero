@@ -732,6 +732,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077A0DD,677,0x0077A381,677,__raise_exc,false,0x0077A0DD:0x0077A381,reviewed
 0x0077A382,548,0x0077A5A5,548,__handle_exc,false,0x0077A382:0x0077A5A5,reviewed
 0x0077A5A6,40,0x0077A5CD,40,__set_errno,false,0x0077A5A6:0x0077A5CD,unreviewed
+0x0077A5CE,32,0x0077A5ED,32,__get_fname,false,0x0077A5CE:0x0077A5ED,reviewed
 0x0077A5EE,45,0x0077A61A,45,__errcode,false,0x0077A5EE:0x0077A61A,reviewed
 0x0077A61B,158,0x0077A6B8,158,__umatherr,false,0x0077A61B:0x0077A6B8,unreviewed
 0x0077A6B9,83,0x0077A70B,83,__handle_qnan1,false,0x0077A6B9:0x0077A70B,unreviewed

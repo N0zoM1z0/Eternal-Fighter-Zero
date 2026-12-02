@@ -725,3 +725,4 @@ address,end,size,status,evidence
 0x0077F1DA,0x0077F1E6,12,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x0077AACC,0x0077AB22,86,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-status-helper-and-private-initialized-operands
 0x0077A382,0x0077A5A6,548,reviewed,docs/KNOWLEDGE_BASE.md#crt-exception-handler-and-complete-numeric-initializer
+0x0077A5CE,0x0077A5EE,32,reviewed,docs/KNOWLEDGE_BASE.md#crt-operation-name-owner-and-complete-private-records

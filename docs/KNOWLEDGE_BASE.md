@@ -11506,8 +11506,78 @@ no empty condition or fake declaration was introduced.
 
 Private context is `.analysis/nagamori-state`: `compare_complete.py`,
 `trace-results.py`, `c2_debug_results.cpp`, and the complete extended trace.
-The superseded ordinary trace was removed. The existing debugger remains unchanged for the
-older traces; the result observer uses the fourth hardware breakpoint and
+The superseded ordinary trace was removed. The existing debugger remains
+unchanged for the older traces; the result observer uses the fourth hardware breakpoint and
 performs no target/compiler code or data writes. The paired-call chronology,
 matching code/relocations and actual returned descriptors establish the
 bounded observation; raw post-lookup hit counts alone do not.
+
+### CRT operation-name owner and complete private records
+
+__get_fname is a newly reviewed complete library owner at 0077A5CE..0077A5EE,
+previously absent from the function inventory. Both pinned VC7.1 MT/ST
+fpexcept.obj definitions compare exactly across all 32 bytes and both DIR32
+operands. Its eleven instructions include two local branches and both returns
+at 0077A5E5/0077A5ED. The next reviewed __errcode entry starts at 0077A5EE;
+no alignment or neighboring bytes are included. This explicit new inventory
+row follows the complete review, not an analyzer inventory replacement. No
+authored source or Exact row was added. The generated count is labeled
+"Function candidates" because this explicit discovery did not originate in
+the old Ghidra export.
+
+The private static `_names` definition occupies the entire writable, initialized
+232-byte .data section (flags C0400040): 29 eight-byte operation-ID/name records,
+not 29 bare pointers. All 29 IDs independently select one original table in
+initialized PE .data at 0078F0E8..0078F1D0. Complete comparison then binds every
+one of its 29 pointer relocations and all 151 bytes of the corresponding
+readonly string definitions, including terminators. No field is masked.
+Code operands use addends zero and four to select the ID/name fields.
+
+| Record offset | Operation ID | Name | Original string |
+| ---: | ---: | --- | --- |
+| 0 | 20 | exp | 0078C05C |
+| 8 | 29 | pow | 0078C058 |
+| 16 | 26 | log | 0078C054 |
+| 24 | 27 | log10 | 0078C04C |
+| 32 | 31 | sinh | 0078C044 |
+| 40 | 19 | cosh | 0078C03C |
+| 48 | 33 | tanh | 0078C034 |
+| 56 | 14 | asin | 0078C02C |
+| 64 | 13 | acos | 0078C024 |
+| 72 | 15 | atan | 0078C01C |
+| 80 | 16 | atan2 | 0078C014 |
+| 88 | 5 | sqrt | 0078C00C |
+| 96 | 30 | sin | 0078C008 |
+| 104 | 18 | cos | 0078C004 |
+| 112 | 32 | tan | 0078C000 |
+| 120 | 12 | ceil | 0078BFF8 |
+| 128 | 11 | floor | 0078BFF0 |
+| 136 | 21 | fabs | 0078BFE8 |
+| 144 | 28 | modf | 0078BFE0 |
+| 152 | 25 | ldexp | 0078BFD8 |
+| 160 | 17 | _cabs | 0078BFD0 |
+| 168 | 24 | _hypot | 0078BFC8 |
+| 176 | 22 | fmod | 0078BFC0 |
+| 184 | 23 | frexp | 0078BFB8 |
+| 192 | 34 | _y0 | 0078BFB4 |
+| 200 | 35 | _y1 | 0078BFB0 |
+| 208 | 36 | _yn | 0078BFAC |
+| 216 | 37 | _logb | 0078BFA4 |
+| 224 | 38 | _nextafter | 0078BF98 |
+
+All input-module references to the private table are four indexed DWORD reads:
+two in this complete owner and two in the inlined __umatherr lookup. Two
+additional SECTION/SECREL references are discardable debug metadata. The MT
+inlined copy uses original operands at 0077A626/0077A696; its remaining callees
+are independently open. The ST __umatherr body is 160 bytes versus MT/original
+158 and is not compared at MT offsets. Table initialization and input references
+do not establish whole-program immutability or general linked-data source
+acceptance. Identical lookup/table definitions alone do not identify threading.
+
+Reproducer `.analysis/review_crt_fname.py` checks locked archive member bytes,
+complete code, the entire table, every string and both return paths. Its private
+report is `.analysis/crt-origin-review/fp-status/get-fname-origin.json`. The
+remaining __umatherr blockers include __set_errno and __matherr. The canonical
+__errno at 0077FC10 calls the still-open __getptd at 00778D11; TLS/FLS globals
+and the exception-action table require their own ownership evidence. No new
+compiler cohort was needed for this pinned-library origin/boundary review.

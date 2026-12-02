@@ -265,6 +265,15 @@ complete callees/data before accepting an owner. In particular:
   and its full 24-byte private initializer also remain exact. Repro context is
   `.analysis/crt-origin-review/fp-status`, `.analysis/review_handle_exc.py` and
   `.analysis/review_fp_status_*.py`. No authored source/Exact credit was added.
+- The old inventory gap 0077A5CE..0077A5EE is now the reviewed complete
+  __get_fname owner: 32 bytes, two operands, both returns. Its private table
+  at 0078F0E8 contains 29 eight-byte operation-ID/name records. All 232 table
+  bytes, 29 pointer bindings and 151 complete string bytes compare exactly in
+  pinned MT/ST inputs. The new row is an explicit complete review, not an
+  inventory import. Reproducer `.analysis/review_crt_fname.py` and the private
+  fp-status report retain the full code/data evidence. __umatherr remains open
+  on __set_errno/__matherr; __errno needs the separate __getptd TLS/FLS globals
+  and exception-action-table review. Do not bind those from a caller alone.
 - XAMtoTagTab's sixteen bytes match, but trandisp1/2 still need their input
   descriptors and computed destination sets reviewed.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
