@@ -12474,3 +12474,28 @@ match recipe, compiler profile or historical certificate changes; no compiler
 cohort was run. External runtime frame/callback state and the blocked matherr
 chain remain open. These vendor-input origin proofs do not authorize assembly
 wrappers or target-byte arrays in reconstruction source.
+
+
+### Effect-update selected replay and local-label reconciliation
+
+A selected rebuild of context-update-effect exposed stale compiler-local
+symbol names in its recipe: 36 DIR32 fields, comprising both switch-table
+addresses and 34 owned label pointers. Every field offset/type and declared
+original destination remained unchanged. Each current COFF local definition
+was checked against owner entry 00401C20 plus its actual compiled offset;
+all 36 destinations agreed before changing the recipe names.
+
+The final selected native rebuild compares all 14,305 bytes, including both
+owned tables and all 301 relocations, with zero differences. The source hash
+and canonical target extent hash equal the earlier complete report. The public
+certificate replaces only this unit's report with its actual new comparison;
+its match row is updated from that report. Other certificate rows retain their
+recorded evidence. No source, shared header, profile, destination, masking rule
+or oracle was changed.
+
+The same selected run rebuilt character-06-effect-proximity: its complete 231
+bytes/two fabs fields remain exact. Both anchors are now usable for independent
+CRT identity review. Native jobs remained serial, one CPU, nice 10, bounded,
+with real exit logs. No unrelated cohort or historical certificate refresh was
+run. Private local-offset checks are in fp-status/effect-local-label-reconciliation.json;
+selected original reports remain in `.analysis/exact/`.

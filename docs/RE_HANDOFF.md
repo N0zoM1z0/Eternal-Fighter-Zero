@@ -235,6 +235,14 @@ by joining authored origins and inventory against `config/matches.csv`; do not
 infer completion from a sibling owner or a complete workbench draft. Seven surface-transfer renderers
 also remain authored/unaccepted at 00409A90..0040AE10.
 
+The selected context-update-effect rebuild exposed 36 stale compiler-local
+recipe names. All source-defined local offsets and unchanged original targets
+agree; the corrected-name recipe now compares all 14,305 bytes/301 fields and
+both tables exactly. Only that public certificate report/match row was updated
+from its real new native comparison. The same selected run confirms the 231-byte
+character-06-effect-proximity anchor. No source/header/profile change or other
+cohort replay. See the knowledge-base local-label reconciliation note.
+
 ## Compiler-allocation evidence and CRT follow-up
 
 A production-backend discriminator is now recorded. EFZ has a Rich entry
