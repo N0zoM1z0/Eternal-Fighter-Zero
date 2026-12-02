@@ -677,3 +677,7 @@ address,end,size,status,evidence
 0x007807AA,0x007807E0,54,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x0077FB6E,0x0077FBA7,57,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x0077A916,0x0077A92B,21,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
+0x00409DB0,0x0040A0AB,763,reviewed,docs/KNOWLEDGE_BASE.md#remaining-renderer-origin-and-boundary-review
+0x0040AE10,0x0040B109,761,reviewed,docs/KNOWLEDGE_BASE.md#remaining-renderer-origin-and-boundary-review
+0x0040B300,0x0040B434,308,reviewed,docs/KNOWLEDGE_BASE.md#remaining-renderer-origin-and-boundary-review
+0x0040B440,0x0040B5D3,403,reviewed,docs/KNOWLEDGE_BASE.md#remaining-renderer-origin-and-boundary-review

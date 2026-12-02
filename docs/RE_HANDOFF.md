@@ -2630,3 +2630,19 @@ and button/tap patterns are restored. Original vtable operand 0x00788C00,
 reviewed. Preserve the single unsigned stage byte and explicit == 1 release
 test. Certificate: docs/evidence/character-13-slot02-exact.json. No shared
 headers changed or other unit replayed; the completed draft was removed.
+
+### Complete the remaining renderer origin review
+
+Reviewed authored origin for nine early renderer functions (6,410 code bytes),
+retaining five existing boundaries and adding four complete boundaries. All
+code/actual branches, RET cleanup, DirectDraw receiver/slot use and excluded
+CC tails were checked. The Knowledge Base records each scope and frame.
+This adds no source or Exact credit; shared headers and recipes are unchanged.
+
+New useful distinctions: CopySurface640 at 00409DB0 has an explicit destination
+surface and clips to 640x480; its saved ECX is unused, so do not substitute the
+back buffer or invent a different ABI. DrawRemappedLine at 0040AE10 locks
+backSurface, uses sumBlend[0xE2] at this+1E605 and real x87 run-Y conversions
+at 0040AFD5/0040B09D. These names remain provisional. Natural implementation
+and exact recovery are separate next work. The original body-local register
+loops in the other pixel/fill/conversion kernels remain open.

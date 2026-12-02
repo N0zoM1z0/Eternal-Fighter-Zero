@@ -9709,3 +9709,63 @@ the native early-success return order from provisional nested decompilation.
 Shared headers are unchanged; only this new source unit was replayed. The
 completed draft was removed. Other Kaori owners and whole-game closure remain
 open.
+
+### Remaining renderer origin and boundary review
+
+Reviewed the nine remaining early surface/pixel routines against complete
+canonical target instructions. These are authored project renderer code:
+they share the engine's DirectDraw lock/unlock and surface-lost handling,
+project-specific 320x240/640x480 clipping, palette blend tables and Video
+back-surface field at 0x20810. Existing accepted callers bind the five
+character kernels and the Present converter; their callee bodies supply the
+independent behavior and boundary evidence. They are not CRT routines or
+compiler-generated wrappers. Five earlier boundary reviews were preserved;
+four previously unreviewed complete boundaries are now recorded separately.
+
+Every code interval decodes contiguously through its own RET. All direct
+branches target instruction starts inside the same owner; there are no
+indirect dispatches or owned local tables. Only COM virtual calls and the
+listed ordinary direct calls leave these bodies. The following 1..15 CC
+alignment bytes are excluded. Names for CopySurface640 and DrawRemappedLine
+are descriptive/provisional; they add no shared-header declaration or ABI
+acceptance. This review adds no source mapping or Exact claim.
+
+| Owner | Entry | Exclusive end | Bytes | Instructions | Local branches | Frame | RET cleanup |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Video::DrawSurface | 00409A90 | 00409DAF | 799 | 230 | 37 | 0x104 | 0x2C |
+| Video::CopySurface640 | 00409DB0 | 0040A0AB | 763 | 226 | 37 | 0x104 | 0x30 |
+| Video::DrawBlendedSurface | 0040A0B0 | 0040A431 | 897 | 254 | 40 | 0x108 | 0x30 |
+| Video::DrawCharacterTint | 0040A440 | 0040A7A1 | 865 | 244 | 37 | 0x108 | 0x30 |
+| Video::DrawShadowSurface | 0040A7B0 | 0040AAD6 | 806 | 225 | 33 | 0x114 | 0x30 |
+| Video::DrawCharacterSpecial | 0040AAE0 | 0040AE08 | 808 | 232 | 37 | 0x104 | 0x2C |
+| Video::DrawRemappedLine | 0040AE10 | 0040B109 | 761 | 179 | 23 | 0xCC | 0x10 |
+| Video::FillRectangle | 0040B300 | 0040B434 | 308 | 93 | 16 | 0x84 | 0x14 |
+| Video::ConvertBackBuffer | 0040B440 | 0040B5D3 | 403 | 109 | 6 | 0xBC | 0x0 |
+
+CopySurface640 differs from DrawSurface: it clips to 640x480, receives an
+explicit destination surface at stack +8 and destination rectangle at +C,
+then the source surface at +1C. Both surfaces are locked, with source flags
+0x11 and destination flags 1; unlock is destination then source. The saved
+ECX value is unused by this body. Do not silently replace its explicit
+destination argument with Video's backSurface or infer a free-function ABI
+from the unused receiver. Its original keyed/mirrored byte loops retain
+body-local ESI/EDI saves, consistent with the five open pixel kernels.
+
+DrawRemappedLine reads four integer endpoint coordinates, forms an inclusive
+bounding rectangle and locks Video::backSurface. The actual mapping pointer
+is this+0x1E605, the sumBlend row at index 0xE2. It traverses slope-based pixel
+runs with a 1.0 floating step; the sign of the original endpoint-difference
+product selects normal or mirrored X. Both floating-to-integer calls at
+0040AFD5 and 0040B09D target the real __ftol2 and consume the current run Y.
+It has one Lock and one Unlock, plus these two direct conversions. Preserve
+its inclusive inner comparison, native slope clamp and absence of a separate
+endpoint clip. The source/ABI and exact implementation remain open.
+
+FillRectangle uses the genuine by-value rectangle, byte color, 0x84 frame and
+RET 14; its second body-local EDI save encloses the pixel loop. ConvertBackBuffer
+uses the original MakeSurfaceRect call at 0040B467, 0xBC frame and in-place
+bottom-right-first 2x expansion. All four writes of each source pixel are
+owned by the same 403-byte contribution. Natural candidates already exist
+in workbench/video-fill and workbench/video-convert-backbuffer; this origin
+review does not turn their unresolved codegen into Exact. No source, header,
+unit recipe or certificate changed, so no native source replay was needed.
