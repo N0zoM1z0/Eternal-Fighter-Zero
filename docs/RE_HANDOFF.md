@@ -2389,3 +2389,24 @@ original resource-sensitive command probabilities are restored. The final
 extra NEG operations. No shared-header edits or all-unit replay. Certificate:
 docs/evidence/character-12-slot05-exact.json. The completed workbench draft
 was removed. Remaining CPU owners are Ayu and Characters11/16/17.
+
+### Ayu Slot05 complete exact recovery
+
+Character01::Slot05 at 0x006EC160 is strict Exact in
+src/Character01Cpu.cpp: 12,975/12,975 bytes and 239 independently original-bound
+relocations, zero differences after canonical selected native replay. The
+complete 3,317-instruction owner, all 605 direct local branches, original
+vtable, 0xC4 frame and terminal RET are reviewed. The original second guard
+factor is 2000, unlike the usual sibling factor 2; the native IMUL immediate
+is preserved. The resource thresholds, CPU 5/6 sequence and character-specific
+reactions are restored. No shared-header edits or all-unit replay. Certificate:
+docs/evidence/character-01-slot05-exact.json. The completed Ayu draft was removed.
+
+Next substantial CPU owner: Mio Character11::Slot05 at 0x0058EE20
+(24,697 inventory bytes). Original vtable operand 0x00788890 independently
+contains this address. Start with local scripts/ghidra.py decompile and a
+complete natural C++ candidate; the boundary/origin/Exact ledgers are still
+open for that owner. Other open CPU owners are Akiko Character16 at
+0x00726F10 (11,685 bytes) and NayukiB Character17 at 0x00742EB0 (17,421 bytes).
+Continue selected owner builds only; Kanna Slot06's 40-byte mismatch and all
+other unaccepted state/action owners remain separate work.

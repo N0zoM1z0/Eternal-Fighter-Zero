@@ -9169,3 +9169,26 @@ and apparently contradictory predicates. The geometric air-response test
 compares forward * 0.3 against vertical, not their product against 0.3.
 All source changes were followed by complete native comparison. No shared
 header changed. Certificate: docs/evidence/character-12-slot05-exact.json.
+
+### Ayu exact CPU decision owner
+
+Character01::Slot05 at 0x006EC160 is selected by original vtable operand
+0x00788E60. Its complete 12,975-byte owner has 3,317 instructions, 605
+reviewed local direct branches and no switch data. RET at 0x006EF40E is
+followed by one excluded CC byte before 0x006EF410. Natural source in
+src/Character01Cpu.cpp reproduces the native 0xC4 frame and EBP-0x14 receiver.
+All 239 relocations are independently original-bound: 72 RandomRange calls,
+two CollisionSide calls, one fabs call and 164 initialized floating operands.
+Canonical selected replay, including the final accepted source path and
+formatting, matches the whole owner with zero differences.
+
+Ayu's second guard-probability expression multiplies the state-150..156
+boolean by 2000, not the sibling routines' factor 2. This is confirmed by
+the original IMUL 0x7D0 / ADD 1 at 0x006EC32A. Preserve the original large
+factor and all random bounds. Restored the distinct command-0x34 state set,
+CPU states 5/6, C8..D1 hit responses, resource-dependent probability offsets,
+2000-meter choices and the neutral command's final close-range arm. Positive
+native branch forms and opponent-Y-first x87 comparisons reproduce the
+remaining conditional exits. The existing contradictory predicates remain.
+No shared header changed. Certificate:
+docs/evidence/character-01-slot05-exact.json.
