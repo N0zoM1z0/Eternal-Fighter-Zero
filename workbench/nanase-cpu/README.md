@@ -64,3 +64,18 @@ Diagnostic evidence: `docs/evidence/nanase-slot05-cpu-natural-progress.json`.
 Keep the candidate separate from `src/`, `config/implemented.csv` and
 `config/matches.csv` until selected-only strict native-bound Exact is achieved.
 No full all-unit cold replay was run.
+
+### Native intercept, startup reactions and first hit response
+
+The previous 0xFB intercept read the wrong velocity member. Both original
+FLD operands at 0048FB9C and 0048FC0C read the opponent's vertical velocity
+(+0x38), not horizontal velocity. The original state selection, two distinct
+command-0x34 gates, CPU sequence states 5..12, and state-200 hit reaction
+are now restored. The contiguous native range [0048FB71,004911D9) has
+5,736 bytes and 1,517 instructions; the natural candidate reproduces both
+counts, every normalized instruction shape and every instruction width.
+All 38 RNG bounds and 79 initialized floating-point operands match in
+interleaved native order. The 250 internal/return branch targets are
+checked; five branches into later unfinished code remain unverified.
+This is a structural interval proof, not Exact. The whole candidate
+is 15,662 bytes with frame 0xE4 versus native 14,102 and frame 0xEC.

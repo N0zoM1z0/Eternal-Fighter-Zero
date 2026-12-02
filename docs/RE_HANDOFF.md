@@ -2267,3 +2267,14 @@ into the later common block remain open. The full candidate is
 and stack displacements remain outside the normalized shape proof.
 Keep this workbench outside Exact ledgers. Rebuild only via
 scripts/repo-python workbench/nanase-cpu/verify_cpu_progress.py --rebuild.
+
+### Nanase Slot05 native early decision cluster
+
+Recovered the native 0xFB descending-opponent intercept, opponent-startup
+responses, two distinct command-0x34 gates, CPU sequence states 5..12 and
+state-200 hit response in the natural workbench. The original [0048FB71,
+004911D9) interval is 5,736 bytes / 1,517 instructions; the candidate now
+reproduces its extent, normalized shapes and widths, all 38 ordered RNG
+bounds and 79 actual initialized COFF/PE float operands in interleaved
+order, and 250 local/return edges. Five outgoing edges remain unverified.
+Whole candidate 15,662 bytes, frame 0xE4 vs native 0xEC. No Exact claim.
