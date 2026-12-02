@@ -712,10 +712,14 @@ address,origin,status,evidence
 0x007798B0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779917,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779A73,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
+0x00779A80,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
+0x00779A95,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
 0x00779AAC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x00779AC5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00779B08,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
-0x00779B2B,unknown,unreviewed,
+0x00779B1E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
+0x00779B2B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
+0x00779B69,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
 0x00779C10,unknown,unreviewed,
 0x00779C27,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x00779C63,unknown,unreviewed,

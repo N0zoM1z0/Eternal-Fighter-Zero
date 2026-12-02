@@ -12565,3 +12565,52 @@ the two-argument prefix is not promoted as a complete owner. No source,
 profile or shared-header change was needed. The two selected game anchor
 rebuilds are recorded separately; no unrelated cohort or authored Exact
 credit is added by these library origin reviews.
+
+
+### CRT whole common module and shared-tail correction
+
+The complete pinned MT common.obj contribution now compares with zero
+differences: 396 code bytes at 00779A80..00779C0C, all ten original-bound
+fields, and the entire independently unique 68-byte readonly carrier at
+0078BF10..0078BF54. All nine input auxiliary contributions and every original
+instruction are included. The previously reviewed convert/fload/checkTOS
+routines remain part of this whole-module control without new credit.
+
+Five complete standalone owners close origin/boundary review:
+
+| Symbol | Entry | Exclusive end | Bytes | Instructions |
+| --- | --- | --- | ---: | ---: |
+| __twoToTOS | 00779A80 | 00779A95 | 21 | 11 |
+| __load_CW | 00779A95 | 00779AAC | 23 | 6 |
+| __fast_exit | 00779B1E | 00779B2B | 13 | 5 |
+| __math_exit | 00779B2B | 00779B55 | 42 | 15 |
+| __check_range_exit | 00779B69 | 00779C0C | 163 | 54 |
+
+Four were missing from inventory. The old provisional cos fragment at
+007782BD incorrectly included fast_exit's remote thirteen-byte body range.
+That attachment is removed; the remaining 145-byte cos fragment stays
+unreviewed. The independent public __fast_exit definition restores the saved
+control word when needed, pops EDX and returns. This is a boundary correction,
+not another thirteen bytes of authored coverage or acceptance of the cos tail.
+
+The distinct __check_overflow_exit prefix at 00779B55 has a twenty-byte
+auxiliary extent, but JMP 00779B67 targets 00779B7D inside check_range_exit.
+Its complete shared context is verified in the 396-byte comparison; the
+prefix receives no standalone candidate/origin/boundary credit. Range exit
+keeps every underflow/overflow/precision route, both one/two-argument bridge
+calls and all three return paths. Its last instruction is an internal jump,
+not a missing RET or a reason to truncate the trailing overflow block.
+
+All nine named constant definitions retain actual source offsets within the
+full 68 bytes: One 0, default control word 8, pi/2-to-61 FP80 10, DblMax 20,
+DblMin 28, IeeeAdjO 36, IeeeAdjU 44, infinity 52 and zero 60. The entire
+initializer remains included, without substituting similarly valued constants.
+Bridge call identities use the independently accepted whole 83-byte error
+bridge and its actual public entry offsets; no new caller supplies its own
+sole callee authority.
+
+Private reproducer `.analysis/review_crt_common.py` retains whole code/data,
+all input contributions and prefix/CFG distinctions in
+`.analysis/crt-origin-review/fp-status/common-origin.json`. No source, profile,
+match recipe or historical certificate changed; no compiler cohort or authored
+Exact credit is added. Floating runtime/control state remains unverified.

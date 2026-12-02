@@ -443,10 +443,15 @@ implementation, as with accepted runtime callers. In particular:
 - startTwoArgErrorHandling's 23-byte prefix jumps into the neighboring shared
   tail. The whole 83-byte bridge now compares exactly, but the prefix alone
   still receives no standalone origin/boundary credit.
-- Next math scope: inspect the full common.obj 396-byte contribution and
-  its already reviewed 68-byte readonly carrier, then the 640-byte C/intrinsic
-  dispatch module. The new error/flag identities remove old blockers, but
-  fast-flag BSS ownership and shared tails still need their own full review.
+- Full MT common.obj closes: all 396 code bytes/ten fields and complete
+  68-byte readonly carrier exact. Five standalone reviews include the full
+  163-byte range exit, math exit and three small x87/control helpers. Four
+  missing entries are added; fast_exit's 13-byte range is removed from the
+  erroneous remote attachment to the still-unreviewed cos fragment. Overflow
+  exit's 20-byte prefix shares the range tail and receives no standalone credit.
+  Reproducer `.analysis/review_crt_common.py`; private fp-status report.
+- Next math scope: the full 640-byte C/intrinsic dispatch module and its
+  defining fast-flag BSS state; shared tails need their own complete review.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention
