@@ -8910,3 +8910,15 @@ Independent break/return, comma-condition, explicit-else, prefix,
 postfix and compound-increment probes did not resolve that join.
 Full original-bound relocation and branch comparison remains
 necessary before any Exact claim.
+
+### Kanna Slot06: normalized equality is not branch or constant equality
+
+Equal instruction shapes concealed seven near exits to the case tail
+instead of the native common exit, and a 0.07 versus 0.06 literal
+in selector 0x63. Explicit switch breaks and the actual original
+constant restore those bytes. The scoped aligned comparison script
+under workbench/character19-slot06 validates local destinations,
+known external bindings and literal contents before comparing the
+relocated contribution. The residual 40 differing bytes are all in
+0x68's post-landing register rotation. Do not infer Exact acceptance
+from this diagnostic or its use of matching literal contents.

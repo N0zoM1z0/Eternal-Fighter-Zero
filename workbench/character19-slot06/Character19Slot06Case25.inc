@@ -9,7 +9,8 @@ if (this->field0120 != 0) {
     if (this->CollisionSide()) {
         this->field0008 = 0x46;
         this->ResetPose();
-    } else {
+        break;
+    } {
 if (this->field000c >= timing.frameDuration) {
         this->field000c = 0;
         ++this->field000a;

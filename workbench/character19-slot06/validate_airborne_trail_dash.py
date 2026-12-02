@@ -78,7 +78,7 @@ helper = (ROOT / "workbench/character19-slot06/Character19Slot06Case63.inc").rea
 for expression in (
     "StartTrail(3);", "dashMomentumFlag = 0;", "if (field000a < 3)",
     "(unsigned char)dashMomentumFlag == 0", "velocityX = 0.0;", "velocityX > 0.0",
-    "(unsigned char)dashMomentumFlag == 1", "dashMomentumFlag = 0;", "velocityX = velocityX - 0.07;",
+    "(unsigned char)dashMomentumFlag == 1", "dashMomentumFlag = 0;", "velocityX = velocityX - 0.06;",
     "(field000a > 2) && (field000a < 0xf)",
     "velocityY = velocityY + gravity;", "(velocityY + positionY) > 0.0",
     "field000c = 0;", "ResetFrame();", "positionY = 0.0;",

@@ -26,7 +26,8 @@ if ((this->field000a == 0) && ((this->velocityY + this->positionY) > 0.0)) {
     this->velocityY = 0.0;
     this->field000c = 0;
     this->field000a = 1;
-} else {
+    break;
+} {
     if (this->field000a == 1) {
         this->velocityX = this->velocityX + 0.01;
     }

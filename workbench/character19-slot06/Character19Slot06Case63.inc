@@ -7,7 +7,7 @@ this->StartTrail(3);
         }
         if ((this->velocityX > 0.0) &&
             ((unsigned char)this->dashMomentumFlag == 1)) {
-            this->velocityX = this->velocityX - 0.07;
+            this->velocityX = this->velocityX - 0.06;
         } else {
             this->velocityX = 0.0;
             this->dashMomentumFlag = 0;

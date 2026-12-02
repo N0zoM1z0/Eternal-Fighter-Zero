@@ -19,7 +19,8 @@ if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2))
     }
     this->attackCollisionResult = 0;
     this->ResetPose();
-} else {
+    break;
+} {
     if (this->inputY == 1) {
         this->field0008 = 9;
         this->ResetPose();

@@ -2064,3 +2064,27 @@ Independent break/return, comma-condition, explicit-else, prefix,
 postfix and compound-increment probes did not resolve that join.
 Full original-bound relocation and branch comparison remains
 necessary before any Exact claim.
+
+### Kanna Slot06: aligned branch and literal comparison
+
+The seven near exits in selectors 0x09, 0x25, 0x31, 0x32, 0x58
+and twice in 0x73 now target the shared switch exit directly. Selector
+0x63 subtracts the native 0.06 constant (0x787da8), not 0.07.
+All 41 scoped validators pass. The aligned comparison is reproducible
+with `scripts/repo-python workbench/character19-slot06/compare_aligned_slot06.py`.
+It checks all 1,205 relocation destinations: 120 local targets,
+248 previously bound external symbols, and 837 literal values.
+With those diagnostic relocations applied, 40 of 59,145 bytes
+differ, all within selector 0x68. All 118 case boundaries match.
+This comparison is deliberately not an acceptance certificate:
+literal-value checks are not canonical linked-data ownership review.
+
+The first residual rotation is the frame increment after the
+airborne landing exit in 0x68: native reloads this into EDX,
+candidate ECX. The target's 361-byte interval, 103 instruction
+count and 0x244 frame already match. Nested/combined conditions,
+break/return, explicit else and alternate increment spellings
+were tested without resolving the rotation. Do not retain extra
+dead expressions to force register choices. A direct C2 runtime
+trace remains blocked; compare allocator requests and joins when
+a working trace setup is available.

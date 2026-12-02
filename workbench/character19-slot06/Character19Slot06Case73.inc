@@ -192,7 +192,8 @@ if ((this->field000a > 0x37) && ((this->positionY + this->velocityY) > 0.0)) {
     this->ResetPose();
     this->positionY = 0.0;
     this->field0008 = 0x0d;
-} else {
+    break;
+} {
     ++this->field000c;
     if (this->field000c >= timing.frameDuration) {
         this->field000c = 0;
@@ -214,7 +215,8 @@ if ((this->field000a > 0x37) && ((this->positionY + this->velocityY) > 0.0)) {
             this->ResetPose();
             this->FaceOpponent();
             this->field0008 = 0;
-        } else {
+            break;
+        } {
             if ((this->field000a == 0x24) && (this->attackCollisionResult != 3)) {
                 this->ResetPose();
                 this->field0008 = 0x136;
