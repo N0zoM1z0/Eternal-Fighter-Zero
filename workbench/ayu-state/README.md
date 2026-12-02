@@ -8,9 +8,20 @@ at `0x006E7DEA`, and 318 selectors at `0x006E7FF2`. Native frame is 0x384
 without saved scratch registers.
 
 Read-only typed CFG recovery covers 16,367 original instructions and 1,530
-direct branches. The first complete pinned VC7.1 build has 60,708 bytes versus
-60,736 original, the native 0x384 frame, 1,453 relocations and all 158 floating
-conversions. This candidate has no source or Exact ledger credit.
+direct branches. The complete candidate now reproduces all 60,736 original bytes after
+independently binding 1,453 relocations: 367 direct calls, 954 initialized
+floating constants and 132 owned labels. The private strict comparison has
+zero differences and the native 0x384 frame. Final accepted-source replay
+and registration remain pending, so no ledger credit is claimed yet.
+
+State40 evaluates inputX * 0.045 before multiplying by facing. State318 first
+converts RandomRange's zero-extended AX return, then evaluates the floating
+counter threshold; its three random calls retain their actual order.
+State263 natively stores inputY = 1 and tests that assignment result before
+selecting state3. The natural assignment condition preserves the real write
+and constant-value branch; it is not a comparison against inputY. Twelve
+original direct epilogue exits needed explicit returns. Two restored exits
+also recover a long conditional branch in state171 and a near JMP in state254.
 
 The actual accepted Character01ConstructorFields view supplies child scalars
 and parallel arrays without modifying shared headers or existing consumers.
