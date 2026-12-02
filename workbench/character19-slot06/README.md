@@ -520,3 +520,28 @@ instruction/operand shape; the nine residual cases are 0x66, 0x68,
 0x69, 0x6a, 0x6b, 0x6e, 0x6f, 0x71 and 0x72. Contribution 59,136
 bytes, 1,205 relocations, native 0x244 frame, 41 scoped validators
 passing. Shape equality is not yet strict relocation/branch equality.
+
+### Kanna Slot06: restore airborne bounce, follow-up and direct exits
+
+Selectors 0x43, 0x44, 0x45, 0x4a, 0x4b, 0x55, 0x56, 0x57,
+0x59, 0x5a, 0x63 and 0x70 now match their native interval sizes and
+normalized instruction operands. The 0x43/0x44 cases use a negative
+position test followed by gravity integration and a positive crossing
+test. Their native early switch exits and 16-bit increments are
+restored. Both trail-bounce cases pass spacing 3, including state 164.
+The x87 addition operand order is recovered in 0x4a and 0x63;
+an explicit switch break in 0x4a and 0x70 restores a long jump to
+the shared exit instead of a short jump to the case tail.
+The two airborne cancel variants use the native order of input,
+frame, cancel count, collision result and air-action checks.
+Their effect stores also match native order. State 212's ground
+impact does not call ResetFrame or request sound 7: removing both
+spurious operations restores its 443-byte case. The hit path still
+calls ResetFrame.
+
+Restrict case disassembly to .text, excluding unrelated COFF data
+sections that contaminated the default case instruction count.
+The candidate contribution is 59,136 bytes (58,354 code + 782 data),
+nine bytes short of the native contribution, with the 0x244 frame
+and 1,205 relocations. The 41 scoped validators pass.
+These are local codegen matches, not full Exact certification.
