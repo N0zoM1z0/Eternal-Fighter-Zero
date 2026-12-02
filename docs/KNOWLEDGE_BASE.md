@@ -10922,9 +10922,12 @@ The 129 explicit cases and 187 default selectors are covered by fourteen
 bounded CFG partitions without patching target bytes. State 299 is physically
 before 258. The original frame is 0x51C, receiver EBP-54, with saved ESI.
 
-The complete candidate builds to 74,613 bytes, three more than the original,
-with the original frame/receiver and 1,736 relocations. Strict acceptance is
-open and no Source/Exact credit was added. Keep native ordered clamp tests,
+The complete candidate builds to 74,610 bytes with the original frame/receiver.
+A private complete strict comparison has zero differences after binding 1,736
+original operands: 555 direct calls, 1,049 binary64 operands and 132 owned
+labels. Final-source canonical replay is pending; no Source/Exact credit was
+added. Instruction-shape diagnostics concealed 18 direct exits to case-local
+joins instead of the original epilogue; complete comparison caught them. Keep native ordered clamp tests,
 positive collision/landing paths, unsigned dash-momentum reads and actual
 word comparison immediates. State 162 really calls ResetPose twice; state 178
 really reloads/stores velocityX after its decrement. These are original

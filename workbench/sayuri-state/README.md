@@ -8,8 +8,11 @@ at `0x004463D2`. The native dispatch has 129 explicit cases and a real default.
 State 299 precedes state 258 physically; preserve the observed case order.
 
 The pinned VC7.1 `/Od /G6 /MT /Gy /W3` candidate currently contributes
-74,613 complete bytes, with the original `0x51C` frame, EBP-54 receiver,
-saved ESI and 1,736 relocations. The strict oracle rejects the extent mismatch.
+74,610 complete bytes, with the original `0x51C` frame, EBP-54 receiver,
+saved ESI and 1,736 relocations. The complete private strict comparison now reports zero differences after
+binding all 1,736 original operands (555 direct calls, 1,049 initialized
+binary64 operands and 132 owned labels). Final-source canonical replay and
+ledger registration are still pending.
 All original instructions were reviewed and partitioned by reachable CFG;
 per-case diagnostics do not establish complete byte equality or relocation
 bindings. Shared headers are unchanged. Keep the original duplicate velocity
@@ -38,6 +41,7 @@ PY
 Private original-bound case diagnostics are in `.analysis/sayuri-state` and
 bounded typed decompiler partitions in `.analysis/ghidra/sayuri-state-typed-parts`.
 The source is the current baseline; generation/refinement scripts are not
-idempotent updates to run again. Next, repair the remaining positive landing,
-counter/field-width and emission-expression discrepancies, then bind every
-relocation and compare the complete contribution before registering anything.
+idempotent updates to run again. Preserve the positive landing exits, actual comparison immediates and
+operand evaluation order. Instruction-shape diagnostics hid 18 wrong direct
+exit destinations; the complete relocated comparison caught them. Next, move
+the source into src/ and perform final-source selected canonical replay.
