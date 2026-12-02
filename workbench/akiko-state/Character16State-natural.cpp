@@ -314,27 +314,26 @@ void Character16::Slot06()
             pendingContextSoundSlot = 0x11;
         }
         velocityY = velocityY + 0.03;
-        velocityX = (double)(int)facing * (double)(int)inputX * 0.045 + velocityX;
+        velocityX = (double)(int)inputX * 0.045 * (double)(int)facing + velocityX;
         velocityY = (double)(int)inputY * 0.015 + velocityY ;
-        if (velocityY >= -3.0) {
+        if (velocityY < -3.0) {
+            velocityY = -3.0;
+        } else {
             if (velocityY > 1.0) {
                 velocityY = 1.0;
             }
         }
-        else {
-            velocityY = -3.0;
-        }
-        if (velocityX >= -1.0) {
+        if (velocityX < -1.0) {
+            velocityX = -1.0;
+        } else {
             if (velocityX > 1.0) {
                 velocityX = 1.0;
             }
         }
-        else {
-            velocityX = -1.0;
-        }
         if (inputY == 1) {
             field0008 = 9;
             ResetPose();
+            return;
         }
         else {
             ++field000c;
@@ -715,13 +714,12 @@ void Character16::Slot06()
             meter += 30;
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
-            if (velocityY >= -2.0) {
+            if (velocityY < -2.0) {
+                velocityY = -2.0;
+            } else {
                 if (velocityY > -0.5) {
                     velocityY = -0.5;
                 }
-            }
-            else {
-                velocityY = -2.0;
             }
             gravity = 0.032;
         }
@@ -729,7 +727,7 @@ void Character16::Slot06()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -744,12 +742,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -763,13 +760,12 @@ void Character16::Slot06()
             meter += 30;
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
-            if (velocityY >= -4.0) {
+            if (velocityY < -4.0) {
+                velocityY = -4.0;
+            } else {
                 if (velocityY > -0.5) {
                     velocityY = -0.5;
                 }
-            }
-            else {
-                velocityY = -4.0;
             }
             gravity = 0.032;
         }
@@ -777,7 +773,7 @@ void Character16::Slot06()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -792,12 +788,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -811,13 +806,12 @@ void Character16::Slot06()
             meter += 30;
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
-            if (velocityY >= -6.0) {
+            if (velocityY < -6.0) {
+                velocityY = -6.0;
+            } else {
                 if (velocityY > -0.5) {
                     velocityY = -0.5;
                 }
-            }
-            else {
-                velocityY = -6.0;
             }
             gravity = 0.032;
         }
@@ -825,7 +819,7 @@ void Character16::Slot06()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -840,12 +834,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -865,7 +858,7 @@ void Character16::Slot06()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -880,12 +873,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -905,7 +897,7 @@ void Character16::Slot06()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -920,12 +912,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -935,53 +926,50 @@ void Character16::Slot06()
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter += 30;
-                velocityX = knockbackVelocityX;
-                velocityY = velocityY * 0.75 + knockbackVelocityY;
-                if (velocityY >= -2.0) {
-                    if (velocityY > -0.5) {
-                        velocityY = -0.5;
-                    }
-                }
-                else {
-                    velocityY = -2.0;
-                }
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter += 30;
+            velocityX = knockbackVelocityX;
+            velocityY = velocityY * 0.75 + knockbackVelocityY;
+            if (velocityY < -2.0) {
+                velocityY = -2.0;
+            } else {
+                if (velocityY > -0.5) {
+                    velocityY = -0.5;
+                }
+            }
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
@@ -989,53 +977,50 @@ void Character16::Slot06()
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter += 30;
-                velocityX = knockbackVelocityX;
-                velocityY = velocityY * 0.75 + knockbackVelocityY;
-                if (velocityY >= -4.0) {
-                    if (velocityY > -0.5) {
-                        velocityY = -0.5;
-                    }
-                }
-                else {
-                    velocityY = -4.0;
-                }
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter += 30;
+            velocityX = knockbackVelocityX;
+            velocityY = velocityY * 0.75 + knockbackVelocityY;
+            if (velocityY < -4.0) {
+                velocityY = -4.0;
+            } else {
+                if (velocityY > -0.5) {
+                    velocityY = -0.5;
+                }
+            }
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
@@ -1043,45 +1028,43 @@ void Character16::Slot06()
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter = (short)meter + 0x1e;
-                velocityX = knockbackVelocityX;
-                velocityY = velocityY * 0.75 + knockbackVelocityY;
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter = (short)meter + 0x1e;
+            velocityX = knockbackVelocityX;
+            velocityY = velocityY * 0.75 + knockbackVelocityY;
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
@@ -1089,45 +1072,43 @@ void Character16::Slot06()
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter = (short)meter + 0x1e;
-                velocityX = knockbackVelocityX;
-                velocityY = knockbackVelocityY;
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter = (short)meter + 0x1e;
+            velocityX = knockbackVelocityX;
+            velocityY = knockbackVelocityY;
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
@@ -1139,29 +1120,27 @@ void Character16::Slot06()
         velocityX = knockbackVelocityX;
         velocityY = knockbackVelocityY;
         ++field000c;
-        if ((CollisionSide()) == 0) {
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if (positionY + velocityY >= 0.0) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if (positionY + velocityY >= 0.0) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
@@ -1182,12 +1161,11 @@ void Character16::Slot06()
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -1223,12 +1201,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -1248,7 +1225,7 @@ void Character16::Slot06()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -1263,12 +1240,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -1494,12 +1470,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (field000a == 1)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -1542,12 +1517,11 @@ void Character16::Slot06()
         }
         if ((positionY + velocityY >= 0.0) && (4 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -1575,35 +1549,34 @@ void Character16::Slot06()
             meter = (short)meter + 0x1e;
         }
         velocityY = velocityY + 0.04;
-        if ((field000a != 0) || (velocityY + positionY <= 0.0)) {
-            if (field000a == 1) {
-                velocityX = velocityX + 0.01;
-            }
-            if ((field000a == 2) && (field000c == 0)) {
-                velocityX = -2.0;
-            }
-            if (1 < field000a) {
-                velocityX = velocityX + 0.06;
-            }
-            if (velocityX > 0.0) {
-                velocityX = 0.0;
-            }
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                    FaceOpponent();
-                }
-            }
-        }
-        else {
+        if (field000a == 0 && velocityY + positionY > 0.0) {
             positionY = 0.0;
             velocityY = 0.0;
             field000c = 0;
             field000a = 1;
+            return;
+        }
+        if (field000a == 1) {
+            velocityX = velocityX + 0.01;
+        }
+        if ((field000a == 2) && (field000c == 0)) {
+            velocityX = -2.0;
+        }
+        if (1 < field000a) {
+            velocityX = velocityX + 0.06;
+        }
+        if (velocityX > 0.0) {
+            velocityX = 0.0;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+                FaceOpponent();
+            }
         }
         return;
 
@@ -1629,35 +1602,34 @@ void Character16::Slot06()
             meter = (short)meter + 0x1e;
         }
         velocityY = velocityY + 0.04;
-        if ((field000a != 0) || (velocityY + positionY <= 0.0)) {
-            if (field000a == 1) {
-                velocityX = velocityX + 0.01;
-            }
-            if ((field000a == 2) && (field000c == 0)) {
-                velocityX = -2.0;
-            }
-            if (1 < field000a) {
-                velocityX = velocityX + 0.06;
-            }
-            if (velocityX > 0.0) {
-                velocityX = 0.0;
-            }
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                    FaceOpponent();
-                }
-            }
-        }
-        else {
+        if (field000a == 0 && velocityY + positionY > 0.0) {
             positionY = 0.0;
             velocityY = 0.0;
             field000c = 0;
             field000a = 1;
+            return;
+        }
+        if (field000a == 1) {
+            velocityX = velocityX + 0.01;
+        }
+        if ((field000a == 2) && (field000c == 0)) {
+            velocityX = -2.0;
+        }
+        if (1 < field000a) {
+            velocityX = velocityX + 0.06;
+        }
+        if (velocityX > 0.0) {
+            velocityX = 0.0;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+                FaceOpponent();
+            }
         }
         return;
 
@@ -1695,12 +1667,11 @@ void Character16::Slot06()
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -1741,12 +1712,11 @@ void Character16::Slot06()
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
+                ResetPose();
+            } else {
+                field0008 = 0x62;
                 ResetPose();
             }
         }
@@ -2245,24 +2215,23 @@ void Character16::Slot06()
             ++field3138;
         }
         velocityY = velocityY + gravity;
-        if (positionY + velocityY <= 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 0xc) {
-                    gravity = 0.035;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-        }
-        else {
+        if (positionY + velocityY > 0.0) {
             field0008 = 0xd;
             ResetPose();
             ResetPose();
             positionY = 0.0;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 0xc) {
+                gravity = 0.035;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
@@ -2273,44 +2242,43 @@ void Character16::Slot06()
             gravity = 0.0;
             field3138 = 0;
         }
-        if ((field000a < 8) || (velocityY = velocityY + gravity, positionY + velocityY < 0.0)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 1) {
-                    effect.type = 0x1f;
-                    effect.x = (double)(int)positionX;
-                    effect.y = (double)(int)positionY;
-                    effect.group = 0;
-                    effect.layer = 0;
-                    effect.facing = (int)(facing == -1);
-                    contextOwner->EmitEffect(&effect);
-                    pendingContextSoundSlot = 0x11;
-                }
-                if (field000a == 4) {
-                    velocityX = 2.0;
-                    velocityY = -1.0;
-                    gravity = 0.01;
-                }
-                if (((field000a == 5) && (inputX == facing)) && ((int)field3138 < 2) ) {
-                    ++field3138;
-                    field000a = 4;
-                }
-                if (field000a == 8) {
-                    velocityY = -0.2;
-                    velocityX = 1.0;
-                    gravity = 0.03;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 9;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 7 && (velocityY = velocityY + gravity, positionY + velocityY >= 0.0)) {
             field0008 = 0xd;
             ResetPose();
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 1) {
+                effect.type = 0x1f;
+                effect.x = (double)(int)positionX;
+                effect.y = (double)(int)positionY;
+                effect.group = 0;
+                effect.layer = 0;
+                effect.facing = (int)(facing == -1);
+                contextOwner->EmitEffect(&effect);
+                pendingContextSoundSlot = 0x11;
+            }
+            if (field000a == 4) {
+                velocityX = 2.0;
+                velocityY = -1.0;
+                gravity = 0.01;
+            }
+            if (((field000a == 5) && (inputX == facing)) && ((int)field3138 < 2) ) {
+                ++field3138;
+                field000a = 4;
+            }
+            if (field000a == 8) {
+                velocityY = -0.2;
+                velocityX = 1.0;
+                gravity = 0.03;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 9;
+                ResetPose();
+            }
         }
         return;
 
@@ -2364,7 +2332,7 @@ void Character16::Slot06()
                 field000a -= 2;
             }
         }
-        if ((inputX == facing) && (0x77 < (int)field313c)) {
+        if ((inputX == facing) && (field313c >= 120)) {
             field0008 = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2373,7 +2341,7 @@ void Character16::Slot06()
                 velocityX = -velocityX;
             }
         }
-        if ((inputX != facing) && (0x2f < (int)field3138)) {
+        if ((inputX != facing) && (field3138 >= 48)) {
             field0008 = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2402,7 +2370,7 @@ void Character16::Slot06()
                 field000a -= 2;
             }
         }
-        if (((int)inputX == -(int)facing) && (0x77 < (int)field313c)) {
+        if (((int)inputX == -(int)facing) && (field313c >= 120)) {
             field0008 = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2411,7 +2379,7 @@ void Character16::Slot06()
                 velocityX = -velocityX;
             }
         }
-        if (((int)inputX != -(int)facing) && (0x29 < (int)field3138)) {
+        if (((int)inputX != -(int)facing) && (field3138 >= 42)) {
             field0008 = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2544,21 +2512,20 @@ void Character16::Slot06()
         if (hitstunFrames == 0) {
             velocityY = velocityY + gravity;
         }
-        if (velocityY + positionY <= 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 9;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (velocityY + positionY > 0.0) {
             ResetFrame();
             positionY = 0.0;
             field0008 = 0xa9;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 9;
+                ResetPose();
+            }
         }
         return;
 
@@ -2635,7 +2602,7 @@ void Character16::Slot06()
     case 200: // Native state at 0x0071968B
         velocityX = 0.0;
         velocityY = 0.0;
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2645,6 +2612,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 1) && (field000c == 0)) {
@@ -2669,7 +2637,7 @@ void Character16::Slot06()
         return;
 
     case 201: // Native state at 0x00719804
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2679,6 +2647,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 0) && (field000c == 0)) {
@@ -2707,7 +2676,7 @@ void Character16::Slot06()
         return;
 
     case 202: // Native state at 0x00719993
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2717,6 +2686,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 0) && (field000c == 0)) {
@@ -2745,7 +2715,7 @@ void Character16::Slot06()
         return;
 
     case 203: // Native state at 0x00719B22
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2755,6 +2725,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 0) && (field000c == 0)) {
@@ -2785,7 +2756,7 @@ void Character16::Slot06()
     case 204: // Native state at 0x00719CB1
         velocityX = 0.0;
         velocityY = 0.0;
-        if (((inputY == -1) && (field000a != 0)) && (((int)field015c < 3 && (1 < (int)attackCollisionResult)))) {
+        if (((inputY == -1) && (field000a > 0)) && (((int)field015c < 3 && (attackCollisionResult >= 2)))) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2795,6 +2766,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 1) && (field000c == 0)) {
@@ -2824,7 +2796,7 @@ void Character16::Slot06()
     case 205: // Native state at 0x00719E42
         velocityX = 0.0;
         velocityY = 0.0;
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2834,6 +2806,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 2) && (field000c == 0)) {
@@ -2895,7 +2868,7 @@ void Character16::Slot06()
 
     case 207: // Native state at 0x0071A106
         velocityY = velocityY + gravity;
-        if (((inputY == -1) && (field000a != 0)) && (((int)field015c < 3 && ((1 < (int)attackCollisionResult && (airActionCount == 0)))))) {
+        if (((inputY == -1) && (field000a > 0)) && (((int)field015c < 3 && ((attackCollisionResult >= 2 && (airActionCount == 0)))))) {
             field0008 = 0xe;
             ++airActionCount;
             if (inputX == facing) {
@@ -2906,6 +2879,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 1) && (field000c == 0)) {
@@ -2913,31 +2887,30 @@ void Character16::Slot06()
                 pendingContextSoundSlot = 0x15;
                 remainingHitCount = 1;
             }
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    if (field000a < 3) {
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field0008 = 9;
-                        ResetPose();
-                    }
-                }
-            }
-            else {
+            if (positionY + velocityY >= 0.0) {
                 positionY = 0.0;
                 field0008 = 0xd;
                 ResetPose();
+                return;
+            }
+            ++field000c;
+            if (field000c >= timing.frameDuration) {
+                field000c = 0;
+                ++field000a;
+                if (field000a < 3) {
+                    attackCollisionResult = 0;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field0008 = 9;
+                    ResetPose();
+                }
             }
         }
         return;
 
     case 208: // Native state at 0x0071A2DD
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && ((1 < (int)attackCollisionResult && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             ++airActionCount;
             field0008 = 0xe;
             if (inputX == facing) {
@@ -2948,57 +2921,57 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 1) && (field000c == 0)) {
                 meter += 13;
                 remainingHitCount = 5;
             }
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    if (field000a < 2) {
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a == 2) {
-                        pendingContextSoundSlot = 0x15;
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a == 3) {
-                        pendingContextSoundSlot = 0x15;
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a == 4) {
-                        pendingContextSoundSlot = 0x15;
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a == 5) {
-                        pendingContextSoundSlot = 0x15;
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a == 7) {
-                        pendingContextSoundSlot = 0x14;
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field0008 = 9;
-                        ResetPose();
-                    }
-                }
-            }
-            else {
+            if (positionY + velocityY >= 0.0) {
                 positionY = 0.0;
                 field0008 = 0xd;
                 ResetPose();
+                return;
+            }
+            ++field000c;
+            if (field000c >= timing.frameDuration) {
+                field000c = 0;
+                ++field000a;
+                if (field000a < 2) {
+                    attackCollisionResult = 0;
+                }
+                if (field000a == 2) {
+                    pendingContextSoundSlot = 0x15;
+                    attackCollisionResult = 0;
+                }
+                if (field000a == 3) {
+                    pendingContextSoundSlot = 0x15;
+                    attackCollisionResult = 0;
+                }
+                if (field000a == 4) {
+                    pendingContextSoundSlot = 0x15;
+                    attackCollisionResult = 0;
+                }
+                if (field000a == 5) {
+                    pendingContextSoundSlot = 0x15;
+                    attackCollisionResult = 0;
+                }
+                if (field000a == 7) {
+                    pendingContextSoundSlot = 0x14;
+                    attackCollisionResult = 0;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field0008 = 9;
+                    ResetPose();
+                }
             }
         }
         return;
 
     case 209: // Native state at 0x0071A55C
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && ((1 < (int)attackCollisionResult && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             ++airActionCount;
             field0008 = 0xe;
             if (inputX == facing) {
@@ -3009,6 +2982,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 3) && (field000c == 0)) {
@@ -3017,29 +2991,28 @@ void Character16::Slot06()
                 pendingContextSoundSlot = 0x14;
                 remainingHitCount = 3;
             }
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    if (field000a < 5) {
-                        attackCollisionResult = 0;
-                    }
-                    if ((field000a == 8) && ((int)field3138 < 2)) {
-                        field000a = 5;
-                        attackCollisionResult = 0;
-                        ++field3138;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field0008 = 9;
-                        ResetPose();
-                    }
-                }
-            }
-            else {
+            if (positionY + velocityY >= 0.0) {
                 positionY = 0.0;
                 field0008 = 0xd;
                 ResetPose();
+                return;
+            }
+            ++field000c;
+            if (field000c >= timing.frameDuration) {
+                field000c = 0;
+                ++field000a;
+                if (field000a < 5) {
+                    attackCollisionResult = 0;
+                }
+                if ((field000a == 8) && ((int)field3138 < 2)) {
+                    field000a = 5;
+                    attackCollisionResult = 0;
+                    ++field3138;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field0008 = 9;
+                    ResetPose();
+                }
             }
         }
         return;
@@ -3064,7 +3037,7 @@ void Character16::Slot06()
             velocityY = 0.0;
             gravity = 0.0;
         }
-        if (field000a != 0) {
+        if (field000a > 0) {
             velocityY = velocityY + gravity;
         }
         ++field000c;
@@ -3075,11 +3048,10 @@ void Character16::Slot06()
                 attackCollisionResult = 0;
             }
             if (field000a == 5) {
-                if (positionY + velocityY >= 0.0) {
-                    positionY = 0.0;
-                }
-                else {
+                if (positionY + velocityY < 0.0) {
                     --field000a;
+                } else {
+                    positionY = 0.0;
                 }
             }
             if (field000a >= timing.animationFrameCount) {
@@ -3095,7 +3067,7 @@ void Character16::Slot06()
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if (((inputY == -1) && (field000a != 0)) && (attackCollisionResult == 3)) {
+        if (((inputY == -1) && (field000a > 0)) && (attackCollisionResult == 3)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -3105,6 +3077,7 @@ void Character16::Slot06()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 3) && (field000c == 0)) {
@@ -3137,39 +3110,37 @@ void Character16::Slot06()
             velocityX = velocityX / 2.0;
             gravity = 0.07;
         }
-        if (attackCollisionResult < 2) {
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    attackCollisionResult = 0;
-                    if (field000a >= timing.animationFrameCount) {
-                        field000a -= 2;
-                    }
-                }
-            }
-            else {
-                positionY = 0.0;
-                ResetFrame();
-                velocityY = 0.0;
-                SetVerticalShake(3,0);
-                effect.type = 3;
-                effect.x = (double)(int)positionX;
-                effect.y = (double)(int)positionY;
-                effect.group = '\x02';
-                effect.layer = 0;
-                effect.palette = 7;
-                contextOwner->EmitEffect(&effect);
-                pendingContextSoundSlot = 7;
-                field0008 = 0xd6;
-                ResetPose();
-            }
-        }
-        else {
+        if (attackCollisionResult > 1) {
             field0008 = 0xd5;
             ResetPose();
             ResetFrame();
+            return;
+        }
+        if (positionY + velocityY >= 0.0) {
+            positionY = 0.0;
+            ResetFrame();
+            velocityY = 0.0;
+            SetVerticalShake(3,0);
+            effect.type = 3;
+            effect.x = (double)(int)positionX;
+            effect.y = (double)(int)positionY;
+            effect.group = '\x02';
+            effect.layer = 0;
+            effect.palette = 7;
+            contextOwner->EmitEffect(&effect);
+            pendingContextSoundSlot = 7;
+            field0008 = 0xd6;
+            ResetPose();
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
@@ -3313,22 +3284,21 @@ void Character16::Slot06()
             pendingContextSoundSlot = 0x15;
             remainingHitCount = 1;
         }
-        if (positionY + velocityY < 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 9;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             field0008 = 0xd;
             ResetPose();
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 9;
+                ResetPose();
+            }
         }
         return;
 
@@ -3343,22 +3313,21 @@ void Character16::Slot06()
             pendingContextSoundSlot = 0x15;
             remainingHitCount = 1;
         }
-        if (positionY + velocityY < 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 9;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             field0008 = 0xd;
             ResetPose();
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 9;
+                ResetPose();
+            }
         }
         return;
 
@@ -3373,22 +3342,21 @@ void Character16::Slot06()
             pendingContextSoundSlot = 0x14;
             remainingHitCount = 1;
         }
-        if (positionY + velocityY < 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 9;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             field0008 = 0xd;
             ResetPose();
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 9;
+                ResetPose();
+            }
         }
         return;
 
@@ -3414,11 +3382,10 @@ void Character16::Slot06()
         if (field000c >= timing.frameDuration) {
             field000c = 0;
             ++field000a;
-            if (((field000a != 1) || ((*opponentSlot)->positionY >= 0.0)) || ((0x31 < (*opponentSlot)->field0008 && ((*opponentSlot)->field0008 < 0x96)))) {
-                remainingHitCount = 0;
-            }
-            else {
+            if (field000a == 1 && (*opponentSlot)->positionY < 0.0 && ((*opponentSlot)->field0008 < 50 || (*opponentSlot)->field0008 > 149)) {
                 remainingHitCount = 1;
+            } else {
+                remainingHitCount = 0;
             }
             attackCollisionResult = 0;
             if (field000a >= timing.animationFrameCount) {
@@ -3439,37 +3406,36 @@ void Character16::Slot06()
             (*opponentSlot)->facing = -(char)facing;
         }
         velocityY = velocityY + gravity;
-        if (velocityY + positionY <= 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a == 2) {
-                    effect.field0028 = 1;
-                    effect.type = 0x1a8;
-                    effect.x = (double)((char)facing * 0x25) + positionX;
-                    effect.y = -56.0;
-                    effect.flag0018 = (char)facing;
-                    effect.group = 0;
-                    effect.owner = 1;
-                    effect.layer = 1;
-                    EmitLocalEffect(&effect);
-                }
-                if (field000a == 3) {
-                    gravity = 0.035;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-        }
-        else {
+        if (velocityY + positionY > 0.0) {
             ResetFrame();
             positionY = 0.0;
             ResetPose();
             ResetFrame();
             field0008 = 0xd;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a == 2) {
+                effect.field0028 = 1;
+                effect.type = 0x1a8;
+                effect.x = (double)((char)facing * 0x25) + positionX;
+                effect.y = -56.0;
+                effect.flag0018 = (char)facing;
+                effect.group = 0;
+                effect.owner = 1;
+                effect.layer = 1;
+                EmitLocalEffect(&effect);
+            }
+            if (field000a == 3) {
+                gravity = 0.035;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
@@ -3532,15 +3498,13 @@ void Character16::Slot06()
                     field3150 = 0;
                     field313c = 3;
                 }
-                field3140 = 0;
-                while (field3140 < field313c) {
+                for (field3140 = 0; field3140 < field313c; ++field3140) {
                     effect.x = (double)((char)facing * 0x28) + positionX;
                     effect.y = (positionY + -57.0) - (double)((unsigned short)RandomRange(0,0x14));
                     effect.flag0018 = (char)facing;
                     effect.layer = 1;
                     effect.field0028 = 1;
                     EmitLocalEffect(&effect);
-                    ++field3140;
                 }
                 effect.type = 400;
                 effect.x = (double)((char)facing * 0x1e) + positionX;
@@ -3591,8 +3555,7 @@ void Character16::Slot06()
                     field3150 = 0;
                     field313c = 1;
                 }
-                field3140 = 0;
-                while (field3140 < field313c) {
+                for (field3140 = 0; field3140 < field313c; ++field3140) {
                     effect.y = positionY + -67.0;
                     if (field3150 == 0) {
                         effect.y = (positionY + -57.0) - (double)((unsigned short)RandomRange(0,0x14));
@@ -3601,7 +3564,6 @@ void Character16::Slot06()
                     effect.flag0018 = (char)facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
-                    ++field3140;
                 }
                 effect.type = 400;
                 effect.x = (double)((char)facing * 0x1e) + positionX;
@@ -3668,8 +3630,7 @@ void Character16::Slot06()
                     effect.type = 0x198;
                     field313c = 1;
                 }
-                field3140 = 0;
-                while (field3140 < field313c) {
+                for (field3140 = 0; field3140 < field313c; ++field3140) {
                     effect.y = positionY + -67.0;
                     if ((field3138 < 8) && (3 < field3138)) {
                         effect.y = (positionY + -57.0) - (double)((unsigned short)RandomRange(0,0x14));
@@ -3677,7 +3638,6 @@ void Character16::Slot06()
                     effect.flag0018 = (char)facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
-                    ++field3140;
                 }
                 effect.type = 400;
                 effect.x = (double)((char)facing * 0x1e) + positionX;
@@ -3708,8 +3668,7 @@ void Character16::Slot06()
                     effect.type = 0x198;
                     field313c = 1;
                 }
-                field3140 = 0;
-                while (field3140 < field313c) {
+                for (field3140 = 0; field3140 < field313c; ++field3140) {
                     effect.y = positionY + -67.0;
                     if ((field3138 < 8) && (3 < field3138)) {
                         effect.y = (positionY + -57.0) - (double)((unsigned short)RandomRange(0,0x14));
@@ -3717,7 +3676,6 @@ void Character16::Slot06()
                     effect.flag0018 = (char)facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
-                    ++field3140;
                 }
                 effect.type = 400;
                 effect.x = (double)((char)facing * 0x1e) + positionX;
@@ -3747,6 +3705,7 @@ void Character16::Slot06()
             ResetPose();
             field0008 = 0xff;
             facing = -(char)facing;
+            return;
         }
         else {
             if ((field000a < 0x13) && (positionY < 0.0)) {
@@ -3801,44 +3760,38 @@ void Character16::Slot06()
             velocityX = -velocityX;
             gravity = 0.035;
         }
-        if (((field000a < 4) || (positionY >= 0.0)) || (velocityY = velocityY + gravity, positionY + velocityY < 0.0)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 1) {
-                    attackCollisionResult = 0;
-                }
-                if ((field000a == 3) && (field000c == 0)) {
-                    velocityY = -1.0;
-                    pendingCharacterSoundSlot = 4;
-                    if ((3.0 <= (positionY - (*opponentSlot)->positionY) - 50.0) || ((positionY - (*opponentSlot)->positionY) - 50.0 <= -3.0)) {
-                        if ((10.0 <= (positionY - (*opponentSlot)->positionY) - 50.0) || ((positionY - (*opponentSlot)->positionY) - 50.0 <= -10.0)) {
-                            field000a = 5;
-                        }
-                        else {
-                            field000a = 4;
-                        }
-                    }
-                }
-                else {
-                    if ((field000a == 4) && (field000c == 0)) {
-                        field000a = 6;
-                    }
-                    if ((field000a == 5) && (field000c == 0)) {
-                        field000a = 6;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field000a -= 2;
-                    }
-                }
-            }
-        }
-        else {
+        if (field000a > 3 && positionY < 0.0 && (velocityY = velocityY + gravity, positionY + velocityY >= 0.0)) {
             positionY = 0.0;
             ResetFrame();
             ResetPose();
             field0008 = 0xd;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 1) {
+                attackCollisionResult = 0;
+            }
+            if ((field000a == 3) && (field000c == 0)) {
+                velocityY = -1.0;
+                pendingCharacterSoundSlot = 4;
+                if ((positionY - (*opponentSlot)->positionY) - 50.0 < 3.0 && (positionY - (*opponentSlot)->positionY) - 50.0 > -3.0) return;
+                if ((positionY - (*opponentSlot)->positionY) - 50.0 < 10.0 && (positionY - (*opponentSlot)->positionY) - 50.0 > -10.0) { field000a = 4; } else { field000a = 5; }
+                return;
+            }
+            else {
+                if ((field000a == 4) && (field000c == 0)) {
+                    field000a = 6;
+                }
+                if ((field000a == 5) && (field000c == 0)) {
+                    field000a = 6;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field000a -= 2;
+                }
+            }
         }
         return;
 
@@ -3854,6 +3807,7 @@ void Character16::Slot06()
             ResetPose();
             field0008 = 0x103;
             facing = -(char)facing;
+            return;
         }
         else {
             if ((field000a < 0x13) && (positionY < 0.0)) {
@@ -3913,6 +3867,7 @@ void Character16::Slot06()
             ResetPose();
             field0008 = 0xff;
             facing = -(char)facing;
+            return;
         }
         else {
             if ((field000a < 0x13) && (positionY < 0.0)) {
@@ -3987,6 +3942,7 @@ void Character16::Slot06()
             ResetPose();
             field0008 = 0x102;
             facing = -(char)facing;
+            return;
         }
         else {
             if ((field000a < 0x13) && (positionY < 0.0)) {
@@ -4048,12 +4004,14 @@ void Character16::Slot06()
                 field3138 = 0;
                 field000a = 0;
                 field000c = 0;
+                return;
             }
             else {
                 ResetPose();
                 field0008 = 0xfe;
                 facing = -(char)facing;
             }
+            return;
         }
         else {
             if ((field000a < 0x13) && (positionY < 0.0)) {
@@ -4108,42 +4066,41 @@ void Character16::Slot06()
             velocityX = -velocityX;
             gravity = 0.035;
         }
-        if (((field000a < 4) || (positionY >= 0.0)) || (velocityY = velocityY + gravity, positionY + velocityY < 0.0)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 1) {
-                    attackCollisionResult = 0;
-                }
-                if ((field000a == 3) && (field000c == 0)) {
-                    velocityY = -1.0;
-                    pendingCharacterSoundSlot = 4;
-                    if ((8.0 <= (positionY - (*opponentSlot)->positionY) - 40.0) || ((positionY - (*opponentSlot)->positionY) - 40.0 <= -8.0)) {
-                        field000a = 5;
-                    }
-                    else {
-                        field000a = 4;
-                    }
-                }
-                else {
-                    if ((field000a == 4) && (field000c == 0)) {
-                        field000a = 6;
-                    }
-                    if ((field000a == 5) && (field000c == 0)) {
-                        field000a = 6;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field000a -= 2;
-                    }
-                }
-            }
-        }
-        else {
+        if (field000a > 3 && positionY < 0.0 && (velocityY = velocityY + gravity, positionY + velocityY >= 0.0)) {
             positionY = 0.0;
             ResetFrame();
             ResetPose();
             field0008 = 0xd;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 1) {
+                attackCollisionResult = 0;
+            }
+            if ((field000a == 3) && (field000c == 0)) {
+                velocityY = -1.0;
+                pendingCharacterSoundSlot = 4;
+                if ((positionY - (*opponentSlot)->positionY) - 40.0 < 8.0 && (positionY - (*opponentSlot)->positionY) - 40.0 > -8.0) {
+                    field000a = 4;
+                } else {
+                    field000a = 5;
+                }
+                return;
+            }
+            else {
+                if ((field000a == 4) && (field000c == 0)) {
+                    field000a = 6;
+                }
+                if ((field000a == 5) && (field000c == 0)) {
+                    field000a = 6;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field000a -= 2;
+                }
+            }
         }
         return;
 
@@ -4270,26 +4227,14 @@ void Character16::Slot06()
                 field3138 = 0x5a;
             }
             outgoingPushbackActive = 1;
-            if (((double)((char)facing * 0x39) + positionX < (*opponentSlot)->positionX) && ((char)facing == 1)) {
-                outgoingPushbackVelocityX = (double)-(int)(*opponentSlot)->facing * (double)field3138 * 0.01;
+            if (((*opponentSlot)->positionX > (double)((char)facing * 0x39) + positionX) && ((char)facing == 1)) {
+                outgoingPushbackVelocityX = (double)field3138 * 0.01 * (double)-(int)(*opponentSlot)->facing;
             }
             if (((*opponentSlot)->positionX < (double)((char)facing * 0x39) + positionX) && ((char)facing == -1)) {
-                outgoingPushbackVelocityX = (double)(int)(*opponentSlot)->facing * (double)field3138 * 0.01;
+                outgoingPushbackVelocityX = (double)field3138 * 0.01 * (double)(int)(*opponentSlot)->facing;
             }
         }
-        if ((field000a < 5) || (attackCollisionResult != 3)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 4 && attackCollisionResult == 3) {
             if (((char)facing == 1) && (positionX < 100.0)) {
                 positionX = 100.0;
             }
@@ -4312,6 +4257,17 @@ void Character16::Slot06()
             (*opponentSlot)->positionY = 0.0;
             (*opponentSlot)->positionX = (double)((char)facing * 0x39) + positionX;
             (*opponentSlot)->facing = (char)facing;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+            }
         }
         return;
 
@@ -4321,63 +4277,62 @@ void Character16::Slot06()
             velocityY = 0.0;
             horizontalDeceleration = 0.0;
         }
-        if (((field000a != 0xb) && (field000a != 0xc)) || (velocityY = velocityY + 0.03, positionY + velocityY < 0.0)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if ((field000a == 7) && (field000c == 0)) {
-                    pendingCharacterSoundSlot = 6;
-                }
-                if ((field000a == 0xb) && (field000c == 0)) {
-                    SetVerticalShake(4,10);
-                    velocityX = 1.2;
-                    velocityY = -1.25;
-                    (*opponentSlot)->positionY = -50.0;
-                    (*opponentSlot)->positionX = positionX - (double)((char)facing * 0x46);
-                    (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->ResetFrame();
-                    (*opponentSlot)->field0008 = 0x3f;
-                    (*opponentSlot)->knockbackVelocityX = 0.0;
-                    (*opponentSlot)->knockbackVelocityY = -2.5;
-                    ApplyDamage(0x5dc,500.0);
-                    pendingCharacterSoundSlot = 7;
-                    (*opponentSlot)->airActionDisabled = 1;
-                    effect.type = 0x48;
-                    effect.x = (double)((int)positionX + (char)facing * -0x46);
-                    effect.y = (double)((int)positionY + -0x3c);
-                    effect.group = '\x02';
-                    effect.owner = 1;
-                    effect.layer = 1;
-                    contextOwner->EmitEffect(&effect);
-                    effect.type = 0x19d;
-                    effect.owner = 1;
-                    effect.x = (double)(int)positionX;
-                    effect.y = (double)(int)positionY;
-                    effect.group = 0;
-                    effect.layer = 1;
-                    effect.flag0018 = (char)facing;
-                    EmitLocalEffect(&effect);
-                    effect.type = 0x19e;
-                    effect.owner = 1;
-                    effect.x = (double)(int)positionX;
-                    effect.y = (double)(int)positionY;
-                    effect.group = 0;
-                    effect.layer = 1;
-                    effect.flag0018 = (char)facing;
-                    EmitLocalEffect(&effect);
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-        }
-        else {
+        if ((field000a == 11 || field000a == 12) && (velocityY = velocityY + 0.03, positionY + velocityY >= 0.0)) {
             ResetFrame();
             positionY = 0.0;
             ResetPose();
             field0008 = 0xd;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if ((field000a == 7) && (field000c == 0)) {
+                pendingCharacterSoundSlot = 6;
+            }
+            if ((field000a == 0xb) && (field000c == 0)) {
+                SetVerticalShake(4,10);
+                velocityX = 1.2;
+                velocityY = -1.25;
+                (*opponentSlot)->positionY = -50.0;
+                (*opponentSlot)->positionX = positionX - (double)((char)facing * 0x46);
+                (*opponentSlot)->ResetPose();
+                (*opponentSlot)->ResetFrame();
+                (*opponentSlot)->field0008 = 0x3f;
+                (*opponentSlot)->knockbackVelocityX = 0.0;
+                (*opponentSlot)->knockbackVelocityY = -2.5;
+                ApplyDamage(0x5dc,500.0);
+                pendingCharacterSoundSlot = 7;
+                (*opponentSlot)->airActionDisabled = 1;
+                effect.type = 0x48;
+                effect.x = (double)((int)positionX - (char)facing * 0x46);
+                effect.y = (double)((int)positionY + -0x3c);
+                effect.group = '\x02';
+                effect.owner = 1;
+                effect.layer = 1;
+                contextOwner->EmitEffect(&effect);
+                effect.type = 0x19d;
+                effect.owner = 1;
+                effect.x = (double)(int)positionX;
+                effect.y = (double)(int)positionY;
+                effect.group = 0;
+                effect.layer = 1;
+                effect.flag0018 = (char)facing;
+                EmitLocalEffect(&effect);
+                effect.type = 0x19e;
+                effect.owner = 1;
+                effect.x = (double)(int)positionX;
+                effect.y = (double)(int)positionY;
+                effect.group = 0;
+                effect.layer = 1;
+                effect.flag0018 = (char)facing;
+                EmitLocalEffect(&effect);
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
@@ -4397,26 +4352,14 @@ void Character16::Slot06()
                 field3138 = 0x78;
             }
             outgoingPushbackActive = 1;
-            if (((double)((char)facing * 0x39) + positionX < (*opponentSlot)->positionX) && ((char)facing == 1)) {
-                outgoingPushbackVelocityX = (double)-(int)(*opponentSlot)->facing * (double)field3138 * 0.01;
+            if (((*opponentSlot)->positionX > (double)((char)facing * 0x39) + positionX) && ((char)facing == 1)) {
+                outgoingPushbackVelocityX = (double)field3138 * 0.01 * (double)-(int)(*opponentSlot)->facing;
             }
             if (((*opponentSlot)->positionX < (double)((char)facing * 0x39) + positionX) && ((char)facing == -1)) {
-                outgoingPushbackVelocityX = (double)(int)(*opponentSlot)->facing * (double)field3138 * 0.01;
+                outgoingPushbackVelocityX = (double)field3138 * 0.01 * (double)(int)(*opponentSlot)->facing;
             }
         }
-        if ((field000a < 5) || (attackCollisionResult != 3)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 4 && attackCollisionResult == 3) {
             if (((char)facing == 1) && (positionX < 100.0)) {
                 positionX = 100.0;
             }
@@ -4439,6 +4382,17 @@ void Character16::Slot06()
             (*opponentSlot)->positionY = 0.0;
             (*opponentSlot)->positionX = (double)((char)facing * 0x39) + positionX;
             (*opponentSlot)->facing = (char)facing;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+            }
         }
         return;
 
@@ -4448,63 +4402,62 @@ void Character16::Slot06()
             velocityY = 0.0;
             horizontalDeceleration = 0.0;
         }
-        if (((field000a != 0xb) && (field000a != 0xc)) || (velocityY = velocityY + 0.03, positionY + velocityY < 0.0)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if ((field000a == 7) && (field000c == 0)) {
-                    pendingCharacterSoundSlot = 6;
-                }
-                if ((field000a == 0xb) && (field000c == 0)) {
-                    SetVerticalShake(4,10);
-                    velocityX = 1.2;
-                    velocityY = -1.25;
-                    (*opponentSlot)->positionY = -50.0;
-                    (*opponentSlot)->positionX = positionX - (double)((char)facing * 0x46);
-                    (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->ResetFrame();
-                    (*opponentSlot)->field0008 = 0x3f;
-                    (*opponentSlot)->knockbackVelocityX = 0.0;
-                    (*opponentSlot)->knockbackVelocityY = -2.5;
-                    ApplyDamage(0x5dc,500.0);
-                    pendingCharacterSoundSlot = 7;
-                    (*opponentSlot)->airActionDisabled = 1;
-                    effect.type = 0x48;
-                    effect.x = (double)((int)positionX + (char)facing * -0x46);
-                    effect.y = (double)((int)positionY + -0x3c);
-                    effect.group = '\x02';
-                    effect.owner = 1;
-                    effect.layer = 1;
-                    contextOwner->EmitEffect(&effect);
-                    effect.type = 0x19d;
-                    effect.owner = 1;
-                    effect.x = (double)(int)positionX;
-                    effect.y = (double)(int)positionY;
-                    effect.group = 0;
-                    effect.layer = 1;
-                    effect.flag0018 = (char)facing;
-                    EmitLocalEffect(&effect);
-                    effect.type = 0x19e;
-                    effect.owner = 1;
-                    effect.x = (double)(int)positionX;
-                    effect.y = (double)(int)positionY;
-                    effect.group = 0;
-                    effect.layer = 1;
-                    effect.flag0018 = (char)facing;
-                    EmitLocalEffect(&effect);
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-        }
-        else {
+        if ((field000a == 11 || field000a == 12) && (velocityY = velocityY + 0.03, positionY + velocityY >= 0.0)) {
             ResetFrame();
             positionY = 0.0;
             ResetPose();
             field0008 = 0xd;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if ((field000a == 7) && (field000c == 0)) {
+                pendingCharacterSoundSlot = 6;
+            }
+            if ((field000a == 0xb) && (field000c == 0)) {
+                SetVerticalShake(4,10);
+                velocityX = 1.2;
+                velocityY = -1.25;
+                (*opponentSlot)->positionY = -50.0;
+                (*opponentSlot)->positionX = positionX - (double)((char)facing * 0x46);
+                (*opponentSlot)->ResetPose();
+                (*opponentSlot)->ResetFrame();
+                (*opponentSlot)->field0008 = 0x3f;
+                (*opponentSlot)->knockbackVelocityX = 0.0;
+                (*opponentSlot)->knockbackVelocityY = -2.5;
+                ApplyDamage(0x5dc,500.0);
+                pendingCharacterSoundSlot = 7;
+                (*opponentSlot)->airActionDisabled = 1;
+                effect.type = 0x48;
+                effect.x = (double)((int)positionX - (char)facing * 0x46);
+                effect.y = (double)((int)positionY + -0x3c);
+                effect.group = '\x02';
+                effect.owner = 1;
+                effect.layer = 1;
+                contextOwner->EmitEffect(&effect);
+                effect.type = 0x19d;
+                effect.owner = 1;
+                effect.x = (double)(int)positionX;
+                effect.y = (double)(int)positionY;
+                effect.group = 0;
+                effect.layer = 1;
+                effect.flag0018 = (char)facing;
+                EmitLocalEffect(&effect);
+                effect.type = 0x19e;
+                effect.owner = 1;
+                effect.x = (double)(int)positionX;
+                effect.y = (double)(int)positionY;
+                effect.group = 0;
+                effect.layer = 1;
+                effect.flag0018 = (char)facing;
+                EmitLocalEffect(&effect);
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
@@ -4540,30 +4493,14 @@ void Character16::Slot06()
                 field3138 = 0x96;
             }
             outgoingPushbackActive = 1;
-            if (((double)((char)facing * 0x39) + positionX < (*opponentSlot)->positionX) && ((char)facing == 1)) {
-                outgoingPushbackVelocityX = (double)-(int)(*opponentSlot)->facing * (double)field3138 * 0.01;
+            if (((*opponentSlot)->positionX > (double)((char)facing * 0x39) + positionX) && ((char)facing == 1)) {
+                outgoingPushbackVelocityX = (double)field3138 * 0.01 * (double)-(int)(*opponentSlot)->facing;
             }
             if (((*opponentSlot)->positionX < (double)((char)facing * 0x39) + positionX) && ((char)facing == -1)) {
-                outgoingPushbackVelocityX = (double)(int)(*opponentSlot)->facing * (double)field3138 * 0.01;
+                outgoingPushbackVelocityX = (double)field3138 * 0.01 * (double)(int)(*opponentSlot)->facing;
             }
         }
-        if ((field000a < 5) || (attackCollisionResult != 3)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if ((field000a == 7) && (field313c < 3)) {
-                    ++field313c;
-                    --field000a;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 4 && attackCollisionResult == 3) {
             if (((char)facing == 1) && (positionX < 100.0)) {
                 positionX = 100.0;
             }
@@ -4586,6 +4523,21 @@ void Character16::Slot06()
             (*opponentSlot)->positionY = 0.0;
             (*opponentSlot)->positionX = (double)((char)facing * 0x39) + positionX;
             (*opponentSlot)->facing = (char)facing;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if ((field000a == 7) && (field313c < 3)) {
+                ++field313c;
+                --field000a;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+            }
         }
         return;
 
@@ -4595,63 +4547,62 @@ void Character16::Slot06()
             velocityY = 0.0;
             horizontalDeceleration = 0.0;
         }
-        if (((field000a != 0xb) && (field000a != 0xc)) || (velocityY = velocityY + 0.03, positionY + velocityY < 0.0)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if ((field000a == 7) && (field000c == 0)) {
-                    pendingCharacterSoundSlot = 6;
-                }
-                if ((field000a == 0xb) && (field000c == 0)) {
-                    SetVerticalShake(4,10);
-                    velocityX = 1.2;
-                    velocityY = -1.25;
-                    (*opponentSlot)->positionY = -50.0;
-                    (*opponentSlot)->positionX = positionX - (double)((char)facing * 0x46);
-                    (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->ResetFrame();
-                    (*opponentSlot)->field0008 = 0x3f;
-                    (*opponentSlot)->knockbackVelocityX = 0.0;
-                    (*opponentSlot)->knockbackVelocityY = -3.5;
-                    ApplyDamage(0x6d6,500.0);
-                    pendingCharacterSoundSlot = 7;
-                    (*opponentSlot)->airActionDisabled = 1;
-                    effect.type = 0x48;
-                    effect.x = (double)((int)positionX + (char)facing * -0x46);
-                    effect.y = (double)((int)positionY + -0x3c);
-                    effect.group = '\x02';
-                    effect.owner = 1;
-                    effect.layer = 1;
-                    contextOwner->EmitEffect(&effect);
-                    effect.type = 0x19d;
-                    effect.owner = 1;
-                    effect.x = (double)(int)positionX;
-                    effect.y = (double)(int)positionY;
-                    effect.group = 0;
-                    effect.layer = 1;
-                    effect.flag0018 = (char)facing;
-                    EmitLocalEffect(&effect);
-                    effect.type = 0x19e;
-                    effect.owner = 1;
-                    effect.x = (double)(int)positionX;
-                    effect.y = (double)(int)positionY;
-                    effect.group = 0;
-                    effect.layer = 1;
-                    effect.flag0018 = (char)facing;
-                    EmitLocalEffect(&effect);
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-        }
-        else {
+        if ((field000a == 11 || field000a == 12) && (velocityY = velocityY + 0.03, positionY + velocityY >= 0.0)) {
             ResetFrame();
             positionY = 0.0;
             ResetPose();
             field0008 = 0xd;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if ((field000a == 7) && (field000c == 0)) {
+                pendingCharacterSoundSlot = 6;
+            }
+            if ((field000a == 0xb) && (field000c == 0)) {
+                SetVerticalShake(4,10);
+                velocityX = 1.2;
+                velocityY = -1.25;
+                (*opponentSlot)->positionY = -50.0;
+                (*opponentSlot)->positionX = positionX - (double)((char)facing * 0x46);
+                (*opponentSlot)->ResetPose();
+                (*opponentSlot)->ResetFrame();
+                (*opponentSlot)->field0008 = 0x3f;
+                (*opponentSlot)->knockbackVelocityX = 0.0;
+                (*opponentSlot)->knockbackVelocityY = -3.5;
+                ApplyDamage(0x6d6,500.0);
+                pendingCharacterSoundSlot = 7;
+                (*opponentSlot)->airActionDisabled = 1;
+                effect.type = 0x48;
+                effect.x = (double)((int)positionX - (char)facing * 0x46);
+                effect.y = (double)((int)positionY + -0x3c);
+                effect.group = '\x02';
+                effect.owner = 1;
+                effect.layer = 1;
+                contextOwner->EmitEffect(&effect);
+                effect.type = 0x19d;
+                effect.owner = 1;
+                effect.x = (double)(int)positionX;
+                effect.y = (double)(int)positionY;
+                effect.group = 0;
+                effect.layer = 1;
+                effect.flag0018 = (char)facing;
+                EmitLocalEffect(&effect);
+                effect.type = 0x19e;
+                effect.owner = 1;
+                effect.x = (double)(int)positionX;
+                effect.y = (double)(int)positionY;
+                effect.group = 0;
+                effect.layer = 1;
+                effect.flag0018 = (char)facing;
+                EmitLocalEffect(&effect);
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
@@ -4917,6 +4868,7 @@ void Character16::Slot06()
             ResetFrame();
             field0008 = 0x130;
             (*opponentSlot)->hitstopFrames = 0x1c2;
+            return;
         }
         else {
             ++field000c;
@@ -4997,6 +4949,7 @@ void Character16::Slot06()
             ResetFrame();
             field0008 = 0x132;
             (*opponentSlot)->hitstopFrames = 0x1c2;
+            return;
         }
         else {
             ++field000c;
@@ -5081,6 +5034,7 @@ void Character16::Slot06()
             ResetFrame();
             field0008 = 0x134;
             (*opponentSlot)->hitstopFrames = 0x1c2;
+            return;
         }
         else {
             ++field000c;
@@ -5297,6 +5251,7 @@ void Character16::Slot06()
             contextOwner->FadeMusic(-10000,1000);
             contextOwner->state1420e = 30000;
             (*opponentSlot)->contextOwner->state1420e = 30000;
+            return;
         }
         else {
             ++field000c;
@@ -5305,7 +5260,7 @@ void Character16::Slot06()
                 ++field000a;
                 attackCollisionResult = 0;
                 if (field000a == 6) {
-                    positionX = (double)((char)facing * 0x28) + (*opponentSlot)->positionX;
+                    positionX = (*opponentSlot)->positionX + (double)((char)facing * 0x28);
                     facing = -(char)facing;
                     hitstunFrames = 0x96;
                     meter = (short)meter + -3000;
@@ -5408,9 +5363,11 @@ void Character16::Slot06()
                 ++field3138;
                 field000a = 3;
             }
-            if ((field000a == 5) && ((0 < (*opponentSlot)->health || ((char)field00ac != *(char *)(contextOwner + 0x134e))))) {
+            if (field000a == 5) {
+                if ((*opponentSlot)->health <= 0 && (char)field00ac == (char)contextOwner->selection134e) goto finishAkikoAnimation;
                 contextOwner->FadeMusic(0,1000);
             }
+            finishAkikoAnimation:
             if (field000a >= timing.animationFrameCount) {
                 FaceOpponent();
                 ResetPose();

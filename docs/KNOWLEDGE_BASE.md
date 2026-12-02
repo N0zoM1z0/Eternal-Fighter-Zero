@@ -11009,10 +11009,14 @@ All 135 table destinations are distinct native instruction starts, covering
 134 explicit states and the real default at 007125AC. The original frame is
 0x358, receiver EBP-54, with no extra saved registers.
 
-The complete candidate currently builds to 62,544 versus 62,609 original bytes,
-with 1,406 relocations and 124 conversions. Strict extent rejection remains
-open; no Source/Exact credit is added. Five calls use the accepted FadeMusic
-int/short signature; real context timer writes use state1420c/state1420e.
-Shared headers are unchanged. Continue from the source and private
-.analysis/akiko-state diagnostics; generation/refinement scripts are not
-idempotent updates to the current source.
+The complete candidate now builds to 62,609 bytes with 1,406 original-bound
+relocations (336 direct calls, 933 binary64 operands and 137 owned labels)
+and 124 conversions. Private complete strict comparison has zero differences;
+final-source canonical replay is pending, without Source/Exact credit. Five
+FadeMusic calls preserve its accepted int/short signature. Context timers use
+state1420c/state1420e and state 319 reads signed selection134e. Preserve actual
+for-loop increment placement, pushback operand order and ordered distance
+intervals. The negated music boolean was byte-neutral; its explicit native
+skip edge joins animation completion and recovers the original jump. Complete
+comparison caught seventeen incorrect local joins. Shared headers are unchanged.
+Continue from the source and private .analysis/akiko-state context.
