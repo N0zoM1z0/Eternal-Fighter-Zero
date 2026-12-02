@@ -210,6 +210,14 @@ root `.analysis/*nagamori_state*.py` scripts. The source is the baseline;
 the generation/refinement scripts are not idempotent updates to run on it.
 No EFZ compiler or analyzer job was left running at handoff.
 
+Scene9::Step's result-background release now names scalar operator delete,
+matching the actual 00777E20 five-byte delete.obj wrapper to CRT free 00779068.
+The previous std::free source/recipe incorrectly assigned _free to that wrapper.
+Only scene9-step was rebuilt: all 4,896 bytes/39 fields remain Exact; the
+co-emitted 44-byte Secondary deletion helper also matches completely. The
+fresh affected certificate is docs/evidence/scene9-step-exact.json. Shared
+headers and other historical certificates were not changed.
+
 ## Other active workbenches
 
 | Owner | Current location / limitation |

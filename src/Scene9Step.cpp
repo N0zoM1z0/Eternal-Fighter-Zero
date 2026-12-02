@@ -1,7 +1,7 @@
 // Result/round-transition owner at original 0x007714E0.
 // Natural VC7.1 C++ recreation of the complete results transition/round state.
 #include "Engine.h"
-#include <cstdlib>
+#include <new>
 
 typedef char Scene9StepFullNativeLayout[(sizeof(Scene9) == 0x474) ? 1 : -1];
 
@@ -21,7 +21,7 @@ unsigned char Scene9::Step()
         contextOwner->field1360 |= 1 << contextOwner->flag0f32;
         if (contextOwner->blob) {
             void *releasedBackground = contextOwner->blob;
-            std::free(releasedBackground);
+            ::operator delete(releasedBackground);
             contextOwner->blob = 0;
         }
         if (contextOwner->flag14283 > 0)

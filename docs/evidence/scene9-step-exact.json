@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "Original EFZ PE full-function binary codegen identity from authored VC7.1 natural C++",
-  "method": "One selected unit /Od /G6 /MT /Gy /GS /W3 compiler build; all 4896 bytes checked including return; 39 PE-bound original call targets independently decoded at exact COFF offsets; no byte masking or padding",
+  "method": "One selected pinned /Od /G6 /MT /Gy /GS /W3 build; all 4896 bytes and 39 independently original-bound relocations compare strictly, including the actual scalar operator-delete symbol. The co-emitted 44-byte Secondary deletion helper is separately compared with both original-bound relocations.",
   "owner": "Scene9::Step result, round and score transition state machine",
   "original_extent": {
     "address": "0x007714E0",
@@ -63,8 +63,8 @@
           "target": 7831072,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "_free",
-          "evidence": "Native EFZ PE 0x007715E9 direct call relocation to _free (0x00777E20)",
+          "symbol": "??3@YAXPAX@Z",
+          "evidence": "Native EFZ PE call field 0x007715E9 targets scalar operator delete at 0x00777E20; locked VC7.1 delete.obj defines ??3@YAXPAX@Z as the complete five-byte tail jump to CRT _free at 0x00779068. Independent accepted operator-delete callers bind the same entry; see docs/KNOWLEDGE_BASE.md#scene9-result-release-callee-identity.",
           "addend": 0
         },
         {
@@ -380,19 +380,71 @@
       "symbol": "?Step@Scene9@@UAEEXZ",
       "target_address": "0x007714E0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "18e3c4fe0715bfc1e27eaa360be061a61802da7b663feb4b44e41b92b7140312",
-      "object_sha256": "48919fa5c67164d0b89bf3d67f027d7cfd124e87ae01cba37afffdefc9f638e3",
-      "source_sha256": "683aef10f308c3d49e7fc28272613a46d2c1c22bcbeb31fdbc0022a73fef021e",
+      "boundary_ledger_sha256": "5b901965c3a00002c6d03ddc0d896223a752bd82e81155cc29309a488b3799b3",
+      "object_sha256": "c9a1fb30ab3594427129dd0899eba83af6c031cc5e4cfcbeb0533db566da5afe",
+      "source_sha256": "81fb767c7454cbdea6d59be6e051a9d46f28cb7a4ee540289a1c6fb403141896",
       "dependencies": {
-        "src/Engine.h": "e542c7bcb52735d0bde1268d596459a1b0166ed8e6770ac2dd0989e7f076b490",
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "9602393b1205588a8a4810be01a6ab7d62a12b9d17e74fac4f4df4d8557dc812",
+      "units_manifest_sha256": "19ce8ff5bb0dfa136fd67928c9fef5e71feee05ddd4082f4e733568f4fec6921",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "3e1490aaacc43b45a1a64dd117fa53528abb6ab2874609bb4578a6b8f69cca82",
+      "unit_sha256": "6e5a2bc94917a141d3d22a0049ccbc8ac9a7ebd7065628c3b464400701985263",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
+    }
+  ],
+  "release_callee_review": {
+    "input_library": ".tools/msvc710/Vc7/lib/libcmt.lib",
+    "input_library_sha256": "6e2b3742e58245de52149137f64281b73db1487a07a31e165fff269fbf9b2ee8",
+    "member": "build/intel/mt_obj/delete.obj",
+    "member_data_offset": 853016,
+    "input_object_sha256": "93a30f12e56b6d776254cd68227b348dd71f8043a7e8d436c18ad3d4be3b119e",
+    "defined_symbol": "??3@YAXPAX@Z",
+    "complete_input_wrapper_bytes": 5,
+    "original_entry": "0x00777E20",
+    "original_tail_destination": "0x00779068",
+    "independent_accepted_operator_delete_bindings": 35,
+    "qualification": "Corrected caller symbol identity; the downstream CRT _free body, SEH and runtime closure remain open."
+  },
+  "coemitted_helpers": [
+    {
+      "method": "Co-emitted helper from the freshly verified Scene9Step.cpp object; full existing original helper recipe and target extent.",
+      "owner": "scene9-step",
+      "helper": "startup-secondary-delete",
+      "symbol": "??_GSecondary@@QAEPAXI@Z",
+      "target_address": "0x00401920",
+      "input_object": "build/match-units/scene9-step/Scene9Step.obj",
+      "report": {
+        "result": "exact",
+        "size": 44,
+        "matched_bytes": 44,
+        "difference_count": 0,
+        "first_differences": [],
+        "relocations": [
+          {
+            "offset": 11,
+            "target": 4254896,
+            "type": "REL32",
+            "type_id": 20,
+            "symbol": "??1Secondary@@QAE@XZ",
+            "evidence": "docs/KNOWLEDGE_BASE.md#startup-and-window-ownership; original complete disassembly and named PE imports",
+            "addend": 0
+          },
+          {
+            "offset": 28,
+            "target": 7831072,
+            "type": "REL32",
+            "type_id": 20,
+            "symbol": "??3@YAXPAX@Z",
+            "evidence": "docs/KNOWLEDGE_BASE.md#startup-and-window-ownership; original complete disassembly and named PE imports",
+            "addend": 0
+          }
+        ],
+        "relocated_sha256": "1afce46d1eedc426c885bb646330ef3560f360acc163ac5f70eda5720a09c74f",
+        "target_extent_sha256": "1afce46d1eedc426c885bb646330ef3560f360acc163ac5f70eda5720a09c74f"
+      }
     }
   ]
 }

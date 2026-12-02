@@ -11987,3 +11987,31 @@ Reproducer `.analysis/review_crt_parser_output_boundaries.py` saves all original
 fields, pending identities, full local table comparisons, data definitions and
 native CFG review in `.analysis/crt-origin-review/decimal/parser-output-boundaries.json`.
 No source, match recipe or accepted proof changed; no compiler cohort was run.
+
+### Scene9 result release callee identity
+
+CRT output follow-up exposed an old accepted symbol mismatch in Scene9::Step:
+the call field at 007715E9 targets 00777E20, while the actual CRT _free used
+by output is at 00779068. The five-byte native entry at 00777E20 tail-jumps
+to 00779068. Locked libcmt.lib member build/intel/mt_obj/delete.obj explicitly
+defines that five-byte wrapper as scalar operator delete, ??3@YAXPAX@Z, with
+one REL32 reference to _free. Thirty-five independently accepted operator-delete
+bindings already identify 00777E20, including configuration reader/writer
+callers. The provisional analyzer name _free on the jump entry did not prove
+a C free symbol there.
+
+Scene9Step.cpp now calls ::operator delete(releasedBackground) through <new>;
+its recipe names the actual ??3@YAXPAX@Z symbol at offset 265. The destination
+stays 00777E20. This corrects the previous symbol mismatch: the old
+source emitted _free and the recipe mapped it onto the operator-delete wrapper.
+The original call is not redirected to CRT free at 00779068. Local names,
+release/clear ordering and shared headers remain unchanged.
+
+Selected native replay of scene9-step compares all 4,896 bytes and 39 fields
+with zero differences and the same original extent hash. This TU emits only
+Step and Secondary's 44-byte scalar-deleting helper; the helper also compares
+fully with both original-bound fields using its existing accepted recipe.
+The build is serial, one CPU, nice 10, bounded, exit zero. The affected public
+certificate and Exact ledger hashes are taken from this real fresh comparison;
+other historical certificates are not refreshed. No new Exact function or
+coverage is claimed. The downstream CRT free/SEH owner remains open.
