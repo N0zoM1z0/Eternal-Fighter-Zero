@@ -664,7 +664,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077834F,56,0x00778386,56,FUN_0077834f,false,0x0077834F:0x00778386,unreviewed
 0x00778397,30,0x007783B4,30,__fpmath,false,0x00778397:0x007783B4,unreviewed
 0x007783B8,117,0x0077842C,117,FUN_007783b8,false,0x007783B8:0x0077842C,unreviewed
-0x0077842D,177,0x007784DD,177,_fabs,false,0x0077842D:0x007784DD,unreviewed
+0x0077842D,177,0x007784DD,177,_fabs,false,0x0077842D:0x007784DD,reviewed
 0x007784E0,139,0x0077856A,139,_strlen,false,0x007784E0:0x0077856A,reviewed
 0x0077856B,87,0x007785C1,87,_vsprintf,false,0x0077856B:0x007785C1,unreviewed
 0x007785C2,48,0x007785F1,48,__vscprintf,false,0x007785C2:0x007785F1,unreviewed
@@ -717,7 +717,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00779B08,22,0x00779B1D,22,__checkTOS_withFB,false,0x00779B08:0x00779B1D,reviewed
 0x00779B2B,42,0x00779B54,42,__math_exit,false,0x00779B2B:0x00779B54,unreviewed
 0x00779C10,23,0x00779C26,23,FUN_00779c10,false,0x00779C10:0x00779C26,unreviewed
-0x00779C27,60,0x00779C62,60,__startOneArgErrorHandling,false,0x00779C27:0x00779C62,unreviewed
+0x00779C27,60,0x00779C62,60,__startOneArgErrorHandling,false,0x00779C27:0x00779C62,reviewed
 0x00779C63,60,0x00779C9E,60,FUN_00779c63,false,0x00779C63:0x00779C9E,unreviewed
 0x00779C9F,75,0x00779CE9,75,__cropzeros,false,0x00779C9F:0x00779CE9,reviewed
 0x00779CEA,26,0x00779D03,26,__positive,false,0x00779CEA:0x00779D03,reviewed
@@ -737,11 +737,11 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077A5A6,40,0x0077A5CD,40,__set_errno,false,0x0077A5A6:0x0077A5CD,reviewed
 0x0077A5CE,32,0x0077A5ED,32,__get_fname,false,0x0077A5CE:0x0077A5ED,reviewed
 0x0077A5EE,45,0x0077A61A,45,__errcode,false,0x0077A5EE:0x0077A61A,reviewed
-0x0077A61B,158,0x0077A6B8,158,__umatherr,false,0x0077A61B:0x0077A6B8,unreviewed
-0x0077A6B9,83,0x0077A70B,83,__handle_qnan1,false,0x0077A6B9:0x0077A70B,unreviewed
-0x0077A70C,95,0x0077A76A,95,__handle_qnan2,false,0x0077A70C:0x0077A76A,unreviewed
-0x0077A76B,184,0x0077A822,184,__except1,false,0x0077A76B:0x0077A822,unreviewed
-0x0077A823,201,0x0077A8EB,201,__except2,false,0x0077A823:0x0077A8EB,unreviewed
+0x0077A61B,158,0x0077A6B8,158,__umatherr,false,0x0077A61B:0x0077A6B8,reviewed
+0x0077A6B9,83,0x0077A70B,83,__handle_qnan1,false,0x0077A6B9:0x0077A70B,reviewed
+0x0077A70C,95,0x0077A76A,95,__handle_qnan2,false,0x0077A70C:0x0077A76A,reviewed
+0x0077A76B,184,0x0077A822,184,__except1,false,0x0077A76B:0x0077A822,reviewed
+0x0077A823,201,0x0077A8EB,201,__except2,false,0x0077A823:0x0077A8EB,reviewed
 0x0077A8EC,42,0x0077A915,42,__set_exp,false,0x0077A8EC:0x0077A915,reviewed
 0x0077A916,21,0x0077A92A,21,__get_exp,false,0x0077A916:0x0077A92A,reviewed
 0x0077A955,37,0x0077A979,37,__set_bexp,false,0x0077A955:0x0077A979,reviewed
@@ -819,7 +819,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077E7B2,553,0x0077E9DA,553,__ValidateEH3RN,false,0x0077E7B2:0x0077E9DA,unreviewed
 0x0077E9DB,249,0x0077EAD3,249,___crtMessageBoxA,false,0x0077E9DB:0x0077EAD3,unreviewed
 0x0077EAE0,292,0x0077EC03,292,_strncpy,false,0x0077EAE0:0x0077EC03,reviewed
-0x0077EC04,248,0x0077ECFB,248,__87except,false,0x0077EC04:0x0077ECFB,unreviewed
+0x0077EC04,248,0x0077ECFB,248,__87except,false,0x0077EC04:0x0077ECFB,reviewed
 0x0077EDAF,58,0x0077EDE8,58,_isdigit,false,0x0077EDAF:0x0077EDE8,unreviewed
 0x0077EFE4,200,0x0077F0AB,200,___tolower_mt,false,0x0077EFE4:0x0077F0AB,unreviewed
 0x0077F0AC,34,0x0077F0CD,34,_tolower,false,0x0077F0AC:0x0077F0CD,unreviewed
@@ -850,7 +850,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077FC10,9,0x0077FC18,9,__errno,false,0x0077FC10:0x0077FC18,reviewed
 0x0077FC19,9,0x0077FC21,9,___doserrno,false,0x0077FC19:0x0077FC21,reviewed
 0x0077FC22,115,0x0077FC94,115,__dosmaperr,false,0x0077FC22:0x0077FC94,reviewed
-0x0077FC95,3,0x0077FC97,3,FUN_0077fc95,false,0x0077FC95:0x0077FC97,unreviewed
+0x0077FC95,3,0x0077FC97,3,__matherr,false,0x0077FC95:0x0077FC97,reviewed
 0x0077FC98,116,0x0077FD0B,116,__lseek_lk,false,0x0077FC98:0x0077FD0B,unreviewed
 0x0077FD0C,171,0x0077FDB6,160,__lseek,false,0x0077FD0C:0x0077FD8F|0x0077FD9B:0x0077FDB6,unreviewed
 0x0077FD93,8,0x0077FD9A,8,FUN_0077fd93,false,0x0077FD93:0x0077FD9A,unreviewed

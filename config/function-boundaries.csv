@@ -757,3 +757,12 @@ address,end,size,status,evidence
 0x007798B0,0x00779917,103,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779917,0x007799A3,140,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779A73,0x00779A7A,7,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
+0x0077EC04,0x0077ECFC,248,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077FC95,0x0077FC98,3,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A61B,0x0077A6B9,158,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A6B9,0x0077A70C,83,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A70C,0x0077A76B,95,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A76B,0x0077A823,184,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A823,0x0077A8EC,201,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077842D,0x007784DE,177,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x00779C27,0x00779C63,60,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors

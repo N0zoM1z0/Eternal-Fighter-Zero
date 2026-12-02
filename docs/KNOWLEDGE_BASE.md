@@ -12417,10 +12417,9 @@ The earlier negative report used 0078FA78 instead of 0078F978 and inspected
 unrelated zero storage. That rejection is withdrawn and its obsolete private
 report removed. The corrected full data comparison and actual instruction
 operands are in `.analysis/crt-origin-review/fp-status/matherr-default-data.json`.
-The three-byte callback candidate at 0077FC95 also agrees in MT/ST, but its
-code identity still requires the complete caller graph; tiny-body equality
-alone receives no origin/Exact credit. The next action is to close that graph
-using the independently reviewed flag, errno, name table and numeric helpers.
+The three-byte callback at 0077FC95 also agrees in MT/ST. Its independent
+code identity and complete caller-graph closure are recorded below; tiny-body
+equality alone is not the origin authority.
 
 ### CRT complete x87 dispatch module and tag carrier
 
@@ -12499,3 +12498,70 @@ CRT identity review. Native jobs remained serial, one CPU, nice 10, bounded,
 with real exit logs. No unrelated cohort or historical certificate refresh was
 run. Private local-offset checks are in fp-status/effect-local-label-reconciliation.json;
 selected original reports remain in `.analysis/exact/`.
+
+
+### CRT complete math-error chain from independent game anchors
+
+Nine complete MT library owners now have reviewed boundaries and origins:
+1,209 code bytes and fifty explicit original-bound fields, all zero difference.
+Each function-definition auxiliary extent covers the complete native body;
+all decoded instructions are reachable, all direct branches stay within their
+owner, and every return is included. None owns local tables or EH scopes.
+
+| Actual symbol | Entry | Exclusive end | Bytes | Fields | Returns |
+| --- | --- | --- | ---: | ---: | ---: |
+| __87except | 0077EC04 | 0077ECFC | 248 | 8 | 1 |
+| __matherr | 0077FC95 | 0077FC98 | 3 | 0 | 1 |
+| __umatherr | 0077A61B | 0077A6B9 | 158 | 7 | 2 |
+| __handle_qnan1 | 0077A6B9 | 0077A70C | 83 | 4 | 2 |
+| __handle_qnan2 | 0077A70C | 0077A76B | 95 | 4 | 2 |
+| __except1 | 0077A76B | 0077A823 | 184 | 9 | 1 |
+| __except2 | 0077A823 | 0077A8EC | 201 | 9 | 1 |
+| _fabs | 0077842D | 007784DE | 177 | 8 | 1 |
+| __startOneArgErrorHandling | 00779C27 | 00779C63 | 60 | 1 | 1 |
+
+The call identities come from complete, independently anchored contexts.
+Accepted game context-update-effect calls distinct public sin/cos entries at
+00778204/007782B4. Actual source public definitions at offset 20 recover both
+whole 174-byte sections, starting at 007781F0/007782A0. Their complete writable
+four-byte sin/cos name carriers each have a unique initialized .data occurrence,
+at 0078F060/0078F070; readonly name strings elsewhere are not substituted.
+Both whole named contexts identify the same __startOneArgErrorHandling bridge.
+Their fast-flag state and remaining dependencies stay explicitly open; this
+identity review does not accept sin/cos implementation or their nine-byte
+analyzer fragments.
+
+The bridge's whole 83-byte section at 00779C10..00779C63 includes the
+23-byte two-argument entry and its jump into the one-argument tail. Its sole
+external field independently names __87except at 0077EC04. The complete
+248-byte referenced definition in turn binds the default __matherr callback
+at 0077FC95. Both full MT/ST matherr.obj data/code definitions agree: the
+independently unique initialized flag at 0078F978 is 9876, and the entire
+callback returns zero. The separate full __umatherr owner corroborates the
+callback after this binding; it is not its own sole callee authority.
+
+The formerly blocked __umatherr name table is the previously complete 232-byte
+initializer plus 151 full string bytes. Its errno/FP dependencies and the two
+QNaN/exception families now bind already reviewed complete helpers and the
+correct default flag. Cookie/checker fields retain independent accepted /GS
+caller bindings. The complete fabs owner has a fresh independent game anchor
+from character-06-effect-proximity; its full eight-byte readonly double-one
+COMDAT binds the accepted shared game literal at 007875C0. It must not alias
+private One at 0078F0B4 or a similarly named/value-equal constant elsewhere.
+
+Fabs preserves all exceptional branches and control-word restoration; its
+finite path clears the input sign bit. __87except retains its full exception
+classification, raising, errno/callback and cookie-check paths. QNaN helpers
+keep both returns, while __umatherr also retains its second return. No current
+FP control state, exception delivery, callback replacement or runtime equivalence
+is inferred from the initial flag and code identity.
+
+Private reproducer `.analysis/review_crt_math_error_chain.py` saves whole
+sin/cos call contexts, the full bridge, all nine strict comparisons, data
+bindings and CFG reviews in
+`.analysis/crt-origin-review/fp-status/math-error-chain-origin.json`.
+Only the complete 60-byte one-argument bridge receives standalone credit;
+the two-argument prefix is not promoted as a complete owner. No source,
+profile or shared-header change was needed. The two selected game anchor
+rebuilds are recorded separately; no unrelated cohort or authored Exact
+credit is added by these library origin reviews.

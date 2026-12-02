@@ -285,8 +285,8 @@ establish callee call identities and complete defining data before accepting
 an owner. A bound call identity does not close the callee's
 implementation, as with accepted runtime callers. In particular:
 
-- fabs still needs independent except1 and handle_qnan1 bindings. The complete
-  __handle_exc owner at 0077A382 now has reviewed library origin/boundary:
+- The complete __handle_exc owner at 0077A382 has reviewed library
+  origin/boundary; the full fabs/error-chain closure is recorded below:
   548 bytes, 19 independently bound relocations, zero differences in MT/ST.
   A unique complete 40-byte util.obj initializer independently fixes all five
   exported numeric slots at 0078F1D0..0078F1F8; its writable flags are explicit.
@@ -301,9 +301,9 @@ implementation, as with accepted runtime callers. In particular:
   bytes, 29 pointer bindings and 151 complete string bytes compare exactly in
   pinned MT/ST inputs. The new row is an explicit complete review, not an
   inventory import. Reproducer `.analysis/review_crt_fname.py` and the private
-  fp-status report retain the full code/data evidence. __umatherr remains open
-  on __set_errno/__matherr; __errno needs the separate __getptd TLS/FLS globals
-  and allocation/error callees. Do not bind those from a caller alone.
+  fp-status report retain the full code/data evidence. The independent table
+  now supports complete __umatherr closure below. Getptd implementation still
+  needs TLS/FLS and allocation/error evidence; its call identity is separate.
 - The complete MT exception default section is now independently bound at
   0078F308..0078F390: ten records and four control DWORDs, all 136 bytes exact.
   The complete ST initializer differs and is rejected. This closes the missing
@@ -420,8 +420,8 @@ implementation, as with accepted runtime callers. In particular:
   whose unique full four-byte MT/ST initializer is 9876. The prior negative
   report transcribed 0078FA78 and inspected unrelated zero storage; that
   rejection/report is withdrawn. Private fp-status/matherr-default-data.json
-  retains the full comparison and two actual instruction operands. Callback
-  identity and the full umatherr/qnan/fabs graph still require closure.
+  retains the full comparison and two actual instruction operands. The complete
+  callback/error graph is now closed by independent game contexts below.
 - Complete MT tran.obj is exact: 458 code bytes/four fields at 007798B0,
   whole unique 44-byte mutable FP80/One/tag carrier at 0078F0A0. ST's full
   45-byte carrier is rejected; no prefix substitution. This closes existing
@@ -430,8 +430,23 @@ implementation, as with accepted runtime callers. In particular:
   identity is invented. The complete 215-byte multi-entry helper is an
   auxiliary control, not a new aggregate function. Reproducer
   `.analysis/review_crt_trandisp.py`; private fp-status report.
-- startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
-  shared tail; the prefix is not a complete owner.
+- Complete math-error graph now closes nine MT origins/boundaries: __87except,
+  __matherr, __umatherr, both QNaN helpers, both except wrappers, fabs and the
+  one-argument bridge; all 1,209 bytes/fifty fields exact. Independent accepted
+  sin/cos entries recover both full 174-byte contexts and their distinct full
+  writable name carriers; the whole 83-byte bridge independently binds
+  87except, whose whole definition names the default callback. Correct flag
+  0078F978=9876 and complete prior name/errno/numeric dependencies agree.
+  Fabs owns the accepted shared double-one at 007875C0, not private One.
+  Reproducer `.analysis/review_crt_math_error_chain.py`; fp-status report.
+  Sin/cos implementations/fast state remain open; no authored Exact credit.
+- startTwoArgErrorHandling's 23-byte prefix jumps into the neighboring shared
+  tail. The whole 83-byte bridge now compares exactly, but the prefix alone
+  still receives no standalone origin/boundary credit.
+- Next math scope: inspect the full common.obj 396-byte contribution and
+  its already reviewed 68-byte readonly carrier, then the 640-byte C/intrinsic
+  dispatch module. The new error/flag identities remove old blockers, but
+  fast-flag BSS ownership and shared tails still need their own full review.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention

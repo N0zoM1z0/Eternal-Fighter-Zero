@@ -664,7 +664,7 @@ address,origin,status,evidence
 0x0077834F,unknown,unreviewed,
 0x00778397,unknown,unreviewed,
 0x007783B8,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-x87-floating-to-integer-helper
-0x0077842D,unknown,unreviewed,
+0x0077842D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x007784E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077856B,unknown,unreviewed,
 0x007785C2,unknown,unreviewed,
@@ -717,7 +717,7 @@ address,origin,status,evidence
 0x00779B08,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x00779B2B,unknown,unreviewed,
 0x00779C10,unknown,unreviewed,
-0x00779C27,unknown,unreviewed,
+0x00779C27,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x00779C63,unknown,unreviewed,
 0x00779C9F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x00779CEA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
@@ -737,11 +737,11 @@ address,origin,status,evidence
 0x0077A5A6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x0077A5CE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-operation-name-owner-and-complete-private-records
 0x0077A5EE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077A61B,unknown,unreviewed,
-0x0077A6B9,unknown,unreviewed,
-0x0077A70C,unknown,unreviewed,
-0x0077A76B,unknown,unreviewed,
-0x0077A823,unknown,unreviewed,
+0x0077A61B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A6B9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A70C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A76B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
+0x0077A823,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x0077A8EC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077A916,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x0077A955,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -819,7 +819,7 @@ address,origin,status,evidence
 0x0077E7B2,unknown,unreviewed,
 0x0077E9DB,unknown,unreviewed,
 0x0077EAE0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077EC04,unknown,unreviewed,
+0x0077EC04,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x0077EDAF,unknown,unreviewed,
 0x0077EFE4,unknown,unreviewed,
 0x0077F0AC,unknown,unreviewed,
@@ -850,7 +850,7 @@ address,origin,status,evidence
 0x0077FC10,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x0077FC19,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x0077FC22,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
-0x0077FC95,unknown,unreviewed,
+0x0077FC95,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x0077FC98,unknown,unreviewed,
 0x0077FD0C,unknown,unreviewed,
 0x0077FD93,unknown,unreviewed,
