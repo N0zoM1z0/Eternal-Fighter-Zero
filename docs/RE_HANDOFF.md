@@ -1979,3 +1979,16 @@ the native jump. Rebuilding the whole Slot06 candidate retains the
 extent gap (59,123/59,145 bytes including switch tables).
 All 41 scoped validators pass. Normalized shape matching alone is
 not a whole-function Exact certificate.
+
+### Kanna Slot06: repeated knockback and rebound joins
+
+Selectors 0x2f–0x34 now reproduce their native interval lengths and all
+normalized instructions and operands. The important changes are native
+16-bit timer increments/decrement, distinct ResetPose virtual calls on
+both knockdown outcomes, and the positive frame-zero landing predicate
+in 0x31/0x32. Comparing native x87 FCOMP operand order preserves the
+unordered behavior and restores the correct register rotation across
+the six cases. The pinned VC7.1 candidate retains the native 0x244
+frame and 1,206 relocations. Contribution 59,123 bytes versus native
+59,145, with 41 targeted validators passing. No strict whole-function
+Exact claim.
