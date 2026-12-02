@@ -8642,8 +8642,8 @@ a shared-temporary probe collapsed the frame to 0x1d4, which is smaller than the
 native 0x244 and does not reproduce native lifetime/stack allocation. A
 `Character19 *self = this` alias places frequently used
 `self` at [EBP-0x54] and EffectSpawn at [EBP-0x50], but VC7.1 still saves incoming ECX at
-[EBP-0x88]; the current candidate frame is 0x2d8. Do not infer source scope
-from frame size alone.
+[EBP-0x84] and spills the switch selector at [EBP-0x88]; the current
+candidate frame is 0x2d4. Do not infer source scope from frame size alone.
 
 Selectors 0x41/0x42 originally reused the dispatcher stateIndex local for
 four position conversions, collapsing their native-distinct stack temporaries
@@ -8652,7 +8652,22 @@ to one [EBP-0x58] slot. Rewriting only those four expressions as natural
 full dispatcher __ftol2 count at 102, and restores both case intervals to
 342 bytes / 96 instructions each. The full candidate stack frame grows from
 0x2c8 to 0x2d8, a deliberate correction toward the native lifetime pattern,
-not a padding adjustment.
+not a padding adjustment. The shared-fallback rewrite then reduced the frame
+to 0x2d4 and the dispatcher symbol to 59,879 bytes (59,097 code plus 782
+switch bytes), down 143 bytes from the duplicated-fallback version. Native
+code is 58,363 bytes plus the same 782 switch bytes.
+
+The selector source now mirrors the native branch structure: decrement the
+state ID unconditionally, compare it unsigned against 0x135, enter the
+selector-byte switch only in range, and route selector 0x75 plus out-of-range
+IDs to one shared C++ label. This removes the duplicate default handler.
+The candidate still spills the selector to [EBP-0x88] and checks it against
+0x75 before the jump table; native code keeps it in EAX and dispatches
+directly. VC7.1 /Od probes with register locals and __assume did not remove
+that spill or check. Removing the self alias reduced the frame by four bytes
+but moved the hidden this pointer to [EBP-0x80] and stateIndex to [EBP-0x54],
+away from the native [EBP-0x54]/[EBP-0x58] local ordering; keep the alias until
+a source-level form reproduces both without the extra ECX home slot.
 
 A native case-boundary review removed an erroneous frame-4 local effect 0x194
 from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250

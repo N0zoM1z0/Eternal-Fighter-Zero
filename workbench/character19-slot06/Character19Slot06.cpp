@@ -39,7 +39,6 @@ void Character19::Slot06()
 
     EffectSpawn spawn;
     int stateIndex;
-    unsigned char selectorCase;
     struct FrameTiming {
         __declspec(align(4)) unsigned short animationFrameCount;
         __declspec(align(4)) unsigned short frameDuration;
@@ -48,16 +47,10 @@ void Character19::Slot06()
     timing.frameDuration = self->patterns[self->field0008].frames[self->field000a].duration;
     timing.animationFrameCount = self->patterns[self->field0008].count;
     self->ResetLocalEffectSpawn(&spawn);
-    selectorCase = 0x75;
     stateIndex = (int)self->field0008;
-    if (stateIndex != 0) {
-        --stateIndex;
-        if ((unsigned int)stateIndex <= 0x135) {
-            selectorCase = Character19Slot06SelectorCases[stateIndex];
-        }
-    }
-
-    switch (selectorCase) {
+    --stateIndex;
+    if ((unsigned int)stateIndex <= 0x135) {
+        switch (Character19Slot06SelectorCases[stateIndex]) {
     case 0:
         self->dashMomentumFlag = 0;
         self->velocityX = 0.8;
@@ -1118,6 +1111,10 @@ void Character19::Slot06()
         break;
 
     case 117:
+        goto slot06FallbackState75;
+    }
+    } else {
+slot06FallbackState75:
         self->dashMomentumFlag = 0;
         self->velocityX = 0.0;
         self->velocityY = 0.0;
@@ -1129,21 +1126,5 @@ void Character19::Slot06()
                 self->field000a = 0;
             }
         }
-        break;
-
-    default:
-        // Native out-of-range states use the same 0x75 fallback.
-        self->dashMomentumFlag = 0;
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field000a = 0;
-            }
-        }
-        break;
     }
 }

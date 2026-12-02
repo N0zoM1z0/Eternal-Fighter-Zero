@@ -46,13 +46,29 @@ match = re.search(
 assert match is not None
 compiled_literals = [int(value, 16) for value in re.findall(r"0x([0-9a-fA-F]{2})", match.group(1))]
 assert compiled_literals == selector
-assert "switch (selectorCase)" in source
+assert "switch (Character19Slot06SelectorCases[stateIndex])" in source
 assert "stateIndex = (int)field0008;" in source
 assert "--stateIndex;" in source
 assert "(unsigned int)stateIndex <= 0x135" in source
-assert "selectorCase = Character19Slot06SelectorCases[stateIndex];" in source
-assert "selectorCase = 0x75;" in source
+assert "if ((unsigned int)stateIndex <= 0x135) {" in source
+assert "goto slot06FallbackState75;" in source
+assert "case 117:\n        goto slot06FallbackState75;" in source
+assert "slot06FallbackState75:" in source
 assert "switch (field0008)" not in source
+switch_body = source.split(
+    "switch (Character19Slot06SelectorCases[stateIndex]) {", 1
+)[1].split("slot06FallbackState75:", 1)[0]
+assert "default:" not in switch_body
+fallback_body = source.split("slot06FallbackState75:", 1)[1]
+for expression in (
+    "dashMomentumFlag = 0;",
+    "velocityX = 0.0;",
+    "velocityY = 0.0;",
+    "++field000c;",
+    "++field000a;",
+    "field000a = 0;",
+):
+    assert expression in fallback_body, expression
 
 labels = [int(value) for value in re.findall(r"^    case (\d+):$", source, re.M)]
 assert sorted(set(labels)) == list(range(118))

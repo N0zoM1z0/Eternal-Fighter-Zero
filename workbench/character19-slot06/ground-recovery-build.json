@@ -19,11 +19,11 @@
   },
   "candidate": {
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
-    "source_sha256": "5aabe7453de0e63acabba0347e3ed98410e167116be1e2929be2ddc1e22c8b8f",
+    "source_sha256": "d468ecc57eedd5ac7450b3be8d2f1ad65556965fc0d551d6ecd4f639a2732cb6",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "b197ca8353b19533add4a1188d2d23c14b341c84b545eba6edd3a4ccbb0fb940",
+    "object_sha256": "754d519ee5009209da802ecd9f782cfbc5ee3d054b71b288beb338b7182dfb56",
     "symbol": "?Slot06@Character19@@UAEXXZ",
-    "symbol_size": 60022,
+    "symbol_size": 59879,
     "inlined_case_sources": {
       "workbench/character19-slot06/Character19Slot06Case29.inc": "e8338e7cecb39f93b995427539949de28ac9159319b7aaf2330c56a5e08a9b1e",
       "workbench/character19-slot06/Character19Slot06Case2A.inc": "e8338e7cecb39f93b995427539949de28ac9159319b7aaf2330c56a5e08a9b1e",
@@ -33,12 +33,12 @@
   },
   "dispatcher": {
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
-    "source_sha256": "5aabe7453de0e63acabba0347e3ed98410e167116be1e2929be2ddc1e22c8b8f",
+    "source_sha256": "d468ecc57eedd5ac7450b3be8d2f1ad65556965fc0d551d6ecd4f639a2732cb6",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "b197ca8353b19533add4a1188d2d23c14b341c84b545eba6edd3a4ccbb0fb940",
+    "object_sha256": "754d519ee5009209da802ecd9f782cfbc5ee3d054b71b288beb338b7182dfb56",
     "symbol": "?Slot06@Character19@@UAEXXZ",
-    "symbol_size": 60022,
-    "relocation_count": 1215,
+    "symbol_size": 59879,
+    "relocation_count": 1213,
     "implemented_state_ids": 310,
     "unimplemented_state_ids": 0,
     "included_sources": {
