@@ -8948,3 +8948,17 @@ nesting swaps the two scalar home offsets, despite matching frame
 size. This provides an experimentally verified ordinary declaration
 form; it does not eliminate the remaining case-0x68 scratch-register
 rotation.
+
+### Minagi CPU: native-width random result and independent range factors
+
+Minagi Slot05 has seven original MOVZX r32,AX / SUB r32,1 / byte-store
+random directions. A shared char local gives a needless AL spill and
+MOVSX reload. The direct unsigned-short expression restores that
+instruction family. Eleven opponent-state range flags at states
+50..155 are separate conversion temporaries in the native frame, not
+eleven long-lived named integers; direct positive bound conjunctions
+and bool-to-int conversions recover their lifetime ordering. Positive
+threshold minus the product preserves the native IMUL/SUB shape.
+The resulting 0xFC frame and EBP-0x14 this home agree exactly with
+the original. Compare the full remaining control flow before claiming
+any byte-exact result.

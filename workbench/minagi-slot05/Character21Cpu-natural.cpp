@@ -6,20 +6,7 @@
 void Character21::Slot05()
 {
   double forwardSeparation;
-  char wallCollision;
   double verticalSeparation;
-  int local_f4;
-  int local_ec;
-  int local_e8;
-  int local_e0;
-  int local_dc;
-  int local_d4;
-  int local_d0;
-  int local_c8;
-  int local_c4;
-  int local_c0;
-  int local_bc;
-  int guardRangeFactor;
 
   recognizedCommand = 99;
   if (0 < cpuMoveRightFrames) {
@@ -35,29 +22,18 @@ void Character21::Slot05()
   buttonPulse[2] = 0;
   buttonPulse[3] = 0;
   guardInputFrames = 0;
-  int airborneForGuard;
-  if (positionY < 0.0) {
-    airborneForGuard = 1;
-  } else {
-    airborneForGuard = 0;
-  }
 
   if ((float)(unsigned short)RandomRange(0,1000) <
       25.0f * field00a8 +
-      (float)(airborneForGuard * 30) * field00a8 +
+      (float)((int)(positionY < 0.0) * 30) * field00a8 +
       (float)((field3114 == 3) * 400) +
       (float)((field0008 == 0xaa) * 300)) {
     guardInputFrames = 0x3c;
   }
-  if (field0008 > 0x95 && field0008 < 0x9d) {
-    guardRangeFactor = 1;
-  } else {
-    guardRangeFactor = 0;
-  }
 
   if ((double)(unsigned short)RandomRange(0,2000) <
       ((double)('\0' < throwInvulnerabilityFrames) * 4.0 + 1.0) *
-      8.0 * (double)field00a8 * (double)(guardRangeFactor * 2 + 1)) {
+      8.0 * (double)field00a8 * (double)((int)(field0008 > 0x95 && field0008 < 0x9d) * 2 + 1)) {
     guardInputFrames = 0x3c;
   }
 
@@ -84,7 +60,7 @@ void Character21::Slot05()
         field3114 = 3;
       }
 
-      inputX = ((unsigned short)RandomRange(0,100) < 0x32) * -2 + '\x01';
+      inputX = 1 - ((unsigned short)RandomRange(0,100) < 0x32) * 2;
 
       buttonPulse[3] = (double)(unsigned short)RandomRange(0,0xf0) < verticalSeparation;
 
@@ -112,7 +88,7 @@ void Character21::Slot05()
               ((*opponentSlot)->remainingHitCount == 0)))) {
             if ((forwardSeparation < 45.0) &&
                (
-               (float)(unsigned short)RandomRange(0,100) < field00a8 + field00a8)) {
+               (float)(unsigned short)RandomRange(0,100) < field00a8 * 2.0f)) {
               buttonPulse[0] = 1;
               inputY = 1;
               return;
@@ -149,7 +125,7 @@ void Character21::Slot05()
               return;
             }
 
-            if (((float)(unsigned short)RandomRange(0,100) < field00a8 + field00a8) &&
+            if (((float)(unsigned short)RandomRange(0,100) < field00a8 * 2.0f) &&
                (field0118 > 500.0)) {
               recognizedCommand = 0xc;
               return;
@@ -256,7 +232,7 @@ void Character21::Slot05()
           }
           if (((verticalSeparation < 50.0) && (forwardSeparation < 100.0)) &&
              (
-             (float)(unsigned short)RandomRange(0,100) < field00a8 + field00a8)) {
+             (float)(unsigned short)RandomRange(0,100) < field00a8 * 2.0f)) {
             recognizedCommand = (unsigned short)RandomRange(0,2) + 0x1f;
             return;
           }
@@ -333,8 +309,7 @@ void Character21::Slot05()
           else {
             if (field3114 == 4) {
               inputY = 0xff;
-              wallCollision = RandomRange(0,2);
-              inputX = wallCollision + -1;
+              inputX = (unsigned short)RandomRange(0,2) - 1;
               if (((field0008 == 4) || (field0008 == 5)) ||
                  (field0008 == 6)) {
                 recognizedCommand = (unsigned short)(facing == '\x01');
@@ -468,8 +443,7 @@ void Character21::Slot05()
                   if (0x3ca < field3110) {
                     field3114 = 4;
                     inputY = 0xff;
-                    wallCollision = RandomRange(0,2);
-                    inputX = wallCollision + -1;
+                    inputX = (unsigned short)RandomRange(0,2) - 1;
                     return;
                   }
                   if (600 < field3110) {
@@ -537,8 +511,7 @@ void Character21::Slot05()
                   if (0x3b6 < field3110) {
                     field3114 = 4;
                     inputY = 0xff;
-                    wallCollision = RandomRange(0,2);
-                    inputX = wallCollision + -1;
+                    inputX = (unsigned short)RandomRange(0,2) - 1;
                     return;
                   }
                   if (600 < field3110) {
@@ -655,8 +628,7 @@ void Character21::Slot05()
                   if (0x3ca < field3110) {
                     field3114 = 4;
                     inputY = 0xff;
-                    wallCollision = RandomRange(0,2);
-                    inputX = wallCollision + -1;
+                    inputX = (unsigned short)RandomRange(0,2) - 1;
                     return;
                   }
                   if (800 < field3110) {
@@ -718,8 +690,7 @@ void Character21::Slot05()
                   if (0x3b6 < field3110) {
                     field3114 = 4;
                     inputY = 0xff;
-                    wallCollision = RandomRange(0,2);
-                    inputX = wallCollision + -1;
+                    inputX = (unsigned short)RandomRange(0,2) - 1;
                     return;
                   }
                   if (500 < field3110) {
@@ -805,8 +776,7 @@ void Character21::Slot05()
                     return;
                   }
                   if (0x3b6 < field3110) {
-                    wallCollision = RandomRange(0,2);
-                    inputX = wallCollision + -1;
+                    inputX = (unsigned short)RandomRange(0,2) - 1;
                     return;
                   }
                   if (0x289 < field3110) {
@@ -820,8 +790,7 @@ void Character21::Slot05()
                     return;
                   }
                   if (0x3b6 < field3110) {
-                    wallCollision = RandomRange(0,2);
-                    inputX = wallCollision + -1;
+                    inputX = (unsigned short)RandomRange(0,2) - 1;
                     return;
                   }
                   if (0x289 < field3110) {
@@ -952,85 +921,36 @@ void Character21::Slot05()
                       return;
                     }
                     if (forwardSeparation < 50.0) {
-                      if (((*opponentSlot)->field0008 < 0x32) ||
-                         (0x9b < (*opponentSlot)->field0008)) {
-                        local_bc = 0;
-                      }
-                      else {
-                        local_bc = 1;
-                      }
-                      if (field3110 < local_bc * 0xf + 0xf) {
+                      if (field3110 < ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0xf + 0xf) {
                         buttonPulse[0] = 1;
                         inputY = 1;
                         return;
                       }
                     }
                     if (forwardSeparation < 65.0) {
-                      if (((*opponentSlot)->field0008 < 0x32) ||
-                         (0x9b < (*opponentSlot)->field0008)) {
-                        local_c0 = 0;
-                      }
-                      else {
-                        local_c0 = 1;
-                      }
-                      if (field3110 < local_c0 * 0xf + 0x14) {
+                      if (field3110 < ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0xf + 0x14) {
                         buttonPulse[0] = 1;
                         inputY = 0;
                         return;
                       }
                     }
                     if ((forwardSeparation > 60.0) && (forwardSeparation < 90.0)) {
-                      if (((*opponentSlot)->field0008 < 0x32) ||
-                         (0x9b < (*opponentSlot)->field0008)) {
-                        local_c4 = 0;
-                      }
-                      else {
-                        local_c4 = 1;
-                      }
-                      if ((field3110 < local_c4 * 0xf + 0x23) &&
+                      if ((field3110 < ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0xf + 0x23) &&
                          (0x1e < field3110)) {
                         buttonPulse[1] = 1;
                         inputY = 1;
                         return;
                       }
                     }
-                    if (((*opponentSlot)->field0008 < 0x32) ||
-                       (0x9b < (*opponentSlot)->field0008)) {
-                      local_c8 = 0;
-                    }
-                    else {
-                      local_c8 = 1;
-                    }
-                    if (((double)(local_c8 * -0x46 + 0x46) < forwardSeparation) && (forwardSeparation < 100.0)) {
-                      if (((*opponentSlot)->field0008 < 0x32) ||
-                         (0x9b < (*opponentSlot)->field0008)) {
-                        local_d0 = 0;
-                      }
-                      else {
-                        local_d0 = 1;
-                      }
-                      if ((field3110 < local_d0 * 2 + 0x54) &&
+                    if (((double)(0x46 - ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0x46) < forwardSeparation) && (forwardSeparation < 100.0)) {
+                      if ((field3110 < ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 2 + 0x54) &&
                          (0x50 < field3110)) {
                         field3114 = 0xc;
                         return;
                       }
                     }
-                    if (((*opponentSlot)->field0008 < 0x32) ||
-                       (0x9b < (*opponentSlot)->field0008)) {
-                      local_d4 = 0;
-                    }
-                    else {
-                      local_d4 = 1;
-                    }
-                    if (((double)(local_d4 * -0x46 + 0x46) < forwardSeparation) && (forwardSeparation < 120.0)) {
-                      if (((*opponentSlot)->field0008 < 0x32) ||
-                         (0x9b < (*opponentSlot)->field0008)) {
-                        local_dc = 0;
-                      }
-                      else {
-                        local_dc = 1;
-                      }
-                      if ((field3110 < local_dc * 0xf + 0x80) &&
+                    if (((double)(0x46 - ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0x46) < forwardSeparation) && (forwardSeparation < 120.0)) {
+                      if ((field3110 < ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0xf + 0x80) &&
                          (0x78 < field3110)) {
                         field3114 = 8;
                         return;
@@ -1050,43 +970,15 @@ void Character21::Slot05()
                       inputY = 0;
                       return;
                     }
-                    if (((*opponentSlot)->field0008 < 0x32) ||
-                       (0x9b < (*opponentSlot)->field0008)) {
-                      local_e0 = 0;
-                    }
-                    else {
-                      local_e0 = 1;
-                    }
-                    if (((double)(local_e0 * -0x50 + 0x50) < forwardSeparation) && (forwardSeparation < 130.0)) {
-                      if (((*opponentSlot)->field0008 < 0x32) ||
-                         (0x9b < (*opponentSlot)->field0008)) {
-                        local_e8 = 0;
-                      }
-                      else {
-                        local_e8 = 1;
-                      }
-                      if ((field3110 < local_e8 * 0xf + 0x9b) &&
+                    if (((double)(0x50 - ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0x50) < forwardSeparation) && (forwardSeparation < 130.0)) {
+                      if ((field3110 < ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0xf + 0x9b) &&
                          (0x91 < field3110)) {
                         field3114 = 0xe;
                         return;
                       }
                     }
-                    if (((*opponentSlot)->field0008 < 0x32) ||
-                       (0x9b < (*opponentSlot)->field0008)) {
-                      local_ec = 0;
-                    }
-                    else {
-                      local_ec = 1;
-                    }
-                    if (((double)(local_ec * -0x5a + 0x5a) < forwardSeparation) && (forwardSeparation < 140.0)) {
-                      if (((*opponentSlot)->field0008 < 0x32) ||
-                         (0x9b < (*opponentSlot)->field0008)) {
-                        local_f4 = 0;
-                      }
-                      else {
-                        local_f4 = 1;
-                      }
-                      if ((field3110 < local_f4 * 0xf + 0xb4) &&
+                    if (((double)(0x5a - ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0x5a) < forwardSeparation) && (forwardSeparation < 140.0)) {
+                      if ((field3110 < ((int)(((*opponentSlot)->field0008 > 0x31) && ((*opponentSlot)->field0008 < 0x9c))) * 0xf + 0xb4) &&
                          (0xa5 < field3110)) {
                         field3114 = 10;
                         return;

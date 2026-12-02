@@ -54,9 +54,9 @@
   },
   "candidate": {
     "source": "workbench/minagi-slot05/Character21Cpu-natural.cpp",
-    "source_sha256": "a4088b1eaf4daed81fce72cef961bbd5d197c777fb33cb881b54bda19076fd54",
+    "source_sha256": "15935535ce58df4bb96232940e6b1db404f244941b40aab54973673da412f0eb",
     "object": "build/minagi-slot05/Character21Cpu-natural.obj",
-    "function_body_sha256": "485c66ec9a097fc3d04f97dd55a52740ced74cee12607d41e8ac7c64dc3c96a6",
+    "function_body_sha256": "b740ee774b22d3e574b5518d4caf791e83e9471065831fd80ff2364bbd307372",
     "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
     "compiler_flags": [
       "/Od",
@@ -65,8 +65,8 @@
       "/Gy",
       "/W3"
     ],
-    "bytes": 17124,
-    "native_size_delta": -3,
+    "bytes": 17136,
+    "native_size_delta": 9,
     "coff_relocations": 318,
     "direct_call_sites": 111,
     "direct_call_targets": {
@@ -121,9 +121,9 @@
     },
     "instruction_shape_audit": {
       "native_decoded_instructions": 4399,
-      "candidate_decoded_instructions": 4403,
-      "normalized_instructions_matching_between_207_float_anchors": 2875,
-      "changed_float_anchor_regions": 114,
+      "candidate_decoded_instructions": 4398,
+      "normalized_instructions_matching_between_207_float_anchors": 2878,
+      "changed_float_anchor_regions": 113,
       "float_anchor_regions_compared": 208,
       "provisional_structural_diagnostic_only": true
     },

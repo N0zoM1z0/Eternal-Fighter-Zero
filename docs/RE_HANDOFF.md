@@ -2172,3 +2172,24 @@ the case fragments and source checks. The native offsets and all
 were individually rebound to the same reviewed destinations.
 Canonical selected replay reports exactly 40 differing bytes at
 0x68, and all 41 scoped validators pass. No Exact claim.
+
+### Minagi Slot05 conversion temporaries and RNG width
+
+The 17,127-byte Minagi CPU owner at 005AEA20 now has its original
+0xFC-byte stack frame and receiver at EBP-0x14 (previously 0x100
+and EBP-0x4C). Seven RandomRange(0,2) paths directly consume the
+unsigned 16-bit result, rather than truncating through a shared char.
+The source uses the observed subtract-from-one form for the initial
+random direction, and field00a8 * 2.0f produces the native FADD ST(0),ST
+instead of two field loads. Eleven range factors and the initial two
+guard factors are natural boolean conversions; subtraction from the
+positive distance limit replaces negative multiplication/addition.
+The pinned compile emits 17,136 bytes and 318 relocations. All 111
+direct helper targets and RNG bounds and 207 floating literal values
+remain in native order. The independent normalized instruction alignment
+(with branch destinations, literal addresses, scratch-register identities
+and stack displacements abstracted for diagnosis) rises from 0.957964
+to 0.979425; differing instruction groups fall from 89 to 37.
+The 4,398 candidate instructions compare to 4,399 native. The candidate
+still has substantial byte and branch debt; no Exact/source ledger claim.
+Run workbench/minagi-slot05/verify_progress.py --rebuild only.
