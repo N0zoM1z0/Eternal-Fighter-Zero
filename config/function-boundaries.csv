@@ -715,3 +715,7 @@ address,end,size,status,evidence
 0x00781F68,0x00781F86,30,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
 0x00778090,0x00778178,232,reviewed,docs/KNOWLEDGE_BASE.md#crt-strcpy-and-strcat-shared-copy-owner
 0x00778080,0x00778087,7,reviewed,docs/KNOWLEDGE_BASE.md#crt-strcpy-and-strcat-shared-copy-owner
+0x00776A62,0x00776A68,6,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
+0x00777A70,0x00777A76,6,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
+0x00777D40,0x00777D46,6,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
+0x00786378,0x0078637E,6,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review

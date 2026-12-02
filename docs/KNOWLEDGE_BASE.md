@@ -10976,3 +10976,36 @@ no provisional header replaced the accepted shared view. Remaining substantial
 state owners with existing fields include MizukaB Slot06 at 004C04B0 and
 Nagamori Slot06 at 0049D610. The parked concrete-register gaps remain open
 until new evidence predicts a useful source/codegen change.
+
+### SDK import tail jump review
+
+Four complete six-byte import adapters now have reviewed boundaries and
+compiler-generated origins, the existing category for toolchain linkage glue.
+Each is exactly one terminal FF25 indirect jump through its canonical PE IAT
+slot, with no local fallthrough or owned data. Every full instruction interval
+was checked against the inventory and is disjoint from other body ranges.
+This adds origin/boundary review only, without authored source or Exact credit.
+
+| Adapter | Complete native interval | IAT slot | Canonical PE import | Local SDK public symbol |
+| --- | --- | --- | --- | --- |
+| DirectDraw creation | 00776A62..00776A67 | 00787000 | DDRAW.dll!DirectDrawCreate | _DirectDrawCreate@12 |
+| DirectInput creation | 00777A70..00777A75 | 00787008 | DINPUT.dll!DirectInputCreateEx | _DirectInputCreateEx@20 |
+| DirectSound creation | 00777D40..00777D45 | 00787010 | DSOUND.dll ordinal 1 | _DirectSoundCreate@12 |
+| Unwind import | 00786378..0078637D | 00787098 | KERNEL32.dll!RtlUnwind | _RtlUnwind@16 |
+
+The complete canonical PE descriptors and name/ordinal lookup records establish
+all four IAT identities. Separately inspected SDK ddraw.lib, dinput.lib,
+dsound.lib and Kernel32.Lib short-import members each declare i386 machine
+014C, version zero and IMPORT_OBJECT_CODE. WinNT.h's actual
+IMPORT_OBJECT_HEADER layout and import-name enums decode those records.
+The three named imports use NAME_UNDECORATE; dsound.lib explicitly imports
+_DirectSoundCreate@12 by ordinal one. Its canonical PE inventory spelling is
+therefore preserved as Ordinal_1 while the independent SDK definition records
+the public identity. Similar spelling or a Ghidra label was not the binding
+basis. These six-byte adapters own neither their IAT destinations' DLL code
+nor the DLL implementations; runtime import resolution remains separate.
+
+The unrelated 177-byte _fabs library hypothesis was inspected but remains
+open: its full pinned definition still needs independently established
+__except1 and __handle_qnan1 destinations. Its initialized 1.0 literal and
+already reviewed control/type helpers do not close those two call bindings.

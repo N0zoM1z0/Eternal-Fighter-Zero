@@ -3157,3 +3157,15 @@ Slot06 at 004C04B0 (73,741 code bytes) and Nagamori Slot06 at 0049D610
 (66,558 code bytes). Keep parked register-gap controls pending new evidence;
 CRT mutable and computed descriptor targets remain separately open.
 Continue directly on main with complete selected comparisons.
+
+### Four SDK import adapters reviewed
+
+Reviewed the complete six-byte DirectDraw, DirectInput, DirectSound ordinal-1
+and RtlUnwind adapters at 00776A62 / 00777A70 / 00777D40 / 00786378. Actual
+PE IAT identities and independent SDK i386 CODE import definitions agree;
+dsound.lib specifically names _DirectSoundCreate@12 for ordinal one. All four
+complete terminal jump intervals are disjoint and have no owned data or local
+fallthrough. Classified as compiler-generated linkage glue, without authored
+source/Exact credit or replay of unrelated functions. DLL code/runtime closure
+remains separate. The _fabs hypothesis still needs independently bound
+__except1 and __handle_qnan1; do not credit it from its other resolved operands.
