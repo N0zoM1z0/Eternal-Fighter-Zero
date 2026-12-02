@@ -10422,3 +10422,66 @@ proximity implementation. Neither that header nor shared headers changed;
 only the new update unit was replayed. The existing per-unit declaration
 boundary does not establish whole-program ODR/linkage closure. The completed
 effect draft was removed; retain the helper header for both accepted units.
+
+### MizukaB exact local-effect update
+
+Character18::Slot07 at 0x004DB160 is strict Exact in
+src/Character18Effects.cpp. Final-source selected replay of
+character-18-slot07 compares all 52,568 bytes and 561 original-bound
+relocations with zero differences: 52,180 code bytes through RET at 004E7D33,
+the complete 288-byte/72-entry address table at 004E7D34 and 100-byte selector
+at 004E7E54. Exclusive end 004E7EB8 precedes eight CC bytes and the next
+owner at 004E7EC0. Original vtable operand 0078850C, 11,837 instructions,
+876 direct local branches, all 72 table destinations, 71 explicit cases,
+29 default selectors, 0x22C frame, EBP-0x5C receiver and saved EBX/ESI are
+reviewed. Certificate: docs/evidence/character-18-slot07-exact.json.
+
+The 107 direct calls comprise 48 floating conversions, fifteen RandomRange
+calls, sixteen rand calls, four opponent ResetFrame calls, five ApplyDamage
+calls, five Context emissions, eleven effect-slot polar updates, one Context
+fade and the spawn constructor/reset helper. All 380 initialized floating
+operands and 74 local relocations agree with their original destinations.
+Twenty-one virtual local emissions, 89 removals and five opponent virtual
+ResetPose calls preserve actual receivers and order. The relocation check
+rejected an initial ResetPose binding for 0040F1E0: that independently accepted
+74-byte function is ResetFrame; ResetPose is 0040F110. Neither virtual dispatch
+nor a qualified base pose reset substitutes for frame motion reset. State 419
+resets frame motion before virtual pose on capture, but reverses their order
+on release. The fade uses actual arguments (9, 3, 12).
+
+Preserve these original-byte findings:
+
+- States 417/418 activate for player states 250/251 at subframe 13 only when
+  effect frame is 5..37. The alternative player states 262/263 at subframe 14
+  do **not** share that frame restriction. Activation and hold paths exit
+  before the common animation clock; state 419's two collision transitions
+  and hold branch likewise exit immediately.
+- State 437 physically precedes state 421 in the native switch body. Keep
+  this genuine case ordering. States 444..451 transition on a positive
+  collision counter before clocking; gravity requires effect frame > 0.
+  Their first landing changes group zero to one, while a later landing
+  removes the effect and exits immediately.
+- State 440's three captured-pose transitions, successful random escape,
+  removal at the group-one timeout and completed final clock each exit at
+  their original point. Damage branches retain 1800/3500/6500 with argument
+  50.0; the other two damage sites use 5900/500.0 and 800/750.0. Removing
+  an effect does not generally authorize skipping later statements elsewhere.
+- States 461..463 retain integer coordinate evaluation before RandomRange,
+  full-width array addition before the spawn WORD store, and immediate exits
+  after repeated-frame updates. States 464/466/469 remove immediately for
+  player subframes 50..149 and retain the original >= 39 effect-frame gate.
+  Their two owner stores around spawn initialization are both present.
+- State 470 keeps X plus the converted facing product in the original x87
+  evaluation order and both owner stores. State 457's facing byte assignment
+  of 0xFF intentionally emits the original signed-byte -1 representation;
+  VC7.1 reports constant truncation for that source spelling.
+- State 496 exits after its burst and field3144 clear. States 497/498 retain
+  each random draw's original multiplier and summation order, including the
+  negative floating additions, and exit immediately on a negative lifetime.
+
+The existing Character18 field view suffices; no shared declaration changed.
+Only this complete owner was replayed. The completed workbench draft was
+removed. TH075/TH105 effect ownership and early-exit findings are useful
+hypotheses, but this acceptance comes from EFZ's full original bytes and
+independently bound operands. Large state owners and CRT dynamic descriptors
+remain open independently.

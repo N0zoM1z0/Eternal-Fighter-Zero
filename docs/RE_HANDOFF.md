@@ -2956,3 +2956,24 @@ shared declaration integration and its actual consumer comparisons occur.
 The completed effect draft was removed. Remaining substantial effects with
 existing fields include MizukaB Slot07 at 004DB160 and Kano Slot07 at 0065CD30;
 Nagamori's 66 KB state owner remains separately open at 0049D610.
+
+### MizukaB Slot07 complete exact recovery
+
+Character18::Slot07 at 0x004DB160 is strict Exact in
+src/Character18Effects.cpp: 52,568/52,568 bytes including both complete
+tables, 561 original-bound relocations and zero differences after final-source
+canonical selected replay. Original vtable operand 0078850C, 11,837 instructions,
+876 local branches, 71 cases, all 72 table targets, 0x22C frame and complete
+return/alignment boundary are reviewed. All 48 casts, 31 RNG calls, 21 local
+emissions, 89 removals, eleven polar updates, five damage calls and Context
+interactions retain actual receivers and order. Four direct calls target
+ResetFrame at 0040F1E0, separately from five virtual ResetPose calls. Preserve
+417/418's unrestricted second activation alternative, native case-437 order,
+positive bounce/frame gates, capture/release reset order and early switch
+exits. Certificate: docs/evidence/character-18-slot07-exact.json.
+
+No shared-header edits or other owner replay; the completed draft was removed.
+Continue directly on main. Kano Slot07 at 0065CD30 is a substantial effect
+owner with an existing field view. MizukaB Slot06 at 004C04B0 and Nagamori's
+state owner at 0049D610 remain open; the parked state register gaps and CRT
+computed descriptor targets are separate unfinished work.

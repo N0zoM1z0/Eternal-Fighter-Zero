@@ -578,3 +578,4 @@ address,name,source,symbol,status,evidence
 0x004D2BB0,Character18::Slot04,src/Character18Action.cpp,?Slot04@Character18@@UAEXXZ,complete,docs/evidence/character-18-slot04-exact.json
 0x004D5AD0,Character18::Slot02,src/Character18Commands.cpp,?Slot02@Character18@@UAEXXZ,complete,docs/evidence/character-18-slot02-exact.json
 0x004B6680,Character06::Slot07,src/Character06Effects.cpp,?Slot07@Character06@@UAEXXZ,complete,docs/evidence/character-06-slot07-exact.json
+0x004DB160,Character18::Slot07,src/Character18Effects.cpp,?Slot07@Character18@@UAEXXZ,complete,docs/evidence/character-18-slot07-exact.json
