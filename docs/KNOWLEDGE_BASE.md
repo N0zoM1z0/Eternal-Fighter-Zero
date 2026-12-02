@@ -9916,3 +9916,43 @@ local data close. The empty 13-byte thiscall at 006D2410 still has unproven
 origin: the attested Ghidra project reports no xrefs, which does not prove
 absence of computed callers or identify its source owner. Adjacency and an
 empty method template are insufficient grounds to classify it.
+
+### EX Nanase exact local-effect owner
+
+Character12::Slot07 at 0x006D6E40 is strict Exact in
+src/Character12Effects.cpp. The complete contribution is 9,648 bytes:
+9,448 instruction bytes through RET at 0x006D9327, the 100-byte/25-entry
+address table at 0x006D9328 and 100 selector bytes at 0x006D938C, ending
+directly at the next state owner 0x006D93F0. Original vtable operand
+0x00788E00, 2,179 instructions, 144 direct local branches, indirect dispatch,
+all 25 distinct instruction-start destinations, 24 explicit cases
+(400..418, 495..499), 76 default selectors, 0x124 frame, EBP-0x5C receiver
+and saved EBX/ESI are reviewed. Final promoted-source canonical selected
+replay of character-12-slot07 compares every byte with zero differences.
+Certificate: docs/evidence/character-12-slot07-exact.json.
+
+All 87 relocations independently bind 38 direct calls, 22 initialized floating
+operands and 27 local operands, including both dispatch addresses and every
+table entry. All twenty floating conversions use ordinary C++ casts: ten
+original player-X and ten player-Y inputs feed the actual __ftol2 helper.
+Sixteen rand calls, ten virtual effect emissions and 24 virtual removals
+preserve their actual source/receiver order. The existing child arrays at
+3154/3254/3354 and scalar fields 3144/3148 require no shared-header changes.
+
+States 409/410 remove their effect when signed field3148 > 0; their active
+animation follows the removal body, with the final frame held by decrement.
+Preserve that exact positive threshold and state 408's lifetime stores.
+State 496 uses the same original positive burst condition and integer-facing
+subtractions seen in Kaori, but its own native bytes and complete contribution
+were independently compared. Original state-497 velocity weights are
+1.2/0.7/1.7 for X and 0.6/0.9/1.4 for Y; state 498 uses 1.0/0.5/1.5 and
+0.5/0.8/1.2. The RNG sequence was checked against this owner's actual calls
+and floating operands rather than assumed from a sibling.
+
+Five original early jumps go directly to loop continuation 0x006D9307:
+the removal branches of states 409/410, the state-496 burst and the expired
+state-497/498 branches. Source-level switch breaks restore all five actual
+destinations; an intermediate case-end jump was not equivalent for Exact.
+Only this new source unit was replayed, with no shared-header edits. The
+completed workbench draft was removed. EX Nanase's large state and action
+owners and whole-game reconstruction remain open.

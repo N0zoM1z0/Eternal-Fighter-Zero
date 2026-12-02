@@ -2716,3 +2716,23 @@ used. Existing published author metadata remains part of the original history;
 new commits inherit the user's configured author/committer and use gpt-6.1-sol:.
 Work directly on main and preserve published history unless the user explicitly
 requests a rewrite. This Git-only correction needs no native source replay.
+
+### EX Nanase Slot07 complete exact recovery
+
+Character12::Slot07 at 0x006D6E40 is strict Exact in
+src/Character12Effects.cpp: 9,648/9,648 bytes including both complete 100-byte
+tables, 87 original-bound relocations and zero differences after final
+promoted-source canonical selected replay. Original vtable operand 0x00788E00,
+2,179 instructions, 144 direct branches, 24 cases, all 25 table destinations
+and 0x124 frame are reviewed. All twenty casts preserve actual player-X/Y
+inputs; keep the sixteen RNG call/weight order, signed field3148 > 0 gates
+and five explicit early switch breaks. Certificate:
+docs/evidence/character-12-slot07-exact.json. Shared headers are unchanged;
+only this owner was replayed. The completed workbench draft was removed.
+
+Continue directly on main with selected comparisons. Remaining authored
+owners include Kaori Slot04 at 006390E0, EX Nanase Slot04 at 006CFF80 and
+NayukiB Slot07 at 007472C0; the larger state candidates remain open. CRT
+origin review can build on the independently closed member/callee bindings.
+Do not rewrite published history, create a branch or repeat parked source-
+style controls without new evidence.

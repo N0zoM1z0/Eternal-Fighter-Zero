@@ -568,3 +568,4 @@ address,name,source,symbol,status,evidence
 0x0063B660,Character13::Slot02,src/Character13Commands.cpp,?Slot02@Character13@@UAEXXZ,complete,docs/evidence/character-13-slot02-exact.json
 0x00725C00,Character16::Slot02,src/Character16Commands.cpp,?Slot02@Character16@@UAEXXZ,complete,docs/evidence/character-16-slot02-exact.json
 0x00640710,Character13::Slot07,src/Character13Effects.cpp,?Slot07@Character13@@UAEXXZ,complete,docs/evidence/character-13-slot07-exact.json
+0x006D6E40,Character12::Slot07,src/Character12Effects.cpp,?Slot07@Character12@@UAEXXZ,complete,docs/evidence/character-12-slot07-exact.json
