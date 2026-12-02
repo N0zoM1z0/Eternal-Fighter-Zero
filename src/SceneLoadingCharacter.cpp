@@ -8,9 +8,9 @@ void Scene2::LoadCharacter(Secondary **created, Secondary **opponent, char playe
     switch (character) {
     case 0: *created = new Character00(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 1: *created = new Character01(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
-    case 2: *created = new Character02(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 2: *created = new Character04(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 3: *created = new Character03(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
-    case 4: *created = new Character04(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 4: *created = new Character02(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 5: *created = new Character05(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 6: *created = new Character06(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 7: *created = new Character07(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;

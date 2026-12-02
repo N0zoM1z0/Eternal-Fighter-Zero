@@ -11956,7 +11956,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently re
 [[units.scene-create-character.relocations]]
 offset = 371
 type = "REL32"
-symbol = "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
+symbol = "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
 target = 0x006163b0
 evidence = "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination"
 
@@ -11984,7 +11984,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently re
 [[units.scene-create-character.relocations]]
 offset = 595
 type = "REL32"
-symbol = "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
+symbol = "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
 target = 0x007039d0
 evidence = "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination"
 
@@ -27268,7 +27268,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 00
 [[units.scene-loading-character.relocations]]
 offset = 283
 type = "REL32"
-symbol = "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
+symbol = "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
 target = 0x006163B0
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DB3B; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination"
 
@@ -27296,7 +27296,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 00
 [[units.scene-loading-character.relocations]]
 offset = 465
 type = "REL32"
-symbol = "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
+symbol = "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
 target = 0x007039D0
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DBF1; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination"
 

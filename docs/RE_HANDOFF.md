@@ -43,6 +43,24 @@ recorded hashes; never edit those hashes to manufacture freshness.
 
 ## Latest completed reconstruction
 
+Mai/Akane creation identities are corrected in both scene creation functions.
+Selection ID2 now calls the defined Character04/Mai constructor at 006163B0
+with its actual 0x3458 extent; ID4 calls Character02/Akane at 007039D0 with
+0x3450 bytes. Four original caller operands independently confirm the mapping.
+The five current constructor/creation reports are in
+`docs/evidence/character-factory-constructor-bindings-exact.json`, including
+Character24's constructor from the edited Scene2 translation unit. Superseded
+standalone constructor certificates and scene reports were removed; the
+historical Makoto report was retained unchanged.
+
+All 319 registered shared-header consumers were selected for serial native
+comparison: all 316 accepted units remain strict Exact; the three unfinished
+units remain mismatched (Mai 189, NayukiB 157, Kanna 40 bytes). Only the shared
+class tail extents changed; accepted field offsets and virtual declarations
+are unchanged. The active unregistered Kano candidate was also compared
+completely and retains its 125-byte register gap. No unrelated native cohort
+or historical hash refresh was run.
+
 Ayu Slot06 is accepted in `src/Character01State.cpp`: 60,736 complete bytes
 including both tables, 1,453 original-bound relocations, zero differences after
 final-source selected replay. All 129 explicit states and the real default are

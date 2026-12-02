@@ -121,7 +121,7 @@ address,name,source,symbol,status,evidence
 0x00759770,?PollKeyboard@Scene1@@UAEXXZ,src/SceneSelect.cpp,?PollKeyboard@Scene1@@UAEXXZ,complete,docs/evidence/scene-select-exact.json
 0x007598D0,?Enter@Scene1@@QAEXXZ,src/SceneSelect.cpp,?Enter@Scene1@@QAEXXZ,complete,docs/evidence/scene-select-exact.json
 0x00755500,?Slot0@Scene1@@UAEXXZ,src/SceneSelectRender.cpp,?Slot0@Scene1@@UAEXXZ,complete,docs/evidence/scene-select-render-exact.json
-0x007586B0,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,src/SceneCharacterCreate.cpp,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,complete,docs/evidence/nagamori-affected-consumers-exact.json
+0x007586B0,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,src/SceneCharacterCreate.cpp,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
 0x0040EAE0,??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,src/SecondaryLifetime.cpp,??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/secondary-lifetime-exact.json
 0x0040ECB0,??1Secondary@@QAE@XZ,src/SecondaryLifetime.cpp,??1Secondary@@QAE@XZ,complete,docs/evidence/secondary-lifetime-exact.json
 0x00412820,??0SecondarySequence@@QAE@XZ,src/SecondaryLifetime.cpp,??0SecondarySequence@@QAE@XZ,complete,docs/evidence/secondary-lifetime-exact.json
@@ -226,8 +226,8 @@ address,name,source,symbol,status,evidence
 0x0076C790,?Step@Scene2@@UAEEXZ,src/SceneLoading.cpp,?Step@Scene2@@UAEEXZ,complete,docs/evidence/scene-loading-exact.json
 0x0076C980,?Slot0@Scene2@@UAEXXZ,src/SceneLoading.cpp,?Slot0@Scene2@@UAEXXZ,complete,docs/evidence/scene-loading-exact.json
 0x0076DA10,?PollKeyboard@Scene2@@UAEXXZ,src/SceneLoading.cpp,?PollKeyboard@Scene2@@UAEXXZ,complete,docs/evidence/scene-loading-exact.json
-0x0076DA20,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,src/SceneLoadingCharacter.cpp,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,complete,docs/evidence/nagamori-affected-consumers-exact.json
-0x004F8300,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,src/SceneLoadingCharacter.cpp,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/scene-loading-exact.json
+0x0076DA20,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,src/SceneLoadingCharacter.cpp,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
+0x004F8300,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,src/SceneLoadingCharacter.cpp,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
 0x00751370,??0Background01@@QAE@PAVVideo@@@Z,src/Backgrounds.cpp,??0Background01@@QAE@PAVVideo@@@Z,complete,docs/evidence/backgrounds-exact.json
 0x00751500,??1Background01@@QAE@XZ,src/Backgrounds.cpp,??1Background01@@QAE@XZ,complete,docs/evidence/backgrounds-exact.json
 0x007515D0,?Update@Background01@@UAEXXZ,src/Backgrounds.cpp,?Update@Background01@@UAEXXZ,complete,docs/evidence/backgrounds-exact.json
@@ -462,9 +462,9 @@ address,name,source,symbol,status,evidence
 0x00619D50,Character04::Slot01,src/Character04Render.cpp,?Slot01@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot01-exact.json
 0x004261B0,Character08::Slot08,src/Character08Slot08.cpp,?Slot08@Character08@@UAEXXZ,complete,docs/evidence/character-08-slot08-exact.json
 0x0061A860,Character04::Slot02,src/Character04Commands.cpp,?Slot02@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot02-exact.json
-0x006163B0,Character04::Character04,src/Character04Constructor.cpp,??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-04-constructor-exact.json
+0x006163B0,Character04::Character04,src/Character04Constructor.cpp,??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
 0x006E8130,Character01::Character01,src/Character01Constructor.cpp,??0Character01@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-01-constructor-exact.json
-0x007039D0,Character02::Character02,src/Character02Constructor.cpp,??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-02-constructor-exact.json
+0x007039D0,Character02::Character02,src/Character02Constructor.cpp,??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
 0x0048A720,Character00::Character00,src/Character00Constructor.cpp,??0Character00@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-00-constructor-exact.json
 0x0048E140,Character00Layout::SetAlternateMode,src/Character00Constructor.cpp,?SetAlternateMode@Character00Layout@@QAEXD@Z,complete,docs/evidence/character-00-mode-switch-exact.json
 0x0048ABF0,?ResetPose@Character00@@UAEXXZ,src/Character00Lifecycle.cpp,?ResetPose@Character00@@UAEXXZ,complete,docs/evidence/character-00-lifecycle-exact.json

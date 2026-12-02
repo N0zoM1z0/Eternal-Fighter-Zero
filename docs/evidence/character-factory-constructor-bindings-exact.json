@@ -1,0 +1,1932 @@
+{
+  "schema_version": 1,
+  "authority": "complete original-bound native codegen and consistent constructor definitions/callers",
+  "method": "Selected serial pinned VC7.1 replay after correcting Mai/Akane class extents and selection-ID constructor identities. Full functions and owned tables are compared without masks. Character24 is included because it shares the edited Scene2 translation unit.",
+  "reviewed_creation_operands": [
+    {
+      "caller": "scene-create-character",
+      "selection_id": 2,
+      "allocation_instruction": "0x007587D9",
+      "allocation": 13400,
+      "constructor_call": "0x00758822",
+      "constructor_unit": "character-04-constructor",
+      "constructor_symbol": "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "constructor_address": "0x006163B0"
+    },
+    {
+      "caller": "scene-create-character",
+      "selection_id": 4,
+      "allocation_instruction": "0x007588B9",
+      "allocation": 13392,
+      "constructor_call": "0x00758902",
+      "constructor_unit": "character-02-constructor",
+      "constructor_symbol": "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "constructor_address": "0x007039D0"
+    },
+    {
+      "caller": "scene-loading-character",
+      "selection_id": 2,
+      "allocation_instruction": "0x0076DAFD",
+      "allocation": 13400,
+      "constructor_call": "0x0076DB3A",
+      "constructor_unit": "character-04-constructor",
+      "constructor_symbol": "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "constructor_address": "0x006163B0"
+    },
+    {
+      "caller": "scene-loading-character",
+      "selection_id": 4,
+      "allocation_instruction": "0x0076DBB3",
+      "allocation": 13392,
+      "constructor_call": "0x0076DBF0",
+      "constructor_unit": "character-02-constructor",
+      "constructor_symbol": "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "constructor_address": "0x007039D0"
+    }
+  ],
+  "reports": [
+    {
+      "result": "exact",
+      "size": 3495,
+      "matched_bytes": 3495,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 10,
+          "target": 7925840,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "___security_cookie",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 69,
+          "target": 7705591,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62725",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 3399,
+          "addend": 0
+        },
+        {
+          "offset": 79,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 147,
+          "target": 4761376,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character00@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 191,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 259,
+          "target": 7242032,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character01@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 303,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 371,
+          "target": 6382512,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 415,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 483,
+          "target": 6253968,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character03@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 527,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 595,
+          "target": 7354832,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 639,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 707,
+          "target": 6151664,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character05@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 751,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 819,
+          "target": 4906384,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character06@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 863,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 931,
+          "target": 5667072,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character07@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 975,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1043,
+          "target": 4337008,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character08@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1087,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1155,
+          "target": 4482016,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character09@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1199,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1267,
+          "target": 4591760,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character10@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1311,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1379,
+          "target": 5800720,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character11@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1423,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1491,
+          "target": 7142320,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character12@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1535,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1603,
+          "target": 6524304,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character13@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1647,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1715,
+          "target": 6969792,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character14@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1759,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1827,
+          "target": 5530752,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character15@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1871,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1939,
+          "target": 7477664,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character16@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 1983,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2051,
+          "target": 7595920,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character17@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2095,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2163,
+          "target": 5056592,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character18@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2207,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2275,
+          "target": 6773888,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character19@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2319,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2387,
+          "target": 6634016,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character20@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2431,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2508,
+          "target": 5939104,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character21@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2552,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2629,
+          "target": 4591760,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character10@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2670,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2747,
+          "target": 5348864,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character23@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2873,
+          "target": 7901712,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?characterSystemDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2882,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2906,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2914,
+          "target": 7901720,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?characterSeparatorDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2923,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2946,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2954,
+          "target": 7901724,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?characterExtensionDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 2963,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3017,
+          "target": 4222384,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3082,
+          "target": 4241248,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadPalette@Video@@QAEHPAEPBDHHH@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3092,
+          "target": 7901732,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?characterSystemBmp@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3101,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3124,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3132,
+          "target": 7901740,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?characterSeparatorBmp@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3141,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3165,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3173,
+          "target": 7901744,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?characterExtensionBmp@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3182,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3242,
+          "target": 4230400,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3308,
+          "target": 4240960,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadBitmapPalette@Video@@QAEHPAEPBDHHH@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3332,
+          "target": 4242736,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ApplyPalette@Video@@QAEHPAE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3364,
+          "target": 4242624,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?SurfaceProperty@Video@@QAEEPAUIUnknown@@@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3389,
+          "target": 7832028,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "@__security_check_cookie@4",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original operand, complete external constructor boundary/common-base relationship, resource string or named callee destination",
+          "addend": 0
+        },
+        {
+          "offset": 3399,
+          "target": 7702265,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62538",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 73,
+          "addend": 0
+        },
+        {
+          "offset": 3403,
+          "target": 7702377,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62542",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 185,
+          "addend": 0
+        },
+        {
+          "offset": 3407,
+          "target": 7702489,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62546",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 297,
+          "addend": 0
+        },
+        {
+          "offset": 3411,
+          "target": 7702601,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62550",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 409,
+          "addend": 0
+        },
+        {
+          "offset": 3415,
+          "target": 7702713,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62554",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 521,
+          "addend": 0
+        },
+        {
+          "offset": 3419,
+          "target": 7702825,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62558",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 633,
+          "addend": 0
+        },
+        {
+          "offset": 3423,
+          "target": 7702937,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62562",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 745,
+          "addend": 0
+        },
+        {
+          "offset": 3427,
+          "target": 7703049,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62566",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 857,
+          "addend": 0
+        },
+        {
+          "offset": 3431,
+          "target": 7703161,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62570",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 969,
+          "addend": 0
+        },
+        {
+          "offset": 3435,
+          "target": 7703273,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62574",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1081,
+          "addend": 0
+        },
+        {
+          "offset": 3439,
+          "target": 7703385,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62578",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1193,
+          "addend": 0
+        },
+        {
+          "offset": 3443,
+          "target": 7703497,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62582",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1305,
+          "addend": 0
+        },
+        {
+          "offset": 3447,
+          "target": 7703609,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62586",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1417,
+          "addend": 0
+        },
+        {
+          "offset": 3451,
+          "target": 7703721,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62590",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1529,
+          "addend": 0
+        },
+        {
+          "offset": 3455,
+          "target": 7703833,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62594",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1641,
+          "addend": 0
+        },
+        {
+          "offset": 3459,
+          "target": 7703945,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62598",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1753,
+          "addend": 0
+        },
+        {
+          "offset": 3463,
+          "target": 7704057,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62602",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1865,
+          "addend": 0
+        },
+        {
+          "offset": 3467,
+          "target": 7704169,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62606",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 1977,
+          "addend": 0
+        },
+        {
+          "offset": 3471,
+          "target": 7704281,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62610",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 2089,
+          "addend": 0
+        },
+        {
+          "offset": 3475,
+          "target": 7704393,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62614",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 2201,
+          "addend": 0
+        },
+        {
+          "offset": 3479,
+          "target": 7704505,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62618",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 2313,
+          "addend": 0
+        },
+        {
+          "offset": 3483,
+          "target": 7704617,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62622",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 2425,
+          "addend": 0
+        },
+        {
+          "offset": 3487,
+          "target": 7704738,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62626",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 2546,
+          "addend": 0
+        },
+        {
+          "offset": 3491,
+          "target": 7704856,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62630",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
+          "local_target_offset": 2664,
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "3259eb223dc10ed0f2e1256eb362087d95b29e11f4e8447ab8fbb848c5cf5a7c",
+      "target_extent_sha256": "3259eb223dc10ed0f2e1256eb362087d95b29e11f4e8447ab8fbb848c5cf5a7c",
+      "code_size": 3399,
+      "local_data_bytes": 96,
+      "local_data": [
+        {
+          "offset": 3399,
+          "size": 96,
+          "kind": "switch-address-table",
+          "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; complete original 24-case table at 0x7593F7 through 0x759457"
+        }
+      ],
+      "unit": "scene-create-character",
+      "symbol": "?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z",
+      "target_address": "0x007586B0",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "44b073265d7b0436cddd0ec3cbdfa937b7911c853da6af22c9b841ecbab44913",
+      "object_sha256": "f6ae1a1b591a16ce70298857d5f8769f11e45f224fb8c7b6846680a57ca34229",
+      "source_sha256": "1ee02dbc649e624917a48b3df473b0370916f3e7d926da71bd08b9501762ba4b",
+      "dependencies": {
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1",
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d4834d2f8578f03e018d231e01003b2675aca46a029bb870056ee067cd4f1f1",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "9a3911b6b0b9c59a0517000bc44ef2beff4544fe90d4c5247498edebc6132ff7",
+      "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
+      "acceptance_authority": "complete-function-codegen"
+    },
+    {
+      "result": "exact",
+      "size": 2651,
+      "matched_bytes": 2651,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 35,
+          "target": 7791639,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62780",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DA43; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 2551,
+          "addend": 0
+        },
+        {
+          "offset": 45,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DA4D; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 101,
+          "target": 4761376,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character00@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DA85; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 136,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DAA8; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 192,
+          "target": 7242032,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character01@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DAE0; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 227,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DB03; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 283,
+          "target": 6382512,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DB3B; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 318,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DB5E; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 374,
+          "target": 6253968,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character03@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DB96; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 409,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DBB9; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 465,
+          "target": 7354832,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DBF1; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 500,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DC14; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 556,
+          "target": 6151664,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character05@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DC4C; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 600,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DC78; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 656,
+          "target": 4906384,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character06@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DCB0; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 700,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DCDC; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 756,
+          "target": 5667072,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character07@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DD14; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 800,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DD40; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 856,
+          "target": 4337008,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character08@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DD78; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 900,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DDA4; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 956,
+          "target": 4482016,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character09@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DDDC; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1000,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DE08; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1056,
+          "target": 4591760,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character10@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DE40; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1100,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DE6C; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1156,
+          "target": 5800720,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character11@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DEA4; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1200,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DED0; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1256,
+          "target": 7142320,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character12@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DF08; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1300,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DF34; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1356,
+          "target": 6524304,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character13@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DF6C; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1400,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DF98; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1456,
+          "target": 6969792,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character14@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DFD0; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1500,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DFFC; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1556,
+          "target": 5530752,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character15@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E034; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1600,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E060; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1656,
+          "target": 7477664,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character16@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E098; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1700,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E0C4; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1756,
+          "target": 7595920,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character17@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E0FC; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1800,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E128; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1856,
+          "target": 5056592,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character18@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E160; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1900,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E18C; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 1956,
+          "target": 6773888,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character19@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E1C4; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2000,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E1F0; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2056,
+          "target": 6634016,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character20@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E228; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2100,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E254; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2156,
+          "target": 5939104,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character21@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E28C; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2200,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E2B8; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2256,
+          "target": 4591760,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character10@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E2F0; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2300,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E31C; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2356,
+          "target": 5348864,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character23@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E354; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2397,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E37D; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2453,
+          "target": 5210880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E3B5; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 2551,
+          "target": 7789127,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62579",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E417; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 39,
+          "addend": 0
+        },
+        {
+          "offset": 2555,
+          "target": 7789218,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62583",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41B; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 130,
+          "addend": 0
+        },
+        {
+          "offset": 2559,
+          "target": 7789309,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62587",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41F; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 221,
+          "addend": 0
+        },
+        {
+          "offset": 2563,
+          "target": 7789400,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62591",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E423; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 312,
+          "addend": 0
+        },
+        {
+          "offset": 2567,
+          "target": 7789491,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62595",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E427; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 403,
+          "addend": 0
+        },
+        {
+          "offset": 2571,
+          "target": 7789582,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62599",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42B; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 494,
+          "addend": 0
+        },
+        {
+          "offset": 2575,
+          "target": 7789682,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62603",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42F; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 594,
+          "addend": 0
+        },
+        {
+          "offset": 2579,
+          "target": 7789782,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62607",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E433; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 694,
+          "addend": 0
+        },
+        {
+          "offset": 2583,
+          "target": 7789882,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62611",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E437; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 794,
+          "addend": 0
+        },
+        {
+          "offset": 2587,
+          "target": 7789982,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62615",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43B; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 894,
+          "addend": 0
+        },
+        {
+          "offset": 2591,
+          "target": 7790082,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62619",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43F; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 994,
+          "addend": 0
+        },
+        {
+          "offset": 2595,
+          "target": 7790182,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62623",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E443; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1094,
+          "addend": 0
+        },
+        {
+          "offset": 2599,
+          "target": 7790282,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62627",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E447; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1194,
+          "addend": 0
+        },
+        {
+          "offset": 2603,
+          "target": 7790382,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62631",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44B; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1294,
+          "addend": 0
+        },
+        {
+          "offset": 2607,
+          "target": 7790482,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62635",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44F; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1394,
+          "addend": 0
+        },
+        {
+          "offset": 2611,
+          "target": 7790582,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62639",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E453; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1494,
+          "addend": 0
+        },
+        {
+          "offset": 2615,
+          "target": 7790682,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62643",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E457; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1594,
+          "addend": 0
+        },
+        {
+          "offset": 2619,
+          "target": 7790782,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62647",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45B; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1694,
+          "addend": 0
+        },
+        {
+          "offset": 2623,
+          "target": 7790882,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62651",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45F; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1794,
+          "addend": 0
+        },
+        {
+          "offset": 2627,
+          "target": 7790982,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62655",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E463; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1894,
+          "addend": 0
+        },
+        {
+          "offset": 2631,
+          "target": 7791082,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62659",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E467; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 1994,
+          "addend": 0
+        },
+        {
+          "offset": 2635,
+          "target": 7791182,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62663",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46B; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 2094,
+          "addend": 0
+        },
+        {
+          "offset": 2639,
+          "target": 7791282,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62667",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46F; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 2194,
+          "addend": 0
+        },
+        {
+          "offset": 2643,
+          "target": 7791382,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62671",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E473; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 2294,
+          "addend": 0
+        },
+        {
+          "offset": 2647,
+          "target": 7791479,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62675",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E477; complete 25-entry local table/branch destination and independent compiled offset",
+          "local_target_offset": 2391,
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "907c203705688ae0bb686148af79c74623ae8354d2cc5d3fdbd45af1dd3ce9e0",
+      "target_extent_sha256": "907c203705688ae0bb686148af79c74623ae8354d2cc5d3fdbd45af1dd3ce9e0",
+      "code_size": 2551,
+      "local_data_bytes": 100,
+      "local_data": [
+        {
+          "offset": 2551,
+          "size": 100,
+          "kind": "switch-address-table",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; complete original 25-entry table at76E417 through76E47B"
+        }
+      ],
+      "unit": "scene-loading-character",
+      "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
+      "target_address": "0x0076DA20",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "44b073265d7b0436cddd0ec3cbdfa937b7911c853da6af22c9b841ecbab44913",
+      "object_sha256": "805324ec5599aedc7c04337676e95656017ece9d734c057903b394fab55ee5c4",
+      "source_sha256": "849bd126564e8368bd60b9f56a3f7f7d662e89635f2c394048c6242b9a9941a2",
+      "dependencies": {
+        "src/Character24.h": "3367078b7e7dc3fe1426a794cbe045db91a7e9bbdfc97f6b182c369f7dd30866",
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1",
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d4834d2f8578f03e018d231e01003b2675aca46a029bb870056ee067cd4f1f1",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "75905bb98d28929a5ea862bbae53db667e37486c24dba0d97d3af3f8ba43f038",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    },
+    {
+      "result": "exact",
+      "size": 413,
+      "matched_bytes": 413,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 37,
+          "target": 4254432,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "resources/EFZ.exe @ 0x007039F4: direct call to reviewed Secondary constructor; all six constructor arguments match",
+          "addend": 0
+        },
+        {
+          "offset": 46,
+          "target": 7900848,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "??_7Character02@@6B@",
+          "evidence": "resources/EFZ.exe @ 0x007039FE: original Character02 child vptr store; vtable address is the constructor's independently reviewed original value",
+          "addend": 0
+        },
+        {
+          "offset": 51,
+          "target": 7900840,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$SG62530",
+          "evidence": "resources/EFZ.exe @ 0x00703A04: original resource-name argument; exact akane NUL bytes verified at 0x788EA8",
+          "addend": 0
+        },
+        {
+          "offset": 66,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "resources/EFZ.exe @ 0x00703A11: direct call to CRT strcpy; destination is Secondary.resourceName at +0x94",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "d278ad5339a4d7337daf22b6b61e5dff5539768915eb2b23d8a108ec5dfbef87",
+      "target_extent_sha256": "d278ad5339a4d7337daf22b6b61e5dff5539768915eb2b23d8a108ec5dfbef87",
+      "unit": "character-02-constructor",
+      "symbol": "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "target_address": "0x007039D0",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "44b073265d7b0436cddd0ec3cbdfa937b7911c853da6af22c9b841ecbab44913",
+      "object_sha256": "e9ff032accf2639e0352f4fda0fccc7acd64bad0b7f44e29aefad7de6e825ffb",
+      "source_sha256": "d1f0665b1eb9779bf649d97cf480702386c38109f76fa0e213db95b695302df5",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d4834d2f8578f03e018d231e01003b2675aca46a029bb870056ee067cd4f1f1",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "6dd927ff3ebdc4012e5f19f1af1aa57b6d1264d03795302db0401476a8d7d080",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    },
+    {
+      "result": "exact",
+      "size": 442,
+      "matched_bytes": 442,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 37,
+          "target": 4254432,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "resources/EFZ.exe @ 0x006163D4: direct call to reviewed Secondary constructor; all six constructor arguments match",
+          "addend": 0
+        },
+        {
+          "offset": 46,
+          "target": 7900028,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "??_7Character04@@6B@",
+          "evidence": "resources/EFZ.exe @ 0x006163DC: original Character04 child vptr store; the selected vtable is independently used by Character04 virtual slots",
+          "addend": 0
+        },
+        {
+          "offset": 51,
+          "target": 7900024,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$SG62549",
+          "evidence": "resources/EFZ.exe @ 0x006163E2: original resource-name argument; exact mai NUL bytes verified at 0x788B78",
+          "addend": 0
+        },
+        {
+          "offset": 66,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "resources/EFZ.exe @ 0x006163F1: direct call to CRT strcpy; destination is Secondary.resourceName at +0x94",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "04fc81b5eedb1d567331bb371e04804452beb67b81091c74d0d53325f4215cc0",
+      "target_extent_sha256": "04fc81b5eedb1d567331bb371e04804452beb67b81091c74d0d53325f4215cc0",
+      "unit": "character-04-constructor",
+      "symbol": "??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "target_address": "0x006163B0",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "44b073265d7b0436cddd0ec3cbdfa937b7911c853da6af22c9b841ecbab44913",
+      "object_sha256": "32b193e0bd33b148571947c05177b1fde4b8c0d9d5037b718c44e18ffcc90448",
+      "source_sha256": "77ad36090fba72502c39a8c1d1b3b68164bf735e52518e3b4e4b0a24f613d0f4",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d4834d2f8578f03e018d231e01003b2675aca46a029bb870056ee067cd4f1f1",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "a3a4c9fcad29b7ce0f9b270393cd9e335252d597b5f4e318f5ab7b88d7dfbb8c",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    },
+    {
+      "result": "exact",
+      "size": 383,
+      "matched_bytes": 383,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 37,
+          "target": 4254432,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 004F8325; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        },
+        {
+          "offset": 46,
+          "target": 7898576,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "??_7Character24@@6B@",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 004F832E; original 13-slot Mizuka table; inherited LoadResources at410B70; other bodies remain open",
+          "addend": 0
+        },
+        {
+          "offset": 51,
+          "target": 7898568,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?mizukaResourceName@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 004F8333; independently checked NUL-terminated target payload 6d697a756b6100",
+          "addend": 0
+        },
+        {
+          "offset": 66,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 004F8342; reviewed complete callee boundary/receiver/stack contract; explicit existing or new authored/CRT destination",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "b843c8149490db1bc15598da9d61b412048fa50a507717229e9a8fbfb9357a61",
+      "target_extent_sha256": "b843c8149490db1bc15598da9d61b412048fa50a507717229e9a8fbfb9357a61",
+      "unit": "character-24-constructor",
+      "symbol": "??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "target_address": "0x004F8300",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "44b073265d7b0436cddd0ec3cbdfa937b7911c853da6af22c9b841ecbab44913",
+      "object_sha256": "97e9a98532d143f3efb3a5a81d042e6ad6da70a48eaec94ce7e0136a657fade2",
+      "source_sha256": "849bd126564e8368bd60b9f56a3f7f7d662e89635f2c394048c6242b9a9941a2",
+      "dependencies": {
+        "src/Character24.h": "3367078b7e7dc3fe1426a794cbe045db91a7e9bbdfc97f6b182c369f7dd30866",
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1",
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d4834d2f8578f03e018d231e01003b2675aca46a029bb870056ee067cd4f1f1",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "43fb7aa8a6aac127c746792b243f3b963c2dbc29fcec69c196635c8a04e74206",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

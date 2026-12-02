@@ -1427,7 +1427,7 @@ starting at 0x7593F7. Independent original review covers all 927 instructions,
 74 internal direct branches and 97 original relocation operands. The table
 pointer and all 24 entries have explicit original destinations and checked
 function-relative offsets. Public proof is
-[character-create-exact.json](evidence/nagamori-affected-consumers-exact.json). The first
+[Complete creation and constructor proof](evidence/character-factory-constructor-bindings-exact.json). The first
 complete natural C++ source was already strict exact, including the complete
 table; there was no prefix, masked relocation or byte-size override.
 
@@ -1481,12 +1481,10 @@ body, final RET 0x18 included, a common base-constructor call to 0x40EAE0 in the
 first 64 bytes, and a byte player argument at the sixth original stack slot.
 Each dispatcher table entry was separately decoded and checked against its
 allocation immediate and constructor call. This establishes 23 reviewed
-boundary/origin rows. Five constructors now also have natural C++ source and
-complete selected exact credit: selection ID0 `Character00::Character00` (642
-bytes), selection ID1 `Character01::Character01` (436 bytes), selection ID2
-`Character04::Character04` (442 bytes), selection ID4 `Character02::Character02`
-(413 bytes), and selection ID13 `Character13::Character13` (383 bytes). The
-remaining 18 are still boundary/origin only. Resource identifiers below are original asset
+boundary/origin rows. Current source and Exact status are recorded in the ledgers. Selection IDs
+are distinct from provisional class suffixes: ID2 is `Character04` (Mai),
+and ID4 is `Character02` (Akane). Caller symbols must agree with the separately
+reconstructed constructor definitions. Resource identifiers below are original asset
 strings, not claims about original C++ class names. Character00..Character23
 remain provisional names, with no separate Character22 declaration because that
 case reuses Character10.
@@ -1589,8 +1587,8 @@ The constructor sets `surfaceCount=0x26B`, initializes the five collision X/Y
 pairs, clears five child integers, installs command count 4 and bytes
 `[2,0x0B,1,0x12,4]`, and clears three 64-int arrays at offsets `0x314C`,
 `0x324C` and `0x334C`. Its private field view accounts for the allocation-bounded
-`0x3458` object extent. Proof: `docs/evidence/character-02-constructor-exact.json`.
-Only this one TU was built and compared; no full cold replay.
+`0x3450` object extent. Current constructor and actual creation-consumer proof:
+`docs/evidence/character-factory-constructor-bindings-exact.json`.
 
 ### Character04 constructor (selection ID2 / `mai`): complete exact native code generation (2026-11-16)
 
@@ -1605,10 +1603,10 @@ at `0x0040EAE0`, the Character04 vtable at `0x00788B7C`, the NUL-terminated
 The constructor sets `surfaceCount=0x3A0`, initializes the five collision X/Y
 pairs, clears the eight child integers, installs command count 3 with command
 bytes `[0,1,9,2]`, and clears the three 64-int arrays at offsets `0x3158`,
-`0x3258` and `0x3358`. The constructor's local field view remains private to the
-new source file; no shared class layout or other accepted function was changed.
-Proof: `docs/evidence/character-04-constructor-exact.json`. Only this one TU was
-built and compared; no full cold replay.
+`0x3258` and `0x3358`. The constructor's child-field access view remains private to its source file.
+Current constructor and actual creation-consumer proof:
+`docs/evidence/character-factory-constructor-bindings-exact.json`. The shared
+class now also retains its independently observed 0x3458 allocation extent.
 
 ### Kaori constructor: complete exact native code generation (2026-11-09)
 
@@ -1634,7 +1632,7 @@ numbers by seven; the 25 and 26 changed symbols were rebound only after
 checking identical relocation offsets, internal target destinations and
 complete target bytes. The new public receipts are
 `docs/evidence/kaori-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`. Existing historical
+`docs/evidence/character-factory-constructor-bindings-exact.json`. Existing historical
 certificates were left unchanged; unrelated `CharacterViews.h` users still
 have earlier stale dependency metadata and were not cold-replayed.
 
@@ -1698,7 +1696,7 @@ compiler-local switch labels by +11; the 25 and 26 changed labels
 were mapped by unchanged relocation offsets and original target
 jump destinations before independently comparing *all* caller bytes.
 Proof: `docs/evidence/mizukab-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`.
+`docs/evidence/character-factory-constructor-bindings-exact.json`.
 Unrelated `CharacterViews.h` dependents still have historical proof
 freshness issues, not re-certified by this targeted check.
 
@@ -1803,7 +1801,7 @@ rebound simultaneously by their *unchanged offsets and original target
 destinations*, avoiding text-substitution cascades, then all bytes
 were strictly compared. New public proofs:
 `docs/evidence/kanna-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`.
+`docs/evidence/character-factory-constructor-bindings-exact.json`.
 The unrelated historical stale-header certificates were not
 silently refreshed, and no full cold replay was run.
 
@@ -1903,7 +1901,7 @@ label numbers shifted +9; all 25/26 changed symbols were rebound
 simultaneously at the same relocation positions to the exact original
 jump destinations before complete byte checks. Canonical evidence:
 `docs/evidence/nayukib-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`. These focused
+`docs/evidence/character-factory-constructor-bindings-exact.json`. These focused
 checks neither refresh unrelated stale certificates nor imply full
 linked/runtime equivalence; no full cold replay was run.
 
@@ -2562,7 +2560,7 @@ Their unchanged original target offsets and exact relocation positions
 were verified before simultaneous symbol mapping, then the complete
 caller bytes were compared independently. Public evidence:
 `docs/evidence/kano-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`. Unrelated
+`docs/evidence/character-factory-constructor-bindings-exact.json`. Unrelated
 stale-header certificates and whole-image/runtime checks remain open.
 
 ### Akiko Character16::Slot01: complete 3,887-byte Exact gauge renderer
@@ -2706,7 +2704,7 @@ they were rebound simultaneously at unchanged original target offsets
 and exact branch destinations before full byte comparison, including
 both owned switch tables. Public proof:
 `docs/evidence/akiko-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`. This does not
+`docs/evidence/character-factory-constructor-bindings-exact.json`. This does not
 refresh unrelated historical stale-header certificates or prove
 whole-game runtime equivalence. No full cold replay was performed.
 
@@ -2770,7 +2768,7 @@ symbols numbered 25, 26 and 127, each shifted +9 and rebound at the
 same original offsets/targets using simultaneous non-cascading
 replacement. Certificates:
 `docs/evidence/minagi-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`; the Makoto
+`docs/evidence/character-factory-constructor-bindings-exact.json`; the Makoto
 full-owner certificate was independently refreshed. These selected
 checks do not assert freshness of unrelated older header proofs.
 
@@ -2900,7 +2898,7 @@ Their 25/26/127 compiler-local labels shifted by +12, and were
 bound simultaneously by unchanged relocation positions/types and
 original target destinations, followed by strict complete comparison.
 Public evidence: `docs/evidence/exnanase-constructor-exact.json`
-and `docs/evidence/nagamori-affected-consumers-exact.json`; the Makoto
+and `docs/evidence/character-factory-constructor-bindings-exact.json`; the Makoto
 whole-owner certificate was separately refreshed. These targeted
 checks do not certify unrelated historical header dependencies,
 whole-game linkage or native runtime equivalence.
@@ -2927,7 +2925,7 @@ Compiler-local labels shifted +9 in 25/26/127 references, mapped
 simultaneously at unchanged relocation positions and actual original
 jump destinations. The complete reports are
 `docs/evidence/sayuri-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`; the accepted
+`docs/evidence/character-factory-constructor-bindings-exact.json`; the accepted
 Makoto report was also refreshed from a new selected build. Other
 legacy source-dependency freshness and runtime linkage remain open.
 
@@ -2954,7 +2952,7 @@ Slot06 **59292/59292 with 1,386**. Their compiler-local label symbols
 shifted by +20 for 25/26/127 references, rebound at unchanged original
 relocation positions and destinations before full byte comparison.
 Certificates: `docs/evidence/ikumi-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`; the Makoto proof
+`docs/evidence/character-factory-constructor-bindings-exact.json`; the Makoto proof
 was refreshed from this selected build. The called `SetAlternateMode` is a **separate owner** and now
 has its own complete independently accepted Exact proof immediately
 below; constructor proof alone was never treated as covering it.
@@ -3271,7 +3269,7 @@ Their 25/26/127 compiler-local labels shifted by +7 and were
 rebound simultaneously at unchanged canonical positions and targets,
 then each complete function plus owned tables compared strictly.
 Public receipts: `docs/evidence/mio-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`; the existing Makoto
+`docs/evidence/character-factory-constructor-bindings-exact.json`; the existing Makoto
 receipt was freshly updated. No unrelated full cold replay ran.
 
 ### Nayuki constructor: original nonzero state exactness (2026-11-09)
@@ -3296,7 +3294,7 @@ The 25/26/127 changed compiler-local label references shifted by
 +11. All were rebound simultaneously at unchanged original target
 positions before strict byte comparison including local tables.
 Public receipts: `docs/evidence/nayuki-constructor-exact.json` and
-`docs/evidence/nagamori-affected-consumers-exact.json`; the Makoto
+`docs/evidence/character-factory-constructor-bindings-exact.json`; the Makoto
 receipt was refreshed. No full cold replay or game runtime claim.
 
 <a id="nagamori-exact-effect-proximity-helper"></a>
@@ -3545,7 +3543,7 @@ checks. All eleven existing Ikumi source owners, including the newly
 accepted 5,153-byte Slot02 boss, were also selectively rebuilt and
 retained Exact; two compiler-local string labels shifted +16 with
 their canonical literal targets unchanged. Public focused proof:
-`docs/evidence/nagamori-affected-consumers-exact.json`; all affected
+`docs/evidence/character-factory-constructor-bindings-exact.json`; all affected
 older Ikumi receipts and the Makoto whole-owner receipt were refreshed
 from actual rebuilt source. No full cold replay or game-runtime
 closure follows from these individual Exact matches.
@@ -11213,3 +11211,35 @@ state171 counter-loop return also expands its preceding conditional branch to
 the original near form; state254's rewind exit restores its near JMP. Complete
 comparison includes every branch destination and both owned tables, without
 register masking, injected bytes, fake ABI declarations or artificial storage.
+
+### Mai/Akane creation symbols and allocation extents
+
+The Scene1 and Scene2 creation sources retained the old ID-based constructor
+names after Mai and Akane received their separately reconstructed class owners.
+Their per-unit operands still matched EFZ.exe, but the symbols disagreed with
+the actual constructor definitions. ID2 now constructs `Character04` (Mai,
+006163B0, 0x3458 bytes); ID4 constructs `Character02` (Akane, 007039D0,
+0x3450 bytes). Only unknown tail extents changed in the shared class view;
+all observed child-field offsets and virtual declarations are retained.
+
+Independent original instruction review:
+
+| Caller | ID | Allocation PUSH | Bytes | Constructor CALL | Destination |
+| --- | ---: | --- | ---: | --- | --- |
+| Scene1 | 2 | 007587D9 | 0x3458 | 00758822 | 006163B0 |
+| Scene1 | 4 | 007588B9 | 0x3450 | 00758902 | 007039D0 |
+| Scene2 | 2 | 0076DAFD | 0x3458 | 0076DB3A | 006163B0 |
+| Scene2 | 4 | 0076DBB3 | 0x3450 | 0076DBF0 | 007039D0 |
+
+The four caller relocation symbols now name those real constructor owners;
+no target address or compared extent was changed.
+Selected serial native replay covered all 319 registered shared-header
+consumers: all 316 accepted units remain complete Exact, while the three
+unaccepted state units retain their concrete mismatches. The active Kano
+complete-owner comparison also retains its 125-byte register gap. Current complete
+proof for the two factories, both named constructors and the Character24
+constructor sharing the edited Scene2 translation unit is
+`docs/evidence/character-factory-constructor-bindings-exact.json`.
+Superseded constructor/factory reports were removed; the historical Makoto
+report and its hashes were retained unchanged. This correction adds no new
+function count and does not establish linked-product or runtime closure.
