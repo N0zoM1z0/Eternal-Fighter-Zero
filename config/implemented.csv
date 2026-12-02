@@ -571,3 +571,4 @@ address,name,source,symbol,status,evidence
 0x006D6E40,Character12::Slot07,src/Character12Effects.cpp,?Slot07@Character12@@UAEXXZ,complete,docs/evidence/character-12-slot07-exact.json
 0x006390E0,Character13::Slot04,src/Character13Action.cpp,?Slot04@Character13@@UAEXXZ,complete,docs/evidence/character-13-slot04-exact.json
 0x006CFF80,Character12::Slot04,src/Character12Action.cpp,?Slot04@Character12@@UAEXXZ,complete,docs/evidence/character-12-slot04-exact.json
+0x007472C0,Character17::Slot07,src/Character17Effects.cpp,?Slot07@Character17@@UAEXXZ,complete,docs/evidence/character-17-slot07-exact.json

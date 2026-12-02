@@ -10063,3 +10063,49 @@ byte increments and positive airborne branches with common returns. Final
 complete codegen was independently compared with this owner's original bytes;
 sibling similarity supplied hypotheses only. Shared headers are unchanged,
 only this new source unit was replayed, and its completed draft was removed.
+
+### NayukiB exact local-effect owner
+
+Character17::Slot07 at 0x007472C0 is strict Exact in
+src/Character17Effects.cpp. Final promoted-source canonical selected replay
+of character-17-slot07 compares all 39,529 bytes and 475 original-bound
+relocations with zero differences: 39,269 code bytes through RET at 00750C24,
+the 160-byte/40-entry address table at 00750C25 and 100 selector bytes at
+00750CC5. The contribution ends at 00750D29, followed by seven CC bytes before
+the independently entered owner at 00750D30. Original vtable operand 00788FD4,
+8,943 instructions, 484 direct local branches, all forty distinct table
+instruction starts, 39 explicit cases, 61 default selectors, 0x268 frame,
+EBP-0x5C receiver and saved EBX/ESI are reviewed. Certificate:
+docs/evidence/character-17-slot07-exact.json.
+
+The 102 direct call operands bind 49 RandomRange calls, 24 __ftol2 casts,
+sixteen rand calls, nine polar-velocity updates, two vertical shakes, the
+spawn constructor and reset helper. All 331 floating operands agree with
+initialized COFF and canonical data; 42 local relocations cover both dispatch
+operands and every address-table entry. The 24 casts take two effect-X and
+two effect-Y inputs in states 401/402 and ten player-X/Y pairs in state 496.
+All 96 virtual emissions and 39 virtual removals retain their actual order.
+
+States 400..402 remove at Y < -600.0. States 404..409 remove when signed
+field3150 <= 0; their orbit calculation evaluates effect velocity times
+field3154 for X and (player Y - 50.0) before the scaled effect Y velocity.
+Negative vertical velocity selects layer zero. Keep the cost expression
+1000 - field314c * 350 and all actual integer field widths. The collision-
+response products evaluate effect facing and its weight before opponent
+facing. State 421's random velocity multiplies its random range and 0.1
+before converting player facing; reversing that order added an x87 spill.
+
+State 495 removes when the player's state is not 0x57 but still executes its
+following tick/frame logic. Do not turn that removal into a switch break.
+State 496 instead exits after its ten-part burst and field3144 clear. Preserve
+all 28 restored early switch exits to original continuation 00750C04, including
+state 429's repeated spawn: a jump to the local case end was three bytes
+shorter and was not equivalent for Exact. The certificate lists all 28 sites.
+
+State 497 consumes X RNG weights 1.2, 0.7, 1.7 and Y weights 0.6, 0.9, 1.4.
+State 498 consumes X weights 1.0 (without an explicit multiply), 0.5, 1.5 and
+Y weights 0.5, 0.8, 1.2. Preserve their evaluation/addition order and the native
+negative offset additions. These are this owner's original operands, not
+assumptions from other characters. Shared headers are unchanged, only this
+source unit was replayed, and the completed draft was removed. NayukiB's
+larger state candidate remains separately open at its recorded register gap.

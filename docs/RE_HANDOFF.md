@@ -2787,3 +2787,25 @@ Useful next substantial owner: NayukiB Slot07 at 007472C0 (39,529 bytes
 including tables). EX Nanase's large state owner and the independently parked
 register-allocation gaps remain open. CRT callee closure currently produces
 no further complete matches without new independently bound symbols or data.
+
+### NayukiB Slot07 complete exact recovery
+
+Character17::Slot07 at 0x007472C0 is strict Exact in
+src/Character17Effects.cpp: 39,529/39,529 bytes, including its complete
+160-byte address table and 100-byte selector, 475 original-bound relocations
+and zero differences after final promoted-source canonical selected replay.
+Original vtable operand 00788FD4, 8,943 instructions, 484 local branches,
+39 cases, all forty destinations, 0x268 frame and full return/alignment
+boundary are reviewed. All 96 emissions, 39 removals, 49 random-range calls,
+24 casts and sixteen RNG calls are restored. Preserve the actual operand/RNG
+order and 28 early switch exits; state 495's removal deliberately continues
+through frame/tick handling. Certificate:
+docs/evidence/character-17-slot07-exact.json. No shared-header changes or
+other owner replay; the completed draft was removed.
+
+The complete NayukiB state candidate remains unaccepted at its recorded
+153-instruction register cycle; effect acceptance does not close that gap.
+Useful next substantial effects include Ayu Slot07 at 006EF410 and Akiko
+Slot07 at 00729CC0, while EX Nanase's large state owner remains open. Use
+original bytes, full source and selected comparisons; keep CRT attribution
+separate from authored source and Exact credit.
