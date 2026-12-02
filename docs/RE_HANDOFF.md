@@ -229,6 +229,18 @@ also remain authored/unaccepted at 00409A90..0040AE10.
 
 ## Compiler-allocation evidence and CRT follow-up
 
+A production-backend discriminator is now recorded. EFZ has a Rich entry
+`0x62/3077/count 152`, while actual controlled builds with the pinned tool
+emit ordinary C++ `0x60/3077` and `/GL` C++ `0x64/3077`. The producer catalog
+names `0x62` Utc1310_CPP_Std; TH075's verified read-only input has the same
+entry with count 170. A genuine RTM Standard backend is not present locally.
+The operator was asked asynchronously for an existing local tool/media path.
+This is a compiler-variant hypothesis, not a proven cause of a specific gap.
+Do not rotate registers with inert source to compensate for an untested
+backend. Preserve the pinned tree/profiles and existing exact evidence.
+Private control source, serial build/link reproducer and metadata are in
+`.analysis/compiler-rich`; no LTCG or new compiler acceptance was added.
+
 A working local C2 hardware-breakpoint trace exists. Older notes saying tracing
 was blocked refer to failed earlier attempts, not the retained local setup.
 Keep `.analysis/slot06-probes/c2-remote` (debugger source and launchers),

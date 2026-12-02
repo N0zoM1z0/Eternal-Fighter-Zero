@@ -1,6 +1,6 @@
 # Tool identities and execution
 
-> Current workflow: follow the **Highest priority** section in `AGENTS.md`.
+> Current workflow: follow the reconstruction rules in `AGENTS.md`.
 > Prefer affected exact comparisons and useful Markdown knowledge. Ordinary
 > notes do not require full CI, native replay or document-hash/pin refreshes.
 > Older broad validation instructions apply only when their impact is relevant.
@@ -21,6 +21,15 @@ each unit's recipe, not the profile's historical description, for selection.
 These profiles do not establish settings for every original translation unit.
 Early `/GS` and `/Zi` trials on ReadConfigByte were inconclusive; later exact
 owners provide independent evidence for their own selected profiles.
+
+The producer variant is also open. EFZ's Rich entry `0x62/3077/count 152`
+differs from the selected compiler's ordinary C++ `0x60/3077` and a controlled
+`/GL` input's `0x64/3077`. The producer-name catalog calls `0x62`
+`Utc1310_CPP_Std`; this is a Standard-backend hypothesis requiring a genuine
+same-version input and complete affected-owner comparison. It does not weaken
+existing zero-difference results or authorize changing the pinned tree.
+See the bounded controls in
+[the knowledge base](KNOWLEDGE_BASE.md#compiler-producer-variant-controls).
 
 Native builds use `.tools/wine-msvc710`, `WINEARCH=win32`, Xvfb, CPU affinity to
 one available CPU and nice 10. An advisory file lock serializes compiler/linker/

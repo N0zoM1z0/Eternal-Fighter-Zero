@@ -11661,3 +11661,56 @@ concise workbench README retains useful failed hypotheses. No unrelated
 native cohort, shared-header replay, accepted-proof refresh or new reporting
 framework was introduced. This function and whole-product reconstruction
 remain open.
+
+### Compiler producer variant controls
+
+Persistent allocation gaps prompted a bounded check of the selected producer,
+not another equivalent source rewrite. The canonical EFZ Rich records contain
+`product 0x62, build 3077, count 152`; they also contain normal C++ product
+0x60/build3077/count4. Build number 3077 alone does not identify the original
+backend variant, compilation settings or any particular source owner.
+
+A small exported arithmetic function was compiled twice using the unchanged,
+hash-verified RTM tools and isolated EFZ Wine state. Both use /Od /G6 /MT /Gy
+/W3. One produces normal COFF; the second adds /GL and is linked with /LTCG.
+Both research DLLs use /NOENTRY /NODEFAULTLIB and contain no game source or
+external-runtime implementation. The existing PE metadata parser reports:
+
+| Controlled input | Actual C++ producer ID | Build | Input count |
+| --- | --- | ---: | ---: |
+| Ordinary COFF | 0x60 | 3077 | 1 |
+| /GL followed by /LTCG | 0x64 | 3077 | 1 |
+| Canonical EFZ dominant C++ entry | 0x62 | 3077 | 152 |
+
+The ordinary object's absolute @comp.id symbol is 00600C05. Neither control
+emits 0x62. Thus /GL alone does not explain the original 0x62 record. The
+pinned optimizing C2's producer construction at 1070B308 chooses 0x60 for its
+ordinary C++ path; 1070B092..1070B09B combines the product with build 0C05.
+These are observations of the actual tools, without code/data patches.
+
+[BearParser's producer-name implementation](https://github.com/hasherezade/bearparser/blob/master/parser/pe/RichHdrWrapper.cpp)
+names 0x60 Utc1310_CPP, 0x62 Utc1310_CPP_Std and 0x64 Utc1310_LTCG_CPP.
+This labels the untested Standard-producer hypothesis; the catalog is not
+proof that a particular register difference was caused by that backend.
+No genuine Standard C2 input was found in the existing local tool locations,
+and none was installed or substituted. A same-version original tool/media
+path was requested from the operator while independent work can continue.
+
+The configured read-only TH075 reference was hash-verified against its own
+manifest before inspecting metadata: its 0x62/build3077 entry has count170,
+with 0x60/build3077/count17. The independently hash-verified TH105 reference
+instead has VC8-generation C++ product0x6E/build50727/count279 and LTCG C++
+product0x72/build50727/count42. These references motivate checking the actual
+producer family; they are not alternative EFZ targets or code acceptance.
+No other game tree, compiler state or Wine prefix was written.
+
+Private context `.analysis/compiler-rich` contains CompilerRichProbe.cpp,
+run_probe.py, producer-controls.json and cross-game-metadata.json, with bounded
+serial native command/exit logs. The probe uses the existing frontends and
+one CPU/nice10. /GL input deliberately bypasses normal-COFF compilation only
+for this isolated metadata experiment and never reaches the source oracle.
+The pinned compiler files, global lock, profiles, all source and all Exact
+ledgers remain unchanged. Existing complete zero-difference comparisons retain
+their codegen evidence. The required next discriminator is a genuine RTM
+Standard backend compiling the same complete affected owner, including every
+table and relocation, before attributing the gap or adding any new profile.

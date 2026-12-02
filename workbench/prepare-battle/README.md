@@ -53,6 +53,13 @@ EDX. The trace is candidate-side evidence only; inspect availability/lifetime
 at this transition before another source control. Private trace/reproducer
 context is `.analysis/prepare-battle`.
 
+Before another equivalent rewrite, consider the independent producer-variant
+control in `docs/KNOWLEDGE_BASE.md#compiler-producer-variant-controls`: the
+canonical image records a Std-tagged input family, while the current probe
+compiler emits a different producer ID. This does not prove which backend
+compiled this owner or explain its gap. A genuine same-version Standard input
+would permit a stronger same-source comparison without changing acceptance.
+
 The remaining constructor argument rotation and first LoadResources receiver
 need a real source explanation. Earlier pointer/base qualification, receiver
 aliases, actual-size background types, case ordering, scale ternary/switch/goto
