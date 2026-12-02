@@ -568,3 +568,20 @@ Independent break/return, comma-condition, explicit-else, prefix,
 postfix and compound-increment probes did not resolve that join.
 Full original-bound relocation and branch comparison remains
 necessary before any Exact claim.
+
+### Checked aligned-byte frontier
+
+After correcting the direct switch exits and 0x63's 0.06 constant, the
+full relocated contribution has 40 differing bytes, confined to selector
+0x68. Run the scoped diagnostic with:
+
+    scripts/repo-python workbench/character19-slot06/compare_aligned_slot06.py --max-differences 40 --residual-case 68
+
+The comparator checks actual initialized COFF literal bytes, native PE
+literal contents, previously bound external symbols and compiled local
+destinations. It applies the ordinary oracle relocation checks, including
+same-symbol consistency and overlap rejection. The JSON diagnostic receipt
+records all residual byte addresses and object/extent hashes. It deliberately
+has no acceptance authority. Five affected shared leaf cold replays
+(StartTrail, ResetLocalEffectSpawn, effect spawn constructor,
+SetVerticalShake, SetHorizontalShake) passed independently.

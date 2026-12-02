@@ -1,0 +1,264 @@
+{
+  "acceptance_authority": "none",
+  "target_address": 6714736,
+  "extent": 59145,
+  "matched_bytes": 59105,
+  "differing_bytes": 40,
+  "matching_case_boundaries": 118,
+  "relocation_count": 1205,
+  "checked_destinations": {
+    "known-symbol": 248,
+    "local": 120,
+    "constant-value": 837
+  },
+  "distinct_literal_symbols": 68,
+  "differing_bytes_by_case": {
+    "68": 40
+  },
+  "differences": [
+    {
+      "address": 6765228,
+      "offset": 50492,
+      "candidate": 77,
+      "original": 85
+    },
+    {
+      "address": 6765232,
+      "offset": 50496,
+      "candidate": 81,
+      "original": 66
+    },
+    {
+      "address": 6765235,
+      "offset": 50499,
+      "candidate": 131,
+      "original": 5
+    },
+    {
+      "address": 6765236,
+      "offset": 50500,
+      "candidate": 194,
+      "original": 1
+    },
+    {
+      "address": 6765237,
+      "offset": 50501,
+      "candidate": 1,
+      "original": 0
+    },
+    {
+      "address": 6765239,
+      "offset": 50503,
+      "candidate": 69,
+      "original": 77
+    },
+    {
+      "address": 6765243,
+      "offset": 50507,
+      "candidate": 80,
+      "original": 65
+    },
+    {
+      "address": 6765246,
+      "offset": 50510,
+      "candidate": 77,
+      "original": 85
+    },
+    {
+      "address": 6765250,
+      "offset": 50514,
+      "candidate": 81,
+      "original": 66
+    },
+    {
+      "address": 6765254,
+      "offset": 50518,
+      "candidate": 69,
+      "original": 77
+    },
+    {
+      "address": 6765257,
+      "offset": 50521,
+      "candidate": 208,
+      "original": 193
+    },
+    {
+      "address": 6765265,
+      "offset": 50529,
+      "candidate": 77,
+      "original": 85
+    },
+    {
+      "address": 6765269,
+      "offset": 50533,
+      "candidate": 65,
+      "original": 66
+    },
+    {
+      "address": 6765274,
+      "offset": 50538,
+      "candidate": 85,
+      "original": 69
+    },
+    {
+      "address": 6765278,
+      "offset": 50542,
+      "candidate": 66,
+      "original": 72
+    },
+    {
+      "address": 6765281,
+      "offset": 50545,
+      "candidate": 5,
+      "original": 131
+    },
+    {
+      "address": 6765282,
+      "offset": 50546,
+      "candidate": 1,
+      "original": 193
+    },
+    {
+      "address": 6765283,
+      "offset": 50547,
+      "candidate": 0,
+      "original": 1
+    },
+    {
+      "address": 6765285,
+      "offset": 50549,
+      "candidate": 77,
+      "original": 85
+    },
+    {
+      "address": 6765289,
+      "offset": 50553,
+      "candidate": 65,
+      "original": 74
+    },
+    {
+      "address": 6765292,
+      "offset": 50556,
+      "candidate": 85,
+      "original": 69
+    },
+    {
+      "address": 6765295,
+      "offset": 50559,
+      "candidate": 130,
+      "original": 128
+    },
+    {
+      "address": 6765305,
+      "offset": 50569,
+      "candidate": 69,
+      "original": 77
+    },
+    {
+      "address": 6765309,
+      "offset": 50573,
+      "candidate": 72,
+      "original": 81
+    },
+    {
+      "address": 6765312,
+      "offset": 50576,
+      "candidate": 249,
+      "original": 250
+    },
+    {
+      "address": 6765317,
+      "offset": 50581,
+      "candidate": 85,
+      "original": 69
+    },
+    {
+      "address": 6765326,
+      "offset": 50590,
+      "candidate": 90,
+      "original": 88
+    },
+    {
+      "address": 6765329,
+      "offset": 50593,
+      "candidate": 69,
+      "original": 77
+    },
+    {
+      "address": 6765338,
+      "offset": 50602,
+      "candidate": 88,
+      "original": 89
+    },
+    {
+      "address": 6765347,
+      "offset": 50611,
+      "candidate": 77,
+      "original": 85
+    },
+    {
+      "address": 6765350,
+      "offset": 50614,
+      "candidate": 65,
+      "original": 66
+    },
+    {
+      "address": 6765356,
+      "offset": 50620,
+      "candidate": 85,
+      "original": 69
+    },
+    {
+      "address": 6765359,
+      "offset": 50623,
+      "candidate": 66,
+      "original": 64
+    },
+    {
+      "address": 6765372,
+      "offset": 50636,
+      "candidate": 69,
+      "original": 77
+    },
+    {
+      "address": 6765375,
+      "offset": 50639,
+      "candidate": 72,
+      "original": 81
+    },
+    {
+      "address": 6765378,
+      "offset": 50642,
+      "candidate": 77,
+      "original": 85
+    },
+    {
+      "address": 6765389,
+      "offset": 50653,
+      "candidate": 85,
+      "original": 69
+    },
+    {
+      "address": 6765391,
+      "offset": 50655,
+      "candidate": 82,
+      "original": 80
+    },
+    {
+      "address": 6765393,
+      "offset": 50657,
+      "candidate": 69,
+      "original": 77
+    },
+    {
+      "address": 6765396,
+      "offset": 50660,
+      "candidate": 16,
+      "original": 17
+    }
+  ],
+  "object_sha256": "b228b869a2d9d8ad8281d1914b6ab7d54ad5edf717edab8f432bf1159ef139e7",
+  "original_extent_sha256": "0bc19a619a702a9e3f396d7e322f1aec631c078518ad489eab3a2fa9e62e36f5",
+  "relocated_extent_sha256": "7abd9283777dc33e3741884ebff88ffa8441c6361d94b7e0cd0ffa87ef13253e",
+  "manifest_sha256": "80a596b6817f39840a0b94f30496fa568344a9cd250c56807a1ddc75da331c53"
+}

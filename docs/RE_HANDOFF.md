@@ -2088,3 +2088,17 @@ were tested without resolving the rotation. Do not retain extra
 dead expressions to force register choices. A direct C2 runtime
 trace remains blocked; compare allocator requests and joins when
 a working trace setup is available.
+
+The aligned comparator also verifies all 68 initialized COFF literal symbols
+against their encoded bits and original PE contents, uses the normal oracle's
+relocation inventory/overlap and same-symbol binding consistency checks, and
+emits a diagnostic receipt. The 40-byte frontier is enforced by
+scripts/repo-python workbench/character19-slot06/compare_aligned_slot06.py
+--max-differences 40 --residual-case 68. Both a 39-byte limit and the wrong
+residual case fail. No diagnostic receipt is an Exact acceptance record.
+
+Affected leaf cold replays only: secondary-start-trail (61 B),
+secondary-reset-local-effect-spawn (106 B), effect-spawn-construct (30 B),
+secondary-set-vertical-shake (43 B), and secondary-set-horizontal-shake
+(63 B) all remain strictly exact, including all declared relocations.
+These are regression checks, not newly recovered leaf functions.
