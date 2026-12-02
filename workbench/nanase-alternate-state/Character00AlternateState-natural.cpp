@@ -28,8 +28,7 @@ struct Character00Layout {
 }
 ;
 #define C00 (reinterpret_cast<Character00Layout *>(this))
-void Character00::UpdateAlternateState()
-{
+void Character00::UpdateAlternateState() {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;
     EffectSpawn effect;
     struct FrameTiming {
@@ -42,8 +41,7 @@ void Character00::UpdateAlternateState()
     ResetLocalEffectSpawn(&effect);
     switch (field0008) {
 
-    default: // Native state at 0x0047C1DD
-        velocityX = 0.0;
+    default: velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
         ++field000c;
@@ -56,7 +54,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 1: // Native state at 0x0047C258
+    case 1:
         dashMomentumFlag = 0;
         velocityX = 0.9;
         velocityY = 0.0;
@@ -70,7 +68,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 2: // Native state at 0x0047C2D3
+    case 2:
         dashMomentumFlag = 0;
         velocityX = -0.9;
         velocityY = 0.0;
@@ -84,7 +82,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 3: // Native state at 0x0047C34E
+    case 3:
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -99,7 +97,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 4: // Native state at 0x0047C3D1
+    case 4:
         if ((field000a == 0) && (field000c == 0)) {
             if ((unsigned char)dashMomentumFlag == 0) {
                 FaceOpponent();
@@ -135,7 +133,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 5: // Native state at 0x0047C534
+    case 5:
         if ((field000a == 0) && (field000c == 0)) {
             if ((unsigned char)dashMomentumFlag == 0) {
                 FaceOpponent();
@@ -172,7 +170,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 6: // Native state at 0x0047C6A3
+    case 6:
         if ((field000a == 0) && (field000c == 0)) {
             if ((unsigned char)dashMomentumFlag == 0) {
                 FaceOpponent();
@@ -205,7 +203,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 7: // Native state at 0x0047C7ED
+    case 7:
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -221,7 +219,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 8: // Native state at 0x0047C87A
+    case 8:
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -237,7 +235,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 9: // Native state at 0x0047C907
+    case 9:
         velocityY = velocityY + gravity;
         dashMomentumFlag = 0;
         ++field000c;
@@ -256,7 +254,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 13: // Native state at 0x0047C9BE
+    case 13:
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -275,7 +273,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 14: // Native state at 0x0047CA63
+    case 14:
         gravity = 0.045;
         if ((field000a == 0) && (field000c == 0)) {
             velocityY = -2.7;
@@ -301,7 +299,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 15: // Native state at 0x0047CB72
+    case 15:
         gravity = 0.045;
         if ((field000a == 0) && (field000c == 0)) {
             velocityY = -2.7;
@@ -327,7 +325,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 16: // Native state at 0x0047CC81
+    case 16:
         gravity = 0.045;
         if ((field000a == 0) && (field000c == 0)) {
             velocityY = -2.7;
@@ -353,7 +351,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 47: // Native state at 0x0047CD90
+    case 47:
         if ((field000a == 0) && (field000c == 0)) {
             velocityX = 0.6;
             gravity = 0.035;
@@ -381,7 +379,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 50: // Native state at 0x0047CEC0
+    case 50:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -419,7 +417,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 51: // Native state at 0x0047D0B1
+    case 51:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -457,7 +455,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 52: // Native state at 0x0047D2A2
+    case 52:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -495,7 +493,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 53: // Native state at 0x0047D493
+    case 53:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -533,7 +531,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 54: // Native state at 0x0047D684
+    case 54:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -571,7 +569,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 55: // Native state at 0x0047D875
+    case 55:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -609,7 +607,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 56: // Native state at 0x0047DA66
+    case 56:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -644,7 +642,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 57: // Native state at 0x0047DC3F
+    case 57:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -679,7 +677,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 58: // Native state at 0x0047DE18
+    case 58:
         if (field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -714,7 +712,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 59: // Native state at 0x0047DFF1
+    case 59:
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -722,21 +720,19 @@ void Character00::UpdateAlternateState()
             meter += 30;
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
-            if (velocityY >= -2.0) {
-                if (velocityY > -0.5) {
-                    velocityY = -0.5;
-                }
-            }
-            else {
+            if (velocityY < -2.0) {
                 velocityY = -2.0;
             }
+            else if (velocityY > -0.5) {
+                velocityY = -0.5;
+            }
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -751,18 +747,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 60: // Native state at 0x0047E1F0
+    case 60:
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -770,21 +766,19 @@ void Character00::UpdateAlternateState()
             meter += 30;
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
-            if (velocityY >= -4.0) {
-                if (velocityY > -0.5) {
-                    velocityY = -0.5;
-                }
-            }
-            else {
+            if (velocityY < -4.0) {
                 velocityY = -4.0;
             }
+            else if (velocityY > -0.5) {
+                velocityY = -0.5;
+            }
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -799,18 +793,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 61: // Native state at 0x0047E3EF
+    case 61:
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -818,21 +812,19 @@ void Character00::UpdateAlternateState()
             meter += 30;
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
-            if (velocityY >= -6.0) {
-                if (velocityY > -0.5) {
-                    velocityY = -0.5;
-                }
-            }
-            else {
+            if (velocityY < -6.0) {
                 velocityY = -6.0;
             }
+            else if (velocityY > -0.5) {
+                velocityY = -0.5;
+            }
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -847,18 +839,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 62: // Native state at 0x0047E5EE
+    case 62:
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -872,7 +864,7 @@ void Character00::UpdateAlternateState()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -887,18 +879,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 63: // Native state at 0x0047E7A5
+    case 63:
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -912,7 +904,7 @@ void Character00::UpdateAlternateState()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -927,218 +919,210 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
                 ResetPose();
             }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 64: // Native state at 0x0047E950
+    case 64:
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter += 30;
-                velocityX = knockbackVelocityX;
-                velocityY = velocityY * 0.75 + knockbackVelocityY;
-                if (velocityY >= -2.0) {
-                    if (velocityY > -0.5) {
-                        velocityY = -0.5;
-                    }
-                }
-                else {
-                    velocityY = -2.0;
-                }
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter += 30;
+            velocityX = knockbackVelocityX;
+            velocityY = velocityY * 0.75 + knockbackVelocityY;
+            if (velocityY < -2.0) {
+                velocityY = -2.0;
+            }
+            else if (velocityY > -0.5) {
+                velocityY = -0.5;
+            }
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 65: // Native state at 0x0047EB81
+    case 65:
         if (field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter += 30;
-                velocityX = knockbackVelocityX;
-                velocityY = velocityY * 0.75 + knockbackVelocityY;
-                if (velocityY >= -4.0) {
-                    if (velocityY > -0.5) {
-                        velocityY = -0.5;
-                    }
-                }
-                else {
-                    velocityY = -4.0;
-                }
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter += 30;
+            velocityX = knockbackVelocityX;
+            velocityY = velocityY * 0.75 + knockbackVelocityY;
+            if (velocityY < -4.0) {
+                velocityY = -4.0;
+            }
+            else if (velocityY > -0.5) {
+                velocityY = -0.5;
+            }
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 66: // Native state at 0x0047EDB2
+    case 66:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter = (short)meter + 0x1e;
-                velocityX = knockbackVelocityX;
-                velocityY = velocityY * 0.75 + knockbackVelocityY;
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter = (short)meter + 0x1e;
+            velocityX = knockbackVelocityX;
+            velocityY = velocityY * 0.75 + knockbackVelocityY;
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 67: // Native state at 0x0047EF9B
+    case 67:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
-        if ((field000a == 0) || (CollisionSide() == 0)) {
-            if ((field000a == 0) && (field000c == 0)) {
-                meter = (short)meter + 0x1e;
-                velocityX = knockbackVelocityX;
-                velocityY = knockbackVelocityY;
-                gravity = 0.032;
-            }
-            if (velocityY <= 0.0) {
-                field000a = 1;
-                field000c = 0;
-            }
-            if ((velocityY >= 0.0) && (field000a < 2)) {
-                field000a = 2;
-                field000c = 0;
-            }
-            velocityY = velocityY + gravity;
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (field000a > 0 && CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            meter = (short)meter + 0x1e;
+            velocityX = knockbackVelocityX;
+            velocityY = knockbackVelocityY;
+            gravity = 0.032;
+        }
+        if (velocityY <= 0.0) {
+            field000a = 1;
+            field000c = 0;
+        }
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
+            field000a = 2;
+            field000c = 0;
+        }
+        velocityY = velocityY + gravity;
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 68: // Native state at 0x0047F178
+    case 68:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 1.5;
         }
@@ -1146,33 +1130,32 @@ void Character00::UpdateAlternateState()
         velocityX = knockbackVelocityX;
         velocityY = knockbackVelocityY;
         ++field000c;
-        if ((CollisionSide()) == 0) {
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-            if (positionY + velocityY >= 0.0) {
-                positionY = 0.0;
-                if (knockdownOnLanding == 0) {
-                    field0008 = 0x62;
-                    ResetPose();
-                }
-                else {
-                    field0008 = 0x61;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (CollisionSide() != 0) {
             field0008 = 0x46;
             ResetPose();
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
+        }
+        if (positionY + velocityY >= 0.0) {
+            positionY = 0.0;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
+                ResetPose();
+            }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 69: // Native state at 0x0047F2B4
+    case 69:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 1.5;
         }
@@ -1189,18 +1172,18 @@ void Character00::UpdateAlternateState()
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 70: // Native state at 0x0047F3C9
+    case 70:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -1230,18 +1213,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 71: // Native state at 0x0047F5A9
+    case 71:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -1255,7 +1238,7 @@ void Character00::UpdateAlternateState()
             field000a = 1;
             field000c = 0;
         }
-        if ((velocityY >= 0.0) && (field000a < 2)) {
+        if ((velocityY >= 0.0) && (field000a <= 1)) {
             field000a = 2;
             field000c = 0;
         }
@@ -1270,18 +1253,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (1 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
                 ResetPose();
             }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 72: // Native state at 0x0047F754
+    case 72:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -1308,7 +1291,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 73: // Native state at 0x0047F8A9
+    case 73:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -1335,7 +1318,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 74: // Native state at 0x0047F9FE
+    case 74:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -1359,7 +1342,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 75: // Native state at 0x0047FB3B
+    case 75:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -1399,7 +1382,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 76: // Native state at 0x0047FD38
+    case 76:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -1439,7 +1422,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 77: // Native state at 0x0047FF35
+    case 77:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.6;
         }
@@ -1476,7 +1459,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 81: // Native state at 0x0048011A
+    case 81:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -1507,18 +1490,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (field000a == 1)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 82: // Native state at 0x004802FF
+    case 82:
         if ((char)field0120 != 0) {
             field0118 = field0118 - 0.8;
         }
@@ -1555,18 +1538,18 @@ void Character00::UpdateAlternateState()
         }
         if ((positionY + velocityY >= 0.0) && (4 < field000a)) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
-                ResetPose();
-            }
-            else {
+            if (knockdownOnLanding != 0) {
                 field0008 = 0x61;
                 ResetPose();
             }
+            else {
+                field0008 = 0x62;
+                ResetPose();
+            }
         }
         return;
 
-    case 83: // Native state at 0x00480521
+    case 83:
         if ((field000a == 0) && (field000c == 0)) {
             if (C00->field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1588,39 +1571,38 @@ void Character00::UpdateAlternateState()
             meter = (short)meter + 0x1e;
         }
         velocityY = velocityY + 0.04;
-        if ((field000a != 0) || (velocityY + positionY <= 0.0)) {
-            if (field000a == 1) {
-                velocityX = velocityX + 0.01;
-            }
-            if ((field000a == 2) && (field000c == 0)) {
-                velocityX = -2.0;
-            }
-            if (1 < field000a) {
-                velocityX = velocityX + 0.06;
-            }
-            if (velocityX > 0.0) {
-                velocityX = 0.0;
-            }
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                    FaceOpponent();
-                }
-            }
-        }
-        else {
+        if (field000a == 0 && velocityY + positionY > 0.0) {
             positionY = 0.0;
             velocityY = 0.0;
             field000c = 0;
             field000a = 1;
+            return;
+        }
+        if (field000a == 1) {
+            velocityX = velocityX + 0.01;
+        }
+        if ((field000a == 2) && (field000c == 0)) {
+            velocityX = -2.0;
+        }
+        if (1 < field000a) {
+            velocityX = velocityX + 0.06;
+        }
+        if (velocityX > 0.0) {
+            velocityX = 0.0;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+                FaceOpponent();
+            }
         }
         return;
 
-    case 84: // Native state at 0x00480766
+    case 84:
         if ((field000a == 0) && (field000c == 0)) {
             if (C00->field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1642,39 +1624,38 @@ void Character00::UpdateAlternateState()
             meter = (short)meter + 0x1e;
         }
         velocityY = velocityY + 0.04;
-        if ((field000a != 0) || (velocityY + positionY <= 0.0)) {
-            if (field000a == 1) {
-                velocityX = velocityX + 0.01;
-            }
-            if ((field000a == 2) && (field000c == 0)) {
-                velocityX = -2.0;
-            }
-            if (1 < field000a) {
-                velocityX = velocityX + 0.06;
-            }
-            if (velocityX > 0.0) {
-                velocityX = 0.0;
-            }
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                    FaceOpponent();
-                }
-            }
-        }
-        else {
+        if (field000a == 0 && velocityY + positionY > 0.0) {
             positionY = 0.0;
             velocityY = 0.0;
             field000c = 0;
             field000a = 1;
+            return;
+        }
+        if (field000a == 1) {
+            velocityX = velocityX + 0.01;
+        }
+        if ((field000a == 2) && (field000c == 0)) {
+            velocityX = -2.0;
+        }
+        if (1 < field000a) {
+            velocityX = velocityX + 0.06;
+        }
+        if (velocityX > 0.0) {
+            velocityX = 0.0;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+                FaceOpponent();
+            }
         }
         return;
 
-    case 85: // Native state at 0x004809AB
+    case 85:
         if ((field000a == 0) && (field000c == 0)) {
             if (C00->field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1708,18 +1689,18 @@ void Character00::UpdateAlternateState()
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 86: // Native state at 0x00480B7E
+    case 86:
         if ((field000a == 0) && (field000c == 0)) {
             if (C00->field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1754,18 +1735,18 @@ void Character00::UpdateAlternateState()
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            if (knockdownOnLanding == 0) {
-                field0008 = 0x62;
+            if (knockdownOnLanding != 0) {
+                field0008 = 0x61;
                 ResetPose();
             }
             else {
-                field0008 = 0x61;
+                field0008 = 0x62;
                 ResetPose();
             }
         }
         return;
 
-    case 87: // Native state at 0x00480D60
+    case 87:
         if ((field000a == 0) && (field000c == 0)) {
             effect.type = 0x1ef;
             effect.x = 60.0;
@@ -1787,7 +1768,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 96: // Native state at 0x00480E13
+    case 96:
         ++field000c;
         if (field000c >= timing.frameDuration) {
             field000c = 0;
@@ -1805,7 +1786,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 97: // Native state at 0x00480EA8
+    case 97:
         velocityX = 0.0;
         velocityY = 0.0;
         if ((field000a == 0) && (field000c == 0)) {
@@ -1829,7 +1810,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 98: // Native state at 0x00480FA0
+    case 98:
         velocityX = 0.0;
         velocityY = 0.0;
         if ((field000a == 0) && (field000c == 0)) {
@@ -1853,29 +1834,28 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 99: // Native state at 0x00481098
-        if (((health < 1) || (field000c < 100)) || (field000a != 0)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == timing.animationFrameCount) {
-                    FaceOpponent();
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0x60;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+    case 99:
+        if (health > 0 && field000c > 99 && field000a == 0) {
             field0008 = 0x60;
             ResetPose();
             dashMomentumFlag = 0;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == timing.animationFrameCount) {
+                FaceOpponent();
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0x60;
+                ResetPose();
+            }
         }
         return;
 
-    case 150: // Native state at 0x00481157
+    case 150:
         if (inputY == 1) {
             field0008 = 0x99;
         }
@@ -1917,7 +1897,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 151: // Native state at 0x00481303
+    case 151:
         if (inputY == 1) {
             field0008 = 0x9a;
         }
@@ -1959,7 +1939,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 152: // Native state at 0x004814AF
+    case 152:
         if (inputY == 1) {
             field0008 = 0x9b;
         }
@@ -2001,7 +1981,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 153: // Native state at 0x0048165B
+    case 153:
         if (inputY == 1) {
             field0008 = 0x99;
         }
@@ -2040,7 +2020,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 154: // Native state at 0x004817EF
+    case 154:
         if (inputY == 1) {
             field0008 = 0x9a;
         }
@@ -2079,7 +2059,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 155: // Native state at 0x00481983
+    case 155:
         if (inputY == 1) {
             field0008 = 0x9b;
         }
@@ -2118,7 +2098,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 156: // Native state at 0x00481B17
+    case 156:
         if ((field000a == 0) && (field000c == 0)) {
             velocityY = -2.6;
             meter += 15;
@@ -2144,7 +2124,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 157: // Native state at 0x00481C27
+    case 157:
         velocityX = 1.0;
         gravity = 0.045;
         if ((field000a == 0) && (field000c == 0)) {
@@ -2177,7 +2157,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 158: // Native state at 0x00481D73
+    case 158:
         velocityX = -1.0;
         gravity = 0.045;
         if ((field000a == 0) && (field000c == 0)) {
@@ -2210,12 +2190,12 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 161: // Native state at 0x00481EBF
+    case 161:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
             effect.type = 9;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x46);
+            effect.y = (double)((int)positionY - 0x46);
             effect.group = '\x02';
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
@@ -2235,7 +2215,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 162: // Native state at 0x00481FD3
+    case 162:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
         }
@@ -2248,7 +2228,7 @@ void Character00::UpdateAlternateState()
             ResetFrame();
             effect.type = 9;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x46);
+            effect.y = (double)((int)positionY - 0x46);
             effect.group = '\x02';
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
@@ -2258,32 +2238,31 @@ void Character00::UpdateAlternateState()
             C00->field3138 = C00->field3138 + 1;
         }
         velocityY = velocityY + gravity;
-        if (positionY + velocityY <= 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 0xd) {
-                    gravity = 0.035;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field000a -= 2;
-                }
-            }
-        }
-        else {
+        if (positionY + velocityY > 0.0) {
             field0008 = 0xd;
             ResetPose();
             ResetPose();
             positionY = 0.0;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 0xd) {
+                gravity = 0.035;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
-    case 163: // Native state at 0x004821BE
+    case 163:
         if ((field000a == 0) && (field000c == 0)) {
             StartTrail(3);
         }
-        if ((inputY == -1) && (field000a != 0)) {
+        if ((inputY == -1) && (field000a > 0)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2293,6 +2272,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 0) && (field000c == 0)) {
@@ -2312,18 +2292,18 @@ void Character00::UpdateAlternateState()
                     return;
                 }
             }
-            if ((inputX == facing) && (0x77 < (int)C00->field313c) ) {
+            if ((inputX == facing) && (C00->field313c >= 120) ) {
                 field0008 = 0xb2;
                 ResetPose();
             }
-            if ((inputX != facing) && (0x3b < (int)C00->field3138) ) {
+            if ((inputX != facing) && (C00->field3138 >= 60) ) {
                 field0008 = 0xb2;
                 ResetPose();
             }
         }
         return;
 
-    case 164: // Native state at 0x0048238F
+    case 164:
         StartTrail(2);
         dashMomentumFlag = 0;
         if ((field000a == 0) && (field000c == 0)) {
@@ -2338,30 +2318,29 @@ void Character00::UpdateAlternateState()
         if (positionY < 0.0) {
             velocityY = velocityY + gravity;
         }
-        if ((positionY + velocityY <= 0.0) || (8 < field000a)) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 9) {
-                    field000a -= 2;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (positionY + velocityY > 0.0 && field000a < 9) {
             pendingContextSoundSlot = 9;
             ResetFrame();
             positionY = 0.0;
             field000a = 9;
             field000c = 0;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 9) {
+                field000a -= 2;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+            }
         }
         return;
 
-    case 165: // Native state at 0x0048250B
+    case 165:
         if (((field000a == 0) && (field000c == 0)) && (pendingContextSoundSlot = 0x15, C00->field3138 == 0)) {
             velocityX = 1.5;
             StartTrail(3);
@@ -2378,7 +2357,7 @@ void Character00::UpdateAlternateState()
                 field000a -= 2;
             }
         }
-        if ((inputX == facing) && (0x77 < (int)C00->field313c)) {
+        if ((inputX == facing) && (C00->field313c >= 120)) {
             field0008 = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2387,7 +2366,7 @@ void Character00::UpdateAlternateState()
                 velocityX = -velocityX;
             }
         }
-        if ((inputX != facing) && (0x2f < (int)C00->field3138)) {
+        if ((inputX != facing) && (C00->field3138 >= 48)) {
             field0008 = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2398,7 +2377,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 166: // Native state at 0x004826BC
+    case 166:
         if (((field000a == 0) && (field000c == 0)) && (pendingContextSoundSlot = 0x15, C00->field3138 == 0)) {
             velocityX = -1.5;
             velocityY = 0.0;
@@ -2415,7 +2394,7 @@ void Character00::UpdateAlternateState()
                 field000a -= 2;
             }
         }
-        if (((int)inputX == -(int)facing) && (0x77 < (int)C00->field313c)) {
+        if (((int)inputX == -(int)facing) && (C00->field313c >= 120)) {
             field0008 = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2424,7 +2403,7 @@ void Character00::UpdateAlternateState()
                 velocityX = -velocityX;
             }
         }
-        if (((int)inputX != -(int)facing) && (0x2f < (int)C00->field3138)) {
+        if (((int)inputX != -(int)facing) && (C00->field3138 >= 48)) {
             field0008 = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2435,7 +2414,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 167: // Native state at 0x00482871
+    case 167:
         if ((field000a == 0) && (field000c == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -2477,7 +2456,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 168: // Native state at 0x00482A59
+    case 168:
         if ((field000a == 0) && (field000c == 0)) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
@@ -2508,7 +2487,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 169: // Native state at 0x00482BA3
+    case 169:
         if ((field000a == 0) && (field000c == 0)) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
@@ -2539,7 +2518,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 170: // Native state at 0x00482CED
+    case 170:
         if ((field000a == 0) && (field000c == 0)) {
             C00->field3138 = (int)(velocityX * 100.0);
             C00->field313c = (int)(velocityY * 100.0);
@@ -2560,25 +2539,24 @@ void Character00::UpdateAlternateState()
         if (hitstunFrames == 0) {
             velocityY = velocityY + gravity;
         }
-        if (velocityY + positionY <= 0.0) {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 9;
-                    ResetPose();
-                }
-            }
-        }
-        else {
+        if (velocityY + positionY > 0.0) {
             ResetFrame();
             positionY = 0.0;
             field0008 = 0xa9;
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 9;
+                ResetPose();
+            }
         }
         return;
 
-    case 171: // Native state at 0x00482EB6
+    case 171:
         if ((field000a == 0) && (field000c == 0)) {
             C00->field3138 = (int)(velocityX * 100.0);
             C00->field313c = (int)(velocityY * 100.0);
@@ -2615,14 +2593,14 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 178: // Native state at 0x00483095
+    case 178:
         velocityX = velocityX - 0.03;
         velocityX = velocityX;
         if (velocityX < 0.0) {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if ((inputY == -1) && (field000a != 0)) {
+        if ((inputY == -1) && (field000a > 0)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2632,21 +2610,21 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
-        else {
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+                return;
             }
         }
         return;
 
-    case 180: // Native state at 0x004831C1
+    case 180:
         if ((field000a == 0) && (field000c == 0)) {
             StartTrail(2);
             velocityX = 0.0;
@@ -2682,19 +2660,19 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 200: // Native state at 0x00483333
+    case 200:
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if ((velocityX <= 0.0) || ((unsigned char)dashMomentumFlag != 1)) {
+        if (velocityX > 0.0 && (unsigned char)dashMomentumFlag == 1) {
+            velocityX = velocityX - 0.03;
+        }
+        else {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        else {
-            velocityX = velocityX - 0.03;
-        }
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2704,6 +2682,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 1) && (field000c == 0)) {
@@ -2729,19 +2708,19 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 201: // Native state at 0x0048351D
+    case 201:
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if ((velocityX <= 0.0) || ((unsigned char)dashMomentumFlag != 1)) {
+        if (velocityX > 0.0 && (unsigned char)dashMomentumFlag == 1) {
+            velocityX = velocityX - 0.03;
+        }
+        else {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        else {
-            velocityX = velocityX - 0.03;
-        }
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2751,6 +2730,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 1) && (field000c == 0)) {
@@ -2774,19 +2754,19 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 202: // Native state at 0x004836F0
+    case 202:
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if ((velocityX <= 0.0) || ((unsigned char)dashMomentumFlag != 1)) {
+        if (velocityX > 0.0 && (unsigned char)dashMomentumFlag == 1) {
+            velocityX = velocityX - 0.03;
+        }
+        else {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        else {
-            velocityX = velocityX - 0.03;
-        }
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2796,6 +2776,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 2) && (field000c == 0)) {
@@ -2819,16 +2800,16 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 203: // Native state at 0x004838C3
+    case 203:
         if (((unsigned char)dashMomentumFlag == 0) && (field000a < 2)) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if (((velocityX <= 0.0) || ((unsigned char)dashMomentumFlag != 1)) || (1 < field000a)) {
-            dashMomentumFlag = 0;
+        if (velocityX > 0.0 && (unsigned char)dashMomentumFlag == 1 && field000a < 2) {
+            velocityX = velocityX - 0.06;
         }
         else {
-            velocityX = velocityX - 0.06;
+            dashMomentumFlag = 0;
         }
         if ((field000a == 2) && (field000c == 0)) {
             meter += 35;
@@ -2852,19 +2833,19 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 204: // Native state at 0x00483A59
+    case 204:
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if ((velocityX <= 0.0) || ((unsigned char)dashMomentumFlag != 1)) {
+        if (velocityX > 0.0 && (unsigned char)dashMomentumFlag == 1) {
+            velocityX = velocityX - 0.03;
+        }
+        else {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        else {
-            velocityX = velocityX - 0.03;
-        }
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2874,6 +2855,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 1) && (field000c == 0)) {
@@ -2900,19 +2882,19 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 205: // Native state at 0x00483C44
+    case 205:
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if ((velocityX <= 0.0) || ((unsigned char)dashMomentumFlag != 1)) {
+        if (velocityX > 0.0 && (unsigned char)dashMomentumFlag == 1) {
+            velocityX = velocityX - 0.03;
+        }
+        else {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        else {
-            velocityX = velocityX - 0.03;
-        }
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2922,6 +2904,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 2) && (field000c == 0)) {
@@ -2948,19 +2931,19 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 206: // Native state at 0x00483E2F
+    case 206:
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if ((velocityX <= 0.0) || ((unsigned char)dashMomentumFlag != 1)) {
+        if (velocityX > 0.0 && (unsigned char)dashMomentumFlag == 1) {
+            velocityX = velocityX - 0.03;
+        }
+        else {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        else {
-            velocityX = velocityX - 0.03;
-        }
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -2970,6 +2953,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 2) && (field000c == 0)) {
@@ -2993,9 +2977,9 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 207: // Native state at 0x00484002
+    case 207:
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && ((1 < (int)attackCollisionResult && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             FaceOpponent();
             ++airActionCount;
             field0008 = 0xe;
@@ -3007,6 +2991,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 2) && (field000c == 0)) {
@@ -3014,31 +2999,30 @@ void Character00::UpdateAlternateState()
                 pendingContextSoundSlot = 0x15;
                 remainingHitCount = 1;
             }
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    if (field000a < 2) {
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field0008 = 9;
-                        ResetPose();
-                    }
-                }
-            }
-            else {
+            if (positionY + velocityY >= 0.0) {
                 positionY = 0.0;
                 field0008 = 0xd;
                 ResetPose();
+                return;
+            }
+            ++field000c;
+            if (field000c >= timing.frameDuration) {
+                field000c = 0;
+                ++field000a;
+                if (field000a < 2) {
+                    attackCollisionResult = 0;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field0008 = 9;
+                    ResetPose();
+                }
             }
         }
         return;
 
-    case 208: // Native state at 0x004841E0
+    case 208:
         velocityY = velocityY + gravity;
-        if (((inputY == -1) && (field000a != 0)) && (((int)field015c < 3 && ((1 < (int)attackCollisionResult && (airActionCount == 0)))))) {
+        if (((inputY == -1) && (field000a > 0)) && (((int)field015c < 3 && ((attackCollisionResult >= 2 && (airActionCount == 0)))))) {
             FaceOpponent();
             ++airActionCount;
             field0008 = 0xe;
@@ -3050,6 +3034,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 3) && (field000c == 0)) {
@@ -3057,32 +3042,31 @@ void Character00::UpdateAlternateState()
                 pendingContextSoundSlot = 0x14;
                 remainingHitCount = 1;
             }
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    if (field000a < 2) {
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field0008 = 4;
-                        ResetPose();
-                        field000a = 7;
-                    }
-                }
-            }
-            else {
+            if (positionY + velocityY >= 0.0) {
                 positionY = 0.0;
                 field0008 = 0xd;
                 ResetPose();
+                return;
+            }
+            ++field000c;
+            if (field000c >= timing.frameDuration) {
+                field000c = 0;
+                ++field000a;
+                if (field000a < 2) {
+                    attackCollisionResult = 0;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field0008 = 4;
+                    ResetPose();
+                    field000a = 7;
+                }
             }
         }
         return;
 
-    case 209: // Native state at 0x004843C7
+    case 209:
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && ((1 < (int)attackCollisionResult && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             FaceOpponent();
             ++airActionCount;
             field0008 = 0xe;
@@ -3094,6 +3078,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 4) && (field000c == 0)) {
@@ -3101,30 +3086,29 @@ void Character00::UpdateAlternateState()
                 pendingContextSoundSlot = 0x14;
                 remainingHitCount = 1;
             }
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    if (field000a < 2) {
-                        attackCollisionResult = 0;
-                    }
-                    if (field000a >= timing.animationFrameCount) {
-                        field0008 = 4;
-                        ResetPose();
-                        field000a = 7;
-                    }
-                }
-            }
-            else {
+            if (positionY + velocityY >= 0.0) {
                 positionY = 0.0;
                 field0008 = 0xd;
                 ResetPose();
+                return;
+            }
+            ++field000c;
+            if (field000c >= timing.frameDuration) {
+                field000c = 0;
+                ++field000a;
+                if (field000a < 2) {
+                    attackCollisionResult = 0;
+                }
+                if (field000a >= timing.animationFrameCount) {
+                    field0008 = 4;
+                    ResetPose();
+                    field000a = 7;
+                }
             }
         }
         return;
 
-    case 210: // Native state at 0x004845B3
+    case 210:
         if ((field000a == 0) && (field000c == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -3144,7 +3128,7 @@ void Character00::UpdateAlternateState()
             velocityY = 0.0;
             gravity = 0.0;
         }
-        if (field000a != 0) {
+        if (field000a > 0) {
             velocityY = velocityY + gravity;
         }
         ++field000c;
@@ -3153,11 +3137,11 @@ void Character00::UpdateAlternateState()
             ++field000a;
             attackCollisionResult = 0;
             if (field000a == 5) {
-                if (positionY + velocityY >= 0.0) {
-                    positionY = 0.0;
+                if (positionY + velocityY < 0.0) {
+                    --field000a;
                 }
                 else {
-                    --field000a;
+                    positionY = 0.0;
                 }
             }
             if (field000a >= timing.animationFrameCount) {
@@ -3168,8 +3152,8 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 211: // Native state at 0x00484779
-        if (((inputY == -1) && (field000a != 0)) && (1 < (int)attackCollisionResult)) {
+    case 211:
+        if (((inputY == -1) && (field000a > 0)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -3179,6 +3163,7 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
             if ((field000a == 0) && (field000c == 0)) {
@@ -3204,7 +3189,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 212: // Native state at 0x004848EC
+    case 212:
         velocityY = velocityY + gravity;
         if ((field000a == 0) && (field000c == 0)) {
             meter += 30;
@@ -3213,42 +3198,40 @@ void Character00::UpdateAlternateState()
             velocityX = velocityX / 2.0;
             gravity = 0.07;
         }
-        if ((int)attackCollisionResult < 2) {
-            if (positionY + velocityY < 0.0) {
-                ++field000c;
-                if (field000c >= timing.frameDuration) {
-                    field000c = 0;
-                    ++field000a;
-                    attackCollisionResult = 0;
-                    if (field000a >= timing.animationFrameCount) {
-                        field000a -= 2;
-                    }
-                }
-            }
-            else {
-                positionY = 0.0;
-                velocityY = 0.0;
-                SetVerticalShake(3,0);
-                effect.type = 3;
-                effect.x = (double)(int)positionX;
-                effect.y = (double)(int)positionY;
-                effect.group = '\x02';
-                effect.layer = 0;
-                effect.palette = 7;
-                contextOwner->EmitEffect(&effect);
-                pendingContextSoundSlot = 7;
-                field0008 = 0xd6;
-                ResetPose();
-            }
-        }
-        else {
+        if (attackCollisionResult > 1) {
             field0008 = 0xd5;
             ResetPose();
             ResetFrame();
+            return;
+        }
+        if (positionY + velocityY >= 0.0) {
+            positionY = 0.0;
+            velocityY = 0.0;
+            SetVerticalShake(3,0);
+            effect.type = 3;
+            effect.x = (double)(int)positionX;
+            effect.y = (double)(int)positionY;
+            effect.group = '\x02';
+            effect.layer = 0;
+            effect.palette = 7;
+            contextOwner->EmitEffect(&effect);
+            pendingContextSoundSlot = 7;
+            field0008 = 0xd6;
+            ResetPose();
+            return;
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a >= timing.animationFrameCount) {
+                field000a -= 2;
+            }
         }
         return;
 
-    case 213: // Native state at 0x00484AB1
+    case 213:
         gravity = 0.042;
         velocityY = velocityY + gravity;
         if ((field000a == 0) && (field000c == 0)) {
@@ -3267,7 +3250,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 214: // Native state at 0x00484B6D
+    case 214:
         velocityX = 0.0;
         velocityY = 0.0;
         if ((field000a == 0) && (field000c == 0)) {
@@ -3296,7 +3279,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 220: // Native state at 0x00484C8C
+    case 220:
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -3322,10 +3305,11 @@ void Character00::UpdateAlternateState()
             (*opponentSlot)->positionX = (double)(facing * 0x28) + positionX;
             effect.type = 0;
             effect.x = (double)((int)positionX + facing * 0x25);
-            effect.y = (double)((int)positionY + -0x2a);
+            effect.y = (double)((int)positionY - 0x2a);
             effect.group = '\x02';
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
+            return;
         }
         else {
             ++field000c;
@@ -3342,7 +3326,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 221: // Native state at 0x00484EA7
+    case 221:
         SetHorizontalShake(0x32,3);
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
@@ -3353,72 +3337,71 @@ void Character00::UpdateAlternateState()
             gravity = 0.04;
         }
         velocityY = velocityY + gravity;
-        if ((velocityY + positionY <= 0.0) || (field000a != 4)) {
-            if ((positionX > 600.0) || (positionX < 40.0) ) {
-                velocityX = 0.0;
-            }
-            if (field000a == 1) {
-                (*opponentSlot)->positionX = (double)(facing * 0x23) + positionX;
-            }
-            if (field000a == 2) {
-                (*opponentSlot)->positionX = (double)(facing * 0x1e) + positionX;
-                (*opponentSlot)->positionY = positionY - 68.0;
-                (*opponentSlot)->field0008 = 0x65;
-                (*opponentSlot)->ResetPose();
-            }
-            if (field000a == 3) {
-                (*opponentSlot)->positionX = (double)(facing * 0x19) + positionX;
-                (*opponentSlot)->positionY = positionY - 80.0;
-                (*opponentSlot)->field0008 = 0x65;
-                (*opponentSlot)->ResetPose();
-            }
-            if (field000a == 4) {
-                (*opponentSlot)->positionX = (double)(facing * 10) + positionX;
-                (*opponentSlot)->positionY = positionY - 90.0;
-                (*opponentSlot)->field0008 = 0x76;
-                (*opponentSlot)->ResetPose();
-            }
-            if (field000a == 5) {
-                (*opponentSlot)->positionX = (double)(facing * 0x1e) + positionX;
-                (*opponentSlot)->positionY = positionY - 60.0;
-                (*opponentSlot)->field0008 = 0x69;
-                (*opponentSlot)->ResetPose();
-            }
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a == 6) {
-                    (*opponentSlot)->positionX = (double)(facing * 0x28) + positionX;
-                    (*opponentSlot)->positionY = 0.0;
-                    (*opponentSlot)->field0008 = 0x62;
-                    (*opponentSlot)->ResetPose();
-                    ApplyDamage(0x4b0,750.0);
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                    FaceOpponent();
-                }
-            }
-        }
-        else {
+        if (velocityY + positionY > 0.0 && field000a == 4) {
             positionY = 0.0;
             ResetFrame();
             field000a = 5;
             field000c = 0;
+            return;
+        }
+        if ((positionX > 600.0) || (positionX < 40.0) ) {
+            velocityX = 0.0;
+        }
+        if (field000a == 1) {
+            (*opponentSlot)->positionX = (double)(facing * 0x23) + positionX;
+        }
+        if (field000a == 2) {
+            (*opponentSlot)->positionX = (double)(facing * 0x1e) + positionX;
+            (*opponentSlot)->positionY = positionY - 68.0;
+            (*opponentSlot)->field0008 = 0x65;
+            (*opponentSlot)->ResetPose();
+        }
+        if (field000a == 3) {
+            (*opponentSlot)->positionX = (double)(facing * 0x19) + positionX;
+            (*opponentSlot)->positionY = positionY - 80.0;
+            (*opponentSlot)->field0008 = 0x65;
+            (*opponentSlot)->ResetPose();
+        }
+        if (field000a == 4) {
+            (*opponentSlot)->positionX = (double)(facing * 10) + positionX;
+            (*opponentSlot)->positionY = positionY - 90.0;
+            (*opponentSlot)->field0008 = 0x76;
+            (*opponentSlot)->ResetPose();
+        }
+        if (field000a == 5) {
+            (*opponentSlot)->positionX = (double)(facing * 0x1e) + positionX;
+            (*opponentSlot)->positionY = positionY - 60.0;
+            (*opponentSlot)->field0008 = 0x69;
+            (*opponentSlot)->ResetPose();
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a == 6) {
+                (*opponentSlot)->positionX = (double)(facing * 0x28) + positionX;
+                (*opponentSlot)->positionY = 0.0;
+                (*opponentSlot)->field0008 = 0x62;
+                (*opponentSlot)->ResetPose();
+                ApplyDamage(0x4b0,750.0);
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+                FaceOpponent();
+            }
         }
         return;
 
-    case 230: // Native state at 0x00485282
+    case 230:
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (velocityX <= 0.0) {
-            dashMomentumFlag = 0;
+        if (velocityX > 0.0) {
+            velocityX = velocityX - 0.03;
         }
         else {
-            velocityX = velocityX - 0.03;
+            dashMomentumFlag = 0;
         }
         if ((field000a == 1) && (field000c == 0)) {
             remainingHitCount = 1;
@@ -3442,14 +3425,14 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 231: // Native state at 0x004853A6
+    case 231:
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (velocityX <= 0.0) {
-            dashMomentumFlag = 0;
+        if (velocityX > 0.0) {
+            velocityX = velocityX - 0.03;
         }
         else {
-            velocityX = velocityX - 0.03;
+            dashMomentumFlag = 0;
         }
         if ((field000a == 3) && (field000c == 0)) {
             remainingHitCount = 1;
@@ -3473,14 +3456,14 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 232: // Native state at 0x004854CA
+    case 232:
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (velocityX <= 0.0) {
-            dashMomentumFlag = 0;
+        if (velocityX > 0.0) {
+            velocityX = velocityX - 0.03;
         }
         else {
-            velocityX = velocityX - 0.03;
+            dashMomentumFlag = 0;
         }
         if ((field000a == 3) && (field000c == 0)) {
             remainingHitCount = 1;
@@ -3504,14 +3487,14 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 233: // Native state at 0x004855EE
+    case 233:
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (velocityX <= 0.0) {
-            dashMomentumFlag = 0;
+        if (velocityX > 0.0) {
+            velocityX = velocityX - 0.03;
         }
         else {
-            velocityX = velocityX - 0.03;
+            dashMomentumFlag = 0;
         }
         if ((field000a == 1) && (field000c == 0)) {
             remainingHitCount = 1;
@@ -3535,14 +3518,14 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 234: // Native state at 0x00485712
+    case 234:
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (velocityX <= 0.0) {
-            dashMomentumFlag = 0;
+        if (velocityX > 0.0) {
+            velocityX = velocityX - 0.03;
         }
         else {
-            velocityX = velocityX - 0.03;
+            dashMomentumFlag = 0;
         }
         if ((field000a == 1) && (field000c == 0)) {
             remainingHitCount = 1;
@@ -3566,10 +3549,10 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 235: // Native state at 0x00485836
+    case 235:
         StartTrail(3);
         dashMomentumFlag = 0;
-        if ((((inputY == -1) && (field000a != 0)) && ((int)field015c < 3)) && (1 < (int)attackCollisionResult)) {
+        if ((((inputY == -1) && (field000a > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
             field0008 = 4;
             if (inputX == facing) {
                 field0008 = 5;
@@ -3579,13 +3562,14 @@ void Character00::UpdateAlternateState()
             }
             attackCollisionResult = 0;
             ResetPose();
+            return;
         }
         else {
-            if (velocityX <= 0.0) {
-                dashMomentumFlag = 0;
+            if (velocityX > 0.0) {
+                velocityX = velocityX - 0.03;
             }
             else {
-                velocityX = velocityX - 0.03;
+                dashMomentumFlag = 0;
             }
             if ((field000a == 1) && (field000c == 0)) {
                 remainingHitCount = 1;
@@ -3610,7 +3594,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 248: // Native state at 0x004859F3
+    case 248:
         velocityY = velocityY + gravity;
         if ((field000a == 1) && (attackCollisionResult == 3)) {
             (*opponentSlot)->ResetFrame();
@@ -3619,7 +3603,7 @@ void Character00::UpdateAlternateState()
             (*opponentSlot)->airActionDisabled = 1;
             effect.type = 0;
             effect.x = (double)((int)positionX + facing * 0x25);
-            effect.y = (double)((int)positionY + -0x2a);
+            effect.y = (double)((int)positionY - 0x2a);
             effect.group = '\x02';
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
@@ -3630,17 +3614,18 @@ void Character00::UpdateAlternateState()
             (*opponentSlot)->positionY = positionY - 80.0;
             (*opponentSlot)->field0008 = 0x65;
             (*opponentSlot)->ResetPose();
+            return;
         }
         else {
             ++field000c;
             if (field000c >= timing.frameDuration) {
                 field000c = 0;
                 ++field000a;
-                if (((field000a != 1) || ((*opponentSlot)->positionY >= 0.0)) || ((0x31 < (*opponentSlot)->field0008 && ((*opponentSlot)->field0008 < 0x96)))) {
-                    remainingHitCount = 0;
+                if (field000a == 1 && (*opponentSlot)->positionY < 0.0 && ((*opponentSlot)->field0008 < 50 || (*opponentSlot)->field0008 > 149)) {
+                    remainingHitCount = 1;
                 }
                 else {
-                    remainingHitCount = 1;
+                    remainingHitCount = 0;
                 }
                 attackCollisionResult = 0;
                 if (field000a >= timing.animationFrameCount) {
@@ -3651,7 +3636,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 249: // Native state at 0x00485C16
+    case 249:
         field013e = 0x1e;
         (*opponentSlot)->field013e = 0x1e;
         SetHorizontalShake(0x32,3);
@@ -3664,56 +3649,55 @@ void Character00::UpdateAlternateState()
             gravity = 0.04;
         }
         velocityY = velocityY + gravity;
-        if ((velocityY + positionY <= 0.0) || (field000a != 1)) {
-            if ((positionX > 600.0) || (positionX < 40.0) ) {
-                velocityX = 0.0;
-            }
-            if (field000a == 0) {
-                (*opponentSlot)->positionX = (double)((char)facing * 0x19) + positionX;
-                (*opponentSlot)->positionY = positionY - 80.0;
-                (*opponentSlot)->field0008 = 0x65;
-                (*opponentSlot)->ResetPose();
-            }
-            if (field000a == 1) {
-                (*opponentSlot)->positionX = (double)((char)facing * 10) + positionX;
-                (*opponentSlot)->positionY = positionY - 90.0;
-                (*opponentSlot)->field0008 = 0x76;
-                (*opponentSlot)->ResetPose();
-            }
-            if (field000a == 2) {
-                (*opponentSlot)->positionX = (double)((char)facing * 0x1e) + positionX;
-                (*opponentSlot)->positionY = positionY - 60.0;
-                (*opponentSlot)->field0008 = 0x69;
-                (*opponentSlot)->ResetPose();
-            }
-            ++field000c;
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                attackCollisionResult = 0;
-                if (field000a == 3) {
-                    (*opponentSlot)->positionX = (double)((char)facing * 0x28) + positionX;
-                    (*opponentSlot)->positionY = 0.0;
-                    (*opponentSlot)->field0008 = 0x62;
-                    (*opponentSlot)->ResetPose();
-                    ApplyDamage(0x44c,500.0);
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    field0008 = 0;
-                    ResetPose();
-                    FaceOpponent();
-                }
-            }
-        }
-        else {
+        if (velocityY + positionY > 0.0 && field000a == 1) {
             positionY = 0.0;
             ResetFrame();
             field000a = 2;
             field000c = 0;
+            return;
+        }
+        if ((positionX > 600.0) || (positionX < 40.0) ) {
+            velocityX = 0.0;
+        }
+        if (field000a == 0) {
+            (*opponentSlot)->positionX = (double)((char)facing * 0x19) + positionX;
+            (*opponentSlot)->positionY = positionY - 80.0;
+            (*opponentSlot)->field0008 = 0x65;
+            (*opponentSlot)->ResetPose();
+        }
+        if (field000a == 1) {
+            (*opponentSlot)->positionX = (double)((char)facing * 10) + positionX;
+            (*opponentSlot)->positionY = positionY - 90.0;
+            (*opponentSlot)->field0008 = 0x76;
+            (*opponentSlot)->ResetPose();
+        }
+        if (field000a == 2) {
+            (*opponentSlot)->positionX = (double)((char)facing * 0x1e) + positionX;
+            (*opponentSlot)->positionY = positionY - 60.0;
+            (*opponentSlot)->field0008 = 0x69;
+            (*opponentSlot)->ResetPose();
+        }
+        ++field000c;
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a == 3) {
+                (*opponentSlot)->positionX = (double)((char)facing * 0x28) + positionX;
+                (*opponentSlot)->positionY = 0.0;
+                (*opponentSlot)->field0008 = 0x62;
+                (*opponentSlot)->ResetPose();
+                ApplyDamage(0x44c,500.0);
+            }
+            if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+                FaceOpponent();
+            }
         }
         return;
 
-    case 250: // Native state at 0x00485F69
+    case 250:
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -3730,10 +3714,11 @@ void Character00::UpdateAlternateState()
             (*opponentSlot)->ResetFrame();
             effect.type = 0;
             effect.x = (double)((int)positionX + (char)facing * 0x37);
-            effect.y = (double)((int)positionY + -0x29);
+            effect.y = (double)((int)positionY - 0x29);
             effect.group = '\x02';
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
+            return;
         }
         else {
             ++field000c;
@@ -3759,7 +3744,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 251: // Native state at 0x004861AB
+    case 251:
         ResetFrame();
         ++field000c;
         if (field000c >= timing.frameDuration) {
@@ -3805,7 +3790,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 252: // Native state at 0x00486455
+    case 252:
         SetHorizontalShake(0x32,3);
         if ((field000a == 3) && (field000c == 0)) {
             pendingContextSoundSlot = 0x14;
@@ -3824,6 +3809,7 @@ void Character00::UpdateAlternateState()
                 if ((*opponentSlot)->positionY > -40.0) {
                     field000a = 4;
                 }
+                return;
             }
             else {
                 if ((field000a == 5) || (field000a == 6)) {
@@ -3841,238 +3827,241 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 253: // Native state at 0x0048659F
-        if (((field000a < 3) || (10 < field000a)) || ((attackCollisionResult != 2 && (attackCollisionResult != 7)))) {
-            if (((field000a < 3) || (10 < field000a)) || ((attackCollisionResult != 3 || ((*opponentSlot)->positionY != 0.0)))) {
-                if ((field000a == 0) && (field000c == 0)) {
-                    ResetFrame();
-                    remainingHitCount = 2;
-                }
-                if ((field000a == 3) && (field000c == 0)) {
-                    pendingContextSoundSlot = 0x14;
-                    meter = (short)meter + 0xf;
-                    velocityX = 1.6;
-                }
-                if ((field000a == 0xb) && (field000c == 0)) {
-                    ResetFrame();
-                }
-                if ((field000a == 0xe) && (field000c == 0)) {
-                    velocityX = 1.4;
-                }
-                if ((field000a == 0x13) && (field000c == 0)) {
-                    ResetFrame();
-                }
-                if ((field000a == 0x14) && (field000c == 0)) {
-                    horizontalDeceleration = -0.035;
-                }
-                velocityX = velocityX + horizontalDeceleration;
-                if (velocityX < 0.0) {
-                    velocityX = 0.0;
-                }
-                ++field000c;
-                if ((((field000a < 0xd) || (0x12 < field000a)) || ((*opponentSlot)->hitstopFrames != 0)) || ((*opponentSlot)->field0008 != 0x49)) {
-                    if (field000c >= timing.frameDuration) {
-                        field000c = 0;
-                        ++field000a;
-                        attackCollisionResult = 0;
-                        if (field000a == 0xb) {
-                            if (-1 < C00->field3138) {
-                                field000a = 0x16;
-                                horizontalDeceleration = -0.02;
-                                return;
-                            }
-                            field000a -= 8;
-                            C00->field3138 = C00->field3138 + 1;
-                        }
-                        if (field000a == 0x13) {
-                            ResetPose();
-                            field0008 = 0;
-                            FaceOpponent();
-                        }
-                        else if (field000a == 0x16) {
-                            ResetPose();
-                            field0008 = 3;
-                        }
-                        else if (field000a >= timing.animationFrameCount) {
-                            field0008 = 0;
-                            ResetPose();
-                        }
-                    }
-                }
-                else {
-                    (*opponentSlot)->field0008 = 0x62;
-                    (*opponentSlot)->ResetPose();
-                }
-            }
-            else {
-                field000c = 0;
-                field000a = 0xb;
-                attackCollisionResult = 0;
-            }
-        }
-        else {
+    case 253:
+        if (field000a > 2 && field000a < 11 && (attackCollisionResult == 2 || attackCollisionResult == 7)) {
             field000c = 0;
             field000a = 0x13;
             attackCollisionResult = 0;
             horizontalDeceleration = 0.025;
+            return;
+        }
+        if (field000a > 2 && field000a < 11 && attackCollisionResult == 3 && (*opponentSlot)->positionY == 0.0) {
+            field000c = 0;
+            field000a = 0xb;
+            attackCollisionResult = 0;
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            ResetFrame();
+            remainingHitCount = 2;
+        }
+        if ((field000a == 3) && (field000c == 0)) {
+            pendingContextSoundSlot = 0x14;
+            meter = (short)meter + 0xf;
+            velocityX = 1.6;
+        }
+        if ((field000a == 0xb) && (field000c == 0)) {
+            ResetFrame();
+        }
+        if ((field000a == 0xe) && (field000c == 0)) {
+            velocityX = 1.4;
+        }
+        if ((field000a == 0x13) && (field000c == 0)) {
+            ResetFrame();
+        }
+        if ((field000a == 0x14) && (field000c == 0)) {
+            horizontalDeceleration = -0.035;
+        }
+        velocityX = velocityX + horizontalDeceleration;
+        if (velocityX < 0.0) {
+            velocityX = 0.0;
+        }
+        ++field000c;
+        if (field000a > 12 && field000a < 19 && (*opponentSlot)->hitstopFrames == 0 && (*opponentSlot)->field0008 == 73) {
+            (*opponentSlot)->field0008 = 0x62;
+            (*opponentSlot)->ResetPose();
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a == 0xb) {
+                if (C00->field3138 < 0) {
+                    field000a -= 8;
+                    ++C00->field3138;
+                }
+                else {
+                    field000a = 0x16;
+                    horizontalDeceleration = -0.02;
+                    return;
+                }
+            }
+            if (field000a == 0x13) {
+                ResetPose();
+                field0008 = 0;
+                FaceOpponent();
+                return;
+            }
+            else if (field000a == 0x16) {
+                ResetPose();
+                field0008 = 3;
+                return;
+            }
+            else if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+            }
         }
         return;
 
-    case 254: // Native state at 0x00486907
-        if (((field000a < 3) || (10 < field000a)) || ((attackCollisionResult != 2 && (attackCollisionResult != 7)))) {
-            if (((field000a < 3) || (10 < field000a)) || ((attackCollisionResult != 3 || ((*opponentSlot)->positionY != 0.0)))) {
-                if ((field000a == 0) && (field000c == 0)) {
-                    ResetFrame();
-                    remainingHitCount = 2;
-                }
-                if ((field000a == 3) && (field000c == 0)) {
-                    pendingContextSoundSlot = 0x14;
-                    meter = (short)meter + 0xf;
-                    velocityX = 3.0;
-                }
-                if ((field000a == 0xb) && (field000c == 0)) {
-                    ResetFrame();
-                }
-                if ((field000a == 0xe) && (field000c == 0)) {
-                    velocityX = 1.4;
-                }
-                if ((field000a == 0x13) && (field000c == 0)) {
-                    ResetFrame();
-                }
-                if ((field000a == 0x14) && (field000c == 0)) {
-                    horizontalDeceleration = -0.035;
-                }
-                velocityX = velocityX + horizontalDeceleration;
-                if (velocityX < 0.0) {
-                    velocityX = 0.0;
-                }
-                ++field000c;
-                if ((((field000a < 0xd) || (0x12 < field000a)) || ((*opponentSlot)->hitstopFrames != 0)) || ((*opponentSlot)->field0008 != 0x49)) {
-                    if (field000c >= timing.frameDuration) {
-                        field000c = 0;
-                        ++field000a;
-                        attackCollisionResult = 0;
-                        if (field000a == 0xb) {
-                            if (0 < C00->field3138) {
-                                field000a = 0x16;
-                                horizontalDeceleration = -0.02;
-                                return;
-                            }
-                            field000a -= 8;
-                            C00->field3138 = C00->field3138 + 1;
-                        }
-                        if (field000a == 0x13) {
-                            ResetPose();
-                            field0008 = 0;
-                            FaceOpponent();
-                        }
-                        else if (field000a == 0x16) {
-                            ResetPose();
-                            field0008 = 3;
-                        }
-                        else if (field000a >= timing.animationFrameCount) {
-                            field0008 = 0;
-                            ResetPose();
-                        }
-                    }
-                }
-                else {
-                    (*opponentSlot)->field0008 = 0x62;
-                    (*opponentSlot)->ResetPose();
-                }
-            }
-            else {
-                field000c = 0;
-                field000a = 0xb;
-                attackCollisionResult = 0;
-            }
-        }
-        else {
+    case 254:
+        if (field000a > 2 && field000a < 11 && (attackCollisionResult == 2 || attackCollisionResult == 7)) {
             field000c = 0;
             field000a = 0x13;
             attackCollisionResult = 0;
             horizontalDeceleration = 0.025;
+            return;
+        }
+        if (field000a > 2 && field000a < 11 && attackCollisionResult == 3 && (*opponentSlot)->positionY == 0.0) {
+            field000c = 0;
+            field000a = 0xb;
+            attackCollisionResult = 0;
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            ResetFrame();
+            remainingHitCount = 2;
+        }
+        if ((field000a == 3) && (field000c == 0)) {
+            pendingContextSoundSlot = 0x14;
+            meter = (short)meter + 0xf;
+            velocityX = 3.0;
+        }
+        if ((field000a == 0xb) && (field000c == 0)) {
+            ResetFrame();
+        }
+        if ((field000a == 0xe) && (field000c == 0)) {
+            velocityX = 1.4;
+        }
+        if ((field000a == 0x13) && (field000c == 0)) {
+            ResetFrame();
+        }
+        if ((field000a == 0x14) && (field000c == 0)) {
+            horizontalDeceleration = -0.035;
+        }
+        velocityX = velocityX + horizontalDeceleration;
+        if (velocityX < 0.0) {
+            velocityX = 0.0;
+        }
+        ++field000c;
+        if (field000a > 12 && field000a < 19 && (*opponentSlot)->hitstopFrames == 0 && (*opponentSlot)->field0008 == 73) {
+            (*opponentSlot)->field0008 = 0x62;
+            (*opponentSlot)->ResetPose();
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a == 0xb) {
+                if (C00->field3138 < 1) {
+                    field000a -= 8;
+                    ++C00->field3138;
+                }
+                else {
+                    field000a = 0x16;
+                    horizontalDeceleration = -0.02;
+                    return;
+                }
+            }
+            if (field000a == 0x13) {
+                ResetPose();
+                field0008 = 0;
+                FaceOpponent();
+                return;
+            }
+            else if (field000a == 0x16) {
+                ResetPose();
+                field0008 = 3;
+                return;
+            }
+            else if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+            }
         }
         return;
 
-    case 255: // Native state at 0x00486C6F
-        if (((field000a < 3) || (10 < field000a)) || ((attackCollisionResult != 2 && (attackCollisionResult != 7)))) {
-            if (((field000a < 3) || (10 < field000a)) || ((attackCollisionResult != 3 || ((*opponentSlot)->positionY != 0.0)))) {
-                if ((field000a == 0) && (field000c == 0)) {
-                    ResetFrame();
-                    remainingHitCount = 2;
-                }
-                if ((field000a == 3) && (field000c == 0)) {
-                    pendingContextSoundSlot = 0x14;
-                    meter = (short)meter + 0xf;
-                    velocityX = 2.0;
-                }
-                if ((field000a == 0xb) && (field000c == 0)) {
-                    ResetFrame();
-                }
-                if ((field000a == 0xe) && (field000c == 0)) {
-                    velocityX = 1.4;
-                }
-                if ((field000a == 0x13) && (field000c == 0)) {
-                    ResetFrame();
-                }
-                if ((field000a == 0x14) && (field000c == 0)) {
-                    horizontalDeceleration = -0.035;
-                }
-                velocityX = velocityX + horizontalDeceleration;
-                if (velocityX < 0.0) {
-                    velocityX = 0.0;
-                }
-                ++field000c;
-                if ((((field000a < 0xd) || (0x12 < field000a)) || ((*opponentSlot)->hitstopFrames != 0)) || ((*opponentSlot)->field0008 != 0x49)) {
-                    if (field000c >= timing.frameDuration) {
-                        field000c = 0;
-                        ++field000a;
-                        attackCollisionResult = 0;
-                        if (field000a == 0xb) {
-                            if (-1 < C00->field3138) {
-                                field000a = 0x16;
-                                horizontalDeceleration = -0.02;
-                                return;
-                            }
-                            field000a -= 8;
-                            C00->field3138 = C00->field3138 + 1;
-                        }
-                        if (field000a == 0x13) {
-                            ResetPose();
-                            field0008 = 0;
-                            FaceOpponent();
-                        }
-                        else if (field000a == 0x16) {
-                            ResetPose();
-                            field0008 = 3;
-                        }
-                        else if (field000a >= timing.animationFrameCount) {
-                            field0008 = 0;
-                            ResetPose();
-                        }
-                    }
-                }
-                else {
-                    (*opponentSlot)->field0008 = 0x62;
-                    (*opponentSlot)->ResetPose();
-                }
-            }
-            else {
-                field000c = 0;
-                field000a = 0xb;
-                attackCollisionResult = 0;
-            }
-        }
-        else {
+    case 255:
+        if (field000a > 2 && field000a < 11 && (attackCollisionResult == 2 || attackCollisionResult == 7)) {
             field000c = 0;
             field000a = 0x13;
             attackCollisionResult = 0;
             horizontalDeceleration = 0.025;
+            return;
+        }
+        if (field000a > 2 && field000a < 11 && attackCollisionResult == 3 && (*opponentSlot)->positionY == 0.0) {
+            field000c = 0;
+            field000a = 0xb;
+            attackCollisionResult = 0;
+            return;
+        }
+        if ((field000a == 0) && (field000c == 0)) {
+            ResetFrame();
+            remainingHitCount = 2;
+        }
+        if ((field000a == 3) && (field000c == 0)) {
+            pendingContextSoundSlot = 0x14;
+            meter = (short)meter + 0xf;
+            velocityX = 2.0;
+        }
+        if ((field000a == 0xb) && (field000c == 0)) {
+            ResetFrame();
+        }
+        if ((field000a == 0xe) && (field000c == 0)) {
+            velocityX = 1.4;
+        }
+        if ((field000a == 0x13) && (field000c == 0)) {
+            ResetFrame();
+        }
+        if ((field000a == 0x14) && (field000c == 0)) {
+            horizontalDeceleration = -0.035;
+        }
+        velocityX = velocityX + horizontalDeceleration;
+        if (velocityX < 0.0) {
+            velocityX = 0.0;
+        }
+        ++field000c;
+        if (field000a > 12 && field000a < 19 && (*opponentSlot)->hitstopFrames == 0 && (*opponentSlot)->field0008 == 73) {
+            (*opponentSlot)->field0008 = 0x62;
+            (*opponentSlot)->ResetPose();
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            attackCollisionResult = 0;
+            if (field000a == 0xb) {
+                if (C00->field3138 < 0) {
+                    field000a -= 8;
+                    ++C00->field3138;
+                }
+                else {
+                    field000a = 0x16;
+                    horizontalDeceleration = -0.02;
+                    return;
+                }
+            }
+            if (field000a == 0x13) {
+                ResetPose();
+                field0008 = 0;
+                FaceOpponent();
+                return;
+            }
+            else if (field000a == 0x16) {
+                ResetPose();
+                field0008 = 3;
+                return;
+            }
+            else if (field000a >= timing.animationFrameCount) {
+                field0008 = 0;
+                ResetPose();
+            }
         }
         return;
 
-    case 256: // Native state at 0x00486FD7
+    case 256:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
             remainingHitCount = 1;
@@ -4085,14 +4074,14 @@ void Character00::UpdateAlternateState()
         if ((field000a == 0xd) && (field000c == 0)) {
             effect.type = 400;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
-            effect.y = (double)((int)positionY + -0x2c);
+            effect.y = (double)((int)positionY - 0x2c);
             effect.flag0018 = (char)facing;
             effect.layer = 0;
             effect.group = 0;
             EmitLocalEffect(&effect);
             effect.type = 0x191;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
-            effect.y = (double)((int)positionY + -0x2c);
+            effect.y = (double)((int)positionY - 0x2c);
             effect.flag0018 = (char)facing;
             effect.layer = 1;
             effect.group = '\x02';
@@ -4102,28 +4091,27 @@ void Character00::UpdateAlternateState()
         }
         velocityY = velocityY + gravity;
         ++field000c;
-        if (((field000a < 0xe) || (0x12 < field000a)) || (positionY + velocityY <= 0.0)) {
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 0x13) {
-                    field000a -= 2;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    ResetPose();
-                    field0008 = 3;
-                }
-            }
-        }
-        else {
+        if (field000a > 13 && field000a < 19 && positionY + velocityY > 0.0) {
             positionY = 0.0;
             ResetFrame();
             field000c = 0;
             field000a = 0x13;
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 0x13) {
+                field000a -= 2;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                ResetPose();
+                field0008 = 3;
+            }
         }
         return;
 
-    case 257: // Native state at 0x00487235
+    case 257:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
             remainingHitCount = 1;
@@ -4136,14 +4124,14 @@ void Character00::UpdateAlternateState()
         if ((field000a == 0xd) && (field000c == 0)) {
             effect.type = 400;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
-            effect.y = (double)((int)positionY + -0x2c);
+            effect.y = (double)((int)positionY - 0x2c);
             effect.flag0018 = (char)facing;
             effect.layer = 0;
             effect.group = 0;
             EmitLocalEffect(&effect);
             effect.type = 0x191;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
-            effect.y = (double)((int)positionY + -0x2c);
+            effect.y = (double)((int)positionY - 0x2c);
             effect.flag0018 = (char)facing;
             effect.layer = 1;
             effect.group = '\x02';
@@ -4153,28 +4141,27 @@ void Character00::UpdateAlternateState()
         }
         velocityY = velocityY + gravity;
         ++field000c;
-        if (((field000a < 0xe) || (0x12 < field000a)) || (positionY + velocityY <= 0.0)) {
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 0x13) {
-                    field000a -= 2;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    ResetPose();
-                    field0008 = 3;
-                }
-            }
-        }
-        else {
+        if (field000a > 13 && field000a < 19 && positionY + velocityY > 0.0) {
             positionY = 0.0;
             ResetFrame();
             field000c = 0;
             field000a = 0x13;
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 0x13) {
+                field000a -= 2;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                ResetPose();
+                field0008 = 3;
+            }
         }
         return;
 
-    case 258: // Native state at 0x00487493
+    case 258:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
             remainingHitCount = 1;
@@ -4187,14 +4174,14 @@ void Character00::UpdateAlternateState()
         if ((field000a == 0xd) && (field000c == 0)) {
             effect.type = 0x195;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
-            effect.y = (double)((int)positionY + -0x2c);
+            effect.y = (double)((int)positionY - 0x2c);
             effect.flag0018 = (char)facing;
             effect.layer = 0;
             effect.group = 0;
             EmitLocalEffect(&effect);
             effect.type = 0x191;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
-            effect.y = (double)((int)positionY + -0x2c);
+            effect.y = (double)((int)positionY - 0x2c);
             effect.flag0018 = (char)facing;
             effect.layer = 1;
             effect.group = '\x02';
@@ -4204,28 +4191,27 @@ void Character00::UpdateAlternateState()
         }
         velocityY = velocityY + gravity;
         ++field000c;
-        if (((field000a < 0xe) || (0x12 < field000a)) || (positionY + velocityY <= 0.0)) {
-            if (field000c >= timing.frameDuration) {
-                field000c = 0;
-                ++field000a;
-                if (field000a == 0x13) {
-                    field000a -= 2;
-                }
-                if (field000a >= timing.animationFrameCount) {
-                    ResetPose();
-                    field0008 = 3;
-                }
-            }
-        }
-        else {
+        if (field000a > 13 && field000a < 19 && positionY + velocityY > 0.0) {
             positionY = 0.0;
             ResetFrame();
             field000c = 0;
             field000a = 0x13;
+            return;
+        }
+        if (field000c >= timing.frameDuration) {
+            field000c = 0;
+            ++field000a;
+            if (field000a == 0x13) {
+                field000a -= 2;
+            }
+            if (field000a >= timing.animationFrameCount) {
+                ResetPose();
+                field0008 = 3;
+            }
         }
         return;
 
-    case 259: // Native state at 0x004876F1
+    case 259:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
         }
@@ -4293,7 +4279,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 260: // Native state at 0x00487CCD
+    case 260:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
         }
@@ -4373,7 +4359,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 261: // Native state at 0x0048843E
+    case 261:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
             if ((char)field0120 == 0) {
@@ -4385,33 +4371,33 @@ void Character00::UpdateAlternateState()
             effect.type = 0x21;
             effect.palette = 0xb;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x32);
+            effect.y = (double)((int)positionY - 0x32);
             effect.group = '\x02';
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
         if ((field000a == 6) && (field000c == 0)) {
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             effect.flag0018 = (char)facing;
             effect.layer = 1;
             effect.group = 0;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = 0x19b;
@@ -4419,23 +4405,23 @@ void Character00::UpdateAlternateState()
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int) ((double)(C00->field3138 * 0x50 * (int)(char)facing) + (double)(int)((int)(char)(facing) * (0x28 - (int)((unsigned short)RandomRange(0,0x46)))) + positionX);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             SetVerticalShake(6,0);
@@ -4455,6 +4441,7 @@ void Character00::UpdateAlternateState()
                     C00->field3138 = C00->field3138 + 1;
                     field000a = 0;
                     field000c = 1;
+                    return;
                 }
                 else {
                     field0008 = 0;
@@ -4465,7 +4452,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 262: // Native state at 0x00488D57
+    case 262:
         if ((field000a == 0) && (field000c == 0)) {
             velocityX = velocityX * 0.5;
             velocityY = velocityY * 0.5;
@@ -4482,7 +4469,7 @@ void Character00::UpdateAlternateState()
             if (field000a == 5) {
                 effect.type = 0x198;
                 effect.x = (double)((int)positionX + (char)facing * 0x24 );
-                effect.y = (double)((int)positionY + -0x30);
+                effect.y = (double)((int)positionY - 0x30);
                 effect.group = '\x02';
                 effect.layer = 1;
                 effect.flag0018 = (char)facing;
@@ -4500,7 +4487,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 265: // Native state at 0x00488F04
+    case 265:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
             C00->field3138 = 2;
@@ -4508,7 +4495,7 @@ void Character00::UpdateAlternateState()
         if ((field000a == 3) && (field000c == 0)) {
             effect.type = 0x195;
             effect.x = (double)((int)positionX + (char)facing * 0x1e);
-            effect.y = (double)((int)positionY + -0x1e);
+            effect.y = (double)((int)positionY - 0x1e);
             effect.flag0018 = (char)facing;
             effect.layer = 1;
             effect.group = '\x02';
@@ -4521,20 +4508,20 @@ void Character00::UpdateAlternateState()
             ++field000a;
             attackCollisionResult = 0;
             if (field000a == 8) {
-                if (C00->field3138 < 2) {
+                if (C00->field3138 > 1) {
+                    C00->field3138 = C00->field3138 + -1;
+                    field000a = 1;
+                }
+                else {
                     field0008 = 0;
                     ResetPose();
                     FaceOpponent();
-                }
-                else {
-                    C00->field3138 = C00->field3138 + -1;
-                    field000a = 1;
                 }
             }
         }
         return;
 
-    case 266: // Native state at 0x0048905A
+    case 266:
         if ((field000a == 0) && (field000c == 0)) {
             velocityX = -0.9;
             velocityY = -2.1;
@@ -4542,7 +4529,7 @@ void Character00::UpdateAlternateState()
             pendingCharacterSoundSlot = 1;
             effect.type = 0x195;
             effect.x = (double)((int)positionX + (char)facing * 0x1e);
-            effect.y = (double)((int)positionY + -0x1e);
+            effect.y = (double)((int)positionY - 0x1e);
             effect.flag0018 = (char)facing;
             effect.layer = 1;
             effect.group = '\x02';
@@ -4561,6 +4548,7 @@ void Character00::UpdateAlternateState()
                 velocityX = 0.0;
                 ResetPose();
                 field0008 = 0xd;
+                return;
             }
             else if (field000a >= timing.animationFrameCount) {
                 field000a = 1;
@@ -4568,7 +4556,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 299: // Native state at 0x004891EC
+    case 299:
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
         }
@@ -4585,7 +4573,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 300: // Native state at 0x00489282
+    case 300:
         if ((field000a == 0) && (field000c == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -4599,14 +4587,14 @@ void Character00::UpdateAlternateState()
             SetTint(0xb0,3);
             effect.type = 9;
             effect.palette = 5;
-            effect.x = (double)((int)positionX + (char)facing * -0xd);
-            effect.y = (double)((int)positionY + -0x5d);
+            effect.x = (double)((int)positionX - (char)facing * 0xd);
+            effect.y = (double)((int)positionY - 0x5d);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        if (field000a != 0) {
+        if (field000a >= 1) {
             (*reinterpret_cast<short *>(unknown_00df + 19)) = 10;
         }
         if ((field000a == 6) && (field000c == 0)) {
@@ -4625,7 +4613,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 303: // Native state at 0x00489448
+    case 303:
         dashMomentumFlag = 0;
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
@@ -4639,13 +4627,13 @@ void Character00::UpdateAlternateState()
             effect.type = 0x44;
             effect.palette = 0x13;
             effect.x = (double)((int)positionX + (char)facing * 0x13);
-            effect.y = (double)((int)positionY + -0x22);
+            effect.y = (double)((int)positionY - 0x22);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        if (field000a != 0) {
+        if (field000a >= 1) {
             (*reinterpret_cast<short *>(unknown_00df + 19)) = 10;
         }
         if ((field000a == 5) && (field000c == 0)) {
@@ -4669,7 +4657,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 304: // Native state at 0x00489646
+    case 304:
         dashMomentumFlag = 0;
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
@@ -4683,13 +4671,13 @@ void Character00::UpdateAlternateState()
             effect.type = 0x45;
             effect.palette = 5;
             effect.x = (double)((int)positionX + (char)facing * 0x13);
-            effect.y = (double)((int)positionY + -0x22);
+            effect.y = (double)((int)positionY - 0x22);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        if (field000a != 0) {
+        if (field000a >= 1) {
             (*reinterpret_cast<short *>(unknown_00df + 19)) = 10;
         }
         if ((field000a == 5) && (field000c == 0)) {
@@ -4713,7 +4701,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 305: // Native state at 0x00489844
+    case 305:
         dashMomentumFlag = 0;
         if ((field000a == 0) && (field000c == 0)) {
             ResetFrame();
@@ -4727,14 +4715,14 @@ void Character00::UpdateAlternateState()
             effect.type = 0x46;
             effect.palette = 0x40;
             effect.x = (double)((int)positionX + (char)facing * 0x13);
-            effect.y = (double)((int)positionY + -0x22);
+            effect.y = (double)((int)positionY - 0x22);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 0x25;
         }
-        if (3 < field000a) {
+        if (field000a >= 4) {
             contextOwner->SetSceneTimer(0xf);
         }
         if ((field000a == 5) && (field000c == 0)) {
@@ -4758,7 +4746,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 306: // Native state at 0x00489A4D
+    case 306:
         SetHorizontalShake(0x32,3);
         if ((field000a == 0) && (field000c == 0)) {
             hitstunFrames = 0x78;
@@ -4767,7 +4755,7 @@ void Character00::UpdateAlternateState()
             effect.type = 9;
             effect.palette = 5;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x28);
+            effect.y = (double)((int)positionY - 0x28);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
@@ -4776,7 +4764,7 @@ void Character00::UpdateAlternateState()
         if ((field000a == 2) && (field000c == 0)) {
             effect.type = 0x19c;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x26);
+            effect.y = (double)((int)positionY - 0x26);
             effect.flag0018 = (char)facing;
             effect.layer = 1;
             effect.group = '\x02';
@@ -4799,6 +4787,7 @@ void Character00::UpdateAlternateState()
                 if ((*opponentSlot)->positionY > -40.0) {
                     field000a = 4;
                 }
+                return;
             }
             else {
                 if ((field000a == 5) || (field000a == 6)) {
@@ -4816,7 +4805,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 308: // Native state at 0x00489CBC
+    case 308:
         if ((field000a == 0) && (field000c == 0)) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
@@ -4832,7 +4821,7 @@ void Character00::UpdateAlternateState()
             effect.type = 9;
             effect.palette = 5;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x2b);
+            effect.y = (double)((int)positionY - 0x2b);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
@@ -4843,7 +4832,7 @@ void Character00::UpdateAlternateState()
             pendingContextSoundSlot = 0x16;
             effect.type = 0x1a3;
             effect.x = (double)((int)positionX + (char)facing * 0x28);
-            effect.y = (double)((int)positionY + -0x28);
+            effect.y = (double)((int)positionY - 0x28);
             effect.flag0018 = (char)facing;
             effect.group = 0;
             effect.owner = 1;
@@ -4869,7 +4858,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 309: // Native state at 0x00489F18
+    case 309:
         if ((field000a == 0) && (field000c == 0)) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
@@ -4885,7 +4874,7 @@ void Character00::UpdateAlternateState()
             effect.type = 9;
             effect.palette = 5;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x2b);
+            effect.y = (double)((int)positionY - 0x2b);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
@@ -4895,7 +4884,7 @@ void Character00::UpdateAlternateState()
             pendingCharacterSoundSlot = 5;
             effect.type = 0x1a4;
             effect.x = (double)((int)positionX + (char)facing * 0x28);
-            effect.y = (double)((int)positionY + -0x28);
+            effect.y = (double)((int)positionY - 0x28);
             effect.flag0018 = (char)facing;
             effect.group = 0;
             effect.owner = 1;
@@ -4922,7 +4911,7 @@ void Character00::UpdateAlternateState()
         }
         return;
 
-    case 310: // Native state at 0x0048A175
+    case 310:
         if ((field000a == 0) && (field000c == 0)) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
@@ -4938,21 +4927,21 @@ void Character00::UpdateAlternateState()
             effect.type = 9;
             effect.palette = 5;
             effect.x = (double)(int)positionX;
-            effect.y = (double)((int)positionY + -0x2b);
+            effect.y = (double)((int)positionY - 0x2b);
             effect.group = '\x02';
             effect.owner = 1;
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 0x25;
         }
-        if (field000a != 0) {
+        if (field000a > 0) {
             contextOwner->SetSceneTimer(0xf);
         }
         if ((field000a == 0xc) && (field000c == 0)) {
             pendingCharacterSoundSlot = 5;
             effect.type = 0x1a5;
             effect.x = (double)((int)positionX + (char)facing * 0x28);
-            effect.y = (double)((int)positionY + -0x28);
+            effect.y = (double)((int)positionY - 0x28);
             effect.flag0018 = (char)facing;
             effect.group = 0;
             effect.owner = 1;

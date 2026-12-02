@@ -8,11 +8,19 @@ reviewed interval ends at `0x0048A71E`: 58,052 code bytes through RET
 selectors at `0x0048A5E8`. Native frame is 0x3E0 with saved ESI.
 
 Read-only typed CFG recovery covers 15,967 original instructions and 1,479
-direct branches. The first complete pinned VC7.1 build has 58,906 complete
-bytes versus 58,862 native, a 0x430 frame, 1,374 relocations and all 164
-floating conversions. Remaining source/codegen differences include original
-positive branch order, random/effect coordinate evaluation and large state261.
-No source or Exact ledger credit is claimed.
+direct branches. The complete candidate now reproduces all 58,862 original bytes after
+independently binding all 1,374 relocations: 407 direct calls, 840 initialized
+floating constants and 127 owned labels. The private strict comparison has
+zero differences and native frame 0x3E0 with saved ESI. Final accepted-source
+replay and registration are pending, so no ledger credit is claimed yet.
+
+State261's ten random coordinates must evaluate the random facing displacement,
+then positionX, then the counter-based displacement. Evaluating the counter
+term before the random call introduces ten binary64 spills and grows the
+frame by 80 bytes. All 56 RandomRange calls and 164 conversions are retained.
+Twenty-five native direct epilogue exits need explicit returns. In states252
+and306 the return follows the whole frame4 event, including its two opponent-Y
+tests; putting it inside only the last Y test emits an extra join JMP.
 
 The actual Character00Layout view is retained from the accepted constructor;
 all five bank calls use its accepted SetAlternateMode(char) symbol. The
