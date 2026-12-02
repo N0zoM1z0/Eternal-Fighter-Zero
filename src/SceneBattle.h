@@ -22,6 +22,7 @@ class Scene3 : public Scene {
     unsigned char unknown_0594[4];
 public:
     Scene3(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
+    ~Scene3();
     virtual void Slot0();
     virtual unsigned char Step();
     virtual void PollKeyboard();

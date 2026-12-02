@@ -26652,7 +26652,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [[units.scene-battle-reset-replay.relocations]]
 offset = 106
 type = "DIR32"
-symbol = "$SG61493"
+symbol = "$SG61663"
 target = 0x007895c4
 evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 0076620A; compiler COFF literal payload and original NUL-terminated target bytes independently checked: 7265706c61795c6461746100"
 
@@ -26680,7 +26680,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [[units.scene-battle-reset-replay.relocations]]
 offset = 170
 type = "DIR32"
-symbol = "$SG61494"
+symbol = "$SG61664"
 target = 0x007895d0
 evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 0076624A; compiler COFF literal payload and original NUL-terminated target bytes independently checked: 2d00"
 
@@ -26708,7 +26708,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [[units.scene-battle-reset-replay.relocations]]
 offset = 234
 type = "DIR32"
-symbol = "$SG61495"
+symbol = "$SG61665"
 target = 0x007895d4
 evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 0076628A; compiler COFF literal payload and original NUL-terminated target bytes independently checked: 2e72657000"
 
@@ -187183,3 +187183,21 @@ type = "REL32"
 symbol = "?RandomRange@Secondary@@QAEFFF@Z"
 target = 0x004108a0
 evidence = "EFZ.exe 005B2CF0 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+
+[units.scene-battle-destructor]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/SceneBattleDestructor.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h"]
+object = "build/match-units/scene-battle-destructor/SceneBattleDestructor.obj"
+symbol = "??1Scene3@@QAE@XZ"
+target_address = 0x00763c00
+size = 20
+
+[[units.scene-battle-destructor.relocations]]
+offset = 12
+type = "DIR32"
+symbol = "??_7Scene3@@6B@"
+target = 0x007895dc
+evidence = "EFZ.exe 00763C0A destructor entry writes 007895DC, the independently reviewed Scene3 constructor vtable with Slot0, Step, PollKeyboard."

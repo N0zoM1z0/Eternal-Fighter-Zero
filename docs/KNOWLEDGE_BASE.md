@@ -8980,3 +8980,17 @@ vertical first and forward in a nested scope reproduces these actual
 homes; reversing two flat declarations did not. The frame is 0xFC and
 this is at EBP-0x14. The native apparently contradictory distance
 condition (>800 and <120) is preserved rather than optimized away.
+
+### Battle scene native empty destructor
+
+The 20-byte owner at 00763C00 restores vptr 007895DC and returns at
+00763C13. Twelve following CC bytes are outside the owner. The
+original constructor writes that same vtable with the three reviewed
+battle virtual entries (Slot0, Step, PollKeyboard). A natural
+nonvirtual Scene3 destructor with no additional cleanup generates
+the complete 20 bytes with one reviewed DIR32 relocation. No direct
+original callers were identified. All 32 accepted consumers of
+SceneBattle.h passed selected cold replay after the declaration
+change; only three ResetReplay string symbol names changed, with
+unchanged original addresses and independently checked NUL strings.
+See docs/evidence/scene-battle-destructor-exact.json.

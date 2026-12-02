@@ -571,7 +571,7 @@ address,origin,status,evidence
 0x00762C50,authored,reviewed,docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control
 0x007631F0,authored,reviewed,docs/KNOWLEDGE_BASE.md#battle-main-loop-rendering-and-round-control
 0x007633A0,authored,reviewed,docs/KNOWLEDGE_BASE.md#battle-scene-construction-camera-and-events
-0x00763C00,unknown,unreviewed,
+0x00763C00,authored,reviewed,docs/KNOWLEDGE_BASE.md#battle-scene-native-empty-destructor
 0x00763C20,authored,reviewed,docs/KNOWLEDGE_BASE.md#battle-main-loop-rendering-and-round-control
 0x007642A0,authored,reviewed,docs/KNOWLEDGE_BASE.md#battle-main-loop-rendering-and-round-control
 0x007647B0,authored,reviewed,docs/KNOWLEDGE_BASE.md#battle-scene-construction-camera-and-events

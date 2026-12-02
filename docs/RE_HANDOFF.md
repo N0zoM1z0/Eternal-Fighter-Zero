@@ -2238,3 +2238,15 @@ versus ordinary COFF code and relocations for each source. This is a
 source hypothesis grounded in the real first-tick sound/continuation
 paths, not an Exact claim. All 1,374 relocation destinations and
 1,568 direct branch destinations pass the existing structural audit.
+
+### Battle scene destructor closure
+
+Scene3::~Scene3 at 00763C00 is reconstructed in
+src/SceneBattleDestructor.cpp and formally matches 20/20 bytes and
+one vtable relocation. The original vptr and complete boundary are
+reviewed; no direct native caller was identified. All 32 previously
+accepted SceneBattle.h consumers were replayed selectively with zero
+differences. The three renamed ResetReplay string symbols were
+independently checked against their original NUL-terminated payloads
+before changing the manifest; no destination changed. Historical
+unrelated proofs were not refreshed.
