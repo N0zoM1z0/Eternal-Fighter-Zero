@@ -731,3 +731,8 @@ address,end,size,status,evidence
 0x007852D2,0x00785358,134,reviewed,docs/KNOWLEDGE_BASE.md#crt-multtenpow12-and-complete-power-constant-storage
 0x0077F9AE,0x0077FA1A,108,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
 0x0078351E,0x007837AC,654,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
+0x00779D5F,0x00779E0D,174,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
+0x00779E0D,0x00779E79,108,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
+0x00779E79,0x00779F15,156,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
+0x00779F15,0x00779F77,98,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
+0x00779F77,0x0077A011,154,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain

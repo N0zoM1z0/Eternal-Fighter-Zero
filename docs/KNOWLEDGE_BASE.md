@@ -11818,5 +11818,53 @@ identity, all complete literals, independent bindings, full code and reachable
 boundaries. `.analysis/crt-origin-review/decimal/i10-fltout2-origin.json`
 retains the comparisons. The neighboring strgtold12 is still open: its MT
 function-definition auxiliary extent is 1,076 bytes, including a 48-byte
-jump table omitted by the provisional 1,028-byte inventory span; its decimal-
-point global needs independent complete-definition evidence before closure.
+jump table omitted by the provisional 1,028-byte inventory span. The separator
+definition is closed below, but _isdigit's TLS/locale dependency remains open.
+
+### CRT decimal separator definition and format conversion chain
+
+The entire relocation-free, writable twelve-byte nlsdata1.obj initializer has
+one complete original-file occurrence at 0078F7D0..0078F7DC, equal in pinned
+MT/ST inputs: `01000000 2e000000 01000000`. Exported definitions establish
+___mb_cur_max at input offset zero / 0078F7D0, ___decimal_point at offset
+four / 0078F7D4 and ___decimal_point_length at offset eight / 0078F7D8.
+The native converters read the separator byte directly; this is not a pointer
+binding. This complete initializer includes all intervening zero bytes, without
+inferring a source array type or runtime immutability from initialized values.
+
+This independent data identity and the newly reviewed fltout2 close five
+complete MT cvt.obj origin/boundary reviews, all 690 bytes and 25 relocations:
+
+| Input symbol | Entry | Exclusive end | Bytes | Relocations | Instructions / branches / calls |
+| --- | --- | --- | ---: | ---: | --- |
+| __cftoe2 | 00779D5F | 00779E0D | 174 | 4 | 77 / 8 / 2 |
+| __cftoe | 00779E0D | 00779E79 | 108 | 5 | 44 / 0 / 4 |
+| __cftof2 | 00779E79 | 00779F15 | 156 | 5 | 66 / 9 / 4 |
+| __cftof | 00779F15 | 00779F77 | 98 | 5 | 38 / 0 / 4 |
+| __cftog | 00779F77 | 0077A011 | 154 | 6 | 65 / 5 / 5 |
+
+Each full function-definition auxiliary extent is decoded through its final
+RET; every instruction is reachable and every direct branch stays within its
+owner. They form a contiguous chain, with no local tables or EH contributions.
+The complete readonly six-byte `e+000` plus NUL definition is independently
+unique at 0078BF54. Its operand and both decimal-point reads compare fully.
+Other operands bind reviewed __shift 00779D42, __fptostr 0077F87D, __fltout2
+0077F9AE, _memset 00777DC0, _strcpy 00778080 with its shared copy owner,
+the cookie/checker pair 0078F050/007781DC, and the complete cftoe2/cftof2
+owners proved first in this review. Private-register helper entries are not
+modeled with fictitious cdecl declarations.
+
+The wrappers share the reviewed floating-to-digit conversion. cftoe2 inserts
+the separator and signed three-digit exponent; cftof2 inserts leading zeroes
+and the separator for fixed notation. cftog selects exponent notation when
+the adjusted exponent is below -4 or at least the requested precision, keeping
+the native rounding adjustment. These are observed code paths, without a new
+runtime-equivalence claim. No authored source or Exact entry was added.
+
+Private reproducer `.analysis/review_crt_cvt.py` reuses the bounded private
+I10 review helpers and saves full evidence in
+`.analysis/crt-origin-review/decimal/cvt-nlsdata1-origin.json`. It does not run
+a compiler cohort or refresh historical certificates. ___strgtold12 remains
+open on the independently unresolved _isdigit/TLS-locale dependency; the
+separator initializer is now established. Its owned 48-byte table must still
+be included in any eventual complete 1,076-byte acceptance.

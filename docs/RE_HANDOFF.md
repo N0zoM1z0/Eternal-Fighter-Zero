@@ -311,7 +311,16 @@ complete callees/data before accepting an owner. In particular:
   Reproducer `.analysis/review_crt_i10.py`; private decimal report. No authored
   Source/Exact credit. Next conversion candidate ___strgtold12 has a full MT
   extent of 1,076 bytes (1,028 code plus 48 owned table), not the provisional
-  1,028-byte span; independently establish ___decimal_point before closure.
+  1,028-byte span; _isdigit and its TLS/locale dependencies still need
+  independent binding before closure.
+- The entire twelve-byte MT/ST nlsdata1.obj initializer is uniquely exact at
+  0078F7D0..0078F7DC, independently binding ___decimal_point at offset four
+  (a directly read separator byte, not a pointer). This closes all five MT
+  cvt.obj conversion owners __cftoe2/__cftoe/__cftof2/__cftof/__cftog at
+  00779D5F..0077A011: 690 complete bytes, all 25 relocations, no local tables.
+  The complete six-byte exponent string is independently bound too. No authored
+  Source/Exact credit. Reproducer `.analysis/review_crt_cvt.py`; private decimal
+  report. The initializer is writable; runtime immutability remains unproved.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
