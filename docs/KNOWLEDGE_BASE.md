@@ -9323,3 +9323,26 @@ truth test. Three native nonzero button tests must retain != 0; the boolean
 terms summed into command IDs use > 0. Facing polarity, history windows,
 wrong-button aborts and the state-0x60 gate remain original. No shared headers
 changed or all-unit replay was needed.
+
+### NayukiB exact action-selection owner
+
+Character17::Slot04 at 0x0073EB70 is selected by original vtable operand
+0x00788FC8. The complete 11,016-byte owner has 2,798 instructions, 455
+reviewed direct local branches and no switch data. RET at 0x00741677 is
+followed by eight excluded CC bytes before the gauge renderer 0x00741680.
+Natural src/Character17Action.cpp reproduces frame 0x14 and EBP-0x4 receiver.
+All 93 relocations independently bind 39 ClearBufferedButtons calls, four
+FaceOpponent calls and 50 initialized floating operands. The 43 indirect
+calls all select virtual slot zero. Canonical selected replay after source
+promotion/formatting is zero-difference. Certificate:
+docs/evidence/character-17-slot04-exact.json.
+
+Three super branches test signed field3150 <= 0, not the Ghidra-equivalent
+< 1 form. The first resource cancel keeps > 1 collision tests; later cancel
+gates use >= 2. Direction geometry preserves distance-before-conversion
+order and explicit reverse-direction multiplication by -1. Air counters
+use byte increments. Commands 0x2A/0x29/0x28 select 0x102/0x101/0x100 and set
+frame 2 only when airborne, then share a return. C-button priority retains
+the state-A3 response, airborne state-F8 intercept before D1, crouched CE,
+grounded throw DC and standing CB. No shared headers changed or all-unit
+replay was needed. The large state owners remain open.
