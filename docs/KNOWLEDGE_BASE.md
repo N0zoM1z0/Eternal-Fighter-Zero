@@ -12737,3 +12737,69 @@ carriers and complete CFGs in
 context-update-effect object confirms the public game call anchors without
 another native build or public proof refresh. No source/profile/header changes,
 compiler cohort or authored Exact credit are added.
+
+
+### CRT complete atan2 kernel, descriptor and entry contracts
+
+The complete MT 87triga.obj code contribution is independently unique at
+0077B4F0..0077B598: all 168 bytes/four relocations compare exactly. Selection
+uses its first 104 relocation-free bytes; acceptance then materializes and
+compares every field across all 168 bytes. The four external targets come
+from the separately complete 458-byte tran.obj code and 44-byte data carrier,
+including actual source public entry labels inside its multi-entry helper.
+No descriptor pointer was used to locate this kernel.
+
+That independently fixed code and the prior full runtime helper definitions
+bind every pointer in __OP_ATAN2jmptab. The entire writable eighty-byte carrier
+has one complete original-file occurrence at 0078F220..0078F270: all sixteen
+header bytes and sixteen code pointers compare, with actual source-defined
+local offsets retained. It names atan2, carries two arguments and operation
+16 at the fields consumed by the complete C dispatcher. Header/prefix or
+size-only agreement is not acceptance.
+
+The original argument load order places x at ST(0) and y at ST(1). Full
+FXAM/SHL/SAR/ROL/XLAT classification gives normal/zero/NaN/infinity tags
+0/4/8/12 for both sign states; the actual slot index is class(x)+4*class(y).
+Every slot resolves to an instruction-start source label in the complete
+kernel or complete tran helper, without a guessed callback destination:
+
+| y / x | Normal | Zero | NaN | Infinity |
+| --- | --- | --- | --- | --- |
+| Normal | fFATN2 | _rtforatnby0 | __tosnan2 | _rtforatn20 |
+| Zero | _rtforatn20 | _rtforatn20 | __tosnan2 | _rtforatn20 |
+| NaN | __nosnan2 | __nosnan2 | __nan2 | __nosnan2 |
+| Infinity | _rtforatnby0 | _rtforatnby0 | __tosnan2 | __rtindfpop |
+
+The infinity/infinity case therefore retains the original indefinite/error
+route. Signed-zero and NaN distinctions must not be replaced with assumed
+modern-library behavior. The whole 168-byte private multi-entry contribution
+also contains related arcsine/arccosine/atan computation prefixes. Its retained
+seven-byte block at 0077B581 has actual private source labels but no edge from
+the reviewed entry/descriptor set. All seven bytes and its relocation still
+compare exactly; no invocation or invented entry root is claimed.
+
+Four real complete public entries close standalone origin/boundary review:
+
+| Source symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| __fFATN2 | 0077B50C | 0077B52C | 32 | 0 |
+| __rtpiby2 | 0077B55C | 0077B565 | 9 | 1 |
+| _atan2 | 00778970 | 0077897A | 10 | 2 |
+| __CIatan2 | 0077897A | 00778984 | 10 | 2 |
+
+The two kernel entries have real public input definitions and complete native
+CFGs; the encompassing private 168-byte auxiliary contribution is not counted
+as another standalone function. Each wrapper sets EDX to the complete descriptor
+and tail-transfers to its correct C/intrinsic dispatcher, already reviewed in
+full. The intrinsic entry and normal kernel were missing from inventory; the
+two old unnamed entries receive their actual source symbols.
+
+The selected native pose-vector-angle rebuild confirms its whole 45 bytes/two
+fields with zero differences. Its std::atan2(y,x) call still binds 00778970 and
+its exact degree-conversion literal stays unchanged. Only this related source
+unit was rebuilt, serially at one CPU/nice 10, bounded with exit logs; source,
+headers, profile, recipes and historical public certificates did not change.
+Reproducer `.analysis/review_crt_atan2.py` and private
+`.analysis/crt-origin-review/fp-status/atan2-origin.json` retain all full code,
+data, slot/class derivation, entry/CFG checks and the actual new game-anchor
+comparison. No authored Exact credit or runtime FP equivalence is inferred.

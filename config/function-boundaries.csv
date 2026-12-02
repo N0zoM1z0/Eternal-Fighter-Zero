@@ -778,3 +778,7 @@ address,end,size,status,evidence
 0x00778387,0x00778397,16,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x007781F0,0x0077829E,174,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
 0x007782A0,0x0077834E,174,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
+0x0077B50C,0x0077B52C,32,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
+0x0077B55C,0x0077B565,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
+0x00778970,0x0077897A,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
+0x0077897A,0x00778984,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts

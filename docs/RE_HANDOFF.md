@@ -471,6 +471,16 @@ implementation, as with accepted runtime callers. In particular:
   external tail owners are included. TH075 supplies an ownership hypothesis,
   not EFZ bytes/addresses. Reproducer `.analysis/review_crt_trig.py`; fp-status
   report. Runtime FP state and authored Exact credit are unchanged.
+- Full MT atan2 graph closes 168 kernel bytes/four fields, entire writable
+  eighty-byte descriptor at 0078F220/all sixteen pointers, and both ten-byte
+  C/intrinsic wrappers. Kernel code is independently located before the table;
+  all slot labels and prior tran runtime targets are complete. Review real
+  public __fFATN2 / 32 and __rtpiby2 / 9 entries; do not invent a standalone
+  168-byte aggregate. The seven-byte private retained block at 0077B581 has
+  no proven path from reviewed entries but is still compared completely.
+  Infinity/infinity selects the original indefinite path. Selected native
+  pose-vector-angle / 45 bytes remains exact; no unrelated cohort/proof refresh.
+  Reproducer `.analysis/review_crt_atan2.py`; private fp-status report.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention

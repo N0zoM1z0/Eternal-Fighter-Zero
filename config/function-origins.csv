@@ -666,7 +666,8 @@ address,origin,status,evidence
 0x0077856B,unknown,unreviewed,
 0x007785C2,unknown,unreviewed,
 0x00778600,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
-0x00778970,unknown,unreviewed,
+0x00778970,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
+0x0077897A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x00778984,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
 0x007789AB,unknown,unreviewed,
 0x007789D0,unknown,unreviewed,
@@ -757,7 +758,8 @@ address,origin,status,evidence
 0x0077AC6E,unknown,unreviewed,
 0x0077AC92,unknown,unreviewed,
 0x0077ACE8,unknown,unreviewed,
-0x0077B55C,unknown,unreviewed,
+0x0077B50C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
+0x0077B55C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077B5A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x0077B5DE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x0077B61B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
