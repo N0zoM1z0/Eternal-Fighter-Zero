@@ -9105,3 +9105,19 @@ positionY > opponent->positionY in the last airborne branch. Contradictory
 native conditions remain present. Canonical selected native replay matches
 the complete owner with zero differences. No shared header changed.
 Certificate: docs/evidence/character-13-slot05-exact.json.
+
+### Akane exact CPU decision owner
+
+Character02::Slot05 at 0x00707E50 is selected by the original vtable operand
+0x00788EC4. The complete 15,781-byte / 4,093-instruction owner ends in RET
+at 0x0070BBF4, followed by eleven excluded CC bytes before 0x0070BC00.
+All 717 direct local branch targets are reviewed instruction boundaries.
+The original 0xF8 stack frame and saved EBX agree with the natural C++ in
+src/Character02Cpu.cpp. Its decision tree shares the complete Kaori owner
+structure, including the unusual contradictory predicates; each original
+Akane operand was checked independently before canonical replay. All 298
+relocations bind to 119 RandomRange calls, two CollisionSide calls, one
+fabs call and 176 complete IEEE-754 operands. Selected native replay is
+15,781/15,781 bytes, zero differences, with no local switch data or shared
+header changes. Certificate: docs/evidence/character-02-slot05-exact.json.
+Akane's large action, state and secondary-input owners remain open.

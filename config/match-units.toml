@@ -197815,3 +197815,2099 @@ type = "REL32"
 symbol = "?RandomRange@Secondary@@QAEFFF@Z"
 target = 0x004108A0
 evidence = "EFZ.exe 006406ED original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[units.character-02-slot05]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character02Cpu.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-02-slot05/Character02Cpu.obj"
+symbol = "?Slot05@Character02@@UAEXXZ"
+target_address = 0x00707E50
+size = 15781
+
+[[units.character-02-slot05.relocations]]
+offset = 171
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00707EFB references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 209
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00707F21 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 227
+type = "DIR32"
+symbol = "__real@41c80000"
+target = 0x00787F10
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00707F33 references 0x00787F10; full IEEE-754 payload 41c80000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 393
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00707FD9 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 431
+type = "DIR32"
+symbol = "__real@4010000000000000"
+target = 0x00787F08
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00707FFF references 0x00787F08; full IEEE-754 payload 4010000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 437
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875C0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708005 references 0x007875C0; full IEEE-754 payload 3ff0000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 443
+type = "DIR32"
+symbol = "__real@4020000000000000"
+target = 0x00787F00
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070800B references 0x00787F00; full IEEE-754 payload 4020000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 503
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708047 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 521
+type = "DIR32"
+symbol = "__real@42200000"
+target = 0x00787EFC
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708059 references 0x00787EFC; full IEEE-754 payload 42200000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 717
+type = "REL32"
+symbol = "_fabs"
+target = 0x0077842D
+evidence = "EFZ.exe original E8 operand at 0x0070811D resolves reviewed _fabs at 0x0077842D"
+
+[[units.character-02-slot05.relocations]]
+offset = 784
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708160 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 802
+type = "DIR32"
+symbol = "__real@41000000"
+target = 0x00787EF8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708172 references 0x00787EF8; full IEEE-754 payload 41000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 857
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007081A9 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 901
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007081D5 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 957
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070820D resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 1063
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708277 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1079
+type = "DIR32"
+symbol = "__real@4062c00000000000"
+target = 0x00787EF0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708287 references 0x00787EF0; full IEEE-754 payload 4062c00000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1158
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007082D6 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1366
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007083A6 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1414
+type = "DIR32"
+symbol = "__real@4041800000000000"
+target = 0x007882B0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007083D6 references 0x007882B0; full IEEE-754 payload 4041800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1433
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007083E9 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 1457
+type = "DIR32"
+symbol = "__real@40400000"
+target = 0x00787EE8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708401 references 0x00787EE8; full IEEE-754 payload 40400000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1500
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070842C references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1519
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070843F resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 1674
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007084DA references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1718
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708506 references 0x00787CE8; full IEEE-754 payload 404e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1734
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708516 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1753
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708529 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 1777
+type = "DIR32"
+symbol = "__real@3f800000"
+target = 0x00787ED8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708541 references 0x00787ED8; full IEEE-754 payload 3f800000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1863
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708597 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1886
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007085AE resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 1910
+type = "DIR32"
+symbol = "__real@40400000"
+target = 0x00787EE8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x007085C6 references 0x00787EE8; full IEEE-754 payload 40400000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1934
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007085DE references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 1970
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708602 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2014
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070862E references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2050
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708652 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2105
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708689 references 0x00787CE0; full IEEE-754 payload 4044000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2124
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070869C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2187
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007086DB references 0x00787CE8; full IEEE-754 payload 404e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2206
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007086EE resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2230
+type = "DIR32"
+symbol = "__real@3f800000"
+target = 0x00787ED8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708706 references 0x00787ED8; full IEEE-754 payload 3f800000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2276
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708734 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2300
+type = "DIR32"
+symbol = "__real@3f800000"
+target = 0x00787ED8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x0070874C references 0x00787ED8; full IEEE-754 payload 3f800000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2356
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708784 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2380
+type = "DIR32"
+symbol = "__real@3f800000"
+target = 0x00787ED8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x0070879C references 0x00787ED8; full IEEE-754 payload 3f800000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2398
+type = "DIR32"
+symbol = "__real@403e000000000000"
+target = 0x00787D88
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007087AE references 0x00787D88; full IEEE-754 payload 403e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2448
+type = "DIR32"
+symbol = "__real@4060400000000000"
+target = 0x00787E80
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007087E0 references 0x00787E80; full IEEE-754 payload 4060400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2468
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007087F4 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2491
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070880B resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2535
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708837 references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2571
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070885B resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2601
+type = "DIR32"
+symbol = "__real@3f800000"
+target = 0x00787ED8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708879 references 0x00787ED8; full IEEE-754 payload 3f800000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2625
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708891 references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2658
+type = "DIR32"
+symbol = "__real@405b800000000000"
+target = 0x00787E98
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007088B2 references 0x00787E98; full IEEE-754 payload 405b800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2677
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007088C5 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2707
+type = "DIR32"
+symbol = "__real@3f800000"
+target = 0x00787ED8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x007088E3 references 0x00787ED8; full IEEE-754 payload 3f800000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2753
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708911 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2817
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708951 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2847
+type = "DIR32"
+symbol = "__real@40400000"
+target = 0x00787EE8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x0070896F references 0x00787EE8; full IEEE-754 payload 40400000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2882
+type = "DIR32"
+symbol = "__real@4060400000000000"
+target = 0x00787E80
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708992 references 0x00787E80; full IEEE-754 payload 4060400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2905
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007089A9 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 2935
+type = "DIR32"
+symbol = "__real@3f800000"
+target = 0x00787ED8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x007089C7 references 0x00787ED8; full IEEE-754 payload 3f800000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 2973
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007089ED resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3003
+type = "DIR32"
+symbol = "__real@40400000"
+target = 0x00787EE8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708A0B references 0x00787EE8; full IEEE-754 payload 40400000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3090
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708A62 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3120
+type = "DIR32"
+symbol = "__real@40a00000"
+target = 0x00787EC8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708A80 references 0x00787EC8; full IEEE-754 payload 40a00000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3170
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708AB2 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3200
+type = "DIR32"
+symbol = "__real@c044000000000000"
+target = 0x00787E48
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708AD0 references 0x00787E48; full IEEE-754 payload c044000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3216
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708AE0 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3235
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708AF3 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3265
+type = "DIR32"
+symbol = "__real@40a00000"
+target = 0x00787EC8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708B11 references 0x00787EC8; full IEEE-754 payload 40a00000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3312
+type = "DIR32"
+symbol = "__real@c049000000000000"
+target = 0x00787EC0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708B40 references 0x00787EC0; full IEEE-754 payload c049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3342
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708B5E references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3358
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708B6E references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3377
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708B81 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3407
+type = "DIR32"
+symbol = "__real@40a00000"
+target = 0x00787EC8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708B9F references 0x00787EC8; full IEEE-754 payload 40a00000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3454
+type = "DIR32"
+symbol = "__real@c03e000000000000"
+target = 0x00787E30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708BCE references 0x00787E30; full IEEE-754 payload c03e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3488
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708BF0 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3504
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708C00 references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3523
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708C13 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3553
+type = "DIR32"
+symbol = "__real@40a00000"
+target = 0x00787EC8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708C31 references 0x00787EC8; full IEEE-754 payload 40a00000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3614
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708C6E resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3738
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708CEA references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3766
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708D06 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3790
+type = "DIR32"
+symbol = "__real@41700000"
+target = 0x00787EB0
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708D1E references 0x00787EB0; full IEEE-754 payload 41700000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3860
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708D64 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 3899
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708D8B references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 3962
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708DCA references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4060
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708E2C references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4117
+type = "DIR32"
+symbol = "__real@403e000000000000"
+target = 0x00787D88
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708E65 references 0x00787D88; full IEEE-754 payload 403e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4264
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708EF8 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4287
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708F0F resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 4311
+type = "DIR32"
+symbol = "__real@41700000"
+target = 0x00787EB0
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708F27 references 0x00787EB0; full IEEE-754 payload 41700000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4369
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708F61 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 4455
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00708FB7 references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4492
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00708FDC resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 4516
+type = "DIR32"
+symbol = "__real@41000000"
+target = 0x00787EF8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x00708FF4 references 0x00787EF8; full IEEE-754 payload 41000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4654
+type = "DIR32"
+symbol = "__real@c05b800000000000"
+target = 0x00788C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070907E references 0x00788C30; full IEEE-754 payload c05b800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4772
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007090F4 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 4796
+type = "DIR32"
+symbol = "__real@41200000"
+target = 0x00788C2C
+evidence = "EFZ.exe original 32-bit x87 operand at 0x0070910C references 0x00788C2C; full IEEE-754 payload 41200000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4824
+type = "DIR32"
+symbol = "__real@3fe0000000000000"
+target = 0x00787C50
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709128 references 0x00787C50; full IEEE-754 payload 3fe0000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4858
+type = "DIR32"
+symbol = "__real@403e000000000000"
+target = 0x00787D88
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070914A references 0x00787D88; full IEEE-754 payload 403e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4874
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070915A references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4923
+type = "DIR32"
+symbol = "__real@4034000000000000"
+target = 0x00787C10
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070918B references 0x00787C10; full IEEE-754 payload 4034000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4939
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070919B references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 4980
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007091C4 references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 5012
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007091E4 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 5204
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007092A4 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 6473
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709799 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 6503
+type = "DIR32"
+symbol = "__real@41c80000"
+target = 0x00787F10
+evidence = "EFZ.exe original 32-bit x87 operand at 0x007097B7 references 0x00787F10; full IEEE-754 payload 41c80000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 6563
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007097F3 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 6611
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709823 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 6667
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070985B references 0x00787CE8; full IEEE-754 payload 404e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 6735
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070989F references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 6803
+type = "DIR32"
+symbol = "__real@4051800000000000"
+target = 0x00787E38
+evidence = "EFZ.exe original 64-bit x87 operand at 0x007098E3 references 0x00787E38; full IEEE-754 payload 4051800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 6915
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709953 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 6979
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709993 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7011
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007099B3 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7043
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007099D3 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7075
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x007099F3 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7104
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709A10 references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 7123
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709A23 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7183
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709A5F references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 7229
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709A8D resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7267
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709AB3 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 7316
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709AE4 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7344
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709B00 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7364
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709B14 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7402
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709B3A references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 7542
+type = "DIR32"
+symbol = "__real@405b800000000000"
+target = 0x00787E98
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709BC6 references 0x00787E98; full IEEE-754 payload 405b800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 7616
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709C10 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7644
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709C2C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7664
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709C40 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7702
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709C66 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 7748
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709C94 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 7820
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709CDC resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7884
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709D1C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7916
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709D3C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7948
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709D5C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 7980
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709D7C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8009
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709D99 references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 8028
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709DAC resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8089
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709DE9 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 8157
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x00709E2D references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 8206
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709E5E resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8234
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709E7A resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8254
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709E8E resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8365
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709EFD resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8397
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709F1D resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8429
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709F3D resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8559
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709FBF resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8587
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709FDB resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8607
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x00709FEF resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8697
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A049 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 8786
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A0A2 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8814
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A0BE resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8834
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A0D2 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 8864
+type = "DIR32"
+symbol = "__real@4051800000000000"
+target = 0x00787E38
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A0F0 references 0x00787E38; full IEEE-754 payload 4051800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 8932
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A134 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 9044
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A1A4 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9108
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A1E4 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9140
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A204 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9172
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A224 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9201
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A241 references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 9220
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A254 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9336
+type = "DIR32"
+symbol = "__real@405b800000000000"
+target = 0x00787E98
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A2C8 references 0x00787E98; full IEEE-754 payload 405b800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 9385
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A2F9 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 9431
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A327 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 9542
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A396 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9570
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A3B2 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9590
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A3C6 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9661
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A40D resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9772
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A47C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9800
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A498 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9820
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A4AC resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 9948
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A52C resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10038
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A586 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 10084
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A5B4 references 0x00787CE8; full IEEE-754 payload 404e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 10130
+type = "DIR32"
+symbol = "__real@405f400000000000"
+target = 0x00787EA8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A5E2 references 0x00787EA8; full IEEE-754 payload 405f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 10232
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A648 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10331
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A6AB resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10383
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A6DF resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10510
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A75E resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10667
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A7FB resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10695
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A817 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10715
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A82B resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10827
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A89B resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10859
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A8BB resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10891
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A8DB resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10923
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A8FB resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10955
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A91B resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 10984
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A938 references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11003
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070A94B resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11067
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A98B references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11101
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A9AD references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11165
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070A9ED references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11199
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AA0F references 0x00787EB8; full IEEE-754 payload 4049000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11274
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AA5A resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11306
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AA7A resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11338
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AA9A resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11370
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AABA resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11402
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AADA resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11434
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AAFA resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11471
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AB1F resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11495
+type = "DIR32"
+symbol = "__real@41c80000"
+target = 0x00787F10
+evidence = "EFZ.exe original 32-bit x87 operand at 0x0070AB37 references 0x00787F10; full IEEE-754 payload 41c80000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11529
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070AB59 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 11550
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AB6E references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11580
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AB8C references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11626
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070ABBA references 0x00787CE0; full IEEE-754 payload 4044000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11647
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070ABCF references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11723
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AC1B references 0x00787CE0; full IEEE-754 payload 4044000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11846
+type = "DIR32"
+symbol = "__real@404b800000000000"
+target = 0x00788430
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AC96 references 0x00788430; full IEEE-754 payload 404b800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11983
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AD1F references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 11999
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AD2F references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12170
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070ADDA references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12405
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AEC5 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12538
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AF4A references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12554
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AF5A references 0x00787CE8; full IEEE-754 payload 404e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12625
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AFA1 references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12641
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AFB1 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12712
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070AFF8 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12728
+type = "DIR32"
+symbol = "__real@4062c00000000000"
+target = 0x00787EF0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B008 references 0x00787EF0; full IEEE-754 payload 4062c00000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12889
+type = "DIR32"
+symbol = "__real@4060400000000000"
+target = 0x00787E80
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B0A9 references 0x00787E80; full IEEE-754 payload 4060400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12953
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B0E9 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 12969
+type = "DIR32"
+symbol = "__real@4062c00000000000"
+target = 0x00787EF0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B0F9 references 0x00787EF0; full IEEE-754 payload 4062c00000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13033
+type = "DIR32"
+symbol = "__real@4066800000000000"
+target = 0x00787340
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B139 references 0x00787340; full IEEE-754 payload 4066800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13096
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B178 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13145
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070B1A9 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 13175
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B1C7 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13238
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B206 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13368
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B288 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13410
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B2B2 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13438
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B2CE references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13454
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B2DE references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13470
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B2EE references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13539
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B333 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13559
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B347 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13575
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B357 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13609
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B379 references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13656
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B3A8 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13672
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B3B8 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13694
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B3CE references 0x00787C30; full IEEE-754 payload 407f400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13787
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B42B references 0x00787CE8; full IEEE-754 payload 404e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13833
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B459 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13883
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B48B references 0x00787CE8; full IEEE-754 payload 404e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13929
+type = "DIR32"
+symbol = "__real@4069000000000000"
+target = 0x00787E70
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B4B9 references 0x00787E70; full IEEE-754 payload 4069000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 13966
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070B4DE resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 13999
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B4FF references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14040
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B528 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14065
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B541 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14081
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B551 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14124
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B57C references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14140
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B58C references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14156
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B59C references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14238
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B5EE references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14254
+type = "DIR32"
+symbol = "__real@405b800000000000"
+target = 0x00787E98
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B5FE references 0x00787E98; full IEEE-754 payload 405b800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14270
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B60E references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14286
+type = "DIR32"
+symbol = "__real@4060400000000000"
+target = 0x00787E80
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B61E references 0x00787E80; full IEEE-754 payload 4060400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14355
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B663 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14375
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B677 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14391
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B687 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14458
+type = "DIR32"
+symbol = "__real@4034000000000000"
+target = 0x00787C10
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B6CA references 0x00787C10; full IEEE-754 payload 4034000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14474
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B6DA references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14490
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B6EA references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14545
+type = "DIR32"
+symbol = "__real@4054000000000000"
+target = 0x00787EE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B721 references 0x00787EE0; full IEEE-754 payload 4054000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14561
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B731 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14577
+type = "DIR32"
+symbol = "__real@4051800000000000"
+target = 0x00787E38
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B741 references 0x00787E38; full IEEE-754 payload 4051800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14593
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B751 references 0x007875D0; full IEEE-754 payload 4059000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14672
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B7A0 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14688
+type = "DIR32"
+symbol = "__real@4060400000000000"
+target = 0x00787E80
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B7B0 references 0x00787E80; full IEEE-754 payload 4060400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14704
+type = "DIR32"
+symbol = "__real@4044000000000000"
+target = 0x00787CE0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B7C0 references 0x00787CE0; full IEEE-754 payload 4044000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14720
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B7D0 references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14907
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B88B references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14931
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070B8A3 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 14955
+type = "DIR32"
+symbol = "__real@40a00000"
+target = 0x00787EC8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x0070B8BB references 0x00787EC8; full IEEE-754 payload 40a00000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 14979
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B8D3 references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15031
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070B907 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15048
+type = "DIR32"
+symbol = "__real@4056800000000000"
+target = 0x00787EA0
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B918 references 0x00787EA0; full IEEE-754 payload 4056800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15085
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070B93D resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15109
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070B955 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15133
+type = "DIR32"
+symbol = "__real@41000000"
+target = 0x00787EF8
+evidence = "EFZ.exe original 32-bit x87 operand at 0x0070B96D references 0x00787EF8; full IEEE-754 payload 41000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15185
+type = "DIR32"
+symbol = "__real@4066800000000000"
+target = 0x00787340
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B9A1 references 0x00787340; full IEEE-754 payload 4066800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15201
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B9B1 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15225
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070B9C9 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15267
+type = "DIR32"
+symbol = "__real@4065400000000000"
+target = 0x00787E50
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070B9F3 references 0x00787E50; full IEEE-754 payload 4065400000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15283
+type = "DIR32"
+symbol = "__real@4061800000000000"
+target = 0x00787E78
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070BA03 references 0x00787E78; full IEEE-754 payload 4061800000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15299
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070BA13 references 0x007872F8; full IEEE-754 payload 0000000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15378
+type = "REL32"
+symbol = "?CollisionSide@Secondary@@QAEDXZ"
+target = 0x0040FF70
+evidence = "EFZ.exe original E8 operand at 0x0070BA62 resolves reviewed ?CollisionSide@Secondary@@QAEDXZ at 0x0040FF70"
+
+[[units.character-02-slot05.relocations]]
+offset = 15445
+type = "REL32"
+symbol = "?CollisionSide@Secondary@@QAEDXZ"
+target = 0x0040FF70
+evidence = "EFZ.exe original E8 operand at 0x0070BAA5 resolves reviewed ?CollisionSide@Secondary@@QAEDXZ at 0x0040FF70"
+
+[[units.character-02-slot05.relocations]]
+offset = 15504
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BAE0 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15521
+type = "DIR32"
+symbol = "__real@405e000000000000"
+target = 0x00787368
+evidence = "EFZ.exe original 64-bit x87 operand at 0x0070BAF1 references 0x00787368; full IEEE-754 payload 405e000000000000 independently verified against COFF constant symbol"
+
+[[units.character-02-slot05.relocations]]
+offset = 15555
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BB13 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15587
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BB33 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15614
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BB4E resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15649
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BB71 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15681
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BB91 resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15725
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BBBD resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"
+
+[[units.character-02-slot05.relocations]]
+offset = 15757
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe original E8 operand at 0x0070BBDD resolves reviewed ?RandomRange@Secondary@@QAEFFF@Z at 0x004108A0"

@@ -491,7 +491,7 @@ address,origin,status,evidence
 0x00706A90,authored,reviewed,docs/KNOWLEDGE_BASE.md#akane-lifecycle
 0x00706AA0,authored,reviewed,docs/KNOWLEDGE_BASE.md#akane-lifecycle
 0x00706AD0,authored,reviewed,docs/KNOWLEDGE_BASE.md#akane-command-recognition
-0x00707E50,unknown,unreviewed,
+0x00707E50,authored,reviewed,docs/KNOWLEDGE_BASE.md#akane-exact-cpu-decision-owner
 0x0070BC00,unknown,unreviewed,
 0x00712500,unknown,unreviewed,
 0x007219A0,authored,reviewed,docs/KNOWLEDGE_BASE.md#character-constructor-allocation-review

@@ -2348,3 +2348,19 @@ canonical replay after source relocation/formatting still has zero differences.
 No shared-header edits or whole-cohort replay. Certificate:
 docs/evidence/character-13-slot05-exact.json. The completed temporary Kaori
 candidate was removed; its accepted source is the sole current owner.
+
+### Akane Slot05 complete exact recovery
+
+Character02::Slot05 at 0x00707E50 is strict Exact in
+src/Character02Cpu.cpp: 15,781/15,781 bytes, 298 independently original-bound
+relocations and zero differences after selected native replay. All 4,093
+instructions, 717 original local branch destinations, native 0xF8 frame,
+EBX save, original vtable and complete RET boundary are reviewed. The source
+shares the recovered Kaori decision structure, but uses its own independently
+checked original constants/call operands and canonical certificate:
+docs/evidence/character-02-slot05-exact.json. No shared-header changes or
+all-unit replay. Remaining unaccepted CPU owners include Mai Character04
+at 0x0061B9A0 (15,784 bytes), Mio Character11 at 0x0058EE20 (24,697 bytes),
+EX Nanase Character12 at 0x006D38E0 (13,660 bytes), Ayu Character01 at
+0x006EC160 (12,975 bytes), and Characters16/17. Kanna's Slot06 still has
+its separately documented 40-byte mismatch; it has no Exact credit.
