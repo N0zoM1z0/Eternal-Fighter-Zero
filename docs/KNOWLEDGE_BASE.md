@@ -9956,3 +9956,30 @@ destinations; an intermediate case-end jump was not equivalent for Exact.
 Only this new source unit was replayed, with no shared-header edits. The
 completed workbench draft was removed. EX Nanase's large state and action
 owners and whole-game reconstruction remain open.
+
+### Closed CRT floating conversion follow-up
+
+Five further complete bodies reproduce pinned VC7.1 libcmt.lib function-
+definition auxiliary extents after replaying every original-bound relocation.
+The previously reviewed strlen, memmove, mantissa and control-word helpers
+close their external symbols independently of the provisional Ghidra names.
+All 222 decoded instructions and twenty direct local branches were reviewed;
+each body ends at its actual RET, with no owned table, omitted byte or EH tail.
+These are standard-library origin/boundary reviews, without authored source,
+Exact ledger entries, new unit recipes or native cohort replay.
+
+| Symbol | Entry | Exclusive end | Full bytes | Relocations | Library member |
+| --- | --- | --- | ---: | ---: | --- |
+| __shift | 00779D42 | 00779D5F | 29 | 2 | cvt.obj |
+| __RoundMan | 0077F14D | 0077F1BF | 114 | 2 | intrncvt.obj |
+| __fptostr | 0077F87D | 0077F8F4 | 119 | 2 | _fptostr.obj |
+| __controlfp | 0077FBFA | 0077FC10 | 22 | 1 | ieee87.obj |
+| ___mtold12 | 00782FC0 | 0078309E | 222 | 8 | mantold.obj |
+
+Both __shift and __fptostr call _strlen at 007784E0 and _memmove at 0077F540.
+__RoundMan calls __ZeroTail at 0077F0CE and __IncMan at 0077F100.
+__controlfp calls __control87 at 0077FBC8 after clearing mask bit 00080000.
+___mtold12 references the independently bound cookie at 0078F050, calls
+___shl_12 at 00782F65 four times and ___add_12 at 00782F07 twice, and finishes
+with @__security_check_cookie@4 at 007781DC. All fifteen relocation fields,
+including the actual COFF addends, agree in the complete 506-byte comparison.

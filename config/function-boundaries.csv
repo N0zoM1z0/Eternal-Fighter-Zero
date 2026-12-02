@@ -692,3 +692,8 @@ address,end,size,status,evidence
 0x007803A8,0x007803B8,16,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x00782F07,0x00782F65,94,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x007850A0,0x007852D2,562,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x00779D42,0x00779D5F,29,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
+0x0077F14D,0x0077F1BF,114,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
+0x0077F87D,0x0077F8F4,119,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
+0x0077FBFA,0x0077FC10,22,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
+0x00782FC0,0x0078309E,222,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up

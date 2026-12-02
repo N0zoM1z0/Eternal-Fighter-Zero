@@ -2736,3 +2736,14 @@ NayukiB Slot07 at 007472C0; the larger state candidates remain open. CRT
 origin review can build on the independently closed member/callee bindings.
 Do not rewrite published history, create a branch or repeat parked source-
 style controls without new evidence.
+
+### CRT floating conversion review follow-up
+
+Reviewed five further complete pinned libcmt.lib contributions: __shift at
+00779D42, __RoundMan at 0077F14D, __fptostr at 0077F87D, __controlfp at
+0077FBFA and ___mtold12 at 00782FC0. All 506 bytes and fifteen original-bound
+relocations agree; complete return boundaries and all twenty local branches
+were checked. Previously reviewed string, mantissa, floating-control and /GS
+destinations close the bindings. The Knowledge Base records every extent,
+member and nonlocal symbol. This adds standard-library origin/boundary review
+only, with no authored source or Exact credit and no native cohort replay.
