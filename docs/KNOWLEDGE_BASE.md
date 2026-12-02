@@ -9121,3 +9121,29 @@ fabs call and 176 complete IEEE-754 operands. Selected native replay is
 15,781/15,781 bytes, zero differences, with no local switch data or shared
 header changes. Certificate: docs/evidence/character-02-slot05-exact.json.
 Akane's large action, state and secondary-input owners remain open.
+
+### Mai exact CPU decision owner
+
+Character04::Slot05 at 0x0061B9A0 is selected by the original vtable operand
+0x00788B90. Its complete 15,784-byte owner comprises 4,088 instructions and
+699 independently checked local direct branch destinations, with no local
+switch data. RET at 0x0061F747 is followed by eight excluded CC bytes before
+0x0061F750. The natural C++ in src/Character04Cpu.cpp reproduces the native
+0x11C frame and EBP-0x14 receiver. All 306 COFF operands are original-bound:
+91 RandomRange calls, two CollisionSide calls, one fabs call and 212 full
+initialized IEEE-754 references. Canonical selected replay has zero byte
+differences, including after relocation to the accepted source path.
+
+The two real child int reads at +0x3144/+0x314C use a translation-unit-local
+view consistent with the already reviewed constructor/lifecycle layout;
+shared headers and existing consumers were not edited. The recovered tree
+includes Mai's auxiliary attack choices, state-specific resource gates,
+C8..D1 hit responses, auxiliary-dependent thresholds and random movement.
+Positive short-circuit command exits restore the original x87 comparison
+and local lifetime order. Use constant minus positive boolean product for
+child-dependent decision limits, and the direct RandomRange(0,2) == 0
+boolean for the facing product. In the late neutral guard threshold,
+auxiliaryFactor * 2 + 1 + (opponentState == 99) * 4 emits the native SHL/LEA
+pair; reversing the integer terms does not. Existing contradictory and
+redundant native predicates remain present. Certificate:
+docs/evidence/character-04-slot05-exact.json.

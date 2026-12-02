@@ -2364,3 +2364,15 @@ at 0x0061B9A0 (15,784 bytes), Mio Character11 at 0x0058EE20 (24,697 bytes),
 EX Nanase Character12 at 0x006D38E0 (13,660 bytes), Ayu Character01 at
 0x006EC160 (12,975 bytes), and Characters16/17. Kanna's Slot06 still has
 its separately documented 40-byte mismatch; it has no Exact credit.
+
+### Mai Slot05 complete exact recovery
+
+Character04::Slot05 at 0x0061B9A0 is now strict Exact in
+src/Character04Cpu.cpp: 15,784/15,784 bytes, 306 original-bound relocations,
+zero differences after canonical selected native replay. The complete
+4,088-instruction owner, all 699 internal branches, original vtable and
+0x11C frame are reviewed. Mai's auxiliary-state gates and hit-response
+thresholds are reconstructed. A local child view preserves the established
++0x3144/+0x314C int reads without shared-header edits. No all-unit replay.
+Certificate: docs/evidence/character-04-slot05-exact.json. The completed
+Mai workbench draft was removed; src/ is the sole current owner.
