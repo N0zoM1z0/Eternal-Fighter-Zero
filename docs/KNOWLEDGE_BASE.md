@@ -12163,3 +12163,38 @@ The format records have actual writable C0300040 flags; static storage does
 not imply runtime immutability. No authored source or Exact credit is added.
 The atof/assignment parser chain and general linked-data source acceptance
 remain open. No compiler cohort or historical proof refresh was run.
+
+### CRT complete default time carrier and grouped literal identity
+
+The full writable MT strftime.obj ___lc_time_c carrier is independently bound
+at 0078FC10..0078FCC8: 184 initialized bytes, all 43 DIR32 fields and three
+trailing DWORDs (0x409, 1, 0) compare exactly. Its defining section flags are
+C0401040, including the real COMDAT attribute. This is a complete source data
+definition, not evidence of current locale, reference counts or immutability.
+
+| Pointer slots | Complete input definitions |
+| --- | --- |
+| 0..6 | Sun through Sat abbreviations |
+| 7..13 | Sunday through Saturday names |
+| 14..25 | Jan through Dec abbreviations |
+| 26..37 | January through December names |
+| 38..39 | AM and PM |
+| 40..42 | MM/dd/yy; dddd, MMMM dd, yyyy; HH:mm:ss |
+
+All 42 distinct NUL-terminated readonly input definitions / 259 bytes compare
+fully; May has one source literal used by two fields. Sat and Dec each have
+two original readonly occurrences: their separate definitions and suffixes
+inside concatenated day/month strings. Their four possible complete table
+bindings were enumerated; only one entire relocated 184-byte carrier occurs
+in the target. It selects Sat at 0078CE0C and Dec at 0078CD98, without relying
+on any function operand. Every other field and all trailing bytes participate
+in this group comparison; ambiguity is not hidden by masking or prefix checks.
+
+The ST member defines a different complete 180-byte carrier. It is retained
+as a distinct input and is not accepted as the 184-byte MT definition by
+comparing a shared prefix. A matching initializer alone does not determine
+an executable-wide threading flavor or a unique original translation unit.
+Private reproducer `.analysis/review_crt_time_defaults.py` records every
+symbol/destination, all four group hypotheses and complete comparisons in
+`.analysis/crt-origin-review/locale/time-defaults.json`. No authored source,
+function inventory credit, Exact recipe or historical proof changed.

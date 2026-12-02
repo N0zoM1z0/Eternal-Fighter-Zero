@@ -366,6 +366,12 @@ complete callees/data before accepting an owner. In particular:
   0077F3E8, all 22 bytes/two fields each, and corrects duplicated FID names.
   Both call the reviewed full __ld12cvt. Source/Exact credit is unchanged.
   Reproducer `.analysis/review_crt_format_records.py`; float-init report.
+- The complete MT default time object is independently exact at
+  0078FC10..0078FCC8: 184 bytes, 43 fields, 42 complete readonly strings /
+  259 bytes. Full-group comparison resolves the two Sat/Dec suffix ambiguities;
+  all trailing DWORDs remain included. ST's 180-byte input is kept distinct.
+  Reproducer `.analysis/review_crt_time_defaults.py`; private locale report.
+  This adds data identity, not runtime locale or function/Exact credit.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
