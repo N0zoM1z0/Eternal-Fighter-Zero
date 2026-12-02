@@ -8665,10 +8665,10 @@ from selectors 0x4e/0x50/0x52.
 
 The dispatcher frame is now 0x22c versus native 0x244, with 102 __ftol2
 calls and 98 distinct conversion-result stack slots unchanged. Its COFF
-function symbol is 58,895 bytes (58,423 code + 472 jump-table bytes); the
+function symbol is 58,926 bytes (58,454 code + 472 jump-table bytes); the
 separate 310-byte selector table brings candidate code plus switch data to
-59,205 bytes. Native is 58,363 code + 782 switch bytes (59,145 total), leaving
-60 excess candidate code bytes. The no-alias form also removes one saved-this copy from the
+59,236 bytes. Native is 58,363 code + 782 switch bytes (59,145 total), leaving
+91 excess candidate code bytes. The no-alias form also removes one saved-this copy from the
 prologue. The largest selector 0x73 now matches 2,400 bytes and all 643 normalized
 instructions and operands. These are source/compiler experiments;
 no ASM or padding was used.

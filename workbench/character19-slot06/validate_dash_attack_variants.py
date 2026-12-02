@@ -15,6 +15,7 @@ def _read_text_without_slot06_self_alias(self, *args, **kwargs):
 Path.read_text = _read_text_without_slot06_self_alias
 
 from selector_support import assert_selector_case, selector_case_for_state
+from case_codegen_support import validate_case_shape
 
 ROOT = Path(__file__).resolve().parents[2]
 native = (ROOT / ".analysis/kanna-slot06/native.c").read_text()
@@ -132,7 +133,11 @@ for case, values in expected.items():
     native_size, state, decel, cancel_mode, meter_frame, meter_gain, sound, effect_frame, effect_type, effect_before_cancel = values
     fragment = (ROOT / f"workbench/character19-slot06/Character19Slot06Case{case:02X}.inc").read_text()
     assert f"velocityX = velocityX - {decel};" in fragment
-    assert "if (dashMomentumFlag == 0)" in fragment
+    if case in (0x4E, 0x50, 0x52):
+        assert "if ((unsigned char)dashMomentumFlag == 0)" in fragment
+        assert "(unsigned char)dashMomentumFlag == 1" in fragment
+    else:
+        assert "if (dashMomentumFlag == 0)" in fragment
     assert "velocityY = 0.0;" in fragment
     assert f"field000a == {meter_frame}" in fragment
     assert f"meter = meter + {meter_gain};" in fragment
@@ -141,7 +146,10 @@ for case, values in expected.items():
     assert "timing.frameDuration" in fragment
     assert "timing.animationFrameCount" in fragment
     if cancel_mode:
-        predicate = "attackCollisionResult > 1" if cancel_mode == 1 else "attackCollisionResult == 3"
+        if cancel_mode == 1:
+            predicate = "attackCollisionResult >= 2" if case in (0x4E, 0x52) else "attackCollisionResult > 1"
+        else:
+            predicate = "attackCollisionResult == 3"
         assert "int cancel = 0;" not in fragment
         assert "cancel = 1;" not in fragment
         assert "if (cancel)" not in fragment
@@ -204,4 +212,10 @@ assert "ResetLocalEffectSpawn(&spawn);" in dispatcher
 for state in (200, 201, 202, 203, 204, 205):
     assert_selector_case(dispatcher, state)
 assert dispatcher.count("Slot06UpdateDashAttack(") == 0
-print({"variants": 6, "native_bytes": [467, 587, 434, 587, 491, 611], "state_ids": [200,201,202,203,204,205], "verified_constants": len(constants)})
+codegen = {
+    0x4E: validate_case_shape(0x4E, 587, 158, exact_operands=True),
+    0x50: validate_case_shape(0x50, 587, 158, exact_operands=True),
+    0x52: validate_case_shape(0x52, 611, 164, exact_operands=True),
+}
+
+print({"variants": 6, "native_bytes": [467, 587, 434, 587, 491, 611], "state_ids": [200,201,202,203,204,205], "verified_constants": len(constants), "exact_codegen_cases": codegen})

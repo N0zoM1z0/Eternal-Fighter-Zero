@@ -1649,10 +1649,10 @@ accesses throughout the dispatcher and all case fragments; the temporary
 Character19 pointer alias has been removed. The current VC7.1 /Od frame is
 0x22c versus native 0x244. Incoming ECX is saved at [ebp-0x60],
 EffectSpawn is at [ebp-0x50], stateIndex at [ebp-0x54], and the switch
-selector at [ebp-0x64]. The COFF function symbol is 58,895 bytes (58,423 code
+selector at [ebp-0x64]. The COFF function symbol is 58,926 bytes (58,454 code
 + 472 jump-table bytes); the separate 310-byte selector table brings the
-candidate code plus switch data to 59,205 bytes. The native owner is 58,363
-code + 782 switch data (59,145 total), leaving a 60-byte code surplus.
+candidate code plus switch data to 59,236 bytes. The native owner is 58,363
+code + 782 switch data (59,145 total), leaving a 91-byte code surplus.
 The largest selector 0x73 now matches the native 2,400-byte interval and
 all 643 normalized instructions and operands. The six horizontal-recovery cases remain inline and match their
 native instruction sequences.
@@ -1793,7 +1793,7 @@ preserves gravity integration before the frame-0 launch override, the
 -1.0/-2.4 launch velocities, collision-result clearing at frame boundaries
 and state-9 completion. It matches the native 188-byte interval and all
 54/54 normalized instructions; the former 194-byte helper and class
-declaration were removed. All 38 targeted Slot06 validators pass.
+declaration were removed. All 39 targeted Slot06 validators pass.
 
 A native-vs-source review corrected selector 0x66 (state 251): its frame-4
 branch emits context effect 0x1f, grants 45 meter and requests character sound
@@ -1802,7 +1802,7 @@ branch emits context effect 0x1f, grants 45 meter and requests character sound
 102-call __ftol2 count. The shared fallback removed 143 bytes and two
 relocations. The subsequent boolean/local-lifetime pass removed another
 1,226 bytes from the 59,880-byte pre-pass candidate and reduced the frame to
-0x230; the current symbol is 58,895 bytes with 1,207 relocations. The 98
+0x230; the current symbol is 58,926 bytes with 1,207 relocations. The 98
 integer conversion-result slots remain distinct. Focused airborne-bounce,
 dash-attack, knockback, super-state, special-impact and selector-dispatch
 validators pass. The native 0x73 body remains the 2,400-byte largest handler;

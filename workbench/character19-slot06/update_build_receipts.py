@@ -58,6 +58,8 @@ assert collision_side_cases == set(range(0x21, 0x26))
 
 case73_codegen = validate_case_shape(0x73, 2400, 643, exact_operands=True)
 assert case73_codegen["normalized_operands_exact"] is True
+case65_codegen = validate_case_shape(0x65, 465, 127, exact_operands=True)
+assert case65_codegen["normalized_operands_exact"] is True
 
 renderer = (workbench / "render_partial_slot06.py").read_text()
 match = re.search(r"^implemented\s*=\s*(\{[^\n]+\})", renderer, re.M)
@@ -1380,6 +1382,38 @@ super_state_symbols["0x73"].update({
     "normalized_operands_exact": case73_codegen["normalized_operands_exact"],
     "candidate_status": "inlined-native-instruction-shape-exact",
 })
+(workbench / "case65-build.json").write_text(json.dumps({
+    "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+    "native_case": {
+        "selector": "0x65",
+        "entry": "0x006733D0",
+        "bytes": 465,
+        "state_id": 250,
+        "context_effect": 0x1f,
+        "local_effect": 0x194,
+        "meter_gain": 45,
+        "character_sound_slot": 1,
+    },
+    "candidate": {
+        "source": "workbench/character19-slot06/Character19Slot06.cpp",
+        "source_sha256": main_receipt["source_sha256"],
+        "object": "build/character19-slot06/Character19Slot06.obj",
+        "object_sha256": main_receipt["object_sha256"],
+        "symbol": "?Slot06@Character19@@UAEXXZ",
+        "symbol_size": len(main_body),
+        "inlined_case_source": "workbench/character19-slot06/Character19Slot06Case65.inc",
+        "inlined_case_source_sha256": hashlib.sha256(
+            (workbench / "Character19Slot06Case65.inc").read_bytes()
+        ).hexdigest(),
+        "case_bytes": case65_codegen["bytes"],
+        "instruction_count": case65_codegen["instructions"],
+        "normalized_operands_exact": case65_codegen["normalized_operands_exact"],
+        "status": "inlined-native-instruction-shape-exact",
+    },
+    "dispatcher": dispatcher_record,
+    "compiler_flags": flags,
+}, indent=2) + "\n")
+
 (workbench / "super-move-states-build.json").write_text(json.dumps({
     "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
     "native_cases": super_state_symbols,

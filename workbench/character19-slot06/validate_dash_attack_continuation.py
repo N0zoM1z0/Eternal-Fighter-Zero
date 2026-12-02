@@ -117,7 +117,7 @@ assert "EmitLocalEffect(&spawn);" in fragment
 assert "int cancel = 0;" not in fragment
 assert "cancel = 1;" not in fragment
 assert fragment.index("if ((inputY == -1)") < fragment.index("spawn.type = 0x1a6;")
-assert "(attackCollisionResult > 1)" in fragment
+assert "(attackCollisionResult >= 2)" in fragment
 print({
     "selector": "0x52",
     "native_bytes": 611,
