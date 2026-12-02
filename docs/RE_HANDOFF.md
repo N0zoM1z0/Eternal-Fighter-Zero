@@ -189,7 +189,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 | Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, last build 63,133 vs 63,132 bytes; state-304 register joins remain open. |
 | Kanna Slot06, 00667570 | `workbench/character19-slot06`; canonical unaccepted unit `character-19-slot06`; concrete-register gap around selector 0x68. |
 | Kano Slot06, 006429C0 | Complete `workbench/kano-state` owner: 69,717 bytes, 125 concrete-register byte differences in states250/251/254. Fresh typed CFG and cancel/else controls (2026-12-02) did not close the gap; see its concise README. |
-| Mai Slot06, 00607930 | `workbench/character04-state`; legacy assembly-bearing behavioral reference, not acceptable native C++ codegen. Old patched-image validators were removed. |
+| Mai Slot06, 00607930 | Fresh complete `workbench/mai-state` natural candidate: 59,993 vs 60,024 bytes, native 0x2E8 frame, 1,345 relocations. Old assembly-bearing `workbench/character04-state` is reference-only until replacement acceptance. |
 | NayukiB Slot06, 00730710 | `workbench/nayukib-state`; unit `character-17-state-slot06`; last full comparison has 157 differing bytes across states 257/258, with 1,333 original-bound relocations. |
 | Scene2 preparation, 0076CA50 | `workbench/prepare-battle`; isolated unfinished 4,029-byte candidate, including owned tables; original TU/receiver allocation remains unresolved. |
 | Video fill / conversion | `workbench/video-fill`, `workbench/video-convert-backbuffer`; natural candidates without whole-owner Exact. |
