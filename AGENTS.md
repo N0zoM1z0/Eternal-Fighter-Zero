@@ -12,7 +12,9 @@ Prioritize exact reconstruction of substantial owners and useful small functions
 do not optimize for leaf count. Check old assumptions against target bytes.
 Use the shortest useful loop: inspect, analyze/edit, compile and compare the
 involved scope, record useful findings, commit a coherent checkpoint with
-`gpt-web: `. Make several commits when progress warrants them. Never push
+`gpt-6.1-sol: `. Keep the author and committer from the user's Git
+configuration; the message prefix is not a Git identity. Make several commits
+when progress warrants them. Never push
 without an explicit instruction.
 
 Use existing scripts and composable Bash. Add only what an observed problem
