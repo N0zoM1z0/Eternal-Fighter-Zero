@@ -3057,9 +3057,14 @@ offset, extent or profile changes. The three unfinished state candidates
 were compiled before/after and retain identical payloads and relocation
 locations; their existing gaps remain open.
 
-The two Ikumi effect owners at 006B06F0 / 006B7900 still need their final
-source-specific canonical acceptance. Candidate full comparisons are Exact,
-but this checkpoint adds no authored/Exact credit. Use the shared declaration
-for final src/Character14EffectUpdate.cpp and Character14AlternateEffects.cpp;
-remove the temporary Ikumi isolated view after both owners are accepted.
-Keep the unrelated accepted Nagamori helper view. Continue directly on main.
+The alternate effect owner at 006B7900 is now strict Exact in
+src/Character14AlternateEffects.cpp: 28,854 complete bytes, 293 original-bound
+relocations, zero differences after final-source canonical selected replay.
+All 52 cases, both complete tables, 6,505 instructions, 422 local branches,
+207 actual calls and the full return/alignment boundary are reviewed.
+Certificate: docs/evidence/character-14-alternate-effects-exact.json.
+Preserve strict proximity/frame gates, early switch exits and field3150
+recovery saturation at 1260. The normal Slot07 at 006B06F0 still needs final
+acceptance in src/Character14EffectUpdate.cpp. Remove the temporary Ikumi
+isolated view after that acceptance. Keep the unrelated accepted Nagamori
+helper view. Continue directly on main with selected comparisons.

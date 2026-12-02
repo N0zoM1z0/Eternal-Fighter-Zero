@@ -10667,3 +10667,51 @@ bytes remained identical at 63,551 / 59,145 / 57,459 bytes, with the same
 compiler-generated symbol aliases advanced. Their existing codegen gaps
 remain open; none gained Exact credit. The isolated Nagamori helper header
 was not changed and remains required by its two accepted consumers.
+
+### Ikumi complete normal and alternate local effects
+
+The complete alternate effect update at 006B7900 is strict Exact in
+src/Character14AlternateEffects.cpp: 28,854/28,854 bytes, 293 independently
+original-bound relocations and zero differences after canonical selected
+replay of the final source using the accepted shared declaration. The
+original normal Slot07 calls this nonvirtual member at 006B0710 only when
+the signed alternateMode byte equals 1. The normal owner remains a separate
+pending source acceptance.
+
+The reviewed alternate boundary contains 28,542 code bytes, the complete
+53-entry address table at 006BE87E and the 100-byte selector at 006BE952,
+ending at 006BE9B6. All 6,505 instructions, 422 local branches, 53 distinct
+table destinations, 52 explicit cases and 48 default selectors are checked.
+Its final RET at 006BE87D precedes both tables; the ten following CC bytes
+are excluded before the next owner at 006BE9C0. The native frame is 0x1E4,
+with the receiver at EBP-0x5C and saved EBX/ESI. Certificate:
+docs/evidence/character-14-alternate-effects-exact.json.
+
+All 207 calls retain their original inputs/order: 63 floating conversions,
+sixteen rand calls, ten RandomRange calls, three polar-velocity updates,
+one spawn constructor, one spawn reset, 67 virtual emissions and 46 virtual
+removals. All 144 initialized floating operands and 55 local relocations
+are independently original-bound and compared, including both owned tables.
+
+Preserve the following native behavior and codegen findings:
+
+- States 420..422 exit immediately after transitioning to 430 when the
+  player state is in 50..149. The later proximity gates use ordered strict
+  comparisons, with distinct frame windows for all three states. State 421
+  lands through its own frame-55 early exit and velocity reset.
+- States 472..474 first handle the initial positive vertical velocity and
+  exit after moving to frame 1. State 472 permits recovery at frame >0;
+  states 473/474 require positive vertical velocity. Recovery requires strict
+  X offsets inside (-15,15) and Y offsets inside (-50,0). A grounded miss
+  changes to 476 with layer zero and exits before animation advances.
+- Alternate recovery adds 10 / 30 / 50 to field3150 and saturates at 1260.
+  State 476 instead adds five at frame 4 with strict X bounds and player
+  positionY ==0, then advances directly to frame 7 and exits.
+- Preserve every early switch exit in 406/411/413/422/429/435..438/497/498,
+  the four original random-expression forms, integer subtraction order and
+  the original negative floating additions. Compiler-equivalent-looking
+  reordered conditions need not reproduce the native branch form.
+
+Only this new owner was replayed after the separate shared-header checkpoint;
+no additional shared declaration or existing accepted source changed. The
+normal effect owner and unrelated large state codegen gaps remain open.
