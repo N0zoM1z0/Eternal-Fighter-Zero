@@ -206,7 +206,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 | Owner | Current location / limitation |
 | --- | --- |
-| Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, last build 63,133 vs 63,132 bytes; state-304 register joins remain open. |
+| Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, 63,133 vs 63,132 bytes. Empty compiler-cursor branch removed; first real register gap 0041FC1E. Full comparison/trace in `.analysis/shiori-owner`; fourteen late states remain open. |
 | Kanna Slot06, 00667570 | `workbench/character19-slot06`; canonical unaccepted unit `character-19-slot06`; full current comparison has 40 differing bytes around selector 0x68. Void-return assignment was neutral; global /Zp4 violates the verified shared layout. Case diagnostics now validate the canonical compiler receipt; obsolete partial-build snapshots and their generator were removed. A completed full C2 trace equals ordinary code/relocations and locates the first receiver at request 6096. See the concise current README. |
 | Kano Slot06, 006429C0 | Complete `workbench/kano-state` owner: 69,717 bytes, 125 concrete-register byte differences in states250/251/254. Fresh typed CFG and cancel/else controls (2026-12-02) did not close the gap; see its concise README. |
 | Mai Slot06, 00607930 | Complete `workbench/mai-state` natural candidate: original 60,024-byte extent and 0x2E8 frame; all 1,345 relocations and branch destinations bound; canonical unaccepted unit `character-04-slot06`. Strict comparison has 189 register-byte differences in states 255/256 and 262/263. A completed full C2 hardware trace reproduces ordinary code/relocations; direct-member and compound-increment controls are resolved in its README. Old assembly-bearing `workbench/character04-state` is reference-only until replacement acceptance. |
@@ -229,8 +229,13 @@ plain/continuation sources and traces in `.analysis/shiori-natural-iteration`.
 `trace-local.py` requires explicit source/object arguments; its inherited
 no-argument defaults are not the Shiori reproducer. The two recorded reduced
 builds have equal 205-node streams but 86/88 register requests and 84/86 cursor
-updates. This is a useful discriminator for the remaining allocation gaps;
-extra emitted instructions or inert expressions are not an acceptable fix.
+updates. The continuation source's empty positive-tick branch is an unsupported
+negative control, now removed from the full candidate. Its allocation effect
+cannot justify adding inert expressions to reconstruction source. The current
+complete Shiori trace has 7,307 requests, 7,178 cursor writes and 17,354 backend
+emission events; code and relocations equal the ordinary final-source build.
+First gap request 6012 emits at offset C54E (0041FC1E), with normal ECX cursor
+advance. The sole un-emitted request is much later, between EF11 and EF2E.
 
 For origin/boundary work, use the remaining canonical CRT definitions and
 private `.analysis/crt-origin-review` index/binding context. Independently bind

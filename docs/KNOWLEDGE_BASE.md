@@ -4132,21 +4132,23 @@ The complete Shiori candidate has no assembly or emitted opcodes. The last
 recorded full build is 63,133 bytes against the reviewed 63,132-byte owner;
 source/Exact credit remains absent. Its 16,876 instruction shapes, 1,568
 mapped branch destinations, 1,374 relocation bindings and selector were
-reviewed diagnostically. The selected late-state audit last reported 993
-differing instruction bytes, not a complete strict Exact result.
+reviewed diagnostically. The old selected late-state audit reported 993
+differing instruction bytes with the now-removed empty branch; the subsequent
+complete current-source comparison is recorded below.
 
-State 303 distinguishes the first tick of animation frame 3 from subsequent
-ticks, retaining the sound only on the first. Its explicit continuation restores
-the original register sequence beginning at 0041FC1E and improves state 304.
+State 303 retains the sound only on the first tick of animation frame 3.
+The earlier empty positive-tick continuation changed the allocation cursor
+without real work; it was not a valid reconstruction and has been removed.
 Cooldown/decrement controls in state 304 did not close its remaining join.
 
 A local C2 hardware-breakpoint trace is available; older notes saying tracing
 was blocked are superseded. The reduced plain/continuation pair records
 86/88 register requests and 84/86 cursor updates, with 205 backend nodes in
 both. Additional requests for opcodes 0xC3 and 0x1 advance allocation without
-extra emitted instructions. The retained private examples and debugger source
-are listed in the current handoff. Preserve this evidence before trying
-further byte-neutral expression rewrites.
+extra emitted instructions, demonstrating why an empty branch can misleadingly
+improve byte similarity. These retained private examples are negative controls,
+not source suggestions. The complete current-source trace below supersedes
+the reduced pair for locating the real first gap.
 
 ## Secondary explicit-X facing update: 116-byte strict Exact
 
@@ -11395,3 +11397,54 @@ and disassembly are under `.analysis/crt-origin-review/fp-status`. Locked archiv
 members remain the reproducible authority. MT/ST equality does not determine
 the original threading flavor. Only origin/boundary ledgers and generated
 progress changed; there was no authored-source edit or native cohort replay.
+
+### Shiori natural source and full allocation frontier
+
+The state-303 empty `else if (field000c > 0)` block was removed from the
+complete unaccepted Shiori Slot06 candidate. It did no game work and served
+only to change register allocation. The retained source uses the real
+`frame == 3 && tick == 0` condition and sound-byte assignment. Nested and
+combined forms of that real condition emit identical owner code/relocations.
+The reduced empty-branch C2 examples remain private negative controls only.
+
+A final-source serial pinned build and complete target-bound diagnostic cover
+all 63,133 candidate bytes versus the original 63,132: 62,274 versus 62,273
+code bytes, both full tables, all 16,876 decoded instructions, 1,568 direct
+branches, 1,374 relocations, 135 pointer destinations and 319 selector bytes.
+The native 0x384 frame, EBP-0x54 receiver and all stack accesses agree. All
+original call/literal destinations and mapped local branches/tables agree;
+concrete registers remain different in fourteen late states. The diagnostic
+counts 1,050 nonbranch/nonlinked differing instruction bytes, separately from
+layout-dependent branch/absolute-pointer differences. It never masks them or
+converts aligned agreement into Exact. The strict owner fails its size check.
+
+Three SUB encodings explain the net extra byte: states 307/308 use candidate
+EDX instead of original EAX for subtracting 2000/3000 at 004205CC/004207EA,
+adding one byte each; state 315 uses candidate EAX instead of original EDX
+for subtracting 1000 at 00421BF5, saving one. Matching total length alone
+would not close the remaining registers or internal destinations.
+
+The complete natural-source C2 hardware trace terminates successfully with
+7,307 requests, 7,178 cursor writes and 17,354 backend emission events. Its
+compiled code and relocations equal the ordinary final-source build. Request
+6012 (zero-based) emits the first concrete gap at C54E / 0041FC1E: candidate
+ECX versus original EAX. The previous request emits the real sound-store
+receiver at C544; cursor advance is ordinary and no un-emitted request lies
+between. The sole un-emitted request, 7167, occurs much later between emitted
+offsets EF11 and EF2E. This rules out that late event as the immediate cause
+of the state-303 gap; it does not recover the original C++ expression.
+
+One meaningful short-circuit sound assignment moved the first receiver to EDX
+and changed a later CMP to its accumulator-specific form. Both nested and
+fully chained variants emitted the same complete 63,132-byte owner, but a
+strict full comparison still found 7,486 differing bytes, including downstream
+layout effects. A conditional-expression sound assignment emitted three more
+instructions and 63,155 bytes. Neither control was retained. The final simple
+condition was rebuilt and compared completely after restoring it. No shared
+header or accepted consumer changed and no unrelated cohort was replayed.
+
+Private reproducer/comparison/trace context: `.analysis/shiori-owner`, using
+the existing retained C2 debugger. Read-only TH075 virtual-method probes and
+TH105 action-state sources supplied structural context but no evidence for
+an extra EFZ condition; they cannot justify an allocation-only empty branch.
+No source/Exact ledger credit was added.
