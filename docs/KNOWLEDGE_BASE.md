@@ -12378,3 +12378,46 @@ code, relocation and CFG results in
 library origin/boundary review, without authored source/Exact credit, runtime
 TLS claims or general linked-data acceptance. No source, compiler profile,
 match recipe or historical certificate changed; no native cohort was run.
+
+
+### CRT complete time-string release owner
+
+___free_lc_time at 007813C8..00781558 is a complete 400-byte owner with
+95 native instructions, one null-input branch, one return and 43 _free call
+fields. All bytes/fields compare exactly against both pinned MT/ST inittime.obj
+inputs. The deallocator identity is independently established by the complete
+named scalar-delete forwarder and accepted game callers; its heap/EH
+implementation remains open. No owned table or EH contribution is omitted.
+
+The routine releases all 43 pointer fields of the supplied time record. Its
+actual order is offsets 4..24 then 0, 32..52 then 28, and 56..168, in four-byte
+steps. Three stack cleanups consume 64, 64 and 44 argument bytes. It does not
+free the containing record, check reference counts, skip C-default aliases or
+clear pointers. Container/default ownership belongs to its callers; adding
+those actions to this routine would be incorrect. The independently reviewed
+default time carrier contains 43 fields but 42 unique string definitions;
+that default must not be assumed to be valid input for this unguarded release.
+
+Private reproducer `.analysis/review_crt_time_release.py` and complete original
+disassembly retain the 400-byte MT/ST comparisons and exact call order in
+`.analysis/crt-origin-review/locale/time-release-origin.json`. This closes
+library origin/boundary review only, without authored source/Exact credit,
+runtime locale acceptance or an unrelated compiler replay.
+
+### CRT default matherr input rejection
+
+Closing __set_errno does not close __umatherr or the fabs exception chain.
+Both pinned MT/ST matherr.obj definitions contain the same three-byte
+__matherr code as the candidate at 0077FC95, but their complete four-byte
+initialized __matherr_flag is 9876 (0x2694). The candidate cell used by the
+unreviewed fpexcept operands at 0078FA78 instead contains zero in the canonical
+file. The defining data therefore disagrees; the matching tiny callback body
+cannot establish complete input identity or justify binding this flag.
+
+Fpexcept.obj declares that flag as an external COMMON of size four; this is
+not evidence of the actual selected linked definition. Original link selection,
+callback origin and flag identity remain unresolved. TH075's default callback
+and pointer closure are useful research context, not EFZ proof. Full member
+hashes, source defining values and the negative native comparison are retained
+in `.analysis/crt-origin-review/fp-status/matherr-default-negative.json`.
+No origin/boundary/Exact row is added for this rejected hypothesis.

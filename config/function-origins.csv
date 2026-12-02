@@ -876,7 +876,7 @@ address,origin,status,evidence
 0x00780F49,unknown,unreviewed,
 0x0078100E,unknown,unreviewed,
 0x00781061,unknown,unreviewed,
-0x007813C8,unknown,unreviewed,
+0x007813C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-time-string-release-owner
 0x007815EA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
 0x00781649,unknown,unreviewed,
 0x00781849,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity

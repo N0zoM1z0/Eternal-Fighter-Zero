@@ -876,7 +876,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00780F49,197,0x0078100D,197,__Strftime_mt,false,0x00780F49:0x0078100D,unreviewed
 0x0078100E,50,0x0078103F,50,__Strftime,false,0x0078100E:0x0078103F,unreviewed
 0x00781061,871,0x007813C7,871,__get_lc_time,false,0x00781061:0x007813C7,unreviewed
-0x007813C8,400,0x00781557,400,___free_lc_time,false,0x007813C8:0x00781557,unreviewed
+0x007813C8,400,0x00781557,400,___free_lc_time,false,0x007813C8:0x00781557,reviewed
 0x007815EA,95,0x00781648,95,___free_lconv_num,false,0x007815EA:0x00781648,reviewed
 0x00781649,461,0x00781815,461,___init_numeric,false,0x00781649:0x00781815,unreviewed
 0x00781849,217,0x00781921,217,___free_lconv_mon,false,0x00781849:0x00781921,reviewed

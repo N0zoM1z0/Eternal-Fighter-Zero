@@ -406,6 +406,15 @@ implementation, as with accepted runtime callers. In particular:
   duplicate OS code 6 keeps first-match source order. Getptd call identity is
   independent of these callers; its implementation stays open. No authored
   Exact credit. Reproducer `.analysis/review_crt_error_mapping.py`; TLS report.
+- Complete ___free_lc_time 007813C8 / 400 bytes closes MT/ST origin review:
+  all 43 free fields exact. It frees 43 string pointers in native order,
+  not the container, and has no C-default sharing or reference-count guard.
+  Reproducer `.analysis/review_crt_time_release.py`; private locale report.
+- Reject full default matherr.obj identity: MT/ST define __matherr_flag=9876,
+  while the candidate cell 0078FA78 is zero. Matching three-byte __matherr
+  code at 0077FC95 does not repair that disagreement. Fpexcept's COMMON
+  declaration does not prove linked selection; umatherr/qnan/fabs remain open.
+  Private fp-status/matherr-default-negative.json retains the full inputs.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.
