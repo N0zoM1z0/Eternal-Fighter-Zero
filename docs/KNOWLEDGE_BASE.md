@@ -11136,3 +11136,35 @@ All 56 random calls and 164 original floating conversions are preserved.
 Twenty-five direct epilogue exits need actual returns; in states252 and306,
 the return belongs after the whole frame4 event and both opponent-Y tests,
 not inside just the last test. Full strict comparison catches these targets.
+
+### Nanase exact complete normal-state update
+
+`src/Character00State.cpp` restores `Character00::Slot06`, selected by original
+vtable operand 0078834C. Its complete interval [0046D970,0047C130) contains
+58,518 code bytes through RET 0047BE05, 125 address entries at 0047BE06
+(500 bytes) and 310 selectors at 0047BFFA. All 124 explicit states and default
+0046DA39 are restored. Original frame 0x37C, saved ESI, 16,024 instructions
+and 1,491 direct branches were reviewed. No alignment bytes separate this
+owner's selectors from the independent alternate-state owner at 0047C130.
+
+Final-source selected pinned VC7.1 replay of `character-00-slot06` compares
+all 59,328 bytes with zero differences. Its 1,413 independently original-bound
+relocations comprise 411 direct calls, 875 initialized floating constants and
+127 owned labels. See `docs/evidence/character-00-slot06-exact.json`.
+The entry's signed byte field3458 == 1 test selects the accepted nonvirtual
+UpdateAlternateState call at 0046D98F with unchanged ECX and a direct exit.
+Nine bank calls use the accepted Character00Layout::SetAlternateMode(char)
+callee at 0048E140. Retain the unchanged isolated state declaration header;
+no existing header consumer changed or required replay. The completed draft
+was removed. Both Nanase state owners are now accepted; whole-product/runtime
+closure remains separate.
+
+State252 must use the original nested frame/tick event, sound assignment and
+opponent-Y range tests. Embedding the sound assignment and two range predicates
+in one comma expression makes VC7.1 materialize a boolean: five additional
+instructions / 27 bytes and a four-byte stack temporary. Nested conditions
+recover the original branch structure, 0x37C frame and complete codegen.
+Twenty-four actual epilogue exits require explicit natural returns; seven
+incorrect local joins had shrunk to short JMPs. All 36 random calls, 164
+floating conversions and native operand evaluation order are retained. Full
+comparison includes both tables and every original branch/relocation operand.

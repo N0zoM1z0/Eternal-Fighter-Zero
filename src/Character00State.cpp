@@ -1,11 +1,10 @@
-// NanaseNormal complete state-update candidate at 0x0046D970 (not Exact).
-#include "../nanase-state-view/CharacterViews.h"
+// Original Nanase complete normal-state update at 0x0046D970.
+#include "../workbench/nanase-state-view/CharacterViews.h"
 struct Character00EffectSlotView {
     unsigned char unknown_0000[8];
     PatternSequence *patterns;
     unsigned char unknown_000c[0x8c];
-}
-;
+};
 struct Character00Layout {
     unsigned char unknown_0000[0x10];
     PatternSequence *patterns;
@@ -25,8 +24,7 @@ struct Character00Layout {
     SecondarySequence *alternateSequences;
     unsigned char unknown_346c[4];
     void SetAlternateMode(char mode);
-}
-;
+};
 #define C00 (reinterpret_cast<Character00Layout *>(this))
 void Character00::Slot06() {
     if (C00->alternateMode == 1) {
@@ -38,14 +36,14 @@ void Character00::Slot06() {
     struct FrameTiming {
         __declspec(align(4)) unsigned short animationFrameCount;
         __declspec(align(4)) unsigned short frameDuration;
-    }
-    timing;
+    } timing;
     timing.frameDuration = patterns[field0008].frames[field000a].duration;
     timing.animationFrameCount = patterns[field0008].count;
     ResetLocalEffectSpawn(&effect);
     switch (field0008) {
 
-    default: dashMomentumFlag = 0;
+    default:
+        dashMomentumFlag = 0;
         velocityX = 0.0;
         velocityY = 0.0;
         ++field000c;
