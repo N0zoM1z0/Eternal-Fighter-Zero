@@ -10733,3 +10733,35 @@ mode/resource gates and the original distinct special-cancel hit predicates.
 An observed local field view suffices; shared headers and accepted consumers
 are unchanged. The completed draft was removed. Mai state and effects remain
 unaccepted independently of this action owner.
+
+### Ayu complete exact local effects
+
+Character01::Slot07 at 006EF410 is strict Exact in src/Character01Effects.cpp:
+15,118 complete bytes, 194 original-bound relocations and zero differences
+after final-source selected native replay. Its 14,906-byte code body has
+3,376 instructions and 223 direct local branches, with a 0x168 frame,
+receiver at EBP-5C and saved EBX/ESI. Original vtable operand 00788E68 selects
+this owner. RET at 006F2E49 precedes the complete 28-entry address table at
+006F2E4A and 100 selectors at 006F2EBA. The 27 explicit cases cover types
+400..421 and 495..499; 73 selectors reach the default loop continuation.
+Every destination is a distinct original instruction start. The owner ends
+at 006F2F1E, before two CC bytes and the next state owner at 006F2F20.
+Certificate: docs/evidence/character-01-slot07-exact.json.
+
+Retain all 24 CRT rand calls, six unsigned-word RandomRange results, twenty
+floating conversions, eleven virtual emissions and 29 virtual removals.
+All 112 initialized floating operands and thirty owned label relocations are
+included. The combined randomized particle expressions preserve their observed
+call order, conversion temporaries and intermediate accumulation slots. The
+three velocity clamps are the
+original ordered <= 0.3 comparisons, not materialized boolean inequalities.
+
+Types 405/419/420 repeat directly into the ring continuation after updating
+their repeat counter. Types 414/416/417/496/497/498 retain their original
+early removal or release-emission exits. Type 408 compares Y > -480.0 before
+clearing its collision result. The integer negative X offsets in type 496
+use subtraction after conversion; multiplying facing by a negative value
+generates different instructions. The last eight private byte differences
+were four removal-exit destinations, resolved with the actual switch exits.
+An isolated observed field view leaves shared headers unchanged; only this
+new unit was replayed. The completed draft was removed. Ayu state remains open.

@@ -43,6 +43,11 @@ recorded hashes; never edit those hashes to manufacture freshness.
 
 ## Latest completed reconstruction
 
+Ayu Slot07 is accepted in `src/Character01Effects.cpp`: 15,118 complete bytes
+including both owned tables, 194 original-bound relocations, zero differences.
+The 64-slot ring, all 27 explicit effect cases and randomized particle call
+order are restored. Shared headers are unchanged; Ayu state remains open.
+
 Mai Slot04 is accepted in `src/Character04Action.cpp`: 13,788 complete bytes,
 106 original-bound relocations, zero differences after final-source selected
 native replay. Shared headers are unchanged. Mai state and effects remain open.
@@ -108,7 +113,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 Other substantial owners have reviewed boundaries but no accepted source,
 including Sayuri state, Nanase normal/alternate state and effects, Minagi state,
-Mai effects, Kaori state, EX Nanase state, Ayu state/effects, Akane state
+Mai effects, Kaori state, EX Nanase state, Ayu state, Akane state
 and Akiko state. Derive the complete current list by joining authored origins
 and inventory against `config/matches.csv`; do not infer completion from a
 sibling owner or a complete workbench draft. Seven surface-transfer renderers
