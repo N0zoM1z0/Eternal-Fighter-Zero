@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "full original-bound selected VC7.1 COFF source for three actual scene/character dependent owners",
-  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -24,7 +24,7 @@
           "target": 7705591,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62724",
+          "symbol": "$L62725",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 3399,
           "addend": 0
@@ -673,7 +673,7 @@
           "target": 7702265,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62537",
+          "symbol": "$L62538",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 73,
           "addend": 0
@@ -683,7 +683,7 @@
           "target": 7702377,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62541",
+          "symbol": "$L62542",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 185,
           "addend": 0
@@ -693,7 +693,7 @@
           "target": 7702489,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62545",
+          "symbol": "$L62546",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 297,
           "addend": 0
@@ -703,7 +703,7 @@
           "target": 7702601,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62549",
+          "symbol": "$L62550",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 409,
           "addend": 0
@@ -713,7 +713,7 @@
           "target": 7702713,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62553",
+          "symbol": "$L62554",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 521,
           "addend": 0
@@ -723,7 +723,7 @@
           "target": 7702825,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62557",
+          "symbol": "$L62558",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 633,
           "addend": 0
@@ -733,7 +733,7 @@
           "target": 7702937,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62561",
+          "symbol": "$L62562",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 745,
           "addend": 0
@@ -743,7 +743,7 @@
           "target": 7703049,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62565",
+          "symbol": "$L62566",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 857,
           "addend": 0
@@ -753,7 +753,7 @@
           "target": 7703161,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62569",
+          "symbol": "$L62570",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 969,
           "addend": 0
@@ -763,7 +763,7 @@
           "target": 7703273,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62573",
+          "symbol": "$L62574",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1081,
           "addend": 0
@@ -773,7 +773,7 @@
           "target": 7703385,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62577",
+          "symbol": "$L62578",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1193,
           "addend": 0
@@ -783,7 +783,7 @@
           "target": 7703497,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62581",
+          "symbol": "$L62582",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1305,
           "addend": 0
@@ -793,7 +793,7 @@
           "target": 7703609,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62585",
+          "symbol": "$L62586",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1417,
           "addend": 0
@@ -803,7 +803,7 @@
           "target": 7703721,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62589",
+          "symbol": "$L62590",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1529,
           "addend": 0
@@ -813,7 +813,7 @@
           "target": 7703833,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62593",
+          "symbol": "$L62594",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1641,
           "addend": 0
@@ -823,7 +823,7 @@
           "target": 7703945,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62597",
+          "symbol": "$L62598",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1753,
           "addend": 0
@@ -833,7 +833,7 @@
           "target": 7704057,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62601",
+          "symbol": "$L62602",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1865,
           "addend": 0
@@ -843,7 +843,7 @@
           "target": 7704169,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62605",
+          "symbol": "$L62606",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1977,
           "addend": 0
@@ -853,7 +853,7 @@
           "target": 7704281,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62609",
+          "symbol": "$L62610",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2089,
           "addend": 0
@@ -863,7 +863,7 @@
           "target": 7704393,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62613",
+          "symbol": "$L62614",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2201,
           "addend": 0
@@ -873,7 +873,7 @@
           "target": 7704505,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62617",
+          "symbol": "$L62618",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2313,
           "addend": 0
@@ -883,7 +883,7 @@
           "target": 7704617,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62621",
+          "symbol": "$L62622",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2425,
           "addend": 0
@@ -893,7 +893,7 @@
           "target": 7704738,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62625",
+          "symbol": "$L62626",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2546,
           "addend": 0
@@ -903,7 +903,7 @@
           "target": 7704856,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62629",
+          "symbol": "$L62630",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2664,
           "addend": 0
@@ -925,18 +925,18 @@
       "symbol": "?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z",
       "target_address": "0x007586B0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
-      "object_sha256": "b015bd4a47129fcb19518dd97d62602b27760b48b95b58533741dee65d0d77a3",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "d788ef1c36acd8a84858cdd94365065dda0df3b9058f664149cb40f2df937d6c",
       "source_sha256": "c2949d47b638c3dd460c0c55dd7fc1c60d4ccf8d779909ec035bda04cfd63911",
       "dependencies": {
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3",
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de",
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "e44d5e41b3a4ae3e7104117ec15535fcaecf64401b0d32ae74216ef46a79a508",
+      "unit_sha256": "a2780aaa1864be2bd56645a9498b760d600a4b7f54cbb6396690a0cd8baf6f74",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -952,7 +952,7 @@
           "target": 7791639,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62779",
+          "symbol": "$L62780",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DA43; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2551,
           "addend": 0
@@ -1412,7 +1412,7 @@
           "target": 7789127,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62578",
+          "symbol": "$L62579",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E417; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 39,
           "addend": 0
@@ -1422,7 +1422,7 @@
           "target": 7789218,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62582",
+          "symbol": "$L62583",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 130,
           "addend": 0
@@ -1432,7 +1432,7 @@
           "target": 7789309,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62586",
+          "symbol": "$L62587",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 221,
           "addend": 0
@@ -1442,7 +1442,7 @@
           "target": 7789400,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62590",
+          "symbol": "$L62591",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E423; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 312,
           "addend": 0
@@ -1452,7 +1452,7 @@
           "target": 7789491,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62594",
+          "symbol": "$L62595",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E427; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 403,
           "addend": 0
@@ -1462,7 +1462,7 @@
           "target": 7789582,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62598",
+          "symbol": "$L62599",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 494,
           "addend": 0
@@ -1472,7 +1472,7 @@
           "target": 7789682,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62602",
+          "symbol": "$L62603",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 594,
           "addend": 0
@@ -1482,7 +1482,7 @@
           "target": 7789782,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62606",
+          "symbol": "$L62607",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E433; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 694,
           "addend": 0
@@ -1492,7 +1492,7 @@
           "target": 7789882,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62610",
+          "symbol": "$L62611",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E437; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 794,
           "addend": 0
@@ -1502,7 +1502,7 @@
           "target": 7789982,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62614",
+          "symbol": "$L62615",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 894,
           "addend": 0
@@ -1512,7 +1512,7 @@
           "target": 7790082,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62618",
+          "symbol": "$L62619",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 994,
           "addend": 0
@@ -1522,7 +1522,7 @@
           "target": 7790182,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62622",
+          "symbol": "$L62623",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E443; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1094,
           "addend": 0
@@ -1532,7 +1532,7 @@
           "target": 7790282,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62626",
+          "symbol": "$L62627",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E447; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1194,
           "addend": 0
@@ -1542,7 +1542,7 @@
           "target": 7790382,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62630",
+          "symbol": "$L62631",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1294,
           "addend": 0
@@ -1552,7 +1552,7 @@
           "target": 7790482,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62634",
+          "symbol": "$L62635",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1394,
           "addend": 0
@@ -1562,7 +1562,7 @@
           "target": 7790582,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62638",
+          "symbol": "$L62639",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E453; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1494,
           "addend": 0
@@ -1572,7 +1572,7 @@
           "target": 7790682,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62642",
+          "symbol": "$L62643",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E457; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1594,
           "addend": 0
@@ -1582,7 +1582,7 @@
           "target": 7790782,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62646",
+          "symbol": "$L62647",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1694,
           "addend": 0
@@ -1592,7 +1592,7 @@
           "target": 7790882,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62650",
+          "symbol": "$L62651",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1794,
           "addend": 0
@@ -1602,7 +1602,7 @@
           "target": 7790982,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62654",
+          "symbol": "$L62655",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E463; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1894,
           "addend": 0
@@ -1612,7 +1612,7 @@
           "target": 7791082,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62658",
+          "symbol": "$L62659",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E467; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1994,
           "addend": 0
@@ -1622,7 +1622,7 @@
           "target": 7791182,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62662",
+          "symbol": "$L62663",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2094,
           "addend": 0
@@ -1632,7 +1632,7 @@
           "target": 7791282,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62666",
+          "symbol": "$L62667",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2194,
           "addend": 0
@@ -1642,7 +1642,7 @@
           "target": 7791382,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62670",
+          "symbol": "$L62671",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E473; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2294,
           "addend": 0
@@ -1652,7 +1652,7 @@
           "target": 7791479,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62674",
+          "symbol": "$L62675",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E477; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2391,
           "addend": 0
@@ -1674,19 +1674,19 @@
       "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
       "target_address": "0x0076DA20",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
-      "object_sha256": "a065ad14a183ae709cf033d78120416110cb0ea2aef9d57579b6c759e783707e",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "0512dbd3371c49d00c80b07240c1203376e9ba1a51d643cc1799be04c9d707f7",
       "source_sha256": "90ce36a5e87f9ab73e4aedeff38bb5368577949844b4505381119f03ef97a4eb",
       "dependencies": {
         "src/Character24.h": "3367078b7e7dc3fe1426a794cbe045db91a7e9bbdfc97f6b182c369f7dd30866",
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3",
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de",
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "9826addafa934e94d3d2b15020c71cb11dc98507a2f76819fb54c15f34b1c909",
+      "unit_sha256": "7da71694495e0eae2de50c8c62bdf199e46b5ba4b8696f6a7fad21d0b764a3c6",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -1720,7 +1720,7 @@
           "target": 6253654,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64291",
+          "symbol": "$L64292",
           "evidence": "EFZ.exe original table/code operand 0x005E8692: internal DIR32 branch 0x005F6C56 matches compiled function-local offset 0xE666",
           "local_target_offset": 58982,
           "addend": 0
@@ -1730,7 +1730,7 @@
           "target": 6253154,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64451",
+          "symbol": "$L64452",
           "evidence": "EFZ.exe original table/code operand 0x005E8699: internal DIR32 branch 0x005F6A62 matches compiled function-local offset 0xE472",
           "local_target_offset": 58482,
           "addend": 0
@@ -13053,7 +13053,7 @@
           "target": 6194968,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62494",
+          "symbol": "$L62495",
           "evidence": "EFZ.exe original table/code operand 0x005F6A62: internal DIR32 branch 0x005E8718 matches compiled function-local offset 0x128",
           "local_target_offset": 296,
           "addend": 0
@@ -13063,7 +13063,7 @@
           "target": 6195091,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62497",
+          "symbol": "$L62498",
           "evidence": "EFZ.exe original table/code operand 0x005F6A66: internal DIR32 branch 0x005E8793 matches compiled function-local offset 0x1A3",
           "local_target_offset": 419,
           "addend": 0
@@ -13073,7 +13073,7 @@
           "target": 6195214,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62500",
+          "symbol": "$L62501",
           "evidence": "EFZ.exe original table/code operand 0x005F6A6A: internal DIR32 branch 0x005E880E matches compiled function-local offset 0x21E",
           "local_target_offset": 542,
           "addend": 0
@@ -13083,7 +13083,7 @@
           "target": 6195345,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62503",
+          "symbol": "$L62504",
           "evidence": "EFZ.exe original table/code operand 0x005F6A6E: internal DIR32 branch 0x005E8891 matches compiled function-local offset 0x2A1",
           "local_target_offset": 673,
           "addend": 0
@@ -13093,7 +13093,7 @@
           "target": 6195700,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62514",
+          "symbol": "$L62515",
           "evidence": "EFZ.exe original table/code operand 0x005F6A72: internal DIR32 branch 0x005E89F4 matches compiled function-local offset 0x404",
           "local_target_offset": 1028,
           "addend": 0
@@ -13103,7 +13103,7 @@
           "target": 6196065,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62526",
+          "symbol": "$L62527",
           "evidence": "EFZ.exe original table/code operand 0x005F6A76: internal DIR32 branch 0x005E8B61 matches compiled function-local offset 0x571",
           "local_target_offset": 1393,
           "addend": 0
@@ -13113,7 +13113,7 @@
           "target": 6196393,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62536",
+          "symbol": "$L62537",
           "evidence": "EFZ.exe original table/code operand 0x005F6A7A: internal DIR32 branch 0x005E8CA9 matches compiled function-local offset 0x6B9",
           "local_target_offset": 1721,
           "addend": 0
@@ -13123,7 +13123,7 @@
           "target": 6196534,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62539",
+          "symbol": "$L62540",
           "evidence": "EFZ.exe original table/code operand 0x005F6A7E: internal DIR32 branch 0x005E8D36 matches compiled function-local offset 0x746",
           "local_target_offset": 1862,
           "addend": 0
@@ -13133,7 +13133,7 @@
           "target": 6196675,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62542",
+          "symbol": "$L62543",
           "evidence": "EFZ.exe original table/code operand 0x005F6A82: internal DIR32 branch 0x005E8DC3 matches compiled function-local offset 0x7D3",
           "local_target_offset": 2003,
           "addend": 0
@@ -13143,7 +13143,7 @@
           "target": 6196858,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62546",
+          "symbol": "$L62547",
           "evidence": "EFZ.exe original table/code operand 0x005F6A86: internal DIR32 branch 0x005E8E7A matches compiled function-local offset 0x88A",
           "local_target_offset": 2186,
           "addend": 0
@@ -13153,7 +13153,7 @@
           "target": 6197023,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62550",
+          "symbol": "$L62551",
           "evidence": "EFZ.exe original table/code operand 0x005F6A8A: internal DIR32 branch 0x005E8F1F matches compiled function-local offset 0x92F",
           "local_target_offset": 2351,
           "addend": 0
@@ -13163,7 +13163,7 @@
           "target": 6197294,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62555",
+          "symbol": "$L62556",
           "evidence": "EFZ.exe original table/code operand 0x005F6A8E: internal DIR32 branch 0x005E902E matches compiled function-local offset 0xA3E",
           "local_target_offset": 2622,
           "addend": 0
@@ -13173,7 +13173,7 @@
           "target": 6197563,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62561",
+          "symbol": "$L62562",
           "evidence": "EFZ.exe original table/code operand 0x005F6A92: internal DIR32 branch 0x005E913B matches compiled function-local offset 0xB4B",
           "local_target_offset": 2891,
           "addend": 0
@@ -13183,7 +13183,7 @@
           "target": 6197832,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62567",
+          "symbol": "$L62568",
           "evidence": "EFZ.exe original table/code operand 0x005F6A96: internal DIR32 branch 0x005E9248 matches compiled function-local offset 0xC58",
           "local_target_offset": 3160,
           "addend": 0
@@ -13193,7 +13193,7 @@
           "target": 6198136,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62574",
+          "symbol": "$L62575",
           "evidence": "EFZ.exe original table/code operand 0x005F6A9A: internal DIR32 branch 0x005E9378 matches compiled function-local offset 0xD88",
           "local_target_offset": 3464,
           "addend": 0
@@ -13203,7 +13203,7 @@
           "target": 6198633,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62587",
+          "symbol": "$L62588",
           "evidence": "EFZ.exe original table/code operand 0x005F6A9E: internal DIR32 branch 0x005E9569 matches compiled function-local offset 0xF79",
           "local_target_offset": 3961,
           "addend": 0
@@ -13213,7 +13213,7 @@
           "target": 6199130,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62600",
+          "symbol": "$L62601",
           "evidence": "EFZ.exe original table/code operand 0x005F6AA2: internal DIR32 branch 0x005E975A matches compiled function-local offset 0x116A",
           "local_target_offset": 4458,
           "addend": 0
@@ -13223,7 +13223,7 @@
           "target": 6199627,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62613",
+          "symbol": "$L62614",
           "evidence": "EFZ.exe original table/code operand 0x005F6AA6: internal DIR32 branch 0x005E994B matches compiled function-local offset 0x135B",
           "local_target_offset": 4955,
           "addend": 0
@@ -13233,7 +13233,7 @@
           "target": 6200124,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62626",
+          "symbol": "$L62627",
           "evidence": "EFZ.exe original table/code operand 0x005F6AAA: internal DIR32 branch 0x005E9B3C matches compiled function-local offset 0x154C",
           "local_target_offset": 5452,
           "addend": 0
@@ -13243,7 +13243,7 @@
           "target": 6200621,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62639",
+          "symbol": "$L62640",
           "evidence": "EFZ.exe original table/code operand 0x005F6AAE: internal DIR32 branch 0x005E9D2D matches compiled function-local offset 0x173D",
           "local_target_offset": 5949,
           "addend": 0
@@ -13253,7 +13253,7 @@
           "target": 6201118,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62652",
+          "symbol": "$L62653",
           "evidence": "EFZ.exe original table/code operand 0x005F6AB2: internal DIR32 branch 0x005E9F1E matches compiled function-local offset 0x192E",
           "local_target_offset": 6446,
           "addend": 0
@@ -13263,7 +13263,7 @@
           "target": 6201591,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62664",
+          "symbol": "$L62665",
           "evidence": "EFZ.exe original table/code operand 0x005F6AB6: internal DIR32 branch 0x005EA0F7 matches compiled function-local offset 0x1B07",
           "local_target_offset": 6919,
           "addend": 0
@@ -13273,7 +13273,7 @@
           "target": 6202064,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62676",
+          "symbol": "$L62677",
           "evidence": "EFZ.exe original table/code operand 0x005F6ABA: internal DIR32 branch 0x005EA2D0 matches compiled function-local offset 0x1CE0",
           "local_target_offset": 7392,
           "addend": 0
@@ -13283,7 +13283,7 @@
           "target": 6202537,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62688",
+          "symbol": "$L62689",
           "evidence": "EFZ.exe original table/code operand 0x005F6ABE: internal DIR32 branch 0x005EA4A9 matches compiled function-local offset 0x1EB9",
           "local_target_offset": 7865,
           "addend": 0
@@ -13293,7 +13293,7 @@
           "target": 6203048,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62703",
+          "symbol": "$L62704",
           "evidence": "EFZ.exe original table/code operand 0x005F6AC2: internal DIR32 branch 0x005EA6A8 matches compiled function-local offset 0x20B8",
           "local_target_offset": 8376,
           "addend": 0
@@ -13303,7 +13303,7 @@
           "target": 6203559,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62718",
+          "symbol": "$L62719",
           "evidence": "EFZ.exe original table/code operand 0x005F6AC6: internal DIR32 branch 0x005EA8A7 matches compiled function-local offset 0x22B7",
           "local_target_offset": 8887,
           "addend": 0
@@ -13313,7 +13313,7 @@
           "target": 6204070,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62733",
+          "symbol": "$L62734",
           "evidence": "EFZ.exe original table/code operand 0x005F6ACA: internal DIR32 branch 0x005EAAA6 matches compiled function-local offset 0x24B6",
           "local_target_offset": 9398,
           "addend": 0
@@ -13323,7 +13323,7 @@
           "target": 6204509,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62745",
+          "symbol": "$L62746",
           "evidence": "EFZ.exe original table/code operand 0x005F6ACE: internal DIR32 branch 0x005EAC5D matches compiled function-local offset 0x266D",
           "local_target_offset": 9837,
           "addend": 0
@@ -13333,7 +13333,7 @@
           "target": 6204936,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62757",
+          "symbol": "$L62758",
           "evidence": "EFZ.exe original table/code operand 0x005F6AD2: internal DIR32 branch 0x005EAE08 matches compiled function-local offset 0x2818",
           "local_target_offset": 10264,
           "addend": 0
@@ -13343,7 +13343,7 @@
           "target": 6205497,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62773",
+          "symbol": "$L62774",
           "evidence": "EFZ.exe original table/code operand 0x005F6AD6: internal DIR32 branch 0x005EB039 matches compiled function-local offset 0x2A49",
           "local_target_offset": 10825,
           "addend": 0
@@ -13353,7 +13353,7 @@
           "target": 6206058,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62789",
+          "symbol": "$L62790",
           "evidence": "EFZ.exe original table/code operand 0x005F6ADA: internal DIR32 branch 0x005EB26A matches compiled function-local offset 0x2C7A",
           "local_target_offset": 11386,
           "addend": 0
@@ -13363,7 +13363,7 @@
           "target": 6206547,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62802",
+          "symbol": "$L62803",
           "evidence": "EFZ.exe original table/code operand 0x005F6ADE: internal DIR32 branch 0x005EB453 matches compiled function-local offset 0x2E63",
           "local_target_offset": 11875,
           "addend": 0
@@ -13373,7 +13373,7 @@
           "target": 6207024,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62815",
+          "symbol": "$L62816",
           "evidence": "EFZ.exe original table/code operand 0x005F6AE2: internal DIR32 branch 0x005EB630 matches compiled function-local offset 0x3040",
           "local_target_offset": 12352,
           "addend": 0
@@ -13383,7 +13383,7 @@
           "target": 6207340,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62825",
+          "symbol": "$L62826",
           "evidence": "EFZ.exe original table/code operand 0x005F6AE6: internal DIR32 branch 0x005EB76C matches compiled function-local offset 0x317C",
           "local_target_offset": 12668,
           "addend": 0
@@ -13393,7 +13393,7 @@
           "target": 6207617,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62834",
+          "symbol": "$L62835",
           "evidence": "EFZ.exe original table/code operand 0x005F6AEA: internal DIR32 branch 0x005EB881 matches compiled function-local offset 0x3291",
           "local_target_offset": 12945,
           "addend": 0
@@ -13403,7 +13403,7 @@
           "target": 6208097,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62848",
+          "symbol": "$L62849",
           "evidence": "EFZ.exe original table/code operand 0x005F6AEE: internal DIR32 branch 0x005EBA61 matches compiled function-local offset 0x3471",
           "local_target_offset": 13425,
           "addend": 0
@@ -13413,7 +13413,7 @@
           "target": 6208524,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62860",
+          "symbol": "$L62861",
           "evidence": "EFZ.exe original table/code operand 0x005F6AF2: internal DIR32 branch 0x005EBC0C matches compiled function-local offset 0x361C",
           "local_target_offset": 13852,
           "addend": 0
@@ -13423,7 +13423,7 @@
           "target": 6208865,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62869",
+          "symbol": "$L62870",
           "evidence": "EFZ.exe original table/code operand 0x005F6AF6: internal DIR32 branch 0x005EBD61 matches compiled function-local offset 0x3771",
           "local_target_offset": 14193,
           "addend": 0
@@ -13433,7 +13433,7 @@
           "target": 6209206,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62878",
+          "symbol": "$L62879",
           "evidence": "EFZ.exe original table/code operand 0x005F6AFA: internal DIR32 branch 0x005EBEB6 matches compiled function-local offset 0x38C6",
           "local_target_offset": 14534,
           "addend": 0
@@ -13443,7 +13443,7 @@
           "target": 6209523,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62886",
+          "symbol": "$L62887",
           "evidence": "EFZ.exe original table/code operand 0x005F6AFE: internal DIR32 branch 0x005EBFF3 matches compiled function-local offset 0x3A03",
           "local_target_offset": 14851,
           "addend": 0
@@ -13453,7 +13453,7 @@
           "target": 6210032,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62899",
+          "symbol": "$L62900",
           "evidence": "EFZ.exe original table/code operand 0x005F6B02: internal DIR32 branch 0x005EC1F0 matches compiled function-local offset 0x3C00",
           "local_target_offset": 15360,
           "addend": 0
@@ -13463,7 +13463,7 @@
           "target": 6210541,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62912",
+          "symbol": "$L62913",
           "evidence": "EFZ.exe original table/code operand 0x005F6B06: internal DIR32 branch 0x005EC3ED matches compiled function-local offset 0x3DFD",
           "local_target_offset": 15869,
           "addend": 0
@@ -13473,7 +13473,7 @@
           "target": 6211026,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62924",
+          "symbol": "$L62925",
           "evidence": "EFZ.exe original table/code operand 0x005F6B0A: internal DIR32 branch 0x005EC5D2 matches compiled function-local offset 0x3FE2",
           "local_target_offset": 16354,
           "addend": 0
@@ -13483,7 +13483,7 @@
           "target": 6211511,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62939",
+          "symbol": "$L62940",
           "evidence": "EFZ.exe original table/code operand 0x005F6B0E: internal DIR32 branch 0x005EC7B7 matches compiled function-local offset 0x41C7",
           "local_target_offset": 16839,
           "addend": 0
@@ -13493,7 +13493,7 @@
           "target": 6212057,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62953",
+          "symbol": "$L62954",
           "evidence": "EFZ.exe original table/code operand 0x005F6B12: internal DIR32 branch 0x005EC9D9 matches compiled function-local offset 0x43E9",
           "local_target_offset": 17385,
           "addend": 0
@@ -13503,7 +13503,7 @@
           "target": 6212638,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62970",
+          "symbol": "$L62971",
           "evidence": "EFZ.exe original table/code operand 0x005F6B16: internal DIR32 branch 0x005ECC1E matches compiled function-local offset 0x462E",
           "local_target_offset": 17966,
           "addend": 0
@@ -13513,7 +13513,7 @@
           "target": 6213219,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62987",
+          "symbol": "$L62988",
           "evidence": "EFZ.exe original table/code operand 0x005F6B1A: internal DIR32 branch 0x005ECE63 matches compiled function-local offset 0x4873",
           "local_target_offset": 18547,
           "addend": 0
@@ -13523,7 +13523,7 @@
           "target": 6213686,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63002",
+          "symbol": "$L63003",
           "evidence": "EFZ.exe original table/code operand 0x005F6B1E: internal DIR32 branch 0x005ED036 matches compiled function-local offset 0x4A46",
           "local_target_offset": 19014,
           "addend": 0
@@ -13533,7 +13533,7 @@
           "target": 6214168,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63018",
+          "symbol": "$L63019",
           "evidence": "EFZ.exe original table/code operand 0x005F6B22: internal DIR32 branch 0x005ED218 matches compiled function-local offset 0x4C28",
           "local_target_offset": 19496,
           "addend": 0
@@ -13543,7 +13543,7 @@
           "target": 6214347,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63022",
+          "symbol": "$L63023",
           "evidence": "EFZ.exe original table/code operand 0x005F6B26: internal DIR32 branch 0x005ED2CB matches compiled function-local offset 0x4CDB",
           "local_target_offset": 19675,
           "addend": 0
@@ -13553,7 +13553,7 @@
           "target": 6214496,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63027",
+          "symbol": "$L63028",
           "evidence": "EFZ.exe original table/code operand 0x005F6B2A: internal DIR32 branch 0x005ED360 matches compiled function-local offset 0x4D70",
           "local_target_offset": 19824,
           "addend": 0
@@ -13563,7 +13563,7 @@
           "target": 6214744,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63035",
+          "symbol": "$L63036",
           "evidence": "EFZ.exe original table/code operand 0x005F6B2E: internal DIR32 branch 0x005ED458 matches compiled function-local offset 0x4E68",
           "local_target_offset": 20072,
           "addend": 0
@@ -13573,7 +13573,7 @@
           "target": 6214992,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63043",
+          "symbol": "$L63044",
           "evidence": "EFZ.exe original table/code operand 0x005F6B32: internal DIR32 branch 0x005ED550 matches compiled function-local offset 0x4F60",
           "local_target_offset": 20320,
           "addend": 0
@@ -13583,7 +13583,7 @@
           "target": 6215167,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63048",
+          "symbol": "$L63049",
           "evidence": "EFZ.exe original table/code operand 0x005F6B36: internal DIR32 branch 0x005ED5FF matches compiled function-local offset 0x500F",
           "local_target_offset": 20495,
           "addend": 0
@@ -13593,7 +13593,7 @@
           "target": 6215595,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63061",
+          "symbol": "$L63062",
           "evidence": "EFZ.exe original table/code operand 0x005F6B3A: internal DIR32 branch 0x005ED7AB matches compiled function-local offset 0x51BB",
           "local_target_offset": 20923,
           "addend": 0
@@ -13603,7 +13603,7 @@
           "target": 6216023,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63074",
+          "symbol": "$L63075",
           "evidence": "EFZ.exe original table/code operand 0x005F6B3E: internal DIR32 branch 0x005ED957 matches compiled function-local offset 0x5367",
           "local_target_offset": 21351,
           "addend": 0
@@ -13613,7 +13613,7 @@
           "target": 6216451,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63087",
+          "symbol": "$L63088",
           "evidence": "EFZ.exe original table/code operand 0x005F6B42: internal DIR32 branch 0x005EDB03 matches compiled function-local offset 0x5513",
           "local_target_offset": 21779,
           "addend": 0
@@ -13623,7 +13623,7 @@
           "target": 6216855,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63099",
+          "symbol": "$L63100",
           "evidence": "EFZ.exe original table/code operand 0x005F6B46: internal DIR32 branch 0x005EDC97 matches compiled function-local offset 0x56A7",
           "local_target_offset": 22183,
           "addend": 0
@@ -13633,7 +13633,7 @@
           "target": 6217259,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63111",
+          "symbol": "$L63112",
           "evidence": "EFZ.exe original table/code operand 0x005F6B4A: internal DIR32 branch 0x005EDE2B matches compiled function-local offset 0x583B",
           "local_target_offset": 22587,
           "addend": 0
@@ -13643,7 +13643,7 @@
           "target": 6217663,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63123",
+          "symbol": "$L63124",
           "evidence": "EFZ.exe original table/code operand 0x005F6B4E: internal DIR32 branch 0x005EDFBF matches compiled function-local offset 0x59CF",
           "local_target_offset": 22991,
           "addend": 0
@@ -13653,7 +13653,7 @@
           "target": 6217935,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63129",
+          "symbol": "$L63130",
           "evidence": "EFZ.exe original table/code operand 0x005F6B52: internal DIR32 branch 0x005EE0CF matches compiled function-local offset 0x5ADF",
           "local_target_offset": 23263,
           "addend": 0
@@ -13663,7 +13663,7 @@
           "target": 6218275,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63140",
+          "symbol": "$L63141",
           "evidence": "EFZ.exe original table/code operand 0x005F6B56: internal DIR32 branch 0x005EE223 matches compiled function-local offset 0x5C33",
           "local_target_offset": 23603,
           "addend": 0
@@ -13673,7 +13673,7 @@
           "target": 6218615,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63151",
+          "symbol": "$L63152",
           "evidence": "EFZ.exe original table/code operand 0x005F6B5A: internal DIR32 branch 0x005EE377 matches compiled function-local offset 0x5D87",
           "local_target_offset": 23943,
           "addend": 0
@@ -13683,7 +13683,7 @@
           "target": 6218891,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63159",
+          "symbol": "$L63160",
           "evidence": "EFZ.exe original table/code operand 0x005F6B5E: internal DIR32 branch 0x005EE48B matches compiled function-local offset 0x5E9B",
           "local_target_offset": 24219,
           "addend": 0
@@ -13693,7 +13693,7 @@
           "target": 6219382,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63173",
+          "symbol": "$L63174",
           "evidence": "EFZ.exe original table/code operand 0x005F6B62: internal DIR32 branch 0x005EE676 matches compiled function-local offset 0x6086",
           "local_target_offset": 24710,
           "addend": 0
@@ -13703,7 +13703,7 @@
           "target": 6219879,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63186",
+          "symbol": "$L63187",
           "evidence": "EFZ.exe original table/code operand 0x005F6B66: internal DIR32 branch 0x005EE867 matches compiled function-local offset 0x6277",
           "local_target_offset": 25207,
           "addend": 0
@@ -13713,7 +13713,7 @@
           "target": 6220210,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63194",
+          "symbol": "$L63195",
           "evidence": "EFZ.exe original table/code operand 0x005F6B6A: internal DIR32 branch 0x005EE9B2 matches compiled function-local offset 0x63C2",
           "local_target_offset": 25538,
           "addend": 0
@@ -13723,7 +13723,7 @@
           "target": 6220729,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63205",
+          "symbol": "$L63206",
           "evidence": "EFZ.exe original table/code operand 0x005F6B6E: internal DIR32 branch 0x005EEBB9 matches compiled function-local offset 0x65C9",
           "local_target_offset": 26057,
           "addend": 0
@@ -13733,7 +13733,7 @@
           "target": 6221252,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63220",
+          "symbol": "$L63221",
           "evidence": "EFZ.exe original table/code operand 0x005F6B72: internal DIR32 branch 0x005EEDC4 matches compiled function-local offset 0x67D4",
           "local_target_offset": 26580,
           "addend": 0
@@ -13743,7 +13743,7 @@
           "target": 6221740,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63235",
+          "symbol": "$L63236",
           "evidence": "EFZ.exe original table/code operand 0x005F6B76: internal DIR32 branch 0x005EEFAC matches compiled function-local offset 0x69BC",
           "local_target_offset": 27068,
           "addend": 0
@@ -13753,7 +13753,7 @@
           "target": 6222070,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63244",
+          "symbol": "$L63245",
           "evidence": "EFZ.exe original table/code operand 0x005F6B7A: internal DIR32 branch 0x005EF0F6 matches compiled function-local offset 0x6B06",
           "local_target_offset": 27398,
           "addend": 0
@@ -13763,7 +13763,7 @@
           "target": 6222400,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63253",
+          "symbol": "$L63254",
           "evidence": "EFZ.exe original table/code operand 0x005F6B7E: internal DIR32 branch 0x005EF240 matches compiled function-local offset 0x6C50",
           "local_target_offset": 27728,
           "addend": 0
@@ -13773,7 +13773,7 @@
           "target": 6222857,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63265",
+          "symbol": "$L63266",
           "evidence": "EFZ.exe original table/code operand 0x005F6B82: internal DIR32 branch 0x005EF409 matches compiled function-local offset 0x6E19",
           "local_target_offset": 28185,
           "addend": 0
@@ -13783,7 +13783,7 @@
           "target": 6223336,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63279",
+          "symbol": "$L63280",
           "evidence": "EFZ.exe original table/code operand 0x005F6B86: internal DIR32 branch 0x005EF5E8 matches compiled function-local offset 0x6FF8",
           "local_target_offset": 28664,
           "addend": 0
@@ -13793,7 +13793,7 @@
           "target": 6223626,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63288",
+          "symbol": "$L63289",
           "evidence": "EFZ.exe original table/code operand 0x005F6B8A: internal DIR32 branch 0x005EF70A matches compiled function-local offset 0x711A",
           "local_target_offset": 28954,
           "addend": 0
@@ -13803,7 +13803,7 @@
           "target": 6223996,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63297",
+          "symbol": "$L63298",
           "evidence": "EFZ.exe original table/code operand 0x005F6B8E: internal DIR32 branch 0x005EF87C matches compiled function-local offset 0x728C",
           "local_target_offset": 29324,
           "addend": 0
@@ -13813,7 +13813,7 @@
           "target": 6224463,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63313",
+          "symbol": "$L63314",
           "evidence": "EFZ.exe original table/code operand 0x005F6B92: internal DIR32 branch 0x005EFA4F matches compiled function-local offset 0x745F",
           "local_target_offset": 29791,
           "addend": 0
@@ -13823,7 +13823,7 @@
           "target": 6224930,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63329",
+          "symbol": "$L63330",
           "evidence": "EFZ.exe original table/code operand 0x005F6B96: internal DIR32 branch 0x005EFC22 matches compiled function-local offset 0x7632",
           "local_target_offset": 30258,
           "addend": 0
@@ -13833,7 +13833,7 @@
           "target": 6225375,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63347",
+          "symbol": "$L63348",
           "evidence": "EFZ.exe original table/code operand 0x005F6B9A: internal DIR32 branch 0x005EFDDF matches compiled function-local offset 0x77EF",
           "local_target_offset": 30703,
           "addend": 0
@@ -13843,7 +13843,7 @@
           "target": 6226061,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63372",
+          "symbol": "$L63373",
           "evidence": "EFZ.exe original table/code operand 0x005F6B9E: internal DIR32 branch 0x005F008D matches compiled function-local offset 0x7A9D",
           "local_target_offset": 31389,
           "addend": 0
@@ -13853,7 +13853,7 @@
           "target": 6226552,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63389",
+          "symbol": "$L63390",
           "evidence": "EFZ.exe original table/code operand 0x005F6BA2: internal DIR32 branch 0x005F0278 matches compiled function-local offset 0x7C88",
           "local_target_offset": 31880,
           "addend": 0
@@ -13863,7 +13863,7 @@
           "target": 6227043,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63406",
+          "symbol": "$L63407",
           "evidence": "EFZ.exe original table/code operand 0x005F6BA6: internal DIR32 branch 0x005F0463 matches compiled function-local offset 0x7E73",
           "local_target_offset": 32371,
           "addend": 0
@@ -13873,7 +13873,7 @@
           "target": 6227561,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63424",
+          "symbol": "$L63425",
           "evidence": "EFZ.exe original table/code operand 0x005F6BAA: internal DIR32 branch 0x005F0669 matches compiled function-local offset 0x8079",
           "local_target_offset": 32889,
           "addend": 0
@@ -13883,7 +13883,7 @@
           "target": 6228032,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63436",
+          "symbol": "$L63437",
           "evidence": "EFZ.exe original table/code operand 0x005F6BAE: internal DIR32 branch 0x005F0840 matches compiled function-local offset 0x8250",
           "local_target_offset": 33360,
           "addend": 0
@@ -13893,7 +13893,7 @@
           "target": 6228503,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63448",
+          "symbol": "$L63449",
           "evidence": "EFZ.exe original table/code operand 0x005F6BB2: internal DIR32 branch 0x005F0A17 matches compiled function-local offset 0x8427",
           "local_target_offset": 33831,
           "addend": 0
@@ -13903,7 +13903,7 @@
           "target": 6229175,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63468",
+          "symbol": "$L63469",
           "evidence": "EFZ.exe original table/code operand 0x005F6BB6: internal DIR32 branch 0x005F0CB7 matches compiled function-local offset 0x86C7",
           "local_target_offset": 34503,
           "addend": 0
@@ -13913,7 +13913,7 @@
           "target": 6229596,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63478",
+          "symbol": "$L63479",
           "evidence": "EFZ.exe original table/code operand 0x005F6BBA: internal DIR32 branch 0x005F0E5C matches compiled function-local offset 0x886C",
           "local_target_offset": 34924,
           "addend": 0
@@ -13923,7 +13923,7 @@
           "target": 6230176,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63497",
+          "symbol": "$L63498",
           "evidence": "EFZ.exe original table/code operand 0x005F6BBE: internal DIR32 branch 0x005F10A0 matches compiled function-local offset 0x8AB0",
           "local_target_offset": 35504,
           "addend": 0
@@ -13933,7 +13933,7 @@
           "target": 6230629,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63509",
+          "symbol": "$L63510",
           "evidence": "EFZ.exe original table/code operand 0x005F6BC2: internal DIR32 branch 0x005F1265 matches compiled function-local offset 0x8C75",
           "local_target_offset": 35957,
           "addend": 0
@@ -13943,7 +13943,7 @@
           "target": 6230817,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63513",
+          "symbol": "$L63514",
           "evidence": "EFZ.exe original table/code operand 0x005F6BC6: internal DIR32 branch 0x005F1321 matches compiled function-local offset 0x8D31",
           "local_target_offset": 36145,
           "addend": 0
@@ -13953,7 +13953,7 @@
           "target": 6231104,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63522",
+          "symbol": "$L63523",
           "evidence": "EFZ.exe original table/code operand 0x005F6BCA: internal DIR32 branch 0x005F1440 matches compiled function-local offset 0x8E50",
           "local_target_offset": 36432,
           "addend": 0
@@ -13963,7 +13963,7 @@
           "target": 6231566,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63533",
+          "symbol": "$L63534",
           "evidence": "EFZ.exe original table/code operand 0x005F6BCE: internal DIR32 branch 0x005F160E matches compiled function-local offset 0x901E",
           "local_target_offset": 36894,
           "addend": 0
@@ -13973,7 +13973,7 @@
           "target": 6232111,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63545",
+          "symbol": "$L63546",
           "evidence": "EFZ.exe original table/code operand 0x005F6BD2: internal DIR32 branch 0x005F182F matches compiled function-local offset 0x923F",
           "local_target_offset": 37439,
           "addend": 0
@@ -13983,7 +13983,7 @@
           "target": 6232437,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63554",
+          "symbol": "$L63555",
           "evidence": "EFZ.exe original table/code operand 0x005F6BD6: internal DIR32 branch 0x005F1975 matches compiled function-local offset 0x9385",
           "local_target_offset": 37765,
           "addend": 0
@@ -13993,7 +13993,7 @@
           "target": 6232763,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63563",
+          "symbol": "$L63564",
           "evidence": "EFZ.exe original table/code operand 0x005F6BDA: internal DIR32 branch 0x005F1ABB matches compiled function-local offset 0x94CB",
           "local_target_offset": 38091,
           "addend": 0
@@ -14003,7 +14003,7 @@
           "target": 6233199,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63574",
+          "symbol": "$L63575",
           "evidence": "EFZ.exe original table/code operand 0x005F6BDE: internal DIR32 branch 0x005F1C6F matches compiled function-local offset 0x967F",
           "local_target_offset": 38527,
           "addend": 0
@@ -14013,7 +14013,7 @@
           "target": 6233525,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63583",
+          "symbol": "$L63584",
           "evidence": "EFZ.exe original table/code operand 0x005F6BE2: internal DIR32 branch 0x005F1DB5 matches compiled function-local offset 0x97C5",
           "local_target_offset": 38853,
           "addend": 0
@@ -14023,7 +14023,7 @@
           "target": 6233851,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63592",
+          "symbol": "$L63593",
           "evidence": "EFZ.exe original table/code operand 0x005F6BE6: internal DIR32 branch 0x005F1EFB matches compiled function-local offset 0x990B",
           "local_target_offset": 39179,
           "addend": 0
@@ -14033,7 +14033,7 @@
           "target": 6234256,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63604",
+          "symbol": "$L63605",
           "evidence": "EFZ.exe original table/code operand 0x005F6BEA: internal DIR32 branch 0x005F2090 matches compiled function-local offset 0x9AA0",
           "local_target_offset": 39584,
           "addend": 0
@@ -14043,7 +14043,7 @@
           "target": 6234682,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63613",
+          "symbol": "$L63614",
           "evidence": "EFZ.exe original table/code operand 0x005F6BEE: internal DIR32 branch 0x005F223A matches compiled function-local offset 0x9C4A",
           "local_target_offset": 40010,
           "addend": 0
@@ -14053,7 +14053,7 @@
           "target": 6235490,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63631",
+          "symbol": "$L63632",
           "evidence": "EFZ.exe original table/code operand 0x005F6BF2: internal DIR32 branch 0x005F2562 matches compiled function-local offset 0x9F72",
           "local_target_offset": 40818,
           "addend": 0
@@ -14063,7 +14063,7 @@
           "target": 6235817,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63643",
+          "symbol": "$L63644",
           "evidence": "EFZ.exe original table/code operand 0x005F6BF6: internal DIR32 branch 0x005F26A9 matches compiled function-local offset 0xA0B9",
           "local_target_offset": 41145,
           "addend": 0
@@ -14073,7 +14073,7 @@
           "target": 6236144,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63655",
+          "symbol": "$L63656",
           "evidence": "EFZ.exe original table/code operand 0x005F6BFA: internal DIR32 branch 0x005F27F0 matches compiled function-local offset 0xA200",
           "local_target_offset": 41472,
           "addend": 0
@@ -14083,7 +14083,7 @@
           "target": 6236765,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63680",
+          "symbol": "$L63681",
           "evidence": "EFZ.exe original table/code operand 0x005F6BFE: internal DIR32 branch 0x005F2A5D matches compiled function-local offset 0xA46D",
           "local_target_offset": 42093,
           "addend": 0
@@ -14093,7 +14093,7 @@
           "target": 6237089,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63692",
+          "symbol": "$L63693",
           "evidence": "EFZ.exe original table/code operand 0x005F6C02: internal DIR32 branch 0x005F2BA1 matches compiled function-local offset 0xA5B1",
           "local_target_offset": 42417,
           "addend": 0
@@ -14103,7 +14103,7 @@
           "target": 6237413,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63704",
+          "symbol": "$L63705",
           "evidence": "EFZ.exe original table/code operand 0x005F6C06: internal DIR32 branch 0x005F2CE5 matches compiled function-local offset 0xA6F5",
           "local_target_offset": 42741,
           "addend": 0
@@ -14113,7 +14113,7 @@
           "target": 6237897,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63722",
+          "symbol": "$L63723",
           "evidence": "EFZ.exe original table/code operand 0x005F6C0A: internal DIR32 branch 0x005F2EC9 matches compiled function-local offset 0xA8D9",
           "local_target_offset": 43225,
           "addend": 0
@@ -14123,7 +14123,7 @@
           "target": 6238424,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63735",
+          "symbol": "$L63736",
           "evidence": "EFZ.exe original table/code operand 0x005F6C0E: internal DIR32 branch 0x005F30D8 matches compiled function-local offset 0xAAE8",
           "local_target_offset": 43752,
           "addend": 0
@@ -14133,7 +14133,7 @@
           "target": 6238951,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63748",
+          "symbol": "$L63749",
           "evidence": "EFZ.exe original table/code operand 0x005F6C12: internal DIR32 branch 0x005F32E7 matches compiled function-local offset 0xACF7",
           "local_target_offset": 44279,
           "addend": 0
@@ -14143,7 +14143,7 @@
           "target": 6239935,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63773",
+          "symbol": "$L63774",
           "evidence": "EFZ.exe original table/code operand 0x005F6C16: internal DIR32 branch 0x005F36BF matches compiled function-local offset 0xB0CF",
           "local_target_offset": 45263,
           "addend": 0
@@ -14153,7 +14153,7 @@
           "target": 6240366,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63790",
+          "symbol": "$L63791",
           "evidence": "EFZ.exe original table/code operand 0x005F6C1A: internal DIR32 branch 0x005F386E matches compiled function-local offset 0xB27E",
           "local_target_offset": 45694,
           "addend": 0
@@ -14163,7 +14163,7 @@
           "target": 6240800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63807",
+          "symbol": "$L63808",
           "evidence": "EFZ.exe original table/code operand 0x005F6C1E: internal DIR32 branch 0x005F3A20 matches compiled function-local offset 0xB430",
           "local_target_offset": 46128,
           "addend": 0
@@ -14173,7 +14173,7 @@
           "target": 6241391,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63830",
+          "symbol": "$L63831",
           "evidence": "EFZ.exe original table/code operand 0x005F6C22: internal DIR32 branch 0x005F3C6F matches compiled function-local offset 0xB67F",
           "local_target_offset": 46719,
           "addend": 0
@@ -14183,7 +14183,7 @@
           "target": 6241733,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63842",
+          "symbol": "$L63843",
           "evidence": "EFZ.exe original table/code operand 0x005F6C26: internal DIR32 branch 0x005F3DC5 matches compiled function-local offset 0xB7D5",
           "local_target_offset": 47061,
           "addend": 0
@@ -14193,7 +14193,7 @@
           "target": 6242397,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63867",
+          "symbol": "$L63868",
           "evidence": "EFZ.exe original table/code operand 0x005F6C2A: internal DIR32 branch 0x005F405D matches compiled function-local offset 0xBA6D",
           "local_target_offset": 47725,
           "addend": 0
@@ -14203,7 +14203,7 @@
           "target": 6243061,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63892",
+          "symbol": "$L63893",
           "evidence": "EFZ.exe original table/code operand 0x005F6C2E: internal DIR32 branch 0x005F42F5 matches compiled function-local offset 0xBD05",
           "local_target_offset": 48389,
           "addend": 0
@@ -14213,7 +14213,7 @@
           "target": 6243725,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63917",
+          "symbol": "$L63918",
           "evidence": "EFZ.exe original table/code operand 0x005F6C32: internal DIR32 branch 0x005F458D matches compiled function-local offset 0xBF9D",
           "local_target_offset": 49053,
           "addend": 0
@@ -14223,7 +14223,7 @@
           "target": 6245475,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63985",
+          "symbol": "$L63986",
           "evidence": "EFZ.exe original table/code operand 0x005F6C36: internal DIR32 branch 0x005F4C63 matches compiled function-local offset 0xC673",
           "local_target_offset": 50803,
           "addend": 0
@@ -14233,7 +14233,7 @@
           "target": 6247233,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64053",
+          "symbol": "$L64054",
           "evidence": "EFZ.exe original table/code operand 0x005F6C3A: internal DIR32 branch 0x005F5341 matches compiled function-local offset 0xCD51",
           "local_target_offset": 52561,
           "addend": 0
@@ -14243,7 +14243,7 @@
           "target": 6249026,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64122",
+          "symbol": "$L64123",
           "evidence": "EFZ.exe original table/code operand 0x005F6C3E: internal DIR32 branch 0x005F5A42 matches compiled function-local offset 0xD452",
           "local_target_offset": 54354,
           "addend": 0
@@ -14253,7 +14253,7 @@
           "target": 6249955,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64153",
+          "symbol": "$L64154",
           "evidence": "EFZ.exe original table/code operand 0x005F6C42: internal DIR32 branch 0x005F5DE3 matches compiled function-local offset 0xD7F3",
           "local_target_offset": 55283,
           "addend": 0
@@ -14263,7 +14263,7 @@
           "target": 6250983,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64186",
+          "symbol": "$L64187",
           "evidence": "EFZ.exe original table/code operand 0x005F6C46: internal DIR32 branch 0x005F61E7 matches compiled function-local offset 0xDBF7",
           "local_target_offset": 56311,
           "addend": 0
@@ -14273,7 +14273,7 @@
           "target": 6252076,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64220",
+          "symbol": "$L64221",
           "evidence": "EFZ.exe original table/code operand 0x005F6C4A: internal DIR32 branch 0x005F662C matches compiled function-local offset 0xE03C",
           "local_target_offset": 57404,
           "addend": 0
@@ -14283,7 +14283,7 @@
           "target": 6252940,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64245",
+          "symbol": "$L64246",
           "evidence": "EFZ.exe original table/code operand 0x005F6C4E: internal DIR32 branch 0x005F698C matches compiled function-local offset 0xE39C",
           "local_target_offset": 58268,
           "addend": 0
@@ -14293,7 +14293,7 @@
           "target": 6194845,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62491",
+          "symbol": "$L62492",
           "evidence": "EFZ.exe original table/code operand 0x005F6C52: internal DIR32 branch 0x005E869D matches compiled function-local offset 0xAD",
           "local_target_offset": 173,
           "addend": 0
@@ -14321,18 +14321,18 @@
       "symbol": "?Slot06@Character03@@UAEXXZ",
       "target_address": "0x005E85F0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
-      "object_sha256": "517454abc6737c2eca6ffb49a83eac8f82398fb80c6ce906d0fa95a88bfdd32a",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "85a809a225866bd2f5577b53472ba926ca1103e79bfcb10732803463f1db95c6",
       "source_sha256": "66afdce9df2c363d7bf044f91d71016916e65ee41cd17574718abb53b2c20e11",
       "dependencies": {
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3",
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de",
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "8ed2be0ada8974a3077f84c5e1ce817f718df2390dc9f54b60e4868c78c97414",
+      "unit_sha256": "ce75a9a10e27219cb9b87bcb88231d4cf48bdb17bfa1ff5f5a301e214e65c6a1",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

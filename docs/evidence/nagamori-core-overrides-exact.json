@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "complete native VC7.1 selected source code and reviewed original relocations",
-  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated.",
   "reports": [
     {
       "result": "exact",
@@ -26,16 +26,16 @@
       "symbol": "?ResetPose@Character06@@UAEXXZ",
       "target_address": "0x004AE130",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
-      "object_sha256": "5e07a3d6e8c06a5bc18dbd1e3de731e760439e27c08f42c09a87e08066da8aaa",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "e8b34604f9226ae32d6ac31bee82da76a9b49a93973695c32199bcb5451ddde5",
       "source_sha256": "55766768742254f7c996a541e2e5db53829f449fc387f23fe3753c1ec25d7edc",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "1c9a915f9ce832610eaec73bff975c3e53e1c80127e96efe8e93c1898fdfa468",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -64,16 +64,16 @@
       "symbol": "?RemoveLocalEffect@Character06@@UAEXF@Z",
       "target_address": "0x004AE170",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
-      "object_sha256": "c92245096ac176cc5e9d3f8a73ea1574620197a0501020fd632ab6d91b168f9c",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "650852010103c879428456ed0590a3e377367d2ba8be78913aab5ab60dbe8282",
       "source_sha256": "55766768742254f7c996a541e2e5db53829f449fc387f23fe3753c1ec25d7edc",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "fccdbb11d6e57b8987edca8080a8615ed7bb5207d480da1d77aa4f6a1d55aa41",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

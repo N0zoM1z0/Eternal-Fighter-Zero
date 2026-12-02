@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
-  "method": "selected serial pinned VC7.1 native replay; no shared-header edits or whole-cohort replay",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated.",
   "boundary_review": {
     "address": "0x006A6330",
     "exclusive_end": "0x006A93E6",
@@ -896,15 +896,15 @@
       "target_address": "0x006A6330",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "f7ada15d18a40fd5fff60a438c1f572e7a9318178c17123b22a9696fe2fbb0cf",
+      "object_sha256": "cfb6c228b6c4d58323a616e3a8b1028a923875f3d485331cce81008aa3168cb1",
       "source_sha256": "ae93a2c97ea25689b35ea81cc414e3e4c483b3063ae981a1c5d425ceb43a7b7f",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b00782f2b586653645367530b010c6dbfbd1b813ffc1b5d310daa6fe5758ba0c",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "407be1e27fa5f9d16e87e54bb9df9650a28b48b59089c1c061eddad898cca7a4",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

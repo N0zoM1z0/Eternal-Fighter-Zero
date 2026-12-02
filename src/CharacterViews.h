@@ -305,6 +305,7 @@ public:
     void SetAlternateMode(char);
     void LoadAlternatePatterns();
     void UpdateAlternateEffects();
+    void UpdateAlternateState();
     virtual void ResetPose();
     virtual void Slot01();
     virtual void Slot02();

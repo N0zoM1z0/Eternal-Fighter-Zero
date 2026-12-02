@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "complete native codegen; every byte compared with explicit reviewed relocation bindings; no masks or partial extents",
-  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated.",
   "boundary_review": {
     "address": "0x5ff4c0",
     "code_size": 33673,
@@ -3269,7 +3269,7 @@
           "target": 6322373,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63160",
+          "symbol": "$L63161",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 33797 independently checked",
           "local_target_offset": 33797,
           "addend": 0
@@ -3279,7 +3279,7 @@
           "target": 6322249,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63266",
+          "symbol": "$L63267",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 33673 independently checked",
           "local_target_offset": 33673,
           "addend": 0
@@ -5746,7 +5746,7 @@
           "target": 6288930,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62538",
+          "symbol": "$L62539",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 0 for effect types 400; compiler-local offset 354 and canonical destination independently checked",
           "local_target_offset": 354,
           "addend": 0
@@ -5756,7 +5756,7 @@
           "target": 6289144,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62542",
+          "symbol": "$L62543",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 1 for effect types 401; compiler-local offset 568 and canonical destination independently checked",
           "local_target_offset": 568,
           "addend": 0
@@ -5766,7 +5766,7 @@
           "target": 6289358,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62546",
+          "symbol": "$L62547",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 2 for effect types 402; compiler-local offset 782 and canonical destination independently checked",
           "local_target_offset": 782,
           "addend": 0
@@ -5776,7 +5776,7 @@
           "target": 6289572,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62550",
+          "symbol": "$L62551",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 3 for effect types 403; compiler-local offset 996 and canonical destination independently checked",
           "local_target_offset": 996,
           "addend": 0
@@ -5786,7 +5786,7 @@
           "target": 6291312,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62570",
+          "symbol": "$L62571",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 4 for effect types 404; compiler-local offset 2736 and canonical destination independently checked",
           "local_target_offset": 2736,
           "addend": 0
@@ -5796,7 +5796,7 @@
           "target": 6293076,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62590",
+          "symbol": "$L62591",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 5 for effect types 405; compiler-local offset 4500 and canonical destination independently checked",
           "local_target_offset": 4500,
           "addend": 0
@@ -5806,7 +5806,7 @@
           "target": 6294902,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62614",
+          "symbol": "$L62615",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 6 for effect types 406; compiler-local offset 6326 and canonical destination independently checked",
           "local_target_offset": 6326,
           "addend": 0
@@ -5816,7 +5816,7 @@
           "target": 6296345,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62635",
+          "symbol": "$L62636",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 7 for effect types 407; compiler-local offset 7769 and canonical destination independently checked",
           "local_target_offset": 7769,
           "addend": 0
@@ -5826,7 +5826,7 @@
           "target": 6297427,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62647",
+          "symbol": "$L62648",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 8 for effect types 408; compiler-local offset 8851 and canonical destination independently checked",
           "local_target_offset": 8851,
           "addend": 0
@@ -5836,7 +5836,7 @@
           "target": 6298869,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62668",
+          "symbol": "$L62669",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 9 for effect types 409; compiler-local offset 10293 and canonical destination independently checked",
           "local_target_offset": 10293,
           "addend": 0
@@ -5846,7 +5846,7 @@
           "target": 6299199,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62673",
+          "symbol": "$L62674",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 10 for effect types 410; compiler-local offset 10623 and canonical destination independently checked",
           "local_target_offset": 10623,
           "addend": 0
@@ -5856,7 +5856,7 @@
           "target": 6303373,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62764",
+          "symbol": "$L62765",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 11 for effect types 411; compiler-local offset 14797 and canonical destination independently checked",
           "local_target_offset": 14797,
           "addend": 0
@@ -5866,7 +5866,7 @@
           "target": 6307569,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62855",
+          "symbol": "$L62856",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 12 for effect types 412; compiler-local offset 18993 and canonical destination independently checked",
           "local_target_offset": 18993,
           "addend": 0
@@ -5876,7 +5876,7 @@
           "target": 6312042,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62944",
+          "symbol": "$L62945",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 13 for effect types 413; compiler-local offset 23466 and canonical destination independently checked",
           "local_target_offset": 23466,
           "addend": 0
@@ -5886,7 +5886,7 @@
           "target": 6312367,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62950",
+          "symbol": "$L62951",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 14 for effect types 414; compiler-local offset 23791 and canonical destination independently checked",
           "local_target_offset": 23791,
           "addend": 0
@@ -5896,7 +5896,7 @@
           "target": 6312581,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62954",
+          "symbol": "$L62955",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 15 for effect types 415; compiler-local offset 24005 and canonical destination independently checked",
           "local_target_offset": 24005,
           "addend": 0
@@ -5906,7 +5906,7 @@
           "target": 6312902,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62960",
+          "symbol": "$L62961",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 16 for effect types 416; compiler-local offset 24326 and canonical destination independently checked",
           "local_target_offset": 24326,
           "addend": 0
@@ -5916,7 +5916,7 @@
           "target": 6313223,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62966",
+          "symbol": "$L62967",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 17 for effect types 417; compiler-local offset 24647 and canonical destination independently checked",
           "local_target_offset": 24647,
           "addend": 0
@@ -5926,7 +5926,7 @@
           "target": 6313544,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62972",
+          "symbol": "$L62973",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 18 for effect types 418; compiler-local offset 24968 and canonical destination independently checked",
           "local_target_offset": 24968,
           "addend": 0
@@ -5936,7 +5936,7 @@
           "target": 6314248,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62983",
+          "symbol": "$L62984",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 19 for effect types 419; compiler-local offset 25672 and canonical destination independently checked",
           "local_target_offset": 25672,
           "addend": 0
@@ -5946,7 +5946,7 @@
           "target": 6315007,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62996",
+          "symbol": "$L62997",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 20 for effect types 420; compiler-local offset 26431 and canonical destination independently checked",
           "local_target_offset": 26431,
           "addend": 0
@@ -5956,7 +5956,7 @@
           "target": 6315610,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63006",
+          "symbol": "$L63007",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 21 for effect types 421; compiler-local offset 27034 and canonical destination independently checked",
           "local_target_offset": 27034,
           "addend": 0
@@ -5966,7 +5966,7 @@
           "target": 6316237,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63019",
+          "symbol": "$L63020",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 22 for effect types 422; compiler-local offset 27661 and canonical destination independently checked",
           "local_target_offset": 27661,
           "addend": 0
@@ -5976,7 +5976,7 @@
           "target": 6316956,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63032",
+          "symbol": "$L63033",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 23 for effect types 423; compiler-local offset 28380 and canonical destination independently checked",
           "local_target_offset": 28380,
           "addend": 0
@@ -5986,7 +5986,7 @@
           "target": 6318146,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63062",
+          "symbol": "$L63063",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 24 for effect types 424; compiler-local offset 29570 and canonical destination independently checked",
           "local_target_offset": 29570,
           "addend": 0
@@ -5996,7 +5996,7 @@
           "target": 6318418,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63067",
+          "symbol": "$L63068",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 25 for effect types 495; compiler-local offset 29842 and canonical destination independently checked",
           "local_target_offset": 29842,
           "addend": 0
@@ -6006,7 +6006,7 @@
           "target": 6318714,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63072",
+          "symbol": "$L63073",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 26 for effect types 496; compiler-local offset 30138 and canonical destination independently checked",
           "local_target_offset": 30138,
           "addend": 0
@@ -6016,7 +6016,7 @@
           "target": 6320115,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63110",
+          "symbol": "$L63111",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 27 for effect types 497; compiler-local offset 31539 and canonical destination independently checked",
           "local_target_offset": 31539,
           "addend": 0
@@ -6026,7 +6026,7 @@
           "target": 6321039,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63127",
+          "symbol": "$L63128",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 28 for effect types 498; compiler-local offset 32463 and canonical destination independently checked",
           "local_target_offset": 32463,
           "addend": 0
@@ -6036,7 +6036,7 @@
           "target": 6321957,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63144",
+          "symbol": "$L63145",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 29 for effect types 499; compiler-local offset 33381 and canonical destination independently checked",
           "local_target_offset": 33381,
           "addend": 0
@@ -6046,7 +6046,7 @@
           "target": 6322216,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62530",
+          "symbol": "$L62531",
           "evidence": "docs/KNOWLEDGE_BASE.md#makoto-local-effect-dispatch-and-controls; original switch address entry 30 for effect types 425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494; compiler-local offset 33640 and canonical destination independently checked",
           "local_target_offset": 33640,
           "addend": 0
@@ -6074,18 +6074,18 @@
       "symbol": "?Slot07@Character03@@UAEXXZ",
       "target_address": "0x005FF4C0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
-      "object_sha256": "95393de6146684c2feff79eae71ee738f101de228ace7daf420b6162c19ff475",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "75fce6d967fdbacdd98eb72dccbfaca0d217efd7dd52cb32b79337988728e139",
       "source_sha256": "ac5c2279f2bfdf0eeec4e76be3963cf04442f10fbfa276ae3b64195d42e91291",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "4b45f89eba6dad7bca3d6f07e23f95099fe67df7dbf4ccba8b65cabad9fbd651",
+      "unit_sha256": "40efee9a584a80d14253fe10d9789b514fcccde52b828edc938428b072d49426",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

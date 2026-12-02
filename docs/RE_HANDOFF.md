@@ -3135,3 +3135,20 @@ and compare its actual consumers, then promote both final sources and run
 canonical selected comparisons. Preserve the native ordered gates, 14/16
 epilogue exits, state-178 second velocity store, original repeat exits and
 alternate state-308 overwritten random-facing branch. See the workbench README.
+
+### Ikumi alternate-state shared declaration integrated
+
+UpdateAlternateState is now in the real shared Character14 view. All 302
+accepted actual consumers were replayed serially: 1,993,900 complete bytes,
+zero differences; all 25 initialized string sections also match in full.
+The 168 affected certificates and match rows were refreshed from those actual
+reports. Generated label aliases advance by one in 58 recipes; all native
+addresses, offsets, extents and profiles remain unchanged. Three unfinished
+state candidates retain identical before/after payloads and relocation
+locations. Their existing gaps remain open.
+
+The two promoted state sources still need their source-specific canonical
+acceptance. Build/compare src/Character14AlternateState.cpp first, then
+src/Character14State.cpp with the shared header. Remove the temporary
+workbench/ikumi-state context only after both are accepted. Keep the unrelated
+accepted Nagamori helper header. Continue directly on main.

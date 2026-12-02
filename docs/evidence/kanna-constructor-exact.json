@@ -32,7 +32,7 @@
           "target": 7900376,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62529",
+          "symbol": "$SG62530",
           "evidence": "resources/EFZ.exe @ 0x00675CB2: original kanna NUL resource literal, verified exact bytes at 0x788CD8",
           "addend": 0
         },
@@ -52,22 +52,22 @@
       "symbol": "??0Character19@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
       "target_address": "0x00675C80",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a451368d99c80a8431c91d46d2379f1872d1c511b97af60bdc59962b1ced8c6",
-      "object_sha256": "ac6e15faf220f2fed19d5bc65e46a391ddf7cd55793ef806d09240be3e7866a0",
+      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
+      "object_sha256": "23109863496b63b57a5d6ea69a7d89fbd918c694c8b490717dfcf01b70b624a6",
       "source_sha256": "e424951b9948b15a816546827123d3207e05e65e43e2051de54dd664cc790add",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "67fbeabbb5549d90db4e976910825979c078d7268b8c5c339de815bbdd4aefdb",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "d5d3ee441a5df7b8a1e1cb32807a391552139f51243bffa934432ac989f319b4",
+      "unit_sha256": "10d7d90eecde79820632c531480465abcedaacee6ef7238f17004521a83a1578",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-effect declaration; only affected reports updated.",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated.",
   "selected_kanna_class_header_replay": "All seven accepted Kanna owners were recompiled and originally bound after declaring the Kanna-specific nonvirtual locomotion method. The Character19 constructor COFF label changed from $SG62220 to $SG62520; both are independently proven to point to native PE kanna string at 0x00788CD8, and full original constructor code is unchanged."
 }

@@ -10901,3 +10901,28 @@ Next integrate the real UpdateAlternateState declaration with the actual
 shared-header consumer comparisons, then compile and compare both final
 sources canonically. Keep the temporary view until that integration completes;
 never replace the accepted shared header with the isolated view.
+
+### Ikumi alternate-state shared declaration integration
+
+The genuine nonvirtual UpdateAlternateState declaration is now integrated in
+src/CharacterViews.h, matching the original call at 0068356F to 00694D00.
+The shared Character14 definition and the isolated candidate view have the
+same complete fields and members; neither its layout nor vtable changes.
+Both promoted source bodies retain their zero-difference candidate bodies.
+
+The actual shared-header scope was compiled serially with pinned VC7.1:
+302 accepted owners in 175 source files, 1,993,900 complete contribution bytes,
+all zero-difference. Their 168 public certificates and corresponding match
+rows now contain those actual fresh comparisons. All 25 generated string
+sections also equal their complete original destinations including terminators.
+The only recipe changes are generated $L/$SG aliases advancing by one in 58
+consumers; original destinations, offsets, extents and profiles are unchanged.
+The three already unfinished Character10/19/17 state candidates were compiled
+before and after the declaration and retain identical complete COFF payloads,
+source identities and relocation locations/types/targets, apart from those
+compiler-generated aliases. Their known gaps remain open.
+
+This shared-header checkpoint adds no source/Exact ledger credit by itself.
+Finish source-specific canonical acceptance of both promoted state owners
+before removing the temporary Ikumi workbench context. The separate accepted
+Nagamori helper view is unchanged and remains required by its consumers.

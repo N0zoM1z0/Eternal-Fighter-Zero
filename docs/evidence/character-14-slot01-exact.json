@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authority": "complete native codegen; every owner byte and all original-bound call relocations compared without masks",
-  "method": "selected serial pinned VC7.1 native replay of final source; no shared-header changes or other-owner replay",
+  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated.",
   "boundary_review": {
     "address": "0x006A93F0",
     "exclusive_end": "0x006AB058",
@@ -486,15 +486,15 @@
       "target_address": "0x006A93F0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "842c7d85754c5a63d4adacca6b88d61427f90a3ddd6b114d7addbb9ed8422a67",
+      "object_sha256": "f951b6d5c5f4d6820ecb9945bfede463042e1e7ef4e7e4b36694dc1fe421e42e",
       "source_sha256": "541b0985d682b1a57b009d13017ad4afe7eb22ac69329a05baafd670b9c720e7",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "1b053657bcc57b38c35273d8ebc11230d694db8eefa14941d6046a71588f04a3"
+        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "d2606879ab95c19bcb6a2a030aa49afe2bea34613d13fd62a2754a5a768666b9",
+      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "2d0f5982dd80aa337680e15f1584791916a3688f45a167d2e9ea560489d89aec",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
