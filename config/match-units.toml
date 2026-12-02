@@ -262789,3 +262789,762 @@ type = "DIR32"
 symbol = "$L62529"
 target = 0x006673E9
 evidence = "Original code/table operand 00667502; reviewed owned compiler label $L62529 at owner offset A6B9."
+
+[units.character-20-slot04]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character20Action.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-20-slot04/Character20Action.obj"
+symbol = "?Slot04@Character20@@UAEXXZ"
+target_address = 0x00653E80
+size = 13942
+
+[[units.character-20-slot04.relocations]]
+offset = 135
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe 00653F07 original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 309
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00653FB5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 330
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00653FCA original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 471
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654057 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 645
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654105 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 709
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654145 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 887
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006541F7 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 996
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654264 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 1174
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654316 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 1284
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654384 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 1463
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654437 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 1573
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006544A5 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 1752
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654558 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 1862
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006545C6 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 2041
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654679 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 2151
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006546E7 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 2330
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 0065479A original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 2420
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006547F4 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 2616
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006548B8 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 2679
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006548F7 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 2875
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006549BB original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 2955
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654A0B original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 3151
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654ACF original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 3215
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654B0F original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 3393
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654BC1 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 3502
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654C2E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 3680
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654CE0 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 3790
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654D4E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 3969
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654E01 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 4079
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00654E6F original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 4258
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00654F22 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 4511
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0065501F original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 4541
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 0065503D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 4793
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655139 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 4823
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00655157 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 5076
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655254 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 5106
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00655272 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 5358
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0065536E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 5388
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 0065538C original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 5641
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655489 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 5671
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006554A7 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 5923
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006555A3 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 5953
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006555C1 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 6206
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006556BE original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 6236
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006556DC original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 6488
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006557D8 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 6518
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006557F6 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 6771
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006558F3 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 6801
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00655911 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 6895
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe 0065596F original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7073
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655A21 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7118
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00655A4E original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 7193
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655A99 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7273
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655AE9 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7303
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655B07 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7428
+type = "DIR32"
+symbol = "__real@c044000000000000"
+target = 0x00787E48
+evidence = "EFZ.exe 00655B84 original x87 operand 00787E48; initialized COFF and PE bytes 00000000000044c0 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7584
+type = "REL32"
+symbol = "?FaceOpponent@Secondary@@QAEHXZ"
+target = 0x0040E630
+evidence = "EFZ.exe 00655C20 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 7691
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655C8B original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7721
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655CA9 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 7976
+type = "REL32"
+symbol = "?FaceOpponent@Secondary@@QAEHXZ"
+target = 0x0040E630
+evidence = "EFZ.exe 00655DA8 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 8042
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655DEA original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 8158
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655E5E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 8188
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655E7C original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 8378
+type = "REL32"
+symbol = "?FaceOpponent@Secondary@@QAEHXZ"
+target = 0x0040E630
+evidence = "EFZ.exe 00655F3A original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 8464
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655F90 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 8494
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00655FAE original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 8677
+type = "REL32"
+symbol = "?FaceOpponent@Secondary@@QAEHXZ"
+target = 0x0040E630
+evidence = "EFZ.exe 00656065 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 8789
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 006560D5 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 8932
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656164 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 9133
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 0065622D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 9183
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0065625F original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 9206
+type = "DIR32"
+symbol = "__real@c039000000000000"
+target = 0x00788A48
+evidence = "EFZ.exe 00656276 original x87 operand 00788A48; initialized COFF and PE bytes 00000000000039c0 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 9398
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656336 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 9570
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006563E2 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 9796
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006564C4 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 10021
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006565A5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 10140
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 0065661C original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 10190
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0065664E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 10213
+type = "DIR32"
+symbol = "__real@c03e000000000000"
+target = 0x00787E30
+evidence = "EFZ.exe 00656665 original x87 operand 00787E30; initialized COFF and PE bytes 0000000000003ec0 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 10405
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656725 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 10578
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006567D2 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 10804
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006568B4 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 11049
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006569A9 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 11181
+type = "DIR32"
+symbol = "__real@c051800000000000"
+target = 0x00787E40
+evidence = "EFZ.exe 00656A2D original x87 operand 00787E40; initialized COFF and PE bytes 00000000008051c0 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 11211
+type = "DIR32"
+symbol = "__real@4051800000000000"
+target = 0x00787E38
+evidence = "EFZ.exe 00656A4B original x87 operand 00787E38; initialized COFF and PE bytes 0000000000805140 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 11289
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656A99 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 11465
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656B49 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 11584
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656BC0 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 11634
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00656BF2 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 11711
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 00656C3F original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 11745
+type = "DIR32"
+symbol = "__real@4059000000000000"
+target = 0x007875D0
+evidence = "EFZ.exe 00656C61 original x87 operand 007875D0; initialized COFF and PE bytes 0000000000005940 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 11773
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00656C7D original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 11987
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656D53 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 12013
+type = "DIR32"
+symbol = "__real@c039000000000000"
+target = 0x00788A48
+evidence = "EFZ.exe 00656D6D original x87 operand 00788A48; initialized COFF and PE bytes 00000000000039c0 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 12205
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656E2D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 12382
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656EDE original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 12632
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00656FD8 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 12858
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006570BA original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 12934
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00657106 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 12991
+type = "DIR32"
+symbol = "__real@c03e000000000000"
+target = 0x00787E30
+evidence = "EFZ.exe 0065713F original x87 operand 00787E30; initialized COFF and PE bytes 0000000000003ec0 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 13025
+type = "DIR32"
+symbol = "__real@403e000000000000"
+target = 0x00787D88
+evidence = "EFZ.exe 00657161 original x87 operand 00787D88; initialized COFF and PE bytes 0000000000003e40 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 13239
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00657237 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 13262
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0065724E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 13461
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 00657315 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 13637
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006573C5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[[units.character-20-slot04.relocations]]
+offset = 13841
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00657491 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-20-slot04.relocations]]
+offset = 13925
+type = "REL32"
+symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
+target = 0x0040F170
+evidence = "EFZ.exe 006574E5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."

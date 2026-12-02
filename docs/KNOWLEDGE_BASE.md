@@ -10584,3 +10584,33 @@ Preserve the following original-byte findings:
 The completed workbench draft was removed. Kano's large state candidate
 remains independently unfinished; accepting this effect owner does not close
 that register gap or whole-product/runtime work.
+
+### Kano exact action selection
+
+Character20::Slot04 at 0x00653E80 is strict Exact in
+src/Character20Action.cpp: 13,942/13,942 bytes and 107 original-bound
+relocations, zero differences after final-source selected replay. Complete
+boundary ends at 006574F6 after RET at 006574F5, followed by ten CC bytes
+before Slot01 at 00657500. Original vtable operand 00788C88, 3,444 decoded
+instructions, 555 local branches, 0x14 frame and EBP-0x4 receiver are reviewed.
+All 52 virtual pose resets, 48 ClearBufferedButtons calls, four FaceOpponent
+calls and 55 initialized floating operands retain native inputs/order.
+Certificate: docs/evidence/character-20-slot04-exact.json.
+
+Nineteen original charged branches test field3150 >=10000 after state
+selection, set subframe seven, clear its clock and leave charge at the
+original per-action value: zero, 2500, 5000 or 7500. Keep their common return
+after the conditional stores. The low-health command 0xAD is restricted to
+states 168/169, health **<3333**, meter >=3000 and ground Y ==0, selecting
+state 315. It does not inherit MizukaB's <=3333 threshold.
+
+The initial command-0x34 cancel has asymmetric collision-six handling:
+field0118 >=500 with collision result >1 can use the resource path, whereas
+the positive field0120 alternative additionally rejects collision six.
+Do not merge those tests into one shared rejection. Later action gates retain
+their native >=2 comparison spelling. Direction products evaluate opponent X
+minus player X before multiplying by 1-2*command; byte action/dash counters
+use their actual increments. Two complete airborne button gates retain their
+positive sequence/frame/collision conditions and original shared returns.
+No shared header changed, no other unit was replayed, and the completed
+action draft was removed. Kano's state and command owners remain separate.

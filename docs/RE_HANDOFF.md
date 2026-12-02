@@ -3009,3 +3009,20 @@ No shared-header edits or other owner replay; the completed effect draft was
 removed. Kano Slot04 at 00653E80 and Slot02 at 00657EA0 are useful substantial
 owners with the existing field view. Larger state candidates and the remaining
 origin/boundary reviews remain open independently.
+
+### Kano Slot04 complete exact recovery
+
+Character20::Slot04 at 0x00653E80 is strict Exact in
+src/Character20Action.cpp: 13,942 bytes, 107 original-bound relocations,
+zero differences after final-source selected replay. All 3,444 instructions,
+555 local branches, original vtable operand 00788C88, 0x14 frame and complete
+return/alignment boundary are reviewed. All 52 resets, 48 button clears,
+four facing calls and nineteen charged frame overrides are restored.
+Preserve health <3333, the initial cancel's collision-six asymmetry, actual
+charge residues, direction evaluation and byte increments. Certificate:
+docs/evidence/character-20-slot04-exact.json. No shared-header edits or other
+owner replay; the completed draft was removed.
+
+Kano Slot02 at 00657EA0 is the next bounded command owner. His large state
+candidate at 006429C0 remains independently open, including its older
+concrete-register gap. Continue on main with selected complete comparisons.
