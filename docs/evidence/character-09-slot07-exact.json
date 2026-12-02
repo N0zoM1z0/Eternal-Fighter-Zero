@@ -1,0 +1,1448 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every code byte, owned table and original-bound relocation compared without masks",
+  "method": "selected serial pinned VC7.1 native replay; no shared-header edits or whole-cohort replay",
+  "boundary_review": {
+    "address": "0x0044DB60",
+    "exclusive_end": "0x0045184B",
+    "size": 15595,
+    "code_size": 15383,
+    "instructions": 3519,
+    "frame": "0x184",
+    "receiver": "EBP-0x5C",
+    "saved_registers": [
+      "EBX",
+      "ESI"
+    ],
+    "vtable": "0x00788138",
+    "vtable_slot": 7,
+    "vtable_operand": "0x00788154",
+    "terminal_return": "0x00451776",
+    "following_alignment_bytes": 5,
+    "next_owner": "0x00451850",
+    "internal_direct_branches": 242,
+    "indirect_dispatch": "0x0044DCBB",
+    "explicit_cases": 27,
+    "selector_range": [
+      400,
+      499
+    ],
+    "default_selectors": 73,
+    "address_table": {
+      "address": "0x00451777",
+      "size": 112,
+      "destinations": [
+        "0x0044DCC2",
+        "0x0044DF51",
+        "0x0044E29E",
+        "0x0044E5EB",
+        "0x0044E741",
+        "0x0044E89E",
+        "0x0044E974",
+        "0x0044EA8D",
+        "0x0044EB63",
+        "0x0044EDCC",
+        "0x0044F03B",
+        "0x0044F2AA",
+        "0x0044F519",
+        "0x0044F788",
+        "0x0044F9F7",
+        "0x0044FACD",
+        "0x0044FBA3",
+        "0x0044FD9B",
+        "0x0044FE71",
+        "0x00450206",
+        "0x0045059B",
+        "0x00450739",
+        "0x00450880",
+        "0x004509A8",
+        "0x00450F21",
+        "0x004512BD",
+        "0x00451653",
+        "0x00451756"
+      ]
+    },
+    "selector_table": {
+      "address": "0x004517E7",
+      "size": 100
+    },
+    "direct_calls": 52,
+    "floating_conversions": 34,
+    "rand_calls": 16,
+    "virtual_emit_calls": 17,
+    "virtual_remove_calls": 28,
+    "relocations": 143,
+    "initialized_floating_operands": 61,
+    "local_relocations": 30,
+    "restored_early_exits": [
+      "0x0044DE70",
+      "0x00450E40",
+      "0x004511BF",
+      "0x00451555"
+    ]
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 15595,
+      "matched_bytes": 15595,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 55,
+          "target": 4215952,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0EffectSpawn@@QAE@XZ",
+          "evidence": "EFZ.exe 0044DB97 original direct call to 00405490; established canonical symbol ??0EffectSpawn@@QAE@XZ.",
+          "addend": 0
+        },
+        {
+          "offset": 288,
+          "target": 4272272,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z",
+          "evidence": "EFZ.exe 0044DC80 original direct call to 00413090; established canonical symbol ?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z.",
+          "addend": 0
+        },
+        {
+          "offset": 343,
+          "target": 4528103,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62892",
+          "evidence": "Original code/table operand 0044DCB7; reviewed owned compiler label $L62892 at owner offset 3C87.",
+          "local_target_offset": 15495,
+          "addend": 0
+        },
+        {
+          "offset": 350,
+          "target": 4527991,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62954",
+          "evidence": "Original code/table operand 0044DCBE; reviewed owned compiler label $L62954 at owner offset 3C17.",
+          "local_target_offset": 15383,
+          "addend": 0
+        },
+        {
+          "offset": 472,
+          "target": 7897504,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404c000000000000",
+          "evidence": "EFZ.exe 0044DD38 original x87 operand 007881A0; initialized COFF and PE bytes 0000000000004c40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 588,
+          "target": 7897496,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4042800000000000",
+          "evidence": "EFZ.exe 0044DDAC original x87 operand 00788198; initialized COFF and PE bytes 0000000000804240 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 689,
+          "target": 7897488,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4050000000000000",
+          "evidence": "EFZ.exe 0044DE11 original x87 operand 00788190; initialized COFF and PE bytes 0000000000005040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1102,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "EFZ.exe 0044DFAE original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1150,
+          "target": 7896872,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f8a9fbe76c8b439",
+          "evidence": "EFZ.exe 0044DFDE original x87 operand 00787F28; initialized COFF and PE bytes 39b4c876be9f8a3f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1210,
+          "target": 7896536,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa1eb851eb851ec",
+          "evidence": "EFZ.exe 0044E01A original x87 operand 00787DD8; initialized COFF and PE bytes ec51b81e85eba13f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1254,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 0044E046 original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1279,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 0044E05F original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1350,
+          "target": 7896248,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff0000000000000",
+          "evidence": "EFZ.exe 0044E0A6 original x87 operand 00787CB8; initialized COFF and PE bytes 000000000000f0bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1375,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "EFZ.exe 0044E0BF original x87 operand 00787D98; initialized COFF and PE bytes 000000000000f8bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1541,
+          "target": 7896296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404e000000000000",
+          "evidence": "EFZ.exe 0044E165 original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1947,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "EFZ.exe 0044E2FB original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1995,
+          "target": 7896872,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f8a9fbe76c8b439",
+          "evidence": "EFZ.exe 0044E32B original x87 operand 00787F28; initialized COFF and PE bytes 39b4c876be9f8a3f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2055,
+          "target": 7896536,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa1eb851eb851ec",
+          "evidence": "EFZ.exe 0044E367 original x87 operand 00787DD8; initialized COFF and PE bytes ec51b81e85eba13f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2099,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 0044E393 original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2124,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 0044E3AC original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2195,
+          "target": 7896248,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff0000000000000",
+          "evidence": "EFZ.exe 0044E3F3 original x87 operand 00787CB8; initialized COFF and PE bytes 000000000000f0bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2220,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "EFZ.exe 0044E40C original x87 operand 00787D98; initialized COFF and PE bytes 000000000000f8bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2386,
+          "target": 7896296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404e000000000000",
+          "evidence": "EFZ.exe 0044E4B2 original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3143,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0044E7A7 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4314,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044EC3A original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 4372,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044EC74 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 4931,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044EEA3 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 4995,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044EEE3 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 5554,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F112 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 5618,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F152 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 6177,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F381 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 6241,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F3C1 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 6800,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F5F0 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 6864,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F630 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 7423,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F85F original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 7487,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044F89F original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 8441,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044FC59 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 8480,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 0044FC80 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 9070,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "EFZ.exe 0044FECE original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9118,
+          "target": 7896304,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f847ae147ae147b",
+          "evidence": "EFZ.exe 0044FEFE original x87 operand 00787CF0; initialized COFF and PE bytes 7b14ae47e17a843f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9178,
+          "target": 7897480,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f789374bc6a7efa",
+          "evidence": "EFZ.exe 0044FF3A original x87 operand 00788188; initialized COFF and PE bytes fa7e6abc7493783f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9238,
+          "target": 7896536,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa1eb851eb851ec",
+          "evidence": "EFZ.exe 0044FF76 original x87 operand 00787DD8; initialized COFF and PE bytes ec51b81e85eba13f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9282,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 0044FFA2 original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9307,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 0044FFBB original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9378,
+          "target": 7896248,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff0000000000000",
+          "evidence": "EFZ.exe 00450002 original x87 operand 00787CB8; initialized COFF and PE bytes 000000000000f0bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9403,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "EFZ.exe 0045001B original x87 operand 00787D98; initialized COFF and PE bytes 000000000000f8bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9581,
+          "target": 7896296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404e000000000000",
+          "evidence": "EFZ.exe 004500CD original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9987,
+          "target": 7897008,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fb999999999999a",
+          "evidence": "EFZ.exe 00450263 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10035,
+          "target": 7897472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f7cac083126e979",
+          "evidence": "EFZ.exe 00450293 original x87 operand 00788180; initialized COFF and PE bytes 79e9263108ac7c3f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10095,
+          "target": 7897464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f889374bc6a7efa",
+          "evidence": "EFZ.exe 004502CF original x87 operand 00788178; initialized COFF and PE bytes fa7e6abc7493883f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10155,
+          "target": 7896536,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa1eb851eb851ec",
+          "evidence": "EFZ.exe 0045030B original x87 operand 00787DD8; initialized COFF and PE bytes ec51b81e85eba13f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10199,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 00450337 original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10224,
+          "target": 7893800,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4000000000000000",
+          "evidence": "EFZ.exe 00450350 original x87 operand 00787328; initialized COFF and PE bytes 0000000000000040 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10295,
+          "target": 7896248,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff0000000000000",
+          "evidence": "EFZ.exe 00450397 original x87 operand 00787CB8; initialized COFF and PE bytes 000000000000f0bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10320,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "EFZ.exe 004503B0 original x87 operand 00787D98; initialized COFF and PE bytes 000000000000f8bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10498,
+          "target": 7896296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404e000000000000",
+          "evidence": "EFZ.exe 00450462 original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10899,
+          "target": 7897240,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4039000000000000",
+          "evidence": "EFZ.exe 004505F3 original x87 operand 00788098; initialized COFF and PE bytes 0000000000003940 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11566,
+          "target": 7896864,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bf947ae147ae147b",
+          "evidence": "EFZ.exe 0045088E original x87 operand 00787F20; initialized COFF and PE bytes 7b14ae47e17a94bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11965,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450A1D original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12003,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450A43 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12070,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450A86 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12108,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450AAC original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12175,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450AEF original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12213,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450B15 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12280,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450B58 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12306,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450B72 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12370,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450BB2 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12408,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450BD8 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12475,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450C1B original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12513,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450C41 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12580,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450C84 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12618,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450CAA original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12685,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450CED original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12723,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450D13 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12790,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450D56 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12826,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450D7A original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12893,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450DBD original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 12931,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "EFZ.exe 00450DE3 original direct call to 007783B8; established canonical symbol __ftol2.",
+          "addend": 0
+        },
+        {
+          "offset": 13326,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 00450F6E original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13344,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 00450F80 original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13408,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 00450FC0 original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13436,
+          "target": 7897040,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff3333333333333",
+          "evidence": "EFZ.exe 00450FDC original x87 operand 00787FD0; initialized COFF and PE bytes 333333333333f33f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13447,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 00450FE7 original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13475,
+          "target": 7896552,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe6666666666666",
+          "evidence": "EFZ.exe 00451003 original x87 operand 00787DE8; initialized COFF and PE bytes 666666666666e63f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13492,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 00451014 original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13520,
+          "target": 7897032,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ffb333333333333",
+          "evidence": "EFZ.exe 00451030 original x87 operand 00787FC8; initialized COFF and PE bytes 333333333333fb3f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13532,
+          "target": 7896464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bffccccccccccccd",
+          "evidence": "EFZ.exe 0045103C original x87 operand 00787D90; initialized COFF and PE bytes cdccccccccccfcbf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13556,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 00451054 original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13584,
+          "target": 7896504,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe3333333333333",
+          "evidence": "EFZ.exe 00451070 original x87 operand 00787DB8; initialized COFF and PE bytes 333333333333e33f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13595,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 0045107B original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13623,
+          "target": 7893736,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3feccccccccccccd",
+          "evidence": "EFZ.exe 00451097 original x87 operand 007872E8; initialized COFF and PE bytes cdccccccccccec3f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13640,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 004510A8 original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 13668,
+          "target": 7896856,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff6666666666666",
+          "evidence": "EFZ.exe 004510C4 original x87 operand 00787F18; initialized COFF and PE bytes 666666666666f63f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13680,
+          "target": 7896264,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff3333333333333",
+          "evidence": "EFZ.exe 004510D0 original x87 operand 00787CC8; initialized COFF and PE bytes 333333333333f3bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13724,
+          "target": 7897048,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fa999999999999a",
+          "evidence": "EFZ.exe 004510FC original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13768,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00451128 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13800,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00451148 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14250,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 0045130A original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14268,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 0045131C original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14332,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 0045135C original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14365,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 0045137D original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14393,
+          "target": 7896144,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe0000000000000",
+          "evidence": "EFZ.exe 00451399 original x87 operand 00787C50; initialized COFF and PE bytes 000000000000e03f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14410,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 004513AA original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14438,
+          "target": 7896392,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff8000000000000",
+          "evidence": "EFZ.exe 004513C6 original x87 operand 00787D48; initialized COFF and PE bytes 000000000000f83f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14450,
+          "target": 7896472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff8000000000000",
+          "evidence": "EFZ.exe 004513D2 original x87 operand 00787D98; initialized COFF and PE bytes 000000000000f8bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14474,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 004513EA original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14502,
+          "target": 7896144,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe0000000000000",
+          "evidence": "EFZ.exe 00451406 original x87 operand 00787C50; initialized COFF and PE bytes 000000000000e03f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14513,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 00451411 original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14541,
+          "target": 7896448,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fe999999999999a",
+          "evidence": "EFZ.exe 0045142D original x87 operand 00787D80; initialized COFF and PE bytes 9a9999999999e93f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14558,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "EFZ.exe 0045143E original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 14586,
+          "target": 7897040,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff3333333333333",
+          "evidence": "EFZ.exe 0045145A original x87 operand 00787FD0; initialized COFF and PE bytes 333333333333f33f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14598,
+          "target": 7896248,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@bff0000000000000",
+          "evidence": "EFZ.exe 00451466 original x87 operand 00787CB8; initialized COFF and PE bytes 000000000000f0bf agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14642,
+          "target": 7896224,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3f9eb851eb851eb8",
+          "evidence": "EFZ.exe 00451492 original x87 operand 00787CA0; initialized COFF and PE bytes b81e85eb51b89e3f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14686,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 004514BE original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14718,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 004514DE original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15383,
+          "target": 4512962,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62537",
+          "evidence": "Original code/table operand 00451777; reviewed owned compiler label $L62537 at owner offset 162.",
+          "local_target_offset": 354,
+          "addend": 0
+        },
+        {
+          "offset": 15387,
+          "target": 4513617,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62559",
+          "evidence": "Original code/table operand 0045177B; reviewed owned compiler label $L62559 at owner offset 3F1.",
+          "local_target_offset": 1009,
+          "addend": 0
+        },
+        {
+          "offset": 15391,
+          "target": 4514462,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62574",
+          "evidence": "Original code/table operand 0045177F; reviewed owned compiler label $L62574 at owner offset 73E.",
+          "local_target_offset": 1854,
+          "addend": 0
+        },
+        {
+          "offset": 15395,
+          "target": 4515307,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62589",
+          "evidence": "Original code/table operand 00451783; reviewed owned compiler label $L62589 at owner offset A8B.",
+          "local_target_offset": 2699,
+          "addend": 0
+        },
+        {
+          "offset": 15399,
+          "target": 4515649,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62596",
+          "evidence": "Original code/table operand 00451787; reviewed owned compiler label $L62596 at owner offset BE1.",
+          "local_target_offset": 3041,
+          "addend": 0
+        },
+        {
+          "offset": 15403,
+          "target": 4515998,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62603",
+          "evidence": "Original code/table operand 0045178B; reviewed owned compiler label $L62603 at owner offset D3E.",
+          "local_target_offset": 3390,
+          "addend": 0
+        },
+        {
+          "offset": 15407,
+          "target": 4516212,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62607",
+          "evidence": "Original code/table operand 0045178F; reviewed owned compiler label $L62607 at owner offset E14.",
+          "local_target_offset": 3604,
+          "addend": 0
+        },
+        {
+          "offset": 15411,
+          "target": 4516493,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62612",
+          "evidence": "Original code/table operand 00451793; reviewed owned compiler label $L62612 at owner offset F2D.",
+          "local_target_offset": 3885,
+          "addend": 0
+        },
+        {
+          "offset": 15415,
+          "target": 4516707,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62616",
+          "evidence": "Original code/table operand 00451797; reviewed owned compiler label $L62616 at owner offset 1003.",
+          "local_target_offset": 4099,
+          "addend": 0
+        },
+        {
+          "offset": 15419,
+          "target": 4517324,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62630",
+          "evidence": "Original code/table operand 0045179B; reviewed owned compiler label $L62630 at owner offset 126C.",
+          "local_target_offset": 4716,
+          "addend": 0
+        },
+        {
+          "offset": 15423,
+          "target": 4517947,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62644",
+          "evidence": "Original code/table operand 0045179F; reviewed owned compiler label $L62644 at owner offset 14DB.",
+          "local_target_offset": 5339,
+          "addend": 0
+        },
+        {
+          "offset": 15427,
+          "target": 4518570,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62658",
+          "evidence": "Original code/table operand 004517A3; reviewed owned compiler label $L62658 at owner offset 174A.",
+          "local_target_offset": 5962,
+          "addend": 0
+        },
+        {
+          "offset": 15431,
+          "target": 4519193,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62672",
+          "evidence": "Original code/table operand 004517A7; reviewed owned compiler label $L62672 at owner offset 19B9.",
+          "local_target_offset": 6585,
+          "addend": 0
+        },
+        {
+          "offset": 15435,
+          "target": 4519816,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62686",
+          "evidence": "Original code/table operand 004517AB; reviewed owned compiler label $L62686 at owner offset 1C28.",
+          "local_target_offset": 7208,
+          "addend": 0
+        },
+        {
+          "offset": 15439,
+          "target": 4520439,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62700",
+          "evidence": "Original code/table operand 004517AF; reviewed owned compiler label $L62700 at owner offset 1E97.",
+          "local_target_offset": 7831,
+          "addend": 0
+        },
+        {
+          "offset": 15443,
+          "target": 4520653,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62704",
+          "evidence": "Original code/table operand 004517B3; reviewed owned compiler label $L62704 at owner offset 1F6D.",
+          "local_target_offset": 8045,
+          "addend": 0
+        },
+        {
+          "offset": 15447,
+          "target": 4520867,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62708",
+          "evidence": "Original code/table operand 004517B7; reviewed owned compiler label $L62708 at owner offset 2043.",
+          "local_target_offset": 8259,
+          "addend": 0
+        },
+        {
+          "offset": 15451,
+          "target": 4521371,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62719",
+          "evidence": "Original code/table operand 004517BB; reviewed owned compiler label $L62719 at owner offset 223B.",
+          "local_target_offset": 8763,
+          "addend": 0
+        },
+        {
+          "offset": 15455,
+          "target": 4521585,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62723",
+          "evidence": "Original code/table operand 004517BF; reviewed owned compiler label $L62723 at owner offset 2311.",
+          "local_target_offset": 8977,
+          "addend": 0
+        },
+        {
+          "offset": 15459,
+          "target": 4522502,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62739",
+          "evidence": "Original code/table operand 004517C3; reviewed owned compiler label $L62739 at owner offset 26A6.",
+          "local_target_offset": 9894,
+          "addend": 0
+        },
+        {
+          "offset": 15463,
+          "target": 4523419,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62755",
+          "evidence": "Original code/table operand 004517C7; reviewed owned compiler label $L62755 at owner offset 2A3B.",
+          "local_target_offset": 10811,
+          "addend": 0
+        },
+        {
+          "offset": 15467,
+          "target": 4523833,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62763",
+          "evidence": "Original code/table operand 004517CB; reviewed owned compiler label $L62763 at owner offset 2BD9.",
+          "local_target_offset": 11225,
+          "addend": 0
+        },
+        {
+          "offset": 15471,
+          "target": 4524160,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62769",
+          "evidence": "Original code/table operand 004517CF; reviewed owned compiler label $L62769 at owner offset 2D20.",
+          "local_target_offset": 11552,
+          "addend": 0
+        },
+        {
+          "offset": 15475,
+          "target": 4524456,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62774",
+          "evidence": "Original code/table operand 004517D3; reviewed owned compiler label $L62774 at owner offset 2E48.",
+          "local_target_offset": 11848,
+          "addend": 0
+        },
+        {
+          "offset": 15479,
+          "target": 4525857,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62842",
+          "evidence": "Original code/table operand 004517D7; reviewed owned compiler label $L62842 at owner offset 33C1.",
+          "local_target_offset": 13249,
+          "addend": 0
+        },
+        {
+          "offset": 15483,
+          "target": 4526781,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62859",
+          "evidence": "Original code/table operand 004517DB; reviewed owned compiler label $L62859 at owner offset 375D.",
+          "local_target_offset": 14173,
+          "addend": 0
+        },
+        {
+          "offset": 15487,
+          "target": 4527699,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62876",
+          "evidence": "Original code/table operand 004517DF; reviewed owned compiler label $L62876 at owner offset 3AF3.",
+          "local_target_offset": 15091,
+          "addend": 0
+        },
+        {
+          "offset": 15491,
+          "target": 4527958,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L62529",
+          "evidence": "Original code/table operand 004517E3; reviewed owned compiler label $L62529 at owner offset 3BF6.",
+          "local_target_offset": 15350,
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "8d25266efb561504037c046ec7659065b88140212fd88876040bd30cba1b7706",
+      "target_extent_sha256": "8d25266efb561504037c046ec7659065b88140212fd88876040bd30cba1b7706",
+      "code_size": 15383,
+      "local_data_bytes": 212,
+      "local_data": [
+        {
+          "offset": 15383,
+          "size": 112,
+          "kind": "switch-address-table",
+          "evidence": "docs/KNOWLEDGE_BASE.md#remaining-character-owner-review; original 28-entry address table at 0x00451777, all destinations are distinct reviewed instruction starts"
+        },
+        {
+          "offset": 15495,
+          "size": 100,
+          "kind": "switch-index-table",
+          "evidence": "docs/KNOWLEDGE_BASE.md#remaining-character-owner-review; original selector at 0x004517E7 spans IDs 400..499, with 27 cases and 73 default selectors, ending at 0x0045184B before alignment"
+        }
+      ],
+      "unit": "character-09-slot07",
+      "symbol": "?Slot07@Character09@@UAEXXZ",
+      "target_address": "0x0044DB60",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "4fa5a5a083db33027a6cf29cc74677d4ccd47913b9b7ba77bcbe597d715e76b5",
+      "object_sha256": "49988d8e827aa46efa13281fd1dcdab51324cdfad75b1ec2b714d4366f464ff7",
+      "source_sha256": "8811358e9e45ca8a5d3d3b462437ca5b4fc0bc0825132825db5cece6907c6aec",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "ababb2a96cf124a39e743f419b6f7d8fce6bc3b9f7e3e68f73940e76149df110",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "e5ed2b403138af91ef1646f10fa5776e15305602ffa671b3dd1a39e2822ca8c2",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

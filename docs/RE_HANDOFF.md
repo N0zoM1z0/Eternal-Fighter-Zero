@@ -2880,3 +2880,24 @@ The sixteen XAMtoTagTab bytes at 0078F0BC match 87disp.obj, but __trandisp1
 and __trandisp2 still tail-jump through an input descriptor. Review the
 actual descriptor ownership and computed targets before accepting those
 boundaries. Their origin/boundary rows remain unreviewed.
+
+### Sayuri Slot07 complete exact recovery
+
+Character09::Slot07 at 0x0044DB60 is strict Exact in the separate
+src/Character09EffectUpdate.cpp: 15,595/15,595 bytes including both complete
+tables, 143 original-bound relocations and zero differences after canonical
+selected replay of the final source. Original vtable operand 00788154,
+3,519 instructions, 242 local branches, 27 cases, all 28 table targets,
+0x184 frame and complete return/alignment boundary are reviewed. All 34 casts,
+seventeen emissions, 28 removals and sixteen RNG calls retain actual inputs
+and order. Preserve state 400's positive range gate and early exit, the four
+camera-removal paths that still advance animation, separate stage gates and
+all four restored early switch exits. Certificate:
+docs/evidence/character-09-slot07-exact.json. No shared-header edits or other
+owner replay; the existing Character09Effects.cpp remains unchanged and the
+completed workbench draft was removed.
+
+Useful next owners with existing layouts include Character18::Slot04 at
+004D2BB0 and Slot02 at 004D5AD0. Ayu and Nanase effect work still needs opaque
+layout recovery and selected consumer comparisons. The larger state owners,
+NayukiB register cycle and CRT dynamic descriptors remain independently open.

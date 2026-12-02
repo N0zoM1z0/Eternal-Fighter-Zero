@@ -10267,3 +10267,45 @@ __trandisp1/__trandisp2 routines mask AL to 0x0F before XLAT and finish with
 an indirect jump through the input descriptor at [EDX + tag + 0x10]. Their
 computed destination set and descriptor ownership remain unreviewed; the
 table match alone does not close those owners. They retain unreviewed status.
+
+### Sayuri exact local-effect update
+
+Character09::Slot07 at 0x0044DB60 is strict Exact in
+src/Character09EffectUpdate.cpp. Final promoted-source canonical selected
+replay of character-09-slot07 compares all 15,595 bytes and 143 original-bound
+relocations with zero differences: 15,383 code bytes through RET at 00451776,
+the complete 112-byte/28-entry address table at 00451777 and 100-byte selector
+at 004517E7. Exclusive end 0045184B precedes five CC bytes and the next owner
+at 00451850. Original vtable operand 00788154, 3,519 instructions, 242 direct
+local branches, all 28 table destinations, 27 explicit cases, 73 default
+selectors, 0x184 frame, EBP-0x5C receiver and saved EBX/ESI are reviewed.
+Certificate: docs/evidence/character-09-slot07-exact.json.
+
+The 52 direct calls comprise 34 __ftol2 casts, sixteen rand calls and the
+spawn constructor/reset helper. All 61 initialized floating operands and
+thirty local relocations agree, including both dispatch addresses and every
+table entry. Seventeen virtual emissions and 28 removals preserve original
+order. All casts take the original effect/player X/Y inputs. States 408..410
+spawn palette-4 children at facing-relative X + 63 and Y - 93; states 411/412
+use X + 48 and Y - 53, while state 413 uses X + 43 and Y - 53. State 416's
+child instead uses the original effect Y + 160.
+
+State 400 accepts player states 150..156 or 168..170. Its three position
+groups use player Y - 56/-37/-64 and facing * 28 + player X. Failure removes
+the effect, clears field3148 and exits before advancing the clock. Keep the
+native positive range gates and their following shared animation block.
+States 401/402/419/420 remove outside camera bounds expanded by twenty or
+at Y > 60, decrement field314c, and still advance their clocks. Their
+completed animation loop resets frame before incrementing field3154 below
+five. State 419 adds 0.01/0.006 to X/Y velocity before its sixth-stage fall;
+state 420 instead adds 0.007/0.012. Preserve each actual pair of separate
+field3154 < 6 gates, rather than merging them.
+
+States 421/422 decrement tick after its increment while hitstop is positive.
+State 495's removal continues through animation; state 496's ten-part burst
+clears field3144 and exits. Keep all four restored early switch jumps at
+0044DE70, 00450E40, 004511BF and 00451555, each targeting 00451756. The final
+two RNG cases preserve this owner's measured weights and addition order,
+including negative offset additions and state 498's unmultiplied first X
+term. Only the new update unit was replayed. Shared headers and the existing
+Character09Effects.cpp owners are unchanged; the completed draft was removed.
