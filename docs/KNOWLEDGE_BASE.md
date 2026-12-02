@@ -10874,33 +10874,6 @@ real UpdateAlternateState declaration is still absent from the shared view;
 recover the complete candidates before planning that declaration's actual
 consumer replay. Do not accept either inventory code-size-only interval.
 
-### Ikumi complete state pair: private codegen recovered
-
-The complete normal and alternate state candidates in workbench/ikumi-state
-now each compare with zero differences under the pinned native profile:
-normal 71,589 bytes / 1,575 original-bound relocations; alternate 68,796 bytes /
-1,524 relocations. Both include the entire original code and both owned tables.
-The full decoded CFGs contain 19,327 / 18,587 instructions and 1,711 / 1,661
-local branches. Their real frames are 0x440 / 0x3E8, with the receiver at
-EBP-0x54 and saved ESI. The isolated header preserves the shared field layout
-and adds the observed nonvirtual alternate-state member. These are private
-candidate comparisons, without baseline source or Exact ledger credit yet.
-
-Recover positive ordered landing/proximity branches before animation, native
-frame/integer threshold immediates, fourteen alternate and sixteen normal
-original epilogue exits and separate repeat exits in states 178/249/300.
-State 178 actually stores its updated velocity twice before its clamp. The
-alternate state 308 performs a random-facing branch, then overwrites the
-result unconditionally at 006A2F1A before emission. Typed Ghidra removes that
-branch; the complete original instructions establish both paths and the
-following overwrite. Normal mode retains two random choices instead. Keep
-these original stores and RNG order rather than treating decompilation as
-complete original source.
-
-Next integrate the real UpdateAlternateState declaration with the actual
-shared-header consumer comparisons, then compile and compare both final
-sources canonically. Keep the temporary view until that integration completes;
-never replace the accepted shared header with the isolated view.
 
 ### Ikumi alternate-state shared declaration integration
 
@@ -10922,17 +10895,24 @@ before and after the declaration and retain identical complete COFF payloads,
 source identities and relocation locations/types/targets, apart from those
 compiler-generated aliases. Their known gaps remain open.
 
-This shared-header checkpoint adds no source/Exact ledger credit by itself.
-Finish source-specific canonical acceptance of both promoted state owners
-before removing the temporary Ikumi workbench context. The separate accepted
-Nagamori helper view is unchanged and remains required by its consumers.
+The following source-specific canonical comparisons now accept both final
+state owners using this shared declaration. The completed isolated Ikumi
+context has been removed. The separate accepted Nagamori helper view is
+unchanged and remains required by its consumers.
 
 ### Ikumi complete exact state pair
 
-The alternate state owner at 00694D00 is now strict Exact in
-src/Character14AlternateState.cpp: 68,796/68,796 complete bytes, 1,524
-independently original-bound relocations and zero differences after canonical
-selected replay of the final source using the integrated shared declaration.
+Both complete state owners are strict Exact after canonical selected replay
+of their final sources using the integrated shared declaration:
+
+| Owner | Entry | Source | Complete bytes | Relocations |
+| --- | --- | --- | ---: | ---: |
+| Slot06 | 00683550 | src/Character14State.cpp | 71,589 | 1,575 |
+| UpdateAlternateState | 00694D00 | src/Character14AlternateState.cpp | 68,796 | 1,524 |
+
+Each comparison has zero differences across the complete code, both owned
+tables and all independently original-bound relocations. The alternate owner
+retains the following reviewed code and table scopes.
 Its 67,912 code bytes end at RET 006A5647. The complete 141-entry address
 table at 006A5648 and 320-byte selector at 006A587C end at 006A59BC;
 four following CC bytes are excluded before the constructor at 006A59C0.
@@ -10946,8 +10926,28 @@ All 779 actual calls retain their original receivers, arguments and order:
 Direct calls include 193 floating conversions, 64 frame resets, 64 facing
 updates, fifty Context emissions and fifteen RandomRange calls. All 917
 initialized floating operands and 143 local relocations are independently
-bound and included in the full comparison. Normal Slot06's signed mode-byte
-equality and direct alternate dispatch remain separate source acceptance.
+bound and included in the full comparison.
+
+Normal Slot06 contains 70,695 code bytes, its complete 143-entry address
+table at 00694977 and 322-byte selector at 00694BB3, ending at 00694CF5.
+There are 142 explicit states and 180 default selectors. All 19,327
+instructions and 1,711 local branches are reviewed, including RET 00694976
+before the tables and eleven excluded CC bytes before the alternate owner.
+The native frame is 0x440, receiver EBP-0x54 and saved register ESI. Its
+original vtable operand is 00788D8C in vtable 00788D74. It dispatches at
+0068356F only when the signed alternateMode byte equals one, then returns.
+Certificate: docs/evidence/character-14-slot06-exact.json.
+
+Normal mode retains all 835 calls: 507 direct, 212 virtual pose resets and
+116 virtual local emissions. Direct calls include 215 floating conversions,
+68 frame resets, 66 facing updates, 54 Context emissions and fourteen RNG
+calls. All 923 initialized floating operands and 145 local relocations are
+independently original-bound. Its final 32 private differences were sixteen
+epilogue destinations, including the two extra state-321 capture/blocked-hit
+exits. The capture transition sets state 322, field013e and koDelayFrames;
+the independent blocked-hit transition selects frame 14. Both exit before
+subsequent animation. Normal mode retains two original randomized-facing
+choices; the alternate overwritten choice is a distinct native path.
 
 Preserve the original ordered landing/proximity gates, actual comparison
 immediates, independent completion exits and per-mode resource behavior.
@@ -10970,5 +10970,9 @@ The TH075 Marisa Advance source and TH105 giant-action recovery notes provide
 useful hypotheses about direct member updates and independent event exits.
 EFZ's actual parallel pattern/frame arrays, signed/unsigned accesses, x87
 comparisons, VC7.1 lifetimes and complete original bytes establish this result.
-Normal state-source canonical acceptance remains pending; the isolated
-workbench context is retained until that acceptance completes.
+Both source-specific selected comparisons are complete. The temporary
+workbench sources, isolated view and completed draft notes were removed;
+no provisional header replaced the accepted shared view. Remaining substantial
+state owners with existing fields include MizukaB Slot06 at 004C04B0 and
+Nagamori Slot06 at 0049D610. The parked concrete-register gaps remain open
+until new evidence predicts a useful source/codegen change.

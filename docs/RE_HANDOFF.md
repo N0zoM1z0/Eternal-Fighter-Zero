@@ -3123,46 +3123,37 @@ recover the complete candidates, including owned tables, before integrating
 it with actual consumer comparisons. Parked state register gaps and CRT
 mutable/computed targets remain open independently. Continue on main.
 
-### Ikumi complete state pair recovered privately
+### Ikumi complete state pair canonically accepted
 
-workbench/ikumi-state now holds complete normal and alternate candidates with
-strict zero-difference private native comparisons: 71,589 bytes / 1,575
-relocations and 68,796 bytes / 1,524 relocations. Both complete tables and
-all original code/operands are included. The isolated Character14.h adds the
-real missing UpdateAlternateState declaration while retaining the shared
-layout. No source/Exact ledger credit yet. Integrate the shared declaration
-and compare its actual consumers, then promote both final sources and run
-canonical selected comparisons. Preserve the native ordered gates, 14/16
-epilogue exits, state-178 second velocity store, original repeat exits and
-alternate state-308 overwritten random-facing branch. See the workbench README.
+Both state owners are strict Exact after final-source canonical selected
+replay: normal Slot06 at 00683550 in src/Character14State.cpp is 71,589
+complete bytes / 1,575 original-bound relocations; alternate at 00694D00 in
+src/Character14AlternateState.cpp is 68,796 bytes / 1,524 relocations. Both
+comparisons have zero differences and include all original code and both
+owned tables. Native instruction counts are 19,327 / 18,587, local branches
+1,711 / 1,661 and actual calls 835 / 779. Certificates:
+docs/evidence/character-14-slot06-exact.json and
+character-14-alternate-state-exact.json.
 
-### Ikumi alternate-state shared declaration integrated
-
-UpdateAlternateState is now in the real shared Character14 view. All 302
-accepted actual consumers were replayed serially: 1,993,900 complete bytes,
-zero differences; all 25 initialized string sections also match in full.
-The 168 affected certificates and match rows were refreshed from those actual
-reports. Generated label aliases advance by one in 58 recipes; all native
-addresses, offsets, extents and profiles remain unchanged. Three unfinished
+The real nonvirtual alternate-state declaration is integrated into the shared
+view. All 302 accepted actual consumers were replayed serially: 1,993,900
+complete bytes, zero differences; all 25 initialized string sections also
+match in full. Their 168 public certificates and match rows contain those
+actual fresh reports. Generated labels advance by one in 58 recipes without
+changing native destinations, offsets, extents or profiles. Three unfinished
 state candidates retain identical before/after payloads and relocation
-locations. Their existing gaps remain open.
+locations; their existing gaps remain open.
 
-The two promoted state sources still need their source-specific canonical
-acceptance. Build/compare src/Character14AlternateState.cpp first, then
-src/Character14State.cpp with the shared header. Remove the temporary
-workbench/ikumi-state context only after both are accepted. Keep the unrelated
-accepted Nagamori helper header. Continue directly on main.
+Preserve signed mode-byte equality, ordered landing/proximity gates, native
+comparison immediates, fourteen/sixteen independent epilogue exits, separate
+repeat exits in 178/249/300, the original second velocity store in 178 and
+the alternate state-308 randomized facing followed by its unconditional
+overwrite. Normal mode's two random choices and two extra state-321 exits
+are genuine differences. The temporary Ikumi workbench sources/view/notes
+were removed; retain the separately accepted Nagamori helper header.
 
-### Ikumi alternate state canonically accepted
-
-Character14::UpdateAlternateState at 00694D00 is strict Exact in
-src/Character14AlternateState.cpp: 68,796 complete bytes, 1,524 original-bound
-relocations, zero differences after final-source canonical selected replay.
-All 18,587 instructions, 1,661 branches, 779 calls, 140 explicit states,
-both owned tables, 0x3E8 frame and full return/alignment boundary are reviewed.
-Certificate: docs/evidence/character-14-alternate-state-exact.json. Preserve
-its fourteen original epilogue exits, state-178 second velocity store,
-state-249/300 repeat returns and state-308 overwritten random-facing branch.
-The genuine shared declaration and its 302 accepted actual consumers are
-already verified. Finish src/Character14State.cpp's canonical comparison,
-then remove workbench/ikumi-state. Other state gaps remain independently open.
+Next substantial state owners with existing field views include MizukaB
+Slot06 at 004C04B0 (73,741 code bytes) and Nagamori Slot06 at 0049D610
+(66,558 code bytes). Keep parked register-gap controls pending new evidence;
+CRT mutable and computed descriptor targets remain separately open.
+Continue directly on main with complete selected comparisons.
