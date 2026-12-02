@@ -11009,3 +11009,35 @@ The unrelated 177-byte _fabs library hypothesis was inspected but remains
 open: its full pinned definition still needs independently established
 __except1 and __handle_qnan1 destinations. Its initialized 1.0 literal and
 already reviewed control/type helpers do not close those two call bindings.
+
+### MizukaB complete exact state update
+
+Character18::Slot06 at 004C04B0 is strict Exact in
+src/Character18State.cpp after final-source canonical selected replay:
+74,648 complete bytes, 1,596 original-bound relocations, zero differences.
+The full 73,741-byte code body contains 20,204 instructions, 1,923 internal
+branches and 783 actual calls. Original vtable operand 00788508, the 0x430
+frame, EBP-0x54 receiver, saved ESI and terminal RET at 004D24BC are reviewed.
+The owned 147-entry address table at 004D24BD and 319-byte selector at
+004D2709 cover states 1..319, with 146 explicit cases and 173 default selectors.
+Every table destination is a distinct decoded instruction start. The complete
+owner ends at 004D2848, before eight CC bytes and the next owner at 004D2850.
+Certificate: docs/evidence/character-18-slot06-exact.json.
+
+Preserve unsigned momentum-byte reads, native comparison immediates, ordered
+landing/collision gates and thirty independent epilogue exits. States
+300/301/302 and 317/318/319 each really write effect.owner = 1 both before the
+type and later during setup; typed decompilation omitted the first store.
+The state-314 gravity update and frame-seven landing gate require their real
+nested control flow; combining them into one comma/boolean expression adds
+an unwanted temporary under VC7.1 /Od. State 249 uses actual short compound
+decrements for both combo counters. These are target-observed operations;
+no assembly, inert storage or branch patches are used.
+
+The complete replay includes 467 direct-call relocations, 980 initialized
+floating operands and 149 owned label/table relocations. All literal bits and
+callee destinations are independently original-bound. Existing shared
+headers were sufficient, so no unrelated consumer replay was needed. The
+completed workbench draft was removed. Nagamori Slot06 at 0049D610 remains
+a substantial next owner with an existing field view; other unfinished state
+candidates and CRT origin/boundary questions remain open separately.

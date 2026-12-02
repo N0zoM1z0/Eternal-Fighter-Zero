@@ -3169,3 +3169,21 @@ fallthrough. Classified as compiler-generated linkage glue, without authored
 source/Exact credit or replay of unrelated functions. DLL code/runtime closure
 remains separate. The _fabs hypothesis still needs independently bound
 __except1 and __handle_qnan1; do not credit it from its other resolved operands.
+
+### MizukaB Slot06 complete exact recovery
+
+Character18::Slot06 at 004C04B0 is strict Exact in src/Character18State.cpp:
+74,648 complete bytes, 1,596 original-bound relocations, zero differences
+in the final-source canonical selected replay. All 20,204 instructions,
+1,923 local branches, 783 actual calls, vtable operand 00788508, 0x430 frame
+and full code/table/alignment boundary are reviewed. Both owned tables are
+included: 147 addresses plus 319 selectors. Certificate:
+docs/evidence/character-18-slot06-exact.json.
+
+Keep unsigned momentum reads, thirty separate epilogue returns, real duplicate
+owner stores in 300/301/302/317/318/319, state-249 short decrements and the
+nested state-314 gravity/landing gate. No shared-header changes or unrelated
+native replay; the completed candidate was removed. Continue on main with
+Nagamori Slot06 at 0049D610 (66,558 code bytes), or a bounded unresolved CRT
+origin/boundary question with independently bindable library evidence. The
+parked state register gaps still need a new falsifiable hypothesis.
