@@ -43,6 +43,13 @@ recorded hashes; never edit those hashes to manufacture freshness.
 
 ## Latest completed reconstruction
 
+Kaori Slot06 is accepted in `src/Character13State.cpp`: 59,305 complete
+bytes including both tables, 1,415 original-bound relocations, zero differences
+after final-source selected replay. All 131 explicit states and the real default
+are restored, including randomized throw effects, hitstop chains, scene timers
+and fades. Shared headers are unchanged; the completed workbench was removed.
+Other state owners and whole-product closure remain open.
+
 Minagi Slot06 is accepted in `src/Character21State.cpp`: 56,055 complete
 bytes including both tables, 1,297 original-bound relocations, zero differences
 after final-source selected replay. All 150 explicit states and the real default
@@ -156,15 +163,14 @@ No EFZ compiler or analyzer job was left running at handoff.
 | Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, last build 63,133 vs 63,132 bytes; state-304 register joins remain open. |
 | Kanna Slot06, 00667570 | `workbench/character19-slot06`; canonical unaccepted unit `character-19-slot06`; concrete-register gap around selector 0x68. |
 | Kano Slot06, 006429C0 | Complete `workbench/kano-state` owner: 69,717 bytes, 125 concrete-register byte differences in states250/251/254. Fresh typed CFG and cancel/else controls (2026-12-02) did not close the gap; see its concise README. |
-| Kaori Slot06, 0062A5E0 | Complete `workbench/kaori-state` natural candidate: 59,305 complete bytes, native 0x294 frame with saved ESI, 1,415 independently original-bound relocations and private strict0. Final accepted-source replay/registration pending. |
 | Mai Slot06, 00607930 | `workbench/character04-state`; legacy assembly-bearing behavioral reference, not acceptable native C++ codegen. Old patched-image validators were removed. |
 | NayukiB Slot06, 00730710 | `workbench/nayukib-state`; unit `character-17-state-slot06`; last full comparison has 157 differing bytes across states 257/258, with 1,333 original-bound relocations. |
 | Scene2 preparation, 0076CA50 | `workbench/prepare-battle`; isolated unfinished 4,029-byte candidate, including owned tables; original TU/receiver allocation remains unresolved. |
 | Video fill / conversion | `workbench/video-fill`, `workbench/video-convert-backbuffer`; natural candidates without whole-owner Exact. |
 
 Other substantial owners have reviewed boundaries but no accepted source,
-including Nanase normal/alternate state, Kaori state and Ayu state. Derive the complete current list by joining authored origins
-and inventory against `config/matches.csv`; do not infer completion from a
+including Nanase normal/alternate state and Ayu state. Derive the complete
+current list by joining authored origins and inventory against `config/matches.csv`; do not infer completion from a
 sibling owner or a complete workbench draft. Seven surface-transfer renderers
 also remain authored/unaccepted at 00409A90..0040AE10.
 

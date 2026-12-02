@@ -1,19 +1,19 @@
-// Kaori complete state-update candidate at 0x0062A5E0 (not Exact).
-#include "../../src/CharacterViews.h"
+// Original Kaori complete state update at 0x0062A5E0.
+#include "CharacterViews.h"
 void Character13::Slot06() {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;
     EffectSpawn effect;
     struct FrameTiming {
         __declspec(align(4)) unsigned short animationFrameCount;
         __declspec(align(4)) unsigned short frameDuration;
-    }
-    timing;
+    } timing;
     timing.frameDuration = patterns[field0008].frames[field000a].duration;
     timing.animationFrameCount = patterns[field0008].count;
     ResetLocalEffectSpawn(&effect);
     switch (field0008) {
 
-    default: velocityX = 0.0;
+    default:
+        velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
         ++field000c;
@@ -3305,26 +3305,26 @@ void Character13::Slot06() {
             effect.group = '\x02';
             effect.layer = 1;
             EmitLocalEffect(&effect);
-            effect.x = (double)(int)((int)(positionX) + -0x32 + (int)((unsigned short)RandomRange(0,100)));
-            effect.y = (double)(int)((int)(positionY) + -0x3c + (int)((unsigned short)RandomRange(0,0x50)));
+            effect.x = (double)((int)positionX + (unsigned short)RandomRange(0, 100) - 50);
+            effect.y = (double)((int)positionY + (unsigned short)RandomRange(0, 80) - 60);
             EmitLocalEffect(&effect);
-            effect.x = (double)(int)((int)(positionX) + -0x32 + (int)((unsigned short)RandomRange(0,100)));
-            effect.y = (double)(int)((int)(positionY) + -0x3c + (int)((unsigned short)RandomRange(0,0x50)));
+            effect.x = (double)((int)positionX + (unsigned short)RandomRange(0, 100) - 50);
+            effect.y = (double)((int)positionY + (unsigned short)RandomRange(0, 80) - 60);
             EmitLocalEffect(&effect);
-            effect.x = (double)(int)((int)(positionX) + -0x32 + (int)((unsigned short)RandomRange(0,100)));
-            effect.y = (double)(int)((int)(positionY) + -0x3c + (int)((unsigned short)RandomRange(0,0x50)));
+            effect.x = (double)((int)positionX + (unsigned short)RandomRange(0, 100) - 50);
+            effect.y = (double)((int)positionY + (unsigned short)RandomRange(0, 80) - 60);
             EmitLocalEffect(&effect);
-            effect.x = (double)(int)((int)(positionX) + -0x32 + (int)((unsigned short)RandomRange(0,100)));
-            effect.y = (double)(int)((int)(positionY) + -0x3c + (int)((unsigned short)RandomRange(0,0x50)));
+            effect.x = (double)((int)positionX + (unsigned short)RandomRange(0, 100) - 50);
+            effect.y = (double)((int)positionY + (unsigned short)RandomRange(0, 80) - 60);
             EmitLocalEffect(&effect);
-            effect.x = (double)(int)((int)(positionX) + -0x32 + (int)((unsigned short)RandomRange(0,100)));
-            effect.y = (double)(int)((int)(positionY) + -0x3c + (int)((unsigned short)RandomRange(0,0x50)));
+            effect.x = (double)((int)positionX + (unsigned short)RandomRange(0, 100) - 50);
+            effect.y = (double)((int)positionY + (unsigned short)RandomRange(0, 80) - 60);
             EmitLocalEffect(&effect);
-            effect.x = (double)(int)((int)(positionX) + -0x32 + (int)((unsigned short)RandomRange(0,100)));
-            effect.y = (double)(int)((int)(positionY) + -0x3c + (int)((unsigned short)RandomRange(0,0x50)));
+            effect.x = (double)((int)positionX + (unsigned short)RandomRange(0, 100) - 50);
+            effect.y = (double)((int)positionY + (unsigned short)RandomRange(0, 80) - 60);
             EmitLocalEffect(&effect);
-            effect.x = (double)(int)((int)(positionX) + -0x32 + (int)((unsigned short)RandomRange(0,100)));
-            effect.y = (double)(int)((int)(positionY) + -0x3c + (int)((unsigned short)RandomRange(0,0x50)));
+            effect.x = (double)((int)positionX + (unsigned short)RandomRange(0, 100) - 50);
+            effect.y = (double)((int)positionY + (unsigned short)RandomRange(0, 80) - 60);
             EmitLocalEffect(&effect);
         }
         ++field000c;

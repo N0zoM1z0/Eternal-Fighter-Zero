@@ -11071,3 +11071,34 @@ incorrect local joins where the target directly exits to the shared epilogue.
 Explicit natural returns reproduce those edges; state315's original near JMP
 accounts for the final three-byte extent correction. No register masking,
 byte wrappers, artificial storage or target patching was used.
+
+### Kaori exact complete state update
+
+`src/Character13State.cpp` restores `Character13::Slot06`, selected by original
+vtable operand 00788C10. The complete reviewed interval is
+[0062A5E0,00638D89): 58,461 code bytes through RET 00638A3C, the 132-entry
+address table at 00638A3D (528 bytes) and 316 selectors at 00638C4D. All
+131 explicit states and default 0062A68D are restored. Original 0x294 frame,
+saved ESI, 16,038 instructions and 1,586 direct branches were reviewed.
+Seven CC alignment bytes precede the next owner at 00638D90.
+
+Final-source selected pinned VC7.1 replay of `character-13-slot06` compares
+all 59,305 bytes with zero differences. Every relocation is independently
+original-bound: 373 direct calls, 908 initialized floating constants and
+134 owned labels. See `docs/evidence/character-13-slot06-exact.json`.
+Shared headers are unchanged; no unrelated unit was replayed. The completed
+workbench was removed; the ordinary source, unit recipe and strict oracle
+reproduce the result. Whole-product/runtime closure remains separate.
+
+The fourteen RandomRange calls return AX, zero-extended by this owner; the
+original coordinate conversion precedes each call, retaining the coordinate
+in ESI. Six scene timer stores use real Context word members, including the
+opponent context. State162 retains two pose resets and state178 its original
+velocity self-assignment. Ordered positive landing branches, exact integer
+comparison immediates and operand evaluation order matter for codegen.
+
+Twenty-three original direct epilogue exits were hidden by local joins in
+the first shape-aligned candidate. Nine joins had become short JMPs and
+accounted for its remaining 27-byte extent deficit. Explicit natural returns
+restore the original edges. Full strict comparison includes all instruction
+operands and owned table destinations; no register masking or byte wrappers.
