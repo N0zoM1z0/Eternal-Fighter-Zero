@@ -2404,6 +2404,15 @@ were removed. Rewrite the remaining assembly as natural C++ before a complete
 strict comparison. Accepted small helper owners remain independently ledgered;
 they do not establish acceptance of this state owner.
 
+The fresh complete natural replacement is now in `workbench/mai-state`.
+Its serial pinned VC7.1 build restores the native 60,024-byte extent and 0x2E8
+frame, all 16,130 instructions, all concrete branch destinations and all 1,345
+original-bound relocations. Strict comparison still has 189 register-byte
+differences across states255/256 and 262/263. The two gaps start at 00611F8E
+and 00612D17. Increment/condition fusion, nested equivalent tests and reversed
+integer comparison operands were byte-neutral and reverted. The README records
+current repro context. This replacement is not Exact and receives no ledger credit.
+
 ### Character04 Slot01: 2,248-byte four-layer native Exact renderer
 
 Original `Character04` vtable slot1 at **`0x00788B80`** selects the

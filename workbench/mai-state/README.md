@@ -8,9 +8,21 @@ at `0x00616037`, and 325 selectors at `0x00616263`. Native frame is 0x2E8
 without saved scratch registers. Eight CC bytes precede the next owner 006163B0.
 
 Fresh read-only typed CFG recovery covers all 16,130 original instructions
-and 1,604 direct branches. The first complete pinned VC7.1 build has 59,993
-bytes versus 60,024 native, the original 0x2E8 frame, 1,345 relocations and all
-140 floating conversions. No source or Exact ledger credit is claimed.
+and 1,604 direct branches. The current complete pinned VC7.1 build has the
+original 60,024-byte extent, 0x2E8 frame, 1,345 independently bound relocations
+(338 direct calls, 866 initialized floating operands and 141 owned labels),
+and all 140 floating conversions. Every concrete branch destination agrees.
+The full strict comparison remains OPEN with 189 differing register bytes in
+states 255/256 and 262/263. No source or Exact ledger credit is claimed.
+
+The first allocation gap starts at 00611F8E, immediately after the frame
+increment in state 255, and ends after 006121C8 in state 256. The second starts
+at 00612D17 after state 262 startup and ends after 00612F10 in state 263.
+Combining the state-255 increment with its condition, spelling that condition
+as nested tests, nesting state-262 startup, and reversing its integer comparison
+operands were byte-neutral controls and were reverted. Do not repeat these
+without a new discriminator. Keep the 20 restored real early returns, native
+predicate order, opponent-first position additions and child-flag != 4 branches.
 
 The actual accepted Character04ConstructorFields view supplies child storage
 without shared-header changes. The final state calls the independently
@@ -33,5 +45,7 @@ compile_source(Path('workbench/mai-state/Character04State-natural.cpp'),
 PYBUILD
 ```
 
-Next: converge original branch order and operand evaluation, bind all
-relocations independently, then strictly compare the entire owned interval.
+Next: resolve the two original register-allocation joins, then rerun the
+complete strict comparison. Private Mai CFG, binding and build context remains
+under `.analysis/mai-state`, `.analysis/ghidra-mai-state` and the matching root
+`.analysis/*mai_state*.py` scripts. Refinement scripts are not idempotent.
