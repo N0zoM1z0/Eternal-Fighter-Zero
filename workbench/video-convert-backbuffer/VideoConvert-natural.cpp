@@ -9,7 +9,8 @@ extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
 int Video::ConvertBackBuffer()
 {
-    SurfaceRect bounds = MakeSurfaceRect(0, 0, 640, 480);
+    SurfaceRect bounds;
+    bounds = MakeSurfaceRect(0, 0, 640, 480);
     DDSURFACEDESC surface;
     surface.dwSize = sizeof(surface);
 
@@ -20,21 +21,19 @@ int Video::ConvertBackBuffer()
         return 1;
     }
 
+    // Index each valid row from the locked base. Do not form a pointer
+    // before the allocation when the last row has been expanded.
     unsigned char *base = static_cast<unsigned char *>(surface.lpSurface);
-    int pitch = surface.lPitch;
-    unsigned char *sourceRow = base + pitch * 239;
-    unsigned char *destinationRow = base + pitch * 478;
     for (int y = 239; y >= 0; --y) {
         for (int x = 319; x >= 0; --x) {
-            unsigned char pixel = sourceRow[x];
-            destinationRow[x * 2] = pixel;
-            destinationRow[x * 2 + 1] = pixel;
-            destinationRow[x * 2 + pitch] = pixel;
-            destinationRow[x * 2 + pitch + 1] = pixel;
+            unsigned char pixel = base[y * surface.lPitch + x];
+            int offset = y * 2 * surface.lPitch + x * 2;
+            base[offset] = pixel;
+            base[offset + 1] = pixel;
+            base[offset + surface.lPitch + 1] = pixel;
+            base[offset + surface.lPitch] = pixel;
         }
-        sourceRow -= pitch;
-        destinationRow -= pitch * 2;
     }
-    backSurface->Unlock(surface.lpSurface);
+    result = backSurface->Unlock(surface.lpSurface);
     return 1;
 }

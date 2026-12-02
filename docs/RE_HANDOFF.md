@@ -2207,3 +2207,18 @@ replay matches all 17,127 bytes and all 318 relocations, including
 or whole-cohort replay. Public certificate:
 docs/evidence/character-21-slot05-exact.json. The older workbench
 candidate and diagnostic evidence are historical, not a second owner.
+
+### Video conversion leaf: indexed expansion and native local frame
+
+Video::ConvertBackBuffer at 0040B440 still has the handwritten native
+register-loop frontier. Restored the native bottom-right-first store order
+and indexed the valid locked buffer rows directly, rather than decrementing
+row pointers before the allocation after the final iteration. The
+Unlock result store also follows the native code. Fourteen isolated
+natural C++ compile variants were compared. The retained 495-byte
+candidate restores frame 0xBC (previous candidate 531 bytes, frame 0xC4)
+and retains the reviewed rectangle helper and both COM calls. A separate
+padded-pitch index-formula check agrees with the out-of-place expansion
+including untouched padding; this is not game runtime validation.
+Native extent 403 bytes; 92 bytes net size difference remains.
+No Exact claim or code patching.

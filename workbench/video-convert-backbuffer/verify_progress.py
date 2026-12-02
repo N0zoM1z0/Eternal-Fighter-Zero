@@ -49,10 +49,12 @@ def verify():
     for bad in ('__asm','__emit','_emit','PADDING','FUN_','param_1'):
         if bad in source:raise AssertionError(('non-natural source',bad))
     for required in ('Video::ConvertBackBuffer()', 'MakeSurfaceRect(0, 0, 640, 480)',
-                     'sourceRow[x]','destinationRow[x * 2]','destinationRow[x * 2 + 1]',
-                     'destinationRow[x * 2 + pitch]','destinationRow[x * 2 + pitch + 1]',
-                     'sourceRow -= pitch','destinationRow -= pitch * 2',
-                     'backSurface->Lock','backSurface->Unlock'):
+                     'base[y * surface.lPitch + x]', 'y * 2 * surface.lPitch + x * 2',
+                     'base[offset] = pixel;', 'base[offset + 1] = pixel;',
+                     'base[offset + surface.lPitch + 1] = pixel;',
+                     'base[offset + surface.lPitch] = pixel;',
+                     'for (int y = 239; y >= 0; --y)', 'for (int x = 319; x >= 0; --x)',
+                     'backSurface->Lock','result = backSurface->Unlock'):
         if required not in source:
             raise AssertionError(('missing in-place 2x2 expansion operation',required))
     original=target_bytes(verify_target(),ADDR,ORIGINAL_SIZE)
@@ -60,6 +62,8 @@ def verify():
     candidate,relocations=object_function(OBJ,SYMBOL)
     if len(relocations)!=1 or relocations[0]['symbol']!=MAKE_RECT or relocations[0]['type']!='REL32':
         raise AssertionError(('unbound original native rectangle helper',relocations))
+    assert candidate[:5] == original[:5]
+    assert int.from_bytes(candidate[5:9], 'little') == int.from_bytes(original[5:9], 'little') == 0xbc
     native_rows=instruction_rows(original,'original')
     candidate_rows=instruction_rows(candidate,'candidate')
     native_com=com_calls(native_rows)
@@ -77,14 +81,14 @@ def verify():
       'status':'video-convert-backbuffer-320x240-to-640x480-natural-cpp-prototype-not-exact',
       'original':{'address':hex(ADDR),'full_function_bytes':ORIGINAL_SIZE,
                   'sha256':hashlib.sha256(original).hexdigest(),
-                  'instruction_count':len(native_rows),
+                  'instruction_count':len(native_rows), 'stack_frame_bytes': 0xbc,
                   'ordered_com_vtable_offsets':[hex(x) for x in native_com],
                   'native_make_surface_rect_address':'0x0040C590'},
       'candidate':{'source':str(SRC.relative_to(ROOT)), 'source_sha256':sha256(SRC),
                    'code_sha256':hashlib.sha256(candidate).hexdigest(),
                    'full_function_bytes':len(candidate),
                    'native_size_delta':len(candidate)-ORIGINAL_SIZE,
-                   'instruction_count':len(candidate_rows),
+                   'instruction_count':len(candidate_rows), 'stack_frame_bytes': 0xbc,
                    'coff_relocations':relocations,
                    'ordered_com_vtable_offsets':[hex(x) for x in candidate_com],
                    'toolchain_lock_sha256':receipt['toolchain_lock_sha256']},
@@ -96,7 +100,7 @@ def verify():
         '8-bit 2x2 pixel expansion. The native SurfaceRect sret helper and '
         'both DirectDraw Lock/Unlock virtual dispatch positions were verified '
         'by original PE disassembly and compiled COFF. Original machine body '
-        'is 403 bytes but current candidate differs in stack and pixel-loop '
+        'is 403 bytes; the candidate now has the original 0xBC local frame but differs in pixel-loop '
         'register/codegen; no native runtime or full byte equivalence is claimed. '
         'Remain outside implemented/matches Exact ledger.'
       )
