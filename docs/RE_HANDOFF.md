@@ -2809,3 +2809,25 @@ Useful next substantial effects include Ayu Slot07 at 006EF410 and Akiko
 Slot07 at 00729CC0, while EX Nanase's large state owner remains open. Use
 original bytes, full source and selected comparisons; keep CRT attribution
 separate from authored source and Exact credit.
+
+### Akiko Slot07 complete exact recovery
+
+Character16::Slot07 at 0x00729CC0 is strict Exact in
+src/Character16Effects.cpp: 27,206/27,206 bytes including the complete
+160-byte address table and 100-byte selector, 343 original-bound relocations
+and zero differences after final promoted-source canonical selected replay.
+Original vtable operand 00788F74, 6,186 instructions, 335 local branches,
+39 cases, all forty destinations, 0x2E8 frame and complete return/alignment
+boundary are reviewed. All 59 casts, 41 random-range calls, 57 emissions,
+54 removals and opponent/context interactions are restored. Preserve the
+fourteen random-result lifetimes independently of frame duration, both
+state-406 spawn-type stores, original clamp/repeat thresholds and twenty
+early switch exits. Certificate: docs/evidence/character-16-slot07-exact.json.
+No shared-header edits or other owner replay; the completed draft was removed.
+
+Ayu Slot07 at 006EF410 needs Character01's opaque layout expanded, including
+the original scalar at 3148 and int array at 3150. Such a header edit needs
+its actual consumers compared. Other substantial effect owners with existing
+field views include Character02::Slot07 at 0070BC00 and Character09::Slot07
+at 0044DB60.
+The large state owners and separately parked register gaps remain open.

@@ -245190,3 +245190,2416 @@ type = "DIR32"
 symbol = "$L62529"
 target = 0x00750C04
 evidence = "Original code/table operand 00750CC1; reviewed owned compiler label $L62529 at owner offset 9944."
+
+[units.character-16-slot07]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character16Effects.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-16-slot07/Character16Effects.obj"
+symbol = "?Slot07@Character16@@UAEXXZ"
+target_address = 0x00729CC0
+size = 27206
+code_size = 26946
+local_data = [{ offset = 26946, size = 160, kind = "switch-address-table", evidence = "docs/KNOWLEDGE_BASE.md#remaining-character-owner-review; original 40-entry address table at 0x00730602, all destinations are distinct reviewed instruction starts" }, { offset = 27106, size = 100, kind = "switch-index-table", evidence = "docs/KNOWLEDGE_BASE.md#remaining-character-owner-review; original selector at 0x007306A2 spans IDs 400..499, with 39 cases and 61 default selectors, ending at 0x00730706 before alignment" }]
+
+[[units.character-16-slot07.relocations]]
+offset = 55
+type = "REL32"
+symbol = "??0EffectSpawn@@QAE@XZ"
+target = 0x00405490
+evidence = "EFZ.exe 00729CF7 original direct call to 00405490; established canonical symbol ??0EffectSpawn@@QAE@XZ."
+
+[[units.character-16-slot07.relocations]]
+offset = 288
+type = "REL32"
+symbol = "?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z"
+target = 0x00413090
+evidence = "EFZ.exe 00729DE0 original direct call to 00413090; established canonical symbol ?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 343
+type = "DIR32"
+symbol = "$L63139"
+target = 0x007306A2
+evidence = "Original code/table operand 00729E17; reviewed owned compiler label $L63139 at owner offset 69E2."
+
+[[units.character-16-slot07.relocations]]
+offset = 350
+type = "DIR32"
+symbol = "$L63233"
+target = 0x00730602
+evidence = "Original code/table operand 00729E1E; reviewed owned compiler label $L63233 at owner offset 6942."
+
+[[units.character-16-slot07.relocations]]
+offset = 368
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00729E30 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 393
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00729E49 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 632
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00729F38 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 657
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00729F51 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 963
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072A083 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 978
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "EFZ.exe 0072A092 original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 984
+type = "DIR32"
+symbol = "__real@3ff4000000000000"
+target = 0x00788F90
+evidence = "EFZ.exe 0072A098 original x87 operand 00788F90; initialized COFF and PE bytes 000000000000f43f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 1015
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072A0B7 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 1030
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "EFZ.exe 0072A0C6 original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 1036
+type = "DIR32"
+symbol = "__real@3fc999999999999a"
+target = 0x00787300
+evidence = "EFZ.exe 0072A0CC original x87 operand 00787300; initialized COFF and PE bytes 9a9999999999c93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 1291
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A1CB original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 1316
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A1E4 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 1464
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072A278 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 1497
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072A299 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 1593
+type = "DIR32"
+symbol = "__real@3f747ae147ae147b"
+target = 0x00787FC0
+evidence = "EFZ.exe 0072A2F9 original x87 operand 00787FC0; initialized COFF and PE bytes 7b14ae47e17a743f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 1943
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A457 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 1968
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A470 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2049
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 0072A4C1 original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2081
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "EFZ.exe 0072A4E1 original x87 operand 007883A0; initialized COFF and PE bytes 0000000000008940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2113
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "EFZ.exe 0072A501 original x87 operand 007884B8; initialized COFF and PE bytes 0000000000007ec0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2226
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072A572 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 2241
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "EFZ.exe 0072A581 original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2247
+type = "DIR32"
+symbol = "__real@3ff6666666666666"
+target = 0x00787F18
+evidence = "EFZ.exe 0072A587 original x87 operand 00787F18; initialized COFF and PE bytes 666666666666f63f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2278
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072A5A6 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 2293
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072A5B5 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2299
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875C0
+evidence = "EFZ.exe 0072A5BB original x87 operand 007875C0; initialized COFF and PE bytes 000000000000f03f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2434
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A642 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2582
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A6D6 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2607
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A6EF original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 2755
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072A783 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 2794
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072A7AA original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 3202
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A942 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3227
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072A95B original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3308
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 0072A9AC original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3340
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "EFZ.exe 0072A9CC original x87 operand 007883A0; initialized COFF and PE bytes 0000000000008940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3372
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "EFZ.exe 0072A9EC original x87 operand 007884B8; initialized COFF and PE bytes 0000000000007ec0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3485
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072AA5D original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 3506
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "EFZ.exe 0072AA72 original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3512
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072AA78 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3543
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072AA97 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 3564
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072AAAC original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3570
+type = "DIR32"
+symbol = "__real@3fe0000000000000"
+target = 0x00787C50
+evidence = "EFZ.exe 0072AAB2 original x87 operand 00787C50; initialized COFF and PE bytes 000000000000e03f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3825
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072ABB1 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 3850
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072ABCA original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4004
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072AC64 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 4043
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072AC8B original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 4145
+type = "DIR32"
+symbol = "__real@3f8eb851eb851eb8"
+target = 0x00788250
+evidence = "EFZ.exe 0072ACF1 original x87 operand 00788250; initialized COFF and PE bytes b81e85eb51b88e3f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4189
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "EFZ.exe 0072AD1D original x87 operand 00787D08; initialized COFF and PE bytes 9a9999999999b9bf agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4221
+type = "DIR32"
+symbol = "__real@3f847ae147ae147b"
+target = 0x00787CF0
+evidence = "EFZ.exe 0072AD3D original x87 operand 00787CF0; initialized COFF and PE bytes 7b14ae47e17a843f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4265
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072AD69 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4297
+type = "DIR32"
+symbol = "__real@3f847ae147ae147b"
+target = 0x00787CF0
+evidence = "EFZ.exe 0072AD89 original x87 operand 00787CF0; initialized COFF and PE bytes 7b14ae47e17a843f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4647
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072AEE7 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4672
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072AF00 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4753
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 0072AF51 original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4785
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "EFZ.exe 0072AF71 original x87 operand 007883A0; initialized COFF and PE bytes 0000000000008940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4817
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "EFZ.exe 0072AF91 original x87 operand 007884B8; initialized COFF and PE bytes 0000000000007ec0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4863
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072AFBF original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 4888
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072AFD8 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 5190
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072B106 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 5211
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "EFZ.exe 0072B11B original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 5217
+type = "DIR32"
+symbol = "__real@3ff8000000000000"
+target = 0x00787D48
+evidence = "EFZ.exe 0072B121 original x87 operand 00787D48; initialized COFF and PE bytes 000000000000f83f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 5473
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072B221 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 5498
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072B23A original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 5517
+type = "REL32"
+symbol = "?SetVerticalShake@Secondary@@QAEXHH@Z"
+target = 0x00410A10
+evidence = "EFZ.exe 0072B24D original direct call to 00410A10; established canonical symbol ?SetVerticalShake@Secondary@@QAEXHH@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 5547
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B26B original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 5586
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B292 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 5948
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B3FC original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 5987
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B423 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 6089
+type = "DIR32"
+symbol = "__real@3f747ae147ae147b"
+target = 0x00787FC0
+evidence = "EFZ.exe 0072B489 original x87 operand 00787FC0; initialized COFF and PE bytes 7b14ae47e17a743f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6439
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072B5E7 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6464
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072B600 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6501
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B625 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 6540
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B64C original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 6726
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 0072B706 original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6758
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "EFZ.exe 0072B726 original x87 operand 007883A0; initialized COFF and PE bytes 0000000000008940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6790
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "EFZ.exe 0072B746 original x87 operand 007884B8; initialized COFF and PE bytes 0000000000007ec0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6903
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072B7B7 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 6924
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "EFZ.exe 0072B7CC original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6930
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072B7D2 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6961
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072B7F1 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 6982
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072B806 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 6988
+type = "DIR32"
+symbol = "__real@3fe8000000000000"
+target = 0x00787D78
+evidence = "EFZ.exe 0072B80C original x87 operand 00787D78; initialized COFF and PE bytes 000000000000e83f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 7243
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072B90B original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 7268
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072B924 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 7422
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B9BE original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 7461
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072B9E5 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 7563
+type = "DIR32"
+symbol = "__real@3f847ae147ae147b"
+target = 0x00787CF0
+evidence = "EFZ.exe 0072BA4B original x87 operand 00787CF0; initialized COFF and PE bytes 7b14ae47e17a843f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 7607
+type = "DIR32"
+symbol = "__real@bfb999999999999a"
+target = 0x00787D08
+evidence = "EFZ.exe 0072BA77 original x87 operand 00787D08; initialized COFF and PE bytes 9a9999999999b9bf agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 7639
+type = "DIR32"
+symbol = "__real@3f847ae147ae147b"
+target = 0x00787CF0
+evidence = "EFZ.exe 0072BA97 original x87 operand 00787CF0; initialized COFF and PE bytes 7b14ae47e17a843f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 7683
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072BAC3 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 7715
+type = "DIR32"
+symbol = "__real@3f847ae147ae147b"
+target = 0x00787CF0
+evidence = "EFZ.exe 0072BAE3 original x87 operand 00787CF0; initialized COFF and PE bytes 7b14ae47e17a843f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8065
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072BC41 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8090
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072BC5A original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8171
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 0072BCAB original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8203
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "EFZ.exe 0072BCCB original x87 operand 007883A0; initialized COFF and PE bytes 0000000000008940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8235
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "EFZ.exe 0072BCEB original x87 operand 007884B8; initialized COFF and PE bytes 0000000000007ec0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8329
+type = "DIR32"
+symbol = "__real@3ff8000000000000"
+target = 0x00787D48
+evidence = "EFZ.exe 0072BD49 original x87 operand 00787D48; initialized COFF and PE bytes 000000000000f83f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8354
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072BD62 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8431
+type = "DIR32"
+symbol = "__real@3f8eb851eb851eb8"
+target = 0x00788250
+evidence = "EFZ.exe 0072BDAF original x87 operand 00788250; initialized COFF and PE bytes b81e85eb51b88e3f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8544
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072BE20 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8692
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072BEB4 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8717
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072BECD original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 8754
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072BEF2 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 8793
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072BF19 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 8983
+type = "REL32"
+symbol = "?SetVerticalShake@Secondary@@QAEXHH@Z"
+target = 0x00410A10
+evidence = "EFZ.exe 0072BFD7 original direct call to 00410A10; established canonical symbol ?SetVerticalShake@Secondary@@QAEXHH@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 9319
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072C127 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 9344
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072C140 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 9381
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072C165 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 9420
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072C18C original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 9544
+type = "REL32"
+symbol = "?SetVerticalShake@Secondary@@QAEXHH@Z"
+target = 0x00410A10
+evidence = "EFZ.exe 0072C208 original direct call to 00410A10; established canonical symbol ?SetVerticalShake@Secondary@@QAEXHH@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 9618
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 0072C252 original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 9650
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "EFZ.exe 0072C272 original x87 operand 007883A0; initialized COFF and PE bytes 0000000000008940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 9682
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "EFZ.exe 0072C292 original x87 operand 007884B8; initialized COFF and PE bytes 0000000000007ec0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 9821
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072C31D original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 9846
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072C336 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 10866
+type = "DIR32"
+symbol = "__real@3ff8000000000000"
+target = 0x00787D48
+evidence = "EFZ.exe 0072C732 original x87 operand 00787D48; initialized COFF and PE bytes 000000000000f83f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 10891
+type = "DIR32"
+symbol = "__real@c004000000000000"
+target = 0x00787D40
+evidence = "EFZ.exe 0072C74B original x87 operand 00787D40; initialized COFF and PE bytes 00000000000004c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 10923
+type = "DIR32"
+symbol = "__real@3fa1eb851eb851ec"
+target = 0x00787DD8
+evidence = "EFZ.exe 0072C76B original x87 operand 00787DD8; initialized COFF and PE bytes ec51b81e85eba13f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 11483
+type = "DIR32"
+symbol = "__real@402e000000000000"
+target = 0x00788380
+evidence = "EFZ.exe 0072C99B original x87 operand 00788380; initialized COFF and PE bytes 0000000000002e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 11801
+type = "DIR32"
+symbol = "__real@4046800000000000"
+target = 0x00788170
+evidence = "EFZ.exe 0072CAD9 original x87 operand 00788170; initialized COFF and PE bytes 0000000000804640 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 11819
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072CAEB original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 11845
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072CB05 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 11885
+type = "DIR32"
+symbol = "__real@403e000000000000"
+target = 0x00787D88
+evidence = "EFZ.exe 0072CB2D original x87 operand 00787D88; initialized COFF and PE bytes 0000000000003e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 11903
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072CB3F original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 11929
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072CB59 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 12025
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe 0072CBB9 original x87 operand 00787EB8; initialized COFF and PE bytes 0000000000004940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 12072
+type = "DIR32"
+symbol = "__real@c049000000000000"
+target = 0x00787EC0
+evidence = "EFZ.exe 0072CBE8 original x87 operand 00787EC0; initialized COFF and PE bytes 00000000000049c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 12096
+type = "DIR32"
+symbol = "__real@c049000000000000"
+target = 0x00787EC0
+evidence = "EFZ.exe 0072CC00 original x87 operand 00787EC0; initialized COFF and PE bytes 00000000000049c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 12139
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875C0
+evidence = "EFZ.exe 0072CC2B original x87 operand 007875C0; initialized COFF and PE bytes 000000000000f03f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13009
+type = "DIR32"
+symbol = "__real@402e000000000000"
+target = 0x00788380
+evidence = "EFZ.exe 0072CF91 original x87 operand 00788380; initialized COFF and PE bytes 0000000000002e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13239
+type = "DIR32"
+symbol = "__real@3fd3333333333333"
+target = 0x007872F0
+evidence = "EFZ.exe 0072D077 original x87 operand 007872F0; initialized COFF and PE bytes 333333333333d33f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13352
+type = "DIR32"
+symbol = "__real@4046800000000000"
+target = 0x00788170
+evidence = "EFZ.exe 0072D0E8 original x87 operand 00788170; initialized COFF and PE bytes 0000000000804640 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13370
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072D0FA original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 13396
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072D114 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 13436
+type = "DIR32"
+symbol = "__real@403e000000000000"
+target = 0x00787D88
+evidence = "EFZ.exe 0072D13C original x87 operand 00787D88; initialized COFF and PE bytes 0000000000003e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13454
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072D14E original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 13480
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072D168 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 13576
+type = "DIR32"
+symbol = "__real@4049000000000000"
+target = 0x00787EB8
+evidence = "EFZ.exe 0072D1C8 original x87 operand 00787EB8; initialized COFF and PE bytes 0000000000004940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13623
+type = "DIR32"
+symbol = "__real@c049000000000000"
+target = 0x00787EC0
+evidence = "EFZ.exe 0072D1F7 original x87 operand 00787EC0; initialized COFF and PE bytes 00000000000049c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13647
+type = "DIR32"
+symbol = "__real@c049000000000000"
+target = 0x00787EC0
+evidence = "EFZ.exe 0072D20F original x87 operand 00787EC0; initialized COFF and PE bytes 00000000000049c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 13690
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875C0
+evidence = "EFZ.exe 0072D23A original x87 operand 007875C0; initialized COFF and PE bytes 000000000000f03f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 14346
+type = "DIR32"
+symbol = "__real@402e000000000000"
+target = 0x00788380
+evidence = "EFZ.exe 0072D4CA original x87 operand 00788380; initialized COFF and PE bytes 0000000000002e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 14576
+type = "DIR32"
+symbol = "__real@3ffccccccccccccd"
+target = 0x007880A8
+evidence = "EFZ.exe 0072D5B0 original x87 operand 007880A8; initialized COFF and PE bytes cdccccccccccfc3f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 14642
+type = "DIR32"
+symbol = "__real@4046800000000000"
+target = 0x00788170
+evidence = "EFZ.exe 0072D5F2 original x87 operand 00788170; initialized COFF and PE bytes 0000000000804640 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 14660
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072D604 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 14686
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072D61E original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 14713
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072D639 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 15104
+type = "DIR32"
+symbol = "__real@c059000000000000"
+target = 0x007875C8
+evidence = "EFZ.exe 0072D7C0 original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15136
+type = "DIR32"
+symbol = "__real@4089000000000000"
+target = 0x007883A0
+evidence = "EFZ.exe 0072D7E0 original x87 operand 007883A0; initialized COFF and PE bytes 0000000000008940 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15168
+type = "DIR32"
+symbol = "__real@c07e000000000000"
+target = 0x007884B8
+evidence = "EFZ.exe 0072D800 original x87 operand 007884B8; initialized COFF and PE bytes 0000000000007ec0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15214
+type = "DIR32"
+symbol = "__real@4014000000000000"
+target = 0x007872C0
+evidence = "EFZ.exe 0072D82E original x87 operand 007872C0; initialized COFF and PE bytes 0000000000001440 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15635
+type = "DIR32"
+symbol = "__real@c008000000000000"
+target = 0x00787F58
+evidence = "EFZ.exe 0072D9D3 original x87 operand 00787F58; initialized COFF and PE bytes 00000000000008c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15689
+type = "DIR32"
+symbol = "__real@4008000000000000"
+target = 0x00787338
+evidence = "EFZ.exe 0072DA09 original x87 operand 00787338; initialized COFF and PE bytes 0000000000000840 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15705
+type = "REL32"
+symbol = "?CollisionSide@Secondary@@QAEDXZ"
+target = 0x0040FF70
+evidence = "EFZ.exe 0072DA19 original direct call to 0040FF70; established canonical symbol ?CollisionSide@Secondary@@QAEDXZ."
+
+[[units.character-16-slot07.relocations]]
+offset = 15794
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DA72 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15814
+type = "DIR32"
+symbol = "__real@c000000000000000"
+target = 0x00787D70
+evidence = "EFZ.exe 0072DA86 original x87 operand 00787D70; initialized COFF and PE bytes 00000000000000c0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15834
+type = "DIR32"
+symbol = "__real@3fa1eb851eb851ec"
+target = 0x00787DD8
+evidence = "EFZ.exe 0072DA9A original x87 operand 00787DD8; initialized COFF and PE bytes ec51b81e85eba13f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15851
+type = "DIR32"
+symbol = "__real@c04d800000000000"
+target = 0x00788638
+evidence = "EFZ.exe 0072DAAB original x87 operand 00788638; initialized COFF and PE bytes 0000000000804dc0 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15878
+type = "DIR32"
+symbol = "__real@407f400000000000"
+target = 0x00787C30
+evidence = "EFZ.exe 0072DAC6 original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15897
+type = "REL32"
+symbol = "?ApplyDamage@Secondary@@QAEXHN@Z"
+target = 0x004105A0
+evidence = "EFZ.exe 0072DAD9 original direct call to 004105A0; established canonical symbol ?ApplyDamage@Secondary@@QAEXHN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 15909
+type = "REL32"
+symbol = "?SetVerticalShake@Secondary@@QAEXHH@Z"
+target = 0x00410A10
+evidence = "EFZ.exe 0072DAE5 original direct call to 00410A10; established canonical symbol ?SetVerticalShake@Secondary@@QAEXHH@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 15950
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe 0072DB0E original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 15968
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DB20 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 15994
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DB3A original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16034
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DB62 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16052
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DB74 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16078
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DB8E original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16163
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe 0072DBE3 original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16181
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DBF5 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16207
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DC0F original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16247
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DC37 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16265
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DC49 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16291
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DC63 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16346
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe 0072DC9A original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16364
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DCAC original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16390
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DCC6 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16430
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DCEE original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16448
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DD00 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16474
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DD1A original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16529
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe 0072DD51 original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16547
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DD63 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16573
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DD7D original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16613
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DDA5 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16631
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DDB7 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16657
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DDD1 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16712
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe 0072DE08 original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16730
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DE1A original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16756
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DE34 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16796
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DE5C original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16814
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DE6E original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16840
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DE88 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16895
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe 0072DEBF original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16913
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DED1 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 16939
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DEEB original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 16979
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DF13 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 16997
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DF25 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 17023
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DF3F original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 17078
+type = "DIR32"
+symbol = "__real@404e000000000000"
+target = 0x00787CE8
+evidence = "EFZ.exe 0072DF76 original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 17096
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DF88 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 17122
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DFA2 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 17162
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072DFCA original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 17180
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072DFDC original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 17206
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072DFF6 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 17510
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072E126 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 17535
+type = "DIR32"
+symbol = "__real@4008000000000000"
+target = 0x00787338
+evidence = "EFZ.exe 0072E13F original x87 operand 00787338; initialized COFF and PE bytes 0000000000000840 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 17675
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072E1CB original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 17778
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072E232 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 17807
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072E24F original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 17832
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072E268 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 18031
+type = "DIR32"
+symbol = "__real@4087700000000000"
+target = 0x00787C80
+evidence = "EFZ.exe 0072E32F original x87 operand 00787C80; initialized COFF and PE bytes 0000000000708740 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 18050
+type = "REL32"
+symbol = "?ApplyDamage@Secondary@@QAEXHN@Z"
+target = 0x004105A0
+evidence = "EFZ.exe 0072E342 original direct call to 004105A0; established canonical symbol ?ApplyDamage@Secondary@@QAEXHN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 18062
+type = "REL32"
+symbol = "?SetVerticalShake@Secondary@@QAEXHH@Z"
+target = 0x00410A10
+evidence = "EFZ.exe 0072E34E original direct call to 00410A10; established canonical symbol ?SetVerticalShake@Secondary@@QAEXHH@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 18102
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072E376 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 18141
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072E39D original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 18179
+type = "REL32"
+symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
+target = 0x00407100
+evidence = "EFZ.exe 0072E3C3 original direct call to 00407100; established canonical symbol ?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 19013
+type = "DIR32"
+symbol = "__real@4014000000000000"
+target = 0x007872C0
+evidence = "EFZ.exe 0072E705 original x87 operand 007872C0; initialized COFF and PE bytes 0000000000001440 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 19434
+type = "DIR32"
+symbol = "__real@4014000000000000"
+target = 0x007872C0
+evidence = "EFZ.exe 0072E8AA original x87 operand 007872C0; initialized COFF and PE bytes 0000000000001440 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 19901
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072EA7D original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 19931
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072EA9B original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 19986
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072EAD2 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 20035
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "EFZ.exe 0072EB03 original direct call to 00434010; established canonical symbol ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 20347
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072EC3B original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 20375
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072EC57 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 20430
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072EC8E original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 20479
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "EFZ.exe 0072ECBF original direct call to 00434010; established canonical symbol ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 20992
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072EEC0 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 21020
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072EEDC original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 21075
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072EF13 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 21124
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "EFZ.exe 0072EF44 original direct call to 00434010; established canonical symbol ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 21436
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072F07C original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 21466
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072F09A original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 21521
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072F0D1 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 21570
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "EFZ.exe 0072F102 original direct call to 00434010; established canonical symbol ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 22083
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072F303 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 22113
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072F321 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 22168
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072F358 original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 22217
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "EFZ.exe 0072F389 original direct call to 00434010; established canonical symbol ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 22730
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072F58A original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 22758
+type = "REL32"
+symbol = "?RandomRange@Secondary@@QAEFFF@Z"
+target = 0x004108A0
+evidence = "EFZ.exe 0072F5A6 original direct call to 004108A0; established canonical symbol ?RandomRange@Secondary@@QAEFFF@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 22813
+type = "DIR32"
+symbol = "__real@3fb999999999999a"
+target = 0x00787FB0
+evidence = "EFZ.exe 0072F5DD original x87 operand 00787FB0; initialized COFF and PE bytes 9a9999999999b93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 22862
+type = "REL32"
+symbol = "?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z"
+target = 0x00434010
+evidence = "EFZ.exe 0072F60E original direct call to 00434010; established canonical symbol ?SetVelocityPolar@SecondaryEffectSlot@@QAEXNN@Z."
+
+[[units.character-16-slot07.relocations]]
+offset = 23129
+type = "DIR32"
+symbol = "__real@bf947ae147ae147b"
+target = 0x00787F20
+evidence = "EFZ.exe 0072F719 original x87 operand 00787F20; initialized COFF and PE bytes 7b14ae47e17a94bf agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 23528
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F8A8 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23566
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F8CE original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23633
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F911 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23671
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F937 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23738
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F97A original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23776
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F9A0 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23843
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F9E3 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23869
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072F9FD original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23933
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FA3D original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 23971
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FA63 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24038
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FAA6 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24076
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FACC original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24143
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FB0F original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24181
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FB35 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24248
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FB78 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24286
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FB9E original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24353
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FBE1 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24389
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FC05 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24456
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FC48 original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24494
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783B8
+evidence = "EFZ.exe 0072FC6E original direct call to 007783B8; established canonical symbol __ftol2."
+
+[[units.character-16-slot07.relocations]]
+offset = 24889
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FDF9 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 24907
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FE0B original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 24971
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FE4B original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 24999
+type = "DIR32"
+symbol = "__real@3ff3333333333333"
+target = 0x00787FD0
+evidence = "EFZ.exe 0072FE67 original x87 operand 00787FD0; initialized COFF and PE bytes 333333333333f33f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25010
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FE72 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25038
+type = "DIR32"
+symbol = "__real@3fe6666666666666"
+target = 0x00787DE8
+evidence = "EFZ.exe 0072FE8E original x87 operand 00787DE8; initialized COFF and PE bytes 666666666666e63f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25055
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FE9F original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25083
+type = "DIR32"
+symbol = "__real@3ffb333333333333"
+target = 0x00787FC8
+evidence = "EFZ.exe 0072FEBB original x87 operand 00787FC8; initialized COFF and PE bytes 333333333333fb3f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25095
+type = "DIR32"
+symbol = "__real@bffccccccccccccd"
+target = 0x00787D90
+evidence = "EFZ.exe 0072FEC7 original x87 operand 00787D90; initialized COFF and PE bytes cdccccccccccfcbf agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25119
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FEDF original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25147
+type = "DIR32"
+symbol = "__real@3fe3333333333333"
+target = 0x00787DB8
+evidence = "EFZ.exe 0072FEFB original x87 operand 00787DB8; initialized COFF and PE bytes 333333333333e33f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25158
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FF06 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25186
+type = "DIR32"
+symbol = "__real@3feccccccccccccd"
+target = 0x007872E8
+evidence = "EFZ.exe 0072FF22 original x87 operand 007872E8; initialized COFF and PE bytes cdccccccccccec3f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25203
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0072FF33 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25231
+type = "DIR32"
+symbol = "__real@3ff6666666666666"
+target = 0x00787F18
+evidence = "EFZ.exe 0072FF4F original x87 operand 00787F18; initialized COFF and PE bytes 666666666666f63f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25243
+type = "DIR32"
+symbol = "__real@bff3333333333333"
+target = 0x00787CC8
+evidence = "EFZ.exe 0072FF5B original x87 operand 00787CC8; initialized COFF and PE bytes 333333333333f3bf agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25287
+type = "DIR32"
+symbol = "__real@3fa999999999999a"
+target = 0x00787FD8
+evidence = "EFZ.exe 0072FF87 original x87 operand 00787FD8; initialized COFF and PE bytes 9a9999999999a93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25331
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072FFB3 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25363
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 0072FFD3 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25813
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 00730195 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25831
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 007301A7 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25895
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 007301E7 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25928
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 00730208 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 25956
+type = "DIR32"
+symbol = "__real@3fe0000000000000"
+target = 0x00787C50
+evidence = "EFZ.exe 00730224 original x87 operand 00787C50; initialized COFF and PE bytes 000000000000e03f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 25973
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 00730235 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 26001
+type = "DIR32"
+symbol = "__real@3ff8000000000000"
+target = 0x00787D48
+evidence = "EFZ.exe 00730251 original x87 operand 00787D48; initialized COFF and PE bytes 000000000000f83f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26013
+type = "DIR32"
+symbol = "__real@bff8000000000000"
+target = 0x00787D98
+evidence = "EFZ.exe 0073025D original x87 operand 00787D98; initialized COFF and PE bytes 000000000000f8bf agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26037
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 00730275 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 26065
+type = "DIR32"
+symbol = "__real@3fe0000000000000"
+target = 0x00787C50
+evidence = "EFZ.exe 00730291 original x87 operand 00787C50; initialized COFF and PE bytes 000000000000e03f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26076
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 0073029C original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 26104
+type = "DIR32"
+symbol = "__real@3fe999999999999a"
+target = 0x00787D80
+evidence = "EFZ.exe 007302B8 original x87 operand 00787D80; initialized COFF and PE bytes 9a9999999999e93f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26121
+type = "REL32"
+symbol = "_rand"
+target = 0x00777D61
+evidence = "EFZ.exe 007302C9 original direct call to 00777D61; established canonical symbol _rand."
+
+[[units.character-16-slot07.relocations]]
+offset = 26149
+type = "DIR32"
+symbol = "__real@3ff3333333333333"
+target = 0x00787FD0
+evidence = "EFZ.exe 007302E5 original x87 operand 00787FD0; initialized COFF and PE bytes 333333333333f33f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26161
+type = "DIR32"
+symbol = "__real@bff0000000000000"
+target = 0x00787CB8
+evidence = "EFZ.exe 007302F1 original x87 operand 00787CB8; initialized COFF and PE bytes 000000000000f0bf agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26205
+type = "DIR32"
+symbol = "__real@3f9eb851eb851eb8"
+target = 0x00787CA0
+evidence = "EFZ.exe 0073031D original x87 operand 00787CA0; initialized COFF and PE bytes b81e85eb51b89e3f agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26249
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00730349 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26281
+type = "DIR32"
+symbol = "__real@0000000000000000"
+target = 0x007872F8
+evidence = "EFZ.exe 00730369 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree."
+
+[[units.character-16-slot07.relocations]]
+offset = 26946
+type = "DIR32"
+symbol = "$L62537"
+target = 0x00729E22
+evidence = "Original code/table operand 00730602; reviewed owned compiler label $L62537 at owner offset 162."
+
+[[units.character-16-slot07.relocations]]
+offset = 26950
+type = "DIR32"
+symbol = "$L62541"
+target = 0x00729F2A
+evidence = "Original code/table operand 00730606; reviewed owned compiler label $L62541 at owner offset 26A."
+
+[[units.character-16-slot07.relocations]]
+offset = 26954
+type = "DIR32"
+symbol = "$L62545"
+target = 0x0072A032
+evidence = "Original code/table operand 0073060A; reviewed owned compiler label $L62545 at owner offset 372."
+
+[[units.character-16-slot07.relocations]]
+offset = 26958
+type = "DIR32"
+symbol = "$L62568"
+target = 0x0072A521
+evidence = "Original code/table operand 0073060E; reviewed owned compiler label $L62568 at owner offset 861."
+
+[[units.character-16-slot07.relocations]]
+offset = 26962
+type = "DIR32"
+symbol = "$L62593"
+target = 0x0072AA0C
+evidence = "Original code/table operand 00730612; reviewed owned compiler label $L62593 at owner offset D4C."
+
+[[units.character-16-slot07.relocations]]
+offset = 26966
+type = "DIR32"
+symbol = "$L62618"
+target = 0x0072AFB1
+evidence = "Original code/table operand 00730616; reviewed owned compiler label $L62618 at owner offset 12F1."
+
+[[units.character-16-slot07.relocations]]
+offset = 26970
+type = "DIR32"
+symbol = "$L62622"
+target = 0x0072B0B9
+evidence = "Original code/table operand 0073061A; reviewed owned compiler label $L62622 at owner offset 13F9."
+
+[[units.character-16-slot07.relocations]]
+offset = 26974
+type = "DIR32"
+symbol = "$L62653"
+target = 0x0072B766
+evidence = "Original code/table operand 0073061E; reviewed owned compiler label $L62653 at owner offset 1AA6."
+
+[[units.character-16-slot07.relocations]]
+offset = 26978
+type = "DIR32"
+symbol = "$L62678"
+target = 0x0072BD0B
+evidence = "Original code/table operand 00730622; reviewed owned compiler label $L62678 at owner offset 204B."
+
+[[units.character-16-slot07.relocations]]
+offset = 26982
+type = "DIR32"
+symbol = "$L62700"
+target = 0x0072C2B2
+evidence = "Original code/table operand 00730626; reviewed owned compiler label $L62700 at owner offset 25F2."
+
+[[units.character-16-slot07.relocations]]
+offset = 26986
+type = "DIR32"
+symbol = "$L62705"
+target = 0x0072C417
+evidence = "Original code/table operand 0073062A; reviewed owned compiler label $L62705 at owner offset 2757."
+
+[[units.character-16-slot07.relocations]]
+offset = 26990
+type = "DIR32"
+symbol = "$L62710"
+target = 0x0072C53D
+evidence = "Original code/table operand 0073062E; reviewed owned compiler label $L62710 at owner offset 287D."
+
+[[units.character-16-slot07.relocations]]
+offset = 26994
+type = "DIR32"
+symbol = "$L62714"
+target = 0x0072C5F8
+evidence = "Original code/table operand 00730632; reviewed owned compiler label $L62714 at owner offset 2938."
+
+[[units.character-16-slot07.relocations]]
+offset = 26998
+type = "DIR32"
+symbol = "$L62720"
+target = 0x0072C6F4
+evidence = "Original code/table operand 00730636; reviewed owned compiler label $L62720 at owner offset 2A34."
+
+[[units.character-16-slot07.relocations]]
+offset = 27002
+type = "DIR32"
+symbol = "$L62727"
+target = 0x0072C87E
+evidence = "Original code/table operand 0073063A; reviewed owned compiler label $L62727 at owner offset 2BBE."
+
+[[units.character-16-slot07.relocations]]
+offset = 27006
+type = "DIR32"
+symbol = "$L62735"
+target = 0x0072CA00
+evidence = "Original code/table operand 0073063E; reviewed owned compiler label $L62735 at owner offset 2D40."
+
+[[units.character-16-slot07.relocations]]
+offset = 27010
+type = "DIR32"
+symbol = "$L62758"
+target = 0x0072CD9E
+evidence = "Original code/table operand 00730642; reviewed owned compiler label $L62758 at owner offset 30DE."
+
+[[units.character-16-slot07.relocations]]
+offset = 27014
+type = "DIR32"
+symbol = "$L62762"
+target = 0x0072CE74
+evidence = "Original code/table operand 00730646; reviewed owned compiler label $L62762 at owner offset 31B4."
+
+[[units.character-16-slot07.relocations]]
+offset = 27018
+type = "DIR32"
+symbol = "$L62770"
+target = 0x0072CFF6
+evidence = "Original code/table operand 0073064A; reviewed owned compiler label $L62770 at owner offset 3336."
+
+[[units.character-16-slot07.relocations]]
+offset = 27022
+type = "DIR32"
+symbol = "$L62793"
+target = 0x0072D3AD
+evidence = "Original code/table operand 0073064E; reviewed owned compiler label $L62793 at owner offset 36ED."
+
+[[units.character-16-slot07.relocations]]
+offset = 27026
+type = "DIR32"
+symbol = "$L62801"
+target = 0x0072D52F
+evidence = "Original code/table operand 00730652; reviewed owned compiler label $L62801 at owner offset 386F."
+
+[[units.character-16-slot07.relocations]]
+offset = 27030
+type = "DIR32"
+symbol = "$L62821"
+target = 0x0072D820
+evidence = "Original code/table operand 00730656; reviewed owned compiler label $L62821 at owner offset 3B60."
+
+[[units.character-16-slot07.relocations]]
+offset = 27034
+type = "DIR32"
+symbol = "$L62830"
+target = 0x0072D9C5
+evidence = "Original code/table operand 0073065A; reviewed owned compiler label $L62830 at owner offset 3D05."
+
+[[units.character-16-slot07.relocations]]
+offset = 27038
+type = "DIR32"
+symbol = "$L62896"
+target = 0x0072E0E8
+evidence = "Original code/table operand 0073065E; reviewed owned compiler label $L62896 at owner offset 4428."
+
+[[units.character-16-slot07.relocations]]
+offset = 27042
+type = "DIR32"
+symbol = "$L62911"
+target = 0x0072E4B3
+evidence = "Original code/table operand 00730662; reviewed owned compiler label $L62911 at owner offset 47F3."
+
+[[units.character-16-slot07.relocations]]
+offset = 27046
+type = "DIR32"
+symbol = "$L62917"
+target = 0x0072E5D5
+evidence = "Original code/table operand 00730666; reviewed owned compiler label $L62917 at owner offset 4915."
+
+[[units.character-16-slot07.relocations]]
+offset = 27050
+type = "DIR32"
+symbol = "$L62923"
+target = 0x0072E6F7
+evidence = "Original code/table operand 0073066A; reviewed owned compiler label $L62923 at owner offset 4A37."
+
+[[units.character-16-slot07.relocations]]
+offset = 27054
+type = "DIR32"
+symbol = "$L62932"
+target = 0x0072E89C
+evidence = "Original code/table operand 0073066E; reviewed owned compiler label $L62932 at owner offset 4BDC."
+
+[[units.character-16-slot07.relocations]]
+offset = 27058
+type = "DIR32"
+symbol = "$L62941"
+target = 0x0072EA42
+evidence = "Original code/table operand 00730672; reviewed owned compiler label $L62941 at owner offset 4D82."
+
+[[units.character-16-slot07.relocations]]
+offset = 27062
+type = "DIR32"
+symbol = "$L62952"
+target = 0x0072EC00
+evidence = "Original code/table operand 00730676; reviewed owned compiler label $L62952 at owner offset 4F40."
+
+[[units.character-16-slot07.relocations]]
+offset = 27066
+type = "DIR32"
+symbol = "$L62966"
+target = 0x0072EE85
+evidence = "Original code/table operand 0073067A; reviewed owned compiler label $L62966 at owner offset 51C5."
+
+[[units.character-16-slot07.relocations]]
+offset = 27070
+type = "DIR32"
+symbol = "$L62977"
+target = 0x0072F041
+evidence = "Original code/table operand 0073067E; reviewed owned compiler label $L62977 at owner offset 5381."
+
+[[units.character-16-slot07.relocations]]
+offset = 27074
+type = "DIR32"
+symbol = "$L62991"
+target = 0x0072F2C8
+evidence = "Original code/table operand 00730682; reviewed owned compiler label $L62991 at owner offset 5608."
+
+[[units.character-16-slot07.relocations]]
+offset = 27078
+type = "DIR32"
+symbol = "$L63005"
+target = 0x0072F54F
+evidence = "Original code/table operand 00730686; reviewed owned compiler label $L63005 at owner offset 588F."
+
+[[units.character-16-slot07.relocations]]
+offset = 27082
+type = "DIR32"
+symbol = "$L63016"
+target = 0x0072F70B
+evidence = "Original code/table operand 0073068A; reviewed owned compiler label $L63016 at owner offset 5A4B."
+
+[[units.character-16-slot07.relocations]]
+offset = 27086
+type = "DIR32"
+symbol = "$L63021"
+target = 0x0072F833
+evidence = "Original code/table operand 0073068E; reviewed owned compiler label $L63021 at owner offset 5B73."
+
+[[units.character-16-slot07.relocations]]
+offset = 27090
+type = "DIR32"
+symbol = "$L63089"
+target = 0x0072FDAC
+evidence = "Original code/table operand 00730692; reviewed owned compiler label $L63089 at owner offset 60EC."
+
+[[units.character-16-slot07.relocations]]
+offset = 27094
+type = "DIR32"
+symbol = "$L63106"
+target = 0x00730148
+evidence = "Original code/table operand 00730696; reviewed owned compiler label $L63106 at owner offset 6488."
+
+[[units.character-16-slot07.relocations]]
+offset = 27098
+type = "DIR32"
+symbol = "$L63123"
+target = 0x007304DE
+evidence = "Original code/table operand 0073069A; reviewed owned compiler label $L63123 at owner offset 681E."
+
+[[units.character-16-slot07.relocations]]
+offset = 27102
+type = "DIR32"
+symbol = "$L62529"
+target = 0x007305E1
+evidence = "Original code/table operand 0073069E; reviewed owned compiler label $L62529 at owner offset 6921."

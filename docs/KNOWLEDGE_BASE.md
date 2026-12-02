@@ -10109,3 +10109,51 @@ negative offset additions. These are this owner's original operands, not
 assumptions from other characters. Shared headers are unchanged, only this
 source unit was replayed, and the completed draft was removed. NayukiB's
 larger state candidate remains separately open at its recorded register gap.
+
+### Akiko exact local-effect owner
+
+Character16::Slot07 at 0x00729CC0 is strict Exact in
+src/Character16Effects.cpp. Final promoted-source canonical selected replay
+of character-16-slot07 compares all 27,206 bytes and 343 original-bound
+relocations with zero differences: 26,946 code bytes through RET at 00730601,
+the 160-byte/40-entry address table at 00730602 and 100 selector bytes at
+007306A2. The contribution ends at 00730706, followed by ten CC bytes before
+00730710. Original vtable operand 00788F74, 6,186 instructions, 335 direct
+local branches, all forty distinct table destinations, 39 explicit cases,
+61 default selectors, 0x2E8 frame, EBP-0x5C receiver and saved EBX/ESI are
+reviewed. Certificate: docs/evidence/character-16-slot07-exact.json.
+
+The 133 direct calls comprise 59 __ftol2 casts, 41 RandomRange calls, sixteen
+rand calls, six polar-velocity updates, five vertical shakes, two damage
+applications, the spawn constructor, reset helper, opponent collision query
+and context-effect emission. All 168 floating operands match initialized
+COFF and canonical data; 42 local relocations cover both dispatch addresses
+and every table entry. The 57 virtual emissions, 54 removals and two opponent
+pose resets retain their original receiver and call order.
+
+Ghidra reused uVar5 for frame duration and fourteen AX random results across
+disjoint lifetimes in state 423. Treating those random results as duration
+assignments introduced false WORD stores and removed fourteen native x87
+spills. Inline the actual unsigned-short random results in the seven X/Y
+coordinate pairs; frameDuration remains the separately loaded frame duration.
+State 423 queries the opponent's CollisionSide, resets the opponent and calls
+ApplyDamage(1200, 500.0) on success. State 424's landing instead calls
+ApplyDamage(1200, 750.0) and emits one context-owned effect. The source restores
+both actual opponent-state and motion-field stores, without shared-header edits.
+
+Keep state 408's positive frame-zero collision/landing gate and its actual
+x87 comparison order. State 406 writes spawn type 0x1AE before coordinate
+casts, then selects 0x1AF before its first emission; both original member
+writes are required. Polar speed clamps compare <= 5 or <= 0, and repeated
+child emissions in states 430/432/433 use limits 6/10/7. Twenty explicit
+switch breaks restore original early jumps to continuation 007305E1, including
+those repeated emissions. State 495's removal still reaches its tick/frame
+handling. The final two RNG cases preserve this owner's measured X/Y weights
+and accumulation order, including the unmultiplied first X term in state 498.
+Only this new source unit was replayed; the completed draft was removed.
+
+Ayu Slot07 at 006EF410 remains a useful next owner, but Character01 still has
+an opaque body. Original operands read an int array at this+3150 and a scalar
+at this+3148. Recover its complete layout before using named fields, and
+compare the actual shared-header consumers if that header changes. This turn
+left the shared header unchanged and completed Akiko independently.
