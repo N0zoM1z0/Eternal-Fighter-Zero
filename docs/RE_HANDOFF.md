@@ -2901,3 +2901,18 @@ Useful next owners with existing layouts include Character18::Slot04 at
 004D2BB0 and Slot02 at 004D5AD0. Ayu and Nanase effect work still needs opaque
 layout recovery and selected consumer comparisons. The larger state owners,
 NayukiB register cycle and CRT dynamic descriptors remain independently open.
+
+### MizukaB Slot04 complete exact recovery
+
+Character18::Slot04 at 0x004D2BB0 is strict Exact in
+src/Character18Action.cpp: 11,808/11,808 bytes, 103 original-bound relocations
+and zero differences after final-source canonical selected replay. Original
+vtable operand 00788500, 2,995 instructions, 480 local branches, 0x14 frame
+and the complete RET boundary immediately before 004D59D0 are reviewed.
+Preserve the health <= 3333 gate, native cancel comparison immediates,
+field3458 ground reset and air-action gates, direction arithmetic, byte
+increments and both ground dash momentum updates. All 49 resets, 45 button
+clears and four facing calls are restored. Certificate:
+docs/evidence/character-18-slot04-exact.json. No shared-header changes or
+other owner replay; the completed draft was removed. Slot02 at 004D5AD0 is
+the next useful bounded owner for this character.

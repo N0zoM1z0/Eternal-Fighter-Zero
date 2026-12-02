@@ -10309,3 +10309,33 @@ two RNG cases preserve this owner's measured weights and addition order,
 including negative offset additions and state 498's unmultiplied first X
 term. Only the new update unit was replayed. Shared headers and the existing
 Character09Effects.cpp owners are unchanged; the completed draft was removed.
+
+### MizukaB exact action selection
+
+Character18::Slot04 at 0x004D2BB0 is strict Exact in
+src/Character18Action.cpp: all 11,808 code bytes and 103 original-bound
+relocations compare with zero differences after final promoted-source
+canonical selected replay of character-18-slot04. Original vtable operand
+00788500, 2,995 instructions, 480 direct local branches, 0x14 frame,
+EBP-0x4 receiver and terminal RET at 004D59CF are reviewed. There are no
+owned tables or alignment bytes before the separately entered owner at
+004D59D0. Certificate: docs/evidence/character-18-slot04-exact.json.
+
+All 49 virtual pose resets, 45 buffered-button clears and four facing calls
+retain their original order. The 49 direct call operands and 54 initialized
+floating operands bind the canonical destinations. The health-gated 0x5A
+command uses health <= 3333, 3000 meter and grounded Y before action 314.
+The initial 0x34 command retains collision > 1; later cancel gates use >= 2.
+Preserve these actual integer comparison immediates and original floating
+operand order rather than substituting equivalent source inequalities.
+
+Grounded Y resets field3458. Air back-dash requires Y < -40.0 or positive
+field3458; both ground dash directions increment dashMomentumFlag. The late
+air-action-179 gate requires field3458 <= 0. Direction calculations evaluate
+opponent X - player X before multiplying by 1 - recognizedCommand * 2; the
+opposite facing product uses multiplication by -1. Native byte increments,
+the two movement-count < 1 gates and positive airborne attack groups recover
+the complete codegen. B-button close range uses +/-70, ground C throw uses
+strict +/-40, and the airborne C group tries throw 248, forward action 210
+and ordinary action 209 in that order. Shared headers are unchanged; only
+this new unit was replayed and the completed draft was removed.
