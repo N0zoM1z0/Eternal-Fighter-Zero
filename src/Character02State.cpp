@@ -1,5 +1,5 @@
-// Akane complete state-update candidate at 0x006F2F20 (not Exact).
-#include "../../src/CharacterViews.h"
+// Akane state and animation update at 0x006F2F20.
+#include "CharacterViews.h"
 void Character02::Slot06()
 {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;

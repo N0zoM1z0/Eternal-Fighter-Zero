@@ -10969,24 +10969,31 @@ TH075 Meiling Advance and TH105 FighterMovementActionState were read-only
 structural references. Their coordinates, frame fields and reset APIs cannot
 establish EFZ source/codegen; all accepted expressions follow canonical EFZ.
 
-### Akane complete state-update candidate
+### Akane complete state-update reconstruction
 
-Character02::Slot06 at 006F2F20 has a complete natural C++ candidate in
-workbench/akane-state. Original 67,400 code bytes through RET 00703667,
-138 address entries at 00703668 and 315 selectors at 00703890 end at 007039CB.
-Vtable operand 00788EC8 identifies slot 6. Full decoding and thirteen reachable
-CFG partitions cover 18,340 instructions and 1,731 direct local branches.
-All 138 table destinations are distinct native instruction starts, covering
-137 explicit states and the real default at 006F2FCC. The original frame is
-0x3A8, receiver EBP-54, with no extra saved registers.
+Character02::Slot06 at 006F2F20 is strict Exact in src/Character02State.cpp.
+Original 67,400 code bytes through RET 00703667, 138 address entries at
+00703668 and 315 selectors at 00703890 end at 007039CB. Vtable operand
+00788EC8 identifies slot 6. Full decoding and thirteen reachable-CFG partitions
+cover 18,340 instructions and 1,731 direct local branches. All 138 table
+addresses are distinct native instruction starts, covering 137 explicit states
+and 178 default selectors. Default 006F2FCC has real code. Original frame
+0x3A8 and EBP-54 receiver are restored; no extra registers are saved. Five
+alignment bytes precede the constructor at 007039D0.
 
-The complete candidate now builds to 68,267 bytes with 1,565 original-bound
-relocations (397 direct calls, 1,028 binary64 operands and 140 owned labels)
-and 162 conversions. Private complete strict comparison has zero differences;
-final-source canonical replay is pending, without Source/Exact credit. Shared
-headers are unchanged. Preserve word combo-counter increments and the native
-frame >= 0 shake guards in states 309/311. Context +134E is a signed byte read
-of selection134e, not C++ pointer addition. State 162 has two pose resets and
-state 265 increments the tick twice. Complete comparison caught thirteen
-incorrect local joins after instruction-shape agreement. Continue from the
-source and private .analysis/akane-state context.
+Final-source selected native replay compares all 68,267 bytes with zero
+differences and 1,565 original-bound relocations: 397 direct calls, 1,028
+initialized binary64 operands and 140 owned labels/table operands. Shared
+headers are unchanged. Certificate: docs/evidence/character-02-slot06-exact.json.
+Only character-02-slot06 was replayed; the completed workbench was removed.
+
+Preserve positive ordered landing/clamp tests, actual counter immediates,
+word combo-counter increments, and the original frame >= 0 shake guards in
+states 309/311. Context +134E is a signed byte read of selection134e; translating
+the decompiler's integer receiver to C++ pointer addition selected the wrong
+offset. State 252 evaluates the midpoint before the facing displacement;
+state 162 calls ResetPose twice and state 265 increments the tick twice.
+Complete comparison caught thirteen incorrect local joins instead of direct
+epilogue exits after instruction-shape agreement. State 315 retains positive
+frame-duration/count blocks through the final epilogue. Per-state diagnostics
+cannot establish complete byte equality or Exact acceptance.
