@@ -726,7 +726,7 @@ address,origin,status,evidence
 0x00779F77,unknown,unreviewed,
 0x0077A011,unknown,unreviewed,
 0x0077A062,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
-0x0077A074,unknown,unreviewed,
+0x0077A074,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077A0B4,unknown,unreviewed,
 0x0077A0DD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077A382,unknown,unreviewed,
@@ -741,7 +741,7 @@ address,origin,status,evidence
 0x0077A916,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x0077A955,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077A97A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077A9D5,unknown,unreviewed,
+0x0077A9D5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077AA91,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077AA9C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077AAA8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -792,8 +792,8 @@ address,origin,status,evidence
 0x0077D622,unknown,unreviewed,
 0x0077D6F2,unknown,unreviewed,
 0x0077D7B6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
-0x0077D7DA,unknown,unreviewed,
-0x0077D8B6,unknown,unreviewed,
+0x0077D7DA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
+0x0077D8B6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077D904,unknown,unreviewed,
 0x0077D936,unknown,unreviewed,
 0x0077D962,unknown,unreviewed,

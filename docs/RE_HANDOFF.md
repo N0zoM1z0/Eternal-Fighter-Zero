@@ -2854,3 +2854,15 @@ still needs recovery and selected consumer comparisons before expansion.
 The large state candidates remain open independently. CRT review still
 requires complete contributions and independently bound callees/data; do
 not credit relocation-free spans or invent bindings to increase counts.
+
+### CRT readonly literal follow-up
+
+Reviewed __ms_p5_test_fdiv at 0077A074, __decomp at 0077A9D5,
+___lc_strtolc at 0077D7DA and ___lc_lctostr at 0077D8B6 against their
+complete pinned libcmt.lib definitions: 550 bytes, seventeen original-bound
+relocations, 208 instructions and 36 local branches. Full initialized readonly
+COFF constants and original PE operand destinations close the remaining
+floating/string bindings. The Knowledge Base records all full extents,
+literals and independently reviewed callees. Keep the parser's success tail
+after its early RET inside the owner. This adds origin/boundary review only;
+no authored source or Exact credit, and no native cohort replay.

@@ -700,3 +700,7 @@ address,end,size,status,evidence
 0x0077A062,0x0077A074,18,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
 0x0077F27A,0x0077F3D2,344,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
 0x0077F3FE,0x0077F47A,124,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
+0x0077A074,0x0077A0B4,64,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
+0x0077A9D5,0x0077AA91,188,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
+0x0077D7DA,0x0077D8B6,220,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
+0x0077D8B6,0x0077D904,78,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings

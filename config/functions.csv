@@ -726,7 +726,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00779F77,154,0x0077A010,154,__cftog,false,0x00779F77:0x0077A010,unreviewed
 0x0077A011,81,0x0077A061,81,__cfltcvt,false,0x0077A011:0x0077A061,unreviewed
 0x0077A062,18,0x0077A073,18,__setdefaultprecision,false,0x0077A062:0x0077A073,reviewed
-0x0077A074,64,0x0077A0B3,64,__ms_p5_test_fdiv,false,0x0077A074:0x0077A0B3,unreviewed
+0x0077A074,64,0x0077A0B3,64,__ms_p5_test_fdiv,false,0x0077A074:0x0077A0B3,reviewed
 0x0077A0B4,41,0x0077A0DC,41,__ms_p5_mp_test_fdiv,false,0x0077A0B4:0x0077A0DC,unreviewed
 0x0077A0DD,677,0x0077A381,677,__raise_exc,false,0x0077A0DD:0x0077A381,reviewed
 0x0077A382,548,0x0077A5A5,548,__handle_exc,false,0x0077A382:0x0077A5A5,unreviewed
@@ -741,7 +741,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077A916,21,0x0077A92A,21,__get_exp,false,0x0077A916:0x0077A92A,reviewed
 0x0077A955,37,0x0077A979,37,__set_bexp,false,0x0077A955:0x0077A979,reviewed
 0x0077A97A,91,0x0077A9D4,91,__sptype,false,0x0077A97A:0x0077A9D4,reviewed
-0x0077A9D5,188,0x0077AA90,188,__decomp,false,0x0077A9D5:0x0077AA90,unreviewed
+0x0077A9D5,188,0x0077AA90,188,__decomp,false,0x0077A9D5:0x0077AA90,reviewed
 0x0077AA91,11,0x0077AA9B,11,__statfp,false,0x0077AA91:0x0077AA9B,reviewed
 0x0077AA9C,12,0x0077AAA7,12,__clrfp,false,0x0077AA9C:0x0077AAA7,reviewed
 0x0077AAA8,36,0x0077AACB,36,__ctrlfp,false,0x0077AAA8:0x0077AACB,reviewed
@@ -792,8 +792,8 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077D622,208,0x0077D6F1,208,___freetlocinfo,false,0x0077D622:0x0077D6F1,unreviewed
 0x0077D6F2,193,0x0077D7B2,193,___updatetlocinfo_lk,false,0x0077D6F2:0x0077D7B2,unreviewed
 0x0077D7B6,36,0x0077D7D9,36,__strcats,false,0x0077D7B6:0x0077D7D9,reviewed
-0x0077D7DA,220,0x0077D8B5,220,___lc_strtolc,false,0x0077D7DA:0x0077D8B5,unreviewed
-0x0077D8B6,78,0x0077D903,78,___lc_lctostr,false,0x0077D8B6:0x0077D903,unreviewed
+0x0077D7DA,220,0x0077D8B5,220,___lc_strtolc,false,0x0077D7DA:0x0077D8B5,reviewed
+0x0077D8B6,78,0x0077D903,78,___lc_lctostr,false,0x0077D8B6:0x0077D903,reviewed
 0x0077D904,50,0x0077D935,50,___updatetlocinfo,false,0x0077D904:0x0077D935,unreviewed
 0x0077D936,9,0x0077D93E,9,FUN_0077d936,false,0x0077D936:0x0077D93E,unreviewed
 0x0077D962,156,0x0077D9FD,156,FUN_0077d962,false,0x0077D962:0x0077D9FD,unreviewed

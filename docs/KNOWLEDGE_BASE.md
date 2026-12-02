@@ -10198,3 +10198,48 @@ field3144. Keep all 25 restored early switch exits to 007123EC. The final
 RNG cases retain this owner's native X/Y weights and accumulation order,
 including negative offset additions and state 498's unmultiplied first X
 term. Only this new source unit was replayed; the completed draft was removed.
+
+### CRT readonly literal bindings
+
+Four further complete pinned VC7.1 libcmt.lib function-definition auxiliary
+extents compare with zero differences after all seventeen original-bound
+relocations: 550 bytes, 208 decoded instructions and 36 direct local branches.
+Every branch destination is an instruction start in its own complete body.
+These are standard-library origin/boundary reviews, with no authored source,
+Exact ledger row or unit recipe added. No compiler cohort was replayed.
+
+| Symbol | Entry | Exclusive end | Bytes | Relocations | Library member |
+| --- | --- | --- | ---: | ---: | --- |
+| __ms_p5_test_fdiv | 0077A074 | 0077A0B4 | 64 | 3 | testfdiv.obj |
+| __decomp | 0077A9D5 | 0077AA91 | 188 | 4 | util.obj |
+| ___lc_strtolc | 0077D7DA | 0077D8B6 | 220 | 5 | setlocal.obj |
+| ___lc_lctostr | 0077D8B6 | 0077D904 | 78 | 5 | setlocal.obj |
+
+The missing bindings were complete initialized readonly literals, rather
+than unknown mutable globals. Each occupies its entire relocation-free COFF
+.rdata section at offset zero. All original PE operand destinations contain
+the complete same bytes, including string terminators. Floating symbol bits
+also agree with their initialized COFF bytes. No relocation is masked and
+no operand target is substituted merely because another constant is equal.
+
+| Owner | Original literal address | Full little-endian bytes |
+| --- | --- | --- |
+| __ms_p5_test_fdiv | 0078BF68 | 00000080ffff4741 |
+| __ms_p5_test_fdiv | 0078BF60 | 000000c07e015041 |
+| __ms_p5_test_fdiv | 007875C0 | 000000000000f03f |
+| __decomp | 007872F8 | 0000000000000000 |
+| ___lc_strtolc | 0078C6D8 | 5f2e2c00 |
+| ___lc_lctostr | 0078C6E0 | 5f00 |
+| ___lc_lctostr | 0078C6DC | 2e00 |
+
+The fdiv test owns both return paths through 0077A0B3. __decomp preserves its
+zero/denormal/exponent paths and both calls to previously reviewed __set_exp
+at 0077A8EC. The locale parser calls independently reviewed memset at 00777DC0,
+strncpy at 0077EAE0 and strcspn at 00781DA0, using the full `_.,` delimiter
+string at 0078C6D8. Its success tail at 0077D8B2 jumps backward to the shared
+epilogue at 0077D8AD; stopping at the earlier RET would truncate the owner.
+The locale formatter calls strcpy at 00778080 and __strcats at 0077D7B6,
+with the original `_` and `.` strings at 0078C6E0/0078C6DC. The return and
+tail boundaries agree with complete library definitions, independently of
+the provisional inventory names. Mutable CRT globals, unresolved callees,
+EH and other linked-data cases remain open.
