@@ -2,8 +2,10 @@
 
 ## Working loop
 
-Work in this repository. Inspect `git status --short --branch` and the diff,
-then read `docs/RE_HANDOFF.md` and the relevant source/ledger rows. The operator
+Work directly on `main` in this repository; do not create branches. Do not
+rewrite published history or force-push without an explicit instruction.
+Inspect `git status --short --branch` and the diff, then read
+`docs/RE_HANDOFF.md` and the relevant source/ledger rows. The operator
 confirms no concurrent writer: inspect and reconcile dirty/untracked work.
 Do not discard it blindly. Do not spawn agents unless separately requested.
 Keep code, comments, docs and commit messages in English; chat may be Chinese.

@@ -2702,3 +2702,17 @@ The attested project's query returned no xrefs for empty thiscall 006D2410;
 that is not proof of no computed callers or of authored/compiler origin.
 Its attribution remains open. Remaining CRT hypotheses need independently
 closed destinations and local data rather than name-based classification.
+
+### Restore ordinary main push after the identity rewrite
+
+The earlier attempt to repair historical Git authors rewrote already-published
+ancestors and caused a non-fast-forward main push. That published-history
+rewrite was withdrawn: after fetching origin/main, its tree was verified equal
+to the corresponding rewritten base, and only ten unpublished reconstruction
+checkpoints were replayed on the existing published main. The tracked tree and
+unfinished EX Nanase effect candidate were verified byte-identical afterward.
+No branch was created, no published commit was replaced and no force push was
+used. Existing published author metadata remains part of the original history;
+new commits inherit the user's configured author/committer and use gpt-6.1-sol:.
+Work directly on main and preserve published history unless the user explicitly
+requests a rewrite. This Git-only correction needs no native source replay.
