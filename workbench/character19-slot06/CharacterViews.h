@@ -410,7 +410,6 @@ public:
     virtual void InitializeState();
     void UpdateLocomotionState();
     signed char Slot06OpponentWithinKnockbackRange();
-    void Slot06UpdateFinalFaceTransition(unsigned short, unsigned short);
 
 };
 class Character20 : public Secondary {

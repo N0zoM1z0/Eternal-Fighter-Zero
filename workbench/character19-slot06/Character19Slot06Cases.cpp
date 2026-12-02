@@ -213,24 +213,6 @@ signed char Character19::Slot06OpponentWithinKnockbackRange()
 // and a five-cycle launch loop driven by the two persistent Character19 counters.
 
 
-// Short face/pose transition: no extra setup, just the native animation timer.
-void Character19::Slot06UpdateFinalFaceTransition(
-    unsigned short frameDuration,
-    unsigned short frameCount)
-{
-    field000c = field000c + 1;
-    if (frameDuration <= field000c) {
-        field000c = 0;
-        field000a = field000a + 1;
-        attackCollisionResult = 0;
-        if (frameCount <= field000a) {
-            field0008 = 3;
-            FaceOpponent();
-            ResetPose();
-        }
-    }
-}
-
 // Three finishers share the same local-effect setup and timer. Their only
 // native difference is the effect resource: 0x190, 0x191 or 0x192.
 

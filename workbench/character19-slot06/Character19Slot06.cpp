@@ -901,8 +901,17 @@ void Character19::Slot06()
         break;
 
     case 106:
-        this->Slot06UpdateFinalFaceTransition(
-            timing.frameDuration, timing.animationFrameCount);
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            this->attackCollisionResult = 0;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 3;
+                this->FaceOpponent();
+                this->ResetPose();
+            }
+        }
         break;
 
     case 107:

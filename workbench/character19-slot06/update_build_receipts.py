@@ -44,7 +44,7 @@ for symbol in helper_symbols:
         "candidate_size": len(body),
         "relocations": len(relocations),
     }
-assert any(symbol.startswith("?Slot06UpdateFinalFaceTransition@Character19@@") for symbol in helper_members)
+assert any(symbol.startswith("?Slot06OpponentWithinKnockbackRange@Character19@@") for symbol in helper_members)
 
 
 main_source = workbench / "Character19Slot06.cpp"
@@ -1214,10 +1214,6 @@ for filename in (
     "compiler_flags": flags,
 }, indent=2) + "\n")
 
-face_transition_helper = next(
-    symbol for symbol in helper_members
-    if symbol.startswith("?Slot06UpdateFinalFaceTransition@")
-)
 (workbench / "final-face-transition-build.json").write_text(json.dumps({
     "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
     "native_case": {
@@ -1230,13 +1226,14 @@ face_transition_helper = next(
         "collision_clear": "every animation-frame transition",
     },
     "candidate": {
-        "source": "workbench/character19-slot06/Character19Slot06Cases.cpp",
-        "source_sha256": helper_receipt["source_sha256"],
-        "object": "build/character19-slot06/Character19Slot06Cases.obj",
-        "object_sha256": helper_receipt["object_sha256"],
-        "symbol": face_transition_helper,
-        **helper_members[face_transition_helper],
-        "status": "semantic-workbench-only-not-exact",
+        "source": "workbench/character19-slot06/Character19Slot06.cpp",
+        "source_sha256": main_receipt["source_sha256"],
+        "object": "build/character19-slot06/Character19Slot06.obj",
+        "object_sha256": main_receipt["object_sha256"],
+        "symbol": "?Slot06@Character19@@UAEXXZ",
+        "case_bytes": 120,
+        "instruction_count": 33,
+        "status": "inlined-natural-cpp-not-exact",
     },
     "dispatcher": dispatcher_record,
     "compiler_flags": flags,

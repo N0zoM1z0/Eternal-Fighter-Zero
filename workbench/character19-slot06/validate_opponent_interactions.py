@@ -15,6 +15,7 @@ def _read_text_without_slot06_self_alias(self, *args, **kwargs):
 Path.read_text = _read_text_without_slot06_self_alias
 
 from selector_support import assert_selector_case, selector_case_for_state
+from case_codegen_support import validate_case_shape
 
 ROOT = Path(__file__).resolve().parents[2]
 lines = (ROOT / ".analysis/kanna-slot06/native.c").read_text().splitlines()
@@ -178,21 +179,20 @@ assert "spawn.owner = 1;" not in capture_helper
 
 stage_helper = (ROOT / "workbench/character19-slot06/Character19Slot06Case5D.inc").read_text()
 for expression in (
-    "Secondary *target = *opponentSlot;",
     "field000a == 4",
     "ApplyDamage(0x4e2, 750.0);",
-    "target->field0008 = 0x67;",
-    "target->ResetFrame();",
-    "target->ResetPose();",
-    "target->positionY = -86.0;",
+    "(*opponentSlot)->field0008 = 0x67;",
+    "(*opponentSlot)->ResetFrame();",
+    "(*opponentSlot)->ResetPose();",
+    "(*opponentSlot)->positionY = -86.0;",
     "facing * 0x29",
-    "target->positionY = -97.0;",
+    "(*opponentSlot)->positionY = -97.0;",
     "facing * 0x24",
     "facing * 0x22",
-    "target->facing = -facing;",
+    "(*opponentSlot)->facing = -facing;",
     "SetVerticalShake(3, 0);",
-    "target->field0008 = 0x61;",
-    "target->positionY = 0.0;",
+    "(*opponentSlot)->field0008 = 0x61;",
+    "(*opponentSlot)->positionY = 0.0;",
     "field0008 = 0;",
     "FaceOpponent();",
     "ResetPose();",
@@ -202,6 +202,7 @@ for expression in (
     assert expression in stage_helper, expression
 for wrong in ("SetHorizontalShake", "airActionDisabled", "knockbackVelocity", "field0008 = 0x3b"):
     assert wrong not in stage_helper, wrong
+stage_codegen = validate_case_shape(0x5D, 594, 177, exact_operands=True)
 
 damage = (ROOT / "src/SecondaryCombat.cpp").read_text()
 assert "void Secondary::ApplyDamage(int damage, double scaling)" in damage
@@ -231,4 +232,5 @@ print({
     "state_ids": [220, 221],
     "damage": {"base": 0x4e2, "scale": constants[0x00787C80]},
     "verified_opponent_effect": True,
+    "stage_case_codegen": stage_codegen,
 })
