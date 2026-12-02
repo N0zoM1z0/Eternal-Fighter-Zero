@@ -60,53 +60,23 @@ the affected units. Optional certificate audits use
 `validate-tracking.py --check-proofs --unit NAME`. See the
 [workflow](docs/RE_WORKFLOW.md).
 
-Accepted sources cover configuration, file reading, DirectInput, Audio,
-Context, title/selection/loading scenes, substantial shared character code,
-battle simulation/collision/display/keyboard/replay controls and four concrete
-background owners. Seven characters have exact constructors and substantial
-child bodies: Shiori, Mizuka, Misuzu, Mishio, Misaki, Mayu and Makoto.
-Kaori (383 bytes), MizukaB (396 bytes), Kanna (403 bytes),
-NayukiB (472 bytes), Kano (523 bytes), Akiko (511 bytes), Minagi
-(469 bytes), EX Nanase (452 bytes), Sayuri (419 bytes) and Ikumi
-(647 bytes, including two 505-element vector allocations), Mio
-(407 bytes, including two x87 double fields), Nayuki (455 bytes)
-and Nagamori (517 bytes, including byte flags plus three 64-int banks)
-also have independently exact natural constructors. Ikumi's separate
-257-byte `SetAlternateMode`, 949-byte second pattern-bank parser and
-60-byte resource wrapper now have independent strict Exact receipts.
-Ikumi's 163-byte derived destructor is also strict Exact, including the
-original double base teardown and two vector-array deletes.
-Other child owners, including Ikumi Slot08 effects, remain open.
-Ikumi's independent 5,153-byte `Slot02` command recognizer is strict
-Exact in `src/Character14Commands.cpp`; Nagamori's 12,277-byte
-`Slot04` action selection and 4,917-byte `Slot02` input recognizer
-are also fully Exact in `src/Character06Input.cpp` and
-`src/Character06Commands.cpp`. Their historical partial workbench
-probes are not the current source of truth. Shiori's 63,132-byte
-`Slot06`, Nayuki's 62,693-byte state `Slot06`,
-`Scene2::PrepareBattle` and Ikumi `Slot08` remain substantive
-unfinished owners. See [handoff](docs/RE_HANDOFF.md) for exact
-candidate paths, measurements and targeted next steps.
+Accepted sources cover shared engine behavior, scenes, rendering, input, audio,
+and substantial character owners. Nayuki's complete state update, both Ikumi
+state/effect modes, and MizukaB's complete state update are accepted in `src/`.
+Their full code, owned tables and original-bound relocations have selected
+strict receipts in `docs/evidence/`.
 
-Reader/audio integration is complete; accepted code lives in `src/`.
+The [current handoff](docs/RE_HANDOFF.md) lists the remaining substantial owners
+and active candidates. Nagamori's complete state candidate is still unaccepted:
+its native build is one byte too long, with a register-allocation gap in states
+306..309. Shiori, Mai, Kanna, Kano, NayukiB, Minagi effects, renderer candidates
+and Scene2 preparation also retain separate unresolved work. Old patched-image
+and prefix comparisons do not establish Exact acceptance.
 
-Recent completed **large** owners include Nayuki Slot07
-(20,517 code bytes plus 212 switch-data bytes), Nayuki Slot05
-(13,259 bytes), Nayuki Slot04 (10,605 bytes), Makoto `Slot06`
-(59,292 bytes including tables), Nagamori `Slot04` (12,277 bytes) and
-`Slot02` (4,917 bytes), and Ikumi `Slot02` (5,153 bytes); each has a
-complete target-bound exact receipt in `docs/evidence/`. The
-`Scene3::ResolvePushboxes` local owner is also ledgered Exact for
-2,727 bytes. More functions, linked data and runtime semantics are
-still open. For current next actions and blockers, use the concise
-[receiving-agent handoff](docs/RE_HANDOFF.md), not historical session
-summaries. Nayuki Slot06 currently has a selected 32,945-byte native
-prefix, but remains NOT Exact; 19 live case labels 263–281 are missing.
-
-The last recorded compiler, linker, resource and native execution smoke checks
-passed. The original
-translation-unit graph, linked data/resources, full executable and runtime
-comparison remain open. No whole-game completion percentage is claimed.
+Original translation-unit partitioning, linked data/resources, the full Windows
+product, runtime comparison and portability remain open. Original game assets
+are retained privately in `_reference/game-assets`; the sole canonical code
+input remains `resources/EFZ.exe`.
 
 ## Setup
 
@@ -169,7 +139,7 @@ are open. [Oracle contract](docs/ORACLES.md), [workflow](docs/RE_WORKFLOW.md).
 | --- | --- |
 | `config/` | target/tool locks, build recipes and independent progress ledgers |
 | `src/` | handwritten natural C/C++ reconstruction |
-| `workbench/` | active unfinished candidates and one required isolated header |
+| `workbench/` | active unfinished candidates and a required isolated Nagamori view |
 | `probes/` | compiler/linker/resource smoke inputs |
 | `scripts/` | verification, Ghidra, build, exact comparison and reporting |
 | `docs/` | handoff, durable findings, workflow and comparison evidence |

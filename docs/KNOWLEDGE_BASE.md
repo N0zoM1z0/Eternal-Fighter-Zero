@@ -1569,17 +1569,11 @@ built and compared; no full cold replay.
 
 ### Character00 / Nanase constructor natural-C++ experiment (2026-11-16)
 
-The reviewed 642-byte constructor at `0x0048A720` (selection ID0, resource
-`nanase`, vtable `0x00788334`, allocation size `0x3470`) now has an independent
-natural-C++ workbench candidate at
-`workbench/character00/Character00Constructor-natural.cpp`. It reconstructs
-the two 505-entry sequence arrays, cookie/iterator initialization, child
-counters, three 64-entry arrays, collision pairs, command bytes and the
-mode-toggle helper at `0x0048E140`. The current constructor object is 684 bytes
-with 11 relocation sites; the 257-byte helper has one remaining raw instruction
-byte difference. This is a semantic reconstruction experiment only, **not**
-Exact and not included in the authored implementation ledger. See the workbench
-README for current evidence and next steps. No ASM/padding is used.
+The former constructor experiment is superseded by the complete accepted
+642-byte owner in src/Character00Constructor.cpp and its canonical match recipe.
+The old 684-byte candidate and provisional SetMode implementation were removed.
+Use the preceding complete constructor/alternate-bank findings, rather than
+that experiment's former mismatch measurements.
 
 ### Character02 constructor (selection ID4 / `akane`): complete exact native code generation (2026-11-16)
 
@@ -2396,345 +2390,19 @@ runtime or external Windows linkage equivalence.
 
 ### Character04 Slot06: original-bound 59,143-byte state boss workbench
 
-Original vtable `0x00788B94` selects the 59,143-byte native code
-owner `[0x00607930,0x00616037)`, with adjacent 139 DWORD switch
-pointers and 325 selectors (138 live, 187 default IDs).
-`workbench/character04-state/Character04State.cpp` now authors
-**default plus 138 native live cases** (1–9,13–16,47,50–77,81–87,
-96–99,150–158,161–171,180,200–216,220–221,230–232,240–241,249–269,303–309,312,315–325).
-Cases240–241 reconstruct the collision-result-3 grab handoff and the
-complete airborne throw: opponent states103/104/69, three native
-frame-specific XY offsets, horizontal offset/shake, native
-`ApplyDamage(1300,500.0)`, and knockback velocities `(-3.0,3.0)`.
-Case249 initializes hitstun/guard timing and emits effect0x28 at its
-native integer-truncated offset; its animation completion faces the
-opponent and resets the pose. Case250 tracks airborne startup, adds25
-meter, halves both velocities, applies gravity0.025, advances airborne
-frames three ticks early when its private flag is set, loops to frame11,
-and transitions to state253 on landing. Case251 uses the second airborne
-startup variant with gravity0.035, sets the private landing flag
-`field313c`, and invokes virtual ResetPose when its animation completes.
-Case252 initializes trail3 and effect0x21 at integer-truncated `(X,Y−20)`,
-selects its resource-cost branch from `field3144` and `field0120`, adds25
-meter/two remaining hits at frame1 with gravity0.025, emits local effect
-0x1A2 at frame7, and preserves the airborne early-frame/landing gates.
-Case253 zeroes both velocities, faces the opponent, adds its special
-frame2/tick21 early-advance gate when `field313c` is set, and selects
-state3 vs state7 from `inputY` before virtual ResetPose. Case254 maintains
-attackCollisionResult2, counts held attack input in `field313c`, emits
-frame2 effect0x20, latches `field3138` after the frame5 charge threshold,
-uses native velocity/deceleration values, and branches at frame6 to
-state261 or opponent-relative repositioning. Case255 maintains
-attackCollisionResult2, counts `buttonHeld[1]` into `field313c`, emits
-frame2 effect0x20 at `(X+facing×60,Y)`, resets the frame and latches
-charge above30 at frame5, applies the uncharged opponent-relative X offset
-at frame5/tick20, and installs velocity1.5/deceleration−0.05 at frame6.
-Its charged frame6 branch enters state0x106 at opponentX−facing×100,
-clamps X to540/100 and sets Y=−100; the normal completion path faces the
-opponent and invokes virtual ResetPose. Case256 emits effect0x21/trail3
-and applies the resource-cost branch on frame0, sets one remaining hit,
-emits effect0x20 on frame2, and skips directly from frame4 to frame6
-when `attackCollisionResult==2` (without requiring tick zero). Its normal
-path resets frame at frame5, advances horizontal velocity by
-`horizontalDeceleration` with a zero floor, installs velocityX8.0 at
-frame5/tick20 and velocityX3.5 plus deceleration−0.05 at frame6/tick0,
-and clears collision result only when advancing into frames below2.
-Animation completion faces the opponent and invokes virtual ResetPose.
-Case257 sets attackCollisionResult2, resets frame at frame0/tick0, and
-at frame2/tick0 chooses a local effect from `field3144`: value4 spends1000
-from `field3148` (clamped at zero) and emits effect0x1A8 at
-integer-truncated `(X+facing×80,Y)`; otherwise it sets `field3144=2` and
-emits effect0x19C at `(X+facing×40,Y)`. Both local effects use owner1,
-group2, current facing and layer1. Every frame advance sets
-attackCollisionResult3; animation completion clears state, invokes the
-virtual ResetPose slot and faces the opponent. Case258 sets
-attackCollisionResult2, calls ResetFrame at frame0/tick0, and at frame2/
-tick0 chooses a local effect from `field3144`: value4 spends1000 from
-`field3148` (clamped at zero) and emits effect0x1A8 at integer-truncated
-`(X+facing×160,Y)`; otherwise it sets `field3144=2` and emits effect0x19C
-at `(X+facing×120,Y)`. Both effects use owner1, group2, current facing
-and layer1. Every frame advance sets attackCollisionResult3; animation
-completion clears state, invokes virtual ResetPose and faces the opponent.
-Case259 sets attackCollisionResult2, calls ResetFrame at frame0/tick0,
-and at frame2/tick0 chooses a local effect from `field3144`: value4
-spends1000 from `field3148` (clamped at zero) and emits effect0x1A8 at
-integer-truncated `(X+facing×240,Y)`; otherwise it sets `field3144=2`
-and emits effect0x19C at `(X+facing×200,Y)`. Both effects use owner1,
-group2, current facing and layer1. Every frame advance sets
-attackCollisionResult3; animation completion clears state, invokes the
-virtual ResetPose slot and faces the opponent. Case260 zeroes both velocities on frame0/tick0, sets byte0x2C8 to5,
-initializes field3148=10000, field314c=1 and field3150=1, and emits global
-effect0x1F at integer (X,Y) with facing flag facing==-1. It then emits
-local effect0x191 at integer (X,Y−17): field3140==1 offsets X by
-facing×60, value2 offsets by −facing×60, and both paths clamp X to40–600.
-The local effect uses owner1, group2, current facing and layer1. Every
-frame advance clears the collision result; animation completion clears
-state, invokes virtual ResetPose and faces the opponent.
-Case261 initializes horizontalDeceleration to2.0 and sets one remaining
-hit at frame0/tick0. After frame6 it subtracts0.055 from horizontal
-deceleration and clamps it at zero. Every frame advance increments the
-frame; entering frame1 clears the collision result. At animation completion
-it clears state, faces the opponent and invokes virtual ResetPose.
-Case262 initializes velocityX=1.0, velocityY=0.0 and one remaining hit
-on frame0/tick0. After frame2 it adds gravity0.035 to velocityY. If
-positionY+velocityY remains above zero and the frame is below12, it jumps
-to frame12, clears tick, sets positionY=0 and calls ResetFrame. Otherwise
-it advances the normal frame counter and clears collision result on every
-advance. Animation completion clears state, calls FaceOpponent, then
-invokes virtual ResetPose.
-Case263 calls ResetFrame at frame0/tick0. At frame3/tick0 it sets
-field3144=2 and byte0x2C8=5, emits global effect0x1F at integer (X,Y)
-with facing flag facing==-1, then emits local effect0x1AC at integer
-(X,Y−20) using owner1, group2, current facing and layer1. Every frame
-advance sets attackCollisionResult=3; animation completion clears state,
-invokes virtual ResetPose and faces the opponent.
-Case264 repeats state263's capture sequence with local effect0x1AD instead
-of 0x1AC. It calls ResetFrame at frame0/tick0; frame3/tick0 sets
-field3144=2 and byte0x2C8=5, emits global effect0x1F at integer (X,Y),
-then local effect0x1AD at integer (X,Y−20) using owner1, group2, current
-facing and layer1. Every frame advance sets attackCollisionResult=3;
-animation completion clears state, invokes virtual ResetPose and faces
-the opponent.
-Case265 initializes a charge capture at frame0/tick0: it emits global
-effect0x21 at integer (X,Y−40) with palette0x0B, group2 and layer1, then
-starts trail3. If field3144==4 it spends1000 from field3148 and clamps at
-zero; otherwise it subtracts500.0 or250.0 from field0118 according to
-field0120. At frame3/tick0 it sets field3144=2 and byte0x2C8=5, emits
-global effect0x1F at integer (X,Y) with facing flag facing==-1, then emits
-local effect0x1AE at integer (X,Y−20) using owner1, group2, current facing
-and layer1. Every frame advance sets attackCollisionResult3; animation
-completion clears state, invokes virtual ResetPose and faces the opponent.
-Its 500.0 and250.0 x87 operands are pinned to original absolute addresses
-0x787C30 and0x787C70, and both original constant data values are checked.
-Case266 sets attackCollisionResult2 each tick and calls ResetFrame at
-frame0/tick0. At frame3/tick0 it sets field3144=2 and emits local effect
-0x1B0 at integer-truncated (X+facing×80,Y−20) using owner1, group2,
-current facing and layer1. Every frame advance sets attackCollisionResult3;
-animation completion clears state, invokes virtual ResetPose and faces the
-opponent.
-Case267 repeats state266's effect0x1B0 follow-through with a wider
-horizontal offset. It sets attackCollisionResult2 each tick, calls
-ResetFrame at frame0/tick0, and at frame3/tick0 sets field3144=2 and emits
-local effect0x1B0 at integer-truncated (X+facing×160,Y−20) using owner1,
-group2, current facing and layer1. The longer imul and near conditional
-branch retain the native instruction widths. Every frame advance sets
-attackCollisionResult3; animation completion clears state, invokes virtual
-ResetPose and faces the opponent.
-Case268 repeats the effect0x1B0 follow-through with a 240-pixel
-horizontal offset. It sets attackCollisionResult2 each tick, calls
-ResetFrame at frame0/tick0, and at frame3/tick0 sets field3144=2 and emits
-local effect0x1B0 at integer-truncated (X+facing×240,Y−20) using owner1,
-group2, current facing and layer1. Every frame advance sets
-attackCollisionResult3; animation completion clears state, invokes virtual
-ResetPose and faces the opponent.
-Case269 zeroes horizontal and vertical velocity on frame0/tick0 and
-sets byte0x2C8 to5. Each frame advance clears attackCollisionResult to
-zero; animation completion clears state, invokes virtual ResetPose and
-faces the opponent. Its two x87 zero operands are pinned to original
-absolute address 0x7872F8 and verified against the original data.
-Case303 is a 763-byte multi-stage aerial capture throw. Frame0/tick0
-zeroes three movement fields. Frame2 applies horizontal shake `(50,3)`;
-frame2/tick0 sets field0x16C=1 and field0x14C=120, subtracts1000 from
-field0x148, applies tint0xB0 for3 ticks, and emits global effect0x44 at
-integer (X,Y−40) with palette0x13, group2 and layer1. Frame4/tick0 clears
-byte0x2C8. Frame8/tick0 sets velocityX=5.0; frame9/tick0 sets velocityX
-1.8 and horizontal acceleration−0.05. After frame8 it integrates that
-acceleration and clamps velocityX at zero. At frame8, collision result2 or5
-resets tick and advances to frame9; result3 sets opponent hitstop9999,
-resets both poses, sets opponent Y=0/state0x6C and owner state0x132.
-Frames1–17 retain horizontal shake; frame advances clear collision result,
-and animation completion clears state and invokes virtual ResetPose.
-Case304 shares the frame gates and hit branches, but subtracts2000 from
-field0x148, emits effect0x45 with palette0x05, starts frame8 at velocityX
-7.0, and hands the owner to state0x133 on a successful frame8 hit. It
-retains frame9 velocityX=1.8, acceleration−0.05, zero-floor integration,
-opponent hitstop9999 and opponent state0x6C. Both states match all 212
-native x86 instructions, and their absolute 0.0/5.0/7.0/1.8/−0.05
-operands are pinned to original PE data.
-The case255 x87 launch and
-Case305 is a 940-byte aerial capture into a two-effect throw. Frame0/tick0
-calls ResetFrame. Frame2/tick0 zeroes three movement fields, sets
-field0x16C=1 and field0x14C=120, subtracts3000 from field0x148, applies
-tint0xB0 for3 ticks, emits global effect0x46 at integer (X,Y−40) with
-palette0x40, group2 and layer1, and sets byte0x2C9=0x25. Frames above1
-call Context::SetSceneTimer(15); frames below3 apply horizontal shake
-(50,3). Frame4/tick0 clears byte0x2C8. Frame8/tick0 sets velocityX=10.0
-and one remaining hit; frame9/tick0 sets velocityX=1.8 and acceleration
-−0.05, integrated after frame8 with a zero floor. At frame8, collision
-result2 or5 advances to frame9; result3 sets opponent hitstop9999, resets
-both poses, sets opponent Y=0/state0x6C and owner state0x134, then emits
-local effects0x1A3 at (0,20) and0x1A4 at (0,38) with owner1 and layer1.
-Frame advances clear collision result; animation completion clears state
-and invokes virtual ResetPose. Its 10.0, 1.8, −0.05, 20.0 and38.0 operands
-are pinned to original PE data.
-Case306 is a 755-byte multi-loop aerial throw with opponent repositioning.
-Frame0/tick0 sets velocityX=0.3, places owner X at opponentX+facing×30,
-and clears attackCollisionResult. Frame9/tick0 adds the original zero
-constant to owner X and sets velocityX=0. Frame11/tick0 sets byte0x2C9=0x14;
-frame15/tick0 sets byte0x2C8=2. At frame15/tick90 it puts the opponent in
-state0x47, clears opponent hitstop, sets opponent fields0xC0=0 and0xC8=−4.0,
-sets attackCollisionResult2, applies `ApplyDamage(2400,400.0)`, and emits
-effect0x34 at (opponentX,opponentY−40) with palette0x16, group2 and layer1.
-Frames1–14 apply horizontal shake (50,10). On frame advances, frame6 loops
-backward by2 while field0x3138 is below9; frame9 adds facing×80 to owner X
-and clears the loop counter; frame13 loops backward by2 while the counter
-is below12. Animation completion clears state, faces the opponent and
-invokes virtual ResetPose. All 208 native instructions match.
-Case307 is an 836-byte looping variant of case306. Frame0/tick0 clears
-field0x3138, sets velocityX=0.3, places owner X at opponentX+facing×30,
-and clears attackCollisionResult. Frame9/tick0 adds zero to owner X and sets
-velocityX=0. Frame11/tick0 sets byte0x2C9=0x14; frame14/tick0 sets
-byte0x2C8=2. At frame15/tick0, only when field0x3138==7, it puts the
-opponent in state0x47, clears opponent hitstop, sets opponent fields0xC0=0
-and0xC8=−4.0, sets attackCollisionResult2, applies `ApplyDamage(3200,400.0)`,
-and emits effect0x34 at (opponentX,opponentY−40) with palette0x16, group2
-and layer1. Frames1–14 apply horizontal shake (50,10). Frame6 loops back
-to4 while the counter is below9; frame9 adds facing×80 to owner X and
-clears the counter; frame13 loops back to11 while the counter is below12;
-frame14 latches the counter at12. At animation completion, a nonzero
-counter loops back two frames and decrements; only zero clears state and
-invokes virtual ResetPose. All 225 native instructions match.
-Case308 is an 877-byte higher-damage, meter-scaled hitstun variant of
-case307. It preserves frame0 repositioning, frame9 velocity stop, frame11/14
-setup, frames1–14 horizontal shake and field0x3138 frame6/9/13/14 loops.
-At frame15/tick0, only when field0x3138==7, it puts the opponent in
-state0x47, clears opponent hitstop, sets opponent fields0xC0=0 and
-0xC8=−4.0, sets attackCollisionResult2, applies `ApplyDamage(4500,400.0)`,
-then calculates opponent field0x124 as ftol2(200.0 × field0x178 / 10000.0).
-It emits effect0x34 at (opponentX,opponentY−40) with palette0x16, group2
-and layer1. The looping animation only clears state and invokes virtual
-ResetPose after field0x3138 reaches zero. All 234 native instructions match.
-Case309 is a 518-byte triple-effect capture with a frame-6 hitstun loop.
-Every invocation applies horizontal shake (50,3). Frame0/tick0 sets
-byte0x2C8=3, calls ResetFrame, sets field0x14C=120, subtracts3000 from
-field0x148, applies tint0xB0 for3 ticks, and emits global effects0x46 and
-0x47 at integer (X,Y−40) with palette0x40, group2 and layer1. It then sets
-byte0x2C9=0x25 and emits local effect0x1AB at (X+facing×20,0) using owner1,
-current facing, group2 and layer1. On frame advance, frame6 loops back four
-frames while field0x14C remains positive and increments field0x3138.
-Animation completion clears state and invokes the native virtual reset.
-All 133 native instructions match.
-Case312 is an 851-byte scaled-damage looping throw variant of cases307/308.
-Frame0/tick0 clears field0x3138, sets velocityX=0.3, places owner X at
-opponentX+facing×30, and clears attackCollisionResult. Frame9/tick0 sets
-velocityX=0; frame11/tick0 sets byte0x2C9=0x14; frame14/tick0 sets
-byte0x2C8=2. At frame15/tick0, only when field0x3138==7, it puts the
-opponent in state0x47, clears opponent hitstop, sets opponent X=0 and
-Y=−8.0, sets attackCollisionResult2, applies `ApplyDamage(4200,750.0)`,
-then writes opponent field0x124 as ftol2(200.0×comboDamageScale/10000.0).
-It emits effect0x34 at (opponentX,opponentY−40) with palette0x16, group2
-and layer1. Frames1–14 apply horizontal shake (50,10). Frame6 loops back
-to4 while the counter is below9; frame9 adds facing×80 to owner X and
-clears the counter; frame13 loops back to11 while the counter is below12;
-frame14 latches12. At animation completion, a nonzero counter loops back
-two frames and decrements; only zero clears state and invokes virtual
-ResetPose. All 230 native instructions match.
-Cases315 and316 are two separate 220-byte zero-velocity hitstun-recovery
-variants. Both zero velocityX and velocityY at frame0/tick0, clear field
-0x3148 at frame1/tick0, and advance frame/tick counters. At animation
-completion, if field0x3144==1 they reset frame to0 and return while retaining
-the current state; otherwise they clear state and invoke the native virtual
-reset. Their register allocation and direct-epilogue rel32 operands differ
-by variant, so both blocks are independently reconstructed and checked:
-61 native instructions each.
-Case317 is the third 220-byte zero-velocity hitstun recovery variant.
-It zeros velocityX/Y at frame0/tick0, clears field0x3148 at frame1/tick0,
-and advances frame/tick counters. At animation completion, field0x3144==1
-resets frame to0 and returns while retaining the current state; otherwise
-it clears state and invokes the native virtual reset. Its register allocation and direct-epilogue rel32 operand differ from
-cases315/316. All 61 native instructions match.
-Case318 is a 468-byte two-effect aerial hitstun launch. Frame0/tick0 zeros
-velocityX/Y. Frame3/tick0 sets field0x14C=120, subtracts1000 from field
-0x148, applies tint0xB0 for3 ticks, and emits global effect0x44 at integer
-(X−facing×13,Y−51) with palette0x13, group2 and layer1. It then emits local
-effect0x1B6 at (X,Y−15) with owner1, current facing, group2, layer0 and
-lifetime300, and sets field0x3144=2. Animation completion clears state and
-invokes the native virtual reset. All 120 native instructions match.
-Case319 is a 158-byte simple aerial recovery reset. Frame0/tick0 zeros
-velocityX and velocityY. The state advances native tick/frame counters;
-when animation completes it clears state and invokes the native virtual
-reset. All 45 native instructions match.
-Case320 is a 468-byte alternate-cost/effect variant of case318. Frame0/tick0
-zeros velocityX/Y. Frame3/tick0 sets field0x14C=120, subtracts2000 from
-field0x148, applies tint0xB0 for3 ticks, and emits global effect0x45 at
-integer (X−facing×13,Y−51) with palette0x05, group2 and layer1. It then
-emits local effect0x1BA at (X,Y−15) with owner1, current facing, group2,
-layer0 and lifetime300, and sets field0x3144=2. Animation completion
-clears state and invokes the native virtual reset. All 120 native
-instructions match.
-Case321 is a 158-byte simple aerial recovery reset. Frame0/tick0 zeros
-velocityX/Y; the state advances tick/frame counters, then clears state and
-invokes the native virtual reset at animation completion. All 45 native
-instructions match.
-Case322 is a 468-byte 3000-cost two-effect aerial launch. Frame0/tick0 zeros
-velocityX/Y. Frame3/tick0 sets field0x14C=120, subtracts3000 from field
-0x148, applies tint0xB0 for3 ticks, and emits global effect0x46 at integer
-(X−facing×13,Y−51) with palette0x40, group2 and layer1. It then emits local
-effect0x1BE at (X,Y−15) with owner1, current facing, group2, layer0 and
-lifetime300, and sets field0x3144=2. Animation completion clears state and
-invokes the native virtual reset. All 120 native instructions match.
-Case323 is a 158-byte third simple aerial recovery reset. Frame0/tick0
-zeros velocityX/Y, then native tick/frame counters advance; completion
-clears state and invokes native virtual reset. All 45 native instructions
-match.
-Case324 is a 643-byte partner-handoff aerial throw. Before frame5 it applies
-horizontal shake (50,3). Frame0/tick0 resets the frame, sets field0x14C=120,
-subtracts3000 from field0x148, applies tint0xB0 for3 ticks, and emits global
-effects0x46/0x47 at integer (X−facing×19,Y−50) with palette0x40, group2
-and layer1. It sets byte0x2C9=0x25 and clears field0x16C. At frame4 when
-field0x168==3, it zeros owner velocityX/Y and the extra double at +0xB8,
-invokes owner virtual Reset and ResetFrame, resets partner via its virtual
-function, sets owner state0x145 and partner state0x79, and reapplies tint.
-Frame5/tick0 clears field0x3148 and sets field0x16C=1. On each completed
-animation frame it advances the frame counter and clears field0x168; at
-frame4 it compares partner +0x28 to original 0.0 and sets field0x16C.
-Animation completion clears state and invokes native virtual reset. All
-170 native instructions match.
-Case325 is the final 771-byte partner-capture and staged launch. Every tick
-applies horizontal shake (50,3). Frames0–1 use tint0xB0; frames2–9 use
-owner tint0xB1 and partner character tint0xB0. Frame1/tick0 sets byte0x2C8=3
-and spawns local effect0x1C2 at (0,0) with owner1, group2, layer1 and native
-one-valued spawn flags. Frame2/tick0 sets partner state0x6B; frame11/tick0
-sets byte0x2C8=2. Frame12/tick0 puts the partner in state0x47, sets partner
-X velocity0 and Y velocity−5.0, clears partner frame/tick, sets partner
-field0x128=1, and applies `ApplyDamage(ftol2(field3148×0.15+3500.0),500.0)`.
-It sets owner byte0x2C9=0x16, reverses partner facing, clears partner
-field0x14A, emits global effect0x34 at (partnerX,partnerY−40), and clears
-owner field0x3148. After each completed animation frame it clears field
-0x168; at frame6 it loops back four frames and increments field0x3138 while
-that counter is below4. Animation completion clears state and invokes the
-native virtual reset. All 210 native instructions match.
-case257–269 and 303–309,312,315–325 inline-assembly state blocks use narrow inline assembly
-to retain native VC7.1 instruction order. Recent original 220–221
-reconstruct native multi-opponent throw, frame-specific XY placement,
-native `ApplyDamage(1200,750.0)`, partner pose resets, and the pose1-
-specific hit-count reset branch. Original cases230–232 implement genuine
-variant airborne attack speeds, meter and sound gates.
+The complete native contribution at 00607930 ends at 006163A8: 59,143 code
+bytes, 556 address-table bytes and 325 selector bytes (60,024 complete bytes).
+Origin and boundaries are reviewed separately from source acceptance.
 
-Dedicated `workbench/character04-state/check_prefix.py` confirms
-**59,139 consecutive native executable code bytes** from
-`[0x00607930,0x00616033)`, original SHA-256
-`59784e3e7df3098d6ecc0874fc5bd88e9a0e4c97824438319e94e67ca2671011`:
-**16,127 original x86 instruction offsets/widths/forms; 1,417 native
-internal +187 direct shared-return branches** (all 187 target and displacement
-bytes exact); **1,080 original-bound COFF calls/float operands +7 pinned
-state256 literal x87 operands**; two original local switch/selector addresses.
-State256 (747 bytes) and state257 (491 bytes) now match their native
-instruction bytes, including every x87 scratch slot. All 138 live case bodies,
-exact 139-entry jump-table target order and all 325 selector bytes are covered.
-The deterministic final-image resolver materializes all **1,082 code COFF
-relocations / 4,328 operand bytes** and **139 jump-table relocations / 556
-operand bytes**, then collapses the intermediate split stack prologue into
-the native single `sub esp,0x2E8`. The complete **59,143-byte function code
-+ 556-byte jump table + 325-byte selector (60,024 bytes total)** is
-byte-identical to the original. The split compiler prologue and COFF
-placeholders remain differences only in the relocatable object, not the
-resolved final image. No whole-project cold replay. Evidence:
-`docs/evidence/character04-slot06-prefix.json`.
-The 14 source-level leaf dependencies used by this boss were also selected
-cold-replayed: **1,918/1,918 native bytes exact, zero differences**. Evidence:
-`docs/evidence/character04-slot06-leaf-dependencies-exact.json`; no all-unit
-cold replay.
+The legacy workbench/character04-state/Character04State.cpp retains recovered
+high-level case behavior, but uses assembly and a split stack allocation. It
+is reference-only and is not eligible for Exact acceptance. Its old verifier
+patched the prologue and literal operands in a generated final image. The
+resulting byte equality was not unmodified native C++ codegen and must not be
+reported as whole-function Exact. Those obsolete verifiers and image reports
+were removed. Rewrite the remaining assembly as natural C++ before a complete
+strict comparison. Accepted small helper owners remain independently ledgered;
+they do not establish acceptance of this state owner.
 
 ### Character04 Slot01: 2,248-byte four-layer native Exact renderer
 
@@ -4442,106 +4110,34 @@ not accept linked virtual-table placement or implement the declared child method
 
 ### Complete Shiori slot-6 draft remains unaccepted
 
-The thirteen-word Character08 table identifies the animation dispatcher through
-slot operand 0x787E10, destination 0x4136D0. Its direct-caller query returns zero;
-virtual-table ownership is independently established. Ghidra's 62,273-byte code
-candidate ends at 0x422A10, but the complete contribution also includes the
-540-byte jump-address table starting at 0x422A11 and 319-byte selector map at
-0x422C2D. The full extent ends at 0x422D6C, before four INT3 alignment bytes and
-the now-accepted constructor. All 16,876 instructions decode contiguously; direct
-branches and all 135 address entries land on reviewed instruction starts. The
-map selects 134 explicit branches plus the default over animation IDs 1..319.
-
-A complete C++ source was built early, with all branches and both generated
-switch tables retained in the comparison. Target-backed fixes recover the freeze
-gate, real animation IDs, original clamp/landing order, immediate state exits,
-integer particle-coordinate conversions, EAX-sized facing-helper result and
-unsigned byte/word caller reads. The target stack frame is 0x384, with duration
-at EBP-4, frame count at -8, a single effect descriptor at -50 and receiver at -54.
-The private source and its provisional header recover those locations.
-
-The parked complete contribution is **63,133 bytes versus 63,132 target bytes**.
-This is a one-byte extent delta, not one remaining byte difference. The first
-instruction/register divergence is 0x41FC1E, in animation 303 after a conditional
-sound-selector write. Remaining diagnostic differences occur in animations
-303..309 and 312..318; extent differences are +1 in 307/308 and -1 in 315.
-Normalized per-case diagnostics confer no progress credit, and the complete
-function remains outside matches.csv and implemented.csv. The complete candidate and local headers are in `workbench/shiori-state/`.
-The baseline's signed-short RandomRange declaration is kept; the draft uses
-explicit unsigned-short caller conversions for its AX zero extends.
-
-Pre/post increment, extra normal scope, combined tick comparisons, nested tests,
-signed tick storage with unsigned reads, and the signed/unsigned random caller
-views were neutral for the unresolved register divergence and are parked. A plain
-increment assignment lowered differently; an explicit goto added a branch. Do
-not repeat these controls or introduce padding, bytes, assembly or an acceptance
-size override. The large private prototype/rename source errors were corrected
-and pinned toolchain execution checks passed; all final accepted-unit builds and
-comparisons above succeeded. Original translation-unit context and private draft
-field/helper views remain hypotheses requiring fresh evidence before integration.
+The old assembly-bearing draft and its patched-image validator were removed.
+Neither that draft nor a resolved-image comparison established source Exact.
+The active candidate is the complete ordinary C++ source
+workbench/shiori-state/ShioriState-natural-cases303-319.cpp with its isolated
+layout headers. It remains unaccepted; use the following natural-source
+findings and current handoff.
 
 ### Expanded natural-C++ Slot06 candidate: cases 303-319 (progress, not whole-owner Exact)
 
-`workbench/shiori-state/ShioriState-natural-cases303-319.cpp` now expresses all
-17 consecutive cases 303-319 as ordinary C++; none contains `__asm`, `_emit` or
-`__emit`. The pinned VC7.1 compiler naturally emits the native **0x384-byte
-stack frame**, without prologue rewriting or EBP-slot patching. Its 135 switch
-table relocations cover 135 unique destinations and the 319-byte selector is
-byte-identical. The candidate is **63,133 bytes** versus the 63,132-byte native
-owner (62,274 code bytes versus 62,273); 14/17 selected case extents match, with
-only +1/+1/-1 byte deltas in cases 307/308/315.
+The complete Shiori candidate has no assembly or emitted opcodes. The last
+recorded full build is 63,133 bytes against the reviewed 63,132-byte owner;
+source/Exact credit remains absent. Its 16,876 instruction shapes, 1,568
+mapped branch destinations, 1,374 relocation bindings and selector were
+reviewed diagnostically. The selected late-state audit last reported 993
+differing instruction bytes, not a complete strict Exact result.
 
-Case 319 is now a genuine natural-C++ **900/900-byte case Exact**: all 17 COFF
-relocation targets are verified and the relocation-materialized case has zero
-differences. Native review corrected its positive-velocity transition and
-landing comparisons, shake argument order, and the `0.035` x87 operand order.
-This is one exact case inside an unfinished boss, not a whole-function
-acceptance. Cases 310/311 still have one-byte epilogue displacement differences.
-Case 316's repetition limit is now corrected to the native value 8 and its
-normalized instruction sequence matches, although 105 register-encoding bytes
-remain different. Case 318's EffectSpawn store order now follows the native order;
-its relocation-offset-materialized difference is down from 114 to 36 bytes.
-Cases 312/313/314 and 317 still have codegen differences, and 315 remains one
-byte short. The focused progress verifier is
-`workbench/shiori-state/verify_natural_case_progress.py`, with report
-`docs/evidence/shiori-slot06-natural-cases303-319-progress.json`. Rebuild only
-this TU with:
+State 303 distinguishes the first tick of animation frame 3 from subsequent
+ticks, retaining the sound only on the first. Its explicit continuation restores
+the original register sequence beginning at 0041FC1E and improves state 304.
+Cooldown/decrement controls in state 304 did not close its remaining join.
 
-```bash
-scripts/repo-python workbench/shiori-state/verify_natural_case_progress.py --rebuild
-```
-
-A stronger instruction-alignment audit now covers the whole selected owner:
-original and candidate both decode to **16,876 instructions**. After normalizing
-GPR identities and COFF placeholder operands, the global instruction sequence
-is identical; **1,568 direct branch targets** map to the same instruction
-indices, and all **206** case-local COFF relocation sites are paired with and
-verified against their original native instruction operands (zero unverified).
-All 17 selected cases have matching instruction shapes. There are still three
-instruction-length mismatches (307/308/315), 1,082 instruction-byte differences
-after relocation binding, and a +1-byte owner extent delta. This is a structural
-alignment proof, not semantic equivalence or whole-owner Exact; only case319 is
-byte Exact. The report explicitly separates normalized instruction shape,
-branch-target mapping, relocation-target verification and raw byte Exactness.
-
-This is now a **whole-translation-unit natural-C++ candidate**, not merely a
-17-case fragment: it retains all **134 explicit case labels plus the default**.
-The original workbench source had 25 `__asm` blocks and 96 `_emit` sites; the
-natural candidate has **zero** `__asm`, `_emit` or `__emit` occurrences anywhere
-in the translation unit. All **1,239 code relocations** (including the two
-prefix references to the switch tables) and all **135 switch-table entries**
-are individually bound to their native targets: **1,374/1,374 verified**, with
-zero unverified relocation sites. The table targets map to the same native
-instruction indices, and the selector remains byte-identical. The whole owner
-is still 63,133/63,132 bytes, so this is not whole-owner Exact; keep it as a
-separate natural-C++ candidate and continue resolving the remaining register
-and instruction-width differences.
-
-The natural source remains outside `matches.csv` and `implemented.csv`; do not
-promote the case-level Exact result to a whole-owner claim. Continue with the
-remaining codegen differences and preserve ordinary C++ only.
-
-<a id="secondary-facing-explicit-x-coordinate"></a>
+A local C2 hardware-breakpoint trace is available; older notes saying tracing
+was blocked are superseded. The reduced plain/continuation pair records
+86/88 register requests and 84/86 cursor updates, with 205 backend nodes in
+both. Additional requests for opcodes 0xC3 and 0x1 advance allocation without
+extra emitted instructions. The retained private examples and debugger source
+are listed in the current handoff. Preserve this evidence before trying
+further byte-neutral expression rewrites.
 
 ## Secondary explicit-X facing update: 116-byte strict Exact
 
@@ -4688,8 +4284,8 @@ Strict selected evidence and frozen recipes:
     scripts/repo-python scripts/replay-exact-units.py --unit character-10-state-slot06
     scripts/repo-python scripts/validate-tracking.py --check-proofs --unit character-10-state-slot06
 
-The prior incremental source remains in `workbench/nayuki-state` as
-a construction history; production-tracked source is `src/Character10State.cpp`.
+The superseded incremental draft was removed; the accepted source is
+`src/Character10State.cpp`.
 Unlike earlier partial snapshots, this certificate compares the
 **full original owner**, not a prefix or placeholder case.
 **Codegen Exact does not establish full game linkage, original
@@ -8368,12 +7964,10 @@ independently verified at their native target addresses. Formal accepted
 certificate: `docs/evidence/character-00-slot04-exact.json`; recipe and
 hashes are in `config/match-units.toml` and `config/matches.csv`.
 
-The former workbench candidate and focused diagnostic verifier remain in
-`workbench/nanase-action/` to preserve the source-level experimentation
-history; formal acceptance is anchored to `src/Character00Action.cpp` and
-its selected strict proof. This does **not** imply Nanase's still-open
-Slot05/Slot06/Slot07 have reached whole-owner Exact. No full cold replay,
-`__asm`, `_emit`, synthetic instruction bytes or padding were used.
+The completed draft and diagnostic verifier were removed. Formal acceptance
+is anchored to src/Character00Action.cpp and its selected strict proof.
+Nanase Slot05 is also independently Exact; its normal/alternate state and
+effect owners remain open. No assembly, emitted bytes or padding were used.
 
 
 <a id="nanase-cpu-natural"></a>
@@ -8519,11 +8113,10 @@ original native literal bytes (including the shared zero operand). Formal
 certificate: `docs/evidence/character-01-slot04-exact.json`; recipe and
 hashes are in `config/match-units.toml` / `config/matches.csv`.
 
-Previous reconstruction variants, selected scope-limited tests and an
-unaccepted proof remain in `workbench/ayu-action/` as history; only the
-`src/Character01Action.cpp` selected strict receipt certifies the complete
-owner. Ayu Slot05/Slot06/Slot07 and other unaccepted work remain OPEN.
-No ASM, PADDING or all-unit cold replay was used.
+The completed drafts and their preliminary report were removed. The selected
+strict receipt for src/Character01Action.cpp certifies this complete owner.
+Ayu Slot05 is independently Exact; Slot06/Slot07 remain open. No assembly,
+padding or unrelated native replay was used.
 
 
 <a id="akane-lifecycle"></a>
@@ -10973,9 +10566,9 @@ comparisons, VC7.1 lifetimes and complete original bytes establish this result.
 Both source-specific selected comparisons are complete. The temporary
 workbench sources, isolated view and completed draft notes were removed;
 no provisional header replaced the accepted shared view. Remaining substantial
-state owners with existing fields include MizukaB Slot06 at 004C04B0 and
-Nagamori Slot06 at 0049D610. The parked concrete-register gaps remain open
-until new evidence predicts a useful source/codegen change.
+MizukaB Slot06 at 004C04B0 is now accepted in the following state-update
+record. Nagamori Slot06 at 0049D610 has a complete unaccepted candidate.
+The parked concrete-register gaps still require a new useful discriminator.
 
 ### SDK import tail jump review
 

@@ -42,12 +42,11 @@ from the shared runtime; use `scripts/shared_runtime.py` and the existing
 frontends. Keep EFZ's prefix, analyzer project, Java state, target and compiler
 profile isolated. Do not install duplicate tools or inherit ambient WINEPREFIX.
 
-Through Reconstruction Factory, select repository `efz` and provider
-`efz-ghidra`. Live Bash exposes this worktree, Python, VC7.1 and the EFZ prefix.
-Factory protocols/receipts are not prerequisites for local scripts. Other
-registered trees at `/references/<repository_id>` are read-only. TH10 is an
-infrastructure reference; TH105 similarity supplies hypotheses, not EFZ proof.
-Recover bounded analysis output from its artifact path when needed.
+Use local Bash and the existing repository frontends; the operator requested
+no Factory MCP. Shared runtime installations do not require Factory protocols
+or receipts for local work. Other game trees are read-only research references.
+TH10 is an infrastructure reference; TH075/TH105 similarity supplies hypotheses,
+not EFZ proof. Recover bounded analysis output from its artifact path when needed.
 
 ## Exact acceptance
 
@@ -73,7 +72,7 @@ and actual consumers, including shared-header and local-scope/name changes
 that can affect VC7.1 /Od stack allocation. Select explicit `--unit` values.
 Do not run an unrequested full cold cohort. `src/` is the current baseline;
 `workbench/` contains active unfinished candidates and the isolated Nagamori
-helper header required by one accepted unit. Do not copy provisional workbench
+helper header required by accepted Nagamori units. Do not copy provisional workbench
 headers over accepted shared headers.
 
 ## Checks and knowledge
