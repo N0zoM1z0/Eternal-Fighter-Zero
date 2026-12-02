@@ -9234,3 +9234,23 @@ neutral jump gate uses a promoted random result < 1, not == 0. Original
 x87 comparison direction matters for unordered predicates even where the
 ordinary real-number inequalities are equivalent. Existing contradictory
 state predicates remain intact. No shared header changed or all-unit replay.
+
+### Akiko exact CPU decision owner
+
+Character16::Slot05 at 0x00726F10 is selected by original vtable operand
+0x00788F6C. Its complete 11,685-byte owner has 3,005 instructions, 536
+reviewed direct local branches and no switch data. RET at 0x00729CB4 is
+followed by eleven excluded CC bytes before 0x00729CC0. Natural source in
+src/Character16Cpu.cpp reproduces the original 0xB4 frame and EBP-0x14 receiver.
+All 220 relocations are independently original-bound: 78 RandomRange calls,
+two CollisionSide calls, one fabs call and 139 initialized floating operands.
+Canonical selected replay after source promotion/formatting matches the whole
+owner with zero differences. Certificate:
+docs/evidence/character-16-slot05-exact.json.
+
+Like Ayu, Akiko's original second guard factor is 2000. The startup response
+literally multiplies RandomRange(0,3) by 0x6E in one branch; do not replace
+it with the more usual sibling addition. CPU states 5/6 implement a separate
+state-9 button response. Restore positive command-0x34 and neutral gates,
+combined hit-result/random stores, and opponent-Y-first x87 comparisons.
+No child/shared-header field change or all-unit replay was needed.

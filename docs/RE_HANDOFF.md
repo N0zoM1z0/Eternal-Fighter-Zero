@@ -2415,11 +2415,21 @@ recover the original temporary allocation and exits. No shared-header edits
 or all-unit replay. Certificate: docs/evidence/character-11-slot05-exact.json.
 The completed workbench draft was removed.
 
-Next substantial CPU owner: Akiko Character16::Slot05 at 0x00726F10
-(11,685 inventory bytes), then NayukiB Character17 at 0x00742EB0 (17,421 bytes).
-Start with local scripts/ghidra.py and full original boundaries. These are the
-remaining unaccepted CPU owners; Kanna Slot06's 40-byte mismatch and other
-state/action owners remain separate work. Continue selected builds only.
+### Akiko Slot05 complete exact recovery
+
+Character16::Slot05 at 0x00726F10 is strict Exact in
+src/Character16Cpu.cpp: 11,685/11,685 bytes and 220 original-bound relocations,
+zero differences after canonical selected native replay. Complete native
+boundary, original vtable, all 3,005 instructions, 536 direct local branches
+and 0xB4 frame are reviewed. The original 2000 guard factor, random-command
+multiplication and state-9 CPU sequence response are preserved. No shared-header
+edits or all-unit replay. Certificate:
+docs/evidence/character-16-slot05-exact.json. The completed draft was removed.
+
+Next substantial CPU owner: NayukiB Character17::Slot05 at 0x00742EB0
+(17,421 inventory bytes), the remaining unaccepted CPU owner. Start with local
+scripts/ghidra.py and review the full original boundary. Kanna Slot06's 40-byte
+mismatch and other state/action owners remain separate work. Selected builds only.
 
 ### README graphics aligned with TH10
 
