@@ -9646,3 +9646,43 @@ gaps. Next use the corresponding library definitions and actual incoming
 references to review and add independently bounded missing owners; do not
 blindly import an analyzer inventory or classify the remaining CRT by names.
 These findings require no compiler execution, source replay or proof refresh.
+
+### Missing runtime definitions in inventory gaps
+
+Five independently bounded library functions were absent from the original
+Ghidra inventory. Each entire code interval below is identical to a named
+function-definition auxiliary extent in the pinned VC7.1 libcmt.lib, with
+zero relocations. All intervals lie outside the existing instruction body ranges.
+Every instruction decodes, every direct branch targets its own instruction
+start, and no indirect dispatch or local table occurs. These are reviewed
+standard-library definitions, not newly authored or Exact source functions.
+They are now added manually to the candidate/origin/boundary ledgers; the
+analyzer inventory was not reimported. Candidate count can grow during review.
+
+| Symbol | Entry | Complete end | Bytes | Original library member |
+| --- | --- | --- | ---: | --- |
+| _strncnt | 00782A70 | 00782A8C | 28 | a_map.obj |
+| __initterm_e | 007792E0 | 007792FE | 30 | crt0dat.obj |
+| __store_number | 007807AA | 007807E0 | 54 | strftime.obj |
+| __abstract_sw | 0077FB6E | 0077FBA7 | 57 | ieee87.obj |
+| __get_exp | 0077A916 | 0077A92B | 21 | util.obj |
+
+The available CRT inventory's decoded direct calls/jumps did not supply an
+incoming edge to these five definitions; the independent full library byte
+identity and definition boundaries establish their presence. Their runtime
+reachability is not claimed. This is expected to remain separate from origin
+and boundary review of linked but possibly unreferenced runtime members.
+The strncnt body is also linked at 00785AB8 from another library member;
+byte identity does not establish a unique original translation unit.
+
+The provisional FUN_007782bd inventory entry spans 6,254 bytes but lists only
+158 body bytes in two disjoint ranges. Its bounding envelope crosses unrelated
+CRT definitions, including __initterm_e. Actual body-range intersection, not
+span intersection, establishes that the newly added function is separate.
+Review that noncontiguous/shared-tail candidate independently; the envelope
+is not evidence for a single 6 KB implementation or ownership of the gap.
+
+The other gap bytes remain unclaimed, notably the VC20XC00 marker followed
+by code at 00779538, code at 0077CDD5, additional exponent helpers after
+0077A92B and the status wrapper at 0077FBA7. Do not decode the eight-byte
+marker as a function entry or merge these gaps into their preceding owner.

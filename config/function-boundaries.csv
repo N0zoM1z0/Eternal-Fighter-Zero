@@ -672,3 +672,8 @@ address,end,size,status,evidence
 0x00784A20,0x00784A6E,78,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00785830,0x00785891,97,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00785AB8,0x00785AD4,28,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x00782A70,0x00782A8C,28,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
+0x007792E0,0x007792FE,30,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
+0x007807AA,0x007807E0,54,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
+0x0077FB6E,0x0077FBA7,57,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
+0x0077A916,0x0077A92B,21,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps

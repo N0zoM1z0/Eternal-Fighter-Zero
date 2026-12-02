@@ -692,6 +692,7 @@ address,origin,status,evidence
 0x007792B6,unknown,unreviewed,
 0x007792BF,unknown,unreviewed,
 0x007792C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x007792E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x007792FE,unknown,unreviewed,
 0x00779368,unknown,unreviewed,
 0x00779417,unknown,unreviewed,
@@ -737,6 +738,7 @@ address,origin,status,evidence
 0x0077A76B,unknown,unreviewed,
 0x0077A823,unknown,unreviewed,
 0x0077A8EC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x0077A916,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x0077A955,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077A97A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077A9D5,unknown,unreviewed,
@@ -836,6 +838,7 @@ address,origin,status,evidence
 0x0077FA1A,unknown,unreviewed,
 0x0077FA4E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077FAE0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x0077FB6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x0077FBC8,unknown,unreviewed,
 0x0077FBFA,unknown,unreviewed,
 0x0077FC10,unknown,unreviewed,
@@ -860,6 +863,7 @@ address,origin,status,evidence
 0x007804C2,unknown,unreviewed,
 0x00780557,unknown,unreviewed,
 0x0078078A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x007807AA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x007807E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00780859,unknown,unreviewed,
 0x00780ABF,unknown,unreviewed,
@@ -892,6 +896,7 @@ address,origin,status,evidence
 0x00782828,unknown,unreviewed,
 0x007829F0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782A30,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x00782A70,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x00782A8C,unknown,unreviewed,
 0x00782E48,unknown,unreviewed,
 0x00782EE6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations

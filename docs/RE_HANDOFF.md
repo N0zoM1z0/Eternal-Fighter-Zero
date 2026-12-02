@@ -2601,3 +2601,20 @@ not padding: 007792E0, 00779530, 0077A916, 0077CDD5, 0077FB6E, 007807AA and
 before adding missing functions. The current inventory denominator is not a
 claim that every function has already been found. Existing source, exact unit
 recipes and historical certificates were unchanged; no cohort replay.
+
+### Recover missing inventory entries from pinned definitions
+
+Added five missing standard-library definitions in the observed CRT gaps:
+007792E0 __initterm_e (30 bytes), 0077A916 __get_exp (21),
+0077FB6E __abstract_sw (57), 007807AA __store_number (54), and
+00782A70 _strncnt (28). Complete zero-relocation library byte equality and
+function-definition records independently establish all five boundaries.
+Their decoded branches are local; the available CRT inventory has no direct
+incoming edge to them, and runtime reachability is not claimed. Candidate
+count now includes these formerly missing entries; no authored/Exact credit.
+
+Remaining gaps include the VC20XC00 marker (not code) before 00779538,
+0077CDD5, exponent helpers after 0077A92B and status wrapper 0077FBA7.
+Continue from their actual pinned definitions and target bytes. This review
+changed only machine ledgers, names and documentation/progress; no source
+replay or historical certificate refresh was needed.
