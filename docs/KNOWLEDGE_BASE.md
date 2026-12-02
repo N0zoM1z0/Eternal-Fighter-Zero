@@ -11251,3 +11251,16 @@ observed failure. All 19 target-free oracle tests pass; the original swapped
 manifest was also rejected before the actual source/caller repair passed its
 complete native smoke. This guard does not equate TU-local labels or floating
 literal symbols across independent compilation recipes.
+
+### Mai register-allocation trace after the constructor repair
+
+The complete candidate now has a bounded C2 hardware trace with 7,057 register
+requests, 6,985 cursor writes and 16,620 emission events. The traced code and
+relocation inventory equal the ordinary full build. Requests 5131/5503
+(zero-based) select the normal cursor registers at owner offsets A65E/B3E7;
+all nearby requests have emitted nodes. The one un-emitted request is late
+in state325, away from both gaps. This is candidate-side evidence only.
+A verified 0x3458 direct-member view was byte-neutral; an increment-value
+compound assignment widened the native word increment and lost one byte.
+Neither control was retained. The complete current owner remains 189 bytes
+away from Exact; its README identifies the retained trace and next discriminator.
