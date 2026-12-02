@@ -130,8 +130,15 @@ def contribution_layout(unit: dict) -> tuple[int, list[dict]]:
 
 
 def validate_unit_bindings(units: dict) -> None:
-    """One source/profile recipe cannot give one linker symbol two addresses."""
+    """Preserve recipe bindings and independently defined constructor identities."""
     recipes: dict[tuple, dict[str, int]] = {}
+    constructors: dict[str, int] = {}
+    for unit in units.values():
+        symbol, address = unit["symbol"], number(unit["target_address"])
+        if symbol.startswith("??0"):
+            if symbol in constructors and constructors[symbol] != address:
+                raise ValueError(f"constructor owners have inconsistent destinations: {symbol}")
+            constructors[symbol] = address
     for unit in units.values():
         recipe = (unit["source"], unit["profile"], tuple(unit.get("dependencies", [])))
         bindings = recipes.setdefault(recipe, {})
@@ -142,4 +149,6 @@ def validate_unit_bindings(units: dict) -> None:
                 raise ValueError("invalid recipe symbol binding")
             if symbol in bindings and bindings[symbol] != address:
                 raise ValueError(f"one recipe symbol has inconsistent destinations: {symbol}")
+            if symbol in constructors and constructors[symbol] != address:
+                raise ValueError(f"constructor binding differs from its defined owner: {symbol}")
             bindings[symbol] = address

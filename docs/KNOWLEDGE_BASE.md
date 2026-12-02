@@ -11243,3 +11243,11 @@ constructor sharing the edited Scene2 translation unit is
 Superseded constructor/factory reports were removed; the historical Makoto
 report and its hashes were retained unchanged. This correction adds no new
 function count and does not establish linked-product or runtime closure.
+
+The existing recipe-binding validator now checks defined constructor identities
+across translation units as well as consistency within one recipe. A positive
+cross-source call and negative swapped/conflicting-owner cases cover the
+observed failure. All 19 target-free oracle tests pass; the original swapped
+manifest was also rejected before the actual source/caller repair passed its
+complete native smoke. This guard does not equate TU-local labels or floating
+literal symbols across independent compilation recipes.

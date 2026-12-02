@@ -88,6 +88,25 @@ class ExactOracleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inconsistent destinations"):
             common.validate_unit_bindings({"u": first, "v": second})
 
+    def test_constructor_calls_across_recipes_preserve_the_defined_owner(self):
+        symbol = "??0Character04@@QAE@XZ"
+        owner = dict(source="constructor.cpp", profile="p", symbol=symbol,
+                     target_address=0x6163B0)
+        caller = dict(source="factory.cpp", profile="p", symbol="_factory",
+                      target_address=0x7586B0,
+                      relocations=[binding(symbol=symbol, target=0x6163B0)])
+        common.validate_unit_bindings({"owner": owner, "caller": caller})
+        caller["relocations"][0]["target"] = 0x7039D0
+        with self.assertRaisesRegex(ValueError, "constructor binding differs"):
+            common.validate_unit_bindings({"owner": owner, "caller": caller})
+
+    def test_constructor_owners_cannot_conflict_across_recipes(self):
+        owner = dict(source="constructor.cpp", profile="p", symbol="??0C@@QAE@XZ",
+                     target_address=0x401000)
+        other = dict(owner, source="other.cpp", target_address=0x402000)
+        with self.assertRaisesRegex(ValueError, "constructor owners have inconsistent"):
+            common.validate_unit_bindings({"owner": owner, "other": other})
+
     def test_all_complete_extents_are_required(self):
         for code, original in [(b"", b""), (b"\xc3", b"\xc3\xcc"), (b"\xc3\xcc", b"\xc3")]:
             with self.subTest(code=code), self.assertRaises(ValueError):

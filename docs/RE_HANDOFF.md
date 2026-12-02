@@ -59,7 +59,9 @@ units remain mismatched (Mai 189, NayukiB 157, Kanna 40 bytes). Only the shared
 class tail extents changed; accepted field offsets and virtual declarations
 are unchanged. The active unregistered Kano candidate was also compared
 completely and retains its 125-byte register gap. No unrelated native cohort
-or historical hash refresh was run.
+or historical hash refresh was run. Recipe validation now rejects constructor
+symbols rebound across source/profile recipes; target-free positive/negative
+cases cover this observed failure.
 
 Ayu Slot06 is accepted in `src/Character01State.cpp`: 60,736 complete bytes
 including both tables, 1,453 original-bound relocations, zero differences after
