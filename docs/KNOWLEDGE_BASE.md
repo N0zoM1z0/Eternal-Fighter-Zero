@@ -9013,3 +9013,22 @@ opponent->positionY > positionY restores the FLD/FCOMP ordering and
 status branch. The original redundant/contradictory conditions are
 retained rather than optimized out. Complete certificate:
 docs/evidence/character-00-slot05-exact.json.
+
+### Kanna state-256 landing join: full-cycle negative control
+
+The four remaining-animation condition probes after the airborne/grounded
+landing paths preserve all 59,145 owner bytes of extent and retain the same
+40 differing bytes in selector 0x68. A reduced two-state compile using
+the accepted ordinary scalar timing lifetimes was traced with the local
+read-only C2 hardware-breakpoint debugger. Baseline: 141 scratch requests,
+140 cursor updates, 340 emission events. Explicit airborne frame-tick
+continuation: 144 requests, 143 updates, still 340 emissions. The additional
+backend requests are 0x1, 0xC3, 0xC3 at request indices 37..39, with
+cursor 108A973C, 108A9740, 108A9738 respectively. Thus the search completes
+one whole three-register cycle, not the single-register advance needed
+at 00673AAB. Both debugger builds reproduce their ordinary COFF bytes and
+relocation records; the two ordinary reduced builds also match one another.
+Do not retain a byte-neutral continuation control or add arbitrary empty
+conditions merely to rotate the cursor. The full native-bound candidate
+still has its original 0x244 frame, all 1,205 relocations, and 40 byte
+differences confined to the state-256 animation tick.
