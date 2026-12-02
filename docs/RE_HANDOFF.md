@@ -1814,7 +1814,7 @@ state ID is decremented, the unsigned 0x135 check branches to the fallback,
 and selector 0x75 jumps to that same block. This removes the duplicated
 default body, reducing the dispatcher by 143 bytes. The current remaining
 dispatch mismatch is the VC7.1 switch lowering: it spills the loaded selector
-to [EBP-0x6c] and emits a second upper-bound check, whereas native code keeps
+to [EBP-0x68] and emits a second upper-bound check, whereas native code keeps
 the selector in EAX and jumps directly through the 118-entry table.
 
 ## Kanna (Character19) CPU Slot07 — natural C++ port started — 2026-11-18

@@ -8643,7 +8643,7 @@ native 0x244 and does not reproduce native lifetime/stack allocation. A
 The dispatcher now uses explicit `this->` member accesses without a
 `Character19 *self = this` alias. VC7.1 saves incoming ECX directly at
 [EBP-0x64], keeps EffectSpawn at [EBP-0x50], stateIndex at [EBP-0x58], and
-the switch selector at [EBP-0x6c]. The current candidate frame is 0x230,
+the switch selector at [EBP-0x68]. The current candidate frame is 0x230,
 twenty bytes smaller than native. Do not infer source scope from frame size
 alone.
 
@@ -8679,7 +8679,7 @@ The selector source now mirrors the native branch structure: decrement the
 state ID unconditionally, compare it unsigned against 0x135, enter the
 selector-byte switch only in range, and route selector 0x75 plus out-of-range
 IDs to one shared C++ label. This removes the duplicate default handler.
-The candidate still spills the selector to [EBP-0x6c] and checks it against
+The candidate still spills the selector to [EBP-0x68] and checks it against
 0x75 before the jump table; native code keeps it in EAX and dispatches
 directly. VC7.1 /Od probes with register locals and __assume did not remove
 that spill or check. Removing the self alias reduced the frame by four bytes
@@ -8695,7 +8695,7 @@ machine-code emission 0x107B1490, and scratch cursor 0x108A7D0C. Its trace
 records C2 request opcodes 0x01 and 0xC5. These addresses are valid only for
 that exact C2 build. The trace has not yet been run on EFZ Slot06; next capture
 the dispatch-prologue span and compare C2 register requests around the
-selector spill at [EBP-0x6c] against the native EAX-only jump-table dispatch.
+selector spill at [EBP-0x68] against the native EAX-only jump-table dispatch.
 
 A native case-boundary review removed an erroneous frame-4 local effect 0x194
 from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250
