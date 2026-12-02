@@ -9147,3 +9147,25 @@ auxiliaryFactor * 2 + 1 + (opponentState == 99) * 4 emits the native SHL/LEA
 pair; reversing the integer terms does not. Existing contradictory and
 redundant native predicates remain present. Certificate:
 docs/evidence/character-04-slot05-exact.json.
+
+### EXNanase exact CPU decision owner
+
+Character12::Slot05 at 0x006D38E0 is selected by original vtable operand
+0x00788DF8. The complete 13,660-byte owner has 3,566 instructions, 631
+reviewed internal direct branches and no owned switch data. RET at
+0x006D6E3B is followed by four excluded CC bytes before 0x006D6E40.
+Natural C++ in src/Character12Cpu.cpp reproduces the original 0xD8 frame
+and EBP-0x14 receiver. All 281 relocations independently resolve to 85
+RandomRange calls, two CollisionSide calls, one fabs call and 193 initialized
+floating-point references. Canonical selected replay is zero-difference.
+
+Original decisions include state-FB descending-opponent interception, the
+FD/FE substate-13 resource gate, the C8..D1 hit responses, independent ground
+and air choices, and held/scheduled movement. The two resource-sensitive
+probability limits preserve their integer boolean shift and native FIADD.
+The 1F/20 command choice is 31 + (RandomRange(0,1) == 1); subtracting a
+not-equal boolean generates extra NEG operations. Keep the original bounds
+and apparently contradictory predicates. The geometric air-response test
+compares forward * 0.3 against vertical, not their product against 0.3.
+All source changes were followed by complete native comparison. No shared
+header changed. Certificate: docs/evidence/character-12-slot05-exact.json.

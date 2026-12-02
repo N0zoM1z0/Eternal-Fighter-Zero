@@ -2376,3 +2376,16 @@ thresholds are reconstructed. A local child view preserves the established
 +0x3144/+0x314C int reads without shared-header edits. No all-unit replay.
 Certificate: docs/evidence/character-04-slot05-exact.json. The completed
 Mai workbench draft was removed; src/ is the sole current owner.
+
+### EXNanase Slot05 complete exact recovery
+
+Character12::Slot05 at 0x006D38E0 is strict Exact in
+src/Character12Cpu.cpp: 13,660/13,660 bytes and 281 independently original-bound
+relocations, zero differences after canonical selected replay. Complete native
+boundary, vtable, all 3,566 instructions, 631 local branch targets and the
+0xD8 frame are reviewed. FB interception, FD/FE substate-13 gates and the
+original resource-sensitive command probabilities are restored. The final
+1F/20 command expression preserves the native boolean conversion without
+extra NEG operations. No shared-header edits or all-unit replay. Certificate:
+docs/evidence/character-12-slot05-exact.json. The completed workbench draft
+was removed. Remaining CPU owners are Ayu and Characters11/16/17.
