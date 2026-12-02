@@ -10371,3 +10371,54 @@ code comparison verifies these distinct stores. One real unsigned-byte stage
 represents both motion stages and the release scan's zero/one state without
 extra locals. Shared headers are unchanged; only this new unit was replayed
 and the completed draft was removed.
+
+### Nagamori exact local-effect update
+
+Character06::Slot07 at 0x004B6680 is strict Exact in
+src/Character06Effects.cpp. Final promoted-source canonical selected replay
+of character-06-slot07 compares all 40,445 bytes and 538 original-bound
+relocations with zero differences: 40,101 code bytes through RET at 004C0324,
+the complete 244-byte/61-entry address table at 004C0325 and 100 selector
+bytes at 004C0419. Exclusive end 004C047D precedes three CC bytes and the
+VectorAngle owner at 004C0480. Original vtable operand 00788418, 8,962
+instructions, 586 direct local branches, all 61 table destinations, sixty
+explicit cases, forty default selectors, 0x1B0 frame, EBP-0x5C receiver and
+saved EBX/ESI are reviewed. Certificate:
+docs/evidence/character-06-slot07-exact.json.
+
+The ninety direct calls comprise 62 __ftol2 casts, sixteen rand calls, five
+MarkEffectCollision calls, two VectorAngle calls, two opponent polar-velocity
+updates, one Context fade and the spawn constructor/reset helper. All 385
+floating operands agree with initialized COFF and canonical data; 63 local
+relocations cover both dispatch addresses and all table entries. The 57
+virtual emissions and 69 removals retain their original receiver/order.
+The proximity calls use their reviewed four-short signature. Both angle
+calls use this object's pose base at +8, and both polar updates use the
+opponent's pose address at +8. State 447 calls StartFade(3, 6, 9).
+
+The provisional decompilation inverted several x87 comparisons in homing
+states 411..413. Native Y steering subtracts velocity when effect Y is
+greater than player Y - 70; recovery requires effect Y strictly between
+player Y - 70 and player Y - 20, and X strictly within player X +/-10.
+Restore those coordinate-minus-threshold expressions before comparing with
+the effect coordinate. Both velocity components clamp with strict < -2.0
+and > 2.0 gates. Preserve the native > 1 and >= 2 integer comparison forms
+at their distinct sites, and evaluate the effect-velocity address before
+the facing-weight conversion. Complete native comparison verifies these
+orders and thresholds, including the parity branches.
+
+State 417 decrements field3150 while holding player hitstun at 1200, zeroing
+meter and holding opponent status. Its terminal path clears those holds,
+removes the effect and releases the opponent with original health/knockback
+stores before exiting. Nine collision-triggered branches also exit before
+the alternative clock path. Together with the burst and two expiry branches,
+all thirteen restored early switch jumps target original continuation
+004C0304; the certificate lists each instruction. Final RNG weights, negative
+offset additions, fade-at-<10 and removal-at-<0 gates retain native order.
+
+The source uses the existing same-layout Nagamori helper declaration at
+workbench/nagamori-helper/CharacterViews.h, also required by the accepted
+proximity implementation. Neither that header nor shared headers changed;
+only the new update unit was replayed. The existing per-unit declaration
+boundary does not establish whole-program ODR/linkage closure. The completed
+effect draft was removed; retain the helper header for both accepted units.

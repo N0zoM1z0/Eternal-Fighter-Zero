@@ -11,13 +11,17 @@ The public proof is `docs/evidence/nagamori-effect-proximity-exact.json`.
 
 `CharacterViews.h` in this directory is a *unit-isolated, same-object-size*
 Nagamori class declaration, including this nonvirtual helper. It is
-required by this accepted recipe and included directly by its source. Keep it
-until the helper is integrated with the shared class declaration. Individual
-codegen exactness does not establish whole-program ODR/linkage correctness.
+required by the accepted proximity and `character-06-slot07` recipes and
+included directly by their sources. The complete effect update in
+`src/Character06Effects.cpp` makes five original calls to the same helper.
+Keep this header until the helper is integrated with the shared class
+declaration. Individual codegen exactness does not establish whole-program
+ODR/linkage correctness.
 
 Focused check without a full cold replay:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit character-06-effect-proximity
 scripts/repo-python scripts/compare-coff-function.py --unit character-06-effect-proximity
+scripts/repo-python scripts/replay-exact-units.py --unit character-06-slot07
 ```

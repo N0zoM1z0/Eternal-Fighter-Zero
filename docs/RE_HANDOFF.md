@@ -2934,3 +2934,25 @@ MizukaB's remaining substantial owners are Slot06 at 004C04B0 and Slot07 at
 available. Other large open effects include Nagamori Slot07 at 004B6680 and
 Mai Slot07 at 0061F750. Preserve selected replay and original-byte authority;
 the larger state gaps and CRT descriptor targets remain open independently.
+
+### Nagamori Slot07 complete exact recovery
+
+Character06::Slot07 at 0x004B6680 is strict Exact in
+src/Character06Effects.cpp: 40,445/40,445 bytes including both complete
+tables, 538 original-bound relocations and zero differences after final-source
+canonical selected replay. Original vtable operand 00788418, 8,962 instructions,
+586 local branches, sixty cases, all 61 table targets, 0x1B0 frame and complete
+return/alignment boundary are reviewed. All 62 casts, 57 emissions, 69 removals,
+five proximity calls, two pose-angle calls, two opponent polar updates and the
+Context fade retain their actual receivers and order. Preserve the corrected
+ordered homing/clamp gates, integer comparison immediates, thirteen early
+switch exits and RNG/fade thresholds. Certificate:
+docs/evidence/character-06-slot07-exact.json.
+
+This unit reuses the already accepted isolated Nagamori helper declaration;
+no shared or isolated header changed and no other owner was replayed. Keep
+workbench/nagamori-helper/CharacterViews.h for both accepted recipes until
+shared declaration integration and its actual consumer comparisons occur.
+The completed effect draft was removed. Remaining substantial effects with
+existing fields include MizukaB Slot07 at 004DB160 and Kano Slot07 at 0065CD30;
+Nagamori's 66 KB state owner remains separately open at 0049D610.
