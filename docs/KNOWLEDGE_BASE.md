@@ -9151,7 +9151,7 @@ including tables). Their existing command/effect siblings provide falsifiable
 source hypotheses; EFZ's own bytes remain the authority. Larger state owners
 can reuse the bounded native-reachable group analysis used for Mio and NayukiB.
 Minagi Slot07 is the largest open effect owner and should not be mistaken for
-a small leaf. The unusually 99-byte Mai effect selector ends at case 498;
+a small leaf. The unusually 99-byte Mai effect selector spans cases 401..499;
 assuming a universal 100-byte selector would include unrelated padding.
 
 Only inventory names, reviewed origin/boundary ledgers and generated progress
@@ -10880,3 +10880,31 @@ sums add the negative base after the three samples. No shared header changed.
 Certificate: docs/evidence/character-04-slot07-exact.json. Only the new
 character-04-slot07 unit was replayed; no shared-header consumer changed.
 The completed workbench draft was removed. Mai state remains open.
+
+### Minagi complete local-effect reconstruction
+
+The complete Character21::Slot07 candidate at 005B2D10 is in
+workbench/minagi-slot07/Character21Effects-natural.cpp. Original RET 005C8405
+ends 87,798 code bytes; 69 address entries at 005C8406 and 100 selectors at
+005C851A end at 005C857E. Vtable operand 0078895C identifies slot 7. Full native
+review covers 18,977 contiguous instructions, 1,591 direct local branches and
+all 69 distinct address destinations, including the default continuation at
+005C83E5. There are 68 explicit cases in IDs 400..499 and 32 default selectors.
+The 0x1BC frame, EBP-5C receiver and saved EBX/ESI are original.
+
+The complete formatted standalone VC7.1 candidate compares all 88,174 bytes
+with zero differences and 954 original-bound relocations: 94 direct calls,
+789 initialized binary64 operands and 71 owned labels/table operands. No shared
+header changed. Canonical final-source selected replay and ledger registration
+are the next action.
+
+The old progress checker counted direct calls but missed the receiver: all
+eight SetHorizontalShake calls target *opponentSlot. It also incorrectly
+blessed unordered landing branches. Preserve native field-first ordered tests,
+positive y + vy > 0 landing predicates, actual comparison immediates and the
+intentional difference between promoted frame subtraction in 407..409 and
+16-bit decrements in 413..415. Native direct ring exits after transitions,
+landing, repeat, removal and scene-finalization paths must bypass case-local
+joins. Types 454..456 retain indexed-position-first RNG operands and type 456
+makes the first decision before the second call without a named sample local.
+The obsolete semantic checker/report was removed; it supplied no Exact credit.

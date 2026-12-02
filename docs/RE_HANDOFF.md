@@ -84,6 +84,15 @@ nonvirtual MarkEffectCollision declaration without changing object size;
 it has not been integrated into the shared view. The new state candidate
 uses it too. Do not replace accepted shared headers with provisional copies.
 
+## Minagi effects ready for canonical replay
+
+The complete Slot07 candidate in `workbench/minagi-slot07` now matches all
+88,174 bytes and 954 original-bound relocations in the standalone strict oracle.
+Shared headers are unchanged. Move it into `src/`, add the explicit unit recipe,
+replay only that unit, then register Source/Exact and regenerate progress.
+The old semantic checker/report was removed because it missed receiver and
+floating branch differences. See the final Minagi knowledge note.
+
 ## Immediate candidate: Nagamori Slot06
 
 Checkpoint `bb96e24` preserves
@@ -120,13 +129,13 @@ No EFZ compiler or analyzer job was left running at handoff.
 | Kano Slot06, 006429C0 | `workbench/kano-state`; unfinished natural source, including the state-250 allocation frontier. |
 | Mai Slot06, 00607930 | `workbench/character04-state`; legacy assembly-bearing behavioral reference, not acceptable native C++ codegen. Old patched-image validators were removed. |
 | NayukiB Slot06, 00730710 | `workbench/nayukib-state`; unit `character-17-state-slot06`; last full comparison has 157 differing bytes across states 257/258, with 1,333 original-bound relocations. |
-| Minagi Slot07, 005B2D10 | `workbench/minagi-slot07`; unfinished complete effect candidate; its progress checker is diagnostic. |
+| Minagi Slot07, 005B2D10 | `workbench/minagi-slot07`; complete strict standalone match, awaiting canonical selected replay above. |
 | Scene2 preparation, 0076CA50 | `workbench/prepare-battle`; isolated unfinished 4,029-byte candidate, including owned tables; original TU/receiver allocation remains unresolved. |
 | Video fill / conversion | `workbench/video-fill`, `workbench/video-convert-backbuffer`; natural candidates without whole-owner Exact. |
 
 Other substantial owners have reviewed boundaries but no accepted source,
 including Sayuri state, Nanase normal/alternate state, Minagi state,
-Mai effects, Kaori state, EX Nanase state, Ayu state, Akane state
+Kaori state, EX Nanase state, Ayu state, Akane state
 and Akiko state. Derive the complete current list by joining authored origins
 and inventory against `config/matches.csv`; do not infer completion from a
 sibling owner or a complete workbench draft. Seven surface-transfer renderers
