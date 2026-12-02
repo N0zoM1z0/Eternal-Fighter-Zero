@@ -80,7 +80,7 @@ for expression in (
     "(unsigned char)dashMomentumFlag == 0", "velocityX = 0.0;", "velocityX > 0.0",
     "(unsigned char)dashMomentumFlag == 1", "dashMomentumFlag = 0;", "velocityX = velocityX - 0.07;",
     "(field000a > 2) && (field000a < 0xf)",
-    "velocityY = velocityY + gravity;", "(positionY + velocityY) > 0.0",
+    "velocityY = velocityY + gravity;", "(velocityY + positionY) > 0.0",
     "field000c = 0;", "ResetFrame();", "positionY = 0.0;",
     "field000a = 0xf;", "field000a == 7", "pendingContextSoundSlot = 0x14;",
     "meter = meter + 35;", "field000a == 3", "velocityX = 1.5;",

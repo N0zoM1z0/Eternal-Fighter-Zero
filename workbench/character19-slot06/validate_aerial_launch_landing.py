@@ -117,7 +117,7 @@ for expression in (
     "attackCollisionResult = 0;",
     "if (field000a == 5)",
     "(positionY + velocityY) < 0.0",
-    "field000a = field000a - 1;",
+    "--field000a;",
     "positionY = 0.0;",
     "field0008 = 0;",
     "FaceOpponent();",

@@ -30,12 +30,12 @@ if ((this->field000a == 2) && (this->field000c == 0)) {
     this->contextOwner->EmitEffect(&spawn);
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
+    ++this->field000a;
     this->attackCollisionResult = 0;
-    if (timing.animationFrameCount <= this->field000a) {
+    if (this->field000a >= timing.animationFrameCount) {
         this->field0008 = 9;
         this->velocityX = (double)this->field3138 * 0.01;
         this->velocityY = (double)this->field313c * 0.01;

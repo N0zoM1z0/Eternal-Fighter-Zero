@@ -145,7 +145,6 @@ for expression in (
     "spawn.layer = 0;",
     "spawn.palette = 7;",
     "contextOwner->EmitEffect(&spawn);",
-    "pendingContextSoundSlot = 7;",
     "field0008 = 0xd6;",
     "field000a = field000a - 2;",
     "timing.frameDuration",
@@ -153,6 +152,8 @@ for expression in (
 ):
     assert expression in slam_helper, expression
 assert "spawn.owner = 1;" not in slam_helper
+assert slam_helper.count("ResetFrame();") == 1
+assert "pendingContextSoundSlot = 7;" not in slam_helper
 
 for expression in (
     "gravity = 0.042;",

@@ -75,7 +75,9 @@ if (this->field000c >= timing.frameDuration) {
     if ((this->field3138 < 0x0d) && (this->field000a == 0x11)) {
         this->field000a = this->field000a - 3;
         this->field3138 = this->field3138 + 1;
-    } else if (this->field000a >= timing.animationFrameCount) {
+        break;
+    }
+    if (this->field000a >= timing.animationFrameCount) {
         this->FaceOpponent();
         this->ResetPose();
         this->field0008 = 0;

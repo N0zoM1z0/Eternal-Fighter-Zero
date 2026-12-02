@@ -160,7 +160,7 @@ for expression in (
     "velocityY = (double)field313c * 0.01;",
     "if (hitstunFrames == 0)",
     "velocityY = velocityY + gravity;",
-    "if ((positionY + velocityY) > 0.0)",
+    "if ((velocityY + positionY) > 0.0)",
     "ResetFrame();",
     "positionY = 0.0;",
     "field0008 = 0xa9;",

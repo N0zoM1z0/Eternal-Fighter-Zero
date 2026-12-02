@@ -35,7 +35,7 @@ assert set(blocks) == {0x43, 0x44}
 
 expected = {
     0x43: (412, 163, 3, 3, 2.0, -1.0, 0.02, 0.04, 1, 0),
-    0x44: (317, 164, 2, 2, -2.0, -1.0, 0.035, 0.0, 0, 13),
+    0x44: (317, 164, 3, 2, -2.0, -1.0, 0.035, 0.0, 0, 13),
 }
 case_rows = {
     int(row["case_index"], 16): row
@@ -113,10 +113,10 @@ for case, values in expected.items():
         f"velocityY = {vy};",
         f"gravity = {gravity};",
         "pendingCharacterSoundSlot = 0;",
-        "if ((positionY >= 0.0) ||",
-        "((velocityY = velocityY + gravity),",
-        "positionY + velocityY <= 0.0",
-        "field000c = field000c + 1;",
+        "if (positionY < 0.0)",
+        "velocityY = velocityY + gravity;",
+        "(positionY + velocityY) > 0.0",
+        "++field000c;",
         "timing.frameDuration",
         "timing.animationFrameCount",
     ):

@@ -496,3 +496,27 @@ the six cases. The pinned VC7.1 candidate retains the native 0x244
 frame and 1,206 relocations. Contribution 59,123 bytes versus native
 59,145, with 41 targeted validators passing. No strict whole-function
 Exact claim.
+
+### Kanna Slot06: airborne bounce, native exits and effect order
+
+Direct native x87 comparisons and early returns restore the 0x43/0x44
+bounce paths, including the actual trail spacing of three in both.
+The 0x4a restored velocity path exits directly to the epilogue rather
+than through a short local jump; 0x4b uses native-width timers.
+The 0x55/0x56 attack gates use the native condition order and preserve
+the effect field store sequence. 0x57 uses a native-width decrement.
+State 212 (0x59) does not reset motion twice or queue a landing sound
+in its landing arm. Its actual sequence is position/vertical-velocity
+clear, shake, effect, state change, pose reset and return. The extra
+ResetFrame call and sound store are removed. The resulting register
+rotation also restores untouched 0x45 and 0x5a. Selector 0x63 uses the
+observed FADD operand order. In 0x70 the loop restart breaks directly
+from the switch, recovering the native near exit encoding.
+
+The case comparison helper now restricts objdump to .text, avoiding
+unrelated low-address COFF sections contaminating the default case
+comparison. 109 of 118 cases match both interval extent and normalized
+instruction/operand shape; the nine residual cases are 0x66, 0x68,
+0x69, 0x6a, 0x6b, 0x6e, 0x6f, 0x71 and 0x72. Contribution 59,136
+bytes, 1,205 relocations, native 0x244 frame, 41 scoped validators
+passing. Shape equality is not yet strict relocation/branch equality.

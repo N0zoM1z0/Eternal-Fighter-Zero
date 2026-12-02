@@ -17,7 +17,6 @@ if (this->attackCollisionResult > 1) {
 
 if ((this->positionY + this->velocityY) >= 0.0) {
     this->positionY = 0.0;
-    this->ResetFrame();
     this->velocityY = 0.0;
     this->SetVerticalShake(3, 0);
 
@@ -29,18 +28,17 @@ if ((this->positionY + this->velocityY) >= 0.0) {
     spawn.palette = 7;
     this->contextOwner->EmitEffect(&spawn);
 
-    this->pendingContextSoundSlot = 7;
     this->field0008 = 0xd6;
     this->ResetPose();
     return;
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
+    ++this->field000a;
     this->attackCollisionResult = 0;
-    if (timing.animationFrameCount <= this->field000a) {
+    if (this->field000a >= timing.animationFrameCount) {
         this->field000a = this->field000a - 2;
     }
 }

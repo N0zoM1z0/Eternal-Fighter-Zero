@@ -16,7 +16,7 @@ this->StartTrail(3);
 
     if ((this->field000a > 2) && (this->field000a < 0xf)) {
         this->velocityY = this->velocityY + this->gravity;
-        if ((this->positionY + this->velocityY) > 0.0) {
+        if ((this->velocityY + this->positionY) > 0.0) {
             this->field000c = 0;
             this->ResetFrame();
             this->positionY = 0.0;

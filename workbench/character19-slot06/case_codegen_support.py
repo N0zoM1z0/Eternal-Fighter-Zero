@@ -79,7 +79,7 @@ _BRANCH_OPS = {
 
 def instruction_shapes(binary, start, end):
     output = _output([
-        "objdump", "-D", "-Mintel",
+        "objdump", "-D", "-j", ".text", "-Mintel",
         f"--start-address={start:#x}", f"--stop-address={end:#x}",
         str(binary),
     ])
