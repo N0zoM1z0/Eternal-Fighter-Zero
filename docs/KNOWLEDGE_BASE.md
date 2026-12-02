@@ -9048,3 +9048,19 @@ selected-replays all 15,066 bytes and 297 relocations with zero differences.
 No shared header or existing consumer source changed. Complete certificate:
 docs/evidence/character-20-slot05-exact.json. This closes the CPU owner only; larger state/action owners remain
 open.
+
+### Ikumi exact CPU decision owner
+
+Character14::Slot05 at 0x006ACC10 is selected by native vtable
+operand 0x00788D88. The complete 15,066-byte owner ends at
+RET 0x006B06E9; six following CC bytes are excluded before
+0x006B06F0. All 3,883 instructions and 722 internal direct branch
+destinations were reviewed, with no owned switch data. The native frame is
+0xC0 and the receiver is at EBP-0x14. This authored decision tree is structurally
+shared with Shiori, but every EFZ operand was checked independently: 90
+RandomRange calls, two CollisionSide calls, one fabs call and 204 complete
+IEEE-754 constant references. Natural C++ in src/Character14Cpu.cpp
+selected-replays all 15,066 bytes and 297 relocations with zero differences.
+No shared header or existing consumer source changed. Complete certificate:
+docs/evidence/character-14-slot05-exact.json. This closes the CPU owner only; larger state/action owners remain
+open.

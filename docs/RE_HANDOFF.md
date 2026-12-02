@@ -2314,3 +2314,14 @@ internal branch targets are reviewed. The shared Shiori source structure
 was independently checked against this owner's original calls and constant
 payloads. No shared-header changes or all-unit replay. Certificate:
 docs/evidence/character-20-slot05-exact.json. The large state/action owners remain open.
+
+### Ikumi Slot05 complete exact recovery
+
+Character14::Slot05 at 0x006ACC10 is now accepted in
+src/Character14Cpu.cpp: 15,066/15,066 bytes, 297 independently
+original-bound relocations, zero differences after selected native replay.
+The native vtable, 3,883-instruction full boundary, 0xC0 frame and all 722
+internal branch targets are reviewed. The shared Shiori source structure
+was independently checked against this owner's original calls and constant
+payloads. No shared-header changes or all-unit replay. Certificate:
+docs/evidence/character-14-slot05-exact.json. The large state/action owners remain open.
