@@ -373,3 +373,9 @@ Selectors 0x35/0x36 (states 87/96) are now inline C++ too. The local type-0x1ef 
 Selector 0x39 (state 99, post-impact defeat wait) is now an inline natural-C++ case. It retains the health/60-frame transition to state 0x60, dash-momentum clear, frame-count face-opponent event and completion reset. It matches the native 186-byte interval and all 55/55 normalized instructions; the former 192-byte helper and class declaration have been removed.
 
 Selector 0x5A (state 213, aerial kickback) is now an inline natural-C++ case. It preserves gravity integration before the frame-0 launch override, the -1.0/-2.4 launch velocities, collision-result clearing at frame boundaries and state-9 completion. It matches the native 188-byte interval and all 54/54 normalized instructions; its former 194-byte helper and class declaration have been removed.
+
+The remaining dispatcher extent gap is 60 code bytes. The largest positive
+case deltas are 0x4E/0x50/0x52 at +25 bytes each; their current disassembly
+shows native zero-extended byte-flag loads and 16-bit phase-counter updates
+where the candidate emits sign-extension and promoted 32-bit arithmetic.
+These are the next compiler-behavior probes, not source changes accepted yet.

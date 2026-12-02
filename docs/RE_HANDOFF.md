@@ -1856,3 +1856,24 @@ A targeted scripts/replay-exact-units.py run rebuilt only the six existing Chara
 - character-19-emit-local-effect: 47 bytes, one bound REL32.
 
 The three base-call destinations are independently recorded in the unit manifest; the two empty virtual slots match byte-for-byte. This was intentionally scoped to these six owners and did not run a full cold replay. The evidence is local code-generation evidence, not a claim of canonical Factory acceptance.
+
+### Next Slot06 code-generation targets
+
+The remaining whole-dispatcher code extent is 60 bytes above native
+(58,423 versus 58,363 code bytes), even though the 0x73 boss case now matches
+its 2,400-byte native extent exactly. Per-case extent triage puts 0x4E, 0x50,
+and 0x52 at +25 bytes each. Their normalized disassembly also exposes two
+specific compiler-shape differences to investigate before changing source:
+native byte-flag loads use zero-extension at object offsets +0x56/+0x120 while
+the candidate uses sign-extension, and native phase-counter updates use
+16-bit register arithmetic where the candidate has promoted 32-bit operations.
+These are observed instruction differences, not yet accepted source fixes.
+
+The version-matched C2 DLL was statically disassembled at the TH075 trace
+points (register-request entry 0x10775ACC, scratch-cursor update 0x10776893,
+machine-code emission 0x107B1490; scratch cursor 0x108A7D0C). A live GDB trace
+has not yet been captured: Wine launches the 32-bit compiler in a child
+process, and the current GDB runs did not successfully install breakpoints in
+that inferior. Do not treat the C2 request stream as observed until that
+runtime trace is obtained. Continue with targeted case compilation and
+instruction diffs; no full cold replay is needed.
