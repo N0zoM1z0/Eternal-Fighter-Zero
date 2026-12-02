@@ -744,3 +744,5 @@ address,end,size,status,evidence
 0x0077834F,0x00778387,56,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-dispatch-initializer-and-runtime-stores
 0x0077F3D2,0x0077F3E8,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
 0x0077F3E8,0x0077F3FE,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
+0x007815EA,0x00781649,95,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
+0x00781849,0x00781922,217,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity

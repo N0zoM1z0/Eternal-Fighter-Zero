@@ -272,8 +272,10 @@ that the earlier requested instruction emitted code. The concrete first-gap
 requests remain independently identified by their matching opcode/offset.
 
 For origin/boundary work, use the remaining canonical CRT definitions and
-private `.analysis/crt-origin-review` index/binding context. Independently bind
-complete callees/data before accepting an owner. In particular:
+private `.analysis/crt-origin-review` index/binding context. Independently
+establish callee call identities and complete defining data before accepting
+an owner. A bound call identity does not close the callee's
+implementation, as with accepted runtime callers. In particular:
 
 - fabs still needs independent except1 and handle_qnan1 bindings. The complete
   __handle_exc owner at 0077A382 now has reviewed library origin/boundary:
@@ -344,7 +346,7 @@ complete callees/data before accepting an owner. In particular:
   output lookup (89 bytes), null strings (21) and writable pointer pair (8,
   two independent relocations) also match MT/ST. Reproducer
   `.analysis/review_crt_parser_output_boundaries.py`; private decimal report.
-  Output still needs write helpers, wctomb, malloc/free and cfltcvt_tab;
+  Output still needs write helpers, wctomb, malloc and cfltcvt_tab;
   the last table initially points six times to the trap, not the converters.
 - __cfltcvt_init 0077834F now has a complete 56-byte boundary (eight
   instructions). Its six stores assign cfltcvt/cropzeros/fassign/forcdecpt/
@@ -381,6 +383,14 @@ complete callees/data before accepting an owner. In particular:
   Distinct global/locale pointer cells must not be aliased by equal defaults.
   Reproducer `.analysis/review_crt_locale_defaults.py`; private locale report.
   TLS/EH code and function/Exact closure remain open.
+- Locale numeric/monetary release owners now close complete MT origin/boundary
+  review: 007815EA / 95 bytes and 00781849 / 217 bytes, all thirty fields exact.
+  They preserve both current/global and C-default string sharing checks.
+  Free call identity 00779068 is independently anchored by the complete named
+  scalar-delete forwarder and accepted callers, not these new locale calls.
+  Its full 113-byte code/cleanup and twelve-byte scope are corroborated; heap,
+  SEH and SafeSEH implementation remain open, without a free origin/Exact row.
+  Reproducer `.analysis/review_crt_locale_release.py`; private locale report.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.

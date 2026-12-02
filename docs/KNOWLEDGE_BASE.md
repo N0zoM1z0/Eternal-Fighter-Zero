@@ -11973,9 +11973,9 @@ unique too. All 118 data bytes match in MT/ST inputs; no pointer immutability
 or unique original TU is inferred.
 
 Full-code acceptance is explicitly withheld. After the complete CTYPE carrier
-review below, output still has fifteen fields with seven independently unresolved
-identities: _write_char, _write_multi_char, _write_string, _wctomb, _malloc,
-_free and __cfltcvt_tab.
+and free-call-identity reviews below, output still has fourteen fields with six
+independently unresolved identities: _write_char, _write_multi_char, _write_string,
+_wctomb, _malloc and __cfltcvt_tab. The free implementation remains open.
 The last table's file initializer contains six pointers to the same trap
 entry at 0077FA1A; its later runtime bindings cannot be inferred by assuming
 the initialized pointers already name the conversion functions. strgtold12
@@ -12247,3 +12247,51 @@ geometry in `.analysis/crt-origin-review/locale/locale-defaults.json`.
 No authored source, function-origin/Exact credit or historical certificate
 changed. Locale/TLS/EH code and general linked-data source acceptance remain
 open even though the default data identities are now independently established.
+
+### CRT locale release owners and independent free call identity
+
+Complete numeric/monetary locale-string release owners now compare exactly
+against pinned MT input definitions. Their data operands bind the full lconv
+source group independently reviewed above, with every original addend retained.
+All code bytes and thirty typed fields are included; no source/Exact credit.
+
+| Input symbol | Entry | Exclusive end | Bytes | Relocations | Instructions / branches / calls |
+| --- | --- | --- | ---: | ---: | --- |
+| ___free_lconv_num | 007815EA | 00781649 | 95 | 9 | 33 / 7 / 3 |
+| ___free_lconv_mon | 00781849 | 00781922 | 217 | 21 | 69 / 15 / 7 |
+
+Both guard a null input structure. For each input string pointer, they skip
+release if it aliases the corresponding current ___lconv string or C-default
+___lconv_c string, and otherwise call CRT free. Numeric cleanup visits offsets
+0/4/8; monetary cleanup visits 12 through 36 by four. There is no added
+per-string null check, pointer clearing or release of the input structure itself.
+All instructions are reachable and every direct branch stays inside its owner;
+there are no owned tables or EH contributions in these two complete extents.
+
+The _free call identity at 00779068 is established independently of these new
+callers. The accepted scalar-delete entry at 00777E20 is fixed by the existing
+Scene9 complete comparison and 35 other accepted bindings. Locked delete.obj's
+entire five-byte ??3@YAXPAX@Z definition forwards its sole named REL32 to _free;
+the original complete entry does the same. Its full comparison, plus the
+referenced CRT body's complete code/scope layout and actual HeapFree IAT,
+corroborates the forwarded identity. The locale callers do not supply their
+own target identity, and operator delete is not substituted for free.
+
+This identifies a call contract, not a completed callee implementation. The
+referenced free body spans all 113 bytes / 39 instructions, including cleanup
+007790BB..007790C4 omitted from provisional inventory body ranges. Its normal
+internal call and complete separate twelve-byte scope table at 0078BCB8 both
+select that owned cleanup label. The complete table compares exactly after
+binding the original source label at offset 83. The object's sxdata word is a
+symbol-index directive for __except_handler3, not four owned PE data bytes.
+Heap/lock/SEH implementation and global SafeSEH provenance remain unproved;
+no free implementation origin or Exact row is added. These observations are
+kept as callee-identity context, without claiming supported EH source replay.
+
+Private reproducer `.analysis/review_crt_locale_release.py` uses the existing
+Scene9 object/receipt without rebuilding or refreshing its public proof, and
+saves full new comparisons and qualified callee evidence in
+`.analysis/crt-origin-review/locale/locale-release-origin.json`. The output
+review can now use independently bound free call identity while leaving that
+implementation open. Whole-product runtime and general linked-data closure
+are unchanged.
