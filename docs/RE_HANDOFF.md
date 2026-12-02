@@ -372,6 +372,15 @@ complete callees/data before accepting an owner. In particular:
   all trailing DWORDs remain included. ST's 180-byte input is kept distinct.
   Reproducer `.analysis/review_crt_time_defaults.py`; private locale report.
   This adds data identity, not runtime locale or function/Exact credit.
+- Default lconv/locale groups are independently complete: MT/ST lconv's
+  56 initialized bytes/eleven fields at 0078FCC8 and MT setlocal's full 403
+  bytes/four fields at 0078F4E0, including ptlocinfo 0078F53C -> 0078F4E8.
+  The sole one-byte BSS null at 007B15F0 is loader-zero-filled, not file-backed;
+  its source definition/geometry are recorded separately. Data self-edges and
+  complete CTYPE/time dependencies fix the groups without consumer operands.
+  Distinct global/locale pointer cells must not be aliased by equal defaults.
+  Reproducer `.analysis/review_crt_locale_defaults.py`; private locale report.
+  TLS/EH code and function/Exact closure remain open.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.

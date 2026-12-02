@@ -12198,3 +12198,52 @@ Private reproducer `.analysis/review_crt_time_defaults.py` records every
 symbol/destination, all four group hypotheses and complete comparisons in
 `.analysis/crt-origin-review/locale/time-defaults.json`. No authored source,
 function inventory credit, Exact recipe or historical proof changed.
+
+### CRT complete lconv and initial-locale relocation groups
+
+Both MT/ST lconv.obj inputs match the entire writable 56-byte initialized
+carrier at 0078FCC8..0078FD00, including all eleven original DIR32 fields.
+The defining offsets are ___lconv_static_decimal zero / 0078FCC8, ___lconv_c
+four / 0078FCCC, and ___lconv 52 / 0078FCFC. All nine default empty-string
+pointers name the source's sole one-byte BSS object ___lconv_static_null at
+007B15F0. Both internal pointers, all nine repeated references, the decimal
+bytes and all eight 0x7F control bytes select one complete source-group
+placement in the original initialized data. No function operand or masked
+comparison is used to establish the group.
+
+The BSS byte is a complete defined .bss object, not a COMMON substitute or a
+readonly NUL literal. Its address lies inside canonical .data's loader-zero-
+fill range 00791000..007B2B14. Initial zero follows the PE virtual/raw geometry;
+there are no initialized file bytes there and no runtime memory read is claimed.
+The complete 56-byte on-disk comparison and this loader-derived fact remain
+separate. All pointers and the underlying BSS object are writable.
+
+The complete MT setlocal.obj initializer at 0078F4E0..0078F673 contains 403
+bytes and four relocations, all zero difference after binding the full CTYPE,
+lconv and time definitions first. Every candidate placement compares all 403
+bytes, retaining the original newctype+0x100 addend and self-reference to
+___initiallocinfo. Only one whole source group fits. This closes identities
+for the defaults without supplying a guessed C++ structure size or type.
+
+| Source definition / field | Original address | Initialized destination |
+| --- | --- | --- |
+| ___initiallocinfo definition (source offset 8) | 0078F4E8 | Object storage |
+| Source field 64, ___lconv_c | 0078F520 | 0078FCCC |
+| Source field 80, ___newctype plus 0x100 | 0078F530 | 0078C8C0 |
+| Source field 84, ___lc_time_c | 0078F534 | 0078FC10 |
+| ___ptlocinfo definition / self-edge (source offset 92) | 0078F53C | 0078F4E8 |
+
+The same defining section includes __clocalestr at offset zero, the private
+LCID cache at 96, and both complete locale-string caches at 136/272. All
+intervening and final initialized bytes are compared. The default locale's
+CTYPE and lconv fields initially equal the values in the separate __pctype
+and ___lconv globals; those different storage cells must not be aliased or
+substituted. Current thread/global locale, caches and pointer values remain
+unknown. Writable defaults are not an immutability proof.
+
+Private reproducer `.analysis/review_crt_locale_defaults.py` records the full
+source objects, all fifteen fields, complete placement constraints and BSS
+geometry in `.analysis/crt-origin-review/locale/locale-defaults.json`.
+No authored source, function-origin/Exact credit or historical certificate
+changed. Locale/TLS/EH code and general linked-data source acceptance remain
+open even though the default data identities are now independently established.
