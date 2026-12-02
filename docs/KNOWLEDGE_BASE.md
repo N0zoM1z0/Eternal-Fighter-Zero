@@ -11102,3 +11102,37 @@ the first shape-aligned candidate. Nine joins had become short JMPs and
 accounted for its remaining 27-byte extent deficit. Explicit natural returns
 restore the original edges. Full strict comparison includes all instruction
 operands and owned table destinations; no register masking or byte wrappers.
+
+### Nanase exact complete alternate-state update
+
+`src/Character00AlternateState.cpp` restores the separate nonvirtual
+`Character00::UpdateAlternateState` owner, directly called at 0046D98F with
+unchanged ECX when signed byte field3458 equals 1. The complete interval is
+[0047C130,0048A71E): 58,052 code bytes through RET 0048A3F3, 125 address
+entries at 0048A3F4 (500 bytes) and 310 selectors at 0048A5E8. All 124 explicit
+states and default 0047C1DD are restored. Original frame 0x3E0, saved ESI,
+15,967 instructions and 1,479 direct branches were reviewed. Two CC bytes
+precede the next owner at 0048A720.
+
+Final-source selected pinned VC7.1 replay of `character-00-alternate-state`
+compares all 58,862 bytes with zero differences. Its 1,374 independently
+original-bound relocations comprise 407 direct calls, 840 initialized floating
+constants and 127 owned labels. See
+`docs/evidence/character-00-alternate-state-exact.json`. Retain the isolated
+`workbench/nanase-state-view/CharacterViews.h`, which supplies the actual
+nonvirtual declaration while preserving the 0x3470 allocation and virtual
+layout. Shared headers and the accepted effect declaration view are unchanged.
+The child view is the actual accepted constructor's Character00Layout; its
+five bank calls bind the existing SetAlternateMode(char) symbol at 0048E140.
+Only the new state unit was replayed. Nanase normal state and whole-product
+runtime closure remain open.
+
+State261's ten random coordinate expressions require the original order:
+facing times random displacement, plus positionX, plus counter-based facing
+displacement, then integer truncation. Moving the counter term before the
+random call adds ten binary64 spills and 80 frame bytes. Reordering to the
+actual instruction sequence restores the frame and eliminates the spills.
+All 56 random calls and 164 original floating conversions are preserved.
+Twenty-five direct epilogue exits need actual returns; in states252 and306,
+the return belongs after the whole frame4 event and both opponent-Y tests,
+not inside just the last test. Full strict comparison catches these targets.
