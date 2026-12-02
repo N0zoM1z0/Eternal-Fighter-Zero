@@ -12404,24 +12404,23 @@ disassembly retain the 400-byte MT/ST comparisons and exact call order in
 library origin/boundary review only, without authored source/Exact credit,
 runtime locale acceptance or an unrelated compiler replay.
 
-### CRT default matherr input rejection
+### CRT default matherr flag and corrected operand address
 
-Closing __set_errno does not close __umatherr or the fabs exception chain.
-Both pinned MT/ST matherr.obj definitions contain the same three-byte
-__matherr code as the candidate at 0077FC95, but their complete four-byte
-initialized __matherr_flag is 9876 (0x2694). The candidate cell used by the
-unreviewed fpexcept operands at 0078FA78 instead contains zero in the canonical
-file. The defining data therefore disagrees; the matching tiny callback body
-cannot establish complete input identity or justify binding this flag.
+The complete four-byte MT/ST matherr.obj initializer __matherr_flag has one
+canonical file occurrence at 0078F978, value 9876 (0x2694). Both actual
+operand fields, __handle_qnan1 at 0077A6BE and __cintrindisp1 at 0077B5F1,
+reference that address. All initialized bytes match, with writable storage.
+Fpexcept.obj's external COMMON declaration is distinct from this independently
+located initialized definition.
 
-Fpexcept.obj declares that flag as an external COMMON of size four; this is
-not evidence of the actual selected linked definition. Original link selection,
-callback origin and flag identity remain unresolved. TH075's default callback
-and pointer closure are useful research context, not EFZ proof. Full member
-hashes, source defining values and the negative native comparison are retained
-in `.analysis/crt-origin-review/fp-status/matherr-default-negative.json`.
-No origin/boundary/Exact row is added for this rejected hypothesis.
-
+The earlier negative report used 0078FA78 instead of 0078F978 and inspected
+unrelated zero storage. That rejection is withdrawn and its obsolete private
+report removed. The corrected full data comparison and actual instruction
+operands are in `.analysis/crt-origin-review/fp-status/matherr-default-data.json`.
+The three-byte callback candidate at 0077FC95 also agrees in MT/ST, but its
+code identity still requires the complete caller graph; tiny-body equality
+alone receives no origin/Exact credit. The next action is to close that graph
+using the independently reviewed flag, errno, name table and numeric helpers.
 
 ### CRT complete x87 dispatch module and tag carrier
 

@@ -305,8 +305,6 @@ implementation, as with accepted runtime callers. In particular:
   `.analysis/review_crt_exception_defaults.py` and `.analysis/crt-origin-review/tls`.
   __getptd still needs TLS/FLS resolver-state and allocation/error-callee evidence;
   exception-filter and SEH source closure remain open.
-- XAMtoTagTab's sixteen bytes match, but trandisp1/2 still need their input
-  descriptors and computed destination sets reviewed.
 - ___multtenpow12 at 007852D2 now has complete CRT origin/boundary review:
   all 134 bytes and five operands exact in MT/ST. The full independent
   constpow.obj initializer at 0078FE30..007900EC compares across 700 bytes,
@@ -410,11 +408,12 @@ implementation, as with accepted runtime callers. In particular:
   all 43 free fields exact. It frees 43 string pointers in native order,
   not the container, and has no C-default sharing or reference-count guard.
   Reproducer `.analysis/review_crt_time_release.py`; private locale report.
-- Reject full default matherr.obj identity: MT/ST define __matherr_flag=9876,
-  while the candidate cell 0078FA78 is zero. Matching three-byte __matherr
-  code at 0077FC95 does not repair that disagreement. Fpexcept's COMMON
-  declaration does not prove linked selection; umatherr/qnan/fabs remain open.
-  Private fp-status/matherr-default-negative.json retains the full inputs.
+- Corrected matherr evidence: the actual flag operands reference 0078F978,
+  whose unique full four-byte MT/ST initializer is 9876. The prior negative
+  report transcribed 0078FA78 and inspected unrelated zero storage; that
+  rejection/report is withdrawn. Private fp-status/matherr-default-data.json
+  retains the full comparison and two actual instruction operands. Callback
+  identity and the full umatherr/qnan/fabs graph still require closure.
 - Complete MT tran.obj is exact: 458 code bytes/four fields at 007798B0,
   whole unique 44-byte mutable FP80/One/tag carrier at 0078F0A0. ST's full
   45-byte carrier is rejected; no prefix substitution. This closes existing
