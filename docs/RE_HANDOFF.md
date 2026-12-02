@@ -2152,3 +2152,11 @@ See the workbench README for trace counts and the specific request
 sequence. Full per-request tracing timed out; source join variants
 still leave the same 40-byte mismatch. Continue from this measured
 allocation window, not from an invented missing gameplay operation.
+
+### Scene9 integer-power registration repair
+
+The already authored IntegerPower (116 bytes, no relocations) and
+IntegerPowerAsDouble (30 bytes, one reviewed call relocation) were absent
+from the exact ledger despite their historical evidence and source mapping.
+A fresh selected cold replay of both normal COFF owners passes completely;
+registered both without changing source or claiming new body recovery.
