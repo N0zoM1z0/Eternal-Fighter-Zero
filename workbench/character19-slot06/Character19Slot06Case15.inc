@@ -20,13 +20,8 @@ if (this->velocityX > 0.0) {
 }
 
 if (((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0))) {
-    if (this->positionY < 0.0) {
-        stateIndex = 1;
-    } else {
-        stateIndex = 0;
-    }
     this->outgoingPushbackVelocityX =
-        (1.0 - (double)stateIndex * 0.2) * this->velocityX;
+        (1.0 - (double)(this->positionY < 0.0) * 0.2) * this->velocityX;
 } else {
     this->outgoingPushbackVelocityX = 0.0;
 }

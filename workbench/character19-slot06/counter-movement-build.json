@@ -32,27 +32,27 @@
   },
   "candidate": {
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
-    "source_sha256": "95b60b03bee28a503c439f1af9fa80a178050da9e1f678dc0a18d46942f4fe4b",
+    "source_sha256": "cc944f067e4c2aeef6496bc2df31a1180ff3083d82a78d3e832cbde9fcf550ca",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "3d4d106e85e03b9852636e349bce5690e71aa8f5300ed8ba864fecfeb520be1f",
+    "object_sha256": "9c729ad84e82a48ffbc3307fa0ed1a1d801f6418446b1643331876e0f255e3b5",
     "inlined_case_sources": {
-      "workbench/character19-slot06/Character19Slot06Case13.inc": "19f053006e046915f4d4d5b43bfc83e1b17f6e239c3b62f778fefa1ce4ac9470",
-      "workbench/character19-slot06/Character19Slot06Case14.inc": "04cd49bbe6fda19cb40a24718cb80d887cf28ad3780952a27f69eee04ab0dbb1",
-      "workbench/character19-slot06/Character19Slot06Case15.inc": "7f129d9d205034492c3b3666559231db54c54105ec0a81c7b6e3ec28121588e3",
-      "workbench/character19-slot06/Character19Slot06Case16.inc": "19f053006e046915f4d4d5b43bfc83e1b17f6e239c3b62f778fefa1ce4ac9470",
-      "workbench/character19-slot06/Character19Slot06Case17.inc": "04cd49bbe6fda19cb40a24718cb80d887cf28ad3780952a27f69eee04ab0dbb1",
-      "workbench/character19-slot06/Character19Slot06Case18.inc": "7f129d9d205034492c3b3666559231db54c54105ec0a81c7b6e3ec28121588e3",
-      "workbench/character19-slot06/Character19Slot06Case19.inc": "8fc750f2767987bc29d3e64249df124b86ae53c86a3fed1f03b3879e722b575a",
-      "workbench/character19-slot06/Character19Slot06Case1A.inc": "15bf63d5fb51504f232a4ee2cd37685731c2548aa6539d980fe33d8591c755ba",
-      "workbench/character19-slot06/Character19Slot06Case1B.inc": "fba18f291662c1490c8efdb9ed67499a470c060424d6a3d69b404bff3401ae84"
+      "workbench/character19-slot06/Character19Slot06Case13.inc": "93fa67678a849068076ce096a3f82bdcb9232b6fcae9ec286ba87bbb79ff1086",
+      "workbench/character19-slot06/Character19Slot06Case14.inc": "289534948024517a5bbda6ca210f024860e5c3e6374121a9967d52a47b4c00d2",
+      "workbench/character19-slot06/Character19Slot06Case15.inc": "840523ef371c526273b041ef425d23708e74f4e71c0d26db73a083d9852549ea",
+      "workbench/character19-slot06/Character19Slot06Case16.inc": "93fa67678a849068076ce096a3f82bdcb9232b6fcae9ec286ba87bbb79ff1086",
+      "workbench/character19-slot06/Character19Slot06Case17.inc": "289534948024517a5bbda6ca210f024860e5c3e6374121a9967d52a47b4c00d2",
+      "workbench/character19-slot06/Character19Slot06Case18.inc": "840523ef371c526273b041ef425d23708e74f4e71c0d26db73a083d9852549ea",
+      "workbench/character19-slot06/Character19Slot06Case19.inc": "ce4147aa8d1f17337419f6e4b9c390c858dfd83ef65fbe5b6b0796e40cd2c594",
+      "workbench/character19-slot06/Character19Slot06Case1A.inc": "493753595a05b785e514ef94fa88a2f7d02e7f28e01c5a68e860ef88c12c9a81",
+      "workbench/character19-slot06/Character19Slot06Case1B.inc": "9c3b4b82627ce3163e69fbe8601d4de3b8592774bbeb5423f34d7a139c27576e"
     },
     "status": "semantic-workbench-only-not-exact"
   },
   "dispatcher": {
-    "source_sha256": "95b60b03bee28a503c439f1af9fa80a178050da9e1f678dc0a18d46942f4fe4b",
-    "object_sha256": "3d4d106e85e03b9852636e349bce5690e71aa8f5300ed8ba864fecfeb520be1f",
-    "symbol_size": 59026,
-    "relocations": 1207,
+    "source_sha256": "cc944f067e4c2aeef6496bc2df31a1180ff3083d82a78d3e832cbde9fcf550ca",
+    "object_sha256": "9c729ad84e82a48ffbc3307fa0ed1a1d801f6418446b1643331876e0f255e3b5",
+    "symbol_size": 59072,
+    "relocations": 1206,
     "implemented_state_ids": 310,
     "unimplemented_state_ids": 0
   },

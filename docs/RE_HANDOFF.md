@@ -1949,3 +1949,16 @@ sequences. Stack displacement encodings are still unresolved; no raw
 byte-exact claim is made. The contribution is now 59,026 bytes
 (58,244 code + 782 switch data), versus 59,145 native. All 41 scoped
 Slot06 validators pass. No full cold replay was run.
+
+### Kanna Slot06 native frame recovered
+
+The native local-homes probe and live scoped rebuild recover frame 0x244,
+this at -0x54, switch index at -0x58, and 98 distinct conversion-result
+slots through natural expressions. See
+workbench/character19-slot06/README.md for the lifetime experiments.
+The nine independent boolean conversions, direct unsigned random-result
+comparisons, and repeated native opponentSlot dereferences replace
+three non-native named locals. The 0x5c capture body now matches its
+480-byte extent and 131 normalized instructions. Contribution 59,072
+bytes, 1,206 relocations, 41 scoped validators passing. Whole-function
+Exact still requires remaining instruction/branch/relocation recovery.

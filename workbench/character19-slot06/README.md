@@ -434,3 +434,35 @@ sequences. Stack displacement encodings are still unresolved; no raw
 byte-exact claim is made. The contribution is now 59,026 bytes
 (58,244 code + 782 switch data), versus 59,145 native. All 41 scoped
 Slot06 validators pass. No full cold replay was run.
+
+### Kanna Slot06: native local homes and compiler lifetime recovery
+
+Following TH075's VC7.1 /Od local-lifetime and scratch-register analysis,
+compared the actual EBP operands in equivalent case instruction sequences.
+The nine movement boolean-to-double expressions in selectors 0x13-0x1b
+had been collapsed into a shared explicit integer local. The native
+compiler instead allocates nine consecutive conversion temporaries.
+Direct boolean casts restore those homes naturally. Selector 0x70 uses
+the unsigned RandomRange result directly, with the random call on the
+left of the floating-point comparison. Reversing that evaluation order
+introduces an eight-byte floating temporary. Eliminating the explicit
+randomValue local and the selector 0x5c cached opponent pointer restores
+the original local layout; 0x5c also has no independent outgoing
+pushback clear before ResetPose/ResetFrame.
+
+The final candidate has the native 0x244-byte frame, this at EBP-0x54,
+switch index at EBP-0x58, and all 98 distinct floating-to-integer result
+slots. The prologue frame/this bytes and switch index sequence match
+the target directly. The 0x27, 0x29-0x2b and 0x2c/0x2d extent gaps close.
+Selector 0x5c matches 480 bytes and all 131 normalized instructions;
+0x70 matches 257 normalized instructions but remains three bytes short.
+In 91 cases the normalized instruction sequence and actual EBP operand
+sequence agree (90 also match interval size). This is not proof of all
+constant bindings, branch targets, or whole-function exactness.
+
+Current contribution: 59,072 bytes (58,290 code plus 782 switch data),
+73 bytes shorter than the native 59,145-byte contribution. Relocations:
+1,206. All 41 scoped validators passed. No padding, inline assembly,
+or full cold replay was used. Direct C2 debugger tracing remains
+unavailable in this environment; the conclusions above follow from
+controlled native compiler probes and disassembly.

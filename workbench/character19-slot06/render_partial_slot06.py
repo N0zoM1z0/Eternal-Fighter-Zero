@@ -788,8 +788,6 @@ for case, method in [
     lines += labels(case)
     if case in (3, 4, 5, 8, 9, 0x70, 0x71, 0x72, 0x73, 0x74):
         lines += ["        {"]
-        if case == 0x70:
-            lines += ["            unsigned short randomValue;"]
         lines += [
             f'#include "Character19Slot06Case{case:02X}.inc"',
             "        }",
@@ -864,8 +862,9 @@ prefix = prefix.replace(
     "// State IDs are grouped using the native 310-byte selector table.",
     "// VC7.1 generates the native 310-byte selector table from the state switch.",
 ).replace(
-    "// stateIndex is dead after selector dispatch and reused by later cases.",
-    "// Integer scratch reused by movement cases.",
+    "    // stateIndex is dead after selector dispatch and reused by later cases.\n"
+    "    int stateIndex;\n",
+    "",
 )
 body = []
 for row in sorted(rows, key=lambda row: int(row["native_entry"], 16)):

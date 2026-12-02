@@ -9,12 +9,12 @@
   },
   "candidate": {
     "source": "workbench/character19-slot06/Character19Slot06.cpp",
-    "source_sha256": "95b60b03bee28a503c439f1af9fa80a178050da9e1f678dc0a18d46942f4fe4b",
+    "source_sha256": "cc944f067e4c2aeef6496bc2df31a1180ff3083d82a78d3e832cbde9fcf550ca",
     "object": "build/character19-slot06/Character19Slot06.obj",
-    "object_sha256": "3d4d106e85e03b9852636e349bce5690e71aa8f5300ed8ba864fecfeb520be1f",
+    "object_sha256": "9c729ad84e82a48ffbc3307fa0ed1a1d801f6418446b1643331876e0f255e3b5",
     "symbol": "?Slot06@Character19@@UAEXXZ",
-    "symbol_size": 59026,
-    "relocations": 1207,
+    "symbol_size": 59072,
+    "relocations": 1206,
     "status": "partial-semantic-workbench-not-exact"
   },
   "native_helpers": {
@@ -30,10 +30,10 @@
   },
   "status": "semantic-workbench-only-not-exact",
   "dispatcher": {
-    "source_sha256": "95b60b03bee28a503c439f1af9fa80a178050da9e1f678dc0a18d46942f4fe4b",
-    "object_sha256": "3d4d106e85e03b9852636e349bce5690e71aa8f5300ed8ba864fecfeb520be1f",
-    "symbol_size": 59026,
-    "relocations": 1207,
+    "source_sha256": "cc944f067e4c2aeef6496bc2df31a1180ff3083d82a78d3e832cbde9fcf550ca",
+    "object_sha256": "9c729ad84e82a48ffbc3307fa0ed1a1d801f6418446b1643331876e0f255e3b5",
+    "symbol_size": 59072,
+    "relocations": 1206,
     "implemented_state_ids": 310,
     "unimplemented_state_ids": 0
   }

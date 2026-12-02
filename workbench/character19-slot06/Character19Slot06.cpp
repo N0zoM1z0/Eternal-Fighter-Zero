@@ -11,8 +11,6 @@ void Character19::Slot06()
     }
 
     EffectSpawn spawn;
-    // Integer scratch reused by movement cases.
-    int stateIndex;
     struct FrameTiming {
         __declspec(align(4)) unsigned short animationFrameCount;
         __declspec(align(4)) unsigned short frameDuration;
@@ -1073,7 +1071,6 @@ void Character19::Slot06()
 
     case 300:
         {
-            unsigned short randomValue;
 #include "Character19Slot06Case70.inc"
         }
         break;

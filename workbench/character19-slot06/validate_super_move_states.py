@@ -311,7 +311,7 @@ assert case73_codegen["normalized_operands_exact"] is True
 
 dispatcher_source = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()
 assert "EffectSpawn spawn;" in dispatcher_source
-assert "unsigned short randomValue;" in dispatcher_source
+assert "unsigned short randomValue;" not in dispatcher_source
 assert "ResetLocalEffectSpawn(&spawn);" in dispatcher_source
 for case in (0x70, 0x71, 0x72, 0x73, 0x74):
     assert f'#include "Character19Slot06Case{case:02X}.inc"' in dispatcher_source

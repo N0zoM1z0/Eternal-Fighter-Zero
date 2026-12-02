@@ -62,7 +62,7 @@ labels = [int(value) for value in re.findall(r"^    case (\d+):$", source, re.M)
 assert labels == [state for state in range(1, 311) if selector[state - 1] != 0x75]
 assert len(labels) == 117
 
-from case_codegen_support import candidate_switch_tables
+from case_codegen_support import candidate_switch_tables, candidate_case_ranges, native_case_range, NATIVE, OBJECT
 table_base, candidate_targets, candidate_selector = candidate_switch_tables()
 assert candidate_selector == native_selector
 assert candidate_targets[0x75] == 0xAC
@@ -91,11 +91,15 @@ assert hashlib.sha256(object_path.read_bytes()).hexdigest() == candidate["object
 sys.path.insert(0, str(ROOT / "scripts"))
 from coff import object_function
 code, relocations = object_function(object_path, "?Slot06@Character19@@UAEXXZ")
-assert len(code) == candidate["symbol_size"] == 59026
-assert len(relocations) == candidate["relocation_count"] == 1207
+assert len(code) == candidate["symbol_size"] == 59072
+assert len(relocations) == candidate["relocation_count"] == 1206
 assert code[:5] == bytes.fromhex("558bec81ec")
 frame_size = int.from_bytes(code[5:9], "little")
-assert frame_size == 0x22c, hex(frame_size)
+assert frame_size == 0x244, hex(frame_size)
+# The original this home and compiler-generated switch temporary now
+# occupy the actual native stack slots, not merely normalized operands.
+assert code[:0x0c] == target_bytes(pe, 0x00667570, 0x0c)
+assert code[0x86:0x99] == target_bytes(pe, 0x00667570 + 0x86, 0x13)
 
 relocation_text = subprocess.run(
     ["objdump", "-r", str(object_path)],
@@ -121,6 +125,22 @@ for index, line in enumerate(disassembly):
             break
 assert len(conversion_slots) == 98
 assert len(set(conversion_slots)) == 98
+
+# Preserve the individual bool-to-double homes. The original allocates one
+# compiler temporary per case, rather than a shared named integer.
+def ebp_slots(binary, start, end):
+    result = subprocess.run(
+        ["objdump", "-D", "-j", ".text", "-Mintel", "--no-show-raw-insn",
+         f"--start-address={start:#x}", f"--stop-address={end:#x}", str(binary)],
+        check=True, capture_output=True, text=True,
+    )
+    return re.findall(r"\[ebp-0x([0-9a-f]+)\]", result.stdout)
+
+ranges = candidate_case_ranges()
+for selector_case in (*range(0x13, 0x1c), 0x27, 0x29, 0x2c, 0x2d, 0x5c, 0x70):
+    assert ebp_slots(OBJECT, *ranges[selector_case]) == ebp_slots(
+        NATIVE, *native_case_range(selector_case)
+    ), hex(selector_case)
 
 print({
     "selector_table_bytes": len(selector),

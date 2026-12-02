@@ -150,20 +150,18 @@ assert "Slot06UpdateOpponentCaptureImpact" not in source
 assert "Slot06UpdateOpponentStageCombo" not in source
 capture_helper = (ROOT / "workbench/character19-slot06/Character19Slot06Case5C.inc").read_text()
 for expression in (
-    "Secondary *target = *opponentSlot;",
     "velocityX = 0.0;",
     "velocityY = 0.0;",
-    "target->positionY == 0.0",
+    "(*opponentSlot)->positionY == 0.0",
     "remainingHitCount = 1;",
     "remainingHitCount = 0;",
     "attackCollisionResult == 3",
-    "outgoingPushbackVelocityX = 0.0;",
     "ResetPose();",
     "ResetFrame();",
-    "target->ResetFrame();",
-    "target->ResetPose();",
+    "(*opponentSlot)->ResetFrame();",
+    "(*opponentSlot)->ResetPose();",
     "field0008 = 0xdd;",
-    "target->airActionDisabled = 1;",
+    "(*opponentSlot)->airActionDisabled = 1;",
     "spawn.type = 0;",
     "spawn.x = (double)((int)positionX + (int)facing * 0x25);",
     "spawn.y = (double)((int)positionY - 0x2a);",
@@ -174,8 +172,11 @@ for expression in (
     "timing.animationFrameCount",
 ):
     assert expression in capture_helper, expression
-assert "target->field0008 = 0x6e" not in capture_helper
+assert "(*opponentSlot)->field0008 = 0x6e" not in capture_helper
 assert "spawn.owner = 1;" not in capture_helper
+assert "Secondary *target" not in capture_helper
+assert "outgoingPushbackVelocityX" not in capture_helper
+capture_codegen = validate_case_shape(0x5C, 480, 131, exact_operands=True)
 
 stage_helper = (ROOT / "workbench/character19-slot06/Character19Slot06Case5D.inc").read_text()
 for expression in (

@@ -8795,3 +8795,16 @@ sequences. Stack displacement encodings are still unresolved; no raw
 byte-exact claim is made. The contribution is now 59,026 bytes
 (58,244 code + 782 switch data), versus 59,145 native. All 41 scoped
 Slot06 validators pass. No full cold replay was run.
+
+### VC7.1 Slot06 conversion temporary homes
+
+For Kanna Slot06, a named integer shared across bool-to-double
+conversions can preserve normalized instructions but collapse the
+native nine independent stack temporaries. Recovering direct casts,
+direct unsigned RandomRange result comparisons, and original repeated
+opponentSlot loads restores the 0x244 frame without padding. A probe
+with the floating expression evaluated before RandomRange generated an
+extra eight-byte spill; putting the unsigned call result on the left
+of the comparison removes it. Compare actual EBP operands, not only
+normalized instruction shapes. See the local-homes section of
+workbench/character19-slot06/README.md.
