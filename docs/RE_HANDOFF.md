@@ -3057,14 +3057,20 @@ offset, extent or profile changes. The three unfinished state candidates
 were compiled before/after and retain identical payloads and relocation
 locations; their existing gaps remain open.
 
-The alternate effect owner at 006B7900 is now strict Exact in
-src/Character14AlternateEffects.cpp: 28,854 complete bytes, 293 original-bound
-relocations, zero differences after final-source canonical selected replay.
-All 52 cases, both complete tables, 6,505 instructions, 422 local branches,
-207 actual calls and the full return/alignment boundary are reviewed.
-Certificate: docs/evidence/character-14-alternate-effects-exact.json.
-Preserve strict proximity/frame gates, early switch exits and field3150
-recovery saturation at 1260. The normal Slot07 at 006B06F0 still needs final
-acceptance in src/Character14EffectUpdate.cpp. Remove the temporary Ikumi
-isolated view after that acceptance. Keep the unrelated accepted Nagamori
-helper view. Continue directly on main with selected comparisons.
+Both complete Ikumi effect owners are now strict Exact after final-source
+canonical selected replay: normal Slot07 at 006B06F0 in
+src/Character14EffectUpdate.cpp is 29,192 bytes / 294 relocations; alternate
+at 006B7900 in src/Character14AlternateEffects.cpp is 28,854 bytes / 293
+relocations. Each has zero differences, 52 cases, both complete tables and
+full reviewed return/alignment boundaries. Certificates:
+docs/evidence/character-14-slot07-exact.json and
+character-14-alternate-effects-exact.json. Normal mode dispatches only for
+alternateMode ==1. Preserve strict proximity/frame gates, early exits,
+mode-specific state-420 timing/repeats, state-429 hit counts and normal
+state-439 collision store. Normal recovery uses field3148 >=100 to increment
+field314c capped at eight; alternate recovery uses field3150 capped at 1260.
+The completed Ikumi workbench sources and temporary isolated view are removed.
+Keep the unrelated accepted Nagamori helper view. Ikumi Slot04 at 006A6330
+and Slot01 at 006A93F0 are useful next substantial owners with existing fields.
+Continue directly on main with selected comparisons; parked register gaps
+and computed CRT descriptor review remain separately open.

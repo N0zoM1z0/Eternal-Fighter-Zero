@@ -583,3 +583,4 @@ address,name,source,symbol,status,evidence
 0x00653E80,Character20::Slot04,src/Character20Action.cpp,?Slot04@Character20@@UAEXXZ,complete,docs/evidence/character-20-slot04-exact.json
 0x00657EA0,Character20::Slot02,src/Character20Commands.cpp,?Slot02@Character20@@UAEXXZ,complete,docs/evidence/character-20-slot02-exact.json
 0x006B7900,Character14::UpdateAlternateEffects,src/Character14AlternateEffects.cpp,?UpdateAlternateEffects@Character14@@QAEXXZ,complete,docs/evidence/character-14-alternate-effects-exact.json
+0x006B06F0,Character14::Slot07,src/Character14EffectUpdate.cpp,?Slot07@Character14@@UAEXXZ,complete,docs/evidence/character-14-slot07-exact.json

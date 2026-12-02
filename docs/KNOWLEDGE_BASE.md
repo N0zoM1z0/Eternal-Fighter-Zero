@@ -10670,13 +10670,19 @@ was not changed and remains required by its two accepted consumers.
 
 ### Ikumi complete normal and alternate local effects
 
-The complete alternate effect update at 006B7900 is strict Exact in
-src/Character14AlternateEffects.cpp: 28,854/28,854 bytes, 293 independently
-original-bound relocations and zero differences after canonical selected
-replay of the final source using the accepted shared declaration. The
-original normal Slot07 calls this nonvirtual member at 006B0710 only when
-the signed alternateMode byte equals 1. The normal owner remains a separate
-pending source acceptance.
+Both complete Ikumi effect owners are strict Exact after canonical selected
+replay of their final sources using the accepted shared declaration:
+
+| Owner | Entry | Source | Complete bytes | Relocations |
+| --- | --- | --- | ---: | ---: |
+| Slot07 | 006B06F0 | src/Character14EffectUpdate.cpp | 29,192 | 294 |
+| UpdateAlternateEffects | 006B7900 | src/Character14AlternateEffects.cpp | 28,854 | 293 |
+
+Each comparison has zero differences across all code, both owned tables and
+every relocation. Normal Slot07 calls the nonvirtual alternate owner at
+006B0710 only when the signed alternateMode byte equals 1, then returns.
+Other byte values use the normal path; do not replace this equality with a
+nonzero test.
 
 The reviewed alternate boundary contains 28,542 code bytes, the complete
 53-entry address table at 006BE87E and the 100-byte selector at 006BE952,
@@ -10692,6 +10698,15 @@ sixteen rand calls, ten RandomRange calls, three polar-velocity updates,
 one spawn constructor, one spawn reset, 67 virtual emissions and 46 virtual
 removals. All 144 initialized floating operands and 55 local relocations
 are independently original-bound and compared, including both owned tables.
+
+The normal owner contains 28,880 code bytes, its complete 53-entry address
+table at 006B77C0 and selector at 006B7894, ending at 006B78F8. Its original
+vtable operand is 00788D90 in vtable 00788D74. All 6,581 instructions, 434
+local branches and the 0x1E4 frame are reviewed. RET 006B77BF precedes the
+tables; the eight following CC bytes are excluded before 006B7900. It has
+208 actual calls, adding only the alternate-owner call to the totals above,
+and the same 144 initialized floating operands and 55 local relocations.
+Certificate: docs/evidence/character-14-slot07-exact.json.
 
 Preserve the following native behavior and codegen findings:
 
@@ -10712,6 +10727,24 @@ Preserve the following native behavior and codegen findings:
   the original negative floating additions. Compiler-equivalent-looking
   reordered conditions need not reproduce the native branch form.
 
-Only this new owner was replayed after the separate shared-header checkpoint;
-no additional shared declaration or existing accepted source changed. The
-normal effect owner and unrelated large state codegen gaps remain open.
+The normal and alternate implementations have real mode-specific behavior.
+Normal state 420 sets its proximity flag at frame 27 instead of alternate
+frame 31, decelerates by 0.07 instead of 0.045, jumps frame 12 to 27, and
+retains the original negative repeat-count gates. Alternate mode instead
+allows its initial eight repeats and later one-repeat gate. State 429 starts
+with four versus two hits. Normal state 439 also raises field313c after a
+positive effect collision result; the alternate variant omits that store.
+
+Normal recovery adds 10 / 30 / 50 / 8 to field3148 only while field314c <8.
+At field3148 >=100 it resets that accumulator, increments field314c and
+saturates the latter at eight. This is distinct from the alternate field3150
+accumulator and 1260 saturation; do not merge their update rules. In
+particular, preserve native >=100 rather than Ghidra's equivalent 99< form,
+which changes the VC7.1 comparison immediate.
+
+Only the two new owners were replayed after the separate shared-header
+checkpoint; no additional shared declaration or existing accepted source
+changed. The completed Ikumi workbench sources and temporary isolated view
+were removed. The separately accepted Nagamori helper view remains required.
+Ikumi Slot04 at 006A6330 and Slot01 at 006A93F0 are substantial open owners
+with existing fields; unrelated large state codegen gaps remain open.
