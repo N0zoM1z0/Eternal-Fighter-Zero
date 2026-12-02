@@ -8722,3 +8722,13 @@ decrement. Two early exits route through the candidate's final case jump,
 rather than directly to the native shared function exit. Stack operands,
 relocations and absolute destinations still require full strict comparison;
 this is not an Exact function certificate.
+
+Slot06 no longer defines a redundant range predicate. The original calls in
+selectors 0x21-0x25 all target Secondary::CollisionSide (0x0040ff70), already
+accepted as a 222-byte Exact leaf. The selected replay passes 222/222 bytes
+and 6/6 relocations. The provisional helper had collapsed the native +1/-1
+results and used a different unordered comparison; callers now use the
+canonical source directly. Removing the redundant declaration renumbered
+119 compiler-local labels without changing any target offsets. A before/after
+COFF comparison confirmed identical raw code and all non-leaf relocation
+bindings. The dispatcher is still not Exact.

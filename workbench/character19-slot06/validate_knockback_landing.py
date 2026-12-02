@@ -55,7 +55,8 @@ value=struct.unpack("<d",target_bytes(pe,0x00787d48,8))[0]
 assert value==1.5
 
 source=(ROOT/"workbench/character19-slot06/Character19Slot06Cases.cpp").read_text()
-assert "signed char Character19::Slot06OpponentWithinKnockbackRange()" in source
+assert "Slot06OpponentWithinKnockbackRange" not in source
+assert "char Secondary::CollisionSide()" in (ROOT / "src/SecondaryFrame.cpp").read_text()
 for case, interrupt in ((0x25, True), (0x26, False)):
     body=(ROOT/f"workbench/character19-slot06/Character19Slot06Case{case:02X}.inc").read_text()
     for expression in (
@@ -68,11 +69,11 @@ for case, interrupt in ((0x25, True), (0x26, False)):
         "field0008 = 0x62;", "field0008 = 0x61;", "ResetPose();",
     ):
         assert expression in body, (hex(case), expression)
-    assert ("Slot06OpponentWithinKnockbackRange()" in body) == interrupt
+    assert ("CollisionSide()" in body) == interrupt
     assert body.count("ResetPose();") == (3 if interrupt else 2)
     if interrupt:
         assert "return;" not in body
-        assert body.index("++field000c;") < body.index("Slot06OpponentWithinKnockbackRange()")
+        assert body.index("++field000c;") < body.index("CollisionSide()")
 dispatcher=(ROOT/"workbench/character19-slot06/Character19Slot06.cpp").read_text()
 for state, include in ((68,"Character19Slot06Case25.inc"),(69,"Character19Slot06Case26.inc")):
     assert_selector_case(dispatcher,state)

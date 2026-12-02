@@ -94,7 +94,8 @@ for address, expected_value in constants.items():
 
 source = (ROOT / "workbench/character19-slot06/Character19Slot06Cases.cpp").read_text()
 assert "Slot06UpdateKnockbackFall(" not in source
-assert "signed char Character19::Slot06OpponentWithinKnockbackRange()" in source
+assert "Slot06OpponentWithinKnockbackRange" not in source
+assert "char Secondary::CollisionSide()" in (ROOT / "src/SecondaryFrame.cpp").read_text()
 dispatcher = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()
 for case, (lower, clamp, blend, gravity, interrupt, native_size, state) in expected.items():
     fragment = (ROOT / f"workbench/character19-slot06/Character19Slot06Case{case:02X}.inc").read_text()
@@ -130,38 +131,35 @@ for case, (lower, clamp, blend, gravity, interrupt, native_size, state) in expec
         assert "velocityY = -0.5;" not in fragment
     if interrupt:
         assert "(field000a != 0)" in fragment
-        assert "Slot06OpponentWithinKnockbackRange()" in fragment
+        assert "CollisionSide()" in fragment
         assert "field0008 = 0x46;" in fragment
         assert "return;" in fragment
     else:
-        assert "Slot06OpponentWithinKnockbackRange" not in fragment
+        assert "CollisionSide()" not in fragment
     assert f'#include "Character19Slot06Case{case:02X}.inc"' in dispatcher
 assert "Slot06UpdateKnockbackFall(" not in dispatcher
 
-# Native signed-byte predicate: zero means inside range; nonzero means outside.
-assert "return 1;" in source
-# Boundary probes for the translated FUN_0040ff70 zero/nonzero predicate.
-def within(self_x, opponent_x):
-    left_adjust = 1.0 if opponent_x <= 20.0 else 0.0
-    if not (left_adjust < self_x - 20.0):
-        return False
-    if opponent_x - self_x > 280.0:
-        return False
-    right_limit = 639.0 - (1.0 if opponent_x >= 619.0 else 0.0)
-    if not (right_limit > self_x + 20.0):
-        return False
-    if self_x - opponent_x > 280.0:
-        return False
-    return True
+# The native helper is not just a boolean predicate: left and right
+# boundaries return opposite signed results. The callers test nonzero.
+canonical = (ROOT / "src/SecondaryFrame.cpp").read_text()
+collision_body = canonical.split("char Secondary::CollisionSide()", 1)[1].split("\n}", 1)[0]
+assert "return 1;" in collision_body and "return -1;" in collision_body
+def collision_side(self_x, opponent_x):
+    if self_x - 20.0 <= (opponent_x <= 20.0) or opponent_x - self_x > 280.0:
+        return 1
+    if self_x + 20.0 >= 639 - (opponent_x >= 619.0) or self_x - opponent_x > 280.0:
+        return -1
+    return 0
 
 probes = [
-    (320.0,320.0,True),(22.0,20.0,True),(21.0,20.0,False),
-    (617.0,619.0,True),(618.0,619.0,False),
-    (580.0,300.0,True),(580.001,300.0,False),
-    (300.0,580.0,True),(300.0,580.001,False),
+    (320.0,320.0,0),(22.0,20.0,0),(21.0,20.0,1),
+    (617.0,619.0,0),(618.0,619.0,-1),
+    (580.0,300.0,0),(580.001,300.0,-1),
+    (300.0,580.0,0),(300.0,580.001,1),
+    (float("nan"),320.0,0),(320.0,float("nan"),0),
 ]
 for self_x, opponent_x, expected_result in probes:
-    assert within(self_x,opponent_x) == expected_result,(self_x,opponent_x)
+    assert collision_side(self_x,opponent_x) == expected_result
 print({
     "native_variants":len(blocks),
     "verified_constants":len(constants),

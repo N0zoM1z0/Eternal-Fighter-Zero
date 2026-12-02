@@ -3,7 +3,7 @@ if (this->field0120 != 0) {
 }
 
 if ((this->field000a != 0) &&
-    this->Slot06OpponentWithinKnockbackRange()) {
+    this->CollisionSide()) {
     this->field0008 = 0x46;
     this->ResetPose();
     return;

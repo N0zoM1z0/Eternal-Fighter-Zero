@@ -6,7 +6,7 @@ if (this->field0120 != 0) {
     this->velocityX = this->knockbackVelocityX;
     this->velocityY = this->knockbackVelocityY;
     ++this->field000c;
-    if (this->Slot06OpponentWithinKnockbackRange()) {
+    if (this->CollisionSide()) {
         this->field0008 = 0x46;
         this->ResetPose();
     } else {

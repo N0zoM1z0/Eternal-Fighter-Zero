@@ -1,4 +1,4 @@
-"""Rebuild only the two Slot06 workbench objects and refresh their local receipts."""
+"""Rebuild the Slot06 dispatcher and refresh its local receipts."""
 import ast
 import csv
 import json
@@ -15,7 +15,7 @@ from coff import object_function
 
 workbench = ROOT / "workbench/character19-slot06"
 sys.path.insert(0, str(workbench))
-from case_codegen_support import validate_case_shape
+from case_codegen_support import validate_case_shape, candidate_case_ranges, native_case_range
 
 build_dir = ROOT / "build/character19-slot06"
 flags = [
@@ -23,32 +23,6 @@ flags = [
     "/I" + str(workbench),
     "/I" + str(ROOT / "src"),
 ]
-
-helper_source = workbench / "Character19Slot06Cases.cpp"
-helper_object = build_dir / "Character19Slot06Cases.obj"
-helper_receipt = compile_source(
-    helper_source, helper_object, flags,
-    ROOT / ".analysis/build/Character19Slot06Cases.log"
-)
-helper_symbols_text = subprocess.check_output(
-    ["objdump", "-t", str(helper_object)], text=True
-)
-helper_symbols = sorted(set(re.findall(
-    r"\?Slot06[A-Za-z0-9_]+@Character19@@[^\s]+",
-    helper_symbols_text
-)))
-helper_members = {}
-for symbol in helper_symbols:
-    try:
-        body, relocations = object_function(helper_object, symbol)
-    except Exception:
-        continue
-    helper_members[symbol] = {
-        "candidate_size": len(body),
-        "relocations": len(relocations),
-    }
-assert any(symbol.startswith("?Slot06OpponentWithinKnockbackRange@Character19@@") for symbol in helper_members)
-
 
 main_source = workbench / "Character19Slot06.cpp"
 main_object = build_dir / "Character19Slot06.obj"
@@ -59,6 +33,29 @@ main_receipt = compile_source(
 main_body, main_relocations = object_function(
     main_object, "?Slot06@Character19@@UAEXXZ"
 )
+collision_side_symbol = "?CollisionSide@Secondary@@QAEDXZ"
+collision_side_calls = [
+    r for r in main_relocations if r["symbol"] == collision_side_symbol
+]
+assert len(collision_side_calls) == 5
+assert all(r["type"] == "REL32" for r in collision_side_calls)
+assert not any("Slot06OpponentWithinKnockbackRange" in r["symbol"] for r in main_relocations)
+# Bind each remaining range-test call to the original shared leaf.
+case_ranges = candidate_case_ranges()
+collision_side_cases = set()
+for relocation in collision_side_calls:
+    case = next(k for k, (start, end) in case_ranges.items()
+                if start <= relocation["offset"] < end)
+    start, end = native_case_range(case)
+    native_disassembly = subprocess.check_output(
+        ["objdump", "-D", "-Mintel", f"--start-address={start:#x}",
+         f"--stop-address={end:#x}", str(ROOT / "resources/EFZ.exe")],
+        text=True,
+    )
+    assert native_disassembly.count("call   0x40ff70") == 1
+    collision_side_cases.add(case)
+assert collision_side_cases == set(range(0x21, 0x26))
+
 case73_codegen = validate_case_shape(0x73, 2400, 643, exact_operands=True)
 assert case73_codegen["normalized_operands_exact"] is True
 
@@ -82,13 +79,19 @@ assert len(implemented_states) == 310
 
 helper_record = {
     "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-    "source": "workbench/character19-slot06/Character19Slot06Cases.cpp",
-    "source_sha256": helper_receipt["source_sha256"],
-    "object": "build/character19-slot06/Character19Slot06Cases.obj",
-    "object_sha256": helper_receipt["object_sha256"],
-    "compiler_flags": flags,
-    "handlers": helper_members,
-    "status": "semantic-workbench-only-not-exact",
+    "handlers": {},
+    "shared_leaf": {
+        "unit": "secondary-collision-side",
+        "source": "src/SecondaryFrame.cpp",
+        "source_sha256": hashlib.sha256((ROOT / "src/SecondaryFrame.cpp").read_bytes()).hexdigest(),
+        "symbol": collision_side_symbol,
+        "target": "0x0040FF70",
+        "native_size": 222,
+        "evidence": "docs/evidence/secondary-frame-exact.json",
+        "dispatcher_call_relocations": collision_side_calls,
+        "selector_cases": sorted(hex(case) for case in collision_side_cases),
+    },
+    "status": "all-cases-inlined-shared-leaf-bound",
 }
 (workbench / "case-handlers-build.json").write_text(
     json.dumps(helper_record, indent=2) + "\n"
@@ -200,8 +203,8 @@ for filename in (
                 for case in (0x25, 0x26)
             },
             "range_helper": {
-                "symbol": "?Slot06OpponentWithinKnockbackRange@Character19@@QAECXZ",
-                "status": "shared-natural-cpp-leaf-retained-for-selector-0x25",
+                "symbol": collision_side_symbol,
+                "status": "canonical-exact-secondary-collision-side",
             },
             "status": "inlined-natural-cpp-not-exact",
         }
@@ -218,8 +221,8 @@ for filename in (
                 for case in (0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x28)
             },
             "range_helper": {
-                "symbol": "?Slot06OpponentWithinKnockbackRange@Character19@@QAECXZ",
-                "status": "shared-natural-cpp-leaf-retained-for-selector-0x25-0x26",
+                "symbol": collision_side_symbol,
+                "status": "canonical-exact-secondary-collision-side",
             },
             "status": "semantic-workbench-only-not-exact",
         }
@@ -1367,7 +1370,7 @@ for case, record in super_state_symbols.items():
     ).hexdigest()
     record["candidate_status"] = "inlined-natural-cpp-semantic-candidate"
     if case_number == 0x73:
-        from case_codegen_support import validate_case_shape
+        from case_codegen_support import validate_case_shape, candidate_case_ranges, native_case_range
         record["codegen_shape"] = validate_case_shape(
             0x73, 2400, 643, exact_operands=True
         )
@@ -1413,9 +1416,8 @@ super_state_symbols["0x73"].update({
 }, indent=2) + "\n")
 
 print({
-    "helper_source_sha256": helper_receipt["source_sha256"],
-    "helper_object_sha256": helper_receipt["object_sha256"],
-    "helper_members": len(helper_members),
+    "helper_members": 0,
+    "collision_side_calls": len(collision_side_calls),
     "ground_recovery_inline_cases": ["0x29", "0x2A", "0x2B"],
     "dispatcher_source_sha256": main_receipt["source_sha256"],
     "dispatcher_object_sha256": main_receipt["object_sha256"],

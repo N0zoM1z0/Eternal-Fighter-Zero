@@ -115,7 +115,7 @@ Cases 0x1c-0x1e clamp vertical velocity to [-2,-0.5], [-4,-0.5], and [-6,-0.5], 
 
 ## Follow-up knockback landing: selector cases 0x25-0x26
 
-These two branches restore the final knockback landing phase. Both apply the 1.5 field0118 decay, add 3 meter per update, copy the pending knockback X/Y velocities, advance the frame timer, and choose state 0x62 or 0x61 from knockdownOnLanding when ground is reached. Case 0x25 performs the recovered opponent-range guard after incrementing the tick and switches to state 0x46 when outside the valid range; case 0x26 deliberately omits that guard. Both are now inline natural-C++ switch arms and match their native intervals exactly: 316/316 bytes and 89/89 normalized instructions for 0x25, 277/277 bytes and 77/77 for 0x26. The shared 223-byte Slot06OpponentWithinKnockbackRange leaf now uses the native signed-byte convention (zero means inside range, nonzero means outside); callers branch directly on its nonzero result. The landing-state branches keep their two separate virtual ResetPose calls in native order.
+These two branches restore the final knockback landing phase. Both apply the 1.5 field0118 decay, add 3 meter per update, copy the pending knockback X/Y velocities, advance the frame timer, and choose state 0x62 or 0x61 from knockdownOnLanding when ground is reached. Case 0x25 performs the recovered opponent-range guard after incrementing the tick and switches to state 0x46 when outside the valid range; case 0x26 deliberately omits that guard. Both are now inline natural-C++ switch arms and match their native intervals exactly: 316/316 bytes and 89/89 normalized instructions for 0x25, 277/277 bytes and 77/77 for 0x26. The five range-test call sites in selectors 0x21-0x25 now call the canonical Secondary::CollisionSide at 0x0040ff70 (222/222 bytes Exact in selected replay). Its signed result distinguishes left (+1) and right (-1) boundaries; these callers test only nonzero. The duplicate 223-byte provisional wrapper has been removed. The landing-state branches keep their two separate virtual ResetPose calls in native order.
 
 
 ## Special knockback effect: selector case 0x27
@@ -379,3 +379,5 @@ case deltas are 0x4E/0x50/0x52 at +25 bytes each; their current disassembly
 shows native zero-extended byte-flag loads and 16-bit phase-counter updates
 where the candidate emits sign-extension and promoted 32-bit arithmetic.
 These are the next compiler-behavior probes, not source changes accepted yet.
+
+The current renderer writes an ignored preview under .analysis/kanna-slot06 rather than overwriting the authoritative dispatcher and case fragments. Its preview was checked byte-for-byte against the live source after synchronizing the native switch layout and independent coordinate conversions.

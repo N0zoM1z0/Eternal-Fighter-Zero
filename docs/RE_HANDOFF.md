@@ -1836,6 +1836,15 @@ rather than directly to the native shared function exit. Stack operands,
 relocations and absolute destinations still require full strict comparison;
 this is not an Exact function certificate.
 
+The five Slot06 range-test sites (0x21-0x25) now bind directly to the
+existing exact Secondary::CollisionSide owner at 0x0040ff70. Selected replay
+of secondary-collision-side passes 222/222 bytes and six original-bound
+relocations. The provisional Character19 wrapper was removed: its right
+boundary incorrectly returned +1 rather than -1. Dispatcher raw code,
+all local target offsets, and every other relocation are unchanged; the
+five REL32 bindings were independently checked in native case intervals.
+The preview-only renderer cannot overwrite verified case fragments.
+
 ## Kanna (Character19) CPU Slot07 — natural C++ port started — 2026-11-18
 
 Character19::Slot07 at 0x0067CF50 is now a complete natural C++ source port in src/Character19Effects.cpp. The native code extent is [0x0067CF50, 0x0068340B), 25,787 bytes, followed by 320 bytes of compiler-emitted switch data [0x0068340B, 0x0068354B). The complete reviewed COFF contribution is [0x0067CF50, 0x0068354B), 26,107 bytes, selected by the Character19 vtable entry at 0x00788CE0 + 0x1c. The source covers all 54 native effect-type cases, the 64-entry local-effect ring, frame/lifetime progression, local effect emission/removal, random motion, camera-bound spawning, and the Kanna state/sound branches.

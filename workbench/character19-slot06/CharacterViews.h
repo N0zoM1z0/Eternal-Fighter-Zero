@@ -409,7 +409,6 @@ public:
     virtual void RemoveLocalEffect(short);
     virtual void InitializeState();
     void UpdateLocomotionState();
-    signed char Slot06OpponentWithinKnockbackRange();
 
 };
 class Character20 : public Secondary {
