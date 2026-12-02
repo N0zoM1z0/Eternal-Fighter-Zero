@@ -10947,9 +10947,13 @@ reachable-CFG partitions cover 18,947 instructions, 1,691 direct local branches,
 distinct native instruction starts. Original frame 0x41C, EBP-54 receiver and
 saved EBX/ESI are restored. Shared headers are unchanged.
 
-The current complete build is 70,073 versus 70,117 original bytes, with 1,546
-relocations and 146 conversions. Strict extent rejection remains open; no
-Source/Exact credit. Counter-first duration - (field3454 == 1) * 2 comparisons
+The current complete build is 70,117 bytes, with 1,546 original-bound
+relocations (432 direct calls, 977 binary64 operands and 137 owned labels)
+and 146 conversions. Private complete strict comparison has zero differences;
+final-source canonical replay is pending and no Source/Exact credit is added.
+Complete comparison caught 17 incorrect local joins instead of original
+direct epilogue exits. Preserve actual command priority and the native state-178
+velocity reload/store. Counter-first duration - (field3454 == 1) * 2 comparisons
 recover the native SHL/SUB and EBX usage; equivalent negative multiplication
 changed register allocation and instruction encoding. TH075 Meiling Advance
 and TH105 FighterMovementActionState were read-only structural references;

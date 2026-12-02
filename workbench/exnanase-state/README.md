@@ -9,9 +9,11 @@ recovered from thirteen bounded reachable-CFG partitions covering all 18,947
 instructions and 1,691 direct branches. Original frame 0x41C, EBP-54 receiver,
 and saved EBX/ESI are restored. Shared headers are unchanged.
 
-The current complete candidate is 70,073 bytes versus 70,117 original bytes,
-with 1,546 relocations and 146 floating conversions. Strict comparison rejects
-the extent mismatch. Frame timing uses the original positive counter-first
+The current complete candidate is 70,117 bytes, equal to the original complete extent,
+with 1,546 relocations and 146 floating conversions. The private complete strict comparison reports zero differences after
+independently binding 432 direct calls, 977 initialized binary64 operands
+and 137 owned labels. Final-source canonical replay and registration remain
+pending. Frame timing uses the original positive counter-first
 comparison against duration - (field3454 == 1) * 2, preserving SHL/SUB and
 actual EBX use. Do not flatten it into addition of a negative multiplier.
 
@@ -37,6 +39,7 @@ PYBUILD
 Continue from this source. Private native/operand diagnostics are retained in
 .analysis/exnanase-state and typed partitions in
 .analysis/ghidra/exnanase-state-typed-parts. Generation/refinement scripts are
-not idempotent updates. Next, repair control and expression discrepancies,
-then independently bind every original relocation and compare the complete
-contribution before canonical final-source replay or acceptance.
+not idempotent updates. Positive landing/collision tests and real command priorities now match.
+Complete comparison caught 17 incorrect epilogue destinations concealed by
+instruction-shape agreement. State 178 retains its original velocity reload/
+store. Next, move this source into src/ and run selected canonical replay.
