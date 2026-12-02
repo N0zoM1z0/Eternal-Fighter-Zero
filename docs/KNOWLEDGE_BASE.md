@@ -11029,3 +11029,18 @@ boolean was byte-neutral; the explicit continuation restores the native jump.
 Complete comparison caught seventeen incorrect local joins instead of direct
 epilogue exits after instruction-shape agreement. Such diagnostics alone do
 not establish Exact acceptance.
+
+### Kano complete-owner register gap rechecked (2026-12-02)
+
+The complete 69,717-byte candidate still has 125 concrete-register byte
+differences, limited to states250/251/254. All 18,634 instruction positions,
+1,810 actual relative destinations, owned tables and 1,410 independently
+original-bound relocations pass the selected structural diagnostic. This
+supersedes older claims that later cases only exist as neutral markers or
+that downstream states all retain register differences. It is NOT Exact.
+
+Fresh read-only typed recovery of states249..257 confirmed the existing
+operations. State250 cancel/else nesting with its return retained is byte
+neutral; removing that return changes the original cancel JMP destination.
+Both controls were rejected. See the workbench README for the precise
+frontier and next action; no accepted source, header or ledger changed.
