@@ -11168,3 +11168,37 @@ Twenty-four actual epilogue exits require explicit natural returns; seven
 incorrect local joins had shrunk to short JMPs. All 36 random calls, 164
 floating conversions and native operand evaluation order are retained. Full
 comparison includes both tables and every original branch/relocation operand.
+
+### Ayu exact complete state update
+
+`src/Character01State.cpp` restores `Character01::Slot06`, selected by original
+vtable operand 00788E64. Its complete interval [006D93F0,006E8130) contains
+59,898 code bytes through RET 006E7DE9, 130 address entries at 006E7DEA
+(520 bytes) and 318 selectors at 006E7FF2. All 129 explicit states and default
+006D949C are restored. Original frame 0x384, no saved scratch registers,
+16,367 instructions and 1,530 direct branches were reviewed. The next owner
+begins at 006E8130 immediately after the selectors.
+
+Final-source selected pinned VC7.1 replay of `character-01-slot06` compares
+all 60,736 bytes with zero differences. Its 1,453 independently original-bound
+relocations comprise 367 direct calls, 954 initialized floating constants and
+132 owned labels. See `docs/evidence/character-01-slot06-exact.json`.
+The actual accepted Character01ConstructorFields view supplies child scalars
+and parallel arrays. Shared headers are unchanged; only the new state unit
+was replayed. The completed workbench was removed. Other owners and whole-
+product/runtime closure remain open.
+
+State40 evaluates inputX * 0.045 before multiplying by facing and adding
+velocityX. State318's first RandomRange call must precede its floating counter
+threshold; all three member random calls use the actual zero-extended AX
+return. The twelve CRT rand calls keep their independent comparisons and
+emissions. State263 natively stores inputY = 1 at 006E5484, materializes that
+assigned value at 006E548B, tests it at 006E5490 and conditionally selects
+state3. Natural `if ((inputY = 1))` preserves the observed write and value
+test. Removing the branch or using equality does not reconstruct those bytes.
+
+Twelve original direct epilogue exits needed explicit returns. Restoring the
+state171 counter-loop return also expands its preceding conditional branch to
+the original near form; state254's rewind exit restores its near JMP. Complete
+comparison includes every branch destination and both owned tables, without
+register masking, injected bytes, fake ABI declarations or artificial storage.

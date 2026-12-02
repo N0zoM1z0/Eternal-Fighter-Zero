@@ -1,13 +1,12 @@
-// Ayu complete state-update candidate at 0x006D93F0 (not Exact).
-#include "../../src/CharacterViews.h"
+// Original Ayu complete state update at 0x006D93F0.
+#include "CharacterViews.h"
 #include <cstdlib>
 struct Character01ConstructorFields {
     unsigned char base[0x3138];
     int field3138, field313c, field3140, field3144;
     int field3148, field314c;
     int field3150[64], field3250[64], field3350[64];
-}
-;
+};
 #define C01 (reinterpret_cast<Character01ConstructorFields *>(this))
 void Character01::Slot06() {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;
@@ -15,14 +14,14 @@ void Character01::Slot06() {
     struct FrameTiming {
         __declspec(align(4)) unsigned short animationFrameCount;
         __declspec(align(4)) unsigned short frameDuration;
-    }
-    timing;
+    } timing;
     timing.frameDuration = patterns[field0008].frames[field000a].duration;
     timing.animationFrameCount = patterns[field0008].count;
     ResetLocalEffectSpawn(&effect);
     switch (field0008) {
 
-    default: velocityX = 0.0;
+    default:
+        velocityX = 0.0;
         velocityY = 0.0;
         ++field000c;
         if (field000c >= timing.frameDuration) {
@@ -4350,6 +4349,7 @@ void Character01::Slot06() {
             if (field000a >= timing.animationFrameCount) {
                 ResetPose();
                 field0008 = 7;
+                // The native condition assigns inputY before testing the assigned value.
                 if ((inputY = 1)) {
                     field0008 = 3;
                 }
