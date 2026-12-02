@@ -60,6 +60,8 @@ case73_codegen = validate_case_shape(0x73, 2400, 643, exact_operands=True)
 assert case73_codegen["normalized_operands_exact"] is True
 case65_codegen = validate_case_shape(0x65, 465, 127, exact_operands=True)
 assert case65_codegen["normalized_operands_exact"] is True
+case4f_codegen = validate_case_shape(0x4f, 434, 115, exact_operands=True)
+assert case4f_codegen["normalized_operands_exact"] is True
 
 renderer = (workbench / "render_partial_slot06.py").read_text()
 match = re.search(r"^implemented\s*=\s*(\{[^\n]+\})", renderer, re.M)
@@ -1382,6 +1384,36 @@ super_state_symbols["0x73"].update({
     "normalized_operands_exact": case73_codegen["normalized_operands_exact"],
     "candidate_status": "inlined-native-instruction-shape-exact",
 })
+(workbench / "case4f-build.json").write_text(json.dumps({
+    "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+    "native_case": {
+        "selector": "0x4F",
+        "bytes": 434,
+        "state_ids": [79],
+        "completion_state": 9,
+        "meter_gate": 0x15,
+        "context_sound_slot": 0x1e,
+    },
+    "candidate": {
+        "source": "workbench/character19-slot06/Character19Slot06.cpp",
+        "source_sha256": main_receipt["source_sha256"],
+        "object": "build/character19-slot06/Character19Slot06.obj",
+        "object_sha256": main_receipt["object_sha256"],
+        "symbol": "?Slot06@Character19@@UAEXXZ",
+        "symbol_size": len(main_body),
+        "inlined_case_source": "workbench/character19-slot06/Character19Slot06Case4F.inc",
+        "inlined_case_source_sha256": hashlib.sha256(
+            (workbench / "Character19Slot06Case4F.inc").read_bytes()
+        ).hexdigest(),
+        "case_bytes": case4f_codegen["bytes"],
+        "instruction_count": case4f_codegen["instructions"],
+        "normalized_operands_exact": case4f_codegen["normalized_operands_exact"],
+        "status": "inlined-native-instruction-shape-exact",
+    },
+    "dispatcher": dispatcher_record,
+    "compiler_flags": flags,
+}, indent=2) + "\n")
+
 (workbench / "case65-build.json").write_text(json.dumps({
     "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
     "native_case": {
