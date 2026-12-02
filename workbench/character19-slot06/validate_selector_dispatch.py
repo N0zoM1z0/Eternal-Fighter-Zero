@@ -52,7 +52,6 @@ assert compiled_literals == selector
 assert "switch (Character19Slot06SelectorCases[stateIndex])" in source
 assert "stateIndex = (int)field0008;" in source
 assert "--stateIndex;" in source
-assert "(unsigned int)stateIndex <= 0x135" in source
 assert "if ((unsigned int)stateIndex <= 0x135) {" in source
 assert "goto slot06FallbackState75;" in source
 assert "case 117:\n        goto slot06FallbackState75;" in source

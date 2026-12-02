@@ -56,8 +56,8 @@ lines += [
     "    }",
     "",
     "    EffectSpawn spawn;",
+    "    // stateIndex is dead after selector dispatch and reused by later cases.",
     "    int stateIndex;",
-    "    unsigned char selectorCase;",
     "    struct FrameTiming {",
     "        __declspec(align(4)) unsigned short animationFrameCount;",
     "        __declspec(align(4)) unsigned short frameDuration;",
@@ -66,16 +66,10 @@ lines += [
     "    timing.frameDuration = patterns[field0008].frames[field000a].duration;",
     "    timing.animationFrameCount = patterns[field0008].count;",
     "    ResetLocalEffectSpawn(&spawn);",
-    "    selectorCase = 0x75;",
     "    stateIndex = (int)field0008;",
-    "    if (stateIndex != 0) {",
-    "        --stateIndex;",
-    "        if ((unsigned int)stateIndex <= 0x135) {",
-    "            selectorCase = Character19Slot06SelectorCases[stateIndex];",
-    "        }",
-    "    }",
-    "",
-    "    switch (selectorCase) {",
+    "    --stateIndex;",
+    "    if ((unsigned int)stateIndex <= 0x135) {",
+    "        switch (Character19Slot06SelectorCases[stateIndex]) {",
 ]
 
 def labels(case):
@@ -449,10 +443,8 @@ for case, horizontal_velocity in (
             "            if ((field000a == 0) && (field000c == 0)) {",
             "                velocityY = -2.3;",
             "                spawn.type = 8;",
-            "                stateIndex = (int)positionX;",
-            "                spawn.x = (double)stateIndex;",
-            "                stateIndex = (int)positionY;",
-            "                spawn.y = (double)stateIndex;",
+            "                spawn.x = (double)(int)positionX;",
+            "                spawn.y = (double)(int)positionY;",
             "                spawn.group = 2;",
             "                spawn.layer = 0;",
             "                contextOwner->EmitEffect(&spawn);",
@@ -720,8 +712,17 @@ lines += [
 
 lines += labels(0x6a)
 lines += [
-    "        Slot06UpdateFinalFaceTransition(",
-    "            timing.frameDuration, timing.animationFrameCount);",
+    "        ++field000c;",
+    "        if (field000c >= timing.frameDuration) {",
+    "            field000c = 0;",
+    "            ++field000a;",
+    "            attackCollisionResult = 0;",
+    "            if (field000a >= timing.animationFrameCount) {",
+    "                field0008 = 3;",
+    "                FaceOpponent();",
+    "                ResetPose();",
+    "            }",
+    "        }",
     "        break;",
     "",
 ]
@@ -802,16 +803,13 @@ for case, method in [
 
 lines += labels(0x75)
 lines += [
-    "        dashMomentumFlag = 0;",
-    "        velocityX = 0.0;",
-    "        velocityY = 0.0;",
+    "        goto slot06FallbackState75;",
 ]
-lines += advance_frame()
 
 lines += [
-    "",
-    "    default:",
-    "        // Native out-of-range states use the same 0x75 fallback.",
+    "    }",
+    "    } else {",
+    "slot06FallbackState75:",
     "        dashMomentumFlag = 0;",
     "        velocityX = 0.0;",
     "        velocityY = 0.0;",
@@ -823,46 +821,41 @@ lines += [
     "                field000a = 0;",
     "            }",
     "        }",
-    "        break;",
     "    }",
     "}",
 ]
-# Keep one explicit C++ alias for the incoming Character19 pointer. The
-# original Slot06 body reloads this from one stable stack slot throughout the
-# large switch; using a named pointer gives VC7.1 the same short-displacement
-# access shape without assembly or byte-level adjustments.
-self_members = """
+# Qualify the member expressions with the implicit this pointer. This keeps
+# the generated source in the same natural-C++ form as the live /Od candidate
+# and avoids introducing an extra saved-this alias.
+this_members = """
 field0008 field000a field000c patterns positionX positionY velocityX velocityY horizontalDeceleration gravity facing field0060
 opponentSlot contextOwner videoOwner inputOwner audioOwner player characterId paletteIndex resourceName cpuControlled field00a8 field00ac velocityXCorrection outgoingPushbackVelocityX knockbackVelocityX knockbackVelocityY outgoingPushbackActive field00dc field00de comboDisplayHitCount comboDamageScaleDisplay comboDamage comboDisplayTimer health damageTrailHealth animatedHealth field0118 field0120 airActionLockFrames airActionDisabled knockdownOnLanding throwInvulnerabilityFrames airActionGauge field0138 field013a hitInvulnerabilityFrames field013e koDelayFrames field0144 meter hitstopFrames hitstunFrames guardInputFrames guardInputLatched field0154 dashMomentumFlag airDashCount airActionCount field015c field0160 sequences attackCollisionResult remainingHitCount attackWasGuarded comboHitCount comboDamageScale field0180 inputX inputY buttonPulse buttonHeld cpuMoveRightFrames cpuMoveLeftFrames actionBufferedInput stateGroupCBufferedInput stateGroupCBufferFrames history inputHistoryWriteIndex recognizedCommand soundSlots pendingCharacterSoundSlot pendingContextSoundSlot effectWrite effectRead effectOwner effectActive effects field2ad0 field2af8 trail tint30b8 field30bc field30c0 field30c4 field30c8 field30cc field30d0 field30d4 field30d8 field30dc field30e0 field30e4 field30e8 field30ec field30ee field30f0 commandCount commands field3110 field3114 statistics
 field3138 field313c field3140 field3144 field3148 field314c field3150 field3154 field3254 field3354 unknown_3454
 EmitLocalEffect RemoveLocalEffect InitializeState UpdateLocomotionState
-Slot06OpponentWithinKnockbackRange Slot06UpdateFinalFaceTransition
+Slot06OpponentWithinKnockbackRange
 ResetPose ResetFrame ResetLocalEffectSpawn RandomRange SetTint SetCharacterTint SetVerticalShake SetHorizontalShake SetHorizontalOffset FaceOpponent FacePosition StartTrail
 """.split()
-self_member_pattern = re.compile(
-    r"(?<![\w>.])(?<!:)(" +
-    "|".join(sorted(map(re.escape, self_members), key=len, reverse=True)) +
-    r")\b"
+this_member_pattern = re.compile(
+    r"(?<![\w>.])(?<!:)((" +
+    "|".join(sorted(map(re.escape, this_members), key=len, reverse=True)) +
+    r"))\b"
 )
-def alias_self_members(text):
-    return self_member_pattern.sub(lambda match: "self->" + match.group(1), text)
+def qualify_this_members(text):
+    return this_member_pattern.sub(lambda match: "this->" + match.group(1), text)
 
-main_source = alias_self_members("\n".join(lines) + "\n")
+main_source = qualify_this_members("\n".join(lines) + "\n")
 signature = "void Character19::Slot06()\n{"
 assert main_source.count(signature) == 1
-main_source = main_source.replace(
-    signature, signature + "\n    Character19 *self = this;", 1
-)
-(root / "workbench/character19-slot06/Character19Slot06.cpp").write_text(main_source)
-
-# The case fragments are included inside Slot06's lexical scope, so apply the
-# same idempotent member qualification to each natural-C++ fragment.
-for fragment in (root / "workbench/character19-slot06").glob("Character19Slot06Case*.inc"):
-    fragment.write_text(alias_self_members(fragment.read_text()))
+# Keep the hand-reconstructed, compiler-verified sources authoritative.
+# Regenerate only a preview so future experiments cannot overwrite the
+# verified dispatcher or any case fragment.
+output = root / ".analysis/kanna-slot06/Character19Slot06.rendered.cpp"
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(main_source)
 print({
     "implemented_selector_cases": sorted(implemented),
     "implemented_state_ids": len(mapped),
     "unimplemented_state_ids": len(unimplemented),
     "fallback_state_ids": len(states_by_case[0x75]),
-    "output": "workbench/character19-slot06/Character19Slot06.cpp",
+    "output": str(output.relative_to(root)),
 })
