@@ -2489,10 +2489,24 @@ button/tap patterns are restored. Complete 1,383-instruction boundary, all
 headers changed or all-unit replay. Certificate:
 docs/evidence/character-17-slot02-exact.json. The completed draft was removed.
 
-Next substantial owner: Mio Character11::Slot07 at 0x00594EA0
-(29,845 inventory bytes), original vtable operand 0x00788898. Use local
-scripts/ghidra.py, a complete candidate and full native code/table boundary
-review. Kanna Slot06's 40-byte mismatch remains separate. Selected builds only.
+### Mio Slot07 complete exact recovery
+
+Character11::Slot07 at 0x00594EA0 is strict Exact in
+src/Character11Effects.cpp: 30,197/30,197 bytes, including 29,845 code bytes,
+the complete 252-byte address table and 100-byte selector table, with 345
+original-bound relocations and zero differences after canonical selected
+native replay. Reviewed all 6,868 instructions, 438 direct branches,
+62 explicit cases, all table destinations, original vtable and 0x1EC frame.
+Recovered all 49 floating-to-integer inputs from native x87 loads; ten
+virtual ResetPose calls target the opponent. Keep physical case order,
+weighted RNG evaluation order and sixteen explicit early switch breaks.
+No shared-header edits or all-unit replay. Certificate:
+docs/evidence/character-11-slot07-exact.json. The completed draft was removed.
+
+Next substantial owner: Mio Character11::Slot06 at 0x005736D0
+(84,033 inventory code bytes). Use local scripts/ghidra.py, a complete
+candidate and full native code/table boundary review. Kanna Slot06's
+40-byte mismatch remains separate. Selected builds only.
 
 ### README graphics aligned with TH10
 

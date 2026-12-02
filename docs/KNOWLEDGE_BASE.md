@@ -9365,3 +9365,40 @@ motion requires meter == 3000 and uses the 0x78 history-window offset.
 The release scan reuses the unsigned stage byte and compares it to 1.
 Keep native facing polarity, > 0 command-arithmetic terms, != 0 button
 tests and the state-0x60 gate. No shared headers changed or all-unit replay.
+
+### Mio exact local-effect owner
+
+Character11::Slot07 at 0x00594EA0 is selected by original vtable operand
+0x00788898. Its complete contribution is 30,197 bytes: 29,845 instruction
+bytes through RET at 0x0059C334, a 252-byte/63-entry address table at
+0x0059C335 and a 100-byte selector table at 0x0059C431. All 63 destinations
+are distinct instruction starts; 62 explicit cases cover 400..456 and
+495..499, with 38 selectors taking the shared default. Eleven following
+CC bytes are excluded before the next owner at 0x0059C4A0. Reviewed all
+6,868 instructions, 438 direct local branches, the indirect dispatch and
+the 0x1EC frame with EBP-0x5C receiver and saved EBX/ESI. Natural source:
+src/Character11Effects.cpp. Canonical selected replay after final source
+formatting is strict Exact for all 30,197 bytes and 345 original-bound
+relocations. Certificate: docs/evidence/character-11-slot07-exact.json.
+
+The 89 direct calls comprise 49 real floating-to-integer conversions,
+22 rand calls, 14 RandomRange calls, two Context::EmitEffect calls and
+the EffectSpawn constructor/reset pair. All 191 floating operands match
+initialized COFF and canonical PE bytes. The remaining 65 relocations
+bind both dispatch operands and every address-table entry. Of 128 virtual
+calls, 29 emit local effects, 89 remove them and ten reset the opponent's
+pose; the latter must use (*opponentSlot), not this.
+
+Ghidra lost the inputs to all 49 __ftol2 calls. Original preceding x87
+loads recover 17 effect-X, nine effect-Y, eleven player-X, eleven player-Y
+and one opponent-X conversions; ordinary C++ casts reproduce the helper
+ABI. Keep the physical case order: 0x190..0x1B9, 0x1BB, 0x1C6, 0x1BA,
+0x1BC..0x1C5, 0x1C7, 0x1C8, 0x1EF..0x1F3. Preserve positive expiry/landing
+branches, signed counters and all sixteen original early switch breaks.
+An instruction-shape match hid eight wrong floating operands in weighted
+random velocities: retain each rand term's actual evaluation/weight order
+in cases 0x1F1/0x1F2. A short jump also hid a wrong intermediate exit;
+reviewing every actual branch destination restored all sixteen exits.
+Only complete code/table/relocation comparison established acceptance.
+No shared headers changed or all-unit replay was run. The large state
+owners and whole-game reconstruction remain open.
