@@ -32,7 +32,7 @@
           "target": 7900632,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62280",
+          "symbol": "$SG62528",
           "evidence": "resources/EFZ.exe @ 0x006CFBE2: verified exact EXnanase NUL resource literal at 0x00788DD8",
           "addend": 0
         },
@@ -52,18 +52,18 @@
       "symbol": "??0Character12@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
       "target_address": "0x006CFBB0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "b3ce66695f66d5394af74a7efa516ba78796234a6f9ce5da038ac2160f084034",
-      "object_sha256": "229c1de423e8ff434d2172f9b2f3acb3589f3d67a2ddf6116e579957abfb356f",
+      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
+      "object_sha256": "73e062a6fec397ae5ea7124bddcfe9c24fce1085476cf54adcd683d01a1b7696",
       "source_sha256": "191fe1c1477a112f9597faa78b3972dd6d9096d5581613c9c8e37fac84ff7c91",
       "dependencies": {
-        "src/Engine.h": "bb3b070658a2465fe59b7fbd8b5af5b58fc8072ba87f34bcd719b545ad598f4d",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "a9fb49c6f52ba35c33f74815c70e0c46584543def1422771febf3b15f513b445"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "5711b3ab843e725785babefe6ccf88cf308a95d48f990efcb462700d4aa81720",
+      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "7b620a16fb3c85714a34e994ed56e9c348a4066594e206fc4ab5d4159c65ac48",
+      "unit_sha256": "c04b3a7bc36d9635757c822869d04d218cacf2b9e9c7925e0d6f74c4f549f740",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

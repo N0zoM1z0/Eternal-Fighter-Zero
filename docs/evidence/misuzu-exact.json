@@ -32,7 +32,7 @@
           "target": 7898696,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62199",
+          "symbol": "$SG62533",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-construction-input-and-indicator-owners; original resource literal at788648 and complete native COFF misuzu NUL-terminated bytes independently verified",
           "addend": 0
         },
@@ -52,18 +52,18 @@
       "symbol": "??0Character23@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
       "target_address": "0x00519E00",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "ffc4c2ebca5abf9571c05d3bbce6bc38df6b93e6ee76ff77911678c856a0cf6d",
-      "object_sha256": "4531f348febf8e1a971078eb5739abb51f5d4ef97df056dfb93d79bd8392db7c",
-      "source_sha256": "987f66bedbe1baed8d30b77209eeb917ae5685bc035a6637ffcf2a9281533a23",
+      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
+      "object_sha256": "5718b8936b182619898a6835cd0dfa4ed488dfa788b1bb00327d394875aca66d",
+      "source_sha256": "a393560bb5ceaacb1b93aadd04a15a3358ee363029058aa42acc072e176ae305",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "c0e888aecfbff93603f5df26a161923004c73855b185967ce2b7d05f7c2ba871"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "9fa2ba088199ac1d336bc05b8d575c53006c008e55dac6dc99110303e1c4d315",
+      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "fe0e44ed8528ede5264430458582b58bc942236875ac425f1780a87859313e33",
+      "unit_sha256": "ccf48b8ef64fb62df95ee215845864df793c58afc8b4b93bc15c4b5a63bd78ea",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },

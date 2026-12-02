@@ -8922,3 +8922,16 @@ known external bindings and literal contents before comparing the
 relocated contribution. The residual 40 differing bytes are all in
 0x68's post-landing register rotation. Do not infer Exact acceptance
 from this diagnostic or its use of matching literal contents.
+
+### Nanase exact alternate-bank destructor
+
+The 163-byte owner at 0048AB00 ends in RET at 0048ABA2; thirteen CC
+alignment bytes separate it from 0048ABB0. Its initial vptr write
+uses the same 00788334 table as the Character00 constructor.
+It restores the Secondary pattern and sequence pointers from child
+offsets +3464/+3468, deletes the additional banks at +345C/+3460
+via the existing reviewed array deleting destructors, then calls the
+Secondary destructor twice. As in the exact Character14 destructor,
+the first is an explicit base-destructor call in the source and the
+second is compiler-emitted. Character00 now exposes the four actual
+typed bank pointers and retains its 0x3470-byte allocation extent.

@@ -33,7 +33,7 @@
           "target": 7898096,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62344",
+          "symbol": "$SG62528",
           "evidence": "Original EFZ.exe @ 0x004ADDC2: exact nine-byte nagamori NUL literal at 0x7883F0",
           "addend": 0
         },
@@ -53,18 +53,18 @@
       "symbol": "??0Character06@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
       "target_address": "0x004ADD90",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "2a7b7f55af1618492e202d7f8b6b9b8eec94f47c3a9211aca6fea619e4d3260f",
-      "object_sha256": "7fd17126f96f5ab61b7dc5d6db005e579a64c6c708e1dc5124e6bb9ddc2996b3",
+      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
+      "object_sha256": "a73726a4ef5606864ca888817bab7777353db79374d428586b34c7510d8ae5ab",
       "source_sha256": "ae7131de90fa89e549b145f0ac53ed635955f99b39f20c4852142e13f1dc0a1f",
       "dependencies": {
-        "src/Engine.h": "bb3b070658a2465fe59b7fbd8b5af5b58fc8072ba87f34bcd719b545ad598f4d",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-        "src/CharacterViews.h": "4c21beec7d8b8260b8b643b155783711bab17e28c062f781d01854f0823c10e5"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "198c1326ce35ee1244340e65bf17d57b7431ae6f4f7806e8d64c4f777b7b1b26",
+      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "c03f9c585ec8bc0a3b37b574a94b1253755669547c758d9c7fce362d9b20b9c0",
+      "unit_sha256": "df79585dc8cb521d2941bee930a49d54376f1ec72d6362fed55fd344f1e19e1f",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "authority": "Complete canonical EFZ PE 163-byte Character00 destructor reconstructed with normal VC7.1 C++",
+  "owner": "Character00::~Character00 (Nanase alternate-bank lifetime)",
+  "native_extent": {
+    "address": "0x0048AB00",
+    "exclusive_end": "0x0048ABA3",
+    "bytes": 163
+  },
+  "boundary_review": {
+    "terminal_instruction": "RET at 0x0048ABA2",
+    "excluded_alignment": "13 CC bytes before LoadResources at 0x0048ABB0",
+    "vtable": "0x00788334, independently identified by constructor and original virtual entries"
+  },
+  "method": "Natural typed animation-bank restoration, array deletes, explicit and implicit base destructor calls. Selected cold replay with all five original-bound relocations and zero differing bytes.",
+  "natural_cpp_without_asm_padding_or_byte_patches": true,
+  "affected_consumer_review": {
+    "units": 55,
+    "complete_exact": 55,
+    "local_label_renames": 1456,
+    "string_symbol_renames": 25,
+    "scope": "Direct Character00 units and CharacterViews.h consumers with affected compiler-generated switch labels or initialized string symbols. Original offsets, types, targets and actual string bytes were independently preserved."
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 163,
+      "matched_bytes": 163,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 14,
+          "target": 7897908,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "??_7Character00@@6B@",
+          "evidence": "EFZ.exe 0048AB0C native destructor entry restores Character00 vtable; constructor vptr and 13 virtual entries independently identify Nanase.",
+          "addend": 0
+        },
+        {
+          "offset": 81,
+          "target": 4227584,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??_EPatternSequence@@QAEPAXI@Z",
+          "evidence": "EFZ.exe 0048AB50 calls the reviewed PatternSequence vector deleting destructor with flag 3 and Character00 basePatterns at +345C.",
+          "addend": 0
+        },
+        {
+          "offset": 127,
+          "target": 4270192,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??_ESecondarySequence@@QAEPAXI@Z",
+          "evidence": "EFZ.exe 0048AB7E calls the reviewed SecondarySequence vector deleting destructor with flag 3 and Character00 baseSequences at +3460.",
+          "addend": 0
+        },
+        {
+          "offset": 147,
+          "target": 4254896,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??1Secondary@@QAE@XZ",
+          "evidence": "EFZ.exe 0048AB92 calls Secondary destructor explicitly after restoring the original base-owned banks and deleting the additional banks.",
+          "addend": 0
+        },
+        {
+          "offset": 155,
+          "target": 4254896,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??1Secondary@@QAE@XZ",
+          "evidence": "EFZ.exe 0048AB9A second Secondary destructor call matches compiler-emitted implicit base destruction.",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "9821053621b2caa91ec8cd6fd9a069471e08bfc7cf5a5af67ba9ea828791a39f",
+      "target_extent_sha256": "9821053621b2caa91ec8cd6fd9a069471e08bfc7cf5a5af67ba9ea828791a39f",
+      "unit": "character-00-destructor",
+      "symbol": "??1Character00@@QAE@XZ",
+      "target_address": "0x0048AB00",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
+      "object_sha256": "40ba532255ce8b96758202fa37cfc2c9ea908b66744e308a57d67a11a76718fd",
+      "source_sha256": "5873f00b21b81f1a4edf96c6e76444b2ab5c62d776f1f25df225ad3869f7f1b5",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "811a9b842c53001be4795d54f6477f07dc00e315d1a1ebc47a9897c7b1fcd379",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

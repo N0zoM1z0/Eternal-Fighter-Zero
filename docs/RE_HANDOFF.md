@@ -2113,3 +2113,23 @@ identity. Registered Character19::Slot07 with public certificate
 docs/evidence/character-19-slot07-exact.json and checked its proof against
 current inputs. This closes the historical registration gap; no new
 source-body recovery is attributed to this bookkeeping repair.
+
+### Nanase alternate-bank destructor
+
+Recovered Character00::~Character00 at 0048AB00 as natural C++:
+restore the original Secondary-owned pattern/sequence banks, delete
+the additional banks, then perform the native explicit and implicit
+base-destructor calls. The 163-byte owner and all five relocations pass
+the canonical selected replay. The shared class view now exposes the
+four bank pointers without changing its 0x3470-byte allocation extent.
+The native double base teardown is reproduced, not claimed runtime-safe.
+
+The declaration change renumbers compiler-generated symbols. Selected
+55 affected existing units (direct Character00 consumers and shared
+header users with local switch/string symbols) were cold-replayed after
+reviewing all 1,456 local-label and 25 string-symbol replacements. Every
+offset, type and original target remains unchanged; string contents
+were checked against both initialized COFF data and the canonical PE.
+All 55 and the new destructor pass strict full-extent replay and
+selected public-proof validation. Other historical header-dependent
+certificates were not refreshed without a replay. No full cohort run.

@@ -544,3 +544,4 @@ address,name,source,symbol,status,evidence
 0x006763C0,Character19::Slot04,src/Character19Action.cpp,?Slot04@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot04-exact.json
 0x00678C30,Character19::Slot05,src/Character19Cpu.cpp,?Slot05@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot05-exact.json
 0x0067CF50,Character19::Slot07,src/Character19Effects.cpp,?Slot07@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot07-exact.json
+0x0048AB00,Character00::~Character00,src/Character00Destructor.cpp,??1Character00@@QAE@XZ,complete,docs/evidence/character-00-destructor-exact.json

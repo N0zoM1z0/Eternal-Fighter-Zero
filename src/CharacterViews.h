@@ -3,9 +3,15 @@
 #define EFZ_CHARACTER_VIEWS_H
 #include "Engine.h"
 class Character00 : public Secondary {
-    unsigned char unknown_body[0x3470 - sizeof(Secondary)];
+    unsigned char unknown_body[0x345c - sizeof(Secondary)];
+    PatternSequence *basePatterns;
+    SecondarySequence *baseSequences;
+    PatternSequence *alternatePatterns;
+    SecondarySequence *alternateSequences;
+    unsigned char unknown_346c[4];
 public:
     Character00(Secondary **, Context *, Video *, Input *, Audio *, char);
+    ~Character00();
     virtual void ResetPose();
     virtual void Slot01();
     virtual void Slot02();
@@ -20,6 +26,7 @@ public:
     virtual void LoadResources();
     virtual void InitializeState();
 };
+typedef char Character00ExtentMustMatchNativeAllocation[(sizeof(Character00) == 0x3470) ? 1 : -1];
 class Character01 : public Secondary {
     unsigned char unknown_body[0x3450 - sizeof(Secondary)];
 public:

@@ -1,65 +1,71 @@
 {
-  "result": "exact",
-  "size": 413,
-  "matched_bytes": 413,
-  "difference_count": 0,
-  "first_differences": [],
-  "relocations": [
+  "schema_version": 1,
+  "authority": "Complete canonical EFZ contribution verified by selected native replay",
+  "reports": [
     {
-      "offset": 37,
-      "target": 4254432,
-      "type": "REL32",
-      "type_id": 20,
-      "symbol": "??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
-      "evidence": "resources/EFZ.exe @ 0x007039F4: direct call to reviewed Secondary constructor; all six constructor arguments match",
-      "addend": 0
-    },
-    {
-      "offset": 46,
-      "target": 7900848,
-      "type": "DIR32",
-      "type_id": 6,
-      "symbol": "??_7Character02@@6B@",
-      "evidence": "resources/EFZ.exe @ 0x007039FE: original Character02 child vptr store; vtable address is the constructor's independently reviewed original value",
-      "addend": 0
-    },
-    {
-      "offset": 51,
-      "target": 7900840,
-      "type": "DIR32",
-      "type_id": 6,
-      "symbol": "$SG62355",
-      "evidence": "resources/EFZ.exe @ 0x00703A04: original resource-name argument; exact akane NUL bytes verified at 0x788EA8",
-      "addend": 0
-    },
-    {
-      "offset": 66,
-      "target": 7831680,
-      "type": "REL32",
-      "type_id": 20,
-      "symbol": "_strcpy",
-      "evidence": "resources/EFZ.exe @ 0x00703A11: direct call to CRT strcpy; destination is Secondary.resourceName at +0x94",
-      "addend": 0
+      "result": "exact",
+      "size": 413,
+      "matched_bytes": 413,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 37,
+          "target": 4254432,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+          "evidence": "resources/EFZ.exe @ 0x007039F4: direct call to reviewed Secondary constructor; all six constructor arguments match",
+          "addend": 0
+        },
+        {
+          "offset": 46,
+          "target": 7900848,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "??_7Character02@@6B@",
+          "evidence": "resources/EFZ.exe @ 0x007039FE: original Character02 child vptr store; vtable address is the constructor's independently reviewed original value",
+          "addend": 0
+        },
+        {
+          "offset": 51,
+          "target": 7900840,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$SG62528",
+          "evidence": "resources/EFZ.exe @ 0x00703A04: original resource-name argument; exact akane NUL bytes verified at 0x788EA8",
+          "addend": 0
+        },
+        {
+          "offset": 66,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "resources/EFZ.exe @ 0x00703A11: direct call to CRT strcpy; destination is Secondary.resourceName at +0x94",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "d278ad5339a4d7337daf22b6b61e5dff5539768915eb2b23d8a108ec5dfbef87",
+      "target_extent_sha256": "d278ad5339a4d7337daf22b6b61e5dff5539768915eb2b23d8a108ec5dfbef87",
+      "unit": "character-02-constructor",
+      "symbol": "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
+      "target_address": "0x007039D0",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "590578cff8b00a471836835efd35ab16e49a262d4a9dc4b8a6efcfc0ccc9e47c",
+      "object_sha256": "f4d10971e59c31052a58230f5e841eeb2cdddbc29c01aebbb7128f49c7457ce0",
+      "source_sha256": "d1f0665b1eb9779bf649d97cf480702386c38109f76fa0e213db95b695302df5",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "c7075a60d9cfa06133e4c24f3f5afdeb97647255f6f6a8b3405211c5b9519657",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "4c97722a2af02ea9c3c4928fcf23146a2054079676359760ad6d6efd0a301ebf",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
     }
-  ],
-  "relocated_sha256": "d278ad5339a4d7337daf22b6b61e5dff5539768915eb2b23d8a108ec5dfbef87",
-  "target_extent_sha256": "d278ad5339a4d7337daf22b6b61e5dff5539768915eb2b23d8a108ec5dfbef87",
-  "unit": "character-02-constructor",
-  "symbol": "??0Character02@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z",
-  "target_address": "0x007039D0",
-  "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-  "boundary_ledger_sha256": "0c41d688cd4dcc15481c0a8a6b7ae3f3f6ae377395a3d28ccf79e371349f2f1b",
-  "object_sha256": "4bc05398c5cda851f2f665c7878d4e68a304a24123c85bf700bc3d54c7aea264",
-  "source_sha256": "d1f0665b1eb9779bf649d97cf480702386c38109f76fa0e213db95b695302df5",
-  "dependencies": {
-    "src/Engine.h": "01be0a13d97ed4407b6637ac22dae59dccc7ff5b39e3e9136ee95e4f90fb01aa",
-    "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
-    "src/CharacterViews.h": "32850848399757ae28d612efdb4deef153f07a8d4bbe4ff2a29ab97c449f144e"
-  },
-  "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-  "units_manifest_sha256": "357e2e5e904911eccfa2c469882d4b411f631f2e7f905ac7c422e54e474e8b0a",
-  "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-  "unit_sha256": "cd1ff7e33d523512a2fd938b2905d8f79f4af3deec37aec9df6a1a74aaab1dbc",
-  "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
-  "acceptance_authority": "complete-function-codegen"
+  ]
 }
