@@ -236,14 +236,16 @@ For origin/boundary work, use the remaining canonical CRT definitions and
 private `.analysis/crt-origin-review` index/binding context. Independently bind
 complete callees/data before accepting an owner. In particular:
 
-- fabs still needs independent except1 and handle_qnan1 bindings. The newly
-  reviewed __set_statfp at 0077AACC closes one __handle_exc dependency:
-  complete 86-byte MT/ST definitions and the full 24-byte private initializer
-  both compare exactly. All runtime references to its static _over/_under
-  slots are direct FLD TBYTE reads. The writable data flags are explicit;
-  exported mutable globals and general linked-data source matching stay open.
-  Repro context is `.analysis/crt-origin-review/fp-status` and the two root
-  `.analysis/review_fp_status_*.py` scripts.
+- fabs still needs independent except1 and handle_qnan1 bindings. The complete
+  __handle_exc owner at 0077A382 now has reviewed library origin/boundary:
+  548 bytes, 19 independently bound relocations, zero differences in MT/ST.
+  A unique complete 40-byte util.obj initializer independently fixes all five
+  exported numeric slots at 0078F1D0..0078F1F8; its writable flags are explicit.
+  This closes the numeric dependencies without claiming runtime immutability
+  or general linked-data source acceptance. The reviewed __set_statfp helper
+  and its full 24-byte private initializer also remain exact. Repro context is
+  `.analysis/crt-origin-review/fp-status`, `.analysis/review_handle_exc.py` and
+  `.analysis/review_fp_status_*.py`. No authored source/Exact credit was added.
 - XAMtoTagTab's sixteen bytes match, but trandisp1/2 still need their input
   descriptors and computed destination sets reviewed.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring

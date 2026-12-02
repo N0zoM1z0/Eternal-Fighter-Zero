@@ -11310,8 +11310,9 @@ its complete initializer and private input-reference set, not whole-program
 immutability or general linked-data source acceptance. The helper uses the
 requested flag byte to raise x87 status through integer conversion, extended
 overflow/underflow operands, division and precision conversion. Mutable exported
-CRT globals, __handle_exc's separately defined numeric globals, the remaining
-fabs/except1 chain, EH and whole-product linkage remain open.
+CRT globals, the remaining fabs/except1 chain, EH and whole-product linkage
+remain open. The subsequent complete numeric-initializer review below closes
+__handle_exc's separately defined operand identities.
 
 The locked archives are the retained inputs. Reproducible private extraction
 and full code/data reports are under `.analysis/crt-origin-review/fp-status`,
@@ -11345,3 +11346,52 @@ them; the sole un-emitted request is late at offsets DCEB..DD17. This replaces
 the earlier incomplete whole-function trace context. The source and 40-byte
 frontier are unchanged. Full trace paths and the next discriminator are in
 the current workbench README.
+
+### CRT exception handler and complete numeric initializer
+
+__handle_exc at 0077A382 has a reviewed complete library origin and boundary:
+548 bytes through RET at 0077A5A5, exclusive end 0077A5A6. Both pinned VC7.1
+libcmt.lib and libc.lib fpexcept.obj definitions compare with zero differences
+after all nineteen independently bound relocations. All 189 instructions and
+forty internal direct branches are decoded; every branch lands at an original
+instruction start. There are no local tables, indirect calls or SEH references.
+The preceding reviewed owner ends exactly at this entry, and the next routine
+starts directly at 0077A5A6. No authored source or Exact ledger row was added.
+
+The data bindings come from a separate complete util.obj definition, rather
+than assigning names from __handle_exc's candidate operands. Its entire
+relocation-free 40-byte initializer occurs once in the canonical PE file, in
+initialized .data at 0078F1D0. Both MT/ST inputs export the same five eight-byte
+slots with explicit section-relative definitions:
+
+| Symbol | Input offset | Original address | Initial bytes |
+| --- | ---: | --- | --- |
+| __d_inf | 0 | 0078F1D0 | 000000000000f07f |
+| __d_ind | 8 | 0078F1D8 | 000000000000f8ff |
+| __d_max | 16 | 0078F1E0 | ffffffffffffef7f |
+| __d_min | 24 | 0078F1E8 | 0000000000001000 |
+| __d_mzero | 32 | 0078F1F0 | 0000000000000080 |
+
+All six complete util.obj functions also match their original code contributions,
+including all five relocations, independently corroborating the input module.
+The 42-byte __add_exp at 0077A92B lies in an old inventory gap between reviewed
+__get_exp and __set_bexp; this observation does not silently import inventory.
+No executable util.obj relocation references these five data symbols. Its ten
+SECTION/SECREL references are discardable CodeView metadata. The data flags
+are C0400040, explicitly writable: full initialization and symbol identity are
+established, not runtime immutability or whole-product linked-data source closure.
+
+The handler has five direct calls to independently reviewed __set_statfp at
+0077AACC and one to __decomp at 0077A9D5. Seven complete readonly zero operands
+bind 007872F8; six remaining absolute operands bind __d_max/__d_inf through
+the separate initializer proof. The rounding-mode overflow paths preserve
+signed maximum/infinity selection. The underflow path preserves decomposition,
+exponent adjustment, mantissa shifting, sign restoration and inexact-status
+reporting before the common return. The full owner ends after that return,
+not at an earlier control-flow join.
+
+Reproducer: `.analysis/review_handle_exc.py`; complete input/code/data reports
+and disassembly are under `.analysis/crt-origin-review/fp-status`. Locked archive
+members remain the reproducible authority. MT/ST equality does not determine
+the original threading flavor. Only origin/boundary ledgers and generated
+progress changed; there was no authored-source edit or native cohort replay.
