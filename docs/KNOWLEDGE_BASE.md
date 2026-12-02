@@ -9277,3 +9277,28 @@ a seventh has only the distance test. The command-10/11 choice is
 The original state-E8 special-command RNG, 60-frame movement base, and
 contradictory distance predicates are preserved. No shared header changed
 or all-unit replay was needed.
+
+### Mio exact action-selection owner
+
+Character11::Slot04 at 0x00588680 is selected by original vtable operand
+0x0078888C. The complete 20,571-byte owner contains 5,238 instructions,
+839 reviewed direct local branches and no switch data. RET at 0x0058D6DA
+is followed by five excluded CC bytes before the gauge renderer 0x0058D6E0.
+Natural source in src/Character11Action.cpp reproduces frame 0x24 and the
+EBP-0x4 receiver. All 175 relocations are independently original-bound:
+74 ClearBufferedButtons calls, nine FaceOpponent calls and 92 initialized
+floating operands. All 82 indirect calls select virtual slot zero. Canonical
+selected replay after source promotion/formatting matches every owner byte.
+Certificate: docs/evidence/character-11-slot04-exact.json.
+
+The +0x3150 mode selects two independent priority/action trees. The first
+resource cancel deliberately tests collision-result > 1; later cancel gates
+use >= 2, preserving different native immediates and branch encodings.
+Air-dash counters use promoted < 1 comparisons and direct byte increments.
+Direction geometry evaluates opponentX - positionX before converting
+1 - recognizedCommand * 2 to double. The reverse-facing integer test uses
+multiplication by -1; unary negation emits a different instruction. Six
+negative Ghidra return tails were restored as positive airborne frame/state
+stores with a common return. The final D-button transition precedes the
+alternate-mode airborne action. No shared headers changed; only this complete
+owner was replayed. Large Slot06/Slot07 state owners remain open.

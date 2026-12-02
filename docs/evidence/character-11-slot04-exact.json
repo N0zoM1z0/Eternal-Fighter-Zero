@@ -1,0 +1,1631 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "selected serial pinned VC7.1 native replay; no shared-header edits or whole-cohort replay",
+  "boundary_review": {
+    "address": "0x00588680",
+    "exclusive_end": "0x0058D6DB",
+    "size": 20571,
+    "instructions": 5238,
+    "frame": "0x24",
+    "receiver": "EBP-0x4",
+    "vtable": "0x0078887C",
+    "vtable_slot": 4,
+    "vtable_operand": "0x0078888C",
+    "terminal_return": "0x0058D6DA",
+    "following_alignment_bytes": 5,
+    "next_owner": "0x0058D6E0",
+    "internal_direct_branches": 839,
+    "direct_calls": 83,
+    "virtual_slot_zero_calls": 82,
+    "floating_operands": 92,
+    "local_tables": 0,
+    "sha256": "fc4d7a6533c0acc44fa46497e0e5e5e82b5b8eb27f9182dcf87e3fcf3ce7019f"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 20571,
+      "matched_bytes": 20571,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 135,
+          "target": 7896112,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 00588707 original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 309,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 005887B5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 330,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 005887CA original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 501,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588875 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 625,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 005888F1 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 739,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588963 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 863,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 005889DF original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 992,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588A60 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1116,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00588ADC original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 1259,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588B6B original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1383,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00588BE7 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 1497,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588C59 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1621,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00588CD5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 1750,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588D56 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 1874,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00588DD2 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 2017,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588E61 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2141,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00588EDD original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 2189,
+          "target": 7896112,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 00588F0D original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2273,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00588F61 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2398,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00588FDE original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 2505,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589049 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2629,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 005890C5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 2721,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589121 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 2845,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058919D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 2893,
+          "target": 7896112,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 005891CD original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3030,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589256 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3101,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058929D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 3261,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058933D original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3332,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00589384 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 3478,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589416 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3549,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058945D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 3597,
+          "target": 7896112,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 0058948D original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3681,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 005894E1 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3806,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058955E original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 3913,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 005895C9 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4037,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00589645 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 4129,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 005896A1 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4253,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058971D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 4328,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589768 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4408,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 005897B8 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4438,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 005897D6 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4563,
+          "target": 7896648,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c044000000000000",
+          "evidence": "EFZ.exe 00589853 original x87 operand 00787E48; initialized COFF and PE bytes 00000000000044c0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4719,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 005898EF original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 4835,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589963 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 4865,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589981 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5121,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 00589A81 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 5194,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589ACA original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5310,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589B3E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5340,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589B5C original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5531,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 00589C1B original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 5616,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589C70 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5646,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589C8E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 5828,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 00589D44 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 5940,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589DB4 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 6083,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00589E43 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 6091,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 00589E4B original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 6292,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00589F14 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 6342,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00589F46 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 6511,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 00589FEF original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 6736,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A0D0 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 6961,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A1B1 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 7080,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A228 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 7130,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058A25A original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 7299,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A303 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 7525,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A3E5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 7705,
+          "target": 7896640,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c051800000000000",
+          "evidence": "EFZ.exe 0058A499 original x87 operand 00787E40; initialized COFF and PE bytes 00000000008051c0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 7735,
+          "target": 7896632,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4051800000000000",
+          "evidence": "EFZ.exe 0058A4B7 original x87 operand 00787E38; initialized COFF and PE bytes 0000000000805140 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 7813,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A505 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 7989,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A5B5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 8108,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A62C original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 8158,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058A65E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8235,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "EFZ.exe 0058A6AB original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8269,
+          "target": 7894480,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4059000000000000",
+          "evidence": "EFZ.exe 0058A6CD original x87 operand 007875D0; initialized COFF and PE bytes 0000000000005940 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8297,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058A6E9 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 8511,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A7BF original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 8702,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A87E original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 8870,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058A926 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 9096,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058AA08 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 9190,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058AA66 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9229,
+          "target": 7896624,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c03e000000000000",
+          "evidence": "EFZ.exe 0058AA8D original x87 operand 00787E30; initialized COFF and PE bytes 0000000000003ec0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9263,
+          "target": 7896456,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@403e000000000000",
+          "evidence": "EFZ.exe 0058AAAF original x87 operand 00787D88; initialized COFF and PE bytes 0000000000003e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 9477,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058AB85 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 9674,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058AC4A original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 9851,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058ACFB original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 10012,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058AD9C original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10095,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058ADEF original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 10209,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058AE61 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10333,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058AEDD original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 10462,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058AF5E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10586,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058AFDA original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 10729,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B069 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 10853,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B0E5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 11070,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B1BE original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 11091,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B1D3 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11330,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B2C2 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 11351,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B2D7 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11605,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B3D5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 11626,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B3EA original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11725,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B44D original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 11850,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B4CA original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 11942,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B526 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12067,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B5A3 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 12159,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B5FF original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12284,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B67C original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 12332,
+          "target": 7896112,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 0058B6AC original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12416,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B700 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12541,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B77D original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 12648,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B7E8 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12772,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B864 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 12864,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058B8C0 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 12988,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058B93C original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 13036,
+          "target": 7896112,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 0058B96C original x87 operand 00787C30; initialized COFF and PE bytes 0000000000407f40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13223,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058BA27 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 13244,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BA3C original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13474,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058BB22 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 13495,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BB37 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13697,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058BC01 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 13718,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BC16 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13800,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BC68 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13880,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BCB8 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 13910,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BCD6 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14035,
+          "target": 7896648,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c044000000000000",
+          "evidence": "EFZ.exe 0058BD53 original x87 operand 00787E48; initialized COFF and PE bytes 00000000000044c0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14191,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 0058BDEF original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 14298,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BE5A original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14328,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BE78 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14583,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 0058BF77 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 14649,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058BFB9 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14765,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058C02D original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14795,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058C04B original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 14985,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 0058C109 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 15071,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058C15F original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15101,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058C17D original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15284,
+          "target": 4253232,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
+          "evidence": "EFZ.exe 0058C234 original direct call to 0040E630; established canonical symbol ?FaceOpponent@Secondary@@QAEHXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 15396,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058C2A4 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15539,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C333 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 15740,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C3FC original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 15790,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058C42E original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 15959,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C4D7 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 16140,
+          "target": 7897784,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c04e000000000000",
+          "evidence": "EFZ.exe 0058C58C original x87 operand 007882B8; initialized COFF and PE bytes 0000000000004ec0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16170,
+          "target": 7896296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404e000000000000",
+          "evidence": "EFZ.exe 0058C5AA original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16249,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C5F9 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 16475,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C6DB original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 16655,
+          "target": 7897784,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c04e000000000000",
+          "evidence": "EFZ.exe 0058C78F original x87 operand 007882B8; initialized COFF and PE bytes 0000000000004ec0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16685,
+          "target": 7896296,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@404e000000000000",
+          "evidence": "EFZ.exe 0058C7AD original x87 operand 00787CE8; initialized COFF and PE bytes 0000000000004e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 16763,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C7FB original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 16939,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C8AB original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 17058,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058C922 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 17108,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058C954 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 17301,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058CA15 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 17474,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058CAC2 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 17700,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058CBA4 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 17951,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058CC9F original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 18083,
+          "target": 7896640,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c051800000000000",
+          "evidence": "EFZ.exe 0058CD23 original x87 operand 00787E40; initialized COFF and PE bytes 00000000008051c0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18113,
+          "target": 7896632,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4051800000000000",
+          "evidence": "EFZ.exe 0058CD41 original x87 operand 00787E38; initialized COFF and PE bytes 0000000000805140 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18191,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058CD8F original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 18367,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058CE3F original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 18486,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058CEB6 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 18536,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058CEE8 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18613,
+          "target": 7894472,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c059000000000000",
+          "evidence": "EFZ.exe 0058CF35 original x87 operand 007875C8; initialized COFF and PE bytes 00000000000059c0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18647,
+          "target": 7894480,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@4059000000000000",
+          "evidence": "EFZ.exe 0058CF57 original x87 operand 007875D0; initialized COFF and PE bytes 0000000000005940 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18675,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058CF73 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 18889,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D049 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 19081,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D109 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 19249,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D1B1 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 19475,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D293 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 19569,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058D2F1 original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19608,
+          "target": 7896624,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c03e000000000000",
+          "evidence": "EFZ.exe 0058D318 original x87 operand 00787E30; initialized COFF and PE bytes 0000000000003ec0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19642,
+          "target": 7896456,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@403e000000000000",
+          "evidence": "EFZ.exe 0058D33A original x87 operand 00787D88; initialized COFF and PE bytes 0000000000003e40 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 19856,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D410 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 20033,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D4C1 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 20236,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058D58C original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20319,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D5DF original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        },
+        {
+          "offset": 20361,
+          "target": 7896624,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@c03e000000000000",
+          "evidence": "EFZ.exe 0058D609 original x87 operand 00787E30; initialized COFF and PE bytes 0000000000003ec0 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20475,
+          "target": 7893752,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0058D67B original x87 operand 007872F8; initialized COFF and PE bytes 0000000000000000 agree.",
+          "addend": 0
+        },
+        {
+          "offset": 20554,
+          "target": 4256112,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
+          "evidence": "EFZ.exe 0058D6CA original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ.",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "fc4d7a6533c0acc44fa46497e0e5e5e82b5b8eb27f9182dcf87e3fcf3ce7019f",
+      "target_extent_sha256": "fc4d7a6533c0acc44fa46497e0e5e5e82b5b8eb27f9182dcf87e3fcf3ce7019f",
+      "unit": "character-11-slot04",
+      "symbol": "?Slot04@Character11@@UAEXXZ",
+      "target_address": "0x00588680",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "1525e710e12c3e9a3f0776775c7183edf85d7827b7195bb0c03f44bfd8019de2",
+      "object_sha256": "c2fed62759fd78b41d3fe42c4b22d742106d7775d6f1990bc3ba028b14561cb6",
+      "source_sha256": "0db87fb38008764302646c1bdeeb1def1d06dd5211d5871789c702d593b33e27",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "fe61963d454ad40f2006ea8643dbc2f60e80b322f73526265ba056be4ff5dfaf",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "ffa5ad193091eb06d7e65494e677bd2e2012148ddfa5675f663283c444480290",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

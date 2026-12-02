@@ -2441,11 +2441,24 @@ All 24 declared CharacterXX::Slot05 CPU owners now appear in the strict Exact
 ledger (there is no Character22 class). The CPU-decision owner set is closed.
 Full-game reconstruction and substantial state/action owners remain open.
 
-Next substantial owner: Mio Character11::Slot04 at 0x00588680
-(20,571 inventory bytes), selected by original vtable operand 0x0078888C.
-Start with local scripts/ghidra.py and a complete natural C++ candidate;
-review the full native boundary and all tables before acceptance. Kanna
-Slot06's 40-byte mismatch remains separate. Continue selected builds only.
+### Mio Slot04 complete exact recovery
+
+Character11::Slot04 at 0x00588680 is strict Exact in
+src/Character11Action.cpp: 20,571/20,571 bytes and 175 original-bound relocations,
+zero differences after canonical selected native replay. Both mode-dependent
+action trees, 82 slot-zero virtual calls, 74 buffered-button clears and nine
+facing updates are restored. Complete 5,238-instruction boundary, 839 internal
+branches, original vtable and 0x24 frame are reviewed. Preserve the distinct
+collision gates (`> 1` and `>= 2`), distance-before-direction conversion order,
+byte counter increments and conditional airborne stores. No shared headers
+changed or all-unit replay. Certificate:
+docs/evidence/character-11-slot04-exact.json. The completed draft was removed.
+
+Next substantial owner: Mio Character11::Slot02 command recognition at
+0x0058DAF0 (4,898 inventory bytes), original vtable operand 0x00788884.
+Start with local scripts/ghidra.py and full original boundary review. The
+larger Slot06/Slot07 state owners and Kanna Slot06's 40-byte mismatch remain
+open. Continue selected builds only.
 
 ### README graphics aligned with TH10
 

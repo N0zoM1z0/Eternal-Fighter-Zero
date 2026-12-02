@@ -582,3 +582,4 @@ address,end,size,status,evidence
 0x0058EE20,0x00594E99,24697,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-cpu-decision-owner
 0x00726F10,0x00729CB5,11685,reviewed,docs/KNOWLEDGE_BASE.md#akiko-exact-cpu-decision-owner
 0x00742EB0,0x007472BD,17421,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-exact-cpu-decision-owner
+0x00588680,0x0058D6DB,20571,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-action-selection-owner
