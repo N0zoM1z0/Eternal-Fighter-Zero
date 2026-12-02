@@ -2583,3 +2583,21 @@ and its register-allocation gap remain unchanged.
 Commit messages now use gpt-6.1-sol: with the user's configured Git author and
 committer. The accidental GPT Web identities were corrected locally without
 changing trees, messages or dates; no remote was changed.
+
+### First pinned-runtime origin and boundary batch
+
+Added independent origin/boundary review for 41 complete runtime functions
+(3,696 bytes), each exactly equal to its named pinned VC7.1 library function
+with zero relocations. The Knowledge Base records the actual member and full
+extent for every function. Four compiler helpers are compiler-generated;
+37 CRT functions are standard-library. None adds authored code or Exact credit.
+All instruction boundaries and actual branches were checked. strcmp ends with
+a local backward jump, not a terminal RET; use its complete definition extent.
+
+The archive scan's relocated-body hypotheses remain unreviewed. Seven gaps
+after reviewed functions contain additional code absent from the inventory,
+not padding: 007792E0, 00779530, 0077A916, 0077CDD5, 0077FB6E, 007807AA and
+00782A70. Investigate their real library definitions and incoming references
+before adding missing functions. The current inventory denominator is not a
+claim that every function has already been found. Existing source, exact unit
+recipes and historical certificates were unchanged; no cohort replay.

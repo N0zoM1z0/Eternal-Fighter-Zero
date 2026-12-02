@@ -9565,3 +9565,84 @@ Only inventory names, reviewed origin/boundary ledgers and generated progress
 changed for this review. No source, exact recipe or historical certificate was
 changed or replayed. Remaining early rendering helpers and the CRT region
 still need independent attribution and complete-boundary review.
+
+### VC71 runtime members without relocations
+
+The following complete canonical EFZ.exe bodies are byte-for-byte identical
+to named function definitions in the pinned VC7.1 RTM libraries under
+.tools/msvc710/Vc7/lib. Function-definition auxiliary records independently
+supply every extent; object_functions/object_function reject ambiguous or
+overlapping definitions. All 41 selected functions have zero COFF relocations,
+so these comparisons omit no byte, address, operand or table. This is stronger
+origin evidence than the provisional Ghidra runtime names. The four integer,
+stack and SEH compiler helpers are compiler-generated; the other functions
+are standard-library code. They do not enter the authored-code denominator.
+
+Reviewed every complete instruction interval and its actual entry/exit paths.
+Every direct branch stays on an instruction start inside its own body; there
+are no indirect jumps, undecoded bytes, inline CC padding or owned address
+tables in this batch. strcmp's final instruction jumps back into its body;
+the earlier RET paths and the library's complete definition extent establish
+the boundary. Requiring a final RET for every CRT function would be wrong.
+No authored source, matches.csv entry or Exact certificate is added.
+
+Member paths below are relative to the named archive's build/intel/mt_obj
+(libcmt) or build/intel/st_obj (libc). Ends are exclusive.
+
+| Symbol | Entry | Complete end | Bytes | Library | Member |
+| --- | --- | --- | ---: | --- | --- |
+| _memset | 00777DC0 | 00777E20 | 96 | libcmt.lib | memset.obj |
+| __strnset | 00778180 | 007781AB | 43 | libcmt.lib | strnset.obj |
+| _strlen | 007784E0 | 0077856B | 139 | libcmt.lib | strlen.obj |
+| __aulldiv | 00779000 | 00779068 | 104 | libcmt.lib | ulldiv.obj |
+| __initterm | 007792C8 | 007792E0 | 24 | libcmt.lib | crt0dat.obj |
+| __SEH_epilog | 0077951F | 00779530 | 17 | libcmt.lib | sehprolg.obj |
+| __aulldvrm | 00779640 | 007796D5 | 149 | libcmt.lib | ulldvrm.obj |
+| __fload_withFB | 00779AC5 | 00779B08 | 67 | libcmt.lib | common.obj |
+| __errcode | 0077A5EE | 0077A61B | 45 | libcmt.lib | fpexcept.obj |
+| __set_exp | 0077A8EC | 0077A916 | 42 | libcmt.lib | util.obj |
+| __set_bexp | 0077A955 | 0077A97A | 37 | libcmt.lib | util.obj |
+| __sptype | 0077A97A | 0077A9D5 | 91 | libcmt.lib | util.obj |
+| __statfp | 0077AA91 | 0077AA9C | 11 | libcmt.lib | fpctrl.obj |
+| __clrfp | 0077AA9C | 0077AAA8 | 12 | libcmt.lib | fpctrl.obj |
+| __ctrlfp | 0077AAA8 | 0077AACC | 36 | libcmt.lib | fpctrl.obj |
+| __fload | 0077B7E4 | 0077B820 | 60 | libcmt.lib | 87cdisp.obj |
+| __chkstk | 0077C3C0 | 0077C3FD | 61 | libcmt.lib | chkstk.obj |
+| ___sbh_resize_block | 0077CAF6 | 0077CDD5 | 735 | libcmt.lib | sbheap.obj |
+| _CPtoLCID | 0077E162 | 0077E191 | 47 | libcmt.lib | mbctype.obj |
+| _strncpy | 0077EAE0 | 0077EC04 | 292 | libcmt.lib | strncpy.obj |
+| __ZeroTail | 0077F0CE | 0077F100 | 50 | libcmt.lib | intrncvt.obj |
+| __CopyMan | 0077F1BF | 0077F1DA | 27 | libcmt.lib | intrncvt.obj |
+| __IsZeroMan | 0077F1E6 | 0077F1FF | 25 | libcmt.lib | intrncvt.obj |
+| __ShrMan | 0077F1FF | 0077F27A | 123 | libcmt.lib | intrncvt.obj |
+| ___dtold | 0077F8F4 | 0077F9AE | 186 | libcmt.lib | cfout.obj |
+| __abstract_cw | 0077FA4E | 0077FAE0 | 146 | libcmt.lib | ieee87.obj |
+| __hw_cw | 0077FAE0 | 0077FB6E | 142 | libcmt.lib | ieee87.obj |
+| __store_str | 0078078A | 007807AA | 32 | libcmt.lib | strftime.obj |
+| __store_num | 007807E0 | 00780859 | 121 | libcmt.lib | strftime.obj |
+| _strcspn | 00781DA0 | 00781DE6 | 70 | libcmt.lib | strcspn.obj |
+| _strcmp | 00781DF0 | 00781E78 | 136 | libcmt.lib | strcmp.obj |
+| _LcidFromHexString | 00782069 | 0078209E | 53 | libcmt.lib | getqloc.obj |
+| _GetPrimaryLen | 0078209E | 007820BB | 29 | libcmt.lib | getqloc.obj |
+| _strncmp | 007829F0 | 00782A29 | 57 | libcmt.lib | strncmp.obj |
+| _strpbrk | 00782A30 | 00782A70 | 64 | libcmt.lib | strpbrk.obj |
+| ___addl | 00782EE6 | 00782F07 | 33 | libcmt.lib | mantold.obj |
+| ___shl_12 | 00782F65 | 00782F93 | 46 | libcmt.lib | mantold.obj |
+| ___shr_12 | 00782F93 | 00782FC0 | 45 | libcmt.lib | mantold.obj |
+| ___ascii_stricmp | 00784A20 | 00784A6E | 78 | libcmt.lib | _stricmp.obj |
+| ___ascii_strnicmp | 00785830 | 00785891 | 97 | libcmt.lib | _strnicm.obj |
+| _strncnt | 00785AB8 | 00785AD4 | 28 | libcmt.lib | a_map.obj |
+
+The broader archive inspection also found relocated-body hypotheses; those
+remain unreviewed until their original symbol destinations and complete local
+data are checked. Equality of only the nonrelocated spans is not a complete
+comparison or an origin acceptance in this batch.
+
+Several gaps before the next inventory function contain real code rather than
+padding: after 007792E0, 00779530, 0077A916, 0077CDD5, 0077FB6E, 007807AA and
+00782A70. Do not extend the reviewed functions to cover these intervals.
+The 950-candidate inventory is provisional and omits runtime entries in those
+gaps. Next use the corresponding library definitions and actual incoming
+references to review and add independently bounded missing owners; do not
+blindly import an analyzer inventory or classify the remaining CRT by names.
+These findings require no compiler execution, source replay or proof refresh.
