@@ -48,7 +48,10 @@ complete bytes including both tables, 290 original-bound relocations, zero
 differences after final-source selected native replay. Retain its isolated
 `workbench/nanase-effects/CharacterViews.h`: it supplies the actual nonvirtual
 alternate-effects declaration without changing accepted shared headers.
-The separate alternate-effects owner at 00497540 remains open.
+The alternate-effects owner at 00497540 is also accepted in
+`src/Character00AlternateEffects.cpp`: 24,777 complete bytes, 407 original-bound
+relocations, zero differences after final-source selected replay. Both effect
+owners use the unchanged isolated declaration header. Nanase state remains open.
 
 Ayu Slot07 is accepted in `src/Character01Effects.cpp`: 15,118 complete bytes
 including both owned tables, 194 original-bound relocations, zero differences.
@@ -119,7 +122,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 | Video fill / conversion | `workbench/video-fill`, `workbench/video-convert-backbuffer`; natural candidates without whole-owner Exact. |
 
 Other substantial owners have reviewed boundaries but no accepted source,
-including Sayuri state, Nanase normal/alternate state and alternate effects, Minagi state,
+including Sayuri state, Nanase normal/alternate state, Minagi state,
 Mai effects, Kaori state, EX Nanase state, Ayu state, Akane state
 and Akiko state. Derive the complete current list by joining authored origins
 and inventory against `config/matches.csv`; do not infer completion from a

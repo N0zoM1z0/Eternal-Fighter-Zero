@@ -592,3 +592,4 @@ address,name,source,symbol,status,evidence
 0x00616770,Character04::Slot04,src/Character04Action.cpp,?Slot04@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot04-exact.json
 0x006EF410,Character01::Slot07,src/Character01Effects.cpp,?Slot07@Character01@@UAEXXZ,complete,docs/evidence/character-01-slot07-exact.json
 0x00492DB0,Character00::Slot07,src/Character00Effects.cpp,?Slot07@Character00@@UAEXXZ,complete,docs/evidence/character-00-slot07-exact.json
+0x00497540,Character00::UpdateAlternateEffects,src/Character00AlternateEffects.cpp,?UpdateAlternateEffects@Character00@@QAEXXZ,complete,docs/evidence/character-00-alternate-effects-exact.json

@@ -10825,3 +10825,35 @@ the mode-one call at 00492DD1 to independently boundary-reviewed 00497540.
 Accepted shared headers are unchanged; no unrelated consumers were replayed.
 The completed draft was removed. Nanase state and alternate effects remain
 unaccepted independently of this normal effect owner.
+
+### Nanase complete exact alternate effects
+
+Character00::UpdateAlternateEffects at 00497540 is strict Exact in
+src/Character00AlternateEffects.cpp: 24,777 complete bytes, 407 original-bound
+relocations, zero differences after final-source selected replay. The complete
+24,545-byte body has 5,594 instructions and 256 direct local branches. Its
+0x2F0 frame, EBP-5C receiver and saved EBX/ESI/EDI are original. The reviewed
+normal-mode call at 00492DD1 independently selects this nonvirtual owner.
+RET at 0049D520 precedes all 33 address entries at 0049D521 and 100 selectors
+at 0049D5A5. All destinations are distinct original instruction starts; 32
+explicit cases and 68 default selectors end at 0049D609 before seven CC bytes.
+Certificate: docs/evidence/character-00-alternate-effects-exact.json.
+
+Keep the actual physical case order, including 428 before 421/422/425/426 and
+423/424. All 89 conversions, 67 RandomRange calls, sixteen CRT rand calls,
+49 virtual emissions, 25 removals and one pose reset are retained. The replay
+includes 183 direct calls, 189 initialized floating operands and 35 owned
+label/table relocations. The real mode-switch call binds the already accepted
+Character00Layout::SetAlternateMode at 0048E140; no helper ABI is invented.
+
+Preserve positive landing/capture paths before animation continuations and
+the actual ordered x87 comparisons. Type 404 captures only within the original
+strict -30..30 horizontal interval, buttonPulse[3] pulse and state < 3 gate.
+The indexed-X-first random offset expressions retain ESI/EDI across RNG calls,
+as in normal effects. Type 431 restores field0180 before its other expiration
+stores; normal mode's order differs. Type 429 repeats and types 423/431 remove
+or expire directly into the ring continuation, preserving the final three
+original jump destinations. Shared headers and the accepted isolated Nanase
+header are unchanged, so only the new source-specific unit was replayed.
+The completed draft was removed. Both Nanase effect owners are now accepted;
+their normal/alternate state owners and whole-product closure remain open.
