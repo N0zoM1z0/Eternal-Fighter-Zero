@@ -10968,3 +10968,20 @@ establish Exact acceptance.
 TH075 Meiling Advance and TH105 FighterMovementActionState were read-only
 structural references. Their coordinates, frame fields and reset APIs cannot
 establish EFZ source/codegen; all accepted expressions follow canonical EFZ.
+
+### Akane complete state-update candidate
+
+Character02::Slot06 at 006F2F20 has a complete natural C++ candidate in
+workbench/akane-state. Original 67,400 code bytes through RET 00703667,
+138 address entries at 00703668 and 315 selectors at 00703890 end at 007039CB.
+Vtable operand 00788EC8 identifies slot 6. Full decoding and thirteen reachable
+CFG partitions cover 18,340 instructions and 1,731 direct local branches.
+All 138 table destinations are distinct native instruction starts, covering
+137 explicit states and the real default at 006F2FCC. The original frame is
+0x3A8, receiver EBP-54, with no extra saved registers.
+
+The complete candidate currently builds to 68,185 versus 68,267 original bytes,
+with 1,565 relocations and 162 conversions. Strict extent rejection remains
+open; no Source/Exact credit is added. Shared headers are unchanged. Continue
+from the source and private .analysis/akane-state diagnostics; generation and
+refinement scripts are not idempotent updates to the current source.
