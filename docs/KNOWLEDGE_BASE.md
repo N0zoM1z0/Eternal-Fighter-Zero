@@ -10997,3 +10997,22 @@ Complete comparison caught thirteen incorrect local joins instead of direct
 epilogue exits after instruction-shape agreement. State 315 retains positive
 frame-duration/count blocks through the final epilogue. Per-state diagnostics
 cannot establish complete byte equality or Exact acceptance.
+
+### Akiko complete state-update candidate
+
+Character16::Slot06 at 00712500 has a complete natural C++ candidate in
+workbench/akiko-state. Original 61,750 code bytes through RET 00721635,
+135 address entries at 00721636 and 319 selectors at 00721852 end at 00721991.
+Vtable operand 00788F70 identifies slot 6. Full decoding and eleven reachable
+CFG partitions cover 16,818 instructions and 1,583 direct local branches.
+All 135 table destinations are distinct native instruction starts, covering
+134 explicit states and the real default at 007125AC. The original frame is
+0x358, receiver EBP-54, with no extra saved registers.
+
+The complete candidate currently builds to 62,544 versus 62,609 original bytes,
+with 1,406 relocations and 124 conversions. Strict extent rejection remains
+open; no Source/Exact credit is added. Five calls use the accepted FadeMusic
+int/short signature; real context timer writes use state1420c/state1420e.
+Shared headers are unchanged. Continue from the source and private
+.analysis/akiko-state diagnostics; generation/refinement scripts are not
+idempotent updates to the current source.
