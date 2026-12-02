@@ -9302,3 +9302,24 @@ negative Ghidra return tails were restored as positive airborne frame/state
 stores with a common return. The final D-button transition precedes the
 alternate-mode airborne action. No shared headers changed; only this complete
 owner was replayed. Large Slot06/Slot07 state owners remain open.
+
+### Mio exact command-recognition owner
+
+Character11::Slot02 at 0x0058DAF0 is selected by original vtable operand
+0x00788884. Its complete 4,898-byte owner contains 1,410 instructions,
+234 reviewed direct local branches, no calls, no relocations and no tables.
+RET at 0x0058EE11 is followed by fourteen excluded CC bytes before the CPU
+owner 0x0058EE20. Natural src/Character11Commands.cpp reproduces frame 0xC,
+receiver EBP-0xC, index EBP-0x4, sampled buttons EBP-0x5 and stage EBP-0x6.
+Canonical selected replay after source promotion/formatting matches every
+owner byte. Certificate: docs/evidence/character-11-slot02-exact.json.
+
+All fifteen circular-history scans retain native priority: the mode-1,
+3000-meter 0x5E secret sequence; mode-0 0x78 family; 0x6E, 100, mode-0 0x14,
+10, mode-1 0x28 and 0x1E motions; command-6 release edge; four button patterns;
+and the two directional taps. The release scan reuses the unsigned stage
+byte and explicitly compares it to 1, preserving CMP 1 instead of a bool
+truth test. Three native nonzero button tests must retain != 0; the boolean
+terms summed into command IDs use > 0. Facing polarity, history windows,
+wrong-button aborts and the state-0x60 gate remain original. No shared headers
+changed or all-unit replay was needed.
