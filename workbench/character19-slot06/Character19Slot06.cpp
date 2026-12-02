@@ -612,10 +612,8 @@ void Character19::Slot06()
             if ((self->field000a == 0) && (self->field000c == 0)) {
                 self->velocityY = -2.3;
                 spawn.type = 8;
-                stateIndex = (int)self->positionX;
-                spawn.x = (double)stateIndex;
-                stateIndex = (int)self->positionY;
-                spawn.y = (double)stateIndex;
+                spawn.x = (double)(int)self->positionX;
+                spawn.y = (double)(int)self->positionY;
                 spawn.group = 2;
                 spawn.layer = 0;
                 self->contextOwner->EmitEffect(&spawn);
@@ -649,10 +647,8 @@ void Character19::Slot06()
             if ((self->field000a == 0) && (self->field000c == 0)) {
                 self->velocityY = -2.3;
                 spawn.type = 8;
-                stateIndex = (int)self->positionX;
-                spawn.x = (double)stateIndex;
-                stateIndex = (int)self->positionY;
-                spawn.y = (double)stateIndex;
+                spawn.x = (double)(int)self->positionX;
+                spawn.y = (double)(int)self->positionY;
                 spawn.group = 2;
                 spawn.layer = 0;
                 self->contextOwner->EmitEffect(&spawn);

@@ -8642,12 +8642,21 @@ a shared-temporary probe collapsed the frame to 0x1d4, which is smaller than the
 native 0x244 and does not reproduce native lifetime/stack allocation. A
 `Character19 *self = this` alias places frequently used
 `self` at [EBP-0x54] and EffectSpawn at [EBP-0x50], but VC7.1 still saves incoming ECX at
-[EBP-0x88]; the current candidate frame is 0x2c8. Do not infer source scope
+[EBP-0x88]; the current candidate frame is 0x2d8. Do not infer source scope
 from frame size alone.
+
+Selectors 0x41/0x42 originally reused the dispatcher stateIndex local for
+four position conversions, collapsing their native-distinct stack temporaries
+to one [EBP-0x58] slot. Rewriting only those four expressions as natural
+(double)(int) casts yields four independent candidate temporaries, keeps the
+full dispatcher __ftol2 count at 102, and restores both case intervals to
+342 bytes / 96 instructions each. The full candidate stack frame grows from
+0x2c8 to 0x2d8, a deliberate correction toward the native lifetime pattern,
+not a padding adjustment.
 
 A native case-boundary review removed an erroneous frame-4 local effect 0x194
 from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250
 and 0x67/state 253; removing the duplicate restores candidate `__ftol2`
 relocations from 104 to 102. Continue by tracing VC7.1 /Od local lifetimes,
-temporary slot reuse and the remaining 0x84 stack-frame difference against
+temporary slot reuse and the remaining 0x94 stack-frame difference against
 the native prologue, one falsifiable source experiment at a time.

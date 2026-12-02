@@ -1,7 +1,10 @@
 """Validate Kanna's native airborne knockdown selectors 0x40-0x42."""
 import csv
+import hashlib
+import json
 import re
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -138,10 +141,8 @@ for case, values in expected.items():
             "gravity = 0.045;",
             "dashMomentumFlag = 0;",
             "spawn.type = 8;",
-            "stateIndex = (int)positionX;",
-            "spawn.x = (double)stateIndex;",
-            "stateIndex = (int)positionY;",
-            "spawn.y = (double)stateIndex;",
+            "spawn.x = (double)(int)positionX;",
+            "spawn.y = (double)(int)positionY;",
             "spawn.group = 2;",
             "spawn.layer = 0;",
             "contextOwner->EmitEffect(&spawn);",
@@ -149,6 +150,99 @@ for case, values in expected.items():
         ):
             assert expression in block, (hex(case), expression)
 assert "Slot06UpdateAirborneKnockdown(" not in source
+
+# Re-check the two repaired native intervals in the freshly built VC7.1 object.
+# The source-level check above is not enough: these two bodies were previously
+# 12 bytes short because one stateIndex local reused the conversion result.
+object_path = ROOT / "build/character19-slot06/Character19Slot06.obj"
+receipt_path = ROOT / "workbench/character19-slot06/knockback-followup-build.json"
+receipt = json.loads(receipt_path.read_text())["candidate"]
+source_hash = hashlib.sha256(
+    (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_bytes()
+).hexdigest()
+object_hash = hashlib.sha256(object_path.read_bytes()).hexdigest()
+assert receipt["source_sha256"] == source_hash
+assert receipt["object_sha256"] == object_hash
+
+sections = subprocess.run(
+    ["objdump", "-h", str(object_path)],
+    check=True, capture_output=True, text=True,
+).stdout
+text_match = re.search(r"^\s*\d+\s+\.text\s+([0-9a-fA-F]+)", sections, re.M)
+assert text_match is not None
+text_size = int(text_match.group(1), 16)
+local_relocations = subprocess.run(
+    ["objdump", "-r", str(object_path)],
+    check=True, capture_output=True, text=True,
+).stdout
+switch_entries = {}
+for line in local_relocations.splitlines():
+    match = re.match(r"\s*([0-9a-fA-F]+)\s+dir32\s+(\$L\d+)", line, re.I)
+    if match:
+        switch_entries[int(match.group(1), 16)] = match.group(2)
+switch_table_base = text_size - (118 * 4)
+assert sum(switch_table_base <= offset < text_size for offset in switch_entries) == 118
+symbols = subprocess.run(
+    ["objdump", "-t", str(object_path)],
+    check=True, capture_output=True, text=True,
+).stdout
+local_symbols = {}
+for line in symbols.splitlines():
+    match = re.search(r"0x([0-9a-fA-F]+)\s+(\$L\d+)$", line)
+    if match:
+        local_symbols[match.group(2)] = int(match.group(1), 16)
+
+candidate_intervals = []
+for case in (0x41, 0x42, 0x43):
+    target = switch_entries[switch_table_base + case * 4]
+    candidate_intervals.append(local_symbols[target])
+assert candidate_intervals[1] - candidate_intervals[0] == 342
+assert candidate_intervals[2] - candidate_intervals[1] == 342
+
+def instruction_shapes(binary, start, end):
+    output = subprocess.run(
+        [
+            "objdump", "-D", "-Mintel",
+            f"--start-address={start:#x}", f"--stop-address={end:#x}",
+            str(binary),
+        ],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    shapes = []
+    branch_ops = {
+        "call", "jmp", "ja", "jae", "jb", "jbe", "je", "jne",
+        "jg", "jge", "jl", "jle", "jo", "jno", "jp", "jnp", "js", "jns",
+    }
+    for line in output.splitlines():
+        match = re.match(
+            r"\s*[0-9a-fA-F]+:\s+(?:[0-9a-fA-F]{2}\s+)+"
+            r"([a-z][a-z0-9]*)\s*(.*)$",
+            line, re.I,
+        )
+        if not match:
+            continue
+        mnemonic = match.group(1).lower()
+        operands = match.group(2).strip().lower()
+        if mnemonic in branch_ops:
+            operands = "TARGET"
+        else:
+            operands = re.sub(r"\[ebp[-+]0x[0-9a-f]+\]", "[ebp+STACK]", operands)
+            operands = re.sub(r"0x[0-9a-f]+", "ADDR", operands)
+            operands = re.sub(r"<[^>]+>", "TARGET", operands)
+        shapes.append((mnemonic, operands))
+    return shapes
+
+for case, native_start, native_end, candidate_start, candidate_end in (
+    (0x41, 0x0066F194, 0x0066F2EA, candidate_intervals[0], candidate_intervals[1]),
+    (0x42, 0x0066F2EA, 0x0066F440, candidate_intervals[1], candidate_intervals[2]),
+):
+    native_shape = instruction_shapes(ROOT / "resources/EFZ.exe", native_start, native_end)
+    candidate_shape = instruction_shapes(object_path, candidate_start, candidate_end)
+    assert len(native_shape) == len(candidate_shape) == 96, (
+        hex(case), len(native_shape), len(candidate_shape)
+    )
+    assert native_shape == candidate_shape, hex(case)
+    print(f"case {hex(case)}: native/candidate 342 bytes, 96/96 normalized instructions")
 
 context_emit = (ROOT / "src/EffectPool.cpp").read_text()
 for expression in (
