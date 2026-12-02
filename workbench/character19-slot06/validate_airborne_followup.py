@@ -111,7 +111,7 @@ for case, launch_frame, initial_vx in ((0x45, 3, "2.0"), (0x46, 2, "-2.0")):
         "velocityX = 0.0;",
         "velocityY = 0.0;",
         "field3140 = field3140 + 1;",
-        "field3148 < field3140",
+        "field3140 > field3148",
         "inputY == -1",
         "field015c < 3",
         "airActionCount < 2",

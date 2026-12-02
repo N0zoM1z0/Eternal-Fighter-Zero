@@ -1,15 +1,15 @@
 this->velocityY = this->velocityY + this->gravity;
 this->dashMomentumFlag = 0;
-if (this->field3148 == 0) {
+if (this->field3138 == 0) {
     this->velocityX = this->velocityX * 0.3;
-    this->field3148 = this->field3148 + 1;
+    this->field3138 = this->field3138 + 1;
 }
 if (this->velocityY > 0.4) {
     this->velocityY = 0.4;
 }
 
 if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
-    this->airActionCount = this->airActionCount + 1;
+    ++this->airActionCount;
     this->field0008 = 0x0e;
     if (this->inputX == this->facing) {
         this->field0008 = 0x0f;
@@ -25,7 +25,7 @@ if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2))
         this->ResetPose();
         if ((this->airActionCount < 2) && (this->inputX != 0) &&
             (this->field015c < 3)) {
-            this->airActionCount = this->airActionCount + 1;
+            ++this->airActionCount;
             if (this->inputX == this->facing) {
                 this->field0008 = 0x12;
             }
@@ -41,25 +41,25 @@ if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2))
     if ((this->airActionCount < 2) && (this->field015c < 3)) {
         if (this->inputX == this->facing) {
             this->field0008 = 0x11;
-            this->airActionCount = this->airActionCount + 1;
+            ++this->airActionCount;
             this->ResetPose();
             this->attackCollisionResult = 0;
             return;
         }
         if (this->inputX == -this->facing) {
             this->field0008 = 0x13;
-            this->airActionCount = this->airActionCount + 1;
+            ++this->airActionCount;
             this->ResetPose();
             this->attackCollisionResult = 0;
             return;
         }
     }
 
-    this->field000c = this->field000c + 1;
-    if (timing.frameDuration <= this->field000c) {
+    ++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
         this->field000c = 0;
-        this->field000a = this->field000a + 1;
-        if (timing.animationFrameCount <= this->field000a) {
+        ++this->field000a;
+        if (this->field000a >= timing.animationFrameCount) {
             this->field000a = 0;
         }
     }

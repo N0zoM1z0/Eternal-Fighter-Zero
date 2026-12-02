@@ -1894,3 +1894,31 @@ The earlier manual-selector Slot06 boss candidate was 58,926 bytes with a 0x22c 
 ### Kanna Slot06: native compiler-generated dispatch (2026-12-02)
 
 Replacing the synthetic selector-array switch with a direct switch on the original state IDs, ordering cases by native address, and combining the initial guards makes VC7.1 /Od emit the native two-level dispatch itself. The generated 310 selector bytes match the executable; all 118 local address-table targets follow native case order, and the first handler starts at +0xAC. This removes the extra selector check and intermediate spill. The current symbol is 59,188 bytes including both switch tables (58,406 code + 782 data), versus 59,145 native (58,363 code + 782 data). The remaining code surplus is 43 bytes, with a 0x22c candidate frame versus 0x244 native and 1,207 relocations. The 102 floating-to-integer calls and 98 conversion-result slots remain preserved. Case-level normalized matches, including 0x41/0x42, 0x4e/0x50/0x52, 0x5d, 0x65 and 0x73, survive the dispatch rewrite. The subsequent 0x4F/state 202 repair removes a duplicate effect gate, restores unsigned byte loads and native-width frame increments, and preserves native owner/facing store order. It matches the 434-byte interval and 118 normalized instructions and operands. The 39 targeted workbench validators pass; no whole-function Exact claim is made.
+
+### Kanna Slot06: airborne transitions and sound-field recovery
+
+Rechecked selectors 0x03 through 0x12 and 0x45/0x46 against the native
+case intervals with the pinned VC7.1 /Od build. Prefix increments on
+the 8-bit air-action counter and 16-bit animation counters restore
+native arithmetic; the positive combined input gate restores the
+single return edge rather than three separately emitted jumps.
+Native accesses at +0x2c8 and +0x2c9 are the two pending sound slots,
+not bytes of soundSlots[49]. Selector 0x09 uses field3138 for its
+one-shot deceleration rather than field3148. Selectors 0x06, 0x07 and
+0x0a complete their state change through ResetPose without the extra
+frame-index store. Selector 0x12 also uses the correct sound field
+and a 16-bit decrement.
+
+All sixteen selectors 0x03-0x12 and selector 0x46 now match their
+complete native interval lengths and normalized instruction/operand
+sequences. Selector 0x45 matches its 932-byte extent and 246
+instructions but still has a register-assignment difference.
+The inherited 0x4f validator and receipt had described an unrelated
+state; corrected them to state 202, 434 bytes and 118 instructions,
+with FaceOpponent preceding the virtual ResetPose call.
+
+Current compiler-generated contribution: 58,974 bytes (58,192 code
+and 782 switch data), against 59,145 native bytes. Frame 0x22c,
+1,207 relocations, 102 floating-to-integer calls. The net code-size
+difference is now -171 bytes; size alone is not an exactness measure.
+All 40 targeted Slot06 validators pass. No whole-function Exact claim.

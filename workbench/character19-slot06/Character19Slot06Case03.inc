@@ -4,9 +4,9 @@ if ((this->field000a == 0) && (this->field000c == 0)) {
 }
 
 this->field3140 = this->field3140 + 1;
-if (this->field3148 < this->field3140) {
+if (this->field3140 > this->field3148) {
     if ((this->inputY == -1) && (this->airActionCount < 2)) {
-        this->airActionCount = this->airActionCount + 1;
+        ++this->airActionCount;
         this->field0008 = 0x0e;
         if (this->inputX == this->facing) {
             this->field0008 = 0x0f;
@@ -23,7 +23,7 @@ if (this->field3148 < this->field3140) {
         this->field0008 = 9;
         if ((this->airActionCount < 2) && (this->inputX != 0) &&
             (this->field015c < 3)) {
-            this->airActionCount = this->airActionCount + 1;
+            ++this->airActionCount;
             if (this->inputX == this->facing) {
                 this->field0008 = 0x12;
             }
@@ -41,14 +41,14 @@ if (this->field3148 < this->field3140) {
     if ((this->airActionCount < 2) && (this->field015c < 3)) {
         if (this->inputX == this->facing) {
             this->field0008 = 0x11;
-            this->airActionCount = this->airActionCount + 1;
+            ++this->airActionCount;
             this->ResetPose();
             this->attackCollisionResult = 0;
             return;
         }
         if (this->inputX == -this->facing) {
             this->field0008 = 0x13;
-            this->airActionCount = this->airActionCount + 1;
+            ++this->airActionCount;
             this->ResetPose();
             this->attackCollisionResult = 0;
             return;
@@ -66,11 +66,11 @@ if (this->field000a > 4) {
     this->velocityY = this->velocityY + this->gravity;
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
-    if (timing.animationFrameCount <= this->field000a) {
+    ++this->field000a;
+    if (this->field000a >= timing.animationFrameCount) {
         this->field0008 = 0x0a;
         this->ResetPose();
     }

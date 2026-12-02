@@ -42,7 +42,6 @@ if (this->field000c >= timing.frameDuration) {
     }
     if (this->field000a >= timing.animationFrameCount) {
         this->field0008 = 0;
-
         this->FaceOpponent();
         this->ResetPose();
     }

@@ -95,8 +95,10 @@ for case in range(0x0b, 0x12):
     assert "field015c < 3" in body
     assert "inputY == -1" in body
     assert "inputY == 1" in body
-    assert "reinterpret_cast<unsigned char *>(&soundSlots[49])[0] = 0;" in body
-    assert "reinterpret_cast<unsigned char *>(&soundSlots[49])[1] = 9;" in body
+    assert "pendingCharacterSoundSlot = 0;" in body
+    assert "pendingContextSoundSlot = 9;" in body
+    assert "soundSlots[49]" not in body
+    assert "++airActionCount;" in body
     assert "timing.frameDuration" in body
     assert "timing.animationFrameCount" in body
     assert "Slot06TryAirAction" not in body
@@ -139,3 +141,15 @@ print({
     "launch_variants": len(expected),
     "state_ids": list(range(14, 21)),
 })
+
+# Check the emitted native instruction forms, not only source snippets.
+from case_codegen_support import validate_case_shape
+for case, size, count in (
+    (0x03,905,241), (0x04,912,243), (0x05,912,243),
+    (0x06,141,39), (0x07,141,39), (0x08,767,198),
+    (0x09,822,214), (0x0a,165,45), (0x0b,931,247),
+    (0x0c,931,247), (0x0d,931,247), (0x0e,931,246),
+    (0x0f,931,247), (0x10,931,246), (0x11,931,247),
+    (0x12,304,87), (0x46,931,246),
+):
+    print(validate_case_shape(case,size,count,exact_operands=True))

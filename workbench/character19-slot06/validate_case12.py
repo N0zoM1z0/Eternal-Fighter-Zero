@@ -48,9 +48,9 @@ for expression in (
     "(positionY + velocityY) > 0.0",
     "field000a < 2",
     "field000a = 2;",
-    "reinterpret_cast<unsigned char *>(&soundSlots[49])[1] = 7;",
+    "pendingContextSoundSlot = 7;",
     "field000a = field000a - 2;",
-    "field000a = field000a - 1;",
+    "--field000a;",
 ):
     assert expression in source, expression
 

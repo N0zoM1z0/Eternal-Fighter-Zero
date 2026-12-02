@@ -379,3 +379,31 @@ where the candidate emits sign-extension and promoted 32-bit arithmetic.
 These are the next compiler-behavior probes, not source changes accepted yet.
 
 The current renderer writes an ignored preview under .analysis/kanna-slot06 rather than overwriting the authoritative dispatcher and case fragments. Its preview was checked byte-for-byte against the live source after synchronizing the native switch layout and independent coordinate conversions.
+
+### Kanna Slot06: airborne transitions and sound-field recovery
+
+Rechecked selectors 0x03 through 0x12 and 0x45/0x46 against the native
+case intervals with the pinned VC7.1 /Od build. Prefix increments on
+the 8-bit air-action counter and 16-bit animation counters restore
+native arithmetic; the positive combined input gate restores the
+single return edge rather than three separately emitted jumps.
+Native accesses at +0x2c8 and +0x2c9 are the two pending sound slots,
+not bytes of soundSlots[49]. Selector 0x09 uses field3138 for its
+one-shot deceleration rather than field3148. Selectors 0x06, 0x07 and
+0x0a complete their state change through ResetPose without the extra
+frame-index store. Selector 0x12 also uses the correct sound field
+and a 16-bit decrement.
+
+All sixteen selectors 0x03-0x12 and selector 0x46 now match their
+complete native interval lengths and normalized instruction/operand
+sequences. Selector 0x45 matches its 932-byte extent and 246
+instructions but still has a register-assignment difference.
+The inherited 0x4f validator and receipt had described an unrelated
+state; corrected them to state 202, 434 bytes and 118 instructions,
+with FaceOpponent preceding the virtual ResetPose call.
+
+Current compiler-generated contribution: 58,974 bytes (58,192 code
+and 782 switch data), against 59,145 native bytes. Frame 0x22c,
+1,207 relocations, 102 floating-to-integer calls. The net code-size
+difference is now -171 bytes; size alone is not an exactness measure.
+All 40 targeted Slot06 validators pass. No whole-function Exact claim.

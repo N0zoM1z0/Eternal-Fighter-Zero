@@ -99,12 +99,11 @@ void Character19::Slot06()
         this->velocityY = 0.0;
         this->dashMomentumFlag = 0;
         this->FaceOpponent();
-        this->field000c = this->field000c + 1;
-        if (timing.frameDuration <= this->field000c) {
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
             this->field000c = 0;
-            this->field000a = this->field000a + 1;
-            if (timing.animationFrameCount <= this->field000a) {
-                this->field000a = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
                 this->field0008 = 0;
                 this->ResetPose();
             }
@@ -116,12 +115,11 @@ void Character19::Slot06()
         this->velocityY = 0.0;
         this->dashMomentumFlag = 0;
         this->FaceOpponent();
-        this->field000c = this->field000c + 1;
-        if (timing.frameDuration <= this->field000c) {
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
             this->field000c = 0;
-            this->field000a = this->field000a + 1;
-            if (timing.animationFrameCount <= this->field000a) {
-                this->field000a = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
                 this->field0008 = 3;
                 this->ResetPose();
             }
@@ -145,12 +143,11 @@ void Character19::Slot06()
         this->velocityY = 0.0;
         this->dashMomentumFlag = 0;
         this->FaceOpponent();
-        this->field000c = this->field000c + 1;
-        if (timing.frameDuration <= this->field000c) {
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
             this->field000c = 0;
-            this->field000a = this->field000a + 1;
-            if (timing.animationFrameCount <= this->field000a) {
-                this->field000a = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
                 this->field0008 = 7;
                 if (this->inputY == 1) {
                     this->field0008 = 3;
@@ -211,21 +208,21 @@ void Character19::Slot06()
         if (((this->positionY + this->velocityY) > 0.0) && (this->field000a < 2)) {
             this->field000c = 0;
             this->field000a = 2;
-            reinterpret_cast<unsigned char *>(&this->soundSlots[49])[1] = 7;
+            this->pendingContextSoundSlot = 7;
             this->positionY = 0.0;
             this->velocityY = 0.0;
             this->gravity = 0.0;
             this->velocityX = 0.0;
         }
-        this->field000c = this->field000c + 1;
-        if (timing.frameDuration <= this->field000c) {
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
             this->field000c = 0;
-            this->field000a = this->field000a + 1;
+            ++this->field000a;
             if (this->field000a == 2) {
                 this->field000a = this->field000a - 2;
             }
-            if (timing.animationFrameCount <= this->field000a) {
-                this->field000a = this->field000a - 1;
+            if (this->field000a >= timing.animationFrameCount) {
+                --this->field000a;
             }
         }
         break;

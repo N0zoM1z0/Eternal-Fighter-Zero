@@ -60,7 +60,7 @@ case73_codegen = validate_case_shape(0x73, 2400, 643, exact_operands=True)
 assert case73_codegen["normalized_operands_exact"] is True
 case65_codegen = validate_case_shape(0x65, 465, 127, exact_operands=True)
 assert case65_codegen["normalized_operands_exact"] is True
-case4f_codegen = validate_case_shape(0x4f, 434, 115, exact_operands=True)
+case4f_codegen = validate_case_shape(0x4f, 434, 118, exact_operands=True)
 assert case4f_codegen["normalized_operands_exact"] is True
 
 renderer = (workbench / "render_partial_slot06.py").read_text()
@@ -1389,10 +1389,13 @@ super_state_symbols["0x73"].update({
     "native_case": {
         "selector": "0x4F",
         "bytes": 434,
-        "state_ids": [79],
-        "completion_state": 9,
-        "meter_gate": 0x15,
-        "context_sound_slot": 0x1e,
+        "state_ids": [202],
+        "completion_state": 0,
+        "meter_gain": 15,
+        "meter_frame": 4,
+        "context_sound_slot": 20,
+        "effect_frame": 3,
+        "effect_type": 0x1a5,
     },
     "candidate": {
         "source": "workbench/character19-slot06/Character19Slot06.cpp",
