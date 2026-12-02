@@ -9150,8 +9150,8 @@ Kaori Slot07 (8,880 bytes including tables), and EX Nanase Slot07 (9,648 bytes
 including tables). Their existing command/effect siblings provide falsifiable
 source hypotheses; EFZ's own bytes remain the authority. Larger state owners
 can reuse the bounded native-reachable group analysis used for Mio and NayukiB.
-Minagi Slot07 is the largest open effect owner and should not be mistaken for
-a small leaf. The unusually 99-byte Mai effect selector spans cases 401..499;
+Minagi Slot07 has 87,798 code bytes and should not be mistaken for a small
+leaf. Its later complete exact reconstruction is recorded below. The unusually 99-byte Mai effect selector spans cases 401..499;
 assuming a universal 100-byte selector would include unrelated padding.
 
 Only inventory names, reviewed origin/boundary ledgers and generated progress
@@ -10883,8 +10883,8 @@ The completed workbench draft was removed. Mai state remains open.
 
 ### Minagi complete local-effect reconstruction
 
-The complete Character21::Slot07 candidate at 005B2D10 is in
-workbench/minagi-slot07/Character21Effects-natural.cpp. Original RET 005C8405
+Character21::Slot07 at 005B2D10 is strict Exact in
+src/Character21Effects.cpp. Original RET 005C8405
 ends 87,798 code bytes; 69 address entries at 005C8406 and 100 selectors at
 005C851A end at 005C857E. Vtable operand 0078895C identifies slot 7. Full native
 review covers 18,977 contiguous instructions, 1,591 direct local branches and
@@ -10892,11 +10892,12 @@ all 69 distinct address destinations, including the default continuation at
 005C83E5. There are 68 explicit cases in IDs 400..499 and 32 default selectors.
 The 0x1BC frame, EBP-5C receiver and saved EBX/ESI are original.
 
-The complete formatted standalone VC7.1 candidate compares all 88,174 bytes
-with zero differences and 954 original-bound relocations: 94 direct calls,
+Final-source selected native replay compares all 88,174 bytes with zero
+differences and 954 original-bound relocations: 94 direct calls,
 789 initialized binary64 operands and 71 owned labels/table operands. No shared
-header changed. Canonical final-source selected replay and ledger registration
-are the next action.
+header changed. Certificate: docs/evidence/character-21-slot07-exact.json.
+Only character-21-slot07 was replayed; the completed workbench was removed.
+Minagi state and whole-product closure remain open.
 
 The old progress checker counted direct calls but missed the receiver: all
 eight SetHorizontalShake calls target *opponentSlot. It also incorrectly

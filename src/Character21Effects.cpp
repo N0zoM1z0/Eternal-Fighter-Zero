@@ -1,5 +1,5 @@
 // Complete Minagi local-effect update at 0x005B2D10.
-#include "../../src/CharacterViews.h"
+#include "CharacterViews.h"
 #include <cstdlib>
 
 void Character21::Slot07()
