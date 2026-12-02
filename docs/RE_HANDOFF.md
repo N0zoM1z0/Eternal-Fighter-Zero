@@ -108,6 +108,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 | Mai Slot06, 00607930 | `workbench/character04-state`; legacy assembly-bearing behavioral reference, not acceptable native C++ codegen. Old patched-image validators were removed. |
 | NayukiB Slot06, 00730710 | `workbench/nayukib-state`; unit `character-17-state-slot06`; last full comparison has 157 differing bytes across states 257/258, with 1,333 original-bound relocations. |
 | Minagi Slot07, 005B2D10 | `workbench/minagi-slot07`; unfinished complete effect candidate; its progress checker is diagnostic. |
+| Nanase normal Slot07, 00492DB0 | `workbench/nanase-effects`; complete natural candidate, 18,285 vs 18,311 bytes, correct 0x268 frame and direct-call counts; landing branch order and missing EDI use remain open. See its README for the isolated header and complete build. |
 | Scene2 preparation, 0076CA50 | `workbench/prepare-battle`; isolated unfinished 4,029-byte candidate, including owned tables; original TU/receiver allocation remains unresolved. |
 | Video fill / conversion | `workbench/video-fill`, `workbench/video-convert-backbuffer`; natural candidates without whole-owner Exact. |
 

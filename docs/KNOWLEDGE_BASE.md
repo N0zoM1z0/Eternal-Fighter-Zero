@@ -10765,3 +10765,29 @@ generates different instructions. The last eight private byte differences
 were four removal-exit destinations, resolved with the actual switch exits.
 An isolated observed field view leaves shared headers unchanged; only this
 new unit was replayed. The completed draft was removed. Ayu state remains open.
+
+### Nanase complete normal-effect candidate
+
+Character00::Slot07 at 00492DB0 now has a complete natural workbench candidate
+in workbench/nanase-effects. The complete 18,311-byte original includes 18,115
+code bytes, 24 address entries and 100 selectors. All 4,154 instructions,
+186 direct local branches and table destinations were checked against the
+original. Physical case order places 428 before 423 and 427. The signed mode
+byte at +3458 calls the independent alternate owner only when equal to one.
+
+The complete candidate builds to 18,285 bytes with 290 relocations and the
+original 0x268 frame/EBP-5C receiver. All 82 floating conversions, 44 RandomRange
+calls and sixteen CRT rand calls agree in count. Original saves EBX/ESI/EDI;
+candidate saves EBX/ESI. The full comparator rejects the unequal extents;
+there is no source or Exact credit. Removing sampling locals recovered the
+frame from 0x278, and twenty random effect-type assignments now retain the
+single unsigned-word RNG-plus-base expression observed in the original.
+
+The existing read-only ftol2 fixup recovers conversion input expressions that
+untyped decompilation omitted. Landing/removal branch order and x87 predicates
+remain provisional, starting with case 400 and parallel cases 405..408.
+Case 429's randomized emission is a useful EDI-lifetime frontier; do not add
+inert storage to force a saved register. The local same-size Character00 view
+adds the real UpdateAlternateEffects declaration without touching accepted
+shared headers. See the workbench README for complete reproduction; private
+native/case diagnostics remain in .analysis/nanase-effects.
