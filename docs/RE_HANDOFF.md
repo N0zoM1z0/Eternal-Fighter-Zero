@@ -399,6 +399,13 @@ implementation, as with accepted runtime callers. In particular:
   remain open. Other callers may use the independently bound call identity
   without pretending that implementation is closed. Reproducer
   `.analysis/review_crt_random_contract.py`; private TLS contract report.
+- Complete thread error owners now close MT origin/boundary review: __errno
+  0077FC10 / 9 bytes, ___doserrno 0077FC19 / 9, __dosmaperr 0077FC22 / 115,
+  and __set_errno 0077A5A6 / 40; all eleven fields and 173 bytes exact.
+  Mapping owns the full unique 360-byte/45-pair private table at 0078F810;
+  duplicate OS code 6 keeps first-match source order. Getptd call identity is
+  independent of these callers; its implementation stays open. No authored
+  Exact credit. Reproducer `.analysis/review_crt_error_mapping.py`; TLS report.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.

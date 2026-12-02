@@ -734,7 +734,7 @@ address,origin,status,evidence
 0x0077A0B4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-dynamic-fdiv-feature-entry
 0x0077A0DD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077A382,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-exception-handler-and-complete-numeric-initializer
-0x0077A5A6,unknown,unreviewed,
+0x0077A5A6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x0077A5CE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-operation-name-owner-and-complete-private-records
 0x0077A5EE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077A61B,unknown,unreviewed,
@@ -847,9 +847,9 @@ address,origin,status,evidence
 0x0077FB6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x0077FBC8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077FBFA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
-0x0077FC10,unknown,unreviewed,
-0x0077FC19,unknown,unreviewed,
-0x0077FC22,unknown,unreviewed,
+0x0077FC10,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
+0x0077FC19,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
+0x0077FC22,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x0077FC95,unknown,unreviewed,
 0x0077FC98,unknown,unreviewed,
 0x0077FD0C,unknown,unreviewed,

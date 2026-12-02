@@ -749,3 +749,7 @@ address,end,size,status,evidence
 0x00777D54,0x00777D61,13,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
 0x00777D61,0x00777D83,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
 0x00778D11,0x00778D82,113,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
+0x0077FC10,0x0077FC19,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
+0x0077FC19,0x0077FC22,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
+0x0077FC22,0x0077FC95,115,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
+0x0077A5A6,0x0077A5CE,40,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping

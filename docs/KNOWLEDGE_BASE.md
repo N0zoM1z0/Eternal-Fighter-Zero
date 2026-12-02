@@ -12335,3 +12335,46 @@ callee implementations or whole-product startup order. Private reproducer
 original game call anchors, all ten getter fields and complete CFG review in
 `.analysis/crt-origin-review/tls/random-thread-contract.json`. No authored
 source or Exact count changes, no unrelated native cohort or proof refresh.
+
+
+### CRT thread error accessors and complete error mapping
+
+The independently bound __getptd call contract now closes four complete MT
+library owners. Each function-definition auxiliary extent agrees with the
+whole native body; every instruction is reachable, all direct branches remain
+inside its owner, and no owner has an EH or local jump-table contribution.
+
+| Source symbol | Entry | Exclusive end | Bytes | Fields | Returns |
+| --- | --- | --- | ---: | ---: | ---: |
+| __errno | 0077FC10 | 0077FC19 | 9 | 1 | 1 |
+| ___doserrno | 0077FC19 | 0077FC22 | 9 | 1 | 1 |
+| __dosmaperr | 0077FC22 | 0077FC95 | 115 | 7 | 4 |
+| __set_errno | 0077A5A6 | 0077A5CE | 40 | 2 | 2 |
+
+All 173 bytes and eleven independently bound fields compare strictly with
+zero differences. The accessors return distinct thread-data fields at offsets
+8 and 12. The previously unnamed inventory entries receive their actual COFF
+names. Getter implementation closure is not inferred: its TLS/FLS and
+allocation/error dependencies remain open, as recorded in the random contract.
+The floating helper sets errno to 33 for input 1, to 34 for 2 or 3, and leaves
+it unchanged for other signed input values; both native return paths are kept.
+
+The complete private writable dosmap.obj _errtable is independently located
+at 0078F810..0078F978: 360 initialized bytes, 45 ordered DWORD pairs, no
+relocations, one full-file occurrence. Its actual private definition is at
+section offset zero. No consumer operand was used to select the data address;
+both code references retain their original zero/four-byte addends.
+
+Dosmaperr stores the supplied OS error in the thread's doserrno, then searches
+the table in source order. OS code 6 appears twice, at pair indices 5 and 30,
+with errno values 9 and 22: the first wins. Sorting or replacing the table by
+an ordinary map could change that behavior. Unmatched codes 19..36 map to 13,
+188..202 map to 8, and all other unmatched codes map to 22. All four returns,
+six branches and five getter calls belong to the complete 115-byte body.
+
+Private reproducer `.analysis/review_crt_error_mapping.py` saves the full data,
+code, relocation and CFG results in
+`.analysis/crt-origin-review/tls/error-mapping-origin.json`. This is complete
+library origin/boundary review, without authored source/Exact credit, runtime
+TLS claims or general linked-data acceptance. No source, compiler profile,
+match recipe or historical certificate changed; no native cohort was run.
