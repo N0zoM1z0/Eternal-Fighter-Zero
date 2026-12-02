@@ -585,3 +585,13 @@ records all residual byte addresses and object/extent hashes. It deliberately
 has no acceptance authority. Five affected shared leaf cold replays
 (StartTrail, ResetLocalEffectSpawn, effect spawn constructor,
 SetVerticalShake, SetHorizontalShake) passed independently.
+
+### Shared declaration synchronization
+
+The isolated copied CharacterViews.h has been replaced by a forwarding
+include of the production class declarations. The Nanase destructor's
+new typed member declarations change compiler-local label names, but the
+Slot06 diagnostic still matches all 118 native intervals, checks all
+1,205 relocations and differs in exactly the same 40 bytes of case 0x68.
+All 41 focused validators pass. The workbench no longer carries a second
+copy of the production class layout.
