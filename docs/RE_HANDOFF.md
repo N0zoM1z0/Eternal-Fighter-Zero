@@ -2618,3 +2618,15 @@ Remaining gaps include the VC20XC00 marker (not code) before 00779538,
 Continue from their actual pinned definitions and target bytes. This review
 changed only machine ledgers, names and documentation/progress; no source
 replay or historical certificate refresh was needed.
+
+### Kaori Slot02 complete exact recovery
+
+Character13::Slot02 at 0x0063B660 is strict Exact in
+src/Character13Commands.cpp: 4,859/4,859 bytes, no differences or relocations
+after canonical selected native replay. All fifteen original-priority history
+scans, the meter == 3000 / 0x5D motion, 1000-meter super motions, release edge
+and button/tap patterns are restored. Original vtable operand 0x00788C00,
+1,404 instructions, 223 direct branches, complete boundary and 0xC frame are
+reviewed. Preserve the single unsigned stage byte and explicit == 1 release
+test. Certificate: docs/evidence/character-13-slot02-exact.json. No shared
+headers changed or other unit replayed; the completed draft was removed.

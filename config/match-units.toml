@@ -239359,3 +239359,14 @@ type = "DIR32"
 symbol = "$L62490"
 target = 0x007307BC
 evidence = "Original code/table operand 0073E649; reviewed owned compiler label $L62490 at owner offset AC."
+
+[units.character-13-slot02]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character13Commands.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-13-slot02/Character13Commands.obj"
+symbol = "?Slot02@Character13@@UAEXXZ"
+target_address = 0x0063B660
+size = 4859
+relocations = []

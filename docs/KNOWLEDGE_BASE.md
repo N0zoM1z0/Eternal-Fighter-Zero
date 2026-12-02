@@ -9686,3 +9686,26 @@ The other gap bytes remain unclaimed, notably the VC20XC00 marker followed
 by code at 00779538, code at 0077CDD5, additional exponent helpers after
 0077A92B and the status wrapper at 0077FBA7. Do not decode the eight-byte
 marker as a function entry or merge these gaps into their preceding owner.
+
+### Kaori exact command-recognition owner
+
+Character13::Slot02 at 0x0063B660 is strict Exact in
+src/Character13Commands.cpp: all 4,859 bytes, zero differences and relocations
+after canonical selected native replay of character-13-slot02. The original
+vtable operand 0x00788C00 selects the complete owner, RET at 0x0063C95A,
+exclusive end 0x0063C95B; five following CC bytes are excluded before the CPU
+owner at 0x0063C960. Reviewed all 1,404 instructions, 223 direct local branches,
+the 0xC frame and EBP-0xC receiver. Boundary and authored origin had already
+been independently reviewed. Certificate:
+docs/evidence/character-13-slot02-exact.json.
+
+All fifteen original-priority circular-history scans are restored. The first
+recognizes command 0x5D from the repeated neutral/relative-direction sequence
+and 0x80 button, gated by meter == 3000. Subsequent super-motion gates use
+meter >= 1000. Keep the signed facing arithmetic, the shared unsigned stage
+byte and its explicit == 1 release test, the native != 0 button conditions,
+and > 0 terms used to compute command numbers. Flat sequential loops recover
+the native early-success return order from provisional nested decompilation.
+Shared headers are unchanged; only this new source unit was replayed. The
+completed draft was removed. Other Kaori owners and whole-game closure remain
+open.
