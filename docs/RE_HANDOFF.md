@@ -3122,3 +3122,16 @@ real alternate-state declaration is still absent from the shared view; first
 recover the complete candidates, including owned tables, before integrating
 it with actual consumer comparisons. Parked state register gaps and CRT
 mutable/computed targets remain open independently. Continue on main.
+
+### Ikumi complete state pair recovered privately
+
+workbench/ikumi-state now holds complete normal and alternate candidates with
+strict zero-difference private native comparisons: 71,589 bytes / 1,575
+relocations and 68,796 bytes / 1,524 relocations. Both complete tables and
+all original code/operands are included. The isolated Character14.h adds the
+real missing UpdateAlternateState declaration while retaining the shared
+layout. No source/Exact ledger credit yet. Integrate the shared declaration
+and compare its actual consumers, then promote both final sources and run
+canonical selected comparisons. Preserve the native ordered gates, 14/16
+epilogue exits, state-178 second velocity store, original repeat exits and
+alternate state-308 overwritten random-facing branch. See the workbench README.

@@ -10873,3 +10873,31 @@ returns. Both complete reviewed boundaries are already in the ledger. The
 real UpdateAlternateState declaration is still absent from the shared view;
 recover the complete candidates before planning that declaration's actual
 consumer replay. Do not accept either inventory code-size-only interval.
+
+### Ikumi complete state pair: private codegen recovered
+
+The complete normal and alternate state candidates in workbench/ikumi-state
+now each compare with zero differences under the pinned native profile:
+normal 71,589 bytes / 1,575 original-bound relocations; alternate 68,796 bytes /
+1,524 relocations. Both include the entire original code and both owned tables.
+The full decoded CFGs contain 19,327 / 18,587 instructions and 1,711 / 1,661
+local branches. Their real frames are 0x440 / 0x3E8, with the receiver at
+EBP-0x54 and saved ESI. The isolated header preserves the shared field layout
+and adds the observed nonvirtual alternate-state member. These are private
+candidate comparisons, without baseline source or Exact ledger credit yet.
+
+Recover positive ordered landing/proximity branches before animation, native
+frame/integer threshold immediates, fourteen alternate and sixteen normal
+original epilogue exits and separate repeat exits in states 178/249/300.
+State 178 actually stores its updated velocity twice before its clamp. The
+alternate state 308 performs a random-facing branch, then overwrites the
+result unconditionally at 006A2F1A before emission. Typed Ghidra removes that
+branch; the complete original instructions establish both paths and the
+following overwrite. Normal mode retains two random choices instead. Keep
+these original stores and RNG order rather than treating decompilation as
+complete original source.
+
+Next integrate the real UpdateAlternateState declaration with the actual
+shared-header consumer comparisons, then compile and compare both final
+sources canonically. Keep the temporary view until that integration completes;
+never replace the accepted shared header with the isolated view.
