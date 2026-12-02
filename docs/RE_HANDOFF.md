@@ -2325,3 +2325,14 @@ internal branch targets are reviewed. The shared Shiori source structure
 was independently checked against this owner's original calls and constant
 payloads. No shared-header changes or all-unit replay. Certificate:
 docs/evidence/character-14-slot05-exact.json. The large state/action owners remain open.
+
+### MizukaB Slot05 complete exact recovery
+
+Character18::Slot05 at 0x004D6F50 is now accepted in
+src/Character18Cpu.cpp: 16,912/16,912 bytes, 341 independently
+original-bound relocations, zero differences after selected native replay.
+The native vtable, 4,368-instruction full boundary, 0xD0 frame and all 818
+internal branch targets are reviewed. The shared Mizuka source structure
+was independently checked against this owner's original calls and constant
+payloads. No shared-header changes or all-unit replay. Certificate:
+docs/evidence/character-18-slot05-exact.json. The large state/action owners remain open.

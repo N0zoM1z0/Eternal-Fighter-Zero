@@ -9064,3 +9064,19 @@ selected-replays all 15,066 bytes and 297 relocations with zero differences.
 No shared header or existing consumer source changed. Complete certificate:
 docs/evidence/character-14-slot05-exact.json. This closes the CPU owner only; larger state/action owners remain
 open.
+
+### MizukaB exact CPU decision owner
+
+Character18::Slot05 at 0x004D6F50 is selected by native vtable
+operand 0x00788504. The complete 16,912-byte owner ends at
+RET 0x004DB15F; the next owner starts immediately at
+0x004DB160. All 4,368 instructions and 818 internal direct branch
+destinations were reviewed, with no owned switch data. The native frame is
+0xD0 and the receiver is at EBP-0x14. This authored decision tree is structurally
+shared with Mizuka, but every EFZ operand was checked independently: 104
+RandomRange calls, four CollisionSide calls, one fabs call and 232 complete
+IEEE-754 constant references. Natural C++ in src/Character18Cpu.cpp
+selected-replays all 16,912 bytes and 341 relocations with zero differences.
+No shared header or existing consumer source changed. Complete certificate:
+docs/evidence/character-18-slot05-exact.json. This closes the CPU owner only; larger state/action owners remain
+open.
