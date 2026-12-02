@@ -3026,3 +3026,20 @@ owner replay; the completed draft was removed.
 Kano Slot02 at 00657EA0 is the next bounded command owner. His large state
 candidate at 006429C0 remains independently open, including its older
 concrete-register gap. Continue on main with selected complete comparisons.
+
+### Kano Slot02 complete exact recovery
+
+Character20::Slot02 at 0x00657EA0 is strict Exact in
+src/Character20Commands.cpp: 5,029 bytes, zero relocations, zero differences
+after final-source selected replay. All fifteen history scans, 1,453
+instructions, 223 local branches, vtable operand 00788C80, 0x0C frame and
+complete return/alignment boundary are reviewed. Preserve actual scan windows,
+the first scan's 0xAA/0xA0 result asymmetry, five-frame bit-8 rising edge and
+default command 99. Certificate: docs/evidence/character-20-slot02-exact.json.
+No shared-header edits or other owner replay; the completed draft was removed.
+
+The large Kano state candidate remains open independently. Ikumi's effect
+owners at 006B06F0/006B7900 have existing field views and reviewed complete
+boundaries; inspect their actual shared declarations and call relationship
+before reconstructing them. Do not revive the parked state compiler controls
+without new evidence that predicts a different result.

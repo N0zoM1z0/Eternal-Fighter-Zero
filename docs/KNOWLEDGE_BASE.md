@@ -10614,3 +10614,26 @@ use their actual increments. Two complete airborne button gates retain their
 positive sequence/frame/collision conditions and original shared returns.
 No shared header changed, no other unit was replayed, and the completed
 action draft was removed. Kano's state and command owners remain separate.
+
+### Kano exact command recognition
+
+Character20::Slot02 at 0x00657EA0 is strict Exact in
+src/Character20Commands.cpp: 5,029/5,029 complete native bytes, zero COFF
+relocations and zero differences after final-source selected replay. All
+1,453 instructions, 223 local branches, vtable operand 00788C80, 0x0C frame,
+EBP-0xC receiver, index at -4, buttons at -5 and stage at -6 are reviewed.
+RET at 00659244 ends the owner at 00659245, before eleven CC bytes and the
+next function at 00659250. Certificate: docs/evidence/character-20-slot02-exact.json.
+
+All fifteen priority-ordered scans retain the original 180-byte circular
+history arithmetic. Their start offsets from the write cursor are
+90, 105, 90, 90, 120, 135, 135, 135, 175, 90, 90, 135, 135, 135, 135;
+each exclusive end is cursor+180. The default command remains 99.
+The first meter-gated motion returns a button-adjusted 0xAA base when the
+button follows the final direction, but a 0xA0 base when both arrive at the
+same history entry. Preserve that observed asymmetry. The ninth scan requires
+bit 8 clear and then set within five frames, producing command six; it is a
+rising-edge test, despite the provisional decompiler boolean suggesting
+release state. Facing-dependent directions, state-96 command 53 and the
+remaining movement/button priorities remain distinct. No shared-header edits,
+other owner replay or completed draft remains for this unit.

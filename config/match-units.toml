@@ -263548,3 +263548,13 @@ type = "REL32"
 symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
 target = 0x0040F170
 evidence = "EFZ.exe 006574E5 original direct call to 0040F170; established canonical symbol ?ClearBufferedButtons@Secondary@@QAEXXZ."
+
+[units.character-20-slot02]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character20Commands.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-20-slot02/Character20Commands.obj"
+symbol = "?Slot02@Character20@@UAEXXZ"
+target_address = 0x00657EA0
+size = 5029
