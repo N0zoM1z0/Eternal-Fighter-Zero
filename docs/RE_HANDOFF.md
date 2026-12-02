@@ -2659,3 +2659,24 @@ Original vtable operand 0x00788F60, 1,412 instructions, 228 local branches,
 complete boundary and 0xC frame are reviewed. Certificate:
 docs/evidence/character-16-slot02-exact.json. No shared-header changes or
 other unit replay. The completed draft was removed.
+
+### Kaori Slot07 complete exact recovery
+
+Character13::Slot07 at 0x00640710 is strict Exact in
+src/Character13Effects.cpp: 8,880/8,880 bytes including all 72 address-table
+and 100 selector bytes, 99 original-bound relocations and zero differences
+after final promoted-source canonical selected replay. Original vtable
+operand 0x00788C14, 2,075 instructions, 132 direct branches, 17 cases,
+18 table destinations and 0x14C frame are reviewed. All 29 floating conversions
+use ordinary casts; preserve the actual sixteen RNG call/weight order and
+six explicit early switch breaks. Certificate:
+docs/evidence/character-13-slot07-exact.json. No shared-header changes or
+other owner replay. The completed draft was removed.
+
+Remaining review is concentrated in the CRT region, plus the
+13-byte thiscall at 006D2410 whose origin remains unproven. Source candidates
+for larger state owners remain separate from Exact. Useful next reconstruction:
+EX Nanase Slot07 at 006D6E40 (9,648 bytes including tables), Kaori Slot04 at
+006390E0, or the complete NayukiB Slot07 at 007472C0. Use original bytes and
+selected comparisons; do not repeat parked register/scope controls without
+new evidence.

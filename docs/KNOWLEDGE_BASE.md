@@ -9792,3 +9792,42 @@ ordered equality semantics, positive command-number terms, single unsigned
 stage byte and explicit == 1 release test. Source uses normal C++ loops and
 fields. Shared headers are unchanged; only this new source unit was replayed.
 The completed draft was removed; large Akiko state/effect owners remain open.
+
+### Kaori exact local-effect owner
+
+Character13::Slot07 at 0x00640710 is strict Exact in
+src/Character13Effects.cpp. The complete contribution is 8,880 bytes:
+8,708 code bytes through RET at 0x00642913, the 72-byte/18-entry address
+table at 0x00642914 and 100 selector bytes at 0x0064295C, ending directly at
+the next state owner 0x006429C0. Original vtable operand 0x00788C14,
+2,075 instructions, 132 direct branches, the indirect dispatch, all 18
+original instruction-start targets, 17 explicit cases (400..411, 495..499),
+83 default selectors, 0x14C frame, EBP-0x5C receiver and saved EBX/ESI are
+reviewed. Final promoted-source canonical selected replay of character-13-slot07
+compares every byte with zero differences. Certificate:
+docs/evidence/character-13-slot07-exact.json.
+
+All 99 relocations independently bind 47 direct calls, 32 initialized floating
+operands and 20 local operands, including both dispatch addresses and every
+table entry. There are 29 ordinary floating-to-integer casts, sixteen rand
+calls, nineteen virtual effect emissions and 26 virtual removals; all virtual
+receivers remain this. Typed read-only analysis models the real 72-byte spawn
+object and the real __ftol2 ST0 input/EDX:EAX result, preserving every cast
+input without introducing source ABI wrappers or target patches.
+
+Keep state 496's positive emission condition: states outside 0x53..0x56,
+or state 0x53/0x54 with frame > 1. Its active-animation body follows the emit
+body in native code. Negative facing offsets use subtraction of the positive
+product. In state 497, original successive velocity weights are 1.2/0.7/1.7
+for X and 0.6/0.9/1.4 for Y; state 498 uses 1.0/0.5/1.5 and 0.5/0.8/1.2.
+Provisional expression trees reversed the first and last terms. Preserve the
+actual RNG call/weight sequence even where instruction shapes still agree.
+
+Six original early edges jump directly to loop continuation 0x006428F3,
+not an intermediate case-end jump: the spawn branches in states 405..407,
+the state-496 burst and the expired state-497/498 branches. Ordinary switch
+breaks at those actual source scopes restore all six destinations. Complete
+code/table comparison established acceptance, rather than instruction counts
+or abstract shapes. Shared headers are unchanged; only this new owner was
+replayed. The completed workbench draft was removed. Kaori's large state and
+action owners, the open NayukiB state draft and whole-game closure remain open.
