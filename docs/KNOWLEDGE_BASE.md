@@ -9032,3 +9032,19 @@ Do not retain a byte-neutral continuation control or add arbitrary empty
 conditions merely to rotate the cursor. The full native-bound candidate
 still has its original 0x244 frame, all 1,205 relocations, and 40 byte
 differences confined to the state-256 animation tick.
+
+### Kano exact CPU decision owner
+
+Character20::Slot05 at 0x00659250 is selected by native vtable
+operand 0x00788C8C. The complete 15,066-byte owner ends at
+RET 0x0065CD29; six following CC bytes are excluded before
+0x0065CD30. All 3,883 instructions and 722 internal direct branch
+destinations were reviewed, with no owned switch data. The native frame is
+0xC0 and the receiver is at EBP-0x14. This authored decision tree is structurally
+shared with Shiori, but every EFZ operand was checked independently: 90
+RandomRange calls, two CollisionSide calls, one fabs call and 204 complete
+IEEE-754 constant references. Natural C++ in src/Character20Cpu.cpp
+selected-replays all 15,066 bytes and 297 relocations with zero differences.
+No shared header or existing consumer source changed. Complete certificate:
+docs/evidence/character-20-slot05-exact.json. This closes the CPU owner only; larger state/action owners remain
+open.

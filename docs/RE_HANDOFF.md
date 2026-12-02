@@ -2303,3 +2303,14 @@ advancing a clipped surface pointer beyond its last row. Six independent
 clipping and pitched-buffer index checks pass; these do not execute
 the game. The native EDI save and register loop remain unmatched,
 so no Exact claim. Run workbench/video-fill/verify_progress.py only.
+
+### Kano Slot05 complete exact recovery
+
+Character20::Slot05 at 0x00659250 is now accepted in
+src/Character20Cpu.cpp: 15,066/15,066 bytes, 297 independently
+original-bound relocations, zero differences after selected native replay.
+The native vtable, 3,883-instruction full boundary, 0xC0 frame and all 722
+internal branch targets are reviewed. The shared Shiori source structure
+was independently checked against this owner's original calls and constant
+payloads. No shared-header changes or all-unit replay. Certificate:
+docs/evidence/character-20-slot05-exact.json. The large state/action owners remain open.

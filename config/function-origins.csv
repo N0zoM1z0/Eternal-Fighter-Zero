@@ -419,7 +419,7 @@ address,origin,status,evidence
 0x00657B70,authored,reviewed,docs/KNOWLEDGE_BASE.md#kano-character20-slot08-exact
 0x00657E70,authored,reviewed,docs/KNOWLEDGE_BASE.md#kano-character20-lifecycle-exact
 0x00657EA0,unknown,unreviewed,
-0x00659250,unknown,unreviewed,
+0x00659250,authored,reviewed,docs/KNOWLEDGE_BASE.md#kano-exact-cpu-decision-owner
 0x0065CD30,unknown,unreviewed,
 0x00667570,authored,reviewed,workbench/character19-slot06/README.md#complete-native-contribution-and-canonical-candidate
 0x00675C80,authored,reviewed,docs/KNOWLEDGE_BASE.md#character-constructor-allocation-review
