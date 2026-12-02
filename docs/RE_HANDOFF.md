@@ -1648,9 +1648,9 @@ The latest pass keeps one explicit Character19 pointer alias for member
 access throughout the dispatcher and all case fragments. This places the
 frequently used self pointer at [ebp-0x54], matching the native this-pointer
 operand, and the local EffectSpawn at [ebp-0x50]. The compiler still stores the
-incoming this pointer separately at [ebp-0x88], so the candidate stack
-allocation is 0x2d0 versus native 0x244. The COFF symbol is 60,110 bytes
-(59,328 code + 782 switch data), while the native owner is 58,363 code + 782
+incoming this pointer separately at [ebp-0x88], so the current candidate stack
+allocation is 0x2c8 versus native 0x244. The COFF symbol is 59,998 bytes
+(59,216 code + 782 switch data), while the native owner is 58,363 code + 782
 switch data. The large selector 0x73 body is 2,302 bytes versus 2,400 native
 bytes; its normalized instruction-shape diagnostic is 624/643 instructions
 with 0.93923 similarity. The six horizontal-recovery cases remain inline and
@@ -1778,6 +1778,16 @@ preserves gravity integration before the frame-0 launch override, the
 and state-9 completion. It matches the native 188-byte interval and all
 54/54 normalized instructions; the former 194-byte helper and class
 declaration were removed. All 38 targeted Slot06 validators pass.
+
+A native-vs-source review corrected selector 0x66 (state 251): its frame-4
+branch emits context effect 0x1f, grants 45 meter and requests character sound
+1, but does not emit local effect 0x194. That local effect belongs to selector
+0x65 (state 250) and selector 0x67 (state 253). Removing the duplicate 0x194
+block from `Character19Slot06Case66.inc` brings the candidate's VC7.1
+`__ftol2` relocation count from 104 back to the native 102; the dispatcher
+COFF symbol is now 59,998 bytes with 1,215 relocations. The focused special
+impact, five-super-state and selector-dispatch validators pass. The native
+0x73 body remains the 2,400-byte largest handler; no ASM or padding was used.
 
 ## Kanna (Character19) CPU Slot07 — natural C++ port started — 2026-11-18
 

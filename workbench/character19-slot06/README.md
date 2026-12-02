@@ -305,7 +305,7 @@ The 465-byte state 250 resets frame state on entry. At frame 4 it emits context 
 
 ## Combo impact burst: selector case 0x66
 
-The 708-byte state 251 resets frame state and starts trail spacing 3 on entry. It reduces field0118 by 500 when field0120 is zero, otherwise 250, then emits context effect 0x21 at Y-50 (group 2, layer 1, palette 11), clears the frame kinematics through ResetFrame, explicitly clears horizontal deceleration, and marks one remaining hit. If the character is airborne it skips to frame 6. Frame 2 emits local effect 0x1ab at the current integer position. Frame 4 emits context effect 0x1f, grants 45 meter and character sound 1, and emits local effect 0x194 at X-80 facing/Y-40. Collision results clear before frame 5; completion returns to state 0.
+The 708-byte state 251 resets frame state and starts trail spacing 3 on entry. It reduces field0118 by 500 when field0120 is zero, otherwise 250, then emits context effect 0x21 at Y-50 (group 2, layer 1, palette 11), clears the frame kinematics through ResetFrame, explicitly clears horizontal deceleration, and marks one remaining hit. If the character is airborne it skips to frame 6. Frame 2 emits local effect 0x1ab at the current integer position. Frame 4 emits context effect 0x1f, grants 45 meter and character sound 1. It does not emit local effect 0x194; that belongs to the paired impact selector 0x65 and the damped-impact selector 0x67. Collision results clear before frame 5; completion returns to state 0.
 
 ## Damped impact finish: selector case 0x67
 

@@ -37,14 +37,6 @@ if ((self->field000a == 4) && (self->field000c == 0)) {
     self->meter = self->meter + 45;
     self->pendingCharacterSoundSlot = 1;
 
-    spawn.owner = 1;
-    spawn.type = 0x194;
-    spawn.x = (double)((int)self->positionX - (int)self->facing * 0x50);
-    spawn.y = (double)((int)self->positionY - 0x28);
-    spawn.group = 2;
-    spawn.layer = 1;
-    spawn.flag0018 = (unsigned char)self->facing;
-    self->EmitLocalEffect(&spawn);
 }
 
 if ((self->field000a == 2) && (self->field000c == 0)) {

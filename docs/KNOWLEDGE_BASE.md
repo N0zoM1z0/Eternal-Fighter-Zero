@@ -8631,3 +8631,23 @@ floating-point literal destinations were checked against their original target
 bytes. Certificate: `docs/evidence/character-19-slot05-exact.json`. This is
 a complete authored boss function, not a leaf-only substitution, ASM wrapper,
 padding or byte patch. No full cold replay was run.
+
+## Kanna Character19 Slot06 — compiler and state-boundary findings
+
+The active natural-C++ workbench reconstructs all 310 native state IDs through
+118 selector cases; it is not Exact. In the 2,400-byte selector 0x73 KO handler,
+native code makes 12 float-to-int helper calls. Across the full dispatcher the
+native `__ftol2` call count is 102. Keep conversions as natural C++ expressions:
+a shared-temporary probe collapsed the frame to 0x1d4, which is smaller than the
+native 0x244 and does not reproduce native lifetime/stack allocation. A
+`Character19 *self = this` alias places frequently used
+`self` at [EBP-0x54] and EffectSpawn at [EBP-0x50], but VC7.1 still saves incoming ECX at
+[EBP-0x88]; the current candidate frame is 0x2c8. Do not infer source scope
+from frame size alone.
+
+A native case-boundary review removed an erroneous frame-4 local effect 0x194
+from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250
+and 0x67/state 253; removing the duplicate restores candidate `__ftol2`
+relocations from 104 to 102. Continue by tracing VC7.1 /Od local lifetimes,
+temporary slot reuse and the remaining 0x84 stack-frame difference against
+the native prologue, one falsifiable source experiment at a time.

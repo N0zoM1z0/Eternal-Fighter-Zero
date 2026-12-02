@@ -248,11 +248,6 @@ for expression in (
     "spawn.facing = (facing != 1);",
     "meter = meter + 45;",
     "pendingCharacterSoundSlot = 1;",
-    "spawn.owner = 1;",
-    "spawn.type = 0x194;",
-    "spawn.x = (double)((int)positionX - (int)facing * 0x50);",
-    "spawn.y = (double)((int)positionY - 0x28);",
-    "EmitLocalEffect(&spawn);",
     "field000a == 2",
     "spawn.type = 0x1ab;",
     "field000a < 5)",
@@ -261,9 +256,10 @@ for expression in (
     "timing.animationFrameCount",
 ):
     assert expression in combo_helper, expression
-assert combo_helper.count("spawn.owner = 1;") == 2
+assert "spawn.type = 0x194;" not in combo_helper
+assert combo_helper.count("spawn.owner = 1;") == 1
 assert combo_helper.count("contextOwner->EmitEffect(&spawn);") == 2
-assert combo_helper.count("EmitLocalEffect(&spawn);") == 2
+assert combo_helper.count("EmitLocalEffect(&spawn);") == 1
 
 # Confirm the shared C++ leaf functions that replace the native helpers.
 reset = (ROOT / "src/SecondaryState.cpp").read_text()
@@ -322,5 +318,5 @@ print({
     "state_ids": [249, 250, 251, 253],
     "verified_constants": 4,
     "context_effects": 4,
-    "local_effects": 4,
+    "local_effects": 3,
 })
