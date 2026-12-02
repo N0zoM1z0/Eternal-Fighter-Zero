@@ -1,7 +1,10 @@
 """Validate Kanna Slot06's 310-byte selector and 118-entry target tables."""
 import csv
+import hashlib
+import json
 import re
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -9,7 +12,7 @@ _original_path_read_text = Path.read_text
 def _read_text_without_slot06_self_alias(self, *args, **kwargs):
     text = _original_path_read_text(self, *args, **kwargs)
     if self.suffix in (".cpp", ".inc"):
-        return text.replace("self->", "")
+        return text.replace("self->", "").replace("this->", "")
     return text
 Path.read_text = _read_text_without_slot06_self_alias
 
@@ -37,7 +40,7 @@ assert bytes(selector) == native_selector
 assert tuple(case_targets) == native_targets
 
 source = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_text()
-source = source.replace("self->", "")
+source = source.replace("self->", "").replace("this->", "")
 match = re.search(
     r"static const unsigned char Character19Slot06SelectorCases\[0x136\] = \{(.*?)\};",
     source,
@@ -85,6 +88,51 @@ assert [resolve_state(state) for state in (0, 1, 10, 11, 310, 311, 0xFFFF)] == [
 ]
 fallback_count = len([value for value in selector if value == 0x75])
 assert fallback_count == 193
+
+# The selector/case checks above are semantic. Also pin the current VC7.1 /Od
+# codegen evidence so local-lifetime regressions cannot silently regrow the
+# boss-function frame or collapse the integer conversion-result slots.
+object_path = ROOT / "build/character19-slot06/Character19Slot06.obj"
+source_path = ROOT / "workbench/character19-slot06/Character19Slot06.cpp"
+receipt = json.loads((ROOT / "workbench/character19-slot06/slot06-build.json").read_text())
+candidate = receipt["partial_candidate"]
+assert hashlib.sha256(source_path.read_bytes()).hexdigest() == candidate["source_sha256"]
+assert hashlib.sha256(object_path.read_bytes()).hexdigest() == candidate["object_sha256"]
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from coff import object_function
+code, relocations = object_function(object_path, "?Slot06@Character19@@UAEXXZ")
+assert len(code) == candidate["symbol_size"] == 58621
+assert len(relocations) == candidate["relocation_count"] == 1203
+assert code[:5] == bytes.fromhex("558bec81ec")
+frame_size = int.from_bytes(code[5:9], "little")
+assert frame_size == 0x230, hex(frame_size)
+
+relocation_text = subprocess.run(
+    ["objdump", "-r", str(object_path)],
+    check=True, capture_output=True, text=True,
+).stdout
+assert sum("__ftol2" in line for line in relocation_text.splitlines()) == 102
+
+disassembly = subprocess.run(
+    ["objdump", "-dr", "-j", ".text", "-Mintel", str(object_path)],
+    check=True, capture_output=True, text=True,
+).stdout.splitlines()
+conversion_slots = []
+for index, line in enumerate(disassembly):
+    if "DISP32" not in line or "__ftol2" not in line:
+        continue
+    for later in disassembly[index + 1:index + 8]:
+        store = re.search(
+            r"mov\s+DWORD PTR \[ebp-0x([0-9a-f]+)\],eax",
+            later, re.I,
+        )
+        if store:
+            conversion_slots.append(int(store.group(1), 16))
+            break
+assert len(conversion_slots) == 98
+assert len(set(conversion_slots)) == 98
+
 print({
     "selector_table_bytes": len(selector),
     "selector_table_matches_native": True,
@@ -92,4 +140,8 @@ print({
     "case_targets_match_native": True,
     "switch_cases": len(set(labels)),
     "fallback_state_ids": fallback_count,
+    "codegen_frame_bytes": frame_size,
+    "codegen_symbol_bytes": len(code),
+    "ftol2_calls": 102,
+    "distinct_conversion_slots": len(set(conversion_slots)),
 })

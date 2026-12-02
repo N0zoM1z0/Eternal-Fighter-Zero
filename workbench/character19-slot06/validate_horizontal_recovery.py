@@ -8,7 +8,7 @@ _original_path_read_text = Path.read_text
 def _read_text_without_slot06_self_alias(self, *args, **kwargs):
     text = _original_path_read_text(self, *args, **kwargs)
     if self.suffix in (".cpp", ".inc"):
-        return text.replace("self->", "")
+        return text.replace("self->", "").replace("this->", "")
     return text
 Path.read_text = _read_text_without_slot06_self_alias
 
@@ -85,7 +85,7 @@ for address,expected_value in constants.items():
     assert actual==expected_value,(hex(address),actual,expected_value)
 
 source=(ROOT/"workbench/character19-slot06/Character19Slot06.cpp").read_text()
-source=source.replace("self->", "")
+source=source.replace("self->", "").replace("this->", "")
 assert "Slot06UpdateHorizontalRecovery(" not in source
 case_blocks={}
 case_matches=list(re.finditer(r"^\s*case\s+(\d+)\s*:",source,re.M))

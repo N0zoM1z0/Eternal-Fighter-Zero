@@ -1,29 +1,29 @@
-self->velocityX = 0.0;
-    self->velocityY = 0.0;
+this->velocityX = 0.0;
+    this->velocityY = 0.0;
 
-    if ((self->field000a == 0) && (self->field000c == 0)) {
-        self->SetVerticalShake(3, 0);
+    if ((this->field000a == 0) && (this->field000c == 0)) {
+        this->SetVerticalShake(3, 0);
 
         spawn.type = 3;
-        spawn.x = (double)(int)self->positionX;
-        spawn.y = (double)(int)self->positionY;
+        spawn.x = (double)(int)this->positionX;
+        spawn.y = (double)(int)this->positionY;
         spawn.group = 2;
         spawn.layer = 0;
         spawn.palette = 7;
-        self->contextOwner->EmitEffect(&spawn);
+        this->contextOwner->EmitEffect(&spawn);
     }
 
-    ++self->field000c;
-    if (self->field000c >= timing.frameDuration) {
-        self->field000c = 0;
-        ++self->field000a;
-        self->attackCollisionResult = 0;
-        if (self->field000a >= timing.animationFrameCount) {
-            self->field0008 = 7;
-            if (self->inputY == 1) {
-                self->field0008 = 3;
+    ++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
+        this->field000c = 0;
+        ++this->field000a;
+        this->attackCollisionResult = 0;
+        if (this->field000a >= timing.animationFrameCount) {
+            this->field0008 = 7;
+            if (this->inputY == 1) {
+                this->field0008 = 3;
             }
-            self->FaceOpponent();
-            self->ResetPose();
+            this->FaceOpponent();
+            this->ResetPose();
         }
     }

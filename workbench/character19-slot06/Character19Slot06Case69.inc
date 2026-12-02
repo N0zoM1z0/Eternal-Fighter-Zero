@@ -1,70 +1,70 @@
-if ((self->field000a == 0) && (self->field000c == 0)) {
-    self->StartTrail(1);
-    if (self->field313c == 0) {
-        self->ResetFrame();
-        if (self->field0120 == 0) {
-            self->field0118 = self->field0118 - 500.0;
+if ((this->field000a == 0) && (this->field000c == 0)) {
+    this->StartTrail(1);
+    if (this->field313c == 0) {
+        this->ResetFrame();
+        if (this->field0120 == 0) {
+            this->field0118 = this->field0118 - 500.0;
         } else {
-            self->field0118 = self->field0118 - 250.0;
+            this->field0118 = this->field0118 - 250.0;
         }
 
         spawn.type = 0x21;
-        spawn.x = (double)(int)self->positionX;
-        spawn.y = (double)((int)self->positionY - 0x32);
+        spawn.x = (double)(int)this->positionX;
+        spawn.y = (double)((int)this->positionY - 0x32);
         spawn.group = 2;
         spawn.layer = 1;
         spawn.palette = 0xb;
-        self->contextOwner->EmitEffect(&spawn);
-        self->field313c = self->field313c + 1;
+        this->contextOwner->EmitEffect(&spawn);
+        this->field313c = this->field313c + 1;
     }
-    self->remainingHitCount = 1;
+    this->remainingHitCount = 1;
 }
 
-if ((self->field000a == 1) && (self->field000c == 0)) {
+if ((this->field000a == 1) && (this->field000c == 0)) {
     spawn.owner = 1;
     spawn.type = 0x1b9;
-    spawn.x = self->positionX;
-    spawn.y = self->positionY;
-    spawn.flag0018 = (unsigned char)self->facing;
+    spawn.x = this->positionX;
+    spawn.y = this->positionY;
+    spawn.flag0018 = (unsigned char)this->facing;
     spawn.group = 2;
     spawn.layer = 1;
-    self->EmitLocalEffect(&spawn);
+    this->EmitLocalEffect(&spawn);
 }
 
-if (self->positionY < 0.0) {
-    self->velocityY = self->velocityY + self->gravity;
+if (this->positionY < 0.0) {
+    this->velocityY = this->velocityY + this->gravity;
 }
 
-if ((self->positionY >= 0.0) || ((self->positionY + self->velocityY) < 0.0)) {
-    self->field000c = self->field000c + 1;
-    if (timing.frameDuration <= self->field000c) {
-        self->field000c = 0;
-        self->field000a = self->field000a + 1;
-        self->attackCollisionResult = 0;
+if ((this->positionY >= 0.0) || ((this->positionY + this->velocityY) < 0.0)) {
+    this->field000c = this->field000c + 1;
+    if (timing.frameDuration <= this->field000c) {
+        this->field000c = 0;
+        this->field000a = this->field000a + 1;
+        this->attackCollisionResult = 0;
 
-        if ((self->field000a == 3) && (self->field313c == 1)) {
-            self->velocityY = -3.5;
-            self->gravity = 0.015;
-            self->field313c = self->field313c + 1;
+        if ((this->field000a == 3) && (this->field313c == 1)) {
+            this->velocityY = -3.5;
+            this->gravity = 0.015;
+            this->field313c = this->field313c + 1;
         }
 
-        if ((self->field000a == 8) && (self->field3138 < 5)) {
-            self->field000a = 0;
-            self->field3138 = self->field3138 + 1;
+        if ((this->field000a == 8) && (this->field3138 < 5)) {
+            this->field000a = 0;
+            this->field3138 = this->field3138 + 1;
         }
 
-        if (self->field000a == 9) {
-            self->remainingHitCount = 1;
+        if (this->field000a == 9) {
+            this->remainingHitCount = 1;
         }
 
-        if (timing.animationFrameCount <= self->field000a) {
-            self->ResetPose();
-            self->field0008 = 9;
+        if (timing.animationFrameCount <= this->field000a) {
+            this->ResetPose();
+            this->field0008 = 9;
         }
     }
 } else {
-    self->positionY = 0.0;
-    self->ResetPose();
-    self->ResetFrame();
-    self->field0008 = 0x103;
+    this->positionY = 0.0;
+    this->ResetPose();
+    this->ResetFrame();
+    this->field0008 = 0x103;
 }

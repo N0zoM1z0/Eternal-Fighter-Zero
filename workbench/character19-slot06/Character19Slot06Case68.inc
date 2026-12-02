@@ -1,38 +1,38 @@
-if ((self->field000a == 0) && (self->field000c == 0)) {
-    self->ResetFrame();
-    self->remainingHitCount = 2;
+if ((this->field000a == 0) && (this->field000c == 0)) {
+    this->ResetFrame();
+    this->remainingHitCount = 2;
 }
 
-if ((self->positionY < 0.0) &&
-    ((self->velocityY = self->velocityY + self->gravity),
-     ((self->positionY + self->velocityY) >= 0.0))) {
-    self->positionY = 0.0;
-    self->ResetPose();
-    self->ResetFrame();
-    self->field0008 = 0x103;
+if ((this->positionY < 0.0) &&
+    ((this->velocityY = this->velocityY + this->gravity),
+     ((this->positionY + this->velocityY) >= 0.0))) {
+    this->positionY = 0.0;
+    this->ResetPose();
+    this->ResetFrame();
+    this->field0008 = 0x103;
 } else {
-    ++self->field000c;
-    if (self->field000c >= timing.frameDuration) {
-        self->field000c = 0;
-        ++self->field000a;
-        self->attackCollisionResult = 0;
+    ++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
+        this->field000c = 0;
+        ++this->field000a;
+        this->attackCollisionResult = 0;
 
-        if (self->field000a == 3) {
-            self->velocityY = -2.5;
-            self->gravity = 0.045;
+        if (this->field000a == 3) {
+            this->velocityY = -2.5;
+            this->gravity = 0.045;
 
             spawn.type = 0x1b9;
-            spawn.x = self->positionX;
-            spawn.y = self->positionY;
+            spawn.x = this->positionX;
+            spawn.y = this->positionY;
             spawn.owner = 1;
-            spawn.flag0018 = (unsigned char)self->facing;
+            spawn.flag0018 = (unsigned char)this->facing;
             spawn.group = 2;
             spawn.layer = 1;
-            self->EmitLocalEffect(&spawn);
+            this->EmitLocalEffect(&spawn);
         }
 
-        if (self->field000a >= timing.animationFrameCount) {
-            self->field000a = self->field000a - 2;
+        if (this->field000a >= timing.animationFrameCount) {
+            this->field000a = this->field000a - 2;
         }
     }
 }

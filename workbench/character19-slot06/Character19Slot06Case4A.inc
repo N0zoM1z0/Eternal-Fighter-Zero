@@ -1,38 +1,38 @@
-if ((self->field000a == 0) && (self->field000c == 0)) {
-        self->field3138 = (int)(self->velocityX * 100.0);
-        self->field313c = (int)(self->velocityY * 100.0);
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        if (self->gravity == 0.0) {
-            self->gravity = 0.035;
+if ((this->field000a == 0) && (this->field000c == 0)) {
+        this->field3138 = (int)(this->velocityX * 100.0);
+        this->field313c = (int)(this->velocityY * 100.0);
+        this->velocityX = 0.0;
+        this->velocityY = 0.0;
+        if (this->gravity == 0.0) {
+            this->gravity = 0.035;
         }
-        self->guardInputFrames = 0;
-        self->outgoingPushbackVelocityX = 0.0;
-        self->hitstunFrames = 60;
+        this->guardInputFrames = 0;
+        this->outgoingPushbackVelocityX = 0.0;
+        this->hitstunFrames = 60;
     }
 
-    if ((self->hitstunFrames == 0) && (self->field3140 == 0)) {
-        self->field3140 = self->field3140 + 1;
-        self->velocityX = (double)self->field3138 * 0.01;
-        self->velocityY = (double)self->field313c * 0.01;
+    if ((this->hitstunFrames == 0) && (this->field3140 == 0)) {
+        this->field3140 = this->field3140 + 1;
+        this->velocityX = (double)this->field3138 * 0.01;
+        this->velocityY = (double)this->field313c * 0.01;
     }
 
-    if (self->hitstunFrames == 0) {
-        self->velocityY = self->velocityY + self->gravity;
+    if (this->hitstunFrames == 0) {
+        this->velocityY = this->velocityY + this->gravity;
     }
 
-    if ((self->positionY + self->velocityY) > 0.0) {
-        self->ResetFrame();
-        self->positionY = 0.0;
-        self->field0008 = 0xa9;
+    if ((this->positionY + this->velocityY) > 0.0) {
+        this->ResetFrame();
+        this->positionY = 0.0;
+        this->field0008 = 0xa9;
     } else {
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field0008 = 9;
-                self->ResetPose();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 9;
+                this->ResetPose();
             }
         }
     }

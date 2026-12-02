@@ -1,30 +1,30 @@
-if ((self->field000a == 0) && (self->field000c == 0)) {
-        self->dashMomentumFlag = 0;
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        self->positionY = 0.0;
-        self->gravity = 0.0;
-        self->guardInputFrames = 0;
-        self->outgoingPushbackVelocityX = 0.0;
-        self->horizontalDeceleration = 0.0;
+if ((this->field000a == 0) && (this->field000c == 0)) {
+        this->dashMomentumFlag = 0;
+        this->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->positionY = 0.0;
+        this->gravity = 0.0;
+        this->guardInputFrames = 0;
+        this->outgoingPushbackVelocityX = 0.0;
+        this->horizontalDeceleration = 0.0;
 
         spawn.type = 8;
-        spawn.x = (double)(int)self->positionX;
-        spawn.y = (double)(int)self->positionY;
+        spawn.x = (double)(int)this->positionX;
+        spawn.y = (double)(int)this->positionY;
         spawn.group = 2;
         spawn.layer = 1;
-        self->contextOwner->EmitEffect(&spawn);
+        this->contextOwner->EmitEffect(&spawn);
     }
 
-    ++self->field000c;
-    if (self->field000c >= timing.frameDuration) {
-        self->field000c = 0;
-        ++self->field000a;
-        if (self->field000a == timing.animationFrameCount) {
-            self->FaceOpponent();
+    ++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
+        this->field000c = 0;
+        ++this->field000a;
+        if (this->field000a == timing.animationFrameCount) {
+            this->FaceOpponent();
         }
-        if (self->field000a >= timing.animationFrameCount) {
-            self->field0008 = 0;
-            self->ResetPose();
+        if (this->field000a >= timing.animationFrameCount) {
+            this->field0008 = 0;
+            this->ResetPose();
         }
     }

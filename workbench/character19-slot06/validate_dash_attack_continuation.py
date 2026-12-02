@@ -10,7 +10,7 @@ _original_path_read_text = Path.read_text
 def _read_text_without_slot06_self_alias(self, *args, **kwargs):
     text = _original_path_read_text(self, *args, **kwargs)
     if self.suffix in (".cpp", ".inc"):
-        return text.replace("self->", "")
+        return text.replace("self->", "").replace("this->", "")
     return text
 Path.read_text = _read_text_without_slot06_self_alias
 
@@ -114,7 +114,10 @@ assert "meter = meter + 13;" in fragment
 assert "if ((field000a == 1) && (field000c == 0))" in fragment
 assert "spawn.type = 0x1a6;" in fragment
 assert "EmitLocalEffect(&spawn);" in fragment
-assert fragment.index("int cancel = 0;") < fragment.index("spawn.type = 0x1a6;")
+assert "int cancel = 0;" not in fragment
+assert "cancel = 1;" not in fragment
+assert fragment.index("if ((inputY == -1)") < fragment.index("spawn.type = 0x1a6;")
+assert "(attackCollisionResult > 1)" in fragment
 print({
     "selector": "0x52",
     "native_bytes": 611,

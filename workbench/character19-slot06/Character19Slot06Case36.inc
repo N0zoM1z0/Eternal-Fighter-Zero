@@ -1,15 +1,15 @@
-++self->field000c;
-    if (self->field000c >= timing.frameDuration) {
-        self->field000c = 0;
-        ++self->field000a;
-        if (self->field000a == timing.animationFrameCount - 1) {
-            self->FaceOpponent();
+++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
+        this->field000c = 0;
+        ++this->field000a;
+        if (this->field000a == timing.animationFrameCount - 1) {
+            this->FaceOpponent();
         }
-        if (self->field000a >= timing.animationFrameCount) {
-            self->field0008 = 7;
-            if (self->inputY == 1) {
-                self->field0008 = 3;
+        if (this->field000a >= timing.animationFrameCount) {
+            this->field0008 = 7;
+            if (this->inputY == 1) {
+                this->field0008 = 3;
             }
-            self->ResetPose();
+            this->ResetPose();
         }
     }

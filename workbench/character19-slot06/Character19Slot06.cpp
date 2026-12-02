@@ -29,11 +29,10 @@ static const unsigned char Character19Slot06SelectorCases[0x136] = {
 
 void Character19::Slot06()
 {
-    Character19 *self = this;
-    if (self->hitstopFrames > 0) {
+    if (this->hitstopFrames > 0) {
         return;
     }
-    if ((*self->opponentSlot)->hitstunFrames > 0) {
+    if ((*this->opponentSlot)->hitstunFrames > 0) {
         return;
     }
 
@@ -45,103 +44,103 @@ void Character19::Slot06()
         __declspec(align(4)) unsigned short frameDuration;
     } timing;
 
-    timing.frameDuration = self->patterns[self->field0008].frames[self->field000a].duration;
-    timing.animationFrameCount = self->patterns[self->field0008].count;
-    self->ResetLocalEffectSpawn(&spawn);
-    stateIndex = (int)self->field0008;
+    timing.frameDuration = this->patterns[this->field0008].frames[this->field000a].duration;
+    timing.animationFrameCount = this->patterns[this->field0008].count;
+    this->ResetLocalEffectSpawn(&spawn);
+    stateIndex = (int)this->field0008;
     --stateIndex;
     if ((unsigned int)stateIndex <= 0x135) {
         switch (Character19Slot06SelectorCases[stateIndex]) {
     case 0:
-        self->dashMomentumFlag = 0;
-        self->velocityX = 0.8;
-        self->velocityY = 0.0;
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field000a = 0;
+        this->dashMomentumFlag = 0;
+        this->velocityX = 0.8;
+        this->velocityY = 0.0;
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field000a = 0;
             }
         }
         break;
     case 1:
-        self->dashMomentumFlag = 0;
-        self->velocityX = -0.8;
-        self->velocityY = 0.0;
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field000a = 0;
+        this->dashMomentumFlag = 0;
+        this->velocityX = -0.8;
+        this->velocityY = 0.0;
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field000a = 0;
             }
         }
         break;
     case 2:
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        self->dashMomentumFlag = 0;
-        self->FaceOpponent();
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field000a = 0;
+        this->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->dashMomentumFlag = 0;
+        this->FaceOpponent();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field000a = 0;
             }
         }
         break;
     case 6:
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        self->dashMomentumFlag = 0;
-        self->FaceOpponent();
-        self->field000c = self->field000c + 1;
-        if (timing.frameDuration <= self->field000c) {
-            self->field000c = 0;
-            self->field000a = self->field000a + 1;
-            if (timing.animationFrameCount <= self->field000a) {
-                self->field000a = 0;
-                self->field0008 = 0;
-                self->ResetPose();
+        this->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->dashMomentumFlag = 0;
+        this->FaceOpponent();
+        this->field000c = this->field000c + 1;
+        if (timing.frameDuration <= this->field000c) {
+            this->field000c = 0;
+            this->field000a = this->field000a + 1;
+            if (timing.animationFrameCount <= this->field000a) {
+                this->field000a = 0;
+                this->field0008 = 0;
+                this->ResetPose();
             }
         }
         break;
 
     case 7:
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        self->dashMomentumFlag = 0;
-        self->FaceOpponent();
-        self->field000c = self->field000c + 1;
-        if (timing.frameDuration <= self->field000c) {
-            self->field000c = 0;
-            self->field000a = self->field000a + 1;
-            if (timing.animationFrameCount <= self->field000a) {
-                self->field000a = 0;
-                self->field0008 = 3;
-                self->ResetPose();
+        this->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->dashMomentumFlag = 0;
+        this->FaceOpponent();
+        this->field000c = this->field000c + 1;
+        if (timing.frameDuration <= this->field000c) {
+            this->field000c = 0;
+            this->field000a = this->field000a + 1;
+            if (timing.animationFrameCount <= this->field000a) {
+                this->field000a = 0;
+                this->field0008 = 3;
+                this->ResetPose();
             }
         }
         break;
 
     case 10:
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        self->dashMomentumFlag = 0;
-        self->FaceOpponent();
-        self->field000c = self->field000c + 1;
-        if (timing.frameDuration <= self->field000c) {
-            self->field000c = 0;
-            self->field000a = self->field000a + 1;
-            if (timing.animationFrameCount <= self->field000a) {
-                self->field000a = 0;
-                self->field0008 = 7;
-                if (self->inputY == 1) {
-                    self->field0008 = 3;
+        this->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->dashMomentumFlag = 0;
+        this->FaceOpponent();
+        this->field000c = this->field000c + 1;
+        if (timing.frameDuration <= this->field000c) {
+            this->field000c = 0;
+            this->field000a = this->field000a + 1;
+            if (timing.animationFrameCount <= this->field000a) {
+                this->field000a = 0;
+                this->field0008 = 7;
+                if (this->inputY == 1) {
+                    this->field0008 = 3;
                 }
-                self->ResetPose();
+                this->ResetPose();
             }
         }
         break;
@@ -189,29 +188,29 @@ void Character19::Slot06()
         break;
 
     case 18:
-        if ((self->field000a == 0) && (self->field000c == 0)) {
-            self->velocityX = 0.0;
-            self->gravity = 0.035;
+        if ((this->field000a == 0) && (this->field000c == 0)) {
+            this->velocityX = 0.0;
+            this->gravity = 0.035;
         }
-        self->velocityY = self->velocityY + self->gravity;
-        if (((self->positionY + self->velocityY) > 0.0) && (self->field000a < 2)) {
-            self->field000c = 0;
-            self->field000a = 2;
-            reinterpret_cast<unsigned char *>(&self->soundSlots[49])[1] = 7;
-            self->positionY = 0.0;
-            self->velocityY = 0.0;
-            self->gravity = 0.0;
-            self->velocityX = 0.0;
+        this->velocityY = this->velocityY + this->gravity;
+        if (((this->positionY + this->velocityY) > 0.0) && (this->field000a < 2)) {
+            this->field000c = 0;
+            this->field000a = 2;
+            reinterpret_cast<unsigned char *>(&this->soundSlots[49])[1] = 7;
+            this->positionY = 0.0;
+            this->velocityY = 0.0;
+            this->gravity = 0.0;
+            this->velocityX = 0.0;
         }
-        self->field000c = self->field000c + 1;
-        if (timing.frameDuration <= self->field000c) {
-            self->field000c = 0;
-            self->field000a = self->field000a + 1;
-            if (self->field000a == 2) {
-                self->field000a = self->field000a - 2;
+        this->field000c = this->field000c + 1;
+        if (timing.frameDuration <= this->field000c) {
+            this->field000c = 0;
+            this->field000a = this->field000a + 1;
+            if (this->field000a == 2) {
+                this->field000a = this->field000a - 2;
             }
-            if (timing.animationFrameCount <= self->field000a) {
-                self->field000a = self->field000a - 1;
+            if (timing.animationFrameCount <= this->field000a) {
+                this->field000a = this->field000a - 1;
             }
         }
         break;
@@ -331,339 +330,339 @@ void Character19::Slot06()
         break;
 
     case 58:
-        if ((self->field000a == 0) && (self->field000c == 0)) {
-            self->dashMomentumFlag = 0;
-            self->meter = self->meter + 10;
-            self->velocityX = -1.5;
-            self->velocityY = 0.0;
-            self->positionY = 0.0;
+        if ((this->field000a == 0) && (this->field000c == 0)) {
+            this->dashMomentumFlag = 0;
+            this->meter = this->meter + 10;
+            this->velocityX = -1.5;
+            this->velocityY = 0.0;
+            this->positionY = 0.0;
         }
-        self->velocityY = 0.0;
-        self->velocityX = self->velocityX + 0.06;
-        if (self->velocityX > 0.0) {
-            self->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->velocityX = this->velocityX + 0.06;
+        if (this->velocityX > 0.0) {
+            this->velocityX = 0.0;
         }
-        if ((self->positionX - 20.0 <= 0.0) || (639.0 <= self->positionX + 20.0)) {
-            self->outgoingPushbackVelocityX = self->velocityX;
+        if ((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0)) {
+            this->outgoingPushbackVelocityX = this->velocityX;
         } else {
-            self->outgoingPushbackVelocityX = 0.0;
+            this->outgoingPushbackVelocityX = 0.0;
         }
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a == timing.animationFrameCount) {
-                self->FaceOpponent();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a == timing.animationFrameCount) {
+                this->FaceOpponent();
             }
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field0008 = 0;
-                if (self->inputY == 1) {
-                    self->field0008 = 3;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 0;
+                if (this->inputY == 1) {
+                    this->field0008 = 3;
                 }
-                self->ResetPose();
+                this->ResetPose();
             }
         }
         break;
 
     case 59:
-        if ((self->field000a == 0) && (self->field000c == 0)) {
-            self->dashMomentumFlag = 0;
-            self->meter = self->meter + 15;
-            self->velocityX = -1.8;
-            self->velocityY = 0.0;
-            self->positionY = 0.0;
+        if ((this->field000a == 0) && (this->field000c == 0)) {
+            this->dashMomentumFlag = 0;
+            this->meter = this->meter + 15;
+            this->velocityX = -1.8;
+            this->velocityY = 0.0;
+            this->positionY = 0.0;
         }
-        self->velocityY = 0.0;
-        self->velocityX = self->velocityX + 0.06;
-        if (self->velocityX > 0.0) {
-            self->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->velocityX = this->velocityX + 0.06;
+        if (this->velocityX > 0.0) {
+            this->velocityX = 0.0;
         }
-        if ((self->positionX - 20.0 <= 0.0) || (639.0 <= self->positionX + 20.0)) {
-            self->outgoingPushbackVelocityX = self->velocityX;
+        if ((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0)) {
+            this->outgoingPushbackVelocityX = this->velocityX;
         } else {
-            self->outgoingPushbackVelocityX = 0.0;
+            this->outgoingPushbackVelocityX = 0.0;
         }
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a == timing.animationFrameCount) {
-                self->FaceOpponent();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a == timing.animationFrameCount) {
+                this->FaceOpponent();
             }
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field0008 = 0;
-                if (self->inputY == 1) {
-                    self->field0008 = 3;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 0;
+                if (this->inputY == 1) {
+                    this->field0008 = 3;
                 }
-                self->ResetPose();
+                this->ResetPose();
             }
         }
         break;
 
     case 60:
-        if ((self->field000a == 0) && (self->field000c == 0)) {
-            self->dashMomentumFlag = 0;
-            self->meter = self->meter + 20;
-            self->velocityX = -2.3;
-            self->velocityY = 0.0;
-            self->positionY = 0.0;
+        if ((this->field000a == 0) && (this->field000c == 0)) {
+            this->dashMomentumFlag = 0;
+            this->meter = this->meter + 20;
+            this->velocityX = -2.3;
+            this->velocityY = 0.0;
+            this->positionY = 0.0;
         }
-        self->velocityY = 0.0;
-        self->velocityX = self->velocityX + 0.06;
-        if (self->velocityX > 0.0) {
-            self->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->velocityX = this->velocityX + 0.06;
+        if (this->velocityX > 0.0) {
+            this->velocityX = 0.0;
         }
-        if ((self->positionX - 20.0 <= 0.0) || (639.0 <= self->positionX + 20.0)) {
-            self->outgoingPushbackVelocityX = self->velocityX;
+        if ((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0)) {
+            this->outgoingPushbackVelocityX = this->velocityX;
         } else {
-            self->outgoingPushbackVelocityX = 0.0;
+            this->outgoingPushbackVelocityX = 0.0;
         }
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a == timing.animationFrameCount) {
-                self->FaceOpponent();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a == timing.animationFrameCount) {
+                this->FaceOpponent();
             }
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field0008 = 0;
-                if (self->inputY == 1) {
-                    self->field0008 = 3;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 0;
+                if (this->inputY == 1) {
+                    this->field0008 = 3;
                 }
-                self->ResetPose();
+                this->ResetPose();
             }
         }
         break;
 
     case 61:
-        if ((self->field000a == 0) && (self->field000c == 0)) {
-            self->dashMomentumFlag = 0;
-            self->meter = self->meter + 10;
-            self->velocityX = -1.5;
-            self->velocityY = 0.0;
-            self->positionY = 0.0;
+        if ((this->field000a == 0) && (this->field000c == 0)) {
+            this->dashMomentumFlag = 0;
+            this->meter = this->meter + 10;
+            this->velocityX = -1.5;
+            this->velocityY = 0.0;
+            this->positionY = 0.0;
         }
-        self->velocityY = 0.0;
-        self->velocityX = self->velocityX + 0.06;
-        if (self->velocityX > 0.0) {
-            self->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->velocityX = this->velocityX + 0.06;
+        if (this->velocityX > 0.0) {
+            this->velocityX = 0.0;
         }
-        if ((self->positionX - 20.0 <= 0.0) || (639.0 <= self->positionX + 20.0)) {
-            self->outgoingPushbackVelocityX = self->velocityX;
+        if ((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0)) {
+            this->outgoingPushbackVelocityX = this->velocityX;
         } else {
-            self->outgoingPushbackVelocityX = 0.0;
+            this->outgoingPushbackVelocityX = 0.0;
         }
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a == timing.animationFrameCount) {
-                self->FaceOpponent();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a == timing.animationFrameCount) {
+                this->FaceOpponent();
             }
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field0008 = 3;
-                self->ResetPose();
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 3;
+                this->ResetPose();
             }
         }
         break;
 
     case 62:
-        if ((self->field000a == 0) && (self->field000c == 0)) {
-            self->dashMomentumFlag = 0;
-            self->meter = self->meter + 15;
-            self->velocityX = -1.8;
-            self->velocityY = 0.0;
-            self->positionY = 0.0;
+        if ((this->field000a == 0) && (this->field000c == 0)) {
+            this->dashMomentumFlag = 0;
+            this->meter = this->meter + 15;
+            this->velocityX = -1.8;
+            this->velocityY = 0.0;
+            this->positionY = 0.0;
         }
-        self->velocityY = 0.0;
-        self->velocityX = self->velocityX + 0.06;
-        if (self->velocityX > 0.0) {
-            self->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->velocityX = this->velocityX + 0.06;
+        if (this->velocityX > 0.0) {
+            this->velocityX = 0.0;
         }
-        if ((self->positionX - 20.0 <= 0.0) || (639.0 <= self->positionX + 20.0)) {
-            self->outgoingPushbackVelocityX = self->velocityX;
+        if ((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0)) {
+            this->outgoingPushbackVelocityX = this->velocityX;
         } else {
-            self->outgoingPushbackVelocityX = 0.0;
+            this->outgoingPushbackVelocityX = 0.0;
         }
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a == timing.animationFrameCount) {
-                self->FaceOpponent();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a == timing.animationFrameCount) {
+                this->FaceOpponent();
             }
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field0008 = 3;
-                self->ResetPose();
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 3;
+                this->ResetPose();
             }
         }
         break;
 
     case 63:
-        if ((self->field000a == 0) && (self->field000c == 0)) {
-            self->dashMomentumFlag = 0;
-            self->meter = self->meter + 20;
-            self->velocityX = -2.3;
-            self->velocityY = 0.0;
-            self->positionY = 0.0;
+        if ((this->field000a == 0) && (this->field000c == 0)) {
+            this->dashMomentumFlag = 0;
+            this->meter = this->meter + 20;
+            this->velocityX = -2.3;
+            this->velocityY = 0.0;
+            this->positionY = 0.0;
         }
-        self->velocityY = 0.0;
-        self->velocityX = self->velocityX + 0.06;
-        if (self->velocityX > 0.0) {
-            self->velocityX = 0.0;
+        this->velocityY = 0.0;
+        this->velocityX = this->velocityX + 0.06;
+        if (this->velocityX > 0.0) {
+            this->velocityX = 0.0;
         }
-        if ((self->positionX - 20.0 <= 0.0) || (639.0 <= self->positionX + 20.0)) {
-            self->outgoingPushbackVelocityX = self->velocityX;
+        if ((this->positionX - 20.0 <= 0.0) || (639.0 <= this->positionX + 20.0)) {
+            this->outgoingPushbackVelocityX = this->velocityX;
         } else {
-            self->outgoingPushbackVelocityX = 0.0;
+            this->outgoingPushbackVelocityX = 0.0;
         }
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a == timing.animationFrameCount) {
-                self->FaceOpponent();
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a == timing.animationFrameCount) {
+                this->FaceOpponent();
             }
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field0008 = 3;
-                self->ResetPose();
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field0008 = 3;
+                this->ResetPose();
             }
         }
         break;
 
     case 39:
-        if (self->field0120 != 0) {
-            self->field0118 = self->field0118 - 0.8;
+        if (this->field0120 != 0) {
+            this->field0118 = this->field0118 - 0.8;
         }
-        if ((self->field000a == 0) && (self->field000c == 0) && (self->field3138 == 0)) {
-            self->meter = self->meter + 30;
-            self->field3138 = self->field3138 + 1;
-            self->airActionLockFrames = self->airActionLockFrames + 0x78;
-            self->velocityX = 0.5;
-            self->velocityY = -2.5;
-            self->gravity = 0.025;
-            self->pendingContextSoundSlot = 0x1f;
+        if ((this->field000a == 0) && (this->field000c == 0) && (this->field3138 == 0)) {
+            this->meter = this->meter + 30;
+            this->field3138 = this->field3138 + 1;
+            this->airActionLockFrames = this->airActionLockFrames + 0x78;
+            this->velocityX = 0.5;
+            this->velocityY = -2.5;
+            this->gravity = 0.025;
+            this->pendingContextSoundSlot = 0x1f;
             spawn.type = 0;
-            spawn.x = (double)(int)self->positionX;
-            spawn.y = (double)(int)self->positionY;
+            spawn.x = (double)(int)this->positionX;
+            spawn.y = (double)(int)this->positionY;
             spawn.group = 2;
             spawn.layer = 1;
-            self->contextOwner->EmitEffect(&spawn);
+            this->contextOwner->EmitEffect(&spawn);
         }
-        self->velocityY = self->velocityY + self->gravity;
-        self->field000c = self->field000c + 1;
-        if (timing.frameDuration <= self->field000c) {
-            self->field000c = 0;
-            self->field000a = self->field000a + 1;
-            if (timing.animationFrameCount <= self->field000a) {
-                self->field000a = 0;
+        this->velocityY = this->velocityY + this->gravity;
+        this->field000c = this->field000c + 1;
+        if (timing.frameDuration <= this->field000c) {
+            this->field000c = 0;
+            this->field000a = this->field000a + 1;
+            if (timing.animationFrameCount <= this->field000a) {
+                this->field000a = 0;
             }
         }
-        if (((self->positionY + self->velocityY) >= 0.0) && (self->field000a > 1)) {
-            self->positionY = 0.0;
-            if (self->knockdownOnLanding == 0) {
-                self->field0008 = 0x62;
+        if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            this->positionY = 0.0;
+            if (this->knockdownOnLanding == 0) {
+                this->field0008 = 0x62;
             } else {
-                self->field0008 = 0x61;
+                this->field0008 = 0x61;
             }
-            self->ResetPose();
+            this->ResetPose();
         }
         break;
 
     case 64:
         {
-            if ((self->field000a == 0) && (self->field000c == 0)) {
-                self->velocityY = -2.6;
-                self->meter = self->meter + 15;
-                self->gravity = 0.06;
+            if ((this->field000a == 0) && (this->field000c == 0)) {
+                this->velocityY = -2.6;
+                this->meter = this->meter + 15;
+                this->gravity = 0.06;
             }
-            self->velocityX = -1.2;
-            self->velocityY = self->velocityY + self->gravity;
-            ++self->field000c;
-            if (self->field000c >= timing.frameDuration) {
-                self->field000c = 0;
-                ++self->field000a;
-                if (self->field000a >= timing.animationFrameCount) {
-                    self->field0008 = 9;
-                    self->ResetPose();
+            this->velocityX = -1.2;
+            this->velocityY = this->velocityY + this->gravity;
+            ++this->field000c;
+            if (this->field000c >= timing.frameDuration) {
+                this->field000c = 0;
+                ++this->field000a;
+                if (this->field000a >= timing.animationFrameCount) {
+                    this->field0008 = 9;
+                    this->ResetPose();
                 }
             }
-            if ((self->positionY + self->velocityY) >= 0.0) {
-                self->positionY = 0.0;
-                self->pendingContextSoundSlot = 9;
-                self->FaceOpponent();
-                self->field0008 = 0x0d;
-                self->ResetPose();
+            if ((this->positionY + this->velocityY) >= 0.0) {
+                this->positionY = 0.0;
+                this->pendingContextSoundSlot = 9;
+                this->FaceOpponent();
+                this->field0008 = 0x0d;
+                this->ResetPose();
             }
         }
         break;
 
     case 65:
         {
-            self->velocityX = 1.0;
-            self->gravity = 0.045;
-            self->dashMomentumFlag = 0;
-            if ((self->field000a == 0) && (self->field000c == 0)) {
-                self->velocityY = -2.3;
+            this->velocityX = 1.0;
+            this->gravity = 0.045;
+            this->dashMomentumFlag = 0;
+            if ((this->field000a == 0) && (this->field000c == 0)) {
+                this->velocityY = -2.3;
                 spawn.type = 8;
-                spawn.x = (double)(int)self->positionX;
-                spawn.y = (double)(int)self->positionY;
+                spawn.x = (double)(int)this->positionX;
+                spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 0;
-                self->contextOwner->EmitEffect(&spawn);
+                this->contextOwner->EmitEffect(&spawn);
             } else {
-                self->velocityY = self->velocityY + self->gravity;
+                this->velocityY = this->velocityY + this->gravity;
             }
-            ++self->field000c;
-            if (self->field000c >= timing.frameDuration) {
-                self->field000c = 0;
-                ++self->field000a;
-                if (self->field000a >= timing.animationFrameCount) {
-                    self->field0008 = 9;
-                    self->ResetPose();
+            ++this->field000c;
+            if (this->field000c >= timing.frameDuration) {
+                this->field000c = 0;
+                ++this->field000a;
+                if (this->field000a >= timing.animationFrameCount) {
+                    this->field0008 = 9;
+                    this->ResetPose();
                 }
             }
-            if ((self->positionY + self->velocityY) >= 0.0) {
-                self->positionY = 0.0;
-                self->pendingContextSoundSlot = 9;
-                self->FaceOpponent();
-                self->field0008 = 0x0d;
-                self->ResetPose();
+            if ((this->positionY + this->velocityY) >= 0.0) {
+                this->positionY = 0.0;
+                this->pendingContextSoundSlot = 9;
+                this->FaceOpponent();
+                this->field0008 = 0x0d;
+                this->ResetPose();
             }
         }
         break;
 
     case 66:
         {
-            self->velocityX = -1.0;
-            self->gravity = 0.045;
-            self->dashMomentumFlag = 0;
-            if ((self->field000a == 0) && (self->field000c == 0)) {
-                self->velocityY = -2.3;
+            this->velocityX = -1.0;
+            this->gravity = 0.045;
+            this->dashMomentumFlag = 0;
+            if ((this->field000a == 0) && (this->field000c == 0)) {
+                this->velocityY = -2.3;
                 spawn.type = 8;
-                spawn.x = (double)(int)self->positionX;
-                spawn.y = (double)(int)self->positionY;
+                spawn.x = (double)(int)this->positionX;
+                spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 0;
-                self->contextOwner->EmitEffect(&spawn);
+                this->contextOwner->EmitEffect(&spawn);
             } else {
-                self->velocityY = self->velocityY + self->gravity;
+                this->velocityY = this->velocityY + this->gravity;
             }
-            ++self->field000c;
-            if (self->field000c >= timing.frameDuration) {
-                self->field000c = 0;
-                ++self->field000a;
-                if (self->field000a >= timing.animationFrameCount) {
-                    self->field0008 = 9;
-                    self->ResetPose();
+            ++this->field000c;
+            if (this->field000c >= timing.frameDuration) {
+                this->field000c = 0;
+                ++this->field000a;
+                if (this->field000a >= timing.animationFrameCount) {
+                    this->field0008 = 9;
+                    this->ResetPose();
                 }
             }
-            if ((self->positionY + self->velocityY) >= 0.0) {
-                self->positionY = 0.0;
-                self->pendingContextSoundSlot = 9;
-                self->FaceOpponent();
-                self->field0008 = 0x0d;
-                self->ResetPose();
+            if ((this->positionY + this->velocityY) >= 0.0) {
+                this->positionY = 0.0;
+                this->pendingContextSoundSlot = 9;
+                this->FaceOpponent();
+                this->field0008 = 0x0d;
+                this->ResetPose();
             }
         }
         break;
@@ -902,7 +901,7 @@ void Character19::Slot06()
         break;
 
     case 106:
-        self->Slot06UpdateFinalFaceTransition(
+        this->Slot06UpdateFinalFaceTransition(
             timing.frameDuration, timing.animationFrameCount);
         break;
 
@@ -1116,15 +1115,15 @@ void Character19::Slot06()
     }
     } else {
 slot06FallbackState75:
-        self->dashMomentumFlag = 0;
-        self->velocityX = 0.0;
-        self->velocityY = 0.0;
-        ++self->field000c;
-        if (self->field000c >= timing.frameDuration) {
-            self->field000c = 0;
-            ++self->field000a;
-            if (self->field000a >= timing.animationFrameCount) {
-                self->field000a = 0;
+        this->dashMomentumFlag = 0;
+        this->velocityX = 0.0;
+        this->velocityY = 0.0;
+        ++this->field000c;
+        if (this->field000c >= timing.frameDuration) {
+            this->field000c = 0;
+            ++this->field000a;
+            if (this->field000a >= timing.animationFrameCount) {
+                this->field000a = 0;
             }
         }
     }

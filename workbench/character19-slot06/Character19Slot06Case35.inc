@@ -1,4 +1,4 @@
-if ((self->field000a == 0) && (self->field000c == 0)) {
+if ((this->field000a == 0) && (this->field000c == 0)) {
         spawn.type = 0x1ef;
         spawn.x = 60.0;
         spawn.y = 40.0;
@@ -6,15 +6,15 @@ if ((self->field000a == 0) && (self->field000c == 0)) {
         spawn.flag0018 = 1;
         spawn.group = 0;
         spawn.layer = 0;
-        self->EmitLocalEffect(&spawn);
+        this->EmitLocalEffect(&spawn);
     }
 
-    ++self->field000c;
-    if (self->field000c >= timing.frameDuration) {
-        self->field000c = 0;
-        ++self->field000a;
-        if (self->field000a >= timing.animationFrameCount) {
-            self->field0008 = 0;
-            self->ResetPose();
+    ++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
+        this->field000c = 0;
+        ++this->field000a;
+        if (this->field000a >= timing.animationFrameCount) {
+            this->field0008 = 0;
+            this->ResetPose();
         }
     }

@@ -1644,18 +1644,19 @@ native decrement and unsigned 0x135 range check before the selector-byte
 lookup. The shared fallback and large 0x73 body use 16-bit frame-counter
 increments and native comparison operand order; the randomValue temporary is
 scoped to case 0x70. The selected-unit validators pass after these changes.
-The latest compiler-lifetime pass keeps one explicit Character19 pointer
-alias for member access throughout the dispatcher and all case fragments.
-The current VC7.1 /Od frame is 0x234 versus native 0x244. Incoming ECX is
-spilled at [ebp-0x68], self is aliased at [ebp-0x54] (the native this-pointer
-slot), EffectSpawn is at [ebp-0x50], stateIndex at [ebp-0x60], and the switch
-selector at [ebp-0x74]. The COFF symbol is 58,636 bytes (57,854 code + 782
-switch data), while the native owner is 58,363 code + 782 switch data. The
-candidate is 509 code bytes shorter than the native owner. The large selector
-0x73 body is 2,302 bytes versus 2,400 native bytes; its normalized
-instruction-shape diagnostic is 624/643 instructions with 0.93923 similarity.
-The six horizontal-recovery cases remain inline and match their native
-instruction sequences.
+The latest compiler-lifetime pass now uses explicit `this->` member
+accesses throughout the dispatcher and all case fragments; the temporary
+Character19 pointer alias has been removed. The current VC7.1 /Od frame is
+0x230 versus native 0x244. Incoming ECX is saved directly at [ebp-0x64],
+EffectSpawn is at [ebp-0x50], stateIndex at [ebp-0x58], and the switch
+selector at [ebp-0x6c]. The COFF function symbol is 58,621 bytes (58,149 code
++ 472 jump-table bytes); the separate 310-byte selector table brings the
+candidate code plus switch data to 58,931 bytes. The native owner is 58,363
+code + 782 switch data (59,145 total), leaving a 214-byte code difference.
+The large selector 0x73 body is 2,302 bytes versus 2,400 native bytes; its
+normalized instruction-shape diagnostic is 624/643 instructions with 0.93923
+similarity. The six horizontal-recovery cases remain inline and match their
+native instruction sequences.
 
 The stack-frame reduction came from compiler-observed source lifetimes, not
 manual layout: ten paired negative/zero velocity tests now use the equivalent
@@ -1668,7 +1669,7 @@ use a short-circuit comma expression to apply gravity only when the initial
 predicates. Duplicate nested effect-frame guards were removed from
 0x4e/0x50/0x52. The dispatcher still has 102 `__ftol2` relocations and 98
 distinct conversion-result stack slots, while its frame shrank from 0x2d4
-to 0x234.
+to 0x230.
 
 The 0x40-0x42 airborne knockdown variants are now inline natural-C++ cases;
 their normalized instruction shapes match all 78/78, 96/96 and 96/96 native
@@ -1758,7 +1759,7 @@ Slot06OpponentWithinKnockbackRange leaf now uses the native signed-byte
 convention (zero means in range, nonzero means out of range); callers branch
 directly on its nonzero result. Both landing-state branches keep their two
 separate virtual ResetPose calls in native order. All 38 targeted Slot06
-validators pass after normalizing the explicit self alias in source-text
+validators pass after normalizing explicit this-> member syntax in source-text
 assertions. This remains a partial natural-C++ reconstruction, not Exact;
 the remaining code-size and stack-frame differences need further source-level
 reconstruction.
@@ -1785,7 +1786,7 @@ frame-count face-opponent event and completion reset. The case matches its
 186-byte native interval and all 55/55 normalized instructions; its former
 192-byte helper and class declaration were removed. All 38 targeted Slot06
 validators pass. The dispatcher is still not Exact: its current code extent
-is 57,854 bytes versus the native 58,363-byte extent, with 509 bytes of
+is 58,149 bytes versus the native 58,363-byte extent, with 214 bytes of
 source-level/codegen difference remaining.
 
 Selector 0x5A (state 213, aerial kickback) is now inline natural C++. It
@@ -1802,7 +1803,7 @@ branch emits context effect 0x1f, grants 45 meter and requests character sound
 102-call __ftol2 count. The shared fallback removed 143 bytes and two
 relocations. The subsequent boolean/local-lifetime pass removed another
 1,226 bytes from the 59,880-byte pre-pass candidate and reduced the frame to
-0x234; the current symbol is 58,636 bytes with 1,203 relocations. The 98
+0x230; the current symbol is 58,621 bytes with 1,203 relocations. The 98
 integer conversion-result slots remain distinct. Focused airborne-bounce,
 dash-attack, knockback, super-state, special-impact and selector-dispatch
 validators pass. The native 0x73 body remains the 2,400-byte largest handler;
@@ -1813,7 +1814,7 @@ state ID is decremented, the unsigned 0x135 check branches to the fallback,
 and selector 0x75 jumps to that same block. This removes the duplicated
 default body, reducing the dispatcher by 143 bytes. The current remaining
 dispatch mismatch is the VC7.1 switch lowering: it spills the loaded selector
-to [EBP-0x88] and emits a second upper-bound check, whereas native code keeps
+to [EBP-0x6c] and emits a second upper-bound check, whereas native code keeps
 the selector in EAX and jumps directly through the 118-entry table.
 
 ## Kanna (Character19) CPU Slot07 — natural C++ port started — 2026-11-18

@@ -1,44 +1,44 @@
-if (self->field0120 != 0) {
-    self->field0118 = self->field0118 - 0.8;
+if (this->field0120 != 0) {
+    this->field0118 = this->field0118 - 0.8;
 }
 
 
 
-if ((self->field000a == 0) && (self->field000c == 0)) {
-    self->meter = self->meter + 30;
-    self->velocityX = self->knockbackVelocityX;
-    self->velocityY = self->knockbackVelocityY;
+if ((this->field000a == 0) && (this->field000c == 0)) {
+    this->meter = this->meter + 30;
+    this->velocityX = this->knockbackVelocityX;
+    this->velocityY = this->knockbackVelocityY;
     
-    self->gravity = 0.072;
+    this->gravity = 0.072;
 }
 
-if ((self->velocityY <= 0.0) &&
-    (self->field000a < 2)) {
-    self->field000a = 1;
-    self->field000c = 0;
+if ((this->velocityY <= 0.0) &&
+    (this->field000a < 2)) {
+    this->field000a = 1;
+    this->field000c = 0;
 }
 
-if ((0.0 <= self->velocityY) && (self->field000a < 2)) {
-    self->field000a = 2;
-    self->field000c = 0;
+if ((0.0 <= this->velocityY) && (this->field000a < 2)) {
+    this->field000a = 2;
+    this->field000c = 0;
 }
 
-self->velocityY = self->velocityY + self->gravity;
-self->field000c = self->field000c + 1;
-if (timing.frameDuration <= self->field000c) {
-    self->field000c = 0;
-    self->field000a = self->field000a + 1;
-    if (timing.animationFrameCount <= self->field000a) {
-        self->field000a = self->field000a - 2;
+this->velocityY = this->velocityY + this->gravity;
+this->field000c = this->field000c + 1;
+if (timing.frameDuration <= this->field000c) {
+    this->field000c = 0;
+    this->field000a = this->field000a + 1;
+    if (timing.animationFrameCount <= this->field000a) {
+        this->field000a = this->field000a - 2;
     }
 }
 
-if (((self->positionY + self->velocityY) >= 0.0) && (self->field000a > 1)) {
-    self->positionY = 0.0;
-    if (self->knockdownOnLanding == 0) {
-        self->field0008 = 0x62;
+if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+    this->positionY = 0.0;
+    if (this->knockdownOnLanding == 0) {
+        this->field0008 = 0x62;
     } else {
-        self->field0008 = 0x61;
+        this->field0008 = 0x61;
     }
-    self->ResetPose();
+    this->ResetPose();
 }

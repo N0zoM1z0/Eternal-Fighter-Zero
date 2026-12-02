@@ -8,7 +8,7 @@ _original_path_read_text = Path.read_text
 def _read_text_without_slot06_self_alias(self, *args, **kwargs):
     text = _original_path_read_text(self, *args, **kwargs)
     if self.suffix in (".cpp", ".inc"):
-        return text.replace("self->", "")
+        return text.replace("self->", "").replace("this->", "")
     return text
 Path.read_text = _read_text_without_slot06_self_alias
 
@@ -79,7 +79,7 @@ for value, expected in [
 ]:
     assert int(value) == expected
 
-assert source.index("timing.animationFrameCount = patterns[field0008].count;") < source.index("ResetLocalEffectSpawn(&spawn);") < source.index("switch (selectorCase)")
+assert source.index("timing.animationFrameCount = patterns[field0008].count;") < source.index("ResetLocalEffectSpawn(&spawn);") < source.index("switch (Character19Slot06SelectorCases[stateIndex])")
 spawn_reset = (ROOT / "src/SecondarySpawn.cpp").read_text()
 for expression in (
     "spawn->owner = 0;",

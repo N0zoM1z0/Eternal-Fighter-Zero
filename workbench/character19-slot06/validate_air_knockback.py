@@ -8,7 +8,7 @@ _original_path_read_text = Path.read_text
 def _read_text_without_slot06_self_alias(self, *args, **kwargs):
     text = _original_path_read_text(self, *args, **kwargs)
     if self.suffix in (".cpp", ".inc"):
-        return text.replace("self->", "")
+        return text.replace("self->", "").replace("this->", "")
     return text
 Path.read_text = _read_text_without_slot06_self_alias
 
@@ -83,7 +83,7 @@ dispatcher = (ROOT / "workbench/character19-slot06/Character19Slot06.cpp").read_
 assert_selector_case(dispatcher, 81)
 assert '#include "Character19Slot06Case2F.inc"' in dispatcher
 assert "Slot06UpdateAirKnockback(" not in dispatcher
-assert dispatcher.index("ResetLocalEffectSpawn(&spawn);") < dispatcher.index("switch (selectorCase)")
+assert dispatcher.index("ResetLocalEffectSpawn(&spawn);") < dispatcher.index("switch (Character19Slot06SelectorCases[stateIndex])")
 
 # Independently recovered characters share the same state-81 semantics.
 analog = (ROOT / "src/Character23State.cpp").read_text()

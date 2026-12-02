@@ -1,18 +1,18 @@
-if ((self->health > 0) && (self->field000c > 60) && (self->field000a == 0)) {
-        self->field0008 = 0x60;
-        self->ResetPose();
-        self->dashMomentumFlag = 0;
+if ((this->health > 0) && (this->field000c > 60) && (this->field000a == 0)) {
+        this->field0008 = 0x60;
+        this->ResetPose();
+        this->dashMomentumFlag = 0;
     }
 
-    ++self->field000c;
-    if (self->field000c >= timing.frameDuration) {
-        self->field000c = 0;
-        ++self->field000a;
-        if (self->field000a == timing.animationFrameCount) {
-            self->FaceOpponent();
+    ++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
+        this->field000c = 0;
+        ++this->field000a;
+        if (this->field000a == timing.animationFrameCount) {
+            this->FaceOpponent();
         }
-        if (self->field000a >= timing.animationFrameCount) {
-            self->field0008 = 0x60;
-            self->ResetPose();
+        if (this->field000a >= timing.animationFrameCount) {
+            this->field0008 = 0x60;
+            this->ResetPose();
         }
     }

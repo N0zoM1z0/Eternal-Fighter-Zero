@@ -1,31 +1,31 @@
-self->StartTrail(3);
-self->dashMomentumFlag = 0;
+this->StartTrail(3);
+this->dashMomentumFlag = 0;
 
-self->velocityX = self->velocityX - 0.03;
-if (self->velocityX < 0.0) {
-    self->velocityX = 0.0;
+this->velocityX = this->velocityX - 0.03;
+if (this->velocityX < 0.0) {
+    this->velocityX = 0.0;
 }
 
-if ((self->field000a == 0) && (self->field000c == 0)) {
-    self->velocityX = 2.0;
-    self->velocityY = 0.0;
+if ((this->field000a == 0) && (this->field000c == 0)) {
+    this->velocityX = 2.0;
+    this->velocityY = 0.0;
 }
 
-if ((self->field000a == 1) && (self->field000c == 0)) {
-    self->meter = self->meter + 5;
-    self->pendingContextSoundSlot = (char)0x15;
-    self->remainingHitCount = 1;
+if ((this->field000a == 1) && (this->field000c == 0)) {
+    this->meter = this->meter + 5;
+    this->pendingContextSoundSlot = (char)0x15;
+    this->remainingHitCount = 1;
 }
 
-self->field000c = self->field000c + 1;
-if (timing.frameDuration <= self->field000c) {
-    self->field000c = 0;
-    self->field000a = self->field000a + 1;
-    if (self->field000a < 5) {
-        self->attackCollisionResult = 0;
+this->field000c = this->field000c + 1;
+if (timing.frameDuration <= this->field000c) {
+    this->field000c = 0;
+    this->field000a = this->field000a + 1;
+    if (this->field000a < 5) {
+        this->attackCollisionResult = 0;
     }
-    if (timing.animationFrameCount <= self->field000a) {
-        self->field0008 = 3;
-        self->ResetPose();
+    if (timing.animationFrameCount <= this->field000a) {
+        this->field0008 = 3;
+        this->ResetPose();
     }
 }

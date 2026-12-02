@@ -1,49 +1,49 @@
-self->StartTrail(3);
-    self->dashMomentumFlag = 0;
+this->StartTrail(3);
+    this->dashMomentumFlag = 0;
 
-    if (self->field000a < 3) {
-        if ((unsigned char)self->dashMomentumFlag == 0) {
-            self->velocityX = 0.0;
+    if (this->field000a < 3) {
+        if ((unsigned char)this->dashMomentumFlag == 0) {
+            this->velocityX = 0.0;
         }
-        if ((self->velocityX > 0.0) &&
-            ((unsigned char)self->dashMomentumFlag == 1)) {
-            self->velocityX = self->velocityX - 0.07;
+        if ((this->velocityX > 0.0) &&
+            ((unsigned char)this->dashMomentumFlag == 1)) {
+            this->velocityX = this->velocityX - 0.07;
         } else {
-            self->velocityX = 0.0;
-            self->dashMomentumFlag = 0;
+            this->velocityX = 0.0;
+            this->dashMomentumFlag = 0;
         }
     }
 
-    if ((self->field000a > 2) && (self->field000a < 0xf)) {
-        self->velocityY = self->velocityY + self->gravity;
-        if ((self->positionY + self->velocityY) > 0.0) {
-            self->field000c = 0;
-            self->ResetFrame();
-            self->positionY = 0.0;
-            self->field000a = 0xf;
+    if ((this->field000a > 2) && (this->field000a < 0xf)) {
+        this->velocityY = this->velocityY + this->gravity;
+        if ((this->positionY + this->velocityY) > 0.0) {
+            this->field000c = 0;
+            this->ResetFrame();
+            this->positionY = 0.0;
+            this->field000a = 0xf;
         }
     }
 
-    if ((self->field000a == 7) && (self->field000c == 0)) {
-        self->pendingContextSoundSlot = 0x14;
-        self->remainingHitCount = 1;
-        self->meter = self->meter + 35;
+    if ((this->field000a == 7) && (this->field000c == 0)) {
+        this->pendingContextSoundSlot = 0x14;
+        this->remainingHitCount = 1;
+        this->meter = this->meter + 35;
     }
 
-    ++self->field000c;
-    if (self->field000c >= timing.frameDuration) {
-        self->field000c = 0;
-        ++self->field000a;
-        if (self->field000a < 3) {
-            self->attackCollisionResult = 0;
+    ++this->field000c;
+    if (this->field000c >= timing.frameDuration) {
+        this->field000c = 0;
+        ++this->field000a;
+        if (this->field000a < 3) {
+            this->attackCollisionResult = 0;
         }
-        if (self->field000a == 3) {
-            self->velocityX = 1.5;
-            self->velocityY = -1.5;
-            self->gravity = 0.032;
+        if (this->field000a == 3) {
+            this->velocityX = 1.5;
+            this->velocityY = -1.5;
+            this->gravity = 0.032;
         }
-        if (self->field000a >= timing.animationFrameCount) {
-            self->field0008 = 0;
-            self->ResetPose();
+        if (this->field000a >= timing.animationFrameCount) {
+            this->field0008 = 0;
+            this->ResetPose();
         }
     }

@@ -8640,11 +8640,12 @@ native code makes 12 float-to-int helper calls. Across the full dispatcher the
 native `__ftol2` call count is 102. Keep conversions as natural C++ expressions:
 a shared-temporary probe collapsed the frame to 0x1d4, which is smaller than the
 native 0x244 and does not reproduce native lifetime/stack allocation. A
-`Character19 *self = this` alias currently places `self` at [EBP-0x54]
-(the native this-pointer slot) and EffectSpawn at [EBP-0x50]; VC7.1 first
-spills incoming ECX at [EBP-0x68], stateIndex at [EBP-0x60], and the switch
-selector at [EBP-0x74]. The current candidate frame is 0x234, sixteen bytes
-smaller than native. Do not infer source scope from frame size alone.
+The dispatcher now uses explicit `this->` member accesses without a
+`Character19 *self = this` alias. VC7.1 saves incoming ECX directly at
+[EBP-0x64], keeps EffectSpawn at [EBP-0x50], stateIndex at [EBP-0x58], and
+the switch selector at [EBP-0x6c]. The current candidate frame is 0x230,
+twenty bytes smaller than native. Do not infer source scope from frame size
+alone.
 
 Selectors 0x41/0x42 originally reused the dispatcher stateIndex local for
 four position conversions, collapsing their native-distinct stack temporaries
@@ -8663,10 +8664,13 @@ preserves the conditional gravity update, and five dash-attack cancel locals
 became direct predicates. Duplicate nested effect-frame guards were removed
 from selectors 0x4e/0x50/0x52.
 
-The dispatcher frame is now 0x234 versus native 0x244, with 102 __ftol2
-calls and 98 distinct conversion-result stack slots unchanged. Its COFF symbol
-is 58,636 bytes (57,854 code + 782 switch bytes), versus native 58,363 code +
-782 switch bytes: 509 code bytes remain. The largest selector 0x73 is still
+The dispatcher frame is now 0x230 versus native 0x244, with 102 __ftol2
+calls and 98 distinct conversion-result stack slots unchanged. Its COFF
+function symbol is 58,621 bytes (58,149 code + 472 jump-table bytes); the
+separate 310-byte selector table brings candidate code plus switch data to
+58,931 bytes. Native is 58,363 code + 782 switch bytes (59,145 total), leaving
+214 code bytes. The no-alias form also removes one saved-this copy from the
+prologue. The largest selector 0x73 is still
 2,302 candidate bytes versus 2,400 native bytes, with 624/643 normalized
 instructions and 0.93923 similarity. These are source/compiler experiments;
 no ASM or padding was used.
@@ -8675,7 +8679,7 @@ The selector source now mirrors the native branch structure: decrement the
 state ID unconditionally, compare it unsigned against 0x135, enter the
 selector-byte switch only in range, and route selector 0x75 plus out-of-range
 IDs to one shared C++ label. This removes the duplicate default handler.
-The candidate still spills the selector to [EBP-0x88] and checks it against
+The candidate still spills the selector to [EBP-0x6c] and checks it against
 0x75 before the jump table; native code keeps it in EAX and dispatches
 directly. VC7.1 /Od probes with register locals and __assume did not remove
 that spill or check. Removing the self alias reduced the frame by four bytes
@@ -8691,7 +8695,7 @@ machine-code emission 0x107B1490, and scratch cursor 0x108A7D0C. Its trace
 records C2 request opcodes 0x01 and 0xC5. These addresses are valid only for
 that exact C2 build. The trace has not yet been run on EFZ Slot06; next capture
 the dispatch-prologue span and compare C2 register requests around the
-selector spill at [EBP-0x88] against the native EAX-only jump-table dispatch.
+selector spill at [EBP-0x6c] against the native EAX-only jump-table dispatch.
 
 A native case-boundary review removed an erroneous frame-4 local effect 0x194
 from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250

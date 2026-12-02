@@ -1,85 +1,85 @@
-if ((self->field000a == 0) && (self->field000c == 0)) {
-    self->FaceOpponent();
-    self->velocityX = 0.0;
+if ((this->field000a == 0) && (this->field000c == 0)) {
+    this->FaceOpponent();
+    this->velocityX = 0.0;
 }
 
-self->field3140 = self->field3140 + 1;
-if (self->field3148 < self->field3140) {
-    if ((self->inputY == -1) && (self->airActionCount < 2)) {
-        self->airActionCount = self->airActionCount + 1;
-        self->field0008 = 0x0e;
-        if (self->inputX == self->facing) {
-            self->field0008 = 0x0f;
+this->field3140 = this->field3140 + 1;
+if (this->field3148 < this->field3140) {
+    if ((this->inputY == -1) && (this->airActionCount < 2)) {
+        this->airActionCount = this->airActionCount + 1;
+        this->field0008 = 0x0e;
+        if (this->inputX == this->facing) {
+            this->field0008 = 0x0f;
         }
-        if (self->inputX == -self->facing) {
-            self->field0008 = 0x10;
+        if (this->inputX == -this->facing) {
+            this->field0008 = 0x10;
         }
-        self->attackCollisionResult = 0;
-        self->ResetPose();
+        this->attackCollisionResult = 0;
+        this->ResetPose();
         return;
     }
 
-    if (self->inputY == 1) {
-        self->field0008 = 9;
-        if ((self->airActionCount < 2) && (self->inputX != 0) &&
-            (self->field015c < 3)) {
-            self->airActionCount = self->airActionCount + 1;
-            if (self->inputX == self->facing) {
-                self->field0008 = 0x12;
+    if (this->inputY == 1) {
+        this->field0008 = 9;
+        if ((this->airActionCount < 2) && (this->inputX != 0) &&
+            (this->field015c < 3)) {
+            this->airActionCount = this->airActionCount + 1;
+            if (this->inputX == this->facing) {
+                this->field0008 = 0x12;
             }
-            if (self->inputX == -self->facing) {
-                self->field0008 = 0x14;
+            if (this->inputX == -this->facing) {
+                this->field0008 = 0x14;
             }
-            self->attackCollisionResult = 0;
-            self->ResetPose();
+            this->attackCollisionResult = 0;
+            this->ResetPose();
             return;
         }
-        self->ResetPose();
+        this->ResetPose();
         return;
     }
 
-    if ((self->airActionCount < 2) && (self->field015c < 3)) {
-        if (self->inputX == self->facing) {
-            self->field0008 = 0x11;
-            self->airActionCount = self->airActionCount + 1;
-            self->ResetPose();
-            self->attackCollisionResult = 0;
+    if ((this->airActionCount < 2) && (this->field015c < 3)) {
+        if (this->inputX == this->facing) {
+            this->field0008 = 0x11;
+            this->airActionCount = this->airActionCount + 1;
+            this->ResetPose();
+            this->attackCollisionResult = 0;
             return;
         }
-        if (self->inputX == -self->facing) {
-            self->field0008 = 0x13;
-            self->airActionCount = self->airActionCount + 1;
-            self->ResetPose();
-            self->attackCollisionResult = 0;
+        if (this->inputX == -this->facing) {
+            this->field0008 = 0x13;
+            this->airActionCount = this->airActionCount + 1;
+            this->ResetPose();
+            this->attackCollisionResult = 0;
             return;
         }
     }
 }
 
-if ((self->field000a == 3) && (self->field000c == 0)) {
-    self->gravity = 0.045;
-    self->velocityY = -2.5;
-    self->pendingCharacterSoundSlot = 0;
+if ((this->field000a == 3) && (this->field000c == 0)) {
+    this->gravity = 0.045;
+    this->velocityY = -2.5;
+    this->pendingCharacterSoundSlot = 0;
 }
 
-if (self->field000a > 4) {
-    self->velocityY = self->velocityY + self->gravity;
+if (this->field000a > 4) {
+    this->velocityY = this->velocityY + this->gravity;
 }
 
-self->field000c = self->field000c + 1;
-if (timing.frameDuration <= self->field000c) {
-    self->field000c = 0;
-    self->field000a = self->field000a + 1;
-    if (timing.animationFrameCount <= self->field000a) {
-        self->field0008 = 0x0a;
-        self->ResetPose();
+this->field000c = this->field000c + 1;
+if (timing.frameDuration <= this->field000c) {
+    this->field000c = 0;
+    this->field000a = this->field000a + 1;
+    if (timing.animationFrameCount <= this->field000a) {
+        this->field0008 = 0x0a;
+        this->ResetPose();
     }
 }
 
-if ((self->positionY + self->velocityY >= 0.0) && (self->field000a > 3)) {
-    self->positionY = 0.0;
-    self->pendingContextSoundSlot = 9;
-    self->FaceOpponent();
-    self->field0008 = 0x0d;
-    self->ResetPose();
+if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+    this->positionY = 0.0;
+    this->pendingContextSoundSlot = 9;
+    this->FaceOpponent();
+    this->field0008 = 0x0d;
+    this->ResetPose();
 }
