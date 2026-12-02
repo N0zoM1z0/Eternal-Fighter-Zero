@@ -1,5 +1,5 @@
-// Sayuri complete state-update candidate at 0x00434060 (not Exact).
-#include "../../src/CharacterViews.h"
+// Sayuri state and animation update at 0x00434060.
+#include "CharacterViews.h"
 void Character09::Slot06()
 {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;

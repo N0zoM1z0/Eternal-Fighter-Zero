@@ -43,6 +43,12 @@ recorded hashes; never edit those hashes to manufacture freshness.
 
 ## Latest completed reconstruction
 
+Sayuri Slot06 is accepted in `src/Character09State.cpp`: 74,610 complete
+bytes including both tables, 1,736 original-bound relocations, zero differences
+after final-source selected replay. All 129 explicit states and the real
+default are restored. Shared headers are unchanged; the completed workbench
+was removed. Other state owners and whole-product closure remain open.
+
 Minagi Slot07 is accepted in `src/Character21Effects.cpp`: 88,174 complete
 bytes including both owned tables, 954 original-bound relocations, zero
 differences after final-source selected replay. All 68 explicit cases and
@@ -91,17 +97,6 @@ nonvirtual MarkEffectCollision declaration without changing object size;
 it has not been integrated into the shared view. The new state candidate
 uses it too. Do not replace accepted shared headers with provisional copies.
 
-## Current candidate: Sayuri Slot06
-
-The complete natural source is in `workbench/sayuri-state`; see its README.
-Native 00434060 has 74,610 complete bytes including both tables. The current
-candidate is 74,610 bytes with the original 0x51C frame, EBP-54 receiver, saved
-ESI and 1,736 relocations. No Source/Exact credit or canonical recipe exists.
-The private complete comparison now has zero differences after binding all
-1,736 original operands. Final-source canonical replay and ledger registration
-are next. Full native CFG and bounded typed partitions are retained privately.
-Shared headers are unchanged.
-
 ## Parked candidate: Nagamori Slot06
 
 Checkpoint `bb96e24` preserves
@@ -133,7 +128,6 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 | Owner | Current location / limitation |
 | --- | --- |
-| Sayuri Slot06, 00434060 | `workbench/sayuri-state`; complete natural candidate, private strict comparison zero; see current candidate above. |
 | Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, last build 63,133 vs 63,132 bytes; state-304 register joins remain open. |
 | Kanna Slot06, 00667570 | `workbench/character19-slot06`; canonical unaccepted unit `character-19-slot06`; concrete-register gap around selector 0x68. |
 | Kano Slot06, 006429C0 | `workbench/kano-state`; unfinished natural source, including the state-250 allocation frontier. |

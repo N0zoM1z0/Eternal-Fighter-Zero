@@ -10910,27 +10910,28 @@ joins. Types 454..456 retain indexed-position-first RNG operands and type 456
 makes the first decision before the second call without a named sample local.
 The obsolete semantic checker/report was removed; it supplied no Exact credit.
 
-### Sayuri complete state-update candidate
+### Sayuri complete state-update reconstruction
 
-Character09::Slot06 at 00434060 now has a complete natural C++ candidate in
-workbench/sayuri-state/Character09State-natural.cpp. The canonical contribution
-has 73,774 code bytes, 130 address entries at 0044608E and 316 selectors at
-00446296, ending at 004463D2. Vtable operand 00788150 identifies slot 6.
-Full decoding covers 20,227 contiguous instructions and 1,718 direct local
-branches; all table destinations are distinct native instruction starts.
-The 129 explicit cases and 187 default selectors are covered by fourteen
-bounded CFG partitions without patching target bytes. State 299 is physically
-before 258. The original frame is 0x51C, receiver EBP-54, with saved ESI.
+Character09::Slot06 at 00434060 is strict Exact in src/Character09State.cpp.
+The canonical contribution has 73,774 code bytes through RET 0044608D,
+130 address entries at 0044608E and 316 selectors at 00446296, ending at
+004463D2. Vtable operand 00788150 identifies slot 6. Full decoding covers
+20,227 contiguous instructions and 1,718 direct local branches; all table
+addresses are distinct native instruction starts. The 129 explicit cases and
+187 default selectors were recovered using fourteen bounded CFG partitions.
+State 299 physically precedes 258. Frame 0x51C, EBP-54 receiver and saved ESI
+are original. Fourteen alignment bytes precede the next owner at 004463E0.
 
-The complete candidate builds to 74,610 bytes with the original frame/receiver.
-A private complete strict comparison has zero differences after binding 1,736
-original operands: 555 direct calls, 1,049 binary64 operands and 132 owned
-labels. Final-source canonical replay is pending; no Source/Exact credit was
-added. Instruction-shape diagnostics concealed 18 direct exits to case-local
-joins instead of the original epilogue; complete comparison caught them. Keep native ordered clamp tests,
-positive collision/landing paths, unsigned dash-momentum reads and actual
-word comparison immediates. State 162 really calls ResetPose twice; state 178
-really reloads/stores velocityX after its decrement. These are original
-operations, not proposed allocator controls. No accepted shared header changed.
-Continue from the current source and private .analysis/sayuri-state diagnostics;
-the generator/refinement scripts are not idempotent edits to this baseline.
+Final-source selected native replay compares all 74,610 bytes with zero
+differences and 1,736 original-bound relocations: 555 direct calls, 1,049
+initialized binary64 operands and 132 owned labels/table operands. Shared
+headers are unchanged. Certificate: docs/evidence/character-09-slot06-exact.json.
+Only character-09-slot06 was replayed; the completed workbench was removed.
+
+Preserve positive ordered landing/clamp tests, unsigned dash-momentum reads,
+actual counter comparison immediates, subtraction of positive facing offsets,
+and opponent-position-first additions. State 162 calls ResetPose twice;
+state 178 reloads/stores velocityX after its decrement. Both are original
+operations. Instruction-shape diagnostics concealed 18 direct exits to local
+joins instead of the original epilogue; complete relocated comparison caught
+them. Per-state shape/size agreement cannot establish Exact acceptance.
