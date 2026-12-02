@@ -9402,3 +9402,54 @@ reviewing every actual branch destination restored all sixteen exits.
 Only complete code/table/relocation comparison established acceptance.
 No shared headers changed or all-unit replay was run. The large state
 owners and whole-game reconstruction remain open.
+
+### Mio exact state-update owner
+
+Character11::Slot06 at 0x005736D0 is selected by original vtable operand
+0x00788894. The complete contribution is 85,052 bytes: 84,033 instruction
+bytes through RET at 0x00587F10, a 688-byte/172-entry address table at
+0x00587F11 and a 331-byte selector table at 0x005881C1. Every destination
+is a distinct original instruction start. There are 171 explicit states
+in the 1..331 selector range, plus 160 selectors taking the original
+default body. Four following CC bytes are excluded before the constructor
+at 0x00588310. Reviewed all 22,881 instructions, 2,171 direct local branches,
+the indirect dispatch, 0x51C frame and EBP-0x54 receiver. Source:
+src/Character11State.cpp. Canonical selected replay after source promotion
+is strict Exact for all 85,052 bytes and 1,853 original-bound relocations.
+Certificate: docs/evidence/character-11-state-slot06-exact.json.
+
+The relocation set independently binds 583 direct calls, 1,096 initialized
+floating operands and 174 local operands, including both dispatch addresses
+and every table entry. The direct calls include 273 ordinary C++ floating-
+to-integer conversions. All 388 virtual calls preserve the original receiver
+and slot. Six ResetFrame calls, eight virtual ResetPose calls and one
+SetHorizontalOffset call target the opponent; omitted ECX receivers in
+provisional decompilation must not silently become calls on this.
+
+Whole-owner Ghidra decompilation timed out and grew to about 2 GB; a switch
+override or floating-helper model alone did not resolve that cost. Read-only
+analysis of 22 groups of up to eight original physical states, each closed
+over actual native control flow, recovered the complete source at bounded
+cost. The largest group contained 2,378 instructions / 8,963 code bytes.
+Temporary analysis annotations model the real 72-byte EffectSpawn object,
+helper argument storage, virtual emit signature and __ftol2 consuming ST0
+and returning EDX:EAX. Its callfixup must also balance the four-byte CALL
+return-address push. Neither target bytes nor the persistent project changed.
+Authored source uses the real typed structures, methods and normal casts.
+
+Correct pointer arguments recovered discarded effect stores and six missing
+conversions in states 220/221. Preserve the ordered floating comparisons,
+lower-limit clamp first, positive landing/cancel branches, signed timer
+thresholds and unsigned dash-byte loads. The boundary XOR expressions in
+provisional output are single ordered <= tests, not two comparisons.
+State331 tests field000c >= frameDuration - 30 with the tick operand first.
+An exact instruction shape still left 60 wrong edges: seventeen landing
+branches must pass through their common case tail, while 43 other branches
+exit directly to the function epilogue. Source-level return placement restores
+the actual destinations without padding. Complete byte/table/relocation
+comparison, not instruction counts or shape, establishes this acceptance.
+
+All thirteen declared Character11 constructor/virtual owners now have strict
+Exact ledger entries. Only the new state owner was replayed for this change;
+shared headers were unchanged. Other characters' large state owners and
+whole-product reconstruction remain open.

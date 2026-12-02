@@ -2503,10 +2503,27 @@ weighted RNG evaluation order and sixteen explicit early switch breaks.
 No shared-header edits or all-unit replay. Certificate:
 docs/evidence/character-11-slot07-exact.json. The completed draft was removed.
 
-Next substantial owner: Mio Character11::Slot06 at 0x005736D0
-(84,033 inventory code bytes). Use local scripts/ghidra.py, a complete
-candidate and full native code/table boundary review. Kanna Slot06's
-40-byte mismatch remains separate. Selected builds only.
+### Mio Slot06 complete exact recovery
+
+Character11::Slot06 at 0x005736D0 is strict Exact in
+src/Character11State.cpp: 85,052/85,052 bytes, including 84,033 code bytes,
+all 688 address-table bytes and 331 selector bytes, with 1,853 original-bound
+relocations and zero differences after canonical selected native replay.
+Reviewed the complete 22,881-instruction boundary, 2,171 direct branches,
+171 explicit states, all table destinations, original vtable and 0x51C frame.
+All 273 floating conversions use ordinary casts. Preserve actual opponent
+receivers, positive branch order, timer thresholds and all 60 reviewed exit
+corrections. Complete-owner Ghidra analysis timed out; bounded read-only
+native-reachable state groups recovered all cases without increasing limits.
+No shared headers changed or all-unit replay. Certificate:
+docs/evidence/character-11-state-slot06-exact.json. The completed draft was removed.
+
+All thirteen declared Character11 constructor/virtual owners now have Exact
+ledger entries; this is owner-level codegen closure, not whole-game closure.
+Next substantial owner: NayukiB Character17::Slot06 at 0x00730710
+(56,637 inventory code bytes), original vtable operand 0x00788FD0.
+Use local scripts/ghidra.py, a complete candidate and full code/table review.
+Kanna Slot06's 40-byte mismatch remains separate. Selected builds only.
 
 ### README graphics aligned with TH10
 
