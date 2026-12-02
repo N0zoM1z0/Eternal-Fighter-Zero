@@ -10980,8 +10980,13 @@ All 138 table destinations are distinct native instruction starts, covering
 137 explicit states and the real default at 006F2FCC. The original frame is
 0x3A8, receiver EBP-54, with no extra saved registers.
 
-The complete candidate currently builds to 68,185 versus 68,267 original bytes,
-with 1,565 relocations and 162 conversions. Strict extent rejection remains
-open; no Source/Exact credit is added. Shared headers are unchanged. Continue
-from the source and private .analysis/akane-state diagnostics; generation and
-refinement scripts are not idempotent updates to the current source.
+The complete candidate now builds to 68,267 bytes with 1,565 original-bound
+relocations (397 direct calls, 1,028 binary64 operands and 140 owned labels)
+and 162 conversions. Private complete strict comparison has zero differences;
+final-source canonical replay is pending, without Source/Exact credit. Shared
+headers are unchanged. Preserve word combo-counter increments and the native
+frame >= 0 shake guards in states 309/311. Context +134E is a signed byte read
+of selection134e, not C++ pointer addition. State 162 has two pose resets and
+state 265 increments the tick twice. Complete comparison caught thirteen
+incorrect local joins after instruction-shape agreement. Continue from the
+source and private .analysis/akane-state context.

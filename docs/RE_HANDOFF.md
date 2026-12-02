@@ -107,12 +107,13 @@ uses it too. Do not replace accepted shared headers with provisional copies.
 
 The complete natural source is in `workbench/akane-state`; see its README.
 Original 006F2F20 has 68,267 complete bytes including both tables. The current
-candidate is 68,185 bytes with the original 0x3A8 frame, EBP-54 receiver,
+candidate is 68,267 bytes with the original 0x3A8 frame, EBP-54 receiver,
 no extra saved registers, 1,565 relocations and 162 floating conversions.
-Strict comparison rejects the extent mismatch; no Source/Exact credit exists.
+Private complete strict comparison has zero differences; no Source/Exact
+credit exists until final-source canonical replay and registration.
 All 18,340 native instructions are covered by thirteen bounded typed CFG
-partitions. Shared headers are unchanged. Repair per-state control/expression
-differences before original-bound relocation replay.
+partitions. Shared headers are unchanged. Bindings cover 397 calls, 1,028
+binary64 operands and 140 owned labels. Final-source selected replay is next.
 
 ## Parked candidate: Nagamori Slot06
 
@@ -145,7 +146,7 @@ No EFZ compiler or analyzer job was left running at handoff.
 
 | Owner | Current location / limitation |
 | --- | --- |
-| Akane Slot06, 006F2F20 | `workbench/akane-state`; complete natural candidate, currently -82 bytes; see above. |
+| Akane Slot06, 006F2F20 | `workbench/akane-state`; complete natural candidate, private strict comparison zero; see above. |
 | Shiori Slot06, 004136D0 | `workbench/shiori-state/ShioriState-natural-cases303-319.cpp`; complete natural candidate, last build 63,133 vs 63,132 bytes; state-304 register joins remain open. |
 | Kanna Slot06, 00667570 | `workbench/character19-slot06`; canonical unaccepted unit `character-19-slot06`; concrete-register gap around selector 0x68. |
 | Kano Slot06, 006429C0 | `workbench/kano-state`; unfinished natural source, including the state-250 allocation frontier. |

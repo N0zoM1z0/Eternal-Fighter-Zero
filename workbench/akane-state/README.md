@@ -10,9 +10,10 @@ instructions and 1,731 direct branches. The original 0x3A8 frame, EBP-54
 receiver and lack of extra saved registers are restored. Shared headers are
 unchanged.
 
-The current complete candidate is 68,185 versus 68,267 original bytes, with
-1,565 relocations and 162 floating conversions. Strict comparison rejects
-the extent mismatch. Per-state instruction-shape agreement cannot establish
+The current complete candidate is 68,267 bytes, equal to the complete original extent, with
+1,565 relocations and 162 floating conversions. Private complete strict comparison now has zero differences after binding
+397 direct calls, 1,028 initialized binary64 operands and 140 owned labels.
+Final-source canonical replay and registration remain pending. Per-state instruction-shape agreement cannot establish
 Exact or correct branch destinations.
 
 Rebuild only this complete candidate using the existing bounded frontend:
@@ -37,6 +38,9 @@ PYBUILD
 Continue from this source. Private native/operand diagnostics are retained in
 .analysis/akane-state and typed partitions in
 .analysis/ghidra/akane-state-typed-parts. Generation/refinement scripts are
-not idempotent updates. Next, repair control and expression discrepancies,
-then independently bind every original relocation and compare the complete
-contribution before canonical final-source replay or acceptance.
+not idempotent updates. Preserve ordered landing exits, actual counter immediates and word increments,
+and the native frame >= 0 shake guards in states 309/311. Context offset 134E
+is a signed byte read of selection134e, not typed pointer arithmetic. State
+162 has two pose resets and state 265 increments the tick twice. Complete
+comparison caught thirteen incorrect local joins instead of direct native
+exits. Next, move the source into src/ and run selected canonical replay.
