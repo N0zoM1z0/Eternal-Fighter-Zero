@@ -9254,3 +9254,26 @@ it with the more usual sibling addition. CPU states 5/6 implement a separate
 state-9 button response. Restore positive command-0x34 and neutral gates,
 combined hit-result/random stores, and opponent-Y-first x87 comparisons.
 No child/shared-header field change or all-unit replay was needed.
+
+### NayukiB exact CPU decision owner
+
+Character17::Slot05 at 0x00742EB0 is selected by original vtable operand
+0x00788FCC. Its complete 17,421-byte owner has 4,473 instructions, 816
+reviewed direct local branches and no switch data. RET at 0x007472BC is
+followed by three excluded CC bytes before 0x007472C0. Natural source in
+src/Character17Cpu.cpp reproduces the original 0xF8 frame and EBP-0x14 receiver.
+All 322 relocations are independently original-bound: 120 RandomRange calls,
+two CollisionSide calls, one fabs call and 199 initialized floating operands.
+Canonical selected replay after source promotion/formatting matches the whole
+owner with zero differences. Certificate:
+docs/evidence/character-17-slot05-exact.json.
+
+Ground choices depend on eleven independently evaluated opponent-state
+50..155 booleans. Four distance limits use constant - boolean * positive
+factor; multiplying by a negative factor then adding changes original codegen.
+Six close-range CPU-tail stores combine forward < 50 with a zero RNG result;
+a seventh has only the distance test. The command-10/11 choice is
+10 + (RandomRange(0,2) == 0); negative not-equal forms introduce extra NEGs.
+The original state-E8 special-command RNG, 60-frame movement base, and
+contradictory distance predicates are preserved. No shared header changed
+or all-unit replay was needed.
