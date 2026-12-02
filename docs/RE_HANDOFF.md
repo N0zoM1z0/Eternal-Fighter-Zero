@@ -2041,3 +2041,26 @@ The candidate contribution is 59,136 bytes (58,354 code + 782 data),
 nine bytes short of the native contribution, with the 0x244 frame
 and 1,205 relocations. The 41 scoped validators pass.
 These are local codegen matches, not full Exact certification.
+
+### Kanna Slot06: final effect and super-state interval recovery
+
+The native field-write sequences in 0x66, 0x69, 0x6e/0x6f and
+0x71/0x72 are reproduced, including the second remainingHitCount
+store in 0x66, per-effect palette and owner order, nested airborne
+landing exits in 0x68/0x69, native-width timers, and state-before-pose
+completion in 0x71. The first 0x1a2 effect in 0x71 retains the native
+floating-point positionX + 0.0 - 30.0 computation (the FADD zero
+and FSUB 30.0 are both present in the target). These are source
+operations, not emitted padding. The resulting register rotation
+also recovers 0x6a and 0x6b without changing those source bodies.
+
+The compiler contribution and every one of the 118 case intervals
+now have their native lengths: 59,145 bytes in total, comprising
+58,363 bytes of code and 782 bytes of switch data. Frame 0x244,
+1,205 relocations, 41 scoped validators passing. 117 case intervals
+also match normalized instructions/operands. Only 0x68 retains a
+scratch-register rotation difference after its early landing exit.
+Independent break/return, comma-condition, explicit-else, prefix,
+postfix and compound-increment probes did not resolve that join.
+Full original-bound relocation and branch comparison remains
+necessary before any Exact claim.

@@ -3,7 +3,6 @@ if ((this->field000a == 0) && (this->field000c == 0)) {
 }
 
 if ((this->field000a == 7) && (this->field000c == 0)) {
-    spawn.owner = 1;
     spawn.type = 0x195;
     spawn.x = (double)((int)this->positionX + (int)this->facing * 0x23);
     spawn.y = (double)((int)this->positionY - 0x3f);
@@ -12,11 +11,11 @@ if ((this->field000a == 7) && (this->field000c == 0)) {
     spawn.facing = (this->facing != 1);
     spawn.flag0018 = (unsigned char)this->facing;
     spawn.field0028 = 0;
+    spawn.owner = 1;
     this->EmitLocalEffect(&spawn);
 }
 
 if ((this->field000a == 8) && (this->field000c == 0)) {
-    spawn.owner = 1;
     spawn.type = 0x196;
     spawn.x = (double)((int)this->positionX + (int)this->facing * 0x50);
     spawn.y = (double)((int)this->positionY - 0x3f);
@@ -25,17 +24,18 @@ if ((this->field000a == 8) && (this->field000c == 0)) {
     spawn.facing = (this->facing != 1);
     spawn.flag0018 = (unsigned char)this->facing;
     spawn.field0028 = 0;
+    spawn.owner = 1;
     this->EmitLocalEffect(&spawn);
 
     this->meter = this->meter + 45;
     this->pendingCharacterSoundSlot = 2;
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
-    if (timing.animationFrameCount <= this->field000a) {
+    ++this->field000a;
+    if (this->field000a >= timing.animationFrameCount) {
         this->field0008 = 0;
         this->ResetPose();
     }

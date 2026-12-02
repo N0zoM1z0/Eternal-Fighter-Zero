@@ -198,7 +198,7 @@ bounce = (ROOT / "workbench/character19-slot06/Character19Slot06Case68.inc").rea
 for expression in (
     "field000a == 0", "field000c == 0", "ResetFrame();", "remainingHitCount = 2;",
     "positionY < 0.0", "velocityY = velocityY + gravity",
-    "positionY + velocityY) >= 0.0", "ResetPose();", "ResetFrame();",
+    "velocityY + positionY) >= 0.0", "ResetPose();", "ResetFrame();",
     "field0008 = 0x103;", "++field000c;", "++field000a;",
     "field000a == 3", "velocityY = -2.5;", "gravity = 0.045;",
     "spawn.type = 0x1b9;", "spawn.x = positionX;", "spawn.y = positionY;",

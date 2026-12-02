@@ -14,12 +14,12 @@ if ((this->field000a == 0) && (this->field000c == 0)) {
     this->SetTint(0xb0, 3);
 
     spawn.type = 0x46;
+    spawn.palette = 0x40;
     spawn.x = (double)(int)this->positionX;
     spawn.y = (double)((int)this->positionY - 0x28);
-    spawn.palette = 0x40;
     spawn.group = 2;
-    spawn.layer = 1;
     spawn.owner = 1;
+    spawn.layer = 1;
     this->contextOwner->EmitEffect(&spawn);
     this->remainingHitCount = 99;
 }
@@ -32,7 +32,7 @@ if ((this->field000a == 8) && (this->field000c == 0)) {
     this->SetVerticalShake(3, 0x14);
 
     spawn.type = 0x1a2;
-    spawn.x = this->positionX - 30.0;
+    spawn.x = (this->positionX + 0.0) - 30.0;
     spawn.y = this->positionY;
     spawn.flag0018 = this->facing;
     spawn.group = 2;
@@ -46,19 +46,19 @@ if ((this->field000a == 8) && (this->field000c == 0)) {
     this->pendingContextSoundSlot = 0x12;
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
+    ++this->field000a;
     this->attackCollisionResult = 0;
 
     if ((this->field000a == 0x0d) && (this->field3138 > 0)) {
         this->field000a = this->field000a - 2;
         this->field3138 = this->field3138 - 1;
     }
-    if (timing.animationFrameCount <= this->field000a) {
+    if (this->field000a >= timing.animationFrameCount) {
+        this->field0008 = 0;
         this->FaceOpponent();
         this->ResetPose();
-        this->field0008 = 0;
     }
 }

@@ -13,12 +13,12 @@ if ((this->field000a == 0) && (this->field000c == 0)) {
     this->SetTint(0xb0, 0x21);
 
     spawn.type = 0x46;
+    spawn.palette = 0x40;
     spawn.x = (double)(int)this->positionX;
     spawn.y = (double)((int)this->positionY - 0x28);
-    spawn.palette = 0x40;
     spawn.group = 2;
-    spawn.layer = 1;
     spawn.owner = 1;
+    spawn.layer = 1;
     this->contextOwner->EmitEffect(&spawn);
 }
 
@@ -37,12 +37,12 @@ if ((this->field000a == 8) && (this->field000c == 0)) {
     this->EmitLocalEffect(&spawn);
 }
 
-this->field000c = this->field000c + 1;
-if (timing.frameDuration <= this->field000c) {
+++this->field000c;
+if (this->field000c >= timing.frameDuration) {
     this->field000c = 0;
-    this->field000a = this->field000a + 1;
+    ++this->field000a;
     this->attackCollisionResult = 0;
-    if (timing.animationFrameCount <= this->field000a) {
+    if (this->field000a >= timing.animationFrameCount) {
         this->field0008 = 9;
         this->FaceOpponent();
         this->ResetPose();

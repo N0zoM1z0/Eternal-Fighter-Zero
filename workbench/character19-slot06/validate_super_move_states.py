@@ -215,7 +215,7 @@ source_helpers = {
          "hitstunFrames = 0x78;", "meter = meter - 3000;", "SetTint(0xb0, 3);",
          "spawn.type = 0x46;", "remainingHitCount = 99;",
          "SetHorizontalShake(0x32, 3);", "SetVerticalShake(3, 0x14);",
-         "spawn.type = 0x1a2;", "spawn.x = positionX - 30.0;",
+         "spawn.type = 0x1a2;", "spawn.x = (positionX + 0.0) - 30.0;",
          "spawn.x = (positionX - (double)((char)facing * 0x28)) - 30.0;",
          "spawn.flag0018 = (char)-facing;", "pendingContextSoundSlot = 0x12;",
          "field000a == 0x0d", "field3138 > 0", "field000a = field000a - 2;", "field3138 = field3138 - 1;", "FaceOpponent();", "ResetPose();")),
