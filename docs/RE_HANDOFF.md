@@ -304,6 +304,14 @@ complete callees/data before accepting an owner. In particular:
   independently supplies the array/element extents. Writable flags remain
   explicit; this adds no authored source/Exact credit. Reproducer and private
   report are `.analysis/review_crt_powers.py` and `.analysis/crt-origin-review/powers`.
+- _$I10_OUTPUT 0078351E now has complete 654-byte MT/ST origin/boundary
+  review, including all sixteen relocations and 26 independent string bytes.
+  Its RET precedes reachable trailing blocks; the complete end is 007837AC.
+  This also closes MT __fltout2 0077F9AE, all 108 bytes/five relocations.
+  Reproducer `.analysis/review_crt_i10.py`; private decimal report. No authored
+  Source/Exact credit. Next conversion candidate ___strgtold12 has a full MT
+  extent of 1,076 bytes (1,028 code plus 48 owned table), not the provisional
+  1,028-byte span; independently establish ___decimal_point before closure.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.

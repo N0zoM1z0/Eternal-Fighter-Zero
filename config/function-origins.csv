@@ -838,7 +838,7 @@ address,origin,status,evidence
 0x0077F540,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F87D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x0077F8F4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077F9AE,unknown,unreviewed,
+0x0077F9AE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
 0x0077FA1A,unknown,unreviewed,
 0x0077FA4E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077FAE0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -910,7 +910,7 @@ address,origin,status,evidence
 0x00782FC0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x0078309E,unknown,unreviewed,
 0x007834D2,unknown,unreviewed,
-0x0078351E,unknown,unreviewed,
+0x0078351E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
 0x00783C11,unknown,unreviewed,
 0x00783C90,unknown,unreviewed,
 0x00783CD1,unknown,unreviewed,

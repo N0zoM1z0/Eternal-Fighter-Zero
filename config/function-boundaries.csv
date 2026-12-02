@@ -729,3 +729,5 @@ address,end,size,status,evidence
 0x00778CFE,0x00778D11,19,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x0077B9FA,0x0077BA26,44,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x007852D2,0x00785358,134,reviewed,docs/KNOWLEDGE_BASE.md#crt-multtenpow12-and-complete-power-constant-storage
+0x0077F9AE,0x0077FA1A,108,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
+0x0078351E,0x007837AC,654,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners

@@ -11764,3 +11764,59 @@ the original threading flavor or resolve the separate C++ producer-variant
 hypothesis. The initializer evidence closes this existing CRT owner only;
 other conversion callees, linked-data source acceptance and whole-product
 closure remain open. No compiler cohort or accepted proof refresh was run.
+
+### CRT I10 OUTPUT and fltout2 complete owners
+
+Two floating-to-decimal conversion owners now have complete pinned CRT origin
+and boundary review. Every byte and relocation compares exactly, including
+original operand addends. These are library identifications, without authored
+source, Exact ledger entries or accepted proof refresh.
+
+| Input symbol | Entry | Exclusive end | Bytes | Relocations | Matching input |
+| --- | --- | --- | ---: | ---: | --- |
+| _$I10_OUTPUT | 0078351E | 007837AC | 654 | 16 | MT/ST x10fout.obj |
+| __fltout2 | 0077F9AE | 0077FA1A | 108 | 5 | MT cfout.obj |
+
+I10_OUTPUT has 228 instructions, 38 internal branches and eleven calls. Its
+single RET is at 00783785, followed by reachable trailing blocks through the
+final JMP at 007837AA back to the common epilogue. Stopping at that RET would
+omit valid code. All 654 bytes decode, every direct branch lands at an original
+instruction start, and every instruction is reachable from the entry. The
+entire input code section is this function; it owns no local tables or EH data.
+The separate fltout2 owner decodes all 45 instructions through RET 0077FA19,
+with four calls and no branches.
+
+Four complete readonly input string definitions, each with one full original-
+file occurrence, independently anchor their operands before code comparison:
+
+| Complete string including NUL | Address | Bytes |
+| --- | --- | ---: |
+| 1#QNAN | 0078DC9C | 7 |
+| 1#INF | 0078DCA4 | 6 |
+| 1#IND | 0078DCAC | 6 |
+| 1#SNAN | 0078DCB4 | 7 |
+
+All 26 defined string bytes match, without relying on the caller's address
+operands to establish identity. Other I10_OUTPUT bindings are the previously
+reviewed ___multtenpow12 007852D2, ___ld12mul 007850A0, ___shl_12 00782F65,
+___shr_12 00782F93 and ___add_12 00782F07; reviewed _strcpy entry 00778080
+with its established shared copy owner; and the independently accepted cookie
+0078F050 / fastcall checker 007781DC. fltout2 binds this complete I10_OUTPUT,
+previously reviewed ___dtold 0077F8F4, _strcpy and the same cookie pair.
+
+I10_OUTPUT records the sign, handles zero and special exponents, scales a
+finite value with the reviewed twelve-byte helpers, limits generated precision
+to 21 digits, generates an extra rounding digit, propagates decimal carry and
+trims trailing zeroes. fltout2 passes precision 17 and mode zero, stores the
+formatter result, sign and exponent in its output, then copies the complete
+result string. These observations do not establish general runtime or
+whole-product closure. Equal MT/ST I10_OUTPUT definitions do not identify the
+original threading flavor.
+
+Private reproducer `.analysis/review_crt_i10.py` validates archive member
+identity, all complete literals, independent bindings, full code and reachable
+boundaries. `.analysis/crt-origin-review/decimal/i10-fltout2-origin.json`
+retains the comparisons. The neighboring strgtold12 is still open: its MT
+function-definition auxiliary extent is 1,076 bytes, including a 48-byte
+jump table omitted by the provisional 1,028-byte inventory span; its decimal-
+point global needs independent complete-definition evidence before closure.
