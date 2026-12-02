@@ -2133,3 +2133,22 @@ were checked against both initialized COFF data and the canonical PE.
 All 55 and the new destructor pass strict full-extent replay and
 selected public-proof validation. Other historical header-dependent
 certificates were not refreshed without a replay. No full cohort run.
+
+### Kanna Slot06 canonical candidate and C2 trace
+
+The authored boundary and origin of the complete 00667570..00675C79
+contribution are now reviewed. The unfinished dispatcher uses the
+shared production class declaration, and the canonical
+character-19-slot06 candidate recipe includes all case fragments and
+all 1,205 individually verified relocation bindings. Selected
+scripts/replay-exact-units.py --unit character-19-slot06 returns the
+expected mismatch (59,105/59,145 bytes, 40 differences). No exact or
+source-complete claim was added. The 41 workbench validators pass.
+
+The Wine GDB remote module-load trace works, and a read-only local
+Windows debug-event trace of a reduced 0x68/0x69 compile establishes
+the actual scratch cursor transition after the landing state store.
+See the workbench README for trace counts and the specific request
+sequence. Full per-request tracing timed out; source join variants
+still leave the same 40-byte mismatch. Continue from this measured
+allocation window, not from an invented missing gameplay operation.

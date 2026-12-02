@@ -595,3 +595,58 @@ Slot06 diagnostic still matches all 118 native intervals, checks all
 1,205 relocations and differs in exactly the same 40 bytes of case 0x68.
 All 41 focused validators pass. The workbench no longer carries a second
 copy of the production class layout.
+
+### Complete native contribution and canonical candidate
+
+Character19 vtable 00788CE0 slot 6 independently selects 00667570.
+The reviewed contribution ends at 00675C79, comprising 58,363 code
+bytes through the RET at 0067596A, 118 original jump-table words at
+0067596B..00675B43, and 310 selector bytes at 00675B43..00675C79.
+The seven following CC alignment bytes are excluded.
+
+The candidate now uses the shared production CharacterViews.h via a
+forwarding include, not a stale independent class definition. Normal
+vc71-od-static compilation and the prior workbench include flags
+produce identical function bytes and COFF relocations. The complete
+candidate unit character-19-slot06 in config/match-units.toml binds
+all 1,205 fields individually: 248 previously established external
+call symbols, 837 original x87 literal operands checked against the
+actual initialized COFF and native PE data (68 literal symbols), two
+dispatch references and 118 compiled/native jump-table entries.
+Instruction boundaries and relocation operand positions were checked
+against the full original and candidate disassembly. All target
+addresses and local tables are explicitly reviewed.
+
+The canonical selected replay produces mismatch, 59,105/59,145
+matching bytes and exactly 40 residual bytes, all in case 0x68.
+This is not registered in matches.csv or implemented.csv. No
+comparison masks, prefix acceptance, or relaxed relocation checks
+are used.
+
+### C2 register-join tracing
+
+Wine's winedbg --gdb --no-start remote mode, rather than attaching
+host GDB to an unrelated Wine process, successfully catches c2.dll
+loading in the EFZ-owned prefix. The debugger smoke build reproduces
+the complete ordinary COFF function bytes and relocations. The pinned
+C2 request entry 10775ACC, cursor update 10776893 (cursor 108A7D0C),
+and instruction emission 107B1490 were confirmed. Whole-function
+per-request tracing was too slow for the bounded diagnostic.
+
+A reduced two-case input retaining the actual 0x68/0x69 source
+fragments was traced with Windows debug events and three hardware
+execute breakpoints. Its complete traced 1,175-byte COFF function
+and 22 relocations equal the ordinary reduced compile; 135 allocation
+requests, 134 cursor updates and 329 emission events were recorded.
+For the 0x68 state-259 assignment, request 30 chooses EAX and advances
+the cursor from 108A9738 to 108A973C. Request 31 then chooses ECX for
+the timer reload, with no intervening request. The original full
+function instead chooses EDX at 00673AAB, while the earlier assignment
+and landing calls agree. The 0x69 continuation agrees with the ordinary
+rotation. Eleven further full-function probes (goto joins, ternary,
+scope, base-qualified access, switch and comma/increment forms)
+did not reduce the residual 40 bytes. The reduced trace establishes
+the candidate allocation behavior, not the unavailable original
+compiler input. No inert expression was retained to steer allocation.
+The temporary local trace source and logs are under
+.analysis/slot06-probes/c2-remote in the live analysis environment.
