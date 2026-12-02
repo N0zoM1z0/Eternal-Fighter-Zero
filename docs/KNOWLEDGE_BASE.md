@@ -9210,3 +9210,27 @@ fractions and pending review count are visible. The first denominator remains
 provisional while classification is incomplete. Accepted local tables are
 excluded from both code totals; open authored candidates retain inventory
 code extents. Regenerate both artifacts with scripts/progress.py.
+
+### Mio exact CPU decision owner
+
+Character11::Slot05 at 0x0058EE20 is selected by original vtable operand
+0x00788890. The complete 24,697-byte owner contains 6,237 instructions,
+1,207 reviewed direct local branches and no switch data. RET at 0x00594E98
+is followed by seven excluded CC bytes before 0x00594EA0. Natural source in
+src/Character11Cpu.cpp reproduces the original 0xEC frame and EBP-0x14 receiver.
+All 444 relocations are independently original-bound: 140 RandomRange calls,
+two CollisionSide calls, one fabs call and 301 initialized floating operands.
+Canonical selected replay after source promotion/formatting matches the whole
+owner with zero differences. Certificate:
+docs/evidence/character-11-slot05-exact.json.
+
+The original +0x3150 mode selects distinct ground/air attack reactions,
+resource choices and movement probabilities. Preserve the resource boolean
+as an int in command arithmetic: an unsigned-short cast adds MOVZX operations
+and changes stack allocation. Four hit-response paths combine
+attackCollisionResult == 2 with RandomRange(0,100) < 30 before setting both
+buttonPulse[2] and inputY; separate negative early exits add jumps. The final
+neutral jump gate uses a promoted random result < 1, not == 0. Original
+x87 comparison direction matters for unordered predicates even where the
+ordinary real-number inequalities are equivalent. Existing contradictory
+state predicates remain intact. No shared header changed or all-unit replay.

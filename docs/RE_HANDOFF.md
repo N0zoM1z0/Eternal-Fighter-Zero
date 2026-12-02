@@ -2402,14 +2402,24 @@ is preserved. The resource thresholds, CPU 5/6 sequence and character-specific
 reactions are restored. No shared-header edits or all-unit replay. Certificate:
 docs/evidence/character-01-slot05-exact.json. The completed Ayu draft was removed.
 
-Next substantial CPU owner: Mio Character11::Slot05 at 0x0058EE20
-(24,697 inventory bytes). Original vtable operand 0x00788890 independently
-contains this address. Start with local scripts/ghidra.py decompile and a
-complete natural C++ candidate; the boundary/origin/Exact ledgers are still
-open for that owner. Other open CPU owners are Akiko Character16 at
-0x00726F10 (11,685 bytes) and NayukiB Character17 at 0x00742EB0 (17,421 bytes).
-Continue selected owner builds only; Kanna Slot06's 40-byte mismatch and all
-other unaccepted state/action owners remain separate work.
+### Mio Slot05 complete exact recovery
+
+Character11::Slot05 at 0x0058EE20 is strict Exact in
+src/Character11Cpu.cpp: 24,697/24,697 bytes and 444 independently original-bound
+relocations, zero differences after canonical selected native replay. The
+complete 6,237-instruction owner, all 1,207 direct local branches, original
+vtable, 0xEC frame and terminal RET are reviewed. Both +0x3150 mode decision
+trees, resource arithmetic, hit-response chains and movement choices are
+restored. Int boolean conversions and positive combined conditional stores
+recover the original temporary allocation and exits. No shared-header edits
+or all-unit replay. Certificate: docs/evidence/character-11-slot05-exact.json.
+The completed workbench draft was removed.
+
+Next substantial CPU owner: Akiko Character16::Slot05 at 0x00726F10
+(11,685 inventory bytes), then NayukiB Character17 at 0x00742EB0 (17,421 bytes).
+Start with local scripts/ghidra.py and full original boundaries. These are the
+remaining unaccepted CPU owners; Kanna Slot06's 40-byte mismatch and other
+state/action owners remain separate work. Continue selected builds only.
 
 ### README graphics aligned with TH10
 

@@ -341,7 +341,7 @@ address,origin,status,evidence
 0x0058DAB0,authored,reviewed,docs/KNOWLEDGE_BASE.md#mio-character11-lifecycle-exact
 0x0058DAC0,authored,reviewed,docs/KNOWLEDGE_BASE.md#mio-character11-lifecycle-exact
 0x0058DAF0,unknown,unreviewed,
-0x0058EE20,unknown,unreviewed,
+0x0058EE20,authored,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-cpu-decision-owner
 0x00594EA0,unknown,unreviewed,
 0x0059C4A0,unknown,unreviewed,
 0x005A9FA0,authored,reviewed,docs/KNOWLEDGE_BASE.md#character-constructor-allocation-review
