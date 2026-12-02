@@ -516,7 +516,7 @@ address,origin,status,evidence
 0x00741680,authored,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-character17-slot01-exact
 0x00741AC0,authored,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-character17-lifecycle-exact
 0x00741BC0,authored,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-character17-lifecycle-exact
-0x00741BF0,unknown,unreviewed,
+0x00741BF0,authored,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-exact-command-recognition-owner
 0x00742EB0,authored,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-exact-cpu-decision-owner
 0x007472C0,unknown,unreviewed,
 0x00750D30,authored,reviewed,docs/KNOWLEDGE_BASE.md#animated-background-owners

@@ -2478,11 +2478,21 @@ and complete C-button action priority. No shared headers changed or all-unit
 replay. Certificate: docs/evidence/character-17-slot04-exact.json.
 The completed draft was removed.
 
-Next owner: NayukiB Character17::Slot02 command recognition at 0x00741BF0
-(4,799 inventory bytes), original vtable operand 0x00788FC0, then the larger
-Mio Slot07 state owner at 0x00594EA0 (29,845 inventory bytes). Use local
-scripts/ghidra.py, complete candidates and full native boundary review.
-Kanna Slot06's 40-byte mismatch remains separate. Selected builds only.
+### NayukiB Slot02 complete exact recovery
+
+Character17::Slot02 at 0x00741BF0 is strict Exact in
+src/Character17Commands.cpp: 4,799/4,799 bytes, zero relocations and differences
+after canonical selected native replay. All fifteen priority scans, the
+1000-meter 0x78 motion, dedicated 3000-meter 0x60 motion, release edge and
+button/tap patterns are restored. Complete 1,383-instruction boundary, all
+219 local branches, original vtable and 0xC frame are reviewed. No shared
+headers changed or all-unit replay. Certificate:
+docs/evidence/character-17-slot02-exact.json. The completed draft was removed.
+
+Next substantial owner: Mio Character11::Slot07 at 0x00594EA0
+(29,845 inventory bytes), original vtable operand 0x00788898. Use local
+scripts/ghidra.py, a complete candidate and full native code/table boundary
+review. Kanna Slot06's 40-byte mismatch remains separate. Selected builds only.
 
 ### README graphics aligned with TH10
 

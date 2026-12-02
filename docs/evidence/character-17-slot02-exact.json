@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte compared without masks",
+  "method": "selected serial pinned VC7.1 native replay; no shared-header edits or whole-cohort replay",
+  "boundary_review": {
+    "address": "0x00741BF0",
+    "exclusive_end": "0x00742EAF",
+    "size": 4799,
+    "instructions": 1383,
+    "frame": "0xC",
+    "receiver": "EBP-0xC",
+    "vtable": "0x00788FB8",
+    "vtable_slot": 2,
+    "vtable_operand": "0x00788FC0",
+    "terminal_return": "0x00742EAE",
+    "following_alignment_bytes": 1,
+    "next_owner": "0x00742EB0",
+    "internal_direct_branches": 219,
+    "direct_calls": 0,
+    "relocations": 0,
+    "local_tables": 0,
+    "ordered_history_scans": 15,
+    "sha256": "4eefa9c261fc282ef787b124918a3c9f9b12a1106bd9a5b9ff46ac2313063bf9"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 4799,
+      "matched_bytes": 4799,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [],
+      "relocated_sha256": "4eefa9c261fc282ef787b124918a3c9f9b12a1106bd9a5b9ff46ac2313063bf9",
+      "target_extent_sha256": "4eefa9c261fc282ef787b124918a3c9f9b12a1106bd9a5b9ff46ac2313063bf9",
+      "unit": "character-17-slot02",
+      "symbol": "?Slot02@Character17@@UAEXXZ",
+      "target_address": "0x00741BF0",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "fe9c07b95a79d4bf06a9f33ad3840eefa265824eeae27fbeb2f041fe911e925c",
+      "object_sha256": "44d40a9f8466c0a0e6d033b3e4db5c3ff4f4c5ffb357d8579dc7204e2c6171b0",
+      "source_sha256": "51dd07be9385fc822efb430375b8a45f5a01ec297dfb7ea856ca3eb5d9239d7c",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "src/CharacterViews.h": "bedff605c8a3718b01d4524c9b208dfe924920f5f129f2ef80ea904891b11f5a"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "891610530830f9a71649a090a449ffb8e8a2ae39c486ef089806402aaf7bba0b",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "46c46d9a3234c40a64cefd2d34dd1c31b11df410fe251bd4dd6b1821cc6fbbe5",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

@@ -9346,3 +9346,22 @@ frame 2 only when airborne, then share a return. C-button priority retains
 the state-A3 response, airborne state-F8 intercept before D1, crouched CE,
 grounded throw DC and standing CB. No shared headers changed or all-unit
 replay was needed. The large state owners remain open.
+
+### NayukiB exact command-recognition owner
+
+Character17::Slot02 at 0x00741BF0 is selected by original vtable operand
+0x00788FC0. Its complete 4,799-byte owner has 1,383 instructions, 219 reviewed
+local branches, no calls, no relocations and no tables. RET at 0x00742EAE is
+followed by one excluded CC byte before CPU owner 0x00742EB0. Natural
+src/Character17Commands.cpp reproduces frame 0xC and EBP-0xC receiver, with
+index/buttons/stage at EBP-0x4/-0x5/-0x6. Canonical selected replay after
+source promotion/formatting is zero-difference. Certificate:
+docs/evidence/character-17-slot02-exact.json.
+
+All fifteen scans retain priority: 0x78, 0x6E, 100, 0x14, 10, 0x28, 0x1E,
+0x60, release-edge 6, four button patterns and two directional taps. The
+initial 0x78 motion requires meter >= 1000; the dedicated 0x60/C-button
+motion requires meter == 3000 and uses the 0x78 history-window offset.
+The release scan reuses the unsigned stage byte and compares it to 1.
+Keep native facing polarity, > 0 command-arithmetic terms, != 0 button
+tests and the state-0x60 gate. No shared headers changed or all-unit replay.
