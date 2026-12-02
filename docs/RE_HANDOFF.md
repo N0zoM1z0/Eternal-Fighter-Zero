@@ -329,8 +329,15 @@ complete callees/data before accepting an owner. In particular:
   Reproducer `.analysis/review_crt_format_post.py`; private decimal report.
   _isdigit's dependencies contain SEH in locale update and calloc; they remain
   open rather than being bound from a caller alone. The larger __output has
-  a complete input extent of 2,042 bytes, including a 32-byte table omitted
-  by its provisional 2,010-byte code inventory; review that full extent next.
+  a now-reviewed complete boundary of 2,042 bytes, including its 32-byte table;
+  strgtold12's complete 1,076-byte boundary includes its 48-byte table too.
+  Origins remain open. All native branches and table entries are reviewed,
+  without promoting provisional external operands to code Exact. The complete
+  output lookup (89 bytes), null strings (21) and writable pointer pair (8,
+  two independent relocations) also match MT/ST. Reproducer
+  `.analysis/review_crt_parser_output_boundaries.py`; private decimal report.
+  Output still needs pctype, write helpers, wctomb, malloc/free and cfltcvt_tab;
+  the last table initially points six times to the trap, not the converters.
 - startTwoArgErrorHandling's 23-byte library prefix jumps into a neighboring
   shared tail; the prefix is not a complete owner.
 - Mutable globals, EH and unsupported linked-data cases remain open.

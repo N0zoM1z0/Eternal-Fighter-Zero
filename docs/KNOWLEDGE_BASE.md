@@ -11908,3 +11908,82 @@ to only g/G without caller evidence. Reproducer
 five independent bindings, complete comparisons and reachable boundary checks.
 The large output owner and strgtold12 still need their external dependencies;
 these complete helpers do not establish those callers' origin or Exactness.
+
+### CRT parser and output complete code/table boundaries
+
+Complete target boundary review now separates two large instruction bodies
+from their immediately owned jump tables. Both origins remain unreviewed;
+these are boundary and specific data-definition results, not complete code
+comparisons or authored Exact acceptance. Inventory retains its instruction-
+only spans; the reviewed contribution extents are in function-boundaries.csv.
+
+| Candidate | Entry | Code bytes | Owned table | Full bytes | Exclusive end | Instructions / direct branches |
+| --- | --- | ---: | --- | ---: | --- | --- |
+| __output | 0077ACE8 | 2010 | 0077B4C2, 32 bytes | 2042 | 0077B4E2 | 607 / 154 |
+| ___strgtold12 | 0078309E | 1028 | 007834A2, 48 bytes | 1076 | 007834D2 | 353 / 96 |
+
+Every native instruction decodes, every direct branch stays inside its own
+code body, and all instructions are reachable including table dispatch edges.
+Each has one RET immediately before its table. Native unsigned guards limit
+the table indices to seven and eleven respectively. Input function-definition
+auxiliary extents and complete code sections include the tables: MT/ST output
+are 2,042 bytes; MT strgtold12 is 1,076 bytes. The complete local table fields
+compare exactly, and their explicit input labels land on native instruction
+starts. No boundary overlaps another actual inventory body or reviewed owner.
+
+__output complete owned table (MT input labels):
+
+| Index | Input symbol | Original destination |
+| ---: | --- | --- |
+| 0 | $NORMAL_STATE$20555 | 0077AF04 |
+| 1 | $L20561 | 0077AD74 |
+| 2 | $L20562 | 0077AD91 |
+| 3 | $L20572 | 0077ADDD |
+| 4 | $L20576 | 0077AE1E |
+| 5 | $L20577 | 0077AE27 |
+| 6 | $L20581 | 0077AE65 |
+| 7 | $L20597 | 0077AF46 |
+
+___strgtold12 complete owned table (MT input labels):
+
+| Index | Input symbol | Original destination |
+| ---: | --- | --- |
+| 0 | $L873 | 00783108 |
+| 1 | $L886 | 0078315B |
+| 2 | $L899 | 007831BC |
+| 3 | $L910 | 007831E7 |
+| 4 | $L928 | 00783222 |
+| 5 | $L947 | 0078327A |
+| 6 | $L952 | 0078329A |
+| 7 | $L969 | 00783327 |
+| 8 | $L963 | 007832D2 |
+| 9 | $L978 | 0078338C |
+| 10 | $L1113 | 00783374 |
+| 11 | $L992 | 00783344 |
+
+Independent output data review also closes the entire 89-byte readonly
+___lookuptable at 0078C060..0078C0B9. Its first code use has addend -0x20;
+the definition address is 0078C060, not the adjusted operand 0078C040.
+Two complete readonly strings, UTF-16 (null) plus NUL at 0078C0BC (14 bytes)
+and narrow (null) plus NUL at 0078C0CC (7), are independently unique. Their
+addresses bind both relocations of output.obj's complete writable eight-byte
+pointer initializer at 0078F210..0078F218: ___nullstring offset zero and
+___wnullstring offset four. This complete relocated pair is independently
+unique too. All 118 data bytes match in MT/ST inputs; no pointer immutability
+or unique original TU is inferred.
+
+Full-code acceptance is explicitly withheld. Output still has sixteen fields
+with eight independently unresolved identities: __pctype, _write_char,
+_write_multi_char, _write_string, _wctomb, _malloc, _free and __cfltcvt_tab.
+The last table's file initializer contains six pointers to the same trap
+entry at 0077FA1A; its later runtime bindings cannot be inferred by assuming
+the initialized pointers already name the conversion functions. strgtold12
+still has five _isdigit fields pending independent callee/locale evidence.
+Other original operand identities and every local definition are recorded
+separately. Agreement outside relocation fields is only boundary-layout
+corroboration, never a masked or partial Exact claim.
+
+Reproducer `.analysis/review_crt_parser_output_boundaries.py` saves all original
+fields, pending identities, full local table comparisons, data definitions and
+native CFG review in `.analysis/crt-origin-review/decimal/parser-output-boundaries.json`.
+No source, match recipe or accepted proof changed; no compiler cohort was run.
