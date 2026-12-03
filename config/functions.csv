@@ -801,8 +801,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077D7B6,36,0x0077D7D9,36,__strcats,false,0x0077D7B6:0x0077D7D9,reviewed
 0x0077D7DA,220,0x0077D8B5,220,___lc_strtolc,false,0x0077D7DA:0x0077D8B5,reviewed
 0x0077D8B6,78,0x0077D903,78,___lc_lctostr,false,0x0077D8B6:0x0077D903,reviewed
-0x0077D904,50,0x0077D935,50,___updatetlocinfo,false,0x0077D904:0x0077D935,unreviewed
-0x0077D936,9,0x0077D93E,9,FUN_0077d936,false,0x0077D936:0x0077D93E,unreviewed
+0x0077D904,59,0x0077D93E,59,___updatetlocinfo,false,0x0077D904:0x0077D93E,reviewed
 0x0077D962,156,0x0077D9FD,156,FUN_0077d962,false,0x0077D962:0x0077D9FD,unreviewed
 0x0077D9FE,348,0x0077DB59,348,__expandlocale,false,0x0077D9FE:0x0077DB59,unreviewed
 0x0077E162,47,0x0077E190,47,_CPtoLCID,false,0x0077E162:0x0077E190,reviewed
@@ -821,7 +820,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077E9DB,249,0x0077EAD3,249,___crtMessageBoxA,false,0x0077E9DB:0x0077EAD3,unreviewed
 0x0077EAE0,292,0x0077EC03,292,_strncpy,false,0x0077EAE0:0x0077EC03,reviewed
 0x0077EC04,248,0x0077ECFB,248,__87except,false,0x0077EC04:0x0077ECFB,reviewed
-0x0077EDAF,58,0x0077EDE8,58,_isdigit,false,0x0077EDAF:0x0077EDE8,unreviewed
+0x0077EDAF,58,0x0077EDE8,58,_isdigit,false,0x0077EDAF:0x0077EDE8,reviewed
 0x0077EFE4,200,0x0077F0AB,200,___tolower_mt,false,0x0077EFE4:0x0077F0AB,unreviewed
 0x0077F0AC,34,0x0077F0CD,34,_tolower,false,0x0077F0AC:0x0077F0CD,unreviewed
 0x0077F0CE,50,0x0077F0FF,50,__ZeroTail,false,0x0077F0CE:0x0077F0FF,reviewed
@@ -861,7 +860,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00780030,68,0x00780073,68,__getbuf,false,0x00780030:0x00780073,unreviewed
 0x00780074,42,0x0078009D,42,__isatty,false,0x00780074:0x0078009D,unreviewed
 0x00780205,96,0x00780264,96,___wctomb_mt,false,0x00780205:0x00780264,reviewed
-0x00780265,39,0x0078028B,39,_wctomb,false,0x00780265:0x0078028B,unreviewed
+0x00780265,39,0x0078028B,39,_wctomb,false,0x00780265:0x0078028B,reviewed
 0x00780298,51,0x007802CA,51,x_ismbbtype,false,0x00780298:0x007802CA,unreviewed
 0x0078035F,17,0x0078036F,17,__ismbblead,false,0x0078035F:0x0078036F,unreviewed
 0x007803A8,16,0x007803B7,16,___crtInitCritSecNoSpinCount@8,false,0x007803A8:0x007803B7,reviewed
@@ -900,12 +899,12 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x007824DC,134,0x00782561,134,_GetLcidFromLangCountry,false,0x007824DC:0x00782561,unreviewed
 0x00782562,85,0x007825B6,85,_GetLcidFromLanguage,false,0x00782562:0x007825B6,unreviewed
 0x007825B7,437,0x0078276B,437,___get_qualified_locale,false,0x007825B7:0x0078276B,unreviewed
-0x00782828,442,0x007829E1,421,___crtGetStringTypeA,false,0x00782828:0x00782900|0x00782916:0x007829E1,unreviewed
+0x00782828,442,0x007829E1,442,___crtGetStringTypeA,false,0x00782828:0x007829E1,reviewed
 0x007829F0,57,0x00782A28,57,_strncmp,false,0x007829F0:0x00782A28,reviewed
 0x00782A30,64,0x00782A6F,64,_strpbrk,false,0x00782A30:0x00782A6F,reviewed
 0x00782A70,28,0x00782A8B,28,_strncnt,false,0x00782A70:0x00782A8B,reviewed
 0x00782A8C,956,0x00782E47,886,___crtLCMapStringA,false,0x00782A8C:0x00782B81|0x00782B9D:0x00782C4F|0x00782C6B:0x00782D84|0x00782D95:0x00782E47,unreviewed
-0x00782E48,119,0x00782EBE,119,___isctype_mt,false,0x00782E48:0x00782EBE,unreviewed
+0x00782E48,119,0x00782EBE,119,___isctype_mt,false,0x00782E48:0x00782EBE,reviewed
 0x00782EE6,33,0x00782F06,33,___addl,false,0x00782EE6:0x00782F06,reviewed
 0x00782F07,94,0x00782F64,94,___add_12,false,0x00782F07:0x00782F64,reviewed
 0x00782F65,46,0x00782F92,46,___shl_12,false,0x00782F65:0x00782F92,reviewed

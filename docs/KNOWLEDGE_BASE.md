@@ -12850,3 +12850,66 @@ origin/boundary row or Exact credit is added. Private
 `.analysis/crt-origin-review/fp-status/sqrt-input-candidate-negative.json`
 retains input/target hashes and exact search scope. Do not transplant TH075's
 186-byte parent or its addresses into EFZ without a new target match.
+
+
+### CRT independent locale call contracts and three complete owners
+
+Three complete MT owners now close origin/boundary review, all 216 bytes and
+nine independently bound relocation fields exact:
+
+| Actual source symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| ___isctype_mt | 00782E48 | 00782EBF | 119 | 1 |
+| _wctomb | 00780265 | 0078028C | 39 | 4 |
+| _isdigit | 0077EDAF | 0077EDE9 | 58 | 4 |
+
+The classifier's CRT API callee is independently identified, not inferred
+from its call operand. The entire 442-byte ___crtGetStringTypeA context has
+one source-operation-layout candidate when six actual canonical IAT fields
+are bound: GetStringTypeW twice, MultiByteToWideChar twice, GetLastError and
+GetStringTypeA. Those named PE import anchors are independent of every new
+classifier caller. Its full twelve-byte owned scope binds actual source filter/
+handler offsets 217/221; both are native instruction starts. Full CFG review
+includes the 21-byte exception path omitted from the provisional body ranges.
+The source .sxdata word is a symbol-index directive, not four owned PE bytes.
+
+That evidence establishes a call identity and complete 442-byte boundary,
+not implementation/Exact acceptance. The context explicitly retains eighteen
+pending fields/state/helper references; no masked or nonrelocation-only code
+comparison is promoted. Its origin stays unknown. Thread/locale globals,
+allocation, SEH and global SafeSEH implementation remain open.
+
+The 119-byte classifier keeps both returns. Inputs -1..255 use the supplied
+context's actual CTYPE pointer and return the requested flag mask. Other inputs
+retain the high-byte lead-character test and original one/two-byte input buffer,
+then use the independently named CRT API wrapper. Failed classification returns
+zero; successful classification returns the returned WORD masked by the input
+flags. No guessed Unicode table or global/locale pointer alias is substituted.
+
+Two distinct complete MT helpers now independently anchor the public wctomb
+and isdigit wrapper contexts. Their thread getter and global ptlocinfo are
+separately bound by accepted random callers and the complete 403-byte locale
+carrier. Each wrapper has exactly one remaining unknown update call; both
+agree on ___updatetlocinfo at 0077D904. Its complete source definition is 59
+bytes, including the nine-byte cleanup at 0077D936. The full twelve-byte scope
+and normal internal cleanup call bind that tail, not another standalone
+function. The old fifty/nine-byte split is corrected and the cleanup candidate
+is folded into its owner. The entire 193-byte worker context independently
+corroborates the getter/default-locale fields and its named worker destination.
+
+The update's complete boundary/scope and call identity are reviewed, but its
+origin/implementation remain open on lock/worker/refcount and SEH dependencies.
+That distinction permits complete original-bound comparisons of both public
+wrappers without pretending the callee implementation is closed. Wctomb keeps
+its explicit argument order and locale-update guard; isdigit preserves its
+single-byte table path and multibyte classifier path, returning bit4 rather
+than a fabricated normalized boolean. Current locale/TLS state is unverified.
+
+Private reproducer `.analysis/review_crt_locale_contracts.py` saves every
+context field/status, all full scopes, native entry roots and the three strict
+all-field comparisons in
+`.analysis/crt-origin-review/locale/locale-call-contracts.json`.
+No source, shared header, profile, recipe or historical certificate changed;
+no compiler cohort or authored Exact credit is added. This closes the old
+isdigit dependency of the complete strgtold12 parser; next compare that whole
+1,076-byte owner and its 48-byte table, not a prefix.

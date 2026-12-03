@@ -485,16 +485,26 @@ implementation, as with accepted runtime callers. In particular:
   both original fields exact (named WideCharToMultiByte IAT and complete errno),
   all 41 instructions/seven branches included. Null destination, unsigned
   byte conversion and API failure/default-character errno42 behavior remain.
-  The public _wctomb TLS/locale wrapper stays open. Reproducer
+  The public wrapper call-identity/byte closure is recorded below. Reproducer
   `.analysis/review_crt_wctomb.py`; private locale report.
 - The TH075-style pinned __CIsqrt / 186-byte hypothesis has no complete EFZ
   layout candidate or owned writable eight-byte name carrier. The matching
   readonly string cannot replace that data. Private fp-status sqrt negative
   report records scope; no function/origin/Exact credit or claim that all sqrt
   behavior is absent. Other input variants and authored sqrt remain separate.
-- Next useful scopes: public locale-wrapper/update call identities for the
-  parser/output chain, or the independent heap/I/O defining groups. Keep EH
-  implementations and ambiguous state open until complete evidence exists.
+- Three MT locale owners close all 216 bytes/nine fields: isctype_mt / 119,
+  wctomb / 39 and isdigit / 58. GetStringTypeA call identity comes from the
+  unique complete 442-byte operation context plus six named canonical API
+  fields and full twelve-byte scope. Its eighteen pending implementation fields
+  stay open; boundary only, no origin/Exact acceptance. Two wrappers anchored
+  by different complete MT helpers independently agree on locale-update identity.
+  Correct that updater to all 59 bytes/owned scope, folding its old nine-byte
+  cleanup candidate. Worker/lock/refcount/EH implementations stay open; no
+  updater origin credit. Reproducer `.analysis/review_crt_locale_contracts.py`;
+  private locale report. No source or native cohort changes.
+- Next: isdigit is now independently closed; compare all 1,076 bytes of
+  strgtold12 including its whole 48-byte table, then its actual conversion users.
+  Keep other ambiguous state/EH implementations open until full evidence exists.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention
