@@ -161,9 +161,9 @@ lookup. The [GUI startup/exit review](KNOWLEDGE_BASE.md#crt-gui-startup-state-an
 then closes ten complete CRT definitions, including both error exit wrappers,
 the message writer, MessageBox wrapper and actual quick-exit callback.
 It binds the complete GUI startup initial data, both startup BSS groups and
-the full MessageBox cache. The 469-byte PE entry and 195-byte doexit are
-complete boundary/scope contexts, not accepted implementations. Banner still
-needs independent placement of its optional debug callback cell.
+the full MessageBox cache. The 469-byte PE entry is a boundary/scope context;
+the later stdio review also closes the 195-byte doexit implementation.
+Banner still needs independent placement of its optional debug callback cell.
 
 The [environment/argv follow-up](KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners)
 closes the full environment getter, argv/environment setup, command-line
@@ -193,19 +193,21 @@ labels are absorbed into their complete parents.
 
 The [onexit graph](KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations)
 now closes the four table operations and wrappers, both defining COMMONs and
-the complete .CRT$XIC registration at 0078F01C. Doexit still needs the full
-pre-terminator/terminator ranges and their actual stdio cleanup identity.
-Startup still needs the thread/RTC/I/O/cinit calls and the other initializer
-ranges. The game startup object was compared without rebuilding.
+the complete .CRT$XIC registration at 0078F01C. Startup still needs the
+thread/RTC/cinit calls and its complete XI/XC initializer ranges. The game
+startup object was compared without rebuilding.
 
 The [stdio initialization](KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization)
 review closes the whole initial FILE carrier, handle array/count, six
 zero-fill definitions, initializer registration and ten code owners.
 The [lowio follow-up](KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners)
 closes flsbuf and the full EFZ write, seek, handle-lock/allocation and close
-paths. Next bind stdio's flush/close wrappers and the genuine pre-terminator
-callback for doexit. TH075 R120/R125/R132–R134 are investigation maps, not
-EFZ proofs; the MT read layout does not establish an EFZ owner.
+paths. The [complete stdio shutdown graph](KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit)
+then closes the flush/close wrappers, real stdio pre-terminator and whole
+doexit implementation, including both XP/XT ranges. Next tackle RTC and
+the full source initializer ranges for cinit. TH075 R120/R125/R132–R134 are
+investigation maps, not EFZ proofs; the MT read layout does not establish an
+EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

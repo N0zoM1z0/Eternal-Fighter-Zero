@@ -691,7 +691,7 @@ address,origin,status,evidence
 0x007792C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007792E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x007792FE,unknown,unreviewed,
-0x00779368,unknown,unreviewed,
+0x00779368,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x0077942B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x0077943C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x0077944D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
@@ -865,6 +865,7 @@ address,origin,status,evidence
 0x00780074,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x0078009E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x007800A4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x0078014D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x00780161,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x00780190,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x007801B3,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
@@ -932,7 +933,12 @@ address,origin,status,evidence
 0x00783F0F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00783FD6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00784059,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
-0x007841B2,unknown,unreviewed,
+0x00784117,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x007841B2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x0078420F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x0078423D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x00784312,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x00784362,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x0078436B,unknown,unreviewed,
 0x00784586,unknown,unreviewed,
 0x00784613,unknown,unreviewed,
@@ -948,7 +954,8 @@ address,origin,status,evidence
 0x00784ED7,unknown,unreviewed,
 0x007850A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x007852D2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-multtenpow12-and-complete-power-constant-storage
-0x00785358,unknown,unreviewed,
+0x00785358,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x007853A4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x007853F5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x007854B1,unknown,unreviewed,
 0x00785571,unknown,unreviewed,
@@ -956,7 +963,7 @@ address,origin,status,evidence
 0x00785830,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00785891,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00785914,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
-0x007859AF,unknown,unreviewed,
+0x007859AF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x007859DA,unknown,unreviewed,
 0x00785A28,unknown,unreviewed,
 0x00785AB8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations

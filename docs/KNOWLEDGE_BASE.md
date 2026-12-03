@@ -13610,3 +13610,45 @@ This bounded check does not exclude a different linked read implementation.
 Private reproducer `.analysis/review_crt_lowio_chain.py` retains typed
 code/scope comparisons in `.analysis/crt-origin-review/lowio/lowio-chain-origin.json`.
 No compiler or whole-cohort replay was needed.
+
+### CRT complete stdio shutdown and process exit
+
+Eleven complete pinned MT owners compare all 1,011 code bytes and 73 typed
+fields. The five full scope contributions (72 bytes) and the complete
+20-byte merged XP/XT range also compare. Library origins do not add authored
+Exact credit or establish runtime shutdown behavior.
+
+| Actual symbol | Entry | Complete bytes |
+| --- | --- | ---: |
+| _doexit | 00779368 | 195 |
+| ___endstdio | 0078014D | 20 |
+| __fcloseall | 00784117 | 155 |
+| __flush | 007841B2 | 93 |
+| __fflush_lk | 0078420F | 46 |
+| _flsall | 0078423D | 213 |
+| _fflush | 00784312 | 80 |
+| __flushall | 00784362 | 9 |
+| __fclose_lk | 00785358 | 76 |
+| _fclose | 007853A4 | 81 |
+| __freebuf | 007859AF | 43 |
+
+The independently verified lowio, lock, allocator and FILE state bindings
+close the whole flush/close graph. The 213-byte flush-all worker owns both
+finally records, separately rooted at 007842D8 and 00784309; neither is a
+standalone owner. The real stdio terminator preserves its conditional REL32
+tail jump to the complete close-all definition and its ordinary RET path.
+The undeclared-tail control is rejected.
+
+The complete .CRT$XPX registration binds ___endstdio at 0078F030. Together
+with four true four-byte crt0init.obj boundary definitions, the unique whole
+20-byte carrier at 0078F02C..0078F040 proves both callback walks. The XP
+end marker is 0078F034; the adjacent XT range is empty between markers
+0078F038/0078F03C. A one-slot shift fails. Doexit now strictly matches with
+the original reverse onexit loop, full scope with its actual finally entry, both
+ranges and both return/termination modes. This does not close the startup
+XI/XC arrays or assign origins to arbitrary registered callbacks.
+
+Reference topology: TH075 stream finalization and R120/R121. Private
+`.analysis/review_crt_stdio_exit.py` retains complete code, scopes, typed
+tail and ranges in `.analysis/crt-origin-review/stdio-exit/stdio-exit-origin.json`.
+No compiler replay or historical certificate refresh was needed.

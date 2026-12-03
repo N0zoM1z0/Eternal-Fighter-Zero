@@ -901,3 +901,13 @@ address,end,size,status,evidence
 0x007853F5,0x007854B1,188,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00785891,0x00785914,131,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00785914,0x007859AF,155,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
+0x0078014D,0x00780161,20,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x00784117,0x007841B2,155,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x007841B2,0x0078420F,93,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x0078420F,0x0078423D,46,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x0078423D,0x00784312,213,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x00784312,0x00784362,80,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x00784362,0x0078436B,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x00785358,0x007853A4,76,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x007853A4,0x007853F5,81,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x007859AF,0x007859DA,43,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
