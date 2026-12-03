@@ -3868,7 +3868,11 @@ loading uses the original 000.bmp suffix. Its alternate .pal branch still calls
 LoadPalette rather than LoadBitmapPalette. All thirteen image string operands
 at 0x787B5C/60/68/6C/74/78/7C/84/88/8C/94/98/A0 are independently bound.
 Source uses ordinary constant alternatives and observed local scopes; no dead
-instruction bytes are omitted from acceptance.
+instruction bytes are omitted from acceptance. The eighteen path components
+for images, patterns and sounds now have real definitions in
+`src/SecondaryLoaders.cpp`. All 109 path bytes at `00787B5C` and both
+four-byte scaling COMDATs match. The four emitted functions retain their
+complete 2,931 bytes and 121 bindings after one selected cold compile.
 
 LoadPatterns reads a count, then each integer ID, two shorts populated from
 ReadInt results, and an unsigned byte frame count. It allocates the 200-byte

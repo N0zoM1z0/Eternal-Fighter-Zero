@@ -3,13 +3,24 @@
 #include "PatternReader.h"
 #include <cstring>
 #include <cstdlib>
-extern const char characterImagesDatSeparator[], characterImagesDatExtension[];
-extern const char characterImagesAltSeparator[], characterImagesAltExtension[];
-extern const char characterImagesBmpSeparator[], characterImagesLargePrefix[], characterImagesLargeExtension[];
-extern const char characterImagesHundredZero[], characterImagesTenZero[], characterImagesBmpExtension[];
-extern const char characterImagesBmpAltSeparator[], characterImagesBmpAltExtension[], characterImagesPaletteBitmap[];
-extern const char characterPatternSeparator[], characterPatternExtension[];
-extern const char characterWaveSeparator[], characterWaveZero[], characterWaveExtension[];
+extern const char characterImagesDatSeparator[] = "\\";
+extern const char characterImagesDatExtension[] = ".dat";
+extern const char characterImagesAltSeparator[] = "\\";
+extern const char characterImagesAltExtension[] = ".pal";
+extern const char characterImagesBmpSeparator[] = "\\";
+extern const char characterImagesLargePrefix[] = "A";
+extern const char characterImagesLargeExtension[] = ".bmp";
+extern const char characterImagesHundredZero[] = "0";
+extern const char characterImagesTenZero[] = "0";
+extern const char characterImagesBmpExtension[] = ".bmp";
+extern const char characterImagesBmpAltSeparator[] = "\\";
+extern const char characterImagesBmpAltExtension[] = ".pal";
+extern const char characterImagesPaletteBitmap[] = "\\000.bmp";
+extern const char characterPatternSeparator[] = "\\";
+extern const char characterPatternExtension[] = ".pat";
+extern const char characterWaveSeparator[] = "\\wave\\";
+extern const char characterWaveZero[] = "0";
+extern const char characterWaveExtension[] = ".wav";
 
 void Secondary::LoadImages()
 {
