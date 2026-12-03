@@ -782,3 +782,4 @@ address,end,size,status,evidence
 0x0077B55C,0x0077B565,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x00778970,0x0077897A,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077897A,0x00778984,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
+0x00780205,0x00780265,96,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion

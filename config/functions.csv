@@ -860,7 +860,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0078000C,8,0x00780013,8,FUN_0078000c,false,0x0078000C:0x00780013,unreviewed
 0x00780030,68,0x00780073,68,__getbuf,false,0x00780030:0x00780073,unreviewed
 0x00780074,42,0x0078009D,42,__isatty,false,0x00780074:0x0078009D,unreviewed
-0x00780205,96,0x00780264,96,___wctomb_mt,false,0x00780205:0x00780264,unreviewed
+0x00780205,96,0x00780264,96,___wctomb_mt,false,0x00780205:0x00780264,reviewed
 0x00780265,39,0x0078028B,39,_wctomb,false,0x00780265:0x0078028B,unreviewed
 0x00780298,51,0x007802CA,51,x_ismbbtype,false,0x00780298:0x007802CA,unreviewed
 0x0078035F,17,0x0078036F,17,__ismbblead,false,0x0078035F:0x0078036F,unreviewed

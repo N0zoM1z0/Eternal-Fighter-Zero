@@ -860,7 +860,7 @@ address,origin,status,evidence
 0x0078000C,unknown,unreviewed,
 0x00780030,unknown,unreviewed,
 0x00780074,unknown,unreviewed,
-0x00780205,unknown,unreviewed,
+0x00780205,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion
 0x00780265,unknown,unreviewed,
 0x00780298,unknown,unreviewed,
 0x0078035F,unknown,unreviewed,

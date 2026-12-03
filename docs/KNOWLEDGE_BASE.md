@@ -12803,3 +12803,50 @@ Reproducer `.analysis/review_crt_atan2.py` and private
 `.analysis/crt-origin-review/fp-status/atan2-origin.json` retain all full code,
 data, slot/class derivation, entry/CFG checks and the actual new game-anchor
 comparison. No authored Exact credit or runtime FP equivalence is inferred.
+
+
+### CRT complete explicit-locale wide-character conversion
+
+___wctomb_mt at 00780205..00780265 closes complete pinned MT wctomb.obj
+origin/boundary review: all 96 bytes/two fields, 41 instructions, seven
+branches and the common RET at 00780264, zero differences. Every instruction
+is reachable. The defining input owns no initialized data, BSS, EH scope or
+local table. Its two external fields bind the actual canonical KERNEL32
+WideCharToMultiByte IAT at 00787138 and previously complete nine-byte __errno
+at 0077FC10; no provisional caller operand supplies either identity.
+
+A null destination returns zero before reading locale state. In the default
+byte-conversion branch, the supplied unsigned sixteen-bit value must be <=255;
+the routine writes one byte and returns one, including the NUL value. Larger
+values take the shared errno=42/return -1 path. The Windows conversion branch
+retains zero flags, one wide input unit, context-derived code page/capacity,
+a null default-character pointer and its actual used-default-character out
+parameter. Either API failure or use of a default replacement takes that same
+error path. The output-argument stack slot is genuinely reused for the BOOL
+result; it is not an extra guessed local or ABI declaration.
+
+This helper receives explicit locale context. It does not close the separate
+39-byte public _wctomb wrapper's TLS/locale-selection path or its update helper.
+Source/Exact credit and runtime locale/API equivalence are unchanged.
+Reproducer `.analysis/review_crt_wctomb.py` saves the whole input, both original
+fields and complete native CFG in
+`.analysis/crt-origin-review/locale/wctomb-mt-origin.json`. No source/header,
+profile, recipe or historical proof changed; no compiler cohort was needed.
+
+### Rejected elementary sqrt input hypothesis
+
+The pinned MT sqrt.obj __CIsqrt definition used as a TH075 ownership reference
+has 186 code bytes/thirteen fields and a full writable eight-byte name carrier.
+EFZ has no complete nonrelocation-layout candidate for those 186 bytes: the
+longest 27-byte relocation-free interval alone has no .text occurrence.
+Its full eight-byte name has no initialized .data occurrence either; the one
+matching readonly .rdata string is not a valid writable defining carrier.
+
+This eliminates that pinned input hypothesis for this target; it does not
+claim an absence of square-root behavior. EFZ's already accepted authored
+sqrt overloads remain separate, and other runtime input variants are not
+excluded by this bounded search. No masked/prefix acceptance, candidate,
+origin/boundary row or Exact credit is added. Private
+`.analysis/crt-origin-review/fp-status/sqrt-input-candidate-negative.json`
+retains input/target hashes and exact search scope. Do not transplant TH075's
+186-byte parent or its addresses into EFZ without a new target match.

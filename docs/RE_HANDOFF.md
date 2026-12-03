@@ -481,6 +481,20 @@ implementation, as with accepted runtime callers. In particular:
   Infinity/infinity selects the original indefinite path. Selected native
   pose-vector-angle / 45 bytes remains exact; no unrelated cohort/proof refresh.
   Reproducer `.analysis/review_crt_atan2.py`; private fp-status report.
+- Explicit-locale ___wctomb_mt 00780205 / 96 bytes now closes full MT review:
+  both original fields exact (named WideCharToMultiByte IAT and complete errno),
+  all 41 instructions/seven branches included. Null destination, unsigned
+  byte conversion and API failure/default-character errno42 behavior remain.
+  The public _wctomb TLS/locale wrapper stays open. Reproducer
+  `.analysis/review_crt_wctomb.py`; private locale report.
+- The TH075-style pinned __CIsqrt / 186-byte hypothesis has no complete EFZ
+  layout candidate or owned writable eight-byte name carrier. The matching
+  readonly string cannot replace that data. Private fp-status sqrt negative
+  report records scope; no function/origin/Exact credit or claim that all sqrt
+  behavior is absent. Other input variants and authored sqrt remain separate.
+- Next useful scopes: public locale-wrapper/update call identities for the
+  parser/output chain, or the independent heap/I/O defining groups. Keep EH
+  implementations and ambiguous state open until complete evidence exists.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention
