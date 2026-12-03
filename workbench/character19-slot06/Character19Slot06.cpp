@@ -10,7 +10,7 @@ void Character19::Slot06()
         return;
     }
 
-    // Keep the two animation counters in their original nested lifetimes.
+    // Separate timing-local scopes reproduce the native stack slots.
     unsigned short frameDuration;
     {
     unsigned short animationFrameCount;

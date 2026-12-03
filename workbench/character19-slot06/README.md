@@ -23,83 +23,41 @@ is claimed. The forwarding `CharacterViews.h` uses the current shared view.
 
 ## Remaining allocation join
 
-The first difference is at 00673AAB, after the real airborne landing exit.
-The original chooses EDX for the tick receiver, while the complete candidate
-chooses ECX. The native landing path clears positionY, calls ResetPose and
-ResetFrame, sets state259 and exits to 00675967. Preserve that actual order,
-the two independent crossing tests and native-width counter increments.
-The two scalar timing locals use successive natural scopes; the former aligned
-aggregate generated the same code. Flat scalar declarations grew the frame.
+The first divergent instruction starts at 00673AAB / owner offset C53B:
+original tick receiver EDX, candidate ECX. Its first unequal byte is 00673AAC.
+The matching landing path clears positionY, calls ResetPose and ResetFrame,
+sets state259 and exits directly to 00675967. Preserve that order, the two
+crossing tests and the native word-width increments.
 
-The retained reduced two-case hardware trace in
-`.analysis/slot06-probes/c2-remote` records 135 requests, 134 cursor writes and
-329 emission events; its 1,175-byte function and 22 relocations equal ordinary
-compilation. It establishes candidate behavior, not the original compiler input.
-The completed full Mai trace in `.analysis/mai-state` supplies an additional
-example of ordinary cursor progression at a similar unresolved join.
+The timing locals' nested scopes reproduce native stack slots. This is a
+candidate compilation choice, not recovered original source structure; the
+former aligned aggregate was also byte-neutral. The tested flat declarations
+grew the frame. The missing original value flow remains unknown.
 
 ## Resolved controls
 
-Return/break, explicit else/goto, ternary, scope, base qualification, single-case
-switch, and prefix/postfix/comma increment variants did not close the gap.
-Combined real crossing/timer tests were byte-neutral; local goto joins changed
-the native interval. Keep these controls parked without a new discriminator.
+All controls below are parked. Reopen one only when new evidence predicts a
+different result. "Same" means the entire ordinary code/table payload and all
+actual relocation destinations agree, retaining the 40-byte native gap.
+Unless explicitly labeled Standard, helper controls use the pinned compiler;
+their `/Ob1` results do not establish actual Standard inlining.
 
-A 2026-12-02 value-lifetime control moved the real state259 assignment into a
-void return expression. Complete original-bound comparison remained the same
-40-byte mismatch; only compiler-local label names changed. It was reverted.
-A global /Zp4 profile was rejected by the existing Character02 allocation-size
-assertion. It is incompatible with the verified shared object layout; the
-assertion was retained. The restored ordinary-profile full replay confirms the
-same 40-byte frontier. No source expression or declaration was retained solely
-to steer registers.
+| Control | Complete result |
+| --- | --- |
+| Return/break, else/goto, ternary, scope, base qualification, prefix/postfix/comma increment | No closure; local goto joins changed the native interval |
+| Combined real crossing/timer tests; state store or all four landing operations in a void return expression | Same |
+| Consume the compound gravity update in the crossing test | 59,145 bytes / 1,205 fields; FLD reordering adds six differences |
+| Sequence the separate gravity update inside the airborne condition | Same |
+| Change all 79 case returns to breaks | Same |
+| Group all thirteen Character19 methods, Slot06 first or last | Same Slot06 gap; twelve companions, six-byte name and 52-byte/13-field vtable exact |
+| `/Z7` | Same, with extra debug records |
+| `/Zp4` | Rejected by the retained Character02 size assertion |
 
-A compound gravity update directly inside the crossing test checked whether
-sharing the assignment result changed register availability at the join.
-It moved the `FLD` ahead of the second receiver load at `00673A69`, adding
-six byte differences without closing the register gap. Both complete
-59,145-byte builds retain all 1,205 typed fields. The compound form was
-reverted and a selected replay restored the 40-byte baseline. Keeping the
-update separate from its result, but sequencing it within the airborne
-short-circuit condition, changed COFF local label spellings but still had
-40 differences at the same first mismatch after binding all 1,205 fields.
-It was reverted.
-
-An isolated `/Z7` control tests whether local debug homes affect the join.
-The same complete source emitted additional CodeView sections but identical
-function code and relocation inventory. Neither the 40-byte difference nor
-the ordinary producer ID changed. The canonical recipe remains unchanged.
-
-A single return expression sequencing all four real landing operations
-(position clamp, pose reset, frame reset, state259 store) also generates
-the same complete code, tables and actual relocation destinations. Only
-the local label spellings change. The original statements were restored
-and the selected comparison still reports 40 differences. TH075's carried
-scratch cursor and TH105's folded case-order evidence suggest investigating
-actual allocator events, not assuming another source spelling explains EFZ.
-
-A grouped-TU control combines this candidate with the twelve accepted
-Character19 methods using their common pinned profile. All complete
-payloads and actual original relocation destinations still agree with the
-separate builds. The [locomotion repair](../../docs/KNOWLEDGE_BASE.md#kanna-locomotion-is-the-actual-slot03-definition)
-binds the genuine virtual Slot03 definition without changing any source
-slot order. The full 52-byte, 13-field vtable agrees in the grouped object.
-Neither grouping nor the Slot03 repair changes the 40-byte Slot06 gap.
-Local reproducer and comparison: `.analysis/kanna-join/Character19Grouped.cpp`
-and `compare_grouped.py` in that directory.
-
-A whole-switch exit control, distinct from the earlier local break test,
-changed all 79 real case returns to breaks into the same final epilogue.
-There are no nested loops or switches in those cases, and the pre-switch
-return stayed unchanged. The pinned build emitted identical complete
-code and tables and the same 1,205 typed field destinations. The 40-byte
-allocation gap is unchanged; no alternative source or recipe was retained.
-
-Next: use a specific compiler value-lifetime or availability prediction near
-00673AAB, then compare the complete owner. `case-map.csv`,
-`case_codegen_support.py` and the existing scoped diagnostics provide local
-inspection; their abstract forms and semantic checks do not replace strict
-complete-function comparison.
+The grouped-TU and reduced two-case drafts are completed controls, not current
+reproduction inputs. Current full observers below supersede the old Kanna
+full trace. At the next iteration, use a falsifiable source/value-flow
+hypothesis at 00673AAB; `case-map.csv` and `case_codegen_support.py` provide
+local inspection, not Exact acceptance.
 
 ## External Kanna reference
 
@@ -128,134 +86,74 @@ above before inspecting changed source.
 
 ## Full current compiler trace
 
-The bounded full trace now completes: 6,949 register requests, 6,918 cursor
-writes and 16,277 backend emission events. Its complete function code and
-relocation inventory equal ordinary canonical compilation. At owner offset
-0xC53B (original 00673AAB), request 6096 (zero-based) chooses ECX from the normal
-cursor, following the landing-state receiver request 6095. No un-emitted
-request separates them. A later identity check supersedes the old claim of
-only one un-emitted request: 28 requested MOV addresses later appear only as
-BB table-data nodes; request 6758 has no later pointer occurrence at all.
-Pointer presence alone cannot establish instruction emission. The first-gap
-requests have matching opcodes/offsets; these candidate records do not establish
-the unavailable original compiler input. The entry-binding measurement below
-now classifies all 29 unmatched MOV requests as fixed conversion-result copies.
+The retained cursor-write and corrected lifetime traces each reproduce the
+ordinary complete owner: 6,949 register requests, 6,918 advances and 16,277
+emissions. Request 6095 emits the landing-state receiver in EAX; request 6096
+emits the first tick receiver in ECX at owner offset C53B. Both enter unbound,
+advance normally, and have no intervening request.
 
-Retain `.analysis/slot06-probes/c2-remote/kanna-full.local.trace`, its launcher
-and the matching `build/character19-slot06/probes/c2-local-kanna-full.obj`.
-`.analysis/kanna-join/analyze-trace.py` inspects the full allocation window.
-Use explicit source and canonical ordinary-object arguments with the existing
-launcher, which now enforces one CPU, nice 10 and a 120-second bound.
+Pointer identity alone was misleading: 28 requested MOV addresses later occur
+only as BB table-data nodes, and request 6758 has no later occurrence. All 29
+lack same-opcode MOV emission and are classified below. The old claim of one
+un-emitted request is invalid. These are candidate-side observations; neither
+a matching emitted prefix nor a trace recovers the original compiler input.
 
 ## First-gap register availability
 
-A corrected read-only trace observes the actual scratch-search step at
-10775B58, with an independent Standard trace at 10731A9B. The old collector
-omitted the container-to-head dereference, so its interval-mask evidence was
-invalid. A nonempty-list regression rejects that old walk (exit 10); both
-corrected observers pass nonempty hits, misses and empty-head checks.
-The walk now follows register slot -> container -> head -> next, matching
-the actual backend instructions.
+The corrected observers stop at fixed-backend 10775B58 and Standard 10731A9B.
+At request 6096 / point 3E58, EAX, ECX and EDX all have zero occupancy and no
+interval conflict. The operand is unbound, type 1004; the fixed cursor starts
+at 108A973C and accepts ECX. This excludes candidate-side register contention
+at that point, while original availability remains unknown.
 
-The new complete traces confirm that at request 6096 / owner offset C53B,
-all three integer candidates
-(EAX, ECX, EDX) have zero occupancy and no live-interval conflict. The operand
-has no preassigned register; type 1004 uses the ordinary integer search list.
-The cursor starts at 108A973C and accepts ECX immediately. This rules out
-register exclusion in the current candidate as the reason it misses native
-EDX; it does not establish the original compiler's availability or input.
+The old observer missed one dereference. The valid walk is register slot ->
+container -> head -> next. Nonempty-list regression checks reject the old walk
+with exit 10; corrected fixed/Standard checks and fresh full traces pass.
+Do not use pre-correction mask observations.
 
-The trace retains the same 6,949 requests, 6,918 cursor writes and 16,277
-emissions. Its entire 59,145-byte function and all 1,205 relocation records
-equal the canonical ordinary object. Private observer, bounded launcher and
-checked result: `.analysis/kanna-join/c2_lifetimes.cpp`, `trace-lifetimes.py`
-and `lifetimes-analysis.json`. The matched trace object is
-`build/character19-slot06/probes/c2-local-kanna-lifetimes.obj`.
-The Standard counterparts are `c2_standard_lifetimes.cpp`,
-`trace-standard-lifetimes.py`, `standard-lifetimes-analysis.json` and
-`c2-local-kanna-standard-lifetimes.obj` under the same analysis/build
-directories. `analyze-lifetimes.py standard` checks that trace. Both backends
-report occupancy/mask/conflict zero for EAX, ECX and EDX at point 0x3E58; their
-complete code and all fields remain ordinary, still with 40 native differences.
+Retain `c2_lifetimes.cpp`, `trace-lifetimes.py`, `analyze-lifetimes.py`,
+`kanna-lifetimes.local.trace` and `lifetimes-analysis.json` in
+`.analysis/kanna-join`, with `c2_lifetimes.exe` and
+`c2-local-kanna-lifetimes.obj` in `build/character19-slot06/probes`.
+The Standard counterparts use `c2_standard_lifetimes`,
+`trace-standard-lifetimes.py`, `kanna-standard-lifetimes.local.trace` and
+`standard-lifetimes-analysis.json`; check with `analyze-lifetimes.py standard`.
 
-Two complete source controls test the real counter's access/lifetime lowering:
-an explicit unsigned-short access at byte offset 0C, and an isolated view with
-a volatile unsigned-short counter. Both reproduce every ordinary code byte
-and actual relocation destination, retaining the same 40-byte native gap.
-Neither source/view is selected. The ordinary source, shared headers, profile
-and acceptance ledgers remain unchanged. Continue this owner through strict
-Exact before selecting another large function.
+Explicit offset-0C, volatile-counter and signed-short accesses are complete
+byte-neutral controls; their finished private source/views were removed.
 
 ## Complete cursor-write observation
 
-The earlier observer watched the ordinary advance at 10776893, not every
-write to the cursor. Static inspection finds two additional literal-address
-stores: initial reset 10775844 and gated node reset 107DFF94. A four-byte
-hardware write watchpoint on 108A7D0C now observes actual writes independently
-of those instruction addresses. It records one initial reset (next EIP
-1077584E) and 6,918 ordinary advances (next EIP 10776898); the gated reset
-does not execute in this build. Each advance has exactly one matching write,
-and every request reads the last observed cursor value. There is no hidden
-reset between landing-store request 6095 and tick request 6096.
+The fixed backend has cursor stores at 10775844 (initial), 10776893 (normal)
+and 107DFF94 (gated reset). A hardware watch on 108A7D0C observes one initial
+write (next EIP 1077584E) and 6,918 ordinary writes (next EIP 10776898).
+The gated reset does not execute. Every request sees the last observed cursor;
+no hidden reset separates requests 6095 and 6096.
 
-The complete trace retains 6,949 requests and 16,277 emissions. All 59,145
-code/table bytes and all 1,205 relocation records equal the ordinary object.
-The first-gap cursor is still ECX; this is complete candidate-side write
-evidence, not proof of the original compiler's input or allocation decisions.
-Private observer/launcher/checker are `.analysis/kanna-join/c2_cursor_writes.cpp`,
-`trace-cursor-writes.py` and `analyze-cursor-writes.py`. Retain their matched
-`kanna-cursor-writes.local.trace`, `cursor-writes-analysis.json`,
-`build/character19-slot06/probes/c2_cursor_writes.exe` and
-`c2-local-kanna-cursor-writes.obj` under that build directory.
+Retain `c2_cursor_writes.cpp`, `trace-cursor-writes.py`,
+`analyze-cursor-writes.py`, `kanna-cursor-writes.local.trace` and
+`cursor-writes-analysis.json` in `.analysis/kanna-join`, with the corresponding
+`c2_cursor_writes.exe` and `c2-local-kanna-cursor-writes.obj` under
+`build/character19-slot06/probes`.
 
-An explicit pointer-result implementation of the actual ResetFrame callee
-(`return this` after the five real stores) compiles to 77 bytes, versus the
-complete 74-byte original. Its extra receiver reload rejects that contract
-hypothesis before changing any caller declaration. The selected void contract
-and shared headers remain unchanged. Using the real prefix increment directly
-as the timer-test value also retains the complete 40-byte frontier.
-
-Calling the same two landing methods through `(*this)` or a zero-offset
-Secondary pointer/reference preserves the complete ordinary payload and all
-actual field destinations. Constant member-function-pointer calls are not
-equivalent codegen: the ResetFrame form adds 30 bytes; the ResetPose form
-adds 28 bytes and one relocation. None is selected. These controls do not
-establish the original operand assignments; do not infer its incoming cursor
-solely from the matching emitted landing prefix.
+An actual ResetFrame implementation returning `this` grows from native 74 to
+77 bytes and is rejected before changing caller declarations. Dereferenced
+or zero-offset Secondary call receivers are neutral. Member-function-pointer
+calls add 30 bytes for ResetFrame, or 28 bytes plus one field for ResetPose.
 
 ## Conversion results already bound to EAX
 
-The extended full trace records existing register bindings on entry to
-10775ACC for requests 5480..6758 (1,279 checked observations). Every one of
-the 29 MOV requests without a same-opcode emission already has an EAX binding.
-Each follows an independently bound original `__ftol2` call; none advances
-the scratch cursor. These requests reuse the fixed result register. Their
-live bindings can still constrain later allocation.
+All 31 nonadvancing requests are classified. The 29 requests lacking a
+same-opcode MOV emission are already bound to EAX after independently bound
+`__ftol2` calls. Requests 5538/5602 do emit: they already bind ECX for opponent
+slot0 ResetPose calls at 0067288F/006729FA. The full six-byte receiver/vtable/call
+sequences agree with the original.
 
-The other two requests without a cursor advance do emit instructions:
-5538 at original 0067288F and 5602 at 006729FA. Both already bind ECX and
-load the opponent receiver for the state221 virtual ResetPose call at slot0.
-The checked six-byte instruction sequences include the receiver load, vtable
-load and indirect call in both COFF and the original. Thus all 31
-nonadvancing requests are classified; neither is an unexplained scratch
-selection or an omitted instruction.
-
-The candidate's landing-store receiver (6095) and first tick
-receiver (6096) have no entry binding and both advance the cursor. Request
-6096 still starts at ECX. The complete code/table payload and all 1,205
-relocation records equal the ordinary candidate. Every allocation start/advance
-matches the independent
-`kanna-lifetimes.local.trace`. The native 40-byte gap remains unexplained.
-
-The current `c2_cursor_writes.cpp` adds P records while retaining independent
-advance and hardware-write observations. Reproduce the classification with
-`.analysis/kanna-join/analyze-call-results.py`; its checked report is
-`call-results-analysis.json` in that directory. A corrupted return-register
-binding with unchanged trace counts is rejected. These are candidate compiler
-measurements and do not establish original source or original liveness.
-The checker also rejects replacing either fixed ECX receiver binding with
-EAX while preserving all event counts; failed checks leave its positive
-report untouched.
+The landing-state and first tick receivers are unbound and advance normally.
+`analyze-call-results.py` checks this classification against the cursor-write
+and corrected lifetime traces; retain `call-results-analysis.json`. Corrupted
+EAX/ECX bindings with unchanged event counts are rejected. The native 40-byte
+gap remains unexplained.
 
 ## Actual Standard allocation trace
 
@@ -301,6 +199,10 @@ as the explanation for this candidate. The previous request for a genuine
 Standard input is now resolved for this investigation. Private input origins,
 hashes, macros, native command/exit logs and `compare_kanna.py` are retained
 in `.analysis/kanna-join/standard-backend/`.
+The retained control receipts precede the handoff's comment-only source edit
+(the source snapshot is in Git at `e071656e`). They are historical observations;
+`compare_kanna.py` rejects a newer source receipt. Rebuild a relevant control
+when needed instead of replacing its recorded hashes.
 
 The paired Standard tools also reproduce all ordinary code and the raw
 1,205-field inventory when requesting `/O2`, or `/Od /Zi`. `/O2` emits
@@ -402,16 +304,10 @@ reproduces the entire ordinary payload and relocation inventory, with all
 1,205 fields still independently bound to the original. These results cover
 those explicit controls, not arbitrary names or compilation contexts.
 
-The earlier grouped control placed Slot06 first. A second complete class TU
-places the twelve other methods before Slot06, testing compiler state carried
-from preceding definitions. Slot06 still has the same 40-byte difference;
-all twelve accepted bodies, the six-byte name literal and the complete
-52-byte/13-field vtable remain Exact in that object. The normal separate
-recipe is unchanged. Private control and complete comparison are
-`.analysis/kanna-join/Character19StateLast.cpp` and `compare_grouped.py`, with
-`build/character19-slot06/probes/Character19StateLast.obj`. Do not infer source
-definition order solely from final linked addresses, or repeat these controls
-without evidence predicting a different result.
+Both Slot06-first and Slot06-last grouped controls retain the same gap;
+all twelve companion bodies, name literal and vtable remain exact. Their
+completed drafts and duplicate reports were removed; the selected separate
+recipe is unchanged.
 
 ## State-value storage and inline controls
 
@@ -490,8 +386,8 @@ the original ABI. The ordinary shared declarations remain unchanged.
 Finally, declaring Slot06's actual definition inline in the complete class TU
 leaves its entire payload and destinations unchanged. The other twelve
 complete methods, six-byte name and 52-byte/13-field vtable remain Exact.
-Retain the existing ordinary grouped reproducer; this inline control is
-unselected and does not explain the first-gap input.
+This completed inline control is unselected and does not explain the
+first-gap input.
 
 Moving the complete state256 body into a forced-inline member with genuine
 const-reference timing arguments and an EffectSpawn reference also emits only
@@ -502,6 +398,15 @@ function epilogue at 00675967. It retains the original 40 register differences,
 for 42 native differences in total. The timing/reference arguments add no
 instructions, but this control neither fixes the phase nor preserves the
 required exit destination. It remains unselected.
+
+A further real helper clamps positionY, resets pose/frame and returns a
+reference to field0008; the caller assigns 259 through that reference. With
+the pinned compiler `/Od /Ob1`, it fully inlines and preserves the entire
+ordinary payload and actual destinations, still 40 differences. Actual
+Standard `/Od /Ob1` leaves the helper/call out of line: 59,119 owner bytes,
+1,204 fields. Both results are unselected. A volatile-timing-local draft was
+compiled but never compared; it was unselected and discarded without a
+codegen conclusion.
 
 ## Member-reference and compiler-input controls
 
