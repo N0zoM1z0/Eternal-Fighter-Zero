@@ -59,14 +59,30 @@ def inspect(data: bytes) -> dict:
                 break
     codeview = []
     rva, size = struct.unpack_from("<II", data, opt + 96 + 6 * 8)
+    if bool(rva) != bool(size) or size % 28:
+        raise ValueError("invalid PE debug directory extent")
     for offset in range(0, size, 28):
-        _, _, _, _, kind, length, _, raw = struct.unpack("<IIHHIIII", read(rva + offset, 28))
-        if kind == 2 and data[raw:raw + 4] == b"RSDS":
-            if raw + length > len(data) or length < 25:
-                raise ValueError("truncated RSDS record")
-            codeview.append(dict(guid=str(uuid.UUID(bytes_le=data[raw + 4:raw + 20])),
-                                 age=struct.unpack_from("<I", data, raw + 20)[0],
-                                 pdb_path=data[raw + 24:raw + length].split(b"\0")[0].decode("ascii")))
+        _, _, _, _, kind, length, address, raw = struct.unpack("<IIHHIIII", read(rva + offset, 28))
+        if kind != 2:
+            continue
+        if length < 4 or raw == 0 or raw + length > len(data):
+            raise ValueError("invalid CodeView file extent")
+        payload = data[raw:raw + length]
+        if address:
+            for section in layout["sections"]:
+                delta = address - section["rva"]
+                if 0 <= delta and delta + length <= min(section["virtual_size"], section["raw_size"]):
+                    if raw != section["raw_offset"] + delta:
+                        raise ValueError("CodeView RVA and file pointer disagree")
+                    break
+            else:
+                raise ValueError("CodeView RVA leaves initialized PE data")
+        if payload[:4] == b"RSDS":
+            if length < 25 or b"\0" not in payload[24:]:
+                raise ValueError("truncated or unterminated RSDS record")
+            codeview.append(dict(guid=str(uuid.UUID(bytes_le=payload[4:20])),
+                                 age=struct.unpack_from("<I", payload, 20)[0],
+                                 pdb_path=payload[24:].split(b"\0", 1)[0].decode("utf-8")))
     return dict(target_sha256=hashlib.sha256(data).hexdigest(), pe=layout,
                 imports=imports, rich_records=rich, codeview=codeview,
                 authority="static PE metadata; original names, release provenance and production flags remain unproven")
