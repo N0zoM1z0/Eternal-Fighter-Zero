@@ -173,8 +173,11 @@ the bundled hint-7 member.
 **Next:** the operator explicitly selected large-function work, one owner
 through strict Exact before moving to another. Continue Kanna Slot06 at
 00667570 and its state256 allocation join; do not switch to another owner or
-product-link work while this owner remains open. The whole product still
-needs one reproducible complete link and runtime comparison later.
+product-link work while this owner remains open. The current first-gap search
+finds EAX/ECX/EDX all available and takes ECX from its incoming cursor; retain
+the matched `.analysis/kanna-join` lifetime trace and inspect actual lowering
+events before another source control. The whole product still needs one
+reproducible complete link and runtime comparison later.
 
 ## Checks and retention
 

@@ -11809,6 +11809,18 @@ restored candidate was fully replayed again. The workbench README now states
 this current complete frontier instead of obsolete partial-inlining milestones.
 No source, Exact or runtime credit was added.
 
+The focused scratch-search trace now checks occupancy and live-interval
+conflicts at request 6096, owner offset C53B / 00673AAB. EAX, ECX and EDX
+are all available in the candidate; the operand is not preassigned. The
+current search accepts ECX directly from cursor 108A973C. The traced complete
+code and all 1,205 records equal the canonical ordinary object. This narrows
+the candidate-side explanation to its incoming phase/lowering, rather than
+a conflicting live register; original compiler availability remains unknown.
+Explicit byte-offset and volatile-counter source controls both reproduce
+the complete ordinary payload and actual destinations and remain unselected.
+See the [focused Kanna record](../workbench/character19-slot06/README.md#first-gap-register-availability)
+and `.analysis/kanna-join/lifetimes-analysis.json`. The owner is still not Exact.
+
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending

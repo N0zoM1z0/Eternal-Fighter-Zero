@@ -130,3 +130,28 @@ and the matching `build/character19-slot06/probes/c2-local-kanna-full.obj`.
 `.analysis/kanna-join/analyze-trace.py` inspects the full allocation window.
 Use explicit source and canonical ordinary-object arguments with the existing
 launcher, which now enforces one CPU, nice 10 and a 120-second bound.
+
+## First-gap register availability
+
+A further read-only hardware trace observes the actual scratch-search step at
+10775B58. At request 6096 / owner offset C53B, all three integer candidates
+(EAX, ECX, EDX) have zero occupancy and no live-interval conflict. The operand
+has no preassigned register; type 1004 uses the ordinary integer search list.
+The cursor starts at 108A973C and accepts ECX immediately. This rules out
+register exclusion in the current candidate as the reason it misses native
+EDX; it does not establish the original compiler's availability or input.
+
+The trace retains the same 6,949 requests, 6,918 cursor writes and 16,277
+emissions. Its entire 59,145-byte function and all 1,205 relocation records
+equal the canonical ordinary object. Private observer, bounded launcher and
+checked result: `.analysis/kanna-join/c2_lifetimes.cpp`, `trace-lifetimes.py`
+and `lifetimes-analysis.json`. The matched trace object is
+`build/character19-slot06/probes/c2-local-kanna-lifetimes.obj`.
+
+Two complete source controls test the real counter's access/lifetime lowering:
+an explicit unsigned-short access at byte offset 0C, and an isolated view with
+a volatile unsigned-short counter. Both reproduce every ordinary code byte
+and actual relocation destination, retaining the same 40-byte native gap.
+Neither source/view is selected. The ordinary source, shared headers, profile
+and acceptance ledgers remain unchanged. Continue this owner through strict
+Exact before selecting another large function.
