@@ -11976,6 +11976,27 @@ exception table it consumes. Local evidence: `.analysis/crt-gap-7837ac`.
 These are vendor origin/boundary rows, not authored Exact credit or an
 exception-delivery runtime test.
 
+### CRT complete character classification and FP reset
+
+The full MT `_ctype.obj` contribution at `0077ECFC..0077EFDC` is 736 bytes,
+15 complete functions and 46 typed fields. This includes the already reviewed
+`isdigit` and both identifier-character tests. The last two have identical
+object instruction shapes, but their real calls bind `_isalpha` versus
+`_isalnum`; exchanging them fails. The MT relocation graph consumes the
+reviewed thread getter, `___ptlocinfo`, locale update and `___isctype_mt`.
+TH075's bound `isxdigit`/`isspace` are cross-checks for this pattern, not EFZ
+placement evidence. No table is owned by this object; the separate public
+ctype data and pointer definitions retain their independent proofs.
+
+The following `__tolower` at `0077EFDC` is the 8-byte direct ASCII adjustment
+from `tolower.obj`, not the general locale-aware `_tolower` wrapper. The
+43-byte `__fpreset` at `0077FA23` is the full `ieee87.obj` function, including
+FNINIT, conditional exception-context writes, and both real call fields. Its
+calls bind the newly verified `___pxcptinfoptrs` and the independent default
+precision owner. All contributions also compare at actual linked placements
+in unexecuted pinned-library probes. Local evidence: `.analysis/crt-gap-77ecfc`,
+`.analysis/crt-gap-77efdc`, and `.analysis/crt-gap-77fa23`.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in
