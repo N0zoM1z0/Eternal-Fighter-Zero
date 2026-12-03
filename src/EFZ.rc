@@ -1,0 +1,4 @@
+// The original Japanese Windows application icon group.
+// Supply efz.ico from the canonical asset extraction; see workbench/pe-resources.
+LANGUAGE 0x11, 0x01
+101 ICON "efz.ico"

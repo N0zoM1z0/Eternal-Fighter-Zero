@@ -286,6 +286,11 @@ Wine failures. Do not refresh old hashes for documentation cleanup. Whole
 translation-unit/data/resource closure, the Windows product, original/native
 runtime comparison and portability are later phases.
 
+The [complete PE resource section](../workbench/pe-resources/README.md) now
+reproduces from `src/EFZ.rc` and the canonical icon asset using pinned RC/LINK.
+This verifies all 4,096 raw bytes with both leaf RVAs bound, not the full game
+link. The resource-only probe is not executed.
+
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical
 input/assets, the pinned compiler/shared selectors, isolated Wine/Java state,
