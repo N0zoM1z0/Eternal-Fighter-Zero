@@ -70,6 +70,14 @@ The same complete source emitted additional CodeView sections but identical
 function code and relocation inventory. Neither the 40-byte difference nor
 the ordinary producer ID changed. The canonical recipe remains unchanged.
 
+A single return expression sequencing all four real landing operations
+(position clamp, pose reset, frame reset, state259 store) also generates
+the same complete code, tables and actual relocation destinations. Only
+the local label spellings change. The original statements were restored
+and the selected comparison still reports 40 differences. TH075's carried
+scratch cursor and TH105's folded case-order evidence suggest investigating
+actual allocator events, not assuming another source spelling explains EFZ.
+
 Next: use a specific compiler value-lifetime or availability prediction near
 00673AAB, then compare the complete owner. `case-map.csv`,
 `case_codegen_support.py` and the existing scoped diagnostics provide local
