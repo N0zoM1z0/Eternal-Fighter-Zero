@@ -13043,8 +13043,9 @@ does not supply a source input for this VC7.1 comparison.
 The already game-anchored complete 113-byte getter and the independent
 49-byte lock context (actual named EnterCriticalSection IAT) both call
 007789AB. The full 37-byte fatal-handler context agrees with both pinned
-MT source alternatives. Its error mode, banner, message writer and exit
-callback remain unbound for implementation comparison. The lock context
+MT source alternatives. Its error mode and exit callback remain unbound;
+the later [message-table review](#crt-error-message-table-and-complete-lookup)
+binds the banner/writer call identities, not their implementations. The lock context
 also leaves the lock table and initializer pending. The lock/fatal boundaries
 are reviewed; neither gets code-origin credit from this call contract.
 
@@ -13138,3 +13139,36 @@ widely used Engine.h. No existing source caller or shared header changed;
 only `video-remapped-line` was replayed. Reconcile the declarations when
 constructing a linked product; this comparison does not demonstrate that
 product or runtime behavior.
+
+### CRT error message table and complete lookup
+
+The complete pinned MT crt0msg.obj contribution closes the standalone
+`__GET_RTERRMSG` gap at 0077B997..0077B9C1: 42 bytes, three fields and both
+returns, zero differences. The 19-record loop retains its final numeric
+comparison and the actual +4 pointer-field addend. Its input auxiliary
+extent fills the precise gap between writer and banner, not an interior
+entry or standalone prefix of either. This adds library origin only.
+
+The writable `_rterrs` definition at 0078F270..0078F308 compares in full:
+152 bytes, all nineteen numeric identifiers and all nineteen message
+pointers. The 24 complete readonly literals (985 bytes) cover the nineteen
+messages and five writer strings. The short CRLF is the separately aligned
+whole three-byte literal at 0078C120 between the independently unique
+runtime-error and TLOSS definitions, not the aligned suffix at 0078C150
+inside the complete DOMAIN literal. Both neighboring alignment gaps were
+verified. Table placement uses the complete relocated defining section,
+without using a caller operand to name the section.
+
+The entire 375-byte `__NMSG_WRITE` context at 0077B820 retains all thirty
+fields and actual named GetModuleFileNameA, GetStdHandle and WriteFile IATs.
+The complete 57-byte `__FF_MSGBANNER` context at 0077B9C1 binds both calls
+to the writer. Their entries agree with the independently anchored fatal
+handler's observed calls. Error mode, app type, the CRT MessageBox wrapper
+and the optional debug callback state still need independent definition
+proof. Neither writer nor banner gains origin credit merely from these
+contexts. TH075 R120 supplies the dependency map, not EFZ addresses or bytes.
+
+Private reproducer `.analysis/review_crt_error_messages.py` records complete
+literals and data, the rejected suffix, the lookup comparison and all pending
+context fields in `.analysis/crt-origin-review/error-messages/error-messages-origin.json`.
+No compiler cohort, source/header, recipe, or authored Exact credit changed.

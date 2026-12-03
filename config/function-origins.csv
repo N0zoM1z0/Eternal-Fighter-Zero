@@ -766,6 +766,7 @@ address,origin,status,evidence
 0x0077B7B1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x0077B7E4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077B820,unknown,unreviewed,
+0x0077B997,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
 0x0077B9C1,unknown,unreviewed,
 0x0077B9FA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x0077BA26,unknown,unreviewed,

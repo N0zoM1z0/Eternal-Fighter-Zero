@@ -152,12 +152,16 @@ flsbuf, nh_malloc and malloc call contexts have complete boundaries but
 remain open at the implementation level. Only `reader-printf` was cold
 replayed; the existing `startup-main` object was compared without rebuild.
 
-Next CRT work can pursue the independently named stream/heap dependencies
-or the fatal diagnostic message carrier and exit callback. For flsbuf, the
-whole badioinfo definition is now bound; recover the whole iob/stdio initial
-state and actual handle/stream dependency graph rather than treating the
-remaining operands as declarations. TH075 R120/R133/R134 are investigation
-maps, not EFZ proofs.
+The fatal diagnostic [message carrier and lookup](KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup)
+now close all 24 readonly literals, the 152-byte defining table and the
+42-byte lookup. The complete writer/banner boundaries are known; next
+inspect the actual CRT startup state (app type, error mode and exit
+callback), the named MessageBox wrapper and full callback definition.
+
+For flsbuf, the whole badioinfo definition is now bound; recover the whole
+iob/stdio initial state and actual handle/stream dependency graph rather
+than treating the remaining operands as declarations. TH075 R120/R133/R134
+are investigation maps, not EFZ proofs.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is
