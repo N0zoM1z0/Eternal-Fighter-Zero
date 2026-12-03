@@ -2,7 +2,7 @@
 #include "SceneBattle.h"
 #include <cstring>
 #include <cstdlib>
-extern int battleKeyHeld;
+int battleKeyHeld;
 
 void Scene3::PollKeyboard()
 {

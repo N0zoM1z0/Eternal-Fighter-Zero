@@ -344,16 +344,16 @@
       "symbol": "?PollKeyboard@Scene3@@UAEXXZ",
       "target_address": "0x00765660",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "7bf09913e8f99b81af496d9ca82b49b3e49a375ca5398a50ac6cc14a15e25aa1",
-      "object_sha256": "13c035fb98b98fa6e21ed75356b5a99dbcd1e60f8923d15173d22d75bdf0184f",
-      "source_sha256": "74029999d2335f8a41acf8a883415b2e033f9d4f9b3f20006fe663c2fba6300f",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "7669e578746472309f2101c2af189e87fa65805490529b234a94ed736bb8f289",
+      "source_sha256": "b5b026958c0a5efcd9849219e429e97e0999c8ed33663c9d9a475f41206af9d4",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "5b462548724dbaf5c7cc602ad61271997b11c401fd9fbf86f8b973a650b65529",
+      "units_manifest_sha256": "77e3b0da3b4f77ef781bfb53009700c78c8c17e4abc0a9419f55909adf589633",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "98cae012579e66c98024c22635eb27dcccfca32e7c72b3f7d907f46eb879e5f3",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -589,16 +589,16 @@
       "symbol": "?ResetReplay@Scene3@@QAEXXZ",
       "target_address": "0x007661A0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "7bf09913e8f99b81af496d9ca82b49b3e49a375ca5398a50ac6cc14a15e25aa1",
-      "object_sha256": "c3d50a06e46b9e5da9a95a4e7d902251e074314c54ccff73db01b6df5c49ca4d",
-      "source_sha256": "74029999d2335f8a41acf8a883415b2e033f9d4f9b3f20006fe663c2fba6300f",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "7669e578746472309f2101c2af189e87fa65805490529b234a94ed736bb8f289",
+      "source_sha256": "b5b026958c0a5efcd9849219e429e97e0999c8ed33663c9d9a475f41206af9d4",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "5b462548724dbaf5c7cc602ad61271997b11c401fd9fbf86f8b973a650b65529",
+      "units_manifest_sha256": "77e3b0da3b4f77ef781bfb53009700c78c8c17e4abc0a9419f55909adf589633",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "3b4a50da7de3abb42e0d52dc877f5c2b87c51658512db99f9ab487a5cd5c78d0",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -606,5 +606,5 @@
     }
   ],
   "method": "selected complete contribution comparison; 67 cold source/profile/dependency artifacts cover four new Mizuka state/support units and244 Engine.h-dependent existing units; unaffected reports retain earlier artifacts; standalone Input, reader and configuration sources unchanged",
-  "latest_selected_replay": "seven new loading/Mizuka functions and204 actual Engine.h consumers;57 serial cold artifacts; all211 complete strict comparisons exact; compiler-local destination/offsets and four original string payloads independently checked before symbol-name refresh"
+  "latest_selected_replay": "Both SceneBattleInput.cpp functions were replayed after defining the native zero-fill keyboard latch; all ten references bind the same address."
 }

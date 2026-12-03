@@ -216,7 +216,13 @@ receiver reproduce the native `00790100..007B127C` displacement chain and
 all `0x2117C` initial bytes. This includes the actual padding between Input
 and Audio. The joystick counter is separately verified as one zero byte, but
 its probe placement lacks the 16 intervening native bytes; their ownership
-remains open. The actual Video/Input/Audio `.CRT$XCU` contributions bind in
+remains open. No absolute address literal in the canonical image names any
+byte of the gap; this does not prove that no code addresses it indirectly.
+The following four-byte battle keyboard latch at `007B1290` is now defined
+in `src/SceneBattleInput.cpp`. All ten absolute occurrences are the reviewed
+keyboard operands; both code bodies and the complete four-byte COFF BSS
+contribution compare. Local comparison: `.analysis/battle-storage`.
+The actual Video/Input/Audio `.CRT$XCU` contributions bind in
 that order, reproducing all three original registration fields at `0078F008`.
 An exchanged registration order fails. Local comparison: `.analysis/audio-link`.
 The console host is not the game entry point and was not executed.
