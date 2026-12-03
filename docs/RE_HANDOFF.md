@@ -291,6 +291,13 @@ reproduces from `src/EFZ.rc` and the canonical icon asset using pinned RC/LINK.
 This verifies all 4,096 raw bytes with both leaf RVAs bound, not the full game
 link. The resource-only probe is not executed.
 
+The [complete PE import contributions](../workbench/pe-imports/README.md)
+now also match: 488 bytes of IAT and 2,728 bytes of descriptors, lookups and
+names with 249 bound RVAs. Pinned LINK needs two symbol discovery passes and
+the independently verified hint-8 DirectDraw archive. Neither the one-pass
+nor bundled hint-7 control matches. Actual full-product input order remains
+unproven; the probe is not executed.
+
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical
 input/assets, the pinned compiler/shared selectors, isolated Wine/Java state,
