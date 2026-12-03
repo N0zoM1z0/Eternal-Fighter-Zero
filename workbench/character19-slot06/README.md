@@ -59,7 +59,16 @@ sharing the assignment result changed register availability at the join.
 It moved the `FLD` ahead of the second receiver load at `00673A69`, adding
 six byte differences without closing the register gap. Both complete
 59,145-byte builds retain all 1,205 typed fields. The compound form was
-reverted and a selected replay restored the 40-byte baseline.
+reverted and a selected replay restored the 40-byte baseline. Keeping the
+update separate from its result, but sequencing it within the airborne
+short-circuit condition, changed COFF local label spellings but still had
+40 differences at the same first mismatch after binding all 1,205 fields.
+It was reverted.
+
+An isolated `/Z7` control tests whether local debug homes affect the join.
+The same complete source emitted additional CodeView sections but identical
+function code and relocation inventory. Neither the 40-byte difference nor
+the ordinary producer ID changed. The canonical recipe remains unchanged.
 
 Next: use a specific compiler value-lifetime or availability prediction near
 00673AAB, then compare the complete owner. `case-map.csv`,
