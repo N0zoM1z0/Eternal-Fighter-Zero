@@ -2,7 +2,7 @@
 #include "Engine.h"
 #include "PatternReader.h"
 extern "C" unsigned char __cdecl ReadConfigByte(unsigned char);
-extern const char patternPath[];
+extern const char patternPath[] = "system\\effect\\effect.pat";
 
 Context::Context(Video *video, Input *input, Audio *audio)
 {

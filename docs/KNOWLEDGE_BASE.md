@@ -263,6 +263,11 @@ loop parsing state resolved those differences, without changing instructions,
 adding dummy variables or masking fields. Array cookies and generated cleanup
 were retained in complete comparison.
 
+`src/Context.cpp` now defines the original `system\effect\effect.pat`
+path. Its full 25-byte readonly section matches `00787510`; a four-byte
+shift of the loader's operand fails. One selected TU compile reproduces all
+nine complete emitted bodies (1,950 bytes and 54 fields), including the
+three previously reviewed generated helpers.
 Public comparison: `docs/evidence/context-exact.json`.
 
 ## Effect activation
