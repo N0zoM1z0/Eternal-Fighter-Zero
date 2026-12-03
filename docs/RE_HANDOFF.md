@@ -70,9 +70,12 @@ The eight graphics owners are six surface-transfer renderers at
 00409A90..0040AAE0, FillRectangle at 0040B300 / 308 bytes and ConvertBackBuffer
 at 0040B440 / 403 bytes. DrawRemappedLine is now
 [complete Exact](KNOWLEDGE_BASE.md#video-exact-remapped-line) after a selected
-761-byte replay with all four fields; keep its isolated Video view. Natural prototypes remain in `workbench/video-fill`
-and `workbench/video-convert-backbuffer`. Fill's EDI loop and conversion's
-pixel-loop codegen remain unresolved; neither has whole-owner Exact proof.
+761-byte replay with all four fields; keep its isolated Video view.
+[CopySurface640](../workbench/video-copy-surface-640/README.md) now has a complete
+natural candidate and selected `video-copy-surface-640` recipe (763 / 1,005
+bytes, not Exact). The native three branch-local register loops remain open.
+Natural prototypes remain in `workbench/video-fill` and
+`workbench/video-convert-backbuffer`; neither has whole-owner Exact proof.
 The conversion expands in place from bottom/right; preserve the native four
 byte stores rather than inventing word writes. Related TH075/TH105 code is
 only a hypothesis until checked against canonical EFZ bytes.

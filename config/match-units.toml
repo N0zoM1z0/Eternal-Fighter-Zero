@@ -2706,6 +2706,16 @@ symbol = "?BuildBlendTables@Video@@QAEXPAE@Z"
 target_address = 0x0040b8a0
 size = 1054
 
+[units.video-copy-surface-640]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "workbench/video-copy-surface-640/VideoCopySurface640.cpp"
+dependencies = ["workbench/video-copy-surface-640/VideoView.h"]
+object = "build/match-units/video-copy-surface-640/VideoCopySurface640.obj"
+symbol = "?CopySurface640@Video@@QAEHPAUIDirectDrawSurface@@USurfaceRect@@01EH@Z"
+target_address = 0x00409DB0
+size = 763
+
 [units.video-draw-blended-surface]
 artifact_kind = "coff"
 profile = "vc71-od-static"
