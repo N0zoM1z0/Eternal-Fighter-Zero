@@ -768,6 +768,7 @@ address,end,size,status,evidence
 0x0077834F,0x00778387,56,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-dispatch-initializer-and-runtime-stores
 0x0077F3D2,0x0077F3E8,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
 0x0077F3E8,0x0077F3FE,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
+0x00781558,0x007815B7,95,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
 0x007815B7,0x007815EA,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x007815EA,0x00781649,95,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
 0x00781816,0x00781849,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
@@ -780,6 +781,9 @@ address,end,size,status,evidence
 0x0077FC22,0x0077FC95,115,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x0077A5A6,0x0077A5CE,40,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
 0x007813C8,0x00781558,400,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-time-string-release-owner
+0x00779883,0x00779893,16,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
+0x00779893,0x0077989F,12,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
+0x0077989F,0x007798AF,16,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
 0x007798B0,0x00779917,103,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779917,0x007799A3,140,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779A73,0x00779A7A,7,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
@@ -877,6 +881,8 @@ address,end,size,status,evidence
 0x0077E545,0x0077E555,16,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
 0x0077E555,0x0077E6A5,336,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
 0x0077E6A5,0x0077E6C3,30,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
+0x0078028C,0x00780292,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
+0x00780292,0x00780298,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
 0x00780298,0x007802CB,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x007802CB,0x007802DC,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
 0x007802DC,0x007802ED,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors

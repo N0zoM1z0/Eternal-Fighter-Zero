@@ -708,6 +708,9 @@ address,origin,status,evidence
 0x00779640,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007796D5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077973B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
+0x00779883,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
+0x00779893,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
+0x0077989F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
 0x007798B0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779917,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779A73,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
@@ -906,6 +909,8 @@ address,origin,status,evidence
 0x007801E2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x00780205,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion
 0x00780265,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
+0x0078028C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
+0x00780292,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
 0x00780298,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x007802CB,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
 0x007802DC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
@@ -934,6 +939,7 @@ address,origin,status,evidence
 0x0078105B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
 0x00781061,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x007813C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-time-string-release-owner
+0x00781558,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-time-classification-and-failure-entries
 0x007815B7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x007815EA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
 0x00781649,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update

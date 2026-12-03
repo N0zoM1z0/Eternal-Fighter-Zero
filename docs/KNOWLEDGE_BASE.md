@@ -14613,6 +14613,27 @@ runtime failure behavior or authored Exact credit. Local reproducer:
 `.analysis/review_crt_security_entries.py`, results under
 `.analysis/crt-origin-review/security/`.
 
+### CRT linked time, classification and failure entries
+
+Six previously auxiliary bodies now have complete vendor origin and boundary
+rows: `___init_time` (95 bytes at `00781558`), the wide and narrow CTYPE
+getters (six each at `0078028C` and `00780292`), and the ordered secfail
+setters and buffer-overrun wrapper (`00779883..007798AF`, 44 bytes).
+All 151 bytes and 17 typed fields match both the canonical image and three
+existing pinned CRT links. The real LC_TIME callback field selects the time
+initializer, and the getters bind the complete 1,284-byte array contribution
+and its eight-byte pointer carrier. Swapping those pointer destinations fails.
+
+The four secfail contributions preserve their source and linked order after
+the independently bound security handler. The complete handler and both
+scope entries are also checked in the links. The two identical setter bodies
+are distinguished by pinned object/link order, not by a native setter caller;
+they use the private BSS cell independently found through the handler reader.
+Calling the neighboring setter instead of the actual handler fails the wrapper
+comparison. The one following INT3 is outside the setter. Local verifier:
+`.analysis/crt-781558/verify.py`. No probe was executed; no authored Exact
+credit or complete runtime behavior is implied.
+
 ### CRT complete STRINGTOLD conversion entry
 
 `___STRINGTOLD` at `007834D2` is its own 76-byte COFF function, not part of
