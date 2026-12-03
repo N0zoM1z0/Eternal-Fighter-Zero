@@ -872,3 +872,6 @@ address,end,size,status,evidence
 0x0077D1BF,0x0077D21A,91,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
 0x0077D516,0x0077D53A,36,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
 0x0077D53A,0x0077D540,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x00777E25,0x00777EA5,128,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
+0x00777EA5,0x00777ECD,40,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
+0x00777F05,0x00777F17,18,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations

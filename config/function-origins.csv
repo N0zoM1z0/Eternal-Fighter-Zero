@@ -638,10 +638,10 @@ address,origin,status,evidence
 0x00777D83,unknown,unreviewed,
 0x00777DC0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00777E20,unknown,unreviewed,
-0x00777E25,unknown,unreviewed,
-0x00777EA5,unknown,unreviewed,
-0x00777ECD,unknown,unreviewed,
-0x00777F05,unknown,unreviewed,
+0x00777E25,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
+0x00777EA5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
+0x00777ECD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
+0x00777F05,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
 0x00777F17,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
 0x00777F55,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
 0x00777F7F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review

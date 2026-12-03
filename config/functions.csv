@@ -638,10 +638,10 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00777D83,57,0x00777DBB,57,FID_conflict:__time32,false,0x00777D83:0x00777DBB,unreviewed
 0x00777DC0,96,0x00777E1F,96,_memset,false,0x00777DC0:0x00777E1F,reviewed
 0x00777E20,5,0x00777E24,5,_free,true,0x00777E20:0x00777E24,unreviewed
-0x00777E25,128,0x00777EA4,128,__onexit_lk,false,0x00777E25:0x00777EA4,unreviewed
-0x00777EA5,40,0x00777ECC,40,___onexitinit,false,0x00777EA5:0x00777ECC,unreviewed
+0x00777E25,128,0x00777EA4,128,__onexit_lk,false,0x00777E25:0x00777EA4,reviewed
+0x00777EA5,40,0x00777ECC,40,___onexitinit,false,0x00777EA5:0x00777ECC,reviewed
 0x00777ECD,56,0x00777F04,56,__onexit,false,0x00777ECD:0x00777F04,reviewed
-0x00777F05,18,0x00777F16,18,_atexit,false,0x00777F05:0x00777F16,unreviewed
+0x00777F05,18,0x00777F16,18,_atexit,false,0x00777F05:0x00777F16,reviewed
 0x00777F17,62,0x00777F54,62,_xtoa,false,0x00777F17:0x00777F54,reviewed
 0x00777F55,42,0x00777F7E,42,__itoa,false,0x00777F55:0x00777F7E,reviewed
 0x00777F7F,39,0x00777FA5,39,__ltoa,false,0x00777F7F:0x00777FA5,reviewed

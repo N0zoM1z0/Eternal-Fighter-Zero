@@ -13465,3 +13465,36 @@ reproducer `.analysis/review_crt_allocator_chain.py` records byte, scope
 and defining storage comparisons in
 `.analysis/crt-origin-review/allocator/allocator-chain-origin.json`.
 No compiler, source or profile change was needed.
+
+### CRT complete onexit registration and table operations
+
+Four whole pinned MT onexit.obj definitions match 242 bytes and 23 original
+code fields. The complete owned 12-byte scope is retained with its original
+six-byte finally entry. Neither the cleanup entry nor any registered program
+callback gains independent origin from this comparison.
+
+| Actual owner | Entry | Exclusive end | Bytes |
+| --- | --- | --- | ---: |
+| __onexit_lk | 00777E25 | 00777EA5 | 128 |
+| ___onexitinit | 00777EA5 | 00777ECD | 40 |
+| __onexit | 00777ECD | 00777F05 | 56 |
+| _atexit | 00777F05 | 00777F17 | 18 |
+
+Actual crt0dat four-byte COMMON definitions onexitbegin / 007B2B08 and
+onexitend / 007B2B04 agree across three full independently anchored contexts:
+the malloc-bound initializer, the realloc/msize-bound growth routine, and
+the prior complete exit-core call context. Their BSS starts zero by canonical
+loader geometry; current values are not inferred. Both allocation attempts,
+callback store, result test and lock/unlock paths remain in the comparison.
+
+The defining four-byte `.CRT$XIC` contribution relocates its genuine
+initializer field to 00777EA5. The relocated datum uniquely locates at
+0078F01C in original writable storage, independent of cinit operands.
+This proves one registration, not the complete linked initialization range.
+Doexit's terminal arrays and cinit's other callbacks remain open.
+
+TH075 R120/R121 supplies the corresponding vendor source graph, not EFZ
+bindings. Private reproducer `.analysis/review_crt_onexit_chain.py` records
+the full code, scope, storage and registration proof in
+`.analysis/crt-origin-review/onexit/onexit-chain-origin.json`. No compiler
+ran, and no authored source or Exact entry changed.

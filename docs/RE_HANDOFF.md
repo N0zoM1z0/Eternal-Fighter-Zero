@@ -191,10 +191,12 @@ now closes heap_alloc, malloc, free, realloc, calloc and msize, including
 five complete scopes and both four-byte BSS definitions. Four split cleanup
 labels are absorbed into their complete parents.
 
-Next for exit core: recover the full pre-terminator/terminator ranges and
-onexit slots, then complete onexit, atexit and doexit. Startup still needs
-the remaining thread/RTC/I/O/cinit calls. The game startup object was
-compared without rebuilding.
+The [onexit graph](KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations)
+now closes the four table operations and wrappers, both defining COMMONs and
+the complete .CRT$XIC registration at 0078F01C. Doexit still needs the full
+pre-terminator/terminator ranges and their actual stdio cleanup identity.
+Startup still needs the thread/RTC/I/O/cinit calls and the other initializer
+ranges. The game startup object was compared without rebuilding.
 
 For flsbuf, the whole badioinfo definition is now bound; recover the whole
 iob/stdio initial state and actual handle/stream dependency graph rather
