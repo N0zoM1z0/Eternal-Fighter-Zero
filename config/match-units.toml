@@ -8030,9 +8030,9 @@ size = 1079
 [units.input-defaults]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/InputResources.cpp"
+source = "src/InputBindings.cpp"
 dependencies = ["src/Input.h"]
-object = "build/match-units/input-defaults/InputResources.obj"
+object = "build/match-units/input-defaults/InputBindings.obj"
 symbol = "?Defaults@Input@@QAEXXZ"
 target_address = 0x0040d140
 size = 786
@@ -8096,9 +8096,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#directinput-owner; reviewed complete original
 [units.input-configure]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/InputResources.cpp"
+source = "src/InputBindings.cpp"
 dependencies = ["src/Input.h"]
-object = "build/match-units/input-configure/InputResources.obj"
+object = "build/match-units/input-configure/InputBindings.obj"
 symbol = "?Configure@Input@@QAEXI@Z"
 target_address = 0x0040d460
 size = 932

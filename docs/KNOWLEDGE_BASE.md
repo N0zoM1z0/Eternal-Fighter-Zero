@@ -1124,16 +1124,27 @@ counter. No reset or new slot guard was added. Shutdown and destructor each
 unacquire/release keyboard and joysticks only under the outer DirectInput-present
 condition, then release DirectInput; they retain the original pointer clearing.
 
-`src/InputResources.cpp` now defines the actual enumeration receiver and the
-four readonly path/error strings. The 52-byte CP932/ASCII carrier matches
-`00787890..007878C4`. The extracted `src/InputEnumerate.cpp` owns the byte
-counter; both its complete 1-byte BSS contribution at `007B128C` and the
-4-byte receiver at `007B1278` match the original loader-zero state. The
-intervening range is not assigned to either object. Both objects were built
-once and all nine functions matched in full (4,552 code bytes), including
-33 fields bound to the new definitions. The equal-text path alias and a
-counter placed beside the receiver both fail. No original input TU order
-or runtime equivalence is assumed.
+`src/InputResources.cpp` now defines the enumeration receiver and both
+error strings. Its full 34-byte CP932/ASCII carrier at `00787890` matches.
+`src/InputEnumerate.cpp` owns the one-byte counter at `007B128C`; both it and
+the four-byte receiver at `007B1278` match their original loader-zero extent.
+The native intervening range is not assigned to either object. An adjacent
+counter binding fails, and the original TU order is not assumed.
+
+The two file-backed binding readers and their distinct `key.ini` arrays
+are now in `src/InputBindings.cpp`; their full 16-byte readonly contribution
+at `007878B4` matches. This split removes their allocator dependencies from
+the device object without changing either reader. All eight affected
+functions replay Exact from two cold compilations; the unchanged enumeration
+object is checked without rebuilding.
+
+A real pinned SDK `/NOENTRY` link closes the seven device functions
+(2,834 bytes and 47 fields) without CRT or stubs. The actual IAT names,
+DirectInput import adapter, complete keyboard and joystick formats, and
+all twelve required GUIDs were checked at their linked destinations.
+The probe has extra library data and does not reproduce full native section
+order. The two file readers remain separate; the probe was not run.
+Local verification: `.analysis/input-link`.
 
 ReadState accepts player 0/1 and returns a packed eight-bit state. It reads
 keyboard state and polls both joysticks, attempting reacquisition only for

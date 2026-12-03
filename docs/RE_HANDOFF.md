@@ -307,8 +307,11 @@ also match from pinned CRT inputs. The two handler records are distinct from
 the earlier object-directive proofs; exception runtime behavior is untested.
 The [application startup boundary](KNOWLEDGE_BASE.md#startup-and-window-ownership)
 now defines the actual CRT `WinMain` symbol and the sixteen shared startup
-objects consumed by WinMain, WindowProcedure and FrameThread. Full linking
-and runtime validation remain open.
+objects consumed by WinMain, WindowProcedure and FrameThread. The seven
+[Input device functions](KNOWLEDGE_BASE.md#directinput-owner)
+also link without stubs against the pinned SDK, including both complete data
+formats. The file-backed binding readers are independently Exact. Full
+linking and runtime validation remain open.
 
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical
