@@ -11900,6 +11900,9 @@ also retain the frontier. An actual forced-inline empty EffectSpawn destructor
 preserves the whole ordinary payload; the unforced form emits 80 calls.
 Commuted/difference timing expressions change comparison bytes, and an inlined
 reference predicate retains explicit Boolean materialization. None is selected.
+A single-case Boolean switch under actual Standard `/Od` likewise keeps
+XOR/SETGE, a selector spill and an equality test. It has 59,164 bytes and
+1,205 fields; the first tick receiver remains ECX and the full extent fails.
 Combining the forced-inline destructor with `/GX` is not neutral: the complete
 owner grows to 59,807 bytes with exception registration, handler/cleanup code
 and unwind data. Strict comparison rejects the complete contribution's extent.

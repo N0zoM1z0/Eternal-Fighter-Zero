@@ -441,11 +441,15 @@ view retains its asserted 0x48-byte extent; shared headers are unchanged.
 | `++field000c - frameDuration >= 0` | 59,145 bytes, 42 differences; SUB/JS replaces CMP/JL |
 | `std::greater_equal<unsigned short>` with /Ob1 | 59,162 bytes, 1,206 fields; comparator not inlined |
 | Equivalent forced-inline predicate with const-reference arguments | 59,155 bytes, 1,205 fields; comparator inlined, Boolean result materialized |
+| Actual Standard `/Od`, single-case switch on `++field000c >= frameDuration` | 59,164 bytes, 1,205 fields; Boolean result stored at EBP-0x1AC and tested against 1; first tick receiver still ECX |
 
 The inlined predicate emits XOR/SETGE/MOVZX/TEST before its conditional jump;
 the native timing predicate has no such result materialization. Actual empty
 destructor inlining is byte-neutral and does not establish the original
 destructor declaration. These forms do not explain the first-gap allocation.
+The Boolean-switch control also retains XOR/SETGE, a selector spill and a
+separate equality test/branch. Its complete extent fails the native boundary;
+the native timer is not reproduced by that value-materialization path.
 The `/GX`/destructor combination additionally emits exception registration and
 unwind data, incompatible with the original contribution. It remains rejected
 in full; the ordinary `/GX` and destructor-only neutral controls did not cover
