@@ -812,3 +812,13 @@ address,end,size,status,evidence
 0x0077B820,0x0077B997,375,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
 0x0077B997,0x0077B9C1,42,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
 0x0077B9C1,0x0077B9FA,57,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
+0x007789D0,0x007789F4,36,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x00778A4A,0x00778C1F,469,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x00779286,0x007792B6,48,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x00779368,0x0077942B,195,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x0077942B,0x0077943C,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x0077943C,0x0077944D,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x0077944D,0x0077945C,15,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x0077E9DB,0x0077EAD4,249,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x007789F4,0x00778A4A,86,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
+0x0077945C,0x0077946B,15,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners

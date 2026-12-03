@@ -127,8 +127,8 @@ Shiori also require their own unfinished isolated views.
 The floating-point initializer now closes `__fptrap` / 9, `__cfltcvt_init` / 56,
 `__fpmath` / 30 and the complete 24-byte writable `__cfltcvt_tab`, all 22
 original fields exact. The game-anchored getter and named-IAT lock context
-independently name the complete 37-byte fatal handler; fatal/lock code origins
-remain open. [Floating dispatch proof](KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer).
+independently name the complete 37-byte fatal handler, now also compared
+strictly below. The lock implementation remains open. [Floating dispatch proof](KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer).
 
 Checkpoint `cc7b5850` closes tolower_mt / 200 bytes, public tolower / 34 and
 forcdecpt / 60. LCMapStringA call identity uses the whole 956-byte context,
@@ -153,10 +153,19 @@ remain open at the implementation level. Only `reader-printf` was cold
 replayed; the existing `startup-main` object was compared without rebuild.
 
 The fatal diagnostic [message carrier and lookup](KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup)
-now close all 24 readonly literals, the 152-byte defining table and the
-42-byte lookup. The complete writer/banner boundaries are known; next
-inspect the actual CRT startup state (app type, error mode and exit
-callback), the named MessageBox wrapper and full callback definition.
+close all 24 readonly literals, the 152-byte defining table and the 42-byte
+lookup. The [GUI startup/exit review](KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners)
+then closes ten complete CRT definitions, including both error exit wrappers,
+the message writer, MessageBox wrapper and actual quick-exit callback.
+It binds the complete GUI startup initial data, both startup BSS groups and
+the full MessageBox cache. The 469-byte PE entry and 195-byte doexit are
+complete boundary/scope contexts, not accepted implementations. Banner still
+needs independent placement of its optional debug callback cell.
+
+Next for exit core: recover the actual pre-terminator/terminator ranges and
+onexit slot definitions, complete lock/unlock and SEH contracts. For startup:
+the named runtime/I/O/heap callees and environment definitions still need
+independent proof. The game startup object was compared without rebuilding.
 
 For flsbuf, the whole badioinfo definition is now bound; recover the whole
 iob/stdio initial state and actual handle/stream dependency graph rather

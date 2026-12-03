@@ -13043,11 +13043,10 @@ does not supply a source input for this VC7.1 comparison.
 The already game-anchored complete 113-byte getter and the independent
 49-byte lock context (actual named EnterCriticalSection IAT) both call
 007789AB. The full 37-byte fatal-handler context agrees with both pinned
-MT source alternatives. Its error mode and exit callback remain unbound;
-the later [message-table review](#crt-error-message-table-and-complete-lookup)
-binds the banner/writer call identities, not their implementations. The lock context
-also leaves the lock table and initializer pending. The lock/fatal boundaries
-are reviewed; neither gets code-origin credit from this call contract.
+MT source alternatives. This first review binds only the entry; the later
+[GUI startup/exit review](#crt-gui-startup-state-and-fatal-exit-owners) closes
+all its fields. The lock context still leaves the lock table and initializer
+pending, and does not justify lock code-origin credit.
 
 The trap preserves PUSH 2, the real call, caller cleanup and RET. Only after
 binding the trap independently does the full six-DIR32 cmiscdat definition
@@ -13164,11 +13163,68 @@ fields and actual named GetModuleFileNameA, GetStdHandle and WriteFile IATs.
 The complete 57-byte `__FF_MSGBANNER` context at 0077B9C1 binds both calls
 to the writer. Their entries agree with the independently anchored fatal
 handler's observed calls. Error mode, app type, the CRT MessageBox wrapper
-and the optional debug callback state still need independent definition
-proof. Neither writer nor banner gains origin credit merely from these
-contexts. TH075 R120 supplies the dependency map, not EFZ addresses or bytes.
+and the optional debug callback state initially remained open. The
+[later strict writer comparison](#crt-gui-startup-state-and-fatal-exit-owners)
+binds the first three; the banner's debug cell is still pending. TH075 R120
+supplies the dependency map, not EFZ addresses or bytes.
 
 Private reproducer `.analysis/review_crt_error_messages.py` records complete
 literals and data, the rejected suffix, the lookup comparison and all pending
 context fields in `.analysis/crt-origin-review/error-messages/error-messages-origin.json`.
 No compiler cohort, source/header, recipe, or authored Exact credit changed.
+
+### CRT GUI startup state and fatal exit owners
+
+Ten complete pinned MT definitions compare all 895 code bytes and 69 typed
+fields. None adds authored source/Exact credit. The actual PE entry coordinate,
+the existing strict 1,638-byte game startup object at 00401000, and the original
+named startup IATs identify the narrow GUI wincrt0 member. Its entire 469-byte
+entry retains 37 fields and a complete 12-byte scope with both native roots at
+00778BE5/00778BF9 (43 bytes missing from the old body ranges). Implementation
+is still open on the remaining startup/SEH fields.
+
+| Actual symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| __amsg_exit | 007789AB | 007789D0 | 37 | 4 |
+| _fast_error_exit | 007789D0 | 007789F4 | 36 | 4 |
+| _check_managed_app | 007789F4 | 00778A4A | 86 | 1 |
+| ___crtExitProcess | 00779286 | 007792B6 | 48 | 5 |
+| _exit | 0077942B | 0077943C | 17 | 1 |
+| __exit | 0077943C | 0077944D | 17 | 1 |
+| __cexit | 0077944D | 0077945C | 15 | 1 |
+| __c_exit | 0077945C | 0077946B | 15 | 1 |
+| __NMSG_WRITE | 0077B820 | 0077B997 | 375 | 30 |
+| ___crtMessageBoxA | 0077E9DB | 0077EAD4 | 249 | 21 |
+
+The 195-byte doexit context at 00779368 includes its complete 12-byte scope,
+the EH root at +170 and the shared label at +175. The separate 14-byte inventory
+candidate at 00779417 is that actual same-section local label, not a distinct
+source function. Its bytes are included in the parent, whose code origin still
+needs the remaining EH, unlock and onexit/range bindings. All four wrappers'
+complete calls bind the parent independently, with distinct flags preserved.
+
+The entire eight-byte writable GUI carrier at 0078F090 holds the verified
+`__exit` entry and app type 2 at +4; substituting normal `_exit` is rejected.
+The full 12-byte startup BSS at 007B12A0 includes aenvptr/wenvptr/error_mode.
+Five independently named startup writes place the whole 72-byte crt0dat BSS
+at 007B12BC. Both extents are canonical loader zero-fill, not PE raw zeros.
+CrtExitProcess retains both complete managed-runtime lookup literals, all
+three actual Kernel32 bindings and the terminal INT3 after ExitProcess.
+Omitting that final byte truncates its actual source extent.
+
+The six complete MessageBox export/module literals separately locate the
+wrapper with actual LoadLibraryA/GetProcAddress imports. The unaligned
+MessageBoxA spelling inside the PE import string is not the source's
+four-byte-aligned readonly definition. The whole 20-byte defining BSS cache
+at 007B15D4 retains all five actual source offsets. The message writer now
+binds all thirty fields against these independent contexts and existing
+error messages; the complete banner with both writer calls still has one
+pending debug callback field. It supplies call identity, not code origin,
+to the fatal wrappers. No runtime behavior or callback execution is inferred.
+
+TH075 R120 is the dependency reference. TH105's VC8 crtMessageBoxA shape is
+different (445 bytes) and supplies no EFZ binding. The private bounded
+`.analysis/review_crt_exit_chain.py` retains all fields, local scope roots,
+data and negative controls in `.analysis/crt-origin-review/exit/exit-chain-origin.json`.
+The existing game startup object was compared without rebuilding; no other
+unit, recipe or certificate was changed.
