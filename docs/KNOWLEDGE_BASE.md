@@ -5569,7 +5569,9 @@ Its signed result is -1 or 0, not Boolean 1. Edge contact counts when both boxes
 are themselves nonempty. Keep all subtraction/bit operations and the signed
 arithmetic shift; a conventional strict-overlap predicate changes behavior.
 It is a member with two box pointers and RET 08, not an invented free-function ABI.
-A fresh isolated SceneCollision.cpp compile reconfirmed all 128 target bytes and the zero-relocation contract.
+The three geometry functions now live in `src/SceneCollisionGeometry.cpp`,
+separate from runtime dispatch. All five affected collision functions replay
+Exact, including the complete 128-byte overlap test with no relocations.
 
 ### Pushbox response: local VC7.1 exact code generation
 
@@ -5605,6 +5607,17 @@ explicit pointer lifetimes, comparison rewrites and `/O1`/`/O2`. None solved
 the original stack layout. The useful correction was to retain the standalone
 conditional expressions and put both returns at the original branch scope,
 as described above. Accepted source: `src/SceneBattlePushboxes.cpp`.
+
+Ordinary double literals now emit the four actual readonly COMDATs at the
+same original operands; the writable stand-ins were removed. A stub-free
+console link combines Pushboxes, the geometry object and SecondaryFrame.
+All 13 complete authored bodies match at both placements (7,545 bytes,
+105 fields). The 16 readonly input COMDATs (120 bytes) and the complete
+117-byte `__ftol2` implementation also compare. Rebinding the right boundary
+operand to the left-boundary definition fails. TH075's contact transforms
+and TH105's extent accumulator illustrate related geometry, but do not
+establish EFZ's signed overlap result or asymmetric response. Local evidence:
+`.analysis/battle-pushbox-link`; the probe was not executed.
 
 ### Complete dispatch and body-contact test
 

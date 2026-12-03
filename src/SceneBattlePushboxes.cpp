@@ -1,6 +1,5 @@
 // Asymmetric two-player pushbox separation and velocity response.
 #include "SceneBattle.h"
-#include "SceneBattleGlobals.h"
 
 void Scene3::ResolvePushboxes()
 {
@@ -10,8 +9,8 @@ void Scene3::ResolvePushboxes()
 
     locals.firstVelocity = this->secondary[0]->velocityX;
     locals.secondVelocity = this->secondary[1]->velocityX;
-    this->secondary[0]->velocityXCorrection = collisionZero;
-    this->secondary[1]->velocityXCorrection = collisionZero;
+    this->secondary[0]->velocityXCorrection = 0.0;
+    this->secondary[1]->velocityXCorrection = 0.0;
     {
         locals.first = this->TransformPoseBox(
             this->secondary[0] != 0 ? (SecondaryPose *)((int)this->secondary[0] + 8) : 0,
@@ -27,18 +26,18 @@ void Scene3::ResolvePushboxes()
         if ((locals.first.left + locals.first.right) -
             (locals.second.left + locals.second.right) > 0) {
             displacement = locals.second.right - locals.first.left;
-            (this->secondary[0]->positionX <= collisionLeftBoundary) ? 1 : 0;
-            this->secondary[0]->positionX = this->secondary[0]->positionX + (double)displacement / collisionTwo;
-            (this->secondary[0]->positionX > collisionLeftBoundary) ? 1 : 0;
-            this->secondary[1]->positionX = this->secondary[1]->positionX - (double)displacement / collisionTwo;
+            (this->secondary[0]->positionX <= 160.0) ? 1 : 0;
+            this->secondary[0]->positionX = this->secondary[0]->positionX + (double)displacement / 2.0;
+            (this->secondary[0]->positionX > 160.0) ? 1 : 0;
+            this->secondary[1]->positionX = this->secondary[1]->positionX - (double)displacement / 2.0;
             if (this->secondary[0]->CollisionSide() == -1) {
-                locals.firstVelocity = (double)((double)(int)this->secondary[0]->facing * locals.firstVelocity < collisionZero) * locals.firstVelocity;
+                locals.firstVelocity = (double)((double)(int)this->secondary[0]->facing * locals.firstVelocity < 0.0) * locals.firstVelocity;
                 locals.secondVelocity = (double)((double)(int)this->secondary[0]->facing * locals.firstVelocity +
-                    (double)(int)this->secondary[1]->facing * locals.secondVelocity < collisionZero) * locals.secondVelocity;
+                    (double)(int)this->secondary[1]->facing * locals.secondVelocity < 0.0) * locals.secondVelocity;
                 if ((double)(int)this->secondary[0]->facing * locals.firstVelocity <
                     (double)(int)this->secondary[1]->facing * locals.secondVelocity) {
                     locals.average = ((double)(int)this->secondary[0]->facing * locals.firstVelocity +
-                        (double)(int)this->secondary[1]->facing * locals.secondVelocity) / collisionTwo;
+                        (double)(int)this->secondary[1]->facing * locals.secondVelocity) / 2.0;
                     locals.secondVelocity = (double)(int)(signed char)this->secondary[1]->facing * locals.average;
                     this->secondary[0]->velocityXCorrection = locals.firstVelocity - this->secondary[0]->velocityX;
                     this->secondary[1]->velocityXCorrection = locals.secondVelocity - this->secondary[1]->velocityX;
@@ -46,24 +45,24 @@ void Scene3::ResolvePushboxes()
                 return;
             } else {
                 if (this->secondary[1]->CollisionSide() == 1) {
-                    locals.secondVelocity = (double)(collisionZero < (double)(int)this->secondary[1]->facing * locals.secondVelocity) * locals.secondVelocity;
-                    locals.firstVelocity = (double)(collisionZero <
+                    locals.secondVelocity = (double)(0.0 < (double)(int)this->secondary[1]->facing * locals.secondVelocity) * locals.secondVelocity;
+                    locals.firstVelocity = (double)(0.0 <
                         (double)(int)this->secondary[1]->facing * locals.secondVelocity +
                         (double)(int)this->secondary[0]->facing * locals.firstVelocity) * locals.firstVelocity;
                     if ((double)(int)this->secondary[1]->facing * locals.secondVelocity >
                         (double)(int)this->secondary[0]->facing * locals.firstVelocity) {
                         locals.average = ((double)(int)this->secondary[0]->facing * locals.firstVelocity +
-                            (double)(int)this->secondary[1]->facing * locals.secondVelocity) / collisionTwo;
+                            (double)(int)this->secondary[1]->facing * locals.secondVelocity) / 2.0;
                         locals.firstVelocity = (double)(int)this->secondary[0]->facing * locals.average;
                         this->secondary[0]->velocityXCorrection = locals.firstVelocity - this->secondary[0]->velocityX;
                         this->secondary[1]->velocityXCorrection = locals.secondVelocity - this->secondary[1]->velocityX;
                     }
                     return;
                 } else {
-                    if ((collisionZero <= (double)(int)this->secondary[1]->facing * locals.secondVelocity) &&
-                        ((double)(int)this->secondary[0]->facing * locals.firstVelocity <= collisionZero)) {
+                    if ((0.0 <= (double)(int)this->secondary[1]->facing * locals.secondVelocity) &&
+                        ((double)(int)this->secondary[0]->facing * locals.firstVelocity <= 0.0)) {
                         locals.average = ((double)(int)this->secondary[0]->facing * locals.firstVelocity +
-                            (double)(int)this->secondary[1]->facing * locals.secondVelocity) / collisionTwo;
+                            (double)(int)this->secondary[1]->facing * locals.secondVelocity) / 2.0;
                         locals.firstVelocity = (double)(int)this->secondary[0]->facing * locals.average;
                         locals.secondVelocity = (double)(int)(signed char)this->secondary[1]->facing * locals.average;
                         this->secondary[0]->velocityXCorrection = locals.firstVelocity - this->secondary[0]->velocityX;
@@ -74,19 +73,19 @@ void Scene3::ResolvePushboxes()
             }
         } else {
             displacement = locals.second.left - locals.first.right;
-            (this->secondary[1]->positionX >= collisionRightBoundary) ? 1 : 0;
-            this->secondary[0]->positionX = this->secondary[0]->positionX + (double)displacement / collisionTwo;
-            (this->secondary[1]->positionX < collisionRightBoundary) ? 1 : 0;
-            this->secondary[1]->positionX = this->secondary[1]->positionX - (double)displacement / collisionTwo;
+            (this->secondary[1]->positionX >= 479.0) ? 1 : 0;
+            this->secondary[0]->positionX = this->secondary[0]->positionX + (double)displacement / 2.0;
+            (this->secondary[1]->positionX < 479.0) ? 1 : 0;
+            this->secondary[1]->positionX = this->secondary[1]->positionX - (double)displacement / 2.0;
             if (this->secondary[0]->CollisionSide() == 1) {
-                locals.firstVelocity = (double)(collisionZero < (double)(int)this->secondary[0]->facing * locals.firstVelocity) * locals.firstVelocity;
-                locals.secondVelocity = (double)(collisionZero <
+                locals.firstVelocity = (double)(0.0 < (double)(int)this->secondary[0]->facing * locals.firstVelocity) * locals.firstVelocity;
+                locals.secondVelocity = (double)(0.0 <
                     (double)(int)this->secondary[0]->facing * locals.firstVelocity +
                     (double)(int)this->secondary[1]->facing * locals.secondVelocity) * locals.secondVelocity;
                 if ((double)(int)this->secondary[0]->facing * locals.firstVelocity >
                     (double)(int)this->secondary[1]->facing * locals.secondVelocity) {
                     locals.average = ((double)(int)this->secondary[0]->facing * locals.firstVelocity +
-                        (double)(int)this->secondary[1]->facing * locals.secondVelocity) / collisionTwo;
+                        (double)(int)this->secondary[1]->facing * locals.secondVelocity) / 2.0;
                     locals.secondVelocity = (double)(int)(signed char)this->secondary[1]->facing * locals.average;
                     this->secondary[0]->velocityXCorrection = locals.firstVelocity - this->secondary[0]->velocityX;
                     this->secondary[1]->velocityXCorrection = locals.secondVelocity - this->secondary[1]->velocityX;
@@ -94,21 +93,21 @@ void Scene3::ResolvePushboxes()
                 return;
             } else {
                 if (this->secondary[1]->CollisionSide() == -1) {
-                    locals.secondVelocity = (double)((double)(int)this->secondary[1]->facing * locals.secondVelocity < collisionZero) * locals.secondVelocity;
+                    locals.secondVelocity = (double)((double)(int)this->secondary[1]->facing * locals.secondVelocity < 0.0) * locals.secondVelocity;
                     locals.firstVelocity = (double)((double)(int)this->secondary[1]->facing * locals.secondVelocity +
-                        (double)(int)this->secondary[0]->facing * locals.firstVelocity < collisionZero) * locals.firstVelocity;
+                        (double)(int)this->secondary[0]->facing * locals.firstVelocity < 0.0) * locals.firstVelocity;
                     if ((double)(int)this->secondary[0]->facing * locals.firstVelocity <
                         (double)(int)this->secondary[1]->facing * locals.secondVelocity) {
                         locals.average = ((double)(int)this->secondary[0]->facing * locals.firstVelocity +
-                            (double)(int)this->secondary[1]->facing * locals.secondVelocity) / collisionTwo;
+                            (double)(int)this->secondary[1]->facing * locals.secondVelocity) / 2.0;
                         locals.firstVelocity = (double)(int)this->secondary[0]->facing * locals.average;
                         this->secondary[0]->velocityXCorrection = locals.firstVelocity - this->secondary[0]->velocityX;
                         this->secondary[1]->velocityXCorrection = locals.secondVelocity - this->secondary[1]->velocityX;
                     }
-                } else if (((double)(int)this->secondary[1]->facing * locals.secondVelocity <= collisionZero) &&
-                    (collisionZero <= (double)(int)this->secondary[0]->facing * locals.firstVelocity)) {
+                } else if (((double)(int)this->secondary[1]->facing * locals.secondVelocity <= 0.0) &&
+                    (0.0 <= (double)(int)this->secondary[0]->facing * locals.firstVelocity)) {
                     locals.average = ((double)(int)this->secondary[0]->facing * locals.firstVelocity +
-                        (double)(int)this->secondary[1]->facing * locals.secondVelocity) / collisionTwo;
+                        (double)(int)this->secondary[1]->facing * locals.secondVelocity) / 2.0;
                     locals.firstVelocity = (double)(int)this->secondary[0]->facing * locals.average;
                     locals.secondVelocity = (double)(int)(signed char)this->secondary[1]->facing * locals.average;
                     this->secondary[0]->velocityXCorrection = locals.firstVelocity - this->secondary[0]->velocityX;

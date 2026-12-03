@@ -14,7 +14,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766B7A: fld QWORD PTR ds:0x7872f8; relocation at function+0x2C",
           "addend": 0
         },
@@ -23,7 +23,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766B8C: fld QWORD PTR ds:0x7872f8; relocation at function+0x3E",
           "addend": 0
         },
@@ -59,7 +59,7 @@
           "target": 7893872,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionLeftBoundary@@3NA",
+          "symbol": "__real@4064000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766CC6: fcomp QWORD PTR ds:0x787370; relocation at function+0x178",
           "addend": 0
         },
@@ -68,7 +68,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766CEC: fdiv QWORD PTR ds:0x787328; relocation at function+0x19E",
           "addend": 0
         },
@@ -77,7 +77,7 @@
           "target": 7893872,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionLeftBoundary@@3NA",
+          "symbol": "__real@4064000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766D07: fcomp QWORD PTR ds:0x787370; relocation at function+0x1B9",
           "addend": 0
         },
@@ -86,7 +86,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766D2D: fdiv QWORD PTR ds:0x787328; relocation at function+0x1DF",
           "addend": 0
         },
@@ -104,7 +104,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766D69: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x21B",
           "addend": 0
         },
@@ -113,7 +113,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766DB7: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x269",
           "addend": 0
         },
@@ -122,7 +122,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766E59: fdiv QWORD PTR ds:0x787328; relocation at function+0x30B",
           "addend": 0
         },
@@ -140,7 +140,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766EE3: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x395",
           "addend": 0
         },
@@ -149,7 +149,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766F46: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x3F8",
           "addend": 0
         },
@@ -158,7 +158,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00766FE8: fdiv QWORD PTR ds:0x787328; relocation at function+0x49A",
           "addend": 0
         },
@@ -167,7 +167,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x0076705B: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x50D",
           "addend": 0
         },
@@ -176,7 +176,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00767085: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x537",
           "addend": 0
         },
@@ -185,7 +185,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x007670CA: fdiv QWORD PTR ds:0x787328; relocation at function+0x57C",
           "addend": 0
         },
@@ -194,7 +194,7 @@
           "target": 7902696,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionRightBoundary@@3NA",
+          "symbol": "__real@407df00000000000",
           "evidence": "resources/EFZ.exe @ 0x00767157: fcomp QWORD PTR ds:0x7895e8; relocation at function+0x609",
           "addend": 0
         },
@@ -203,7 +203,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00767183: fdiv QWORD PTR ds:0x787328; relocation at function+0x635",
           "addend": 0
         },
@@ -212,7 +212,7 @@
           "target": 7902696,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionRightBoundary@@3NA",
+          "symbol": "__real@407df00000000000",
           "evidence": "resources/EFZ.exe @ 0x0076719E: fcomp QWORD PTR ds:0x7895e8; relocation at function+0x650",
           "addend": 0
         },
@@ -221,7 +221,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x007671CA: fdiv QWORD PTR ds:0x787328; relocation at function+0x67C",
           "addend": 0
         },
@@ -239,7 +239,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x0076720C: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x6BE",
           "addend": 0
         },
@@ -248,7 +248,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x0076726F: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x721",
           "addend": 0
         },
@@ -257,7 +257,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00767311: fdiv QWORD PTR ds:0x787328; relocation at function+0x7C3",
           "addend": 0
         },
@@ -275,7 +275,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x0076739B: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x84D",
           "addend": 0
         },
@@ -284,7 +284,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x007673FE: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x8B0",
           "addend": 0
         },
@@ -293,7 +293,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x007674A0: fdiv QWORD PTR ds:0x787328; relocation at function+0x952",
           "addend": 0
         },
@@ -302,7 +302,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00767513: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x9C5",
           "addend": 0
         },
@@ -311,7 +311,7 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionZero@@3NA",
+          "symbol": "__real@0000000000000000",
           "evidence": "resources/EFZ.exe @ 0x0076753D: fcomp QWORD PTR ds:0x7872f8; relocation at function+0x9EF",
           "addend": 0
         },
@@ -320,7 +320,7 @@
           "target": 7893800,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "?collisionTwo@@3NA",
+          "symbol": "__real@4000000000000000",
           "evidence": "resources/EFZ.exe @ 0x00767582: fdiv QWORD PTR ds:0x787328; relocation at function+0xA34",
           "addend": 0
         }
@@ -331,22 +331,22 @@
       "symbol": "?ResolvePushboxes@Scene3@@QAEXXZ",
       "target_address": "0x00766B50",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "7bf09913e8f99b81af496d9ca82b49b3e49a375ca5398a50ac6cc14a15e25aa1",
-      "object_sha256": "3fd4b210275a623fb782dcaf6220833c588b81c9d8433511156d3858d9392fa0",
-      "source_sha256": "b7ef8fd5f9f86e2034fc95804587b138842a31074afa10ab163a11c50151952d",
+      "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
+      "object_sha256": "b3f68f63f66eb771158cefe54d9aa9b7b63492b301f75bd41190072a0d8aeae9",
+      "source_sha256": "8b780f1a826563dd38cc0e49c5f35b71d78dfa6ac3f25b16ca2726100da6f2db",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff",
-        "src/SceneBattleGlobals.h": "4b606b0042b81666e308c78472f0ae733317b47a112b112a8de8bb9bc3e1f524"
+        "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "5b462548724dbaf5c7cc602ad61271997b11c401fd9fbf86f8b973a650b65529",
+      "units_manifest_sha256": "5a3d3eeb33014001d6b983f3859ad9fc9e95445a2cfbefd6ccd6e8f8c95757fd",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "8d14d2f9f04eef6dd1fbfcac400ca530794805bcff71ffa327e8ba4042cde72c",
+      "unit_sha256": "da71f44c011e6c66de9dd4927fe3565984e9801f89ce6d17304a9ca9ee250c03",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "method": "Fresh isolated VC7.1 /Od /G6 /MT /Gy /W3 build of src/SceneBattlePushboxes.cpp; strict comparison of the complete 0x00766B50..0x007675F7 code extent and all 35 DIR32/REL32 bindings against the canonical EFZ.exe. One selected unit only. Ghidra caller 0x00763C20 and scene-local callees 0x00767600, 0x00767930; no whole-image or runtime claim."
+  "method": "Fresh isolated VC7.1 /Od /G6 /MT /Gy /W3 build of src/SceneBattlePushboxes.cpp; strict comparison of the complete 0x00766B50..0x007675F7 code extent and all 35 DIR32/REL32 bindings against the canonical EFZ.exe. One selected unit only. Ghidra caller 0x00763C20 and scene-local callees 0x00767600, 0x00767930; no whole-image or runtime claim.",
+  "latest_selected_replay": "Selected full comparison verifies the four actual floating COMDATs at their original references rather than writable stand-ins."
 }
