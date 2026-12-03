@@ -12023,6 +12023,21 @@ actual linked placements in a stub-free, unexecuted console probe. The six
 previously missing owners are classified as vendor code. Local evidence:
 `.analysis/crt-gap-784d69` and the corresponding member candidate directories.
 
+### CRT complete multibyte classification and selectors
+
+The pinned `ismbbyte.obj` supplies the whole `00780298..007803A8` group:
+12 functions / 272 bytes, including the already reviewed common worker and
+lead-byte predicate. The first 17-byte wrapper resembles `_tell` before
+relocation; its actual call is to the classifier, not `__lseek`. Distinct
+narrow/lead/punctuation flags are retained. The codepage selector
+`_getSystemCP` (70 bytes at `0077E11C`) and getter `__getmbcp` (16 at
+`0077E545`) complete the two gaps in the `mbctype.obj` sequence. The selector
+uses both named Win32 tail calls and the private flag previously placed by
+the complete setter. All 14 functions / 358 bytes / 23 fields compare at
+native and actual linked placements. The unexecuted probe pulls the real
+MT members, without stubs or an unrelated game build. Local comparison:
+`.analysis/crt-gap-7802cb`; the classification is vendor origin only.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in
