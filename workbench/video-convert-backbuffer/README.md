@@ -33,3 +33,14 @@ bottom-tested loops but a repeated integral destination offset. The
 selected version retains the four byte stores without forming a pointer
 outside the locked surface at the final iteration. Register allocation and
 the entire 403-byte match remain open.
+
+A two-row-pointer control computes `478*pitch` and `239*pitch` once,
+then steps backward only between valid rows. It emits both native-scale
+immediate multiplies and keeps frame 0xBC, but the repeated destination
+indexing grows the complete candidate to 464 bytes and 442 differences.
+Enabling only global optimization on the selected source gives 270 bytes
+and 385 differences across the full union, with frame 0xA4 and only a
+function-level ESI save. It does not reproduce the native loop-local saves.
+Both controls retain the actual helper field, COM slots and complete return
+ABI, but were reverted. The selected replay reproduced all 412 candidate
+bytes and 379 differences without changing the existing certificate.
