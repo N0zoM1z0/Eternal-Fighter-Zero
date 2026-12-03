@@ -11872,6 +11872,14 @@ preserves the whole ordinary payload; the unforced form emits 80 calls.
 Commuted/difference timing expressions change comparison bytes, and an inlined
 reference predicate retains explicit Boolean materialization. None is selected.
 
+The [allocator-entry binding measurement](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
+classifies all 29 requests without a same-opcode MOV emission: each is already
+bound to EAX after an independently reviewed `__ftol2` call, and none advances
+the cursor. This classifies them as fixed result aliases.
+The landing-store and first tick receivers have no entry binding and do advance
+it. All code/fields and the independent allocation histories remain unchanged;
+original input/liveness at the 40-byte frontier is still unknown.
+
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending

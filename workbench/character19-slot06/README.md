@@ -123,7 +123,8 @@ only one un-emitted request: 28 requested MOV addresses later appear only as
 BB table-data nodes; request 6758 has no later pointer occurrence at all.
 Pointer presence alone cannot establish instruction emission. The first-gap
 requests have matching opcodes/offsets; these candidate records do not establish
-the unavailable original compiler input.
+the unavailable original compiler input. The entry-binding measurement below
+now classifies all 29 unmatched MOV requests as fixed conversion-result copies.
 
 Retain `.analysis/slot06-probes/c2-remote/kanna-full.local.trace`, its launcher
 and the matching `build/character19-slot06/probes/c2-local-kanna-full.obj`.
@@ -192,6 +193,29 @@ equivalent codegen: the ResetFrame form adds 30 bytes; the ResetPose form
 adds 28 bytes and one relocation. None is selected. These controls do not
 establish the original operand assignments; do not infer its incoming cursor
 solely from the matching emitted landing prefix.
+
+## Conversion results already bound to EAX
+
+The extended full trace records existing register bindings on entry to
+10775ACC for requests 5480..6758 (1,279 checked observations). Every one of
+the 29 MOV requests without a same-opcode emission already has an EAX binding.
+Each follows an independently bound original `__ftol2` call; none advances
+the scratch cursor. These requests reuse the fixed result register. Their
+live bindings can still constrain later allocation.
+
+The candidate's landing-store receiver (6095) and first tick
+receiver (6096) have no entry binding and both advance the cursor. Request
+6096 still starts at ECX. The complete code/table payload and all 1,205
+relocation records equal the ordinary candidate. Every allocation start/advance
+matches the independent
+`kanna-lifetimes.local.trace`. The native 40-byte gap remains unexplained.
+
+The current `c2_cursor_writes.cpp` adds P records while retaining independent
+advance and hardware-write observations. Reproduce the classification with
+`.analysis/kanna-join/analyze-call-results.py`; its checked report is
+`call-results-analysis.json` in that directory. A corrupted return-register
+binding with unchanged trace counts is rejected. These are candidate compiler
+measurements and do not establish original source or original liveness.
 
 ## Actual Standard compiler control
 

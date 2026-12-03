@@ -113,11 +113,9 @@ The canonical pin/profile remains unchanged. Do not add inert expressions to
 rotate registers. [Original controls](KNOWLEDGE_BASE.md#compiler-producer-variant-controls)
 and the [actual Standard comparison](KNOWLEDGE_BASE.md#kanna-same-source-genuine-standard-compiler-control)
 retain the separate metadata and codegen conclusions.
-Kanna's [landing-result controls](../workbench/character19-slot06/README.md#landing-result-and-declaring-class-controls)
-can select native EDX only with extra result handling; they are rejected.
-A measured layout-equivalent direct-member view and `/G5` are completely
-neutral. The selected candidate still has 40 differences; do not repeat these
-controls or remove target-absent instructions to claim Exact.
+The [Kanna control record](../workbench/character19-slot06/README.md#resolved-controls)
+parks completed source/profile experiments. A landing-result guard selects
+native EDX with extra instructions and is rejected; do not trim it into Exact.
 
 A working local C2 hardware-breakpoint tracer is retained. Complete traces
 reproduce ordinary candidate code/relocations; they do not reveal the original
@@ -127,14 +125,12 @@ Kanna now also has a [complete cursor-write trace](../workbench/character19-slot
 a hardware data watchpoint includes both previously unobserved reset sites.
 Only the initial reset and ordinary advances execute; no hidden reset closes
 the first-gap explanation. Its matched object retains the same 40-byte gap.
-The [additional counter/TU controls](../workbench/character19-slot06/README.md#counter-width-and-additional-tu-controls)
-also leave that frontier open: signed access and two naming controls are
-neutral; compound-value/wrapping forms change the native arithmetic. A
-Slot06-last class TU preserves the other twelve bodies, name literal and vtable.
-The [state-value/inline controls](../workbench/character19-slot06/README.md#state-value-storage-and-inline-controls)
-retain that frontier: typed constants, storage/grouping and actual setter inlining
-are neutral; returning the old state retains target-absent read/spill work.
-The consistent fastcall control is neutral, not original-ABI identification.
+The [entry-binding trace](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
+classifies all 29 unmatched MOV requests as EAX copies of conversion results,
+already bound after `__ftol2`; none advances the cursor. The candidate's landing
+state store and first tick receivers are unbound on entry and advance normally. Original
+input/liveness remains unknown. Keep completed controls parked without a new
+discriminator.
 
 Retain these unusual reproduction inputs:
 
