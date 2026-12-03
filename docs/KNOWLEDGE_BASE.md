@@ -8678,167 +8678,70 @@ padding or byte patch. No full cold replay was run.
 
 ## Kanna Character19 Slot06 — compiler and state-boundary findings
 
-The active natural-C++ workbench reconstructs all 310 native state IDs through
-118 selector cases; it is not Exact. In the 2,400-byte selector 0x73 KO handler,
-native code makes 12 float-to-int helper calls. Across the full dispatcher the
-native `__ftol2` call count is 102. Keep conversions as natural C++ expressions:
-a shared-temporary probe collapsed the frame to 0x1d4, which is smaller than the
-native 0x244 and does not reproduce native lifetime/stack allocation.
-The dispatcher now uses explicit `this->` member accesses without a
-`Character19 *self = this` alias. VC7.1 saves incoming ECX at [EBP-0x60],
-keeps EffectSpawn at [EBP-0x50], stateIndex at [EBP-0x54], and the switch
-selector at [EBP-0x64]. The current candidate frame is 0x22c, twenty-four
-bytes smaller than native. Do not infer source scope from frame size alone.
+The complete current owner is 59,145 bytes including both dispatch tables,
+with a 0x244 frame, receiver EBP-0x54, duration EBP-4 and frame count EBP-8.
+It has 40 register-byte differences, all in state256; it is not Exact.
+The former 0x22C frame, EBP-0x60 receiver and separate selector spill described
+an obsolete partial candidate. See the [current control record](../workbench/character19-slot06/README.md)
+for complete comparisons, actual Standard results and corrected full traces.
 
-Selectors 0x41/0x42 originally reused the dispatcher stateIndex local for
-four position conversions, collapsing their native-distinct stack temporaries
-to one [EBP-0x58] slot. Rewriting only those four expressions as natural
-(double)(int) casts yields four independent candidate temporaries, keeps the
-full dispatcher __ftol2 count at 102, and restores both case intervals to
-342 bytes / 96 instructions each. The shared-fallback rewrite removed the
-duplicated default body and two relocations. The subsequent boolean and local
-lifetime experiments removed 18 materialized comparison-result slots by
-rewriting (velocityY < 0.0) != (velocityY == 0.0) as the equivalent ordered
-velocityY <= 0.0 predicate. Nine position-below-ground conversions reuse the
-existing stateIndex scratch after selector dispatch (its value is dead), with
-explicit if/else assignments instead of nine independent VC7.1 temporaries.
-Two continueAirborne locals became a short-circuit comma expression that
-preserves the conditional gravity update, and five dash-attack cancel locals
-became direct predicates. Duplicate nested effect-frame guards were removed
-from selectors 0x4e/0x50/0x52.
+Useful construction findings from the earlier case work remain:
 
-The dispatcher frame is now 0x22c versus native 0x244, with 102 __ftol2
-calls and 98 distinct conversion-result stack slots unchanged. Its COFF
-function symbol is 58,926 bytes (58,454 code + 472 jump-table bytes); the
-separate 310-byte selector table brings candidate code plus switch data to
-59,236 bytes. Native is 58,363 code + 782 switch bytes (59,145 total), leaving
-91 excess candidate code bytes. The no-alias form also removes one saved-this copy from the
-prologue. The largest selector 0x73 now matches 2,400 bytes and all 643 normalized
-instructions and operands. These are source/compiler experiments;
-no ASM or padding was used.
+- Keep integer/float conversions as natural expressions. The KO handler has
+  twelve `__ftol2` calls; sharing conversion results collapsed the frame to
+  0x1D4 and lost native temporary homes.
+- Selectors 0x41/0x42 require four independent `(double)(int)` position
+  conversions. Opponent accesses in 0x5D reload the slot instead of caching a
+  pointer, and both counters use native word-width increments.
+- Ordered floating predicates, concrete branch destinations and initialized
+  constant bytes need checking individually; normalized instruction equality
+  is diagnostic evidence only.
+- State251/selector 0x66 has no frame-4 local effect 0x194. That effect belongs
+  to states250/253; removing the duplicate restores the real call inventory.
+- The pinned backend shares TH075's traced addresses: request 10775ACC,
+  advance 10776893, emitter 107B1490, cursor 108A7D0C. Full EFZ traces have now
+  been captured; the old instruction to capture the first trace is obsolete.
+  These addresses do not apply to the actual Standard backend.
 
-The selector source now mirrors the native branch structure: decrement the
-state ID unconditionally, compare it unsigned against 0x135, enter the
-selector-byte switch only in range, and route selector 0x75 plus out-of-range
-IDs to one shared C++ label. This removes the duplicate default handler.
-The candidate still spills the selector to [EBP-0x64] and checks it against
-0x75 before the jump table; native code keeps it in EAX and dispatches
-directly. VC7.1 /Od probes with register locals and __assume did not remove
-that spill or check. The no-alias source currently saves ECX at [EBP-0x60]
-and keeps stateIndex at [EBP-0x54]; the native this-pointer and state-index
-slots are [EBP-0x54] and [EBP-0x58]. This remains a source/codegen difference,
-but the direct member-access form reduces both frame size and total function
-code without adding a pointer alias.
-
-The 594-byte selector 0x5d stage-combo interval now matches the native
-177/177 normalized instruction sequence exactly. This required removing the
-local Secondary *target cache, dereferencing opponentSlot at each access,
-using 16-bit prefix increments for both frame counters, and expressing the
-two timer tests in native comparison operand order. Selector 0x6a's 120-byte
-face/pose transition is now inlined into Slot06, with 33/33 instruction
-mnemonics and the former helper/declaration removed.
-
-The EFZ-pinned VC7.1 C2 backend DLL is byte-identical to the TH075-pinned
-C2 DLL (verified against both repositories' toolchain locks). TH075's GDB
-trace therefore provides version-matched C2 instrumentation points:
-register-request entry 0x10775ACC, scratch-cursor advance 0x10776893,
-machine-code emission 0x107B1490, and scratch cursor 0x108A7D0C. Its trace
-records C2 request opcodes 0x01 and 0xC5. These addresses are valid only for
-that exact C2 build. The trace has not yet been run on EFZ Slot06; next capture
-the dispatch-prologue span and compare C2 register requests around the
-selector spill at [EBP-0x68] against the native EAX-only jump-table dispatch.
-
-A native case-boundary review removed an erroneous frame-4 local effect 0x194
-from selector 0x66/state 251. The effect belongs to selectors 0x65/state 250
-and 0x67/state 253; removing the duplicate restores candidate `__ftol2`
-relocations from 104 to 102. Continue by tracing VC7.1 /Od local lifetimes,
-temporary slot reuse and the remaining 0x18 stack-frame difference against
-the native prologue, one falsifiable source experiment at a time.
-
-Selector 0x73 (state 309): restoring the eight spawn stores before each of
-0x1b5 and 0x1b6, matching the native per-effect field order, and using the
-positive landing condition (frame > 0x37 and positionY + velocityY > 0)
-reproduces the native 2,400-byte interval and all 643 normalized instruction
-and operand shapes. The positive condition also preserves the native
-unordered x87 comparison behavior (NaN does not trigger landing). The
-health boundary is <= 0 and the frame-0x36 decrement is a 16-bit prefix
-decrement. Two early exits route through the candidate's final case jump,
-rather than directly to the native shared function exit. Stack operands,
-relocations and absolute destinations still require full strict comparison;
-this is not an Exact function certificate.
-
-Slot06 no longer defines a redundant range predicate. The original calls in
-selectors 0x21-0x25 all target Secondary::CollisionSide (0x0040ff70), already
-accepted as a 222-byte Exact leaf. The selected replay passes 222/222 bytes
-and 6/6 relocations. The provisional helper had collapsed the native +1/-1
-results and used a different unordered comparison; callers now use the
-canonical source directly. Removing the redundant declaration renumbered
-119 compiler-local labels without changing any target offsets. A before/after
-COFF comparison confirmed identical raw code and all non-leaf relocation
-bindings. The dispatcher is still not Exact.
+Completed per-case source-text validators and the partial draft renderer have
+been removed. The complete source, case map, selector check, aligned diagnostic
+and strict selected recipe are the maintained entry points. The following
+case notes describe construction history, not pending partial-source coverage.
 
 ### Kanna Slot06 checkpoint: two more native-shaped handlers (2026-12-02)
 
-The earlier manual-selector Slot06 boss candidate was 58,926 bytes with a 0x22c VC7.1 /Od frame and 1,207 relocations. The 310-byte selector table plus the 472-byte jump table leave a 91-byte total code surplus against the native owner; the 102 __ftol2 calls and 98 distinct conversion-result slots remain preserved. Selector 0x65/state 250 now matches 465/465 bytes and 127/127 normalized instruction/operand shapes after restoring two separate frame-4 effect gates and the native owner/facing store order. Selector 0x73/state 309 matches 2,400/2,400 bytes and 643/643 normalized instruction/operand shapes after restoring per-emission spawn initialization and native field-store order. Selectors 0x5d and 0x6a also retain their 594/594 and 120/120-byte matches. These are case-level normalized codegen matches, not a claim that the whole Slot06 boss is byte-exact.
+Historical construction finding: selector 0x65 needs two separate frame-4
+effect gates and native owner/facing store order; selector 0x73 needs
+per-emission spawn initialization. The manual-selector candidate and its
+partial size/frame counts have been superseded by the complete owner above.
 
 ### Kanna Slot06: native compiler-generated dispatch (2026-12-02)
 
-Replacing the synthetic selector-array switch with a direct switch on the original state IDs, ordering cases by native address, and combining the initial guards makes VC7.1 /Od emit the native two-level dispatch itself. The generated 310 selector bytes match the executable; all 118 local address-table targets follow native case order, and the first handler starts at +0xAC. This removes the extra selector check and intermediate spill. The current symbol is 59,188 bytes including both switch tables (58,406 code + 782 data), versus 59,145 native (58,363 code + 782 data). The remaining code surplus is 43 bytes, with a 0x22c candidate frame versus 0x244 native and 1,207 relocations. The 102 floating-to-integer calls and 98 conversion-result slots remain preserved. Case-level normalized matches, including 0x41/0x42, 0x4e/0x50/0x52, 0x5d, 0x65 and 0x73, survive the dispatch rewrite. The subsequent 0x4F/state 202 repair removes a duplicate effect gate, restores unsigned byte loads and native-width frame increments, and preserves native owner/facing store order. It matches the 434-byte interval and 118 normalized instructions and operands. The 39 targeted workbench validators pass; no whole-function Exact claim is made.
+Switch directly on original state IDs in native case order. VC7.1 then emits
+the 310 selector bytes, all 118 address targets and first handler offset AC,
+without the synthetic selector-array check/spill. State202/selector 0x4F also
+needs unsigned-byte loads, word increments and FaceOpponent before ResetPose.
+The old fragment validators and intermediate extents are superseded.
 
 ### Kanna Slot06: airborne transitions and sound-field recovery
 
-Rechecked selectors 0x03 through 0x12 and 0x45/0x46 against the native
-case intervals with the pinned VC7.1 /Od build. Prefix increments on
-the 8-bit air-action counter and 16-bit animation counters restore
-native arithmetic; the positive combined input gate restores the
-single return edge rather than three separately emitted jumps.
-Native accesses at +0x2c8 and +0x2c9 are the two pending sound slots,
-not bytes of soundSlots[49]. Selector 0x09 uses field3138 for its
-one-shot deceleration rather than field3148. Selectors 0x06, 0x07 and
-0x0a complete their state change through ResetPose without the extra
-frame-index store. Selector 0x12 also uses the correct sound field
-and a 16-bit decrement.
-
-All sixteen selectors 0x03-0x12 and selector 0x46 now match their
-complete native interval lengths and normalized instruction/operand
-sequences. Selector 0x45 matches its 932-byte extent and 246
-instructions but still has a register-assignment difference.
-The inherited 0x4f validator and receipt had described an unrelated
-state; corrected them to state 202, 434 bytes and 118 instructions,
-with FaceOpponent preceding the virtual ResetPose call.
-
-Current compiler-generated contribution: 58,974 bytes (58,192 code
-and 782 switch data), against 59,145 native bytes. Frame 0x22c,
-1,207 relocations, 102 floating-to-integer calls. The net code-size
-difference is now -171 bytes; size alone is not an exactness measure.
-All 40 targeted Slot06 validators pass. No whole-function Exact claim.
+Offsets 2C8/2C9 are pending sound slots, not soundSlots[49] bytes.
+Selector0x09 uses field3138 for one-shot deceleration. Cases 0x06/0x07/0x0A
+change state through ResetPose without an extra frame-index store; 0x12 uses
+the correct sound field and a word decrement. Positive combined input guards
+preserve a single return edge. Earlier 0x22C-frame and partial-coverage
+statistics describe construction history, not the current complete source.
 
 ### Kanna Slot06: knockback control flow and native-width recovery timers
 
-The selected VC7.1 compile probe for selectors 0x13–0x24, 0x27,
-0x28 and the later recovery/attack families establishes 33 complete
-normalized instruction/operand matches, 30 with equal native byte
-extents. The native knockback clamp compares velocityY against the
-lower and upper limits in that order. A nonpositive velocity sets
-animation frame 1 without the candidate's extra frame-index gate;
-the nonnegative transition to frame 2 checks frame <= 1. Both
-knockdown landing outcomes have their own ResetPose vcall. The
-interrupting variants check frame > 0 before CollisionSide. The
-special state 70 also restores the two distinct landing calls.
-
-Native 16-bit prefix increments and left-to-right timing comparisons
-restore the counter/recovery families. The remaining two dash attacks
-0x4d/0x51, sustained dash 0x53 and airborne follow-up 0x54 use the
-observed unsigned-byte loads, positive predicates and increment widths.
-The trail variants preserve their individual flag/velocity store
-orders. State 310 now has its native timer shape.
-
-The three residual extent differences in this set are 0x27 (474/480)
-and 0x2c/0x2d (500/509 each), despite matching normalized instruction
-sequences. Stack displacement encodings are still unresolved; no raw
-byte-exact claim is made. The contribution is now 59,026 bytes
-(58,244 code + 782 switch data), versus 59,145 native. All 41 scoped
-Slot06 validators pass. No full cold replay was run.
+Clamp velocityY against lower then upper limits. Nonpositive velocity sets
+frame 1 without an extra frame gate; transition to frame 2 tests frame <= 1.
+Both knockdown outcomes have separate ResetPose calls. Interrupting variants
+check frame > 0 before CollisionSide; state 70 keeps both landing calls.
+Use word increments and native left-to-right timer comparisons. Dash/trail
+variants preserve unsigned-byte loads and individual flag/velocity orders.
+The former displacement/extent gaps were resolved during later assembly of
+the complete owner; only the current state256 register gap remains.
 
 ### VC7.1 Slot06 conversion temporary homes
 
@@ -8850,110 +8753,50 @@ opponentSlot loads restores the 0x244 frame without padding. A probe
 with the floating expression evaluated before RandomRange generated an
 extra eight-byte spill; putting the unsigned call result on the left
 of the comparison removes it. Compare actual EBP operands, not only
-normalized instruction shapes. See the local-homes section of
-workbench/character19-slot06/README.md.
+normalized instruction shapes. See the timing-scope and failed-control
+findings in [the current Kanna record](../workbench/character19-slot06/README.md).
 
 ### Kanna Slot06: rebound and independent landing exits
 
-The native intervals 0x2f–0x34 now match all six lengths and normalized
-instruction/operand sequences (485, 546, 581, 581, 467, 482 bytes).
-Use prefix animation-counter increments and the native left operand
-for timing comparisons; 0x2f also uses a 16-bit decrement. The two
-landing outcomes must each invoke ResetPose rather than merging their
-virtual call. For 0x31/0x32 the original positive, short-circuit
-ground-crossing condition tests the frame first and evaluates
-velocityY + positionY > 0.0; the landing path precedes the progression
-path. This also handles unordered x87 comparisons consistently with
-the native jump. Rebuilding the whole Slot06 candidate retains the
-0x244 frame and 1,206 relocations, and closes 51 bytes of the previous
-extent gap (59,123/59,145 bytes including switch tables).
-All 41 scoped validators pass. Normalized shape matching alone is
-not a whole-function Exact certificate.
+Cases 0x2F..0x34 use word increments, with a word decrement in 0x2F.
+Do not merge their separate landing ResetPose calls. Cases 0x31/0x32 test the
+frame first, then velocityY + positionY > 0.0, with landing before progression.
+Preserve x87 unordered behavior and actual FCOMP operand order. Intermediate
+59,123-byte/1,206-field snapshots are superseded by the complete owner.
 
 ### Kanna Slot06: repeated knockback and rebound joins
 
-Selectors 0x2f–0x34 now reproduce their native interval lengths and all
-normalized instructions and operands. The important changes are native
-16-bit timer increments/decrement, distinct ResetPose virtual calls on
-both knockdown outcomes, and the positive frame-zero landing predicate
-in 0x31/0x32. Comparing native x87 FCOMP operand order preserves the
-unordered behavior and restores the correct register rotation across
-the six cases. The pinned VC7.1 candidate retains the native 0x244
-frame and 1,206 relocations. Contribution 59,123 bytes versus native
-59,145, with 41 targeted validators passing. No strict whole-function
-Exact claim.
+The six rebound cases above share the counter-width and separate-landing
+lessons. Their repeated historical progress report was consolidated there;
+current whole-owner status is in the focused README.
 
 ### Kanna Slot06: airborne bounce, native exits and effect order
 
-Direct native x87 comparisons and early returns restore the 0x43/0x44
-bounce paths, including the actual trail spacing of three in both.
-The 0x4a restored velocity path exits directly to the epilogue rather
-than through a short local jump; 0x4b uses native-width timers.
-The 0x55/0x56 attack gates use the native condition order and preserve
-the effect field store sequence. 0x57 uses a native-width decrement.
-State 212 (0x59) does not reset motion twice or queue a landing sound
-in its landing arm. Its actual sequence is position/vertical-velocity
-clear, shake, effect, state change, pose reset and return. The extra
-ResetFrame call and sound store are removed. The resulting register
-rotation also restores untouched 0x45 and 0x5a. Selector 0x63 uses the
-observed FADD operand order. In 0x70 the loop restart breaks directly
-from the switch, recovering the native near exit encoding.
-
-The case comparison helper now restricts objdump to .text, avoiding
-unrelated low-address COFF sections contaminating the default case
-comparison. 109 of 118 cases match both interval extent and normalized
-instruction/operand shape; the nine residual cases are 0x66, 0x68,
-0x69, 0x6a, 0x6b, 0x6e, 0x6f, 0x71 and 0x72. Contribution 59,136
-bytes, 1,205 relocations, native 0x244 frame, 41 scoped validators
-passing. Shape equality is not yet strict relocation/branch equality.
+Preserve direct x87 predicates, epilogue exits and effect-store order.
+Trail spacing in 0x43/0x44 is three. State212/0x59 clears position/velocity,
+shakes, emits the effect, changes state, resets pose and returns: its landing
+arm has neither an extra ResetFrame nor a sound 7 store. The hit arm does call
+ResetFrame. This repair also recovered untouched neighboring register choices.
+Earlier nine-residual-case and 59,136-byte totals are superseded.
 
 ### Kanna Slot06: restore airborne bounce, follow-up and direct exits
 
-Selectors 0x43, 0x44, 0x45, 0x4a, 0x4b, 0x55, 0x56, 0x57,
-0x59, 0x5a, 0x63 and 0x70 now match their native interval sizes and
-normalized instruction operands. The 0x43/0x44 cases use a negative
-position test followed by gravity integration and a positive crossing
-test. Their native early switch exits and 16-bit increments are
-restored. Both trail-bounce cases pass spacing 3, including state 164.
-The x87 addition operand order is recovered in 0x4a and 0x63;
-an explicit switch break in 0x4a and 0x70 restores a long jump to
-the shared exit instead of a short jump to the case tail.
-The two airborne cancel variants use the native order of input,
-frame, cancel count, collision result and air-action checks.
-Their effect stores also match native order. State 212's ground
-impact does not call ResetFrame or request sound 7: removing both
-spurious operations restores its 443-byte case. The hit path still
-calls ResetFrame.
-
-Restrict case disassembly to .text, excluding unrelated COFF data
-sections that contaminated the default case instruction count.
-The candidate contribution is 59,136 bytes (58,354 code + 782 data),
-nine bytes short of the native contribution, with the 0x244 frame
-and 1,205 relocations. The 41 scoped validators pass.
-These are local codegen matches, not full Exact certification.
+Cases 0x43/0x44 test negative position, integrate gravity, then test crossing;
+0x4A/0x63 preserve native FADD order. Cases 0x4A/0x70 exit directly through the
+shared epilogue. The airborne cancel variants retain input/frame/cancel-count/
+collision/air-action guard order and effect-store order. Restrict objdump to
+.text so unrelated low-address COFF sections do not contaminate comparisons.
+These findings are already in the complete candidate.
 
 ### Kanna Slot06: final effect and super-state interval recovery
 
-The native field-write sequences in 0x66, 0x69, 0x6e/0x6f and
-0x71/0x72 are reproduced, including the second remainingHitCount
-store in 0x66, per-effect palette and owner order, nested airborne
-landing exits in 0x68/0x69, native-width timers, and state-before-pose
-completion in 0x71. The first 0x1a2 effect in 0x71 retains the native
-floating-point positionX + 0.0 - 30.0 computation (the FADD zero
-and FSUB 30.0 are both present in the target). These are source
-operations, not emitted padding. The resulting register rotation
-also recovers 0x6a and 0x6b without changing those source bodies.
-
-The compiler contribution and every one of the 118 case intervals
-now have their native lengths: 59,145 bytes in total, comprising
-58,363 bytes of code and 782 bytes of switch data. Frame 0x244,
-1,205 relocations, 41 scoped validators passing. 117 case intervals
-also match normalized instructions/operands. Only 0x68 retains a
-scratch-register rotation difference after its early landing exit.
-Independent break/return, comma-condition, explicit-else, prefix,
-postfix and compound-increment probes did not resolve that join.
-Full original-bound relocation and branch comparison remains
-necessary before any Exact claim.
+Keep 0x66's second remainingHitCount store, individual palette/owner orders,
+the nested landing exits in 0x68/0x69 and state-before-pose completion in 0x71.
+The first 0x1A2 effect in 0x71 contains genuine positionX + 0.0 - 30.0 arithmetic:
+FADD zero and FSUB30 are both in the original. Do not remove those operations
+as redundant. Complete target-bound comparison now verifies the full boundary,
+all calls/constants/tables and the remaining 40 register-byte differences;
+normalized case equality does not replace that comparison.
 
 ### Kanna Slot06: normalized equality is not branch or constant equality
 
@@ -9063,7 +8906,7 @@ docs/evidence/character-00-slot05-exact.json.
 The four remaining-animation condition probes after the airborne/grounded
 landing paths preserve all 59,145 owner bytes of extent and retain the same
 40 differing bytes in selector 0x68. A reduced two-state compile using
-the accepted ordinary scalar timing lifetimes was traced with the local
+the current candidate's scalar timing scopes was traced with the local
 read-only C2 hardware-breakpoint debugger. Baseline: 141 scratch requests,
 140 cursor updates, 340 emission events. Explicit airborne frame-tick
 continuation: 144 requests, 143 updates, still 340 emissions. The additional
@@ -11799,162 +11642,33 @@ away from Exact; its README identifies the retained trace and next discriminator
 
 ### Kanna allocation context controls
 
-The [external Kanna reference review](../workbench/character19-slot06/README.md#external-kanna-reference)
-finds an explicit constant-false allocation pad at the same 00673AAB join in
-sakuya9t/efz. Its repair script derives the pad from register differences;
-it supplies no independent original-source evidence. Keep that reference's
-matching claim separate from this repository's natural-source Exact frontier.
+Current owner: 59,145 bytes, 1,205 original-bound fields, 40 register-byte
+differences in state256. The first divergent instruction is 00673AAB (first
+unequal byte 00673AAC). The [focused control record](../workbench/character19-slot06/README.md)
+is the current account of tested source/profile variants and retained inputs;
+completed drafts and duplicate reports are disposable, not acceptance evidence.
 
-The [actual Standard request controls](../workbench/character19-slot06/README.md#actual-standard-compiler-control)
-now include `/O2` and `/Od /Zi`: both preserve the ordinary complete payload
-and raw relocation inventory, retaining 40 native differences. `/O2` reports
-D4029, while `/Zi` adds debug types. Unoptimized code does not uniquely imply
-a requested `/Od`. A real one-store member remains out of line in the tested
-Standard inline/forceinline modes, but the fixed compiler expands its forced
-form with `/Ob1`. Keep compiler/source conclusions scoped to the measured
-combination.
+The actual Standard backend and paired full tools reproduce the ordinary
+candidate under `/Od`, requested `/O2` (D4029) and `/Od /Zi` (extra debug types).
+Producer substitution does not close the gap, and unoptimized bytes do not
+uniquely identify requested flags. Tested forced helpers inline under the
+pinned compiler with `/Ob1` but remain out of line under actual Standard;
+keep source/compiler claims scoped to the measured combination.
 
-The [actual Standard allocation trace](../workbench/character19-slot06/README.md#actual-standard-allocation-trace)
-now verifies the complete current `/Od` candidate independently of the fixed
-backend's internal layout. Both normalized allocation histories and emission
-offsets/opcodes agree, as do all common prebound-register IDs. Standard's
-first-gap request 6096 still starts at ECX with no entry binding. Its complete
-code/fields retain the same 40-byte gap; original source/liveness remains open.
+The complete cursor watch sees only one initial reset and 6,918 ordinary
+advances. All 31 nonadvancing requests are prebound: 29 EAX conversion-result
+aliases after `__ftol2`, plus two emitted ECX opponent receivers. Requests
+6095/6096 are unbound and advance normally, with no intervening request.
+The corrected fixed/Standard interval walks both verify EAX/ECX/EDX free at
+request 6096 / point 3E58. The old mask evidence omitted the container's head
+and is invalid; fresh traces and a nonempty-list regression replace it.
+These observations constrain the candidate, not original source/liveness.
 
-The complete current Character19 candidate remains 59,145 bytes with all
-1,205 original-bound relocations and 40 differing bytes at selector 0x68.
-Returning the real landing-state assignment as a void expression was
-byte-neutral after independently reviewing renamed local labels; it was
-reverted. Global /Zp4 fails the existing Character02 allocation-size assertion,
-so it is not a compatible alternative to the verified shared ABI. The ordinary
-restored candidate was fully replayed again. The workbench README now states
-this current complete frontier instead of obsolete partial-inlining milestones.
-No source, Exact or runtime credit was added.
-
-The focused scratch-search trace now checks occupancy and live-interval
-conflicts at request 6096, owner offset C53B / 00673AAB. EAX, ECX and EDX
-are all available in the candidate; the operand is not preassigned. The
-current search accepts ECX directly from cursor 108A973C. The traced complete
-code and all 1,205 records equal the canonical ordinary object. This narrows
-the candidate-side explanation to its incoming phase/lowering, rather than
-a conflicting live register; original compiler availability remains unknown.
-Explicit byte-offset and volatile-counter source controls both reproduce
-the complete ordinary payload and actual destinations and remain unselected.
-See the [focused Kanna record](../workbench/character19-slot06/README.md#first-gap-register-availability)
-and `.analysis/kanna-join/lifetimes-analysis.json`. The owner is still not Exact.
-This interval evidence was re-established after correcting a missing
-container-to-head dereference in the old collector. A nonempty-list regression
-rejects the old walk; corrected fixed and actual Standard traces agree on
-zero occupancy/mask/conflict for all three candidates at point 0x3E58. Both
-complete objects and all 1,205 fields still equal the ordinary candidate.
-
-Further landing-result controls distinguish the desired register from a valid
-reconstruction: using state259's assignment value as a real guard selects EDX
-but emits an extra constant load/test/branch (nine bytes). Discarded nonvoid
-conditional/logical forms retain result handling; a void conditional redirects
-the landing jump and retains the register gap. These are rejected. A private
-direct-member view preserves every checked pose offset, both class extents
-and all existing size assertions, yet its complete original-bound comparison
-still has the same 40 differences. This rules out the pose-base declaration
-alone, including direct member-pointer access, for this candidate. `/G5` is
-also completely neutral; `/G7` changes the extent and field inventory. The
-[control record](../workbench/character19-slot06/README.md#landing-result-and-declaring-class-controls)
-lists the measured boundaries. No shared header, selected source/profile or
-acceptance ledger changed; continue this owner before choosing another.
-
-A subsequent hardware data watchpoint closes a gap in the observer itself:
-the backend has two additional literal-address reset stores outside the
-previous advance breakpoint. The complete Kanna trace observes every actual
-cursor write, with only the initial reset and ordinary advances executing.
-No reset separates the landing store and first tick request. The entire
-traced code/table payload and relocation inventory remain unchanged. An
-explicit `return this` ResetFrame implementation is separately rejected by
-its complete 77-byte extent versus the original 74; no caller declaration
-was changed. Reproducer and exact measurement details are in the
-[cursor-write record](../workbench/character19-slot06/README.md#complete-cursor-write-observation).
-
-The [counter/TU controls](../workbench/character19-slot06/README.md#counter-width-and-additional-tu-controls)
-further distinguish prefix increment from a compound-assignment value: the
-latter widens the arithmetic and loses a byte. Explicit wrapping emits extra
-work; the corresponding signed-short increment remains neutral. Actual
-Standard compilation of an explicit unsigned-short conversion on the compound
-result still retains the 32-bit ADD and 59,144-byte extent, so this conversion
-does not repair the native word update. Two explicit local/class naming
-controls also preserve the complete ordinary payload.
-An actual Standard counter-array view is likewise neutral after complete
-original-bound comparison. A full-width counter bitfield grows the owner to
-62,970 bytes. Discarding a standalone `field000c += 1;` result still widens
-the ADD, giving 59,144 bytes; both changed extents fail the strict boundary.
-No alternative source/view is retained.
-Placing the other twelve Kanna methods before Slot06 does not change its
-40-byte gap; all twelve bodies, the name literal and vtable still compare
-exactly. This complements the earlier Slot06-first grouped control without
-changing the selected partition or any acceptance ledger.
-
-Further [state-value controls](../workbench/character19-slot06/README.md#state-value-storage-and-inline-controls)
-leave the same Kanna frontier. Typed constants, register timing locals, two
-layout-equivalent anonymous groups and a consistent no-argument fastcall
-implementation reproduce the ordinary complete payload. The calling-convention
-control does not identify the original declaration. `/Ob1` genuinely inlines
-the tested setter, including value/reference returns, without changing code;
-a setter returning the old state retains its load/spill and grows the owner.
-Member-function-pointer calls retain a two-slot representation and indirect
-call even with a matching base receiver type. No source or profile is selected.
-
-[Object-lifetime/timing controls](../workbench/character19-slot06/README.md#object-lifetime-and-timing-predicate-controls)
-also retain the frontier. An actual forced-inline empty EffectSpawn destructor
-preserves the whole ordinary payload; the unforced form emits 80 calls.
-Commuted/difference timing expressions change comparison bytes, and an inlined
-reference predicate retains explicit Boolean materialization. None is selected.
-A single-case Boolean switch under actual Standard `/Od` likewise keeps
-XOR/SETGE, a selector spill and an equality test. It has 59,164 bytes and
-1,205 fields; the first tick receiver remains ECX and the full extent fails.
-Combining the forced-inline destructor with `/GX` is not neutral: the complete
-owner grows to 59,807 bytes with exception registration, handler/cleanup code
-and unwind data. Strict comparison rejects the complete contribution's extent.
-
-The [landing-helper/convention controls](../workbench/character19-slot06/README.md#landing-helper-and-callee-convention-controls)
-also preserve the ordinary complete Kanna payload and its 40-byte gap:
-inlining all four actual landing operations, consistently implementing
-ResetFrame as no-argument fastcall, and marking Slot06's definition inline
-in the complete class TU. The corresponding six SecondaryState bodies and
-twelve Kanna companion bodies/name/vtable remain exact in their respective
-controls. None identifies the original convention or changes shared inputs.
-
-[Member-reference/input controls](../workbench/character19-slot06/README.md#member-reference-and-compiler-input-controls)
-reject an inline counter alias with a surviving address home, while flattened
-case input and PCH loading preserve the ordinary Kanna payload. A separate
-`/GS` result exposes a declaration artifact: four explicit spawn padding
-arrays trigger a cookie, whereas natural alignment with asserted identical
-extents/member offsets removes it. The latter complete `/GS` owner reproduces
-the ordinary payload and all actual fields, still with 40 native differences.
-Do not infer original `/GS-` solely from the absence of a cookie in this owner.
-The current shared declarations and profile remain unchanged.
-Initializing both timing locals as const after the real EffectSpawn construction
-in one lexical scope gives 59,151 bytes and frame 0x248 under actual Standard
-`/Od`; the complete boundary rejects this alternative.
-
-[Tick-result controls](../workbench/character19-slot06/README.md#tick-result-value-flow-and-case-order-controls)
-distinguish a materialized inline word return from a reference to the updated
-counter: the former grows the owner by fourteen bytes; the latter preserves
-the ordinary payload and 40-byte gap. Negated timing, a real call in the
-state-store RHS and whole-owner implicit member access are also neutral.
-Swapping state256/257 changes the physical entries and fails strict bindings.
-The selected source and profile remain unchanged.
-
-The [allocator-entry binding measurement](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
-classifies all 29 requests without a same-opcode MOV emission: each is already
-bound to EAX after an independently reviewed `__ftol2` call, and none advances
-the cursor. This classifies them as fixed result aliases.
-The two remaining nonadvancing requests are emitted ECX opponent receivers
-at 0067288F and 006729FA, both before state221 slot0 calls. Each candidate
-entry binding is ECX, and the complete emitted load/vtable/call sequence
-agrees with the original. All 31 nonadvancing requests are now classified.
-Corrupting a receiver binding without changing event counts is rejected by
-the private checker.
-The landing-store and first tick receivers have no entry binding and do advance
-it. All code/fields and the independent allocation histories remain unchanged;
-original input/liveness at the 40-byte frontier is still unknown.
+A state259 result guard selects native EDX while emitting nine extra bytes;
+it is rejected. The [external Kanna reference](../workbench/character19-slot06/README.md#external-kanna-reference)
+inserts a constant-false register pad at this same join and supplies no
+independent original-source explanation. Neither is a permitted Exact repair.
+The complete code/table comparison remains nonzero; no acceptance row changed.
 
 ### CRT floating-status helper and private initialized operands
 
@@ -12624,8 +12338,8 @@ the current Kanna source gap. Other owners were not compiled in this control.
 The compiler files, exact range origins/hashes, macro probe, native exit logs
 and complete checked result are retained in
 `.analysis/kanna-join/standard-backend/`; `compare_kanna.py` verifies the
-ordinary receipt, both complete payloads, actual producer IDs and all original
-bindings. The matching objects are under `build/character19-slot06/probes/`.
+ordinary receipt, all four complete producer/profile payloads, actual producer
+IDs and all original bindings. The matching objects are under `build/character19-slot06/probes/`.
 Canonical tool files, lock, profiles, source and acceptance ledgers are unchanged.
 This is a negative source/compiler hypothesis control, not Exact credit.
 

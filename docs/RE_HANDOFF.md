@@ -6,6 +6,11 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
+Current handoff focus: continue Kanna Slot06 through strict Exact before
+another large owner. The complete candidate still has 40 register-byte
+differences. Use its selected recipe and retained complete compiler traces;
+the focused README records tested hypotheses and the next investigation.
+
 ## Working rules and entry points
 
 Work directly on `main`; preserve the configured Git author/committer and use
@@ -100,85 +105,51 @@ remains open.
 
 ## Compiler allocation evidence and required private context
 
-EFZ Rich records contain `0x62/3077/count 152`; controlled pinned builds emit
-ordinary C++ `0x60/3077` and `/GL` C++ `0x64/3077`. The producer catalog calls
-0x62 `Utc1310_CPP_Std`. Verified TH075 has the same product/build, count170;
-TH105 uses VC8. Actual Standard 13.10.3077 tools are now retained under
-`.analysis/kanna-join/standard-backend`, recovered with bounded ranges from
-original 2003 Standard media. Both the genuine backend and its paired full
-frontend/driver reproduce the entire ordinary Kanna candidate, including all
-1,205 fields and the same 40 differences. Producer substitution alone does
-not close this source gap; other owners were not compiled in this control.
-Requested `/O2` emits D4029 and the same payload; `/Od /Zi` also retains the
-gap. These results do not identify the original requested flags. The tested
-one-store inline member remains a call under Standard even with `/Ob1` and
-`__forceinline`, whereas the fixed compiler expands its forced form. Keep
-helper lowering claims tied to the actual compiler.
-The canonical pin/profile remains unchanged. Do not add inert expressions to
-rotate registers. [Original controls](KNOWLEDGE_BASE.md#compiler-producer-variant-controls)
-and the [actual Standard comparison](KNOWLEDGE_BASE.md#kanna-same-source-genuine-standard-compiler-control)
-retain the separate metadata and codegen conclusions.
-The [Kanna control record](../workbench/character19-slot06/README.md#resolved-controls)
-parks completed source/profile experiments. A landing-result guard selects
-native EDX with extra instructions and is rejected; do not trim it into Exact.
-The [external Kanna reference](../workbench/character19-slot06/README.md#external-kanna-reference)
-uses a constant-false register pad at this same join; it does not resolve the
-natural-source gap. Do not import its padding-based acceptance claim.
+The [Kanna record](../workbench/character19-slot06/README.md) is the detailed
+source/profile control index. The selected source/profile remains unchanged
+apart from a comment correcting an unsupported original-scope claim. Its
+complete comparison still has 40 differences. Keep neutral controls parked.
 
-A working local C2 hardware-breakpoint tracer is retained. Complete traces
-reproduce ordinary candidate code/relocations; they do not reveal the original
-compiler input. Pointer reuse as BB table data does not prove MOV emission.
-The state READMEs describe the first divergent request and resolved controls.
-Kanna now also has a [complete cursor-write trace](../workbench/character19-slot06/README.md#complete-cursor-write-observation):
-a hardware data watchpoint includes both previously unobserved reset sites.
-Only the initial reset and ordinary advances execute; no hidden reset closes
-the first-gap explanation. Its matched object retains the same 40-byte gap.
-The [entry-binding trace](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
-classifies all 31 nonadvancing requests: 29 unmatched MOV requests reuse EAX
-conversion results after `__ftol2`, and two emitted opponent-call receivers
-already bind ECX. The candidate's landing state store and first tick receivers
-are unbound on entry and advance normally. Original input/liveness remains
-unknown. Keep completed controls parked without a new discriminator.
-The [actual Standard `/Od` trace](../workbench/character19-slot06/README.md#actual-standard-allocation-trace)
-now also reproduces the entire candidate and all fields. Its normalized
-allocation starts/advances, emission offsets/opcodes and common entry-binding
-IDs agree with the fixed trace. Request 6096 still starts at ECX without an
-entry binding.
-Keep both observers: their metadata-pointer/node-operand offsets differ.
-The [availability collector](../workbench/character19-slot06/README.md#first-gap-register-availability)
-was also corrected to dereference the interval container's head. Its old
-mask evidence is superseded. Nonempty-list regression checks and fresh
-fixed/Standard full traces now verify all three candidates are free at the
-first gap; complete payloads/fields remain unchanged.
-The [spawn-layout `/GS` control](../workbench/character19-slot06/README.md#member-reference-and-compiler-input-controls)
-also retains the 40-byte gap: natural alignment preserves every used offset
-while removing the cookie triggered by explicit padding arrays. Absence of
-a native cookie alone cannot identify the original `/GS` setting. Keep the
-canonical profile and shared view unchanged.
+Actual Standard 13.10.3077 components, verified range origins and four full
+producer/profile controls are in `.analysis/kanna-join/standard-backend`.
+They reproduce all ordinary Kanna code and 1,205 fields. `/O2` emits D4029;
+`/Od /Zi` adds debug types; both retain the gap. The pinned compiler and actual
+Standard differ in tested helper inlining. Neither the producer ID nor the
+absence of a `/GS` cookie identifies the original source/profile uniquely.
+The [external reconstruction](../workbench/character19-slot06/README.md#external-kanna-reference)
+uses a constant-false pad at the same join and does not close this gap under
+our natural-source rules.
 
-Retain these unusual reproduction inputs:
+Current complete observers prove candidate-side facts: no hidden cursor reset,
+all 31 nonadvancing requests prebound, and unbound requests 6095/6096 advancing
+normally. Corrected fixed/Standard walks verify all three registers free at
+request 6096. The former single-dereference mask observation is invalid, and
+pointer reuse as BB table data does not prove MOV emission. Original compiler
+input/liveness remains unknown. Standard and pinned backend operand offsets
+differ; keep their observers separate.
 
-- `.analysis/slot06-probes/c2-remote`, `build/character19-slot06/probes/c2_debug.exe`,
-  full Kanna trace/object and `.analysis/kanna-join`, including the actual
-  Standard compiler components, their range origins and matched full objects.
+Retain the necessary private context:
+
+- `.analysis/kanna-join`: current cursor/lifetime observers, launchers,
+  checkers, four matched traces and result summaries; the Standard compiler
+  subdirectory above. Matching trace objects and debugger executables live in
+  `build/character19-slot06/probes`. Completed neutral/rejected drafts and the
+  superseded Kanna full trace were removed.
+- `.analysis/slot06-probes/c2-remote` and its `c2_debug.exe`: shared local
+  debugger/launcher still used by other state owners.
 - `.analysis/mai-state`, `.analysis/nagamori-state`, `.analysis/shiori-owner`,
-  `.analysis/nayukib-state-iteration` and `.analysis/prepare-battle`, including
-  matched full trace objects/debuggers under their corresponding `build/` trees.
-- Reduced Shiori plain/continuation controls in `.analysis/shiori-natural-iteration`;
-  their empty branch is a rejected control, not a reconstruction suggestion.
-- Current typed Ghidra partitions in `.analysis/ghidra`. Root Mai/Nagamori
-  generation/refinement scripts are not idempotent updates to the final source.
+  `.analysis/nayukib-state-iteration`, `.analysis/prepare-battle`, their current
+  matched trace/build inputs, and typed partitions in `.analysis/ghidra`.
+  Root Mai/Nagamori generation scripts are not idempotent updates to final source.
 
-These ignored private paths are local workspace context, not Git artifacts.
-Use explicit source/object arguments with trace launchers; inherited defaults
-are not interchangeable between owners. Keep the existing 120-second bounds.
+These are ignored local inputs, not Git artifacts. Use explicit source/object
+arguments with launchers and their existing one-CPU/nice10/120-second bounds.
+The normal oracle remains the authority for complete original-bound comparison.
 
-Accepted units require isolated views in `workbench/nagamori-helper`,
+Accepted units need isolated views in `workbench/nagamori-helper`,
 `workbench/nanase-effects`, `workbench/nanase-state-view` and
-`workbench/video-remapped-line`. Their headers supply real nonvirtual
-declarations without changing shared object layouts. Do not delete them or
-copy provisional headers over accepted shared views. PrepareBattle and
-Shiori also require their own unfinished isolated views.
+`workbench/video-remapped-line`. Keep them; do not replace shared headers with
+provisional views. PrepareBattle and Shiori have their own unfinished views.
 
 ## Linked runtime and product frontier
 
@@ -212,15 +183,13 @@ ID 2 allocates `0x3458` for Mai at `006163B0`; ID 4 allocates `0x3450`
 for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
-**Next:** the operator explicitly selected large-function work, one owner
-through strict Exact before moving to another. Continue Kanna Slot06 at
-00667570 and its state256 allocation join; do not switch to another owner or
-product-link work while this owner remains open. The current first-gap search
-finds EAX/ECX/EDX all available and takes ECX from its incoming cursor; retain
-the matched `.analysis/kanna-join` lifetime trace. Actual Standard tools now
-reproduce the same candidate, so focus on real source lowering at the landing
-exit/tick boundary rather than producer metadata. The whole product still
-needs one reproducible complete link and runtime comparison later.
+Continue large-owner work, one through strict Exact before another. The
+current owner is Kanna Slot06 at 00667570 and state256's landing/tick join;
+keep that scope unless the operator changes it. Select
+`character-19-slot06`; expect its current strict comparison to fail with 40
+differences. A new source hypothesis must explain the real value flow at
+00673AAB; candidate-side traces do not justify an inert register-steering
+condition. Whole-product linking and runtime comparison remain later work.
 
 ## Checks and retention
 
