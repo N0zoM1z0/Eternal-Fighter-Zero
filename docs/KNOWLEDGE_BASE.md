@@ -11583,6 +11583,23 @@ Explicit natural returns reproduce those edges; state315's original near JMP
 accounts for the final three-byte extent correction. No register masking,
 byte wrappers, artificial storage or target patching was used.
 
+### Minagi linked state and effect code
+
+The unexecuted stub-free host in `.analysis/minagi-link/` extends the Akane
+link with all thirteen Minagi methods, including both complete state/effect
+dispatch contributions. A selected replay of only `character-21-*` confirms
+180,358 bytes and 2,689 original-bound fields, with shared lifecycle inputs
+compiled once. The linked comparison checks every byte again at the actual
+linked definitions, including all same-owner table destinations. The wider
+host has 161 complete application bodies, 344,629 bytes and 5,635 fields.
+
+Both constructor objects use the local name `$SG62530`; the verifier resolves
+it per object to the distinct `akane` and `minagi` definitions. A name-only map
+is insufficient. Code report: `.analysis/minagi-link/code-comparison.json`;
+build inputs, serial bounded native exit logs and `verify_code.py` are beside
+it. Complete readonly input and vtable comparisons remain the next step.
+This code-link checkpoint does not establish data or whole-product closure.
+
 ### Kaori exact complete state update
 
 `src/Character13State.cpp` restores `Character13::Slot06`, selected by original

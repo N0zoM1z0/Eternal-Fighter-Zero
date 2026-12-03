@@ -155,6 +155,9 @@ Shiori also require their own unfinished isolated views.
   Context I/O, the battle collision dispatcher, replay browsing, and all 13
   Akane methods and their vtable. None includes the full renderer, scene
   construction chain and original global/section ordering.
+  The extended `.analysis/minagi-link` host now also compares all thirteen
+  Minagi methods and their complete dispatch data at actual linked addresses;
+  readonly inputs and vtable verification are still pending for this host.
 - **Unassigned entry.** The 13 bytes at `006D2410..006D241D` have a reviewed
   complete boundary, but no established EFZ callsite or origin. TH075 has the
   same code with real callers; pinned debug libraries have other equal
