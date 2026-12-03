@@ -11880,6 +11880,16 @@ in the complete class TU. The corresponding six SecondaryState bodies and
 twelve Kanna companion bodies/name/vtable remain exact in their respective
 controls. None identifies the original convention or changes shared inputs.
 
+[Member-reference/input controls](../workbench/character19-slot06/README.md#member-reference-and-compiler-input-controls)
+reject an inline counter alias with a surviving address home, while flattened
+case input and PCH loading preserve the ordinary Kanna payload. A separate
+`/GS` result exposes a declaration artifact: four explicit spawn padding
+arrays trigger a cookie, whereas natural alignment with asserted identical
+extents/member offsets removes it. The latter complete `/GS` owner reproduces
+the ordinary payload and all actual fields, still with 40 native differences.
+Do not infer original `/GS-` solely from the absence of a cookie in this owner.
+The current shared declarations and profile remain unchanged.
+
 The [allocator-entry binding measurement](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
 classifies all 29 requests without a same-opcode MOV emission: each is already
 bound to EAX after an independently reviewed `__ftol2` call, and none advances

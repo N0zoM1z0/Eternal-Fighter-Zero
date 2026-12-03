@@ -400,3 +400,26 @@ function epilogue at 00675967. It retains the original 40 register differences,
 for 42 native differences in total. The timing/reference arguments add no
 instructions, but this control neither fixes the phase nor preserves the
 required exit destination. It remains unselected.
+
+## Member-reference and compiler-input controls
+
+| Complete-owner control | Result |
+| --- | --- |
+| Forced-inline word increment through a reference, `/Ob1` | 59,158 bytes; frame 0x248, receiver EBP-0x58; an address temporary survives |
+| The same increment through a const pointer | Identical to the reference control, including all 1,205 raw fields |
+| Expand all 99 case include sites into one source file | Entire ordinary payload and actual destinations unchanged; 40 native differences |
+| Generate/read CharacterViews with pinned `/Yc` and `/Yu` | Entire ordinary payload and actual destinations unchanged; 40 native differences |
+
+Neither counter helper is selected. Its extra receiver/address calculation,
+spill and reloads cannot be trimmed out. Flattening and PCH loading cover
+those explicit input contexts; they do not establish the original partition.
+
+The existing `/GS` profile with the shared view emits 59,176 bytes and 1,207
+fields: it adds a security cookie and check, with frame 0x24C. A private view
+removes only SecondaryEffectSpawn's explicit byte arrays at 0x06, 0x19, 0x22
+and 0x2D. Natural alignment preserves both spawn extents at 0x48 and all thirteen
+used member offsets, checked by compilation assertions. With this view,
+`/GS` emits the entire ordinary 59,145-byte payload and all 1,205 actual
+destinations, retaining the 40-byte gap and frame 0x244. Thus the absent native
+cookie does not independently prove `/GS-`: provisional padding declarations
+can trigger protection. Neither the shared view nor selected profile changes.

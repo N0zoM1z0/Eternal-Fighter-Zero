@@ -131,6 +131,11 @@ conversion results after `__ftol2`, and two emitted opponent-call receivers
 already bind ECX. The candidate's landing state store and first tick receivers
 are unbound on entry and advance normally. Original input/liveness remains
 unknown. Keep completed controls parked without a new discriminator.
+The [spawn-layout `/GS` control](../workbench/character19-slot06/README.md#member-reference-and-compiler-input-controls)
+also retains the 40-byte gap: natural alignment preserves every used offset
+while removing the cookie triggered by explicit padding arrays. Absence of
+a native cookie alone cannot identify the original `/GS` setting. Keep the
+canonical profile and shared view unchanged.
 
 Retain these unusual reproduction inputs:
 
