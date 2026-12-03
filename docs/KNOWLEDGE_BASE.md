@@ -365,6 +365,14 @@ Public comparison: `docs/evidence/surface-exact.json`. The rectangle factory
 has no relocations; raw/packed bodies have ten/two. Error data bindings are
 `0x7877D4` and `0x787824`.
 
+`src/SurfaceMessages.cpp` defines all four original CP932 surface-creation
+errors in their interleaved native order, including the character-specific
+copies at `007877FC` and `0078784C`. The one 159-byte readonly section at
+`007877D4` matches both character and ordinary decoder contributions, with
+three genuine alignment bytes. The four actual consuming functions remain
+fully Exact (3,438 bytes and 24 fields); substituting another string's
+address fails each caller comparison, despite identical text.
+
 ## Palette and blend tables
 
 The reviewed original bodies below are represented in `src/Palette.cpp`.
