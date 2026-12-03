@@ -514,10 +514,16 @@ VC7.1 `/Od` object is 1,202 bytes versus the target's 865 bytes, with no
 relocations; strict comparison rejects the differing complete extents. A
 register-oriented pointer-loop control is 1,237 bytes. The target's inner loops
 explicitly manipulate AH/AL and push/pop ESI/EDI within branch bodies, while
-ordinary C++ emits stack-based loop state. No exactness credit is assigned;
-continue exploring natural C++ layouts before considering any assembly-based
-recovery. The 14,114-byte `0x401C20` state dispatcher was subsequently accepted
-as described below; that acceptance is independent of this rendering owner.
+ordinary C++ emits stack-based loop state. No exactness credit is assigned.
+The 14,114-byte `0x401C20` state dispatcher was subsequently accepted as
+described below; that acceptance is independent of this rendering owner.
+
+Shared row work and an explicit `sumBlend` row pointer reduce the current
+Tint candidate from 1,129 to 1,027 bytes and raw union differences from
+1,048 to 956. The replay retains all three palette paths, unsigned indexing
+from the low tint byte, four native COM slots and RET 0x30. The 0x10C frame
+is still four bytes larger than original. All four sibling bodies were
+compared against the target and are unchanged from the pre-edit build.
 
 The adjacent 799-byte `0x409A90` target is now boundary-reviewed as
 `Video::DrawSurface`. Its `ret 0x2c` is at `0x409DAC`, ending at `0x409DAF`;
