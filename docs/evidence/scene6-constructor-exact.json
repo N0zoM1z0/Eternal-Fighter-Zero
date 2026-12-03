@@ -666,21 +666,20 @@
       "target_address": "0x00759F30",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
-      "object_sha256": "9fbe505ef9058f1e69602db8a0d4183e7612f971ee06ab04f8009ebb087b1ce6",
+      "object_sha256": "fe30a574653aea3f0c6bee46a1c2dc6b3842dbdb724c5b1272b610810032cd59",
       "source_sha256": "ea9ba590f375ae4af1ff25dd1335e6753e3293941edd4ccfea005387e3275024",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
-        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/Scene6ConstructorPaths.cpp": "6e4d19d0765f55ed4197182ea7db58968fd9d4b9e8520c1e230f1c9a0530e0cf"
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "a451368fddd7edf618096ea36fafa807b2de9e4a0895c2b22ee352e8b9ea0104",
+      "units_manifest_sha256": "77e3b0da3b4f77ef781bfb53009700c78c8c17e4abc0a9419f55909adf589633",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "8beb280cbe71ba56e5ff5b6216ac7782ba53572634ab97c479c0e772b8a6182a",
+      "unit_sha256": "51d7ee404fa1f5de230a17e19151e388f0f7d89dedd2bc8db6d75775b5891819",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
   ],
   "selected_native_header_signedness_replay": "Every function in affected source groups was recompiled with recovered signed Scene6/Context setting bytes and compared against the complete original owner with exact relocations; eight Scene0 switch label renames were individually checked against native local target offsets.",
-  "latest_selected_replay": "Selected native replay after defining the original readonly strings."
+  "latest_selected_replay": "Selected replay after removing the redundant standalone path file. The compiled owner contains the sole verified data definitions."
 }
