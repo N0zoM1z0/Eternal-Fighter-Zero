@@ -12058,6 +12058,23 @@ The separate six-byte entry after `_strftime` is not part of its extent.
 Local comparison: `.analysis/crt-wrapper-link`. The probe was not executed;
 no authored Exact credit or runtime locale/exception claims are added.
 
+### CRT FP status, exception and locale leaf boundaries
+
+`__statusfp` and `__clearfp` (16 and 17 bytes at `0077FBA7` and `0077FBB7`)
+are separate `ieee87.obj` entries. Both call the complete `__abstract_sw`;
+only the latter clears the x87 exceptions. The 27-byte C++ filter wrapper
+at `0077BB8A` binds its call to `__XcptFilter`, while the 39-byte
+`__isctype` at `00782EBF` binds `___isctype_mt`; the same-shaped wide
+conversion wrapper calls a different function and fails strict replay.
+
+The two separate 51-byte `_fix_grouping` bodies at `007815B7` and `00781816`
+are identical. The independently verified release/initializer pairs and
+the contiguous source extents distinguish `initnum.obj` and `initmon.obj`;
+byte identity alone does not. The six complete definitions (201 bytes,
+seven fields) also compare in the unexecuted real CRT link, including both
+private grouping symbols from their actual defining members. Local proof:
+`.analysis/crt-wrapper-link`. No authored Exact credit changes.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in

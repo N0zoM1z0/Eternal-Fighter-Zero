@@ -669,6 +669,7 @@ address,end,size,status,evidence
 0x0078209E,0x007820BB,29,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007829F0,0x00782A29,57,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782A30,0x00782A70,64,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x00782EBF,0x00782EE6,39,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x00782EE6,0x00782F07,33,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F65,0x00782F93,46,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F93,0x00782FC0,45,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -694,6 +695,8 @@ address,end,size,status,evidence
 0x0077D7B6,0x0077D7DA,36,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F100,0x0077F14D,77,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F540,0x0077F87D,829,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077FBA7,0x0077FBB7,16,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
+0x0077FBB7,0x0077FBC8,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x0077FBC8,0x0077FBFA,50,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x00780370,0x00780381,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
 0x00780381,0x007803A8,39,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
@@ -752,7 +755,9 @@ address,end,size,status,evidence
 0x0077834F,0x00778387,56,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-dispatch-initializer-and-runtime-stores
 0x0077F3D2,0x0077F3E8,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
 0x0077F3E8,0x0077F3FE,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
+0x007815B7,0x007815EA,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x007815EA,0x00781649,95,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
+0x00781816,0x00781849,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x00781849,0x00781922,217,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
 0x00777D54,0x00777D61,13,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
 0x00777D61,0x00777D83,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
@@ -849,6 +854,7 @@ address,end,size,status,evidence
 0x007789F4,0x00778A4A,86,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x0077945C,0x0077946B,15,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x0077BA26,0x0077BB8A,356,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
+0x0077BB8A,0x0077BBA5,27,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x0077BBA5,0x0077BC02,93,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BC02,0x0077BCC9,199,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BCC9,0x0077BE35,364,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners

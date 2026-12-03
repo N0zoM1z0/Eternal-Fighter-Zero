@@ -770,6 +770,7 @@ address,origin,status,evidence
 0x0077B9C1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-debug-banner-and-bss-placement
 0x0077B9FA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x0077BA26,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
+0x0077BB8A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x0077BBA5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry
 0x0077BC02,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BCC9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
@@ -872,6 +873,8 @@ address,origin,status,evidence
 0x0077FA4E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077FAE0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077FB6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
+0x0077FBA7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
+0x0077FBB7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x0077FBC8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077FBFA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x0077FC10,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-thread-error-accessors-and-complete-error-mapping
@@ -920,8 +923,10 @@ address,origin,status,evidence
 0x00781040,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00781061,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x007813C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-time-string-release-owner
+0x007815B7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x007815EA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
 0x00781649,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00781816,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x00781849,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
 0x00781922,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781B61,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
@@ -948,6 +953,7 @@ address,origin,status,evidence
 0x00782A70,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x00782A8C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00782E48,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
+0x00782EBF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-fp-status-exception-and-locale-leaf-boundaries
 0x00782EE6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F07,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x00782F65,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
