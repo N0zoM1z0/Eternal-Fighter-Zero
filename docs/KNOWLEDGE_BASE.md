@@ -181,6 +181,15 @@ and all 2,194 bytes retain the original bindings and bytes. This resolves
 one symbol at the CRT/application boundary, not the full game link.
 Public comparison: `docs/evidence/startup-exact.json`.
 
+The scene array indices are not constructor names. `WinMain` now uses the
+actual results `Scene9` definition at `007712F0` for slot 5 (allocation
+`0x474`) and staff roll `Scene10` at `007758B0` for slot 7 (`0x448`), instead
+of the old undefined `Scene5` and `Scene7` constructor symbols. Both complete
+callee bodies were independently compared again; swapping either destination
+fails. The four Startup contributions still match all 2,194 bytes and 198
+fields. This resolves two real link names without inventing aliases or changing
+configuration, storage sizes, scene indices or original target addresses.
+
 `src/StartupGlobals.cpp` now defines twelve shared startup objects and four
 separate name arrays. Its complete 80-byte zero-initialized contribution
 matches `00790100..00790150`, including the nine scene pointers and the

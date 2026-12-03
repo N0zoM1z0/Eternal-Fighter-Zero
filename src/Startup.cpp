@@ -74,10 +74,10 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR comm
         scenes[2] = new Scene2(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
         scenes[3] = new Scene3(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
         scenes[4] = 0;
-        scenes[5] = new Scene5(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
+        scenes[5] = new Scene9(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
         if (true) {
             scenes[6] = new Scene6(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
-            scenes[7] = new Scene7(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
+            scenes[7] = new Scene10(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
             scenes[8] = new Scene8(hWnd, &secondaryA, &secondaryB, context, &video, &input, &audio);
         } else {
             scenes[6] = 0;

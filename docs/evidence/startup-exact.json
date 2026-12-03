@@ -969,7 +969,7 @@
           "target": 7803632,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "??0Scene5@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z",
+          "symbol": "??0Scene9@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z",
           "evidence": "docs/KNOWLEDGE_BASE.md#startup-and-window-ownership; original complete disassembly and named PE imports",
           "addend": 0
         },
@@ -1131,7 +1131,7 @@
           "target": 7821488,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "??0Scene7@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z",
+          "symbol": "??0Scene10@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z",
           "evidence": "docs/KNOWLEDGE_BASE.md#startup-and-window-ownership; original complete disassembly and named PE imports",
           "addend": 0
         },
@@ -1430,18 +1430,18 @@
       "symbol": "_WinMain@16",
       "target_address": "0x00401000",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
-      "object_sha256": "37bcb459727a41018084a6981bcc521880db7ee6f3b91ec3b763648443f15288",
-      "source_sha256": "14fb4382eeb9ad977030412f510b13e33821ba0c89728aac552d748b9c46bb9a",
+      "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
+      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
+      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
+      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "3f26f3518e4f8f86a837b63a8991a0abc5eded86154373b5f5813172926750fb",
+      "unit_sha256": "e963729394387f748bdc12b9b8f228c1ad0e26c682722b8872f41b819a737139",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -1792,16 +1792,16 @@
       "symbol": "_WindowProcedure@16",
       "target_address": "0x00401670",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
-      "object_sha256": "69b5da6a434d28ea0b1f93ff32547329e139a221824126dab3b07541da0e7712",
-      "source_sha256": "14fb4382eeb9ad977030412f510b13e33821ba0c89728aac552d748b9c46bb9a",
+      "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
+      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
+      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
+      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "482dee3bc03eccf86e79379c6505d343e4947b19148e71d3f42f889f97507201",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -1839,16 +1839,16 @@
       "symbol": "??_GContext@@QAEPAXI@Z",
       "target_address": "0x004018F0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
-      "object_sha256": "904191d95a23497bbbcac0c678d6d820471987214252b54ffec6e2509afc5cb0",
-      "source_sha256": "14fb4382eeb9ad977030412f510b13e33821ba0c89728aac552d748b9c46bb9a",
+      "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
+      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
+      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
+      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "1f1b0362dc9543155f2a52f7e1e538cd76ad5f5205e9a7b4f61e54f673eae361",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -1886,21 +1886,21 @@
       "symbol": "??_GSecondary@@QAEPAXI@Z",
       "target_address": "0x00401920",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
-      "object_sha256": "eed71de0dde1d9710c722923a37eaae5289926569cf750efb8715a5c477b185b",
-      "source_sha256": "14fb4382eeb9ad977030412f510b13e33821ba0c89728aac552d748b9c46bb9a",
+      "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
+      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
+      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
+      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "da300ccad7047c5e1e0c273a07fc86a84fc65021d4b864ae146aa3e320226930",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "latest_selected_replay": "All four Startup.cpp contributions replayed after the _WinMain@16 binding repair; original bodies and relocation inventories are unchanged."
+  "latest_selected_replay": "All four Startup object contributions replayed after binding the results and staff-roll allocations to their actual existing constructor symbols."
 }
