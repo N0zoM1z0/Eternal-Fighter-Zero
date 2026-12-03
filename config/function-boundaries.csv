@@ -672,6 +672,8 @@ address,end,size,status,evidence
 0x00782EE6,0x00782F07,33,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F65,0x00782F93,46,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F93,0x00782FC0,45,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x0078499E,0x007849D3,53,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
+0x007849D3,0x00784A11,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00784A20,0x00784A6E,78,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007857F0,0x00785824,52,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x00785830,0x00785891,97,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -969,6 +971,7 @@ address,end,size,status,evidence
 0x00784E15,0x00784E94,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784E94,0x00784ED7,67,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784ED7,0x007850A0,457,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00785532,0x00785571,63,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00785571,0x007856A1,304,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x007856A1,0x007857E1,320,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00785AD4,0x00785E58,900,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
@@ -993,6 +996,7 @@ address,end,size,status,evidence
 0x00780443,0x007804C2,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x007804C2,0x00780557,149,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00780557,0x0078078A,563,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00781040,0x0078105B,27,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00781061,0x007813C8,871,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781649,0x00781816,461,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781922,0x00781B61,575,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
@@ -1009,6 +1013,7 @@ address,end,size,status,evidence
 0x0078100E,0x00781040,50,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x0078436B,0x00784613,680,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x00784613,0x007847CB,440,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x007847CB,0x00784952,391,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00784952,0x0078499E,76,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x00777D83,0x00777DBC,57,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
 0x00777E20,0x00777E25,5,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry

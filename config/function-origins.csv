@@ -917,6 +917,7 @@ address,origin,status,evidence
 0x00780ABF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x00780F49,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x0078100E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x00781040,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00781061,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x007813C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-time-string-release-owner
 0x007815EA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-locale-release-owners-and-independent-free-call-identity
@@ -978,7 +979,10 @@ address,origin,status,evidence
 0x00784362,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x0078436B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x00784613,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x007847CB,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00784952,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x0078499E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
+0x007849D3,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00784A20,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00784A6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784B51,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
@@ -995,6 +999,7 @@ address,origin,status,evidence
 0x007853A4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x007853F5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x007854B1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
+0x00785532,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
 0x00785571,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x007856A1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x007857F0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion

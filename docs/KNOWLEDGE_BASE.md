@@ -12038,6 +12038,26 @@ native and actual linked placements. The unexecuted probe pulls the real
 MT members, without stubs or an unrelated game build. Local comparison:
 `.analysis/crt-gap-7802cb`; the classification is vendor origin only.
 
+### CRT time and environment public wrappers
+
+The pinned MT console probe verifies `__tzset` (53 bytes at `0078499E`),
+`__isindst` (62 at `007849D3`), the independent `__isindst_lk` worker (391 at
+`007847CB`), `_getenv` (63 at `00785532`), and `_strftime` (27 at `00781040`).
+All 596 bytes and 49 owned code fields compare at both placements. The public
+wrappers retain three full 12-byte finally scopes; targeting the next
+instruction inside any cleanup fails. The complete timezone setter locates
+the private DST data and zero-fill state in the probe separately from the
+DST worker. The matching TH075 DST wrapper offers a call-graph reference;
+EFZ's own linked and native comparisons bind all actual targets.
+
+The getenv wrapper's shape alone also fits putenv/wide environment variants.
+Its independently verified call to the narrow `__getenv_lk` and real scope
+bind the actual symbol. `__tzset` at `0078499E` is distinct from `___tzset`
+at `00784952`, and `_strftime` forwards to `__Strftime`, not `__Strftime_mt`.
+The separate six-byte entry after `_strftime` is not part of its extent.
+Local comparison: `.analysis/crt-wrapper-link`. The probe was not executed;
+no authored Exact credit or runtime locale/exception claims are added.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in

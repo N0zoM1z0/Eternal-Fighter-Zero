@@ -917,6 +917,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00780ABF,1162,0x00780F48,1162,__store_winword,false,0x00780ABF:0x00780F48,reviewed
 0x00780F49,197,0x0078100D,197,__Strftime_mt,false,0x00780F49:0x0078100D,reviewed
 0x0078100E,50,0x0078103F,50,__Strftime,false,0x0078100E:0x0078103F,reviewed
+0x00781040,27,0x0078105A,27,_strftime,false,0x00781040:0x0078105A,reviewed
 0x00781061,871,0x007813C7,871,__get_lc_time,false,0x00781061:0x007813C7,reviewed
 0x007813C8,400,0x00781557,400,___free_lc_time,false,0x007813C8:0x00781557,reviewed
 0x007815EA,95,0x00781648,95,___free_lconv_num,false,0x007815EA:0x00781648,reviewed
@@ -978,7 +979,10 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00784362,9,0x0078436A,9,__flushall,false,0x00784362:0x0078436A,reviewed
 0x0078436B,680,0x00784612,680,__tzset_lk,false,0x0078436B:0x00784612,reviewed
 0x00784613,440,0x007847CA,440,_cvtdate,false,0x00784613:0x007847CA,reviewed
+0x007847CB,391,0x00784951,391,__isindst_lk,false,0x007847CB:0x00784951,reviewed
 0x00784952,76,0x0078499D,76,___tzset,false,0x00784952:0x0078499D,reviewed
+0x0078499E,53,0x007849D2,53,__tzset,false,0x0078499E:0x007849D2,reviewed
+0x007849D3,62,0x00784A10,62,__isindst,false,0x007849D3:0x00784A10,reviewed
 0x00784A20,78,0x00784A6D,78,___ascii_stricmp,false,0x00784A20:0x00784A6D,reviewed
 0x00784A6E,227,0x00784B50,227,__resetstkoflw,false,0x00784A6E:0x00784B50,reviewed
 0x00784B51,295,0x00784C77,295,___getlocaleinfo,false,0x00784B51:0x00784C77,reviewed
@@ -995,6 +999,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x007853A4,81,0x007853F4,81,_fclose,false,0x007853A4:0x007853F4,reviewed
 0x007853F5,188,0x007854B0,188,__commit,false,0x007853F5:0x007854B0,reviewed
 0x007854B1,129,0x00785531,129,__getenv_lk,false,0x007854B1:0x00785531,reviewed
+0x00785532,63,0x00785570,63,_getenv,false,0x00785532:0x00785570,reviewed
 0x00785571,304,0x007856A0,304,___crtGetLocaleInfoW,false,0x00785571:0x007856A0,reviewed
 0x007856A1,320,0x007857E0,320,___crtGetLocaleInfoA,false,0x007856A1:0x007857E0,reviewed
 0x007857F0,52,0x00785823,52,__allmul,false,0x007857F0:0x00785823,reviewed
