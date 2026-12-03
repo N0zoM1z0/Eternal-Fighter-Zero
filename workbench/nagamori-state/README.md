@@ -49,9 +49,13 @@ to 67,448 bytes. These controls do not explain the native allocation gap.
 
 Changing the state-306 event's tick test from `== 0` to logical NOT was also
 neutral across the complete code payload and actual relocation destinations.
-It was reverted. A fresh full comparison binds all 1,620 relocations and both
-tables; its concrete nonbranch/nonlinked differing byte counts are 28/84/88/19
-for states 306/307/308/309. The complete C2 trace reproduces ordinary code and
+It was reverted. Using the real preincrement result directly in the
+state-306 duration test, instead of incrementing in a separate statement,
+also preserved every compiled byte and all 1,620 relocation records. This
+control neither avoids the receiver reload nor changes the allocation gap.
+It was reverted and the whole body rebuilt. The complete comparison binds
+all 1,620 fields and both tables; concrete nonbranch/nonlinked differing
+byte counts remain 28/84/88/19 for states 306/307/308/309. The complete C2 trace reproduces ordinary code and
 relocations: 7,804 allocation calls, 7,691 cursor writes and 18,614 emission
 events. Request 7199 emits at ED09 / 004AC319, choosing EAX instead of original
 EDX. The immediately preceding vtable-load request and cursor advance agree.
