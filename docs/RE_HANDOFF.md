@@ -103,12 +103,16 @@ remains open.
 EFZ Rich records contain `0x62/3077/count 152`; controlled pinned builds emit
 ordinary C++ `0x60/3077` and `/GL` C++ `0x64/3077`. The producer catalog calls
 0x62 `Utc1310_CPP_Std`. Verified TH075 has the same product/build, count170;
-TH105 uses VC8. A genuine RTM Standard backend was not found locally. An
-operator request for an existing local media/tool path is outstanding.
-This is an untested producer hypothesis, not proof of a particular gap.
-Do not change the pin/profile or add inert expressions to rotate registers.
-Private controls and serial build/link reproducer: `.analysis/compiler-rich`;
-[full findings](KNOWLEDGE_BASE.md#compiler-producer-variant-controls).
+TH105 uses VC8. Actual Standard 13.10.3077 tools are now retained under
+`.analysis/kanna-join/standard-backend`, recovered with bounded ranges from
+original 2003 Standard media. Both the genuine backend and its paired full
+frontend/driver reproduce the entire ordinary Kanna candidate, including all
+1,205 fields and the same 40 differences. Producer substitution alone does
+not close this source gap; other owners were not compiled in this control.
+The canonical pin/profile remains unchanged. Do not add inert expressions to
+rotate registers. [Original controls](KNOWLEDGE_BASE.md#compiler-producer-variant-controls)
+and the [actual Standard comparison](KNOWLEDGE_BASE.md#kanna-same-source-genuine-standard-compiler-control)
+retain the separate metadata and codegen conclusions.
 
 A working local C2 hardware-breakpoint tracer is retained. Complete traces
 reproduce ordinary candidate code/relocations; they do not reveal the original
@@ -118,7 +122,8 @@ The state READMEs describe the first divergent request and resolved controls.
 Retain these unusual reproduction inputs:
 
 - `.analysis/slot06-probes/c2-remote`, `build/character19-slot06/probes/c2_debug.exe`,
-  full Kanna trace/object and `.analysis/kanna-join`.
+  full Kanna trace/object and `.analysis/kanna-join`, including the actual
+  Standard compiler components, their range origins and matched full objects.
 - `.analysis/mai-state`, `.analysis/nagamori-state`, `.analysis/shiori-owner`,
   `.analysis/nayukib-state-iteration` and `.analysis/prepare-battle`, including
   matched full trace objects/debuggers under their corresponding `build/` trees.
@@ -175,9 +180,10 @@ through strict Exact before moving to another. Continue Kanna Slot06 at
 00667570 and its state256 allocation join; do not switch to another owner or
 product-link work while this owner remains open. The current first-gap search
 finds EAX/ECX/EDX all available and takes ECX from its incoming cursor; retain
-the matched `.analysis/kanna-join` lifetime trace and inspect actual lowering
-events before another source control. The whole product still needs one
-reproducible complete link and runtime comparison later.
+the matched `.analysis/kanna-join` lifetime trace. Actual Standard tools now
+reproduce the same candidate, so focus on real source lowering at the landing
+exit/tick boundary rather than producer metadata. The whole product still
+needs one reproducible complete link and runtime comparison later.
 
 ## Checks and retention
 

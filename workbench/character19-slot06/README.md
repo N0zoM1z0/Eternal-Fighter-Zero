@@ -155,3 +155,30 @@ and actual relocation destination, retaining the same 40-byte native gap.
 Neither source/view is selected. The ordinary source, shared headers, profile
 and acceptance ledgers remain unchanged. Continue this owner through strict
 Exact before selecting another large function.
+
+## Actual Standard compiler control
+
+The actual Standard 13.10.3077 compiler recovered from original 2003 Standard
+media emits `@comp.id = 00620C05` and reports `_MSC_VER = 1310`,
+`_MSC_FULL_VER = 13103077`. Driver/backend fixed versions are 12.99.3077.0,
+the C++ frontend is 13.10.3077.0, and all product versions are 7.10.3077.0.
+The ordinary canonical compiler remains pinned; the Standard components are
+isolated research inputs.
+
+Both a pinned-frontend `/B2` Standard-backend build and the paired complete
+Standard compiler produce exactly the ordinary 59,145-byte function and all
+1,205 identical relocation records. Complete original-bound comparisons still
+find the same 40 bytes, not Exact. This eliminates producer substitution alone
+as the explanation for this candidate. The previous request for a genuine
+Standard input is now resolved for this investigation. Private input origins,
+hashes, macros, native command/exit logs and `compare_kanna.py` are retained
+in `.analysis/kanna-join/standard-backend/`.
+
+Additional narrow controls are parked: both explicit pointer and reference
+conversions through the real SecondaryPose base add a target-absent null test
+and temporary, growing the owner by 36 bytes. `/Op` grows it by 379 bytes;
+`/GX` and `/Gy-` leave complete code and relocation inventories identical.
+Integer/float zero literals in the crossing predicate are also byte-neutral.
+A boolean conditional expression for the complete real airborne/crossing
+guard materializes extra work and grows the owner by 55 bytes. None changes
+the selected source or profile, and none supplies an acceptable register fix.

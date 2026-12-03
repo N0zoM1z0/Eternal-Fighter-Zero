@@ -12441,11 +12441,10 @@ These are observations of the actual tools, without code/data patches.
 
 [BearParser's producer-name implementation](https://github.com/hasherezade/bearparser/blob/master/parser/pe/RichHdrWrapper.cpp)
 names 0x60 Utc1310_CPP, 0x62 Utc1310_CPP_Std and 0x64 Utc1310_LTCG_CPP.
-This labels the untested Standard-producer hypothesis; the catalog is not
-proof that a particular register difference was caused by that backend.
-No genuine Standard C2 input was found in the existing local tool locations,
-and none was installed or substituted. A same-version original tool/media
-path was requested from the operator while independent work can continue.
+This initially identified an untested Standard-producer hypothesis, not
+proof that a register difference was caused by that backend. No genuine
+Standard C2 input was then found in the existing local tool locations.
+The later complete Kanna control below now tests actual Standard tools.
 
 The configured read-only TH075 reference was hash-verified against its own
 manifest before inspecting metadata: its 0x62/build3077 entry has count170,
@@ -12462,9 +12461,38 @@ one CPU/nice10. /GL input deliberately bypasses normal-COFF compilation only
 for this isolated metadata experiment and never reaches the source oracle.
 The pinned compiler files, global lock, profiles, all source and all Exact
 ledgers remain unchanged. Existing complete zero-difference comparisons retain
-their codegen evidence. The required next discriminator is a genuine RTM
-Standard backend compiling the same complete affected owner, including every
-table and relocation, before attributing the gap or adding any new profile.
+their codegen evidence. Producer metadata alone must not attribute a gap or
+justify a new profile.
+
+### Kanna same-source genuine Standard compiler control
+
+Bounded HTTP ranges from the [original archived 2003 Standard media](https://archive.org/details/msdvvsd-1)
+recover `cl.exe`, `c1xx.dll` and `c2.dll` from
+`VCSSTDD1.iso:PROGRAMF/MICROSOF/VC7/BIN`. Only directory records and those
+three files were fetched; no complete ISO or product installation is needed.
+The compiler banner is Standard 13.10.3077, and the measured predefined macros
+are `_MSC_VER = 1310`, `_MSC_FULL_VER = 13103077`. The driver/backend fixed
+file versions are 12.99.3077.0; the C++ frontend is 13.10.3077.0. All have
+product version 7.10.3077.0. The fixed file versions alone do not describe
+their actual compiler banner or predefined macros.
+Their COFF `@comp.id` is 00620C05, reproducing the target's producer family.
+
+Two complete same-source Kanna builds use the existing serial bounded native
+frontends and EFZ Wine state: pinned frontend/driver with the actual Standard
+backend selected by `/B2`, then the paired Standard frontend/driver/backend.
+Both reproduce every ordinary candidate byte and every relocation record:
+59,145 bytes, including both dispatch tables, and 1,205 fields. Independent
+complete comparisons against EFZ retain exactly the same 40 differences in
+state256. Merely substituting this genuine producer family does not close
+the current Kanna source gap. Other owners were not compiled in this control.
+
+The compiler files, exact range origins/hashes, macro probe, native exit logs
+and complete checked result are retained in
+`.analysis/kanna-join/standard-backend/`; `compare_kanna.py` verifies the
+ordinary receipt, both complete payloads, actual producer IDs and all original
+bindings. The matching objects are under `build/character19-slot06/probes/`.
+Canonical tool files, lock, profiles, source and acceptance ledgers are unchanged.
+This is a negative source/compiler hypothesis control, not Exact credit.
 
 ### CRT multtenpow12 and complete power constant storage
 
