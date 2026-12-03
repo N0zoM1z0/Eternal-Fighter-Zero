@@ -250,20 +250,21 @@
       "symbol": "?TransitionNumberBackdrop@Scene6@@QAEXXZ",
       "target_address": "0x0075D660",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "a0767afcb7b58d277c3088fbde524d63e05614855632c256650c3015233696b4",
-      "object_sha256": "5dda2049de2776b064de82d716cbc0b186d64d8daba5aacc36b676d492b0393d",
-      "source_sha256": "efeddda6d01d2848666fcf27be900acf190f10ac7eccfe94329dfea0ff1a5de8",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "cc39185df91d51041ce4d56e5f20a6ece5366f5a013c85b5f907a47d04504b9e",
+      "source_sha256": "75d8cc0c30684b4764f09da79b15b2049d2b7bbc220fedb524511366b921987a",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/Scene6BackdropPaths.cpp": "b8a5f2b8aba1e424bce45259a8b9a00b331e55021b9462ca933234f22c742bc6"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "3a8a947c9c826db783f2c0398ad45814a507008e7ae72b8c0756138cbc72dc60",
+      "units_manifest_sha256": "a451368fddd7edf618096ea36fafa807b2de9e4a0895c2b22ee352e8b9ea0104",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "e10eb45112aa788f36e2d068c3e3e51ba19b269e47f8649589b5020478c4c55b",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     }
-  ]
+  ],
+  "latest_selected_replay": "Selected native replay after defining the original readonly strings."
 }

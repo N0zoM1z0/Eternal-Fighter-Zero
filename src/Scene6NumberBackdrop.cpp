@@ -5,11 +5,11 @@
 #include <cstring>
 #include <cstdlib>
 
-extern const char scene6BackdropNumberPrefix[];
-extern const char scene6BackdropHundredsZero[];
-extern const char scene6BackdropTensZero[];
-extern const char scene6BackdropPackedExtension[];
-extern const char scene6BackdropBitmapExtension[];
+extern const char scene6BackdropNumberPrefix[] = "system\\nl\\nl";
+extern const char scene6BackdropHundredsZero[] = "0";
+extern const char scene6BackdropTensZero[] = "0";
+extern const char scene6BackdropPackedExtension[] = ".dat";
+extern const char scene6BackdropBitmapExtension[] = ".bmp";
 
 typedef char Scene6NumberBackdropLayoutCheck[(sizeof(Scene6) == 0x760) ? 1 : -1];
 

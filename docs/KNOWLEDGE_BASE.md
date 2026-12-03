@@ -907,6 +907,23 @@ emitted bodies still match (1,352 bytes, 34 fields); substituting the next
 character's path in the second availability group fails. This proves the
 paths and operands, not the contents or presence of external character data.
 
+## Settings, replay browser and staff-roll resources
+
+Four selected objects reproduce 50 distinct readonly strings (685 bytes):
+settings paths and roster names at `007892E0`, the number-backdrop strings
+at `00789580`, replay-browser paths at `007896C4`, and staff-roll paths at
+`00789880`. Each equal-text wrong-address control fails. The complete
+12-byte vtables at `007895A8`, `007897DC` and `007898C0` also match, with
+all nine fields bound to independently verified virtual methods. The three
+constructors reference the same independently checked eight-byte floating
+zero. Four code bodies (4,885 bytes, 147 fields) pass selected replays.
+
+A selected replay of the Scene8 and Scene10 virtual methods refreshed stale
+receipts. The Scene8 step object renumbered six switch-local labels; each
+field offset, table or code destination and complete byte extent is unchanged.
+The canonical recipe now names the actual emitted labels. Local complete data
+comparisons: `.analysis/resource-link` (the four selected unit names).
+
 ## Raw file reader and audio loading
 
 Reader and Audio integration is complete; accepted code lives in `src/`.

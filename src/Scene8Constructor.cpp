@@ -3,10 +3,14 @@
 #include "Engine.h"
 
 extern SurfaceRect __cdecl MakeSurfaceRect(int left, int top, int width, int height);
-extern const char replayCtorBackgroundDat[], replayCtorOverlayDat[];
-extern const char replayCtorBackgroundPaletteDat[], replayCtorOverlayPaletteDat[];
-extern const char replayCtorBackgroundBmp[], replayCtorOverlayBmp[];
-extern const char replayCtorBackgroundPaletteBmp[], replayCtorOverlayPaletteBmp[];
+extern const char replayCtorBackgroundDat[] = "system\\replay_bg.dat";
+extern const char replayCtorOverlayDat[] = "system\\replay.dat";
+extern const char replayCtorBackgroundPaletteDat[] = "system\\replay_bg.dat";
+extern const char replayCtorOverlayPaletteDat[] = "system\\replay.dat";
+extern const char replayCtorBackgroundBmp[] = "system\\replay_bg.bmp";
+extern const char replayCtorOverlayBmp[] = "system\\replay.bmp";
+extern const char replayCtorBackgroundPaletteBmp[] = "system\\replay_bg.bmp";
+extern const char replayCtorOverlayPaletteBmp[] = "system\\replay.bmp";
 
 typedef char Scene8ReplayCtorSize[(sizeof(Scene8)==0x758) ? 1 : -1];
 

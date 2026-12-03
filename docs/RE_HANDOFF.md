@@ -315,7 +315,9 @@ formats. The file-backed binding readers are independently Exact. The real
 into an unexecuted console host, including its startup registration and all
 seventeen complete code contributions. A combined device/startup host checks
 all 45 contributions and the original BSS displacement chain through the
-enumeration receiver. Full linking and runtime validation remain open.
+enumeration receiver. The file/replay I/O host checks all 31 contributions,
+and Scene6/8/10 now have their real constructor paths and verified vtables.
+Full linking and runtime validation remain open.
 
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical

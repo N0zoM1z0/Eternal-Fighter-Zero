@@ -1,8 +1,10 @@
 // Staff roll scene resource constructor, original 0x007758B0.
 #include "Engine.h"
 
-extern const char staffDatSurface[], staffDatPalette[];
-extern const char staffBmpSurface[], staffBmpPalette[];
+extern const char staffDatSurface[] = "system\\stfr.dat";
+extern const char staffDatPalette[] = "system\\stfr.dat";
+extern const char staffBmpSurface[] = "system\\stfr.bmp";
+extern const char staffBmpPalette[] = "system\\stfr.bmp";
 typedef char Scene10CtorLayout[(sizeof(Scene10) == 0x448) ? 1 : -1];
 
 Scene10::Scene10(HWND handle, Secondary **first, Secondary **second, Context *context,

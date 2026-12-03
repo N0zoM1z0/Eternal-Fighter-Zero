@@ -125,20 +125,21 @@
       "symbol": "??0Scene10@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z",
       "target_address": "0x007758B0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "b88255b29a74fedf100fdd204ddc46c299fe94e3537f5629fe6d6a7396be2c74",
-      "object_sha256": "9599a99c4a29a95426fc01a1b1910c47c51191c5eac0b6f627cf4c81349fd663",
-      "source_sha256": "6a8539a552dd1808fc7423da16bb0d56558a28df5b05a455e3c5e00b4c4a7aa7",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "1c2e92da181789bd39c2d84859832d9fadbbd2093dcff1f7218beece759bb68b",
+      "source_sha256": "152faaa18e186d9c057c4c1d9192b6859348eae8688994e20cd2ef7e911d2c51",
       "dependencies": {
-        "src/Engine.h": "17c7b8ac42108bfebcbfdd34bebf296ea198a6a2fd8a72e3bba3d2b2ded7b8be",
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/Scene10ResourcePaths.cpp": "f9bd171a55f3986da1650012ef6b961d872780c8eff56347709c90216984f042"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "6f0a4fd7ff4e80514588cec15e456a16bc6b77509319107a83aacabd3a74bbac",
+      "units_manifest_sha256": "a451368fddd7edf618096ea36fafa807b2de9e4a0895c2b22ee352e8b9ea0104",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "13bddb97da946ea4a8dd9124ce7b00bbf1c8453bb1bb67b87d36bc29ac8931c8",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
-  ]
+  ],
+  "latest_selected_replay": "Selected native replay after defining the original readonly strings."
 }
