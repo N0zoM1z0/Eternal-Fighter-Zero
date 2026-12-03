@@ -760,6 +760,13 @@ and 844 differences. The indexed form was restored: 871 bytes, 802
 differences, the native frame, and four unchanged sibling bodies. Local
 control: `.analysis/special-tap`.
 
+A separate control used the native height-minus-one countdown and stepped
+both pitches at the bottom of every row, including the unmasked path.
+This did not recover the register loops: the complete result grew to 901
+bytes and 840 differences. The ordinary candidate was restored and all
+five complete bodies compared again. Local control:
+`.analysis/special-counted-rows`.
+
 The ordinary, blended, tint, shadow and special rendering kernels now all have
 natural C++ semantic owners in `src/VideoCharacterDraw.cpp` and focused build
 units. None has passed complete strict code comparison. The target bodies use
