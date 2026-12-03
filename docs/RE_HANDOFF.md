@@ -72,8 +72,9 @@ at 0040B440 / 403 bytes. DrawRemappedLine is now
 [complete Exact](KNOWLEDGE_BASE.md#video-exact-remapped-line) after a selected
 761-byte replay with all four fields; keep its isolated Video view.
 [CopySurface640](../workbench/video-copy-surface-640/README.md) now has a complete
-natural candidate and selected `video-copy-surface-640` recipe (763 / 1,005
-bytes, not Exact). The native three branch-local register loops remain open.
+natural candidate and selected `video-copy-surface-640` recipe (763 / 870
+bytes, not Exact). Shared row work restores the native frame; the three
+branch-local register loops remain open.
 [FillRectangle's natural candidate](../workbench/video-fill/README.md) has a
 selected `video-fill-rectangle` recipe (308 / 329 bytes, not Exact).
 [ConvertBackBuffer](../workbench/video-convert-backbuffer/README.md) now has a
