@@ -1,7 +1,7 @@
 // Kanna-specific grounded locomotion and attack stance, original 0x00675FD0.
 #include "CharacterViews.h"
 
-void Character19::UpdateLocomotionState()
+void Character19::Slot03()
 {
     if (positionY == 0.0) {
         airDashCount = 0;

@@ -162002,7 +162002,7 @@ profile = "vc71-od-static"
 source = "src/Character19Locomotion.cpp"
 dependencies = ["src/CharacterViews.h", "src/Engine.h", "src/Input.h"]
 object = "build/match-units/character-19-locomotion/Character19Locomotion.obj"
-symbol = "?UpdateLocomotionState@Character19@@QAEXXZ"
+symbol = "?Slot03@Character19@@UAEXXZ"
 target_address = 0x00675fd0
 size = 1000
 

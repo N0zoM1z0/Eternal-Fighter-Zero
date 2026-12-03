@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "authority": "Complete native EFZ 1,000-byte Kanna-specific ground locomotion method identical to normal VC7.1 authored C++ with all original COFF operands bound",
-  "owner": "Character19::UpdateLocomotionState (Kanna)",
+  "owner": "Character19::Slot03 (Kanna locomotion)",
   "native_extent": {
     "address": "0x00675FD0",
     "exclusive_end": "0x006763B8",
     "bytes": 1000
   },
-  "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated.",
+  "method": "Selected pinned VC7.1 replay of the actual Slot03 definition. Original vtable field at 0x00788CEC and the fully compared 52-byte grouped vtable identify this slot; the old nonvirtual definition was not a second original entry.",
   "behavior": "Grounded Kanna movement: air-action resets on landing, facing the opponent, crouch and jump states, stance selection from recognized command input, and standing/forward/backward locomotion state transitions",
   "source_findings": "Character19 specializes the shared Secondary grounded state machine by conditionally preserving existing 0/1/2 locomotion states before virtual ResetPose in both movement and idle branches. Restoring the three-way tests produces the complete original code shape.",
   "natural_cpp_without_asm_padding_or_byte_patches": true,
@@ -104,21 +104,21 @@
       "relocated_sha256": "314e8d2515bc7cfaa5ff777ed55c2257f0f1ed11ff1012d51a8c2677d106cac8",
       "target_extent_sha256": "314e8d2515bc7cfaa5ff777ed55c2257f0f1ed11ff1012d51a8c2677d106cac8",
       "unit": "character-19-locomotion",
-      "symbol": "?UpdateLocomotionState@Character19@@QAEXXZ",
+      "symbol": "?Slot03@Character19@@UAEXXZ",
       "target_address": "0x00675FD0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "a158f8c98efdfd9473dd13aa85e594e9e5c99876d6a774e73237213738288bbb",
-      "source_sha256": "71e8729a7ec308a6b67eda320e9e925d1d901ad48733702801c55b66e19db0c6",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "914d1cdf7df9518f16665848fb25c4f301e047b54b996abacac861ede2b57aa0",
+      "source_sha256": "1fec9450e174ab78e2e7d9763f05dc185c062dbdd5f4aba0c890031380ee72ed",
       "dependencies": {
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de",
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1",
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "263305bdb20ffa86a800431739747acdb8c32b2600e3b80821fe025460cafd5d",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "6bb07247e51192f5d98e439d2c053d9db3ba1010b54d50963a24e3b9ec9f7b05",
+      "unit_sha256": "da1fd79b9b5b70c81214178fdeb6c4fe1c2712e01c9922426f249121cb4c63c0",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

@@ -78,6 +78,16 @@ and the selected comparison still reports 40 differences. TH075's carried
 scratch cursor and TH105's folded case-order evidence suggest investigating
 actual allocator events, not assuming another source spelling explains EFZ.
 
+A grouped-TU control combines this candidate with the twelve accepted
+Character19 methods using their common pinned profile. All complete
+payloads and actual original relocation destinations still agree with the
+separate builds. The [locomotion repair](../../docs/KNOWLEDGE_BASE.md#kanna-locomotion-is-the-actual-slot03-definition)
+binds the genuine virtual Slot03 definition without changing any source
+slot order. The full 52-byte, 13-field vtable agrees in the grouped object.
+Neither grouping nor the Slot03 repair changes the 40-byte Slot06 gap.
+Local reproducer and comparison: `.analysis/kanna-join/Character19Grouped.cpp`
+and `compare_grouped.py` in that directory.
+
 Next: use a specific compiler value-lifetime or availability prediction near
 00673AAB, then compare the complete owner. `case-map.csv`,
 `case_codegen_support.py` and the existing scoped diagnostics provide local

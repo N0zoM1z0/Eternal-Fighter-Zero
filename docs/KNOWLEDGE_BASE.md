@@ -1790,6 +1790,26 @@ registering these as Exact. Proof:
 or other accepted source was altered. Full game linkage, runtime and
 portability remain open.
 
+### Kanna locomotion is the actual Slot03 definition
+
+The complete 52-byte Character19 vtable at `00788CE0` binds all thirteen
+fields. At `00788CEC` (slot +0x0C) the original points to the 1,000-byte
+locomotion body at `00675FD0`. The former nonvirtual definition reproduced
+that code but left `Character19::Slot03` undefined in the emitted table.
+`src/Character19Locomotion.cpp` now defines the virtual member itself. Its
+selected exact replay matches the whole body and all nine fields without
+an alias, wrapper, ABI change or shared-header edit. The old extra declaration
+is unused; no caller or relocation recipe uses its symbol.
+
+An isolated grouped compile verifies the complete vtable from the real COFF
+contribution, including the inherited `Secondary::LoadResources` field and
+Slot06's independently reviewed entry. All twelve accepted class functions
+replay byte-for-byte in that object. Slot06 still has 40 differences; neither
+the table proof nor the grouped compile asserts a finished translation-unit
+partition or linked product. The fresh selected proof is
+`docs/evidence/character-19-locomotion-exact.json`; grouped control and data
+proof are under `.analysis/kanna-join/`.
+
 ### Kanna constructor: complete exact native code generation (2026-11-09)
 
 The authored selection-ID 19 constructor `Character19::Character19` at
