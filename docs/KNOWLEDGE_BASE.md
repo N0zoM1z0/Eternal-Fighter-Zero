@@ -13877,6 +13877,23 @@ Local reproducer `.analysis/review_crt_timezone_and_format.py`, full
 comparisons under `.analysis/crt-origin-review/timezone-format/`. No
 linked runtime or authored Exact claim follows.
 
+### CRT time, scalar delete and shared floating error entry
+
+The complete pinned `_time` at `00777D83` is 57 bytes with two verified
+fields: GetSystemTimeAsFileTime's named IAT and the established unsigned
+64-bit divider. The old `__time32` FID conflict was not a definition. The
+five-byte scalar `operator delete` at `00777E20` matches the complete
+archive forwarder to `_free` at `00779068`, consistent with the independent
+Scene9 call proof. The two entries are not aliases for one function body.
+
+The 23-byte `__startTwoArgErrorHandling` at `00779C10` has its own COFF
+function extent. Acceptance uses the whole 83-byte two-entry section,
+including its real transfer into `00779C30`, the established one-argument
+tail and the independently bound `__87except` field. It does not treat
+23 matching prefix bytes as a complete implementation. The two own
+extents do not overlap. Local comparison: `.analysis/review_crt_remaining_small_entries.py`;
+results under `.analysis/crt-origin-review/small-entries/`.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

@@ -969,3 +969,6 @@ address,end,size,status,evidence
 0x0078436B,0x00784613,680,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x00784613,0x007847CB,440,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
 0x00784952,0x0078499E,76,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x00777D83,0x00777DBC,57,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
+0x00777E20,0x00777E25,5,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
+0x00779C10,0x00779C27,23,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry

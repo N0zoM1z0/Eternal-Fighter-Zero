@@ -635,9 +635,9 @@ address,origin,status,evidence
 0x00777D46,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x00777D54,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
 0x00777D61,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
-0x00777D83,unknown,unreviewed,
+0x00777D83,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
 0x00777DC0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x00777E20,unknown,unreviewed,
+0x00777E20,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
 0x00777E25,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
 0x00777EA5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
 0x00777ECD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
@@ -715,7 +715,7 @@ address,origin,status,evidence
 0x00779B1E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
 0x00779B2B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
 0x00779B69,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
-0x00779C10,unknown,unreviewed,
+0x00779C10,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
 0x00779C27,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x00779C63,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x00779C9F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
