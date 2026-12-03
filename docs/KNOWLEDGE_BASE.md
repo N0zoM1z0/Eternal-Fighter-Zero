@@ -6167,6 +6167,9 @@ calls. Public proof is `docs/evidence/video-screenshot-exact.json`.
 
 The filename starts with `snap\sn`, appends three independently stored `0`
 literals when index <1000, <100 and <10, then decimal index and `.bmp`.
+All five arrays now have actual definitions and reproduce the complete
+25-byte readonly section at `00787874`. Swapping two equal `0` literals
+fails the complete writer comparison by changing the actual relocation.
 CreateFileA uses read/write, no sharing and OPEN_ALWAYS. It allocates 0x13036
 bytes with new[], locks the actual back surface, and copies 320x240 byte
 indices into vertically reversed BMP rows. The source stride is explicitly

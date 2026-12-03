@@ -2,8 +2,11 @@
 #include "Engine.h"
 #include <string.h>
 #include <stdlib.h>
-extern const char screenshotPrefix[], screenshotZeroThousands[], screenshotZeroHundreds[];
-extern const char screenshotZeroTens[], screenshotExtension[];
+extern const char screenshotPrefix[] = "snap\\sn";
+extern const char screenshotZeroThousands[] = "0";
+extern const char screenshotZeroHundreds[] = "0";
+extern const char screenshotZeroTens[] = "0";
+extern const char screenshotExtension[] = ".bmp";
 
 void Video::SaveScreenshot(int index, const unsigned char *colors)
 {
