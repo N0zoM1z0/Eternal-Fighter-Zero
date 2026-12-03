@@ -156,8 +156,9 @@ Shiori also require their own unfinished isolated views.
   Akane methods and their vtable. None includes the full renderer, scene
   construction chain and original global/section ordering.
   The extended `.analysis/minagi-link` host now also compares all thirteen
-  Minagi methods and their complete dispatch data at actual linked addresses;
-  readonly inputs and vtable verification are still pending for this host.
+  Minagi methods, complete dispatch data, readonly inputs and vtable in both
+  ordinary and reversed object order. Both original allocation/constructor
+  edges are independently checked; the factories are not linked into it.
 - **Unassigned entry.** The 13 bytes at `006D2410..006D241D` have a reviewed
   complete boundary, but no established EFZ callsite or origin. TH075 has the
   same code with real callers; pinned debug libraries have other equal
@@ -169,11 +170,11 @@ ID 2 allocates `0x3458` for Mai at `006163B0`; ID 4 allocates `0x3450`
 for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
-**Next:** select one of the open owners above and use its current complete
-comparison before changing source. For product-link work, extend an existing
-stub-free link with a concrete dependency and verify its complete original
-placements. Do not treat a passing probe as a runnable replacement. The whole
-product still needs one reproducible complete link and runtime comparison.
+**Next:** the operator explicitly selected large-function work, one owner
+through strict Exact before moving to another. Continue Kanna Slot06 at
+00667570 and its state256 allocation join; do not switch to another owner or
+product-link work while this owner remains open. The whole product still
+needs one reproducible complete link and runtime comparison later.
 
 ## Checks and retention
 

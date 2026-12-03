@@ -11583,7 +11583,7 @@ Explicit natural returns reproduce those edges; state315's original near JMP
 accounts for the final three-byte extent correction. No register masking,
 byte wrappers, artificial storage or target patching was used.
 
-### Minagi linked state and effect code
+### Minagi linked character contribution
 
 The unexecuted stub-free host in `.analysis/minagi-link/` extends the Akane
 link with all thirteen Minagi methods, including both complete state/effect
@@ -11595,10 +11595,21 @@ host has 161 complete application bodies, 344,629 bytes and 5,635 fields.
 
 Both constructor objects use the local name `$SG62530`; the verifier resolves
 it per object to the distinct `akane` and `minagi` definitions. A name-only map
-is insufficient. Code report: `.analysis/minagi-link/code-comparison.json`;
-build inputs, serial bounded native exit logs and `verify_code.py` are beside
-it. Complete readonly input and vtable comparisons remain the next step.
-This code-link checkpoint does not establish data or whole-product closure.
+is insufficient. Complete readonly comparisons cover Minagi's 184 input
+sections (1,479 bytes before coalescing), its name and all thirteen vtable
+fields at original address 00788940. Both original factory paths allocate
+0x3458 and call 005A9FA0: allocation/call pairs 00759029/0075907B and
+0076E24E/0076E28B. The factories themselves are not in the host.
+
+Reversing all 46 objects, with the same seven libraries and no recompilation,
+preserves every complete code/data comparison. Minagi Slot06 moves from
+00447C30 to 00401000, Slot07 from 004323C0 to 0040EB00, and its vtable from
+00465BF8 to 00465590. Substituting Slot07 in the Slot06 field or Akane's
+same-spelled local name operand fails. TH075's reordered-link check supplied
+the method; all destinations and data here come from EFZ and its own objects.
+Reports, host, build inputs, serial bounded native exit logs and
+`verify_link.py` remain in `.analysis/minagi-link/`. These unexecuted links
+do not establish whole-image layout or runtime closure.
 
 ### Kaori exact complete state update
 
