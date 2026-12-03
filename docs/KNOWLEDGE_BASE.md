@@ -1049,9 +1049,12 @@ identify the API; ordinal metadata alone does not identify every original type.
 MMIO imports are mmioOpenA 0x7871C4, mmioDescend 0x7871C8, mmioClose 0x7871CC,
 mmioRead 0x7871D0 and mmioAscend 0x7871D4. Other bindings use reviewed existing
 Win32/CRT destinations, including memset 0x777DC0 and the CreateBuffer cookie/
-check at 0x78F050/0x7781DC. Error-title/message data operands span 0x7878C4
-through 0x787AEC and remain explicit external data bindings. The full-slot title
-at 0x78798C includes text following DS; it was not normalized to the other titles.
+check at 0x78F050/0x7781DC. `src/AudioMessages.cpp` now defines all 32 original
+CP932/ASCII messages and titles in the complete 591-byte carrier at `007878C4`.
+The full-slot title at `0078798C` retains its text after DS, and repeated DS
+titles retain distinct addresses. All seven actual callers match in full
+(2,020 code bytes, 74 fields), including their exact address operands for every
+message. Exchanging two equal titles fails the Initialize comparison.
 
 AudioResources uses `/Od /G6 /MT /Gy /GS /W3`; AudioGlobal uses the profile
 without `/GS`. Public comparisons: `audio-exact.json` and `audio-global-exact.json`.
