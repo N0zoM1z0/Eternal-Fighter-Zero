@@ -8567,9 +8567,27 @@ prove **226/226 native executable bytes Exact, zero differences, 4/4
 independently bound REL32 native calls**. Public proof:
 `docs/evidence/character-02-lifecycle-exact.json`. No shared class layout
 modification, injected opcodes, ASM, artificial padding or all-unit cold
-replay. Akane's full initialization and larger command/action/CPU/state
-owners remain distinct, to be validated separately.
+replay. The initialization and larger command/action/CPU/state owners have
+separate function proofs.
 
+### Akane linked character contribution
+
+A stub-free diagnostic link verifies all 13 complete Akane functions from
+constructor through state/effect dispatch: 128,412 bytes and 2,271 relocation
+fields, including the complete dispatch tables. It checks 205 read-only COFF
+contributions (1,650 input bytes before coalescing), including the `akane`
+name and all 13 entries of the vtable at `0x00788EB0`. Substituting Slot07
+for Slot06 fails. The separate Secondary base table, actual `__purecall`
+and `__ftol2`, and named/ordinal device adapters also bind. The wider host
+checks 148 complete application bodies (164,271 bytes, 2,946 fields).
+
+Both original factory paths independently request `0x3450` bytes and call
+this same constructor at `0x007039D0`; the factories are not linked into the
+host. TH075's concrete construction and TH105's roster setup put allocation
+and virtual initialization in different owners, so neither sister layout was
+used to infer EFZ's table or call order. Local host, link inputs and comparison:
+`.analysis/akane-link/`. The host was not executed; neither whole-image layout
+nor runtime behavior is implied.
 
 <a id="akane-initialize"></a>
 
