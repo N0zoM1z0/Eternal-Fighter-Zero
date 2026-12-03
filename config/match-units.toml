@@ -2716,6 +2716,16 @@ symbol = "?CopySurface640@Video@@QAEHPAUIDirectDrawSurface@@USurfaceRect@@01EH@Z
 target_address = 0x00409DB0
 size = 763
 
+[units.video-fill-rectangle]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "workbench/video-fill/VideoFill-natural.cpp"
+dependencies = ["src/Engine.h", "src/Input.h"]
+object = "build/match-units/video-fill-rectangle/VideoFill-natural.obj"
+symbol = "?FillRectangle@Video@@QAEHUSurfaceRect@@E@Z"
+target_address = 0x0040B300
+size = 308
+
 [units.video-draw-blended-surface]
 artifact_kind = "coff"
 profile = "vc71-od-static"
