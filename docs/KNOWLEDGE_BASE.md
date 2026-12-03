@@ -11871,6 +11871,9 @@ also retain the frontier. An actual forced-inline empty EffectSpawn destructor
 preserves the whole ordinary payload; the unforced form emits 80 calls.
 Commuted/difference timing expressions change comparison bytes, and an inlined
 reference predicate retains explicit Boolean materialization. None is selected.
+Combining the forced-inline destructor with `/GX` is not neutral: the complete
+owner grows to 59,807 bytes with exception registration, handler/cleanup code
+and unwind data. Strict comparison rejects the complete contribution's extent.
 
 The [landing-helper/convention controls](../workbench/character19-slot06/README.md#landing-helper-and-callee-convention-controls)
 also preserve the ordinary complete Kanna payload and its 40-byte gap:

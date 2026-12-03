@@ -358,6 +358,7 @@ view retains its asserted 0x48-byte extent; shared headers are unchanged.
 | --- | --- |
 | Explicit empty EffectSpawn destructor with /Ob1 | 59,853 bytes, 1,285 fields; 80 actual destructor calls |
 | The destructor marked __forceinline with /Ob1 | Ordinary complete payload and destinations; same 40 native differences |
+| The forced-inline destructor with /GX and /Ob1 | 59,807 owner bytes, 1,209 fields; emits exception handler and cleanup/destructor functions |
 | `frameDuration <= ++field000c` | 59,145 bytes, 41 differences; first receiver unchanged |
 | `++field000c - frameDuration >= 0` | 59,145 bytes, 42 differences; SUB/JS replaces CMP/JL |
 | `std::greater_equal<unsigned short>` with /Ob1 | 59,162 bytes, 1,206 fields; comparator not inlined |
@@ -367,6 +368,10 @@ The inlined predicate emits XOR/SETGE/MOVZX/TEST before its conditional jump;
 the native timing predicate has no such result materialization. Actual empty
 destructor inlining is byte-neutral and does not establish the original
 destructor declaration. These forms do not explain the first-gap allocation.
+The `/GX`/destructor combination additionally emits exception registration and
+unwind data, incompatible with the original contribution. It remains rejected
+in full; the ordinary `/GX` and destructor-only neutral controls did not cover
+this actual cleanup context.
 
 ## Landing helper and callee convention controls
 
