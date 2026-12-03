@@ -759,8 +759,12 @@ address,end,size,status,evidence
 0x00779C9F,0x00779CEA,75,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x00779CEA,0x00779D04,26,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x0077A011,0x0077A062,81,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
+0x0077ACC9,0x0077ACD2,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
+0x0077ACD2,0x0077ACDE,12,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
+0x0077ACDE,0x0077ACE8,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
 0x0077ACE8,0x0077B4E2,2042,reviewed,docs/KNOWLEDGE_BASE.md#crt-parser-and-output-complete-code-table-boundaries
 0x0078309E,0x007834D2,1076,reviewed,docs/KNOWLEDGE_BASE.md#crt-parser-and-output-complete-code-table-boundaries
+0x0077834E,0x0077834F,1,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
 0x0077834F,0x00778387,56,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-dispatch-initializer-and-runtime-stores
 0x0077F3D2,0x0077F3E8,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
 0x0077F3E8,0x0077F3FE,22,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers

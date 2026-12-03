@@ -656,6 +656,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x007781DC,14,0x007781E9,14,@__security_check_cookie@4,false,0x007781DC:0x007781E9,reviewed
 0x007781F0,174,0x0077829D,174,__CIsin,false,0x007781F0:0x0077829D,reviewed
 0x007782A0,174,0x0077834D,174,__CIcos,false,0x007782A0:0x0077834D,reviewed
+0x0077834E,1,0x0077834E,1,__fpclear,false,0x0077834E:0x0077834E,reviewed
 0x0077834F,56,0x00778386,56,__cfltcvt_init,false,0x0077834F:0x00778386,reviewed
 0x00778387,16,0x00778396,16,___setfflag,false,0x00778387:0x00778396,reviewed
 0x00778397,30,0x007783B4,30,__fpmath,false,0x00778397:0x007783B4,reviewed
@@ -757,6 +758,9 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077AC3B,51,0x0077AC6D,51,_write_char,false,0x0077AC3B:0x0077AC6D,reviewed
 0x0077AC6E,36,0x0077AC91,36,_write_multi_char,false,0x0077AC6E:0x0077AC91,reviewed
 0x0077AC92,55,0x0077ACC8,55,_write_string,false,0x0077AC92:0x0077ACC8,reviewed
+0x0077ACC9,9,0x0077ACD1,9,_get_int_arg,false,0x0077ACC9:0x0077ACD1,reviewed
+0x0077ACD2,12,0x0077ACDD,12,_get_int64_arg,false,0x0077ACD2:0x0077ACDD,reviewed
+0x0077ACDE,10,0x0077ACE7,10,_get_short_arg,false,0x0077ACDE:0x0077ACE7,reviewed
 0x0077ACE8,2042,0x0077B4E1,2010,__output,false,0x0077ACE8:0x0077B4C1,reviewed
 0x0077B50C,32,0x0077B52B,32,__fFATN2,false,0x0077B50C:0x0077B52B,reviewed
 0x0077B55C,9,0x0077B564,9,__rtpiby2,false,0x0077B55C:0x0077B564,reviewed

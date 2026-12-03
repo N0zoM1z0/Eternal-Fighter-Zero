@@ -656,6 +656,7 @@ address,origin,status,evidence
 0x007781DC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
 0x007781F0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
 0x007782A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
+0x0077834E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
 0x0077834F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
 0x00778387,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage
 0x00778397,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
@@ -757,6 +758,9 @@ address,origin,status,evidence
 0x0077AC3B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x0077AC6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x0077AC92,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
+0x0077ACC9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
+0x0077ACD2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
+0x0077ACDE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-output-argument-leaves-and-exception-marker
 0x0077ACE8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x0077B50C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077B55C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts

@@ -12124,6 +12124,24 @@ at public entry +329, and the real PE SafeSEH table names its handler. This
 unexecuted console link is not original locale behavior or product placement.
 Local comparison: `.analysis/crt-wrapper-link/locale-dispatch-origin.json`.
 
+### CRT output argument leaves and exception marker
+
+The three `output.obj` argument readers occupy the entire 31-byte interval
+between `_write_string` and `__output` (`0077ACC9..0077ACE8`). Their complete
+COFF auxiliary extents are 9, 12 and 10 bytes. Other output-object variants
+share individual bodies; the same verified neighboring functions and actual
+pinned link map establish `output.obj` ownership. The register-based argument
+cursor conventions are preserved; no cdecl replacement is inferred. The
+separate one-byte `__fpclear` before `__cfltcvt_init` is likewise bound by
+actual source and linked adjacency, not by an isolated RET match.
+
+The eight ASCII bytes at `00779530` are the original `VC20XC00` marker,
+not another instruction body. They and both following exception functions
+compare as the entire 265-byte `exsup3.obj` carrier with all six typed fields
+at both placements. This extends the earlier native carrier proof to the
+actual pinned file-I/O host. The host was not executed. Local comparison:
+`.analysis/crt-private-entries`.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in
