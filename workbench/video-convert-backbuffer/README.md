@@ -44,3 +44,10 @@ function-level ESI save. It does not reproduce the native loop-local saves.
 Both controls retain the actual helper field, COM slots and complete return
 ABI, but were reverted. The selected replay reproduced all 412 candidate
 bytes and 379 differences without changing the existing certificate.
+
+A distinct rolling-offset control replaces the two earlier row pointers with
+signed row offsets and uses one destination pointer per pixel. It avoids
+forming a pointer to the row before the surface on the last iteration and
+preserves the four store order. The full object grows to 479 bytes with 463
+union differences. It was reverted; the selected replay restores 412 bytes
+and 379 differences with the real MakeSurfaceRect field still bound.
