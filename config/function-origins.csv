@@ -808,7 +808,7 @@ address,origin,status,evidence
 0x0077D7DA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077D8B6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-readonly-literal-bindings
 0x0077D904,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
-0x0077D962,unknown,unreviewed,
+0x0077D93F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-category-dispatch
 0x0077D9FE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
 0x0077E162,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077E191,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection

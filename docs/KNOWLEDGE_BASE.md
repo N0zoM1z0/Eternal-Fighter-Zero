@@ -13924,6 +13924,28 @@ initialized cookie and its complete checker. The source spelling comes
 from the pinned parser member. Local proof: `.analysis/review_crt_stringtold.py`
 and `.analysis/crt-origin-review/small-entries/stringtold-origin.json`.
 
+### CRT complete locale category dispatch
+
+The provisional 156-byte entry `0077D962` starts 35 bytes into
+`__setlocale_get_all`; the omitted code includes the allocation and entry
+conditions. Its true complete extent is `0077D93F..0077D9FE`, immediately
+between the reviewed updater and locale expander. All 191 bytes and 21
+fields match. The complete three unlisted category parents also match:
+655-byte category setter, 473-byte locked interpreter and 346-byte public
+setter, including its complete EH scope. Unlisted controls do not add
+inventory or authored Exact credits.
+
+All six callbacks are bound through their actual source definitions and
+complete 12-byte records. The full 72-byte category carrier at `0078F678`
+matches all 17 fields, not just the locale-name pointers. The complete
+383-byte readonly CTYPE compatibility and first-character carrier includes
+both actual interior symbols, and separate constructor/interpreter contexts
+bind the real initialized `__lc_clike`. Lookup includes complete aligned
+separator and category literals; the full `memcmp` and four adjoining CTYPE
+accessors are independently compared. Local proof:
+`.analysis/review_crt_locale_category.py`, with results under
+`.analysis/crt-origin-review/locale-category/`.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

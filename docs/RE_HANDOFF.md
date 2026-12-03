@@ -228,9 +228,11 @@ The [small runtime entries](KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-
 close `_time`, scalar delete and the two-argument floating-error entry.
 The [security failure path](KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path)
 closes the pinned checker, both handlers and their actual callback state.
-The locale category dispatch and debug-banner cell remain open. The TH075
-CRT graphs are investigation maps, not EFZ proofs; the MT read layout does
-not establish an EFZ owner.
+The [locale category review](KNOWLEDGE_BASE.md#crt-complete-locale-category-dispatch)
+restores the omitted 35-byte listing prologue and closes the full category
+carrier and dispatch. The debug-banner cell and unreferenced 13-byte authored-
+range candidate remain open. The TH075 CRT graphs are investigation maps,
+not EFZ proofs; the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

@@ -808,7 +808,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077D7DA,220,0x0077D8B5,220,___lc_strtolc,false,0x0077D7DA:0x0077D8B5,reviewed
 0x0077D8B6,78,0x0077D903,78,___lc_lctostr,false,0x0077D8B6:0x0077D903,reviewed
 0x0077D904,59,0x0077D93E,59,___updatetlocinfo,false,0x0077D904:0x0077D93E,reviewed
-0x0077D962,156,0x0077D9FD,156,FUN_0077d962,false,0x0077D962:0x0077D9FD,unreviewed
+0x0077D93F,191,0x0077D9FD,191,__setlocale_get_all,false,0x0077D93F:0x0077D9FD,reviewed
 0x0077D9FE,348,0x0077DB59,348,__expandlocale,false,0x0077D9FE:0x0077DB59,reviewed
 0x0077E162,47,0x0077E190,47,_CPtoLCID,false,0x0077E162:0x0077E190,reviewed
 0x0077E191,41,0x0077E1B9,41,_setSBCS,false,0x0077E191:0x0077E1B9,reviewed
