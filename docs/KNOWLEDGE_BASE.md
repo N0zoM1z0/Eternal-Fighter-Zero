@@ -886,6 +886,9 @@ on success and returns the word. It does not validate actual transfer length;
 write uses its own local word copy/count and reports failure with the original
 message bindings. These original edge behaviors are retained. The unused initial
 remaining/transfer members are not invented constructor initializations.
+`src/WordFile.cpp` now owns the four original CP932/ASCII replay diagnostics.
+Their complete 115-byte readonly contribution matches at `007873B8`. All
+seven code bodies and thirteen fields compare after one selected compilation.
 
 The 919-byte renderer and most smaller bodies matched on their first complete
 build. ProbeCharacterData initially had fifteen stack differences; ordinary
