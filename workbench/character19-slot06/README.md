@@ -185,6 +185,14 @@ hypothesis before changing any caller declaration. The selected void contract
 and shared headers remain unchanged. Using the real prefix increment directly
 as the timer-test value also retains the complete 40-byte frontier.
 
+Calling the same two landing methods through `(*this)` or a zero-offset
+Secondary pointer/reference preserves the complete ordinary payload and all
+actual field destinations. Constant member-function-pointer calls are not
+equivalent codegen: the ResetFrame form adds 30 bytes; the ResetPose form
+adds 28 bytes and one relocation. None is selected. These controls do not
+establish the original operand assignments; do not infer its incoming cursor
+solely from the matching emitted landing prefix.
+
 ## Actual Standard compiler control
 
 The actual Standard 13.10.3077 compiler recovered from original 2003 Standard
