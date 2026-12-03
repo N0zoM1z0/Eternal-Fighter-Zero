@@ -3847,6 +3847,10 @@ wave-directory WAV paths and loads sounds. The shared LoadResources source and
 its two relocation symbol names were corrected while retaining both original
 call destinations and all 1,286 compared bytes. The call order remains image,
 animation data, then sound. Names remain reconstruction identifiers.
+`src/SecondaryResources.cpp` now defines all ten palette path components.
+The full 69-byte readonly carrier at `00787B14` and all 49 fields in the
+complete LoadResources body match. The ordinary and fallback BMP suffixes
+have equal text but distinct native operands; exchanging them fails.
 
 LoadImages allocates surfaceCount+1 pointers and reads the complete resource-name
 .dat file without adding open/read checks. The first byte selects the palette

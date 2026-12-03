@@ -2,11 +2,17 @@
 #include "Engine.h"
 #include <cstring>
 #include <cstdlib>
-extern const char secondaryDatAltSeparator[], secondaryDatAltExtension[];
-extern const char secondaryDatFallbackSeparator[], secondaryDatFallbackExtension[];
-extern const char secondaryDatSeparator[], secondaryDatExtension[];
-extern const char secondaryBmpAltSeparator[], secondaryBmpAltExtension[];
-extern const char secondaryBmpFallbackSeparator[], secondaryBmpSeparator[];
+// Alternative palettes and their fallbacks keep distinct path components.
+extern const char secondaryDatAltSeparator[] = "\\";
+extern const char secondaryDatAltExtension[] = ".pal";
+extern const char secondaryDatFallbackSeparator[] = "\\";
+extern const char secondaryDatFallbackExtension[] = ".dat";
+extern const char secondaryDatSeparator[] = "\\";
+extern const char secondaryDatExtension[] = ".dat";
+extern const char secondaryBmpAltSeparator[] = "\\";
+extern const char secondaryBmpAltExtension[] = ".pal";
+extern const char secondaryBmpFallbackSeparator[] = "\\000.bmp";
+extern const char secondaryBmpSeparator[] = "\\000.bmp";
 
 void Secondary::LoadResources()
 {
