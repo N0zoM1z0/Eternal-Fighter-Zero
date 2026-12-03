@@ -313,3 +313,22 @@ returning the old state retains its real word read and spill and moves the recei
 home from EBP-54 to EBP-58. Neither can be trimmed into a reconstruction.
 The ordinary source, shared declarations, profile and acceptance ledgers
 remain unchanged; these controls do not reveal the original allocator input.
+
+## Object lifetime and timing-predicate controls
+
+All controls use the complete owner and remain unselected. The EffectSpawn
+view retains its asserted 0x48-byte extent; shared headers are unchanged.
+
+| Control | Complete result |
+| --- | --- |
+| Explicit empty EffectSpawn destructor with /Ob1 | 59,853 bytes, 1,285 fields; 80 actual destructor calls |
+| The destructor marked __forceinline with /Ob1 | Ordinary complete payload and destinations; same 40 native differences |
+| `frameDuration <= ++field000c` | 59,145 bytes, 41 differences; first receiver unchanged |
+| `++field000c - frameDuration >= 0` | 59,145 bytes, 42 differences; SUB/JS replaces CMP/JL |
+| `std::greater_equal<unsigned short>` with /Ob1 | 59,162 bytes, 1,206 fields; comparator not inlined |
+| Equivalent forced-inline predicate with const-reference arguments | 59,155 bytes, 1,205 fields; comparator inlined, Boolean result materialized |
+
+The inlined predicate emits XOR/SETGE/MOVZX/TEST before its conditional jump;
+the native timing predicate has no such result materialization. Actual empty
+destructor inlining is byte-neutral and does not establish the original
+destructor declaration. These forms do not explain the first-gap allocation.

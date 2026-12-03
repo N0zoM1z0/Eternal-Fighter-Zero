@@ -11866,6 +11866,12 @@ a setter returning the old state retains its load/spill and grows the owner.
 Member-function-pointer calls retain a two-slot representation and indirect
 call even with a matching base receiver type. No source or profile is selected.
 
+[Object-lifetime/timing controls](../workbench/character19-slot06/README.md#object-lifetime-and-timing-predicate-controls)
+also retain the frontier. An actual forced-inline empty EffectSpawn destructor
+preserves the whole ordinary payload; the unforced form emits 80 calls.
+Commuted/difference timing expressions change comparison bytes, and an inlined
+reference predicate retains explicit Boolean materialization. None is selected.
+
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending
