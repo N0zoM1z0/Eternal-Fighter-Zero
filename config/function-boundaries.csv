@@ -833,3 +833,14 @@ address,end,size,status,evidence
 0x00780298,0x007802CB,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0078035F,0x00780370,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x007854B1,0x00785532,129,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
+0x00778C1F,0x00778C9A,123,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C2CB,0x0077C2E5,26,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C2E5,0x0077C336,81,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C5AE,0x0077C5F6,72,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C5F6,0x0077C621,43,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C621,0x0077C939,792,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C939,0x0077C9F0,183,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077D21A,0x0077D516,764,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C336,0x0077C3B5,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077C3B5,0x0077C3BB,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x0077CDD5,0x0077CEA6,209,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners

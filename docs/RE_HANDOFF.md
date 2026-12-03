@@ -171,9 +171,15 @@ parser, multibyte startup/read helpers, and exception filter. The wincmdln
 context still needs the independent one-byte empty literal placement; the
 complete setmbcp scope and nine-byte finally body are now accounted for.
 
+The [heap startup and small-block graph](KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners)
+now binds __heap_init and its whole selector and arena initializer, plus
+termination and complete allocation/free/compaction paths. The general
+heap_alloc boundary now includes both the EH head and shared cleanup tail.
+Its SEH/lock dependencies and the outer public allocator still remain open.
+
 Next for exit core: recover actual pre-terminator/terminator ranges and onexit
 slots, and complete lock/unlock and SEH contracts. For startup: independently
-bind the remaining runtime/I/O/heap calls and entry SEH helper. The game
+bind the remaining thread/RTC/I/O/cinit calls and entry SEH helper. The game
 startup object was compared without rebuilding.
 
 For flsbuf, the whole badioinfo definition is now bound; recover the whole

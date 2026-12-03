@@ -13279,3 +13279,50 @@ Private bounded reproducer `.analysis/review_crt_environment_chain.py`
 records all typed fields, context and storage evidence in
 `.analysis/crt-origin-review/environment/environment-chain-origin.json`.
 No game source, unit recipe, or historical certificate changed.
+
+### CRT complete heap startup and small-block owners
+
+Ten complete pinned heapinit/sbheap functions compare 2,303 bytes and 97
+original fields. EFZ's independently identified PE entry calls __heap_init.
+Its own complete code and data bindings now participate in that graph.
+This is library origin only, not authored Exact credit or a runtime result.
+
+| Actual symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| ___heap_select | 0077C2CB | 0077C2E5 | 26 | 2 |
+| __heap_init | 0077C2E5 | 0077C336 | 81 | 7 |
+| __heap_term | 0077C336 | 0077C3B5 | 127 | 11 |
+| __get_heap_handle | 0077C3B5 | 0077C3BB | 6 | 1 |
+| ___sbh_heap_init | 0077C5AE | 0077C5F6 | 72 | 8 |
+| ___sbh_find_block | 0077C5F6 | 0077C621 | 43 | 2 |
+| ___sbh_free_block | 0077C621 | 0077C939 | 792 | 23 |
+| ___sbh_alloc_new_region | 0077C939 | 0077C9F0 | 183 | 15 |
+| ___sbh_heapmin | 0077CDD5 | 0077CEA6 | 209 | 19 |
+| ___sbh_alloc_block | 0077D21A | 0077D516 | 764 | 9 |
+
+Nine real four-byte COMMON definitions are verified in canonical writable
+loader zero-fill. Existing PE-entry version/platform writes independently
+anchor the selector. Named HeapCreate/Destroy/Free/Alloc, HeapReAlloc,
+VirtualAlloc and VirtualFree imports, the complete already bound group
+allocator and memmove independently anchor multiple full operation
+contexts. Those agree on the defining process heap, mode, header list,
+scan, defer, size/count and deferred-group storage, rather than treating
+arbitrary equal zero words as definitions. The full allocator context with
+the prior game-backed nh_malloc call and named HeapAlloc anchors the
+threshold independently of the small-block initializer. Complete native
+control flows preserve the API calls, region/tail advancement and cleanup.
+The 127-, 6- and 209-byte source definitions fill actual inventory gaps.
+
+The complete 123-byte __heap_alloc extent at 00778C1F includes the owned
+12-byte scope, EH head 00778C8E and the actual `$L19916` local label at
+00778C91 (+114). Its old nine-byte separate candidate is part of the
+parent, not an additional owner. This context still does not close SEH
+prolog or lock/unlock and does not give heap_alloc or the public malloc
+implementation origin credit. No allocation behavior was observed at runtime.
+
+TH075's heap origin review gives independently useful source topology and
+COMMON evidence; its linked addresses are not used. Private reproducer
+`.analysis/review_crt_heap_chain.py` records complete comparisons, actual
+defining storage and pending scope/call fields in
+`.analysis/crt-origin-review/heap/heap-chain-origin.json`. No source or
+profile changed and no compiler ran for this library review.
