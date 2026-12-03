@@ -690,7 +690,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x007792BF,9,0x007792C7,9,__unlockexit,false,0x007792BF:0x007792C7,reviewed
 0x007792C8,24,0x007792DF,24,__initterm,false,0x007792C8:0x007792DF,reviewed
 0x007792E0,30,0x007792FD,30,__initterm_e,false,0x007792E0:0x007792FD,reviewed
-0x007792FE,106,0x00779367,106,__cinit,false,0x007792FE:0x00779367,unreviewed
+0x007792FE,106,0x00779367,106,__cinit,false,0x007792FE:0x00779367,reviewed
 0x00779368,195,0x0077942A,195,_doexit,false,0x00779368:0x0077942A,reviewed
 0x0077942B,17,0x0077943B,17,_exit,false,0x0077942B:0x0077943B,reviewed
 0x0077943C,17,0x0077944C,17,__exit,false,0x0077943C:0x0077944C,reviewed
@@ -774,7 +774,8 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077BED7,290,0x0077BFF8,290,___crtGetEnvironmentStringsA,false,0x0077BED7:0x0077BFF8,reviewed
 0x0077BFF9,510,0x0077C1F6,510,__ioinit,false,0x0077BFF9:0x0077C1F6,reviewed
 0x0077C1F7,76,0x0077C242,76,__ioterm,false,0x0077C1F7:0x0077C242,reviewed
-0x0077C243,68,0x0077C286,61,__RTC_Initialize,false,0x0077C243:0x0077C26F|0x0077C277:0x0077C286,unreviewed
+0x0077C243,68,0x0077C286,68,__RTC_Initialize,false,0x0077C243:0x0077C286,reviewed
+0x0077C287,68,0x0077C2CA,68,__RTC_Terminate,false,0x0077C287:0x0077C2CA,reviewed
 0x0077C2CB,26,0x0077C2E4,26,___heap_select,false,0x0077C2CB:0x0077C2E4,reviewed
 0x0077C2E5,81,0x0077C335,81,__heap_init,false,0x0077C2E5:0x0077C335,reviewed
 0x0077C336,127,0x0077C3B4,127,__heap_term,false,0x0077C336:0x0077C3B4,reviewed

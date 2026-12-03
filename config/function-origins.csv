@@ -690,7 +690,7 @@ address,origin,status,evidence
 0x007792BF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
 0x007792C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007792E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
-0x007792FE,unknown,unreviewed,
+0x007792FE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
 0x00779368,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x0077942B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x0077943C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
@@ -774,7 +774,8 @@ address,origin,status,evidence
 0x0077BED7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BFF9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x0077C1F7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
-0x0077C243,unknown,unreviewed,
+0x0077C243,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
+0x0077C287,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
 0x0077C2CB,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C2E5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C336,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners

@@ -193,9 +193,8 @@ labels are absorbed into their complete parents.
 
 The [onexit graph](KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations)
 now closes the four table operations and wrappers, both defining COMMONs and
-the complete .CRT$XIC registration at 0078F01C. Startup still needs the
-thread/RTC/cinit calls and its complete XI/XC initializer ranges. The game
-startup object was compared without rebuilding.
+the complete .CRT$XIC registration at 0078F01C. The game startup object
+was compared without rebuilding.
 
 The [stdio initialization](KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization)
 review closes the whole initial FILE carrier, handle array/count, six
@@ -204,10 +203,12 @@ The [lowio follow-up](KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and
 closes flsbuf and the full EFZ write, seek, handle-lock/allocation and close
 paths. The [complete stdio shutdown graph](KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit)
 then closes the flush/close wrappers, real stdio pre-terminator and whole
-doexit implementation, including both XP/XT ranges. Next tackle RTC and
-the full source initializer ranges for cinit. TH075 R120/R125/R132–R134 are
-investigation maps, not EFZ proofs; the MT read layout does not establish an
-EFZ owner.
+doexit implementation, including both XP/XT ranges. The
+[cinit/RTC check](KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations)
+closes the two RTC walkers, full XI/XC ranges and cinit. The remaining PE
+entry dependencies are the MT thread initializer and wincmdln's empty
+literal field. TH075 R120/R125/R132–R134 are investigation maps, not EFZ
+proofs; the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

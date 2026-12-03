@@ -911,3 +911,6 @@ address,end,size,status,evidence
 0x00785358,0x007853A4,76,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x007853A4,0x007853F5,81,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
 0x007859AF,0x007859DA,43,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
+0x007792FE,0x00779368,106,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
+0x0077C243,0x0077C287,68,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
+0x0077C287,0x0077C2CB,68,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations

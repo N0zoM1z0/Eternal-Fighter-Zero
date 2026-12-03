@@ -13652,3 +13652,41 @@ Reference topology: TH075 stream finalization and R120/R121. Private
 `.analysis/review_crt_stdio_exit.py` retains complete code, scopes, typed
 tail and ranges in `.analysis/crt-origin-review/stdio-exit/stdio-exit-origin.json`.
 No compiler replay or historical certificate refresh was needed.
+
+### CRT complete cinit and RTC registrations
+
+Three whole pinned CRT bodies match 242 code bytes and 17 fields:
+`__cinit` / 106 bytes at 007792FE, `__RTC_Initialize` / 68 at
+0077C243, and `__RTC_Terminate` / 68 at 0077C287. Both 12-byte scopes and
+all four RTC EH roots are preserved, including the seven bytes missing from
+the former Initialize body ranges. The main PE entry remains open.
+
+The original 24-byte XC range at 0078F000 uses its genuine four-byte marker
+objects, the complete security-cookie callback registration from secchk
+and the actual three distinct .CRT$XCU source records. Only these three
+previously exact auxiliary units were cold replayed: video-static-initialize,
+input-global-initialize and audio-global-initialize (28 bytes each, zero
+differences). Each local _$E1 is scoped to its own object; the three
+matching COFF spellings are not an alias. The complete 20-byte XI range
+at 0078F018 binds onexit, multibyte table and stdio via their three actual
+.CRT$XIC contributions. Both full ranges compare, including all four
+markers and seven typed callback slots.
+
+The RTC start operands include a real +4 COFF addend. Original I-AA/I-ZZ
+are distinct at 0078DF08/0078DF0C, and T-AA/T-ZZ at 0078DF10/0078DF14.
+Both walks are initially empty, because their first *computed* address
+equals the end marker. A raw-operand-as-definition alias fails the strict
+comparison. All four true readonly source marker cells (two complete
+eight-byte pairs) and both complete callback walkers are checked.
+
+Cinit keeps its real optional FP callback, complete XI error path, original
+RTC termination atexit call, and complete XC walk. Its FPinit field points
+to the actual +8 slot of the previously bound 20-byte data carrier. The
+registrations do not imply a runnable product or runtime execution.
+TH075 R125 supplies the comparable source subsection topology, not EFZ
+addresses or its different set of startup callbacks.
+
+Private `.analysis/review_crt_initializers.py` retains the comparisons,
+all actual source records and negative controls in
+`.analysis/crt-origin-review/initializers/initializer-origin.json`.
+No source, recipe, public certificate or authored Exact ledger changed.
