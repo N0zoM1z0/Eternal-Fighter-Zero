@@ -469,7 +469,6 @@ int Video::DrawCharacterSpecial(SurfaceRect destination, IUnknown *surface,
     DDSURFACEDESC sourceLock;
     DDSURFACEDESC destinationLock;
     struct SpecialRows {
-        unsigned char mask;
         unsigned char key;
         const unsigned char *sourcePixels;
         int originalSourceRight;
@@ -540,8 +539,7 @@ int Video::DrawCharacterSpecial(SurfaceRect destination, IUnknown *surface,
             for (;;) {
                 work.column = work.width - 1;
                 do {
-                    work.mask = work.sourcePixels[work.width - 1 - work.column];
-                    if (work.mask != work.key)
+                    if (work.sourcePixels[work.width - 1 - work.column] != work.key)
                         work.destinationPixels[work.column] = work.destinationPixels[work.column - 3];
                 } while (--work.column >= 0);
                 if (--work.rows == 0) break;
@@ -552,8 +550,7 @@ int Video::DrawCharacterSpecial(SurfaceRect destination, IUnknown *surface,
             for (;;) {
                 work.column = work.width - 1;
                 do {
-                    work.mask = work.sourcePixels[work.column];
-                    if (work.mask != work.key)
+                    if (work.sourcePixels[work.column] != work.key)
                         work.destinationPixels[work.column] = work.destinationPixels[work.column - 3];
                 } while (--work.column >= 0);
                 if (--work.rows == 0) break;

@@ -712,8 +712,14 @@ and 974 raw union differences to 895 bytes and 837 differences. The
 three-pixel look-behind, keyed mask order, lock errors and destination unlock
 before source unlock are preserved. The unkeyed path need not update its
 unused source pointer. The complete disassembly and four other emitted
-bodies were checked; those bodies are unchanged. The destination lock home
-and branch-local register loops remain different.
+bodies were checked; those bodies are unchanged.
+
+Testing the source mask byte directly eliminates the extra spill in both
+keyed loops, reducing the full candidate from 895/837 to 871 bytes and 802
+raw differences. The 0x104 frame, leftward three-byte tap, four COM slots,
+internal branch bounds and RET 0x2C were rechecked; all four sibling bodies
+are byte-identical. The destination lock home and branch-local register loops
+remain different. Local comparison: `.analysis/special-key-direct`.
 
 The ordinary, blended, tint, shadow and special rendering kernels now all have
 natural C++ semantic owners in `src/VideoCharacterDraw.cpp` and focused build

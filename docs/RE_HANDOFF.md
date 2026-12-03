@@ -79,8 +79,8 @@ candidate also restores the native frame with shared row work (799 / 906
 bytes, not Exact). The same TU's `video-draw-blended-surface` (897 / 1,101)
 and `video-draw-shadow-surface` (806 / 798) also use shared row state.
 Shadow binds the constant color column once and tests the source byte directly.
-`video-draw-character-special` restores its frame and source descriptor home
-(808 / 895). `video-draw-character-tint` uses shared state and an unsigned
+`video-draw-character-special` restores its frame and source descriptor home,
+and tests the mask byte directly (808 / 871). `video-draw-character-tint` uses shared state and an unsigned
 fixed-column lookup (865 / 1,020). Unaffected emitted bodies were compared after each
 change; none of these renderers is Exact.
 [FillRectangle's natural candidate](../workbench/video-fill/README.md) has a
