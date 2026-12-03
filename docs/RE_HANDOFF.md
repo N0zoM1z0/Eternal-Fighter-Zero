@@ -306,6 +306,9 @@ unproven; the probe is not executed. The [linked Load Configuration and
 SafeSEH table](KNOWLEDGE_BASE.md#pe-load-configuration-and-linked-safeseh)
 also match from pinned CRT inputs. The two handler records are distinct from
 the earlier object-directive proofs; exception runtime behavior is untested.
+[CodeView](KNOWLEDGE_BASE.md#pe-codeview-placement-and-pdb-identity) now has
+independent linker layout controls; the original GUID and timestamp have not
+been regenerated and no original PDB was located.
 The [application startup boundary](KNOWLEDGE_BASE.md#startup-and-window-ownership)
 now defines the actual CRT `WinMain` symbol and the sixteen shared startup
 objects consumed by WinMain, WindowProcedure and FrameThread. The window

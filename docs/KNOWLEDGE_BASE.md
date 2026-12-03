@@ -14692,6 +14692,34 @@ private reproduction and full field report: `.analysis/pe-load-config`.
 This verifies these linked records, not runtime exception behavior or the
 full image link. The intervening CodeView record is separate.
 
+### PE CodeView placement and PDB identity
+
+The original debug directory at `007871F0` has one complete 28-byte entry;
+its RVA and file pointer both locate the 54-byte RSDS payload at `0078DEC0`
+(file offset `38DEC0`). Its timestamp equals the COFF header timestamp. The
+payload includes the original path and NUL, GUID and age 1. The PE inspector
+now validates both location fields and the terminated path, rather than
+trusting only the file pointer.
+
+Pinned LINK `/DEBUG /INCREMENTAL:NO` with `/PDBALTPATH` emits the same
+path, record sizes, 16-byte directory alignment after the IAT and ten zero
+bytes before SafeSEH. The extra User32 import changes the IAT padding from
+zero to eight, testing the alignment rule rather than copying a fixed gap.
+The RSDS start is 88 bytes before the independently verified import
+boundary and 64 bytes before SafeSEH in the original and both debug layouts.
+Unlike the original, the probes do not put Load Configuration immediately
+before RSDS. No `/DEBUG` removes the record; `/RELEASE` sets a nonzero PE
+checksum, unlike the original. Shifted RVA and file-pointer controls fail.
+The generated PDBs attest their own GUID/age, not the original GUID or
+build timestamp. This is layout and option evidence, not full reproduction
+of either original record.
+
+A bounded workspace scan following the TH075 identity method parsed 3,176
+unique PDBs without a GUID/age match; three older non-MSF7 VC4 files were
+not interpreted. TH105's distinct PDB identity is likewise not evidence
+of EFZ private symbols. The scan does not rule out an external original.
+Local probes and complete report: `.analysis/pe-codeview/`. No probe was run.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI
