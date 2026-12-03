@@ -222,9 +222,11 @@ and the actual caches. [Locale construction and thread update](KNOWLEDGE_BASE.md
 then binds the international descriptors and closes release and both
 locale updaters. [Mutable environment and MBCS search](KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search)
 closes the full narrow getenv/setenv cycle and reconciles the incorrectly
-merged MBCS/narrow search extent. The complete category dispatch and time
-formatting/timezone are still open. The TH075 CRT graphs are investigation
-maps, not EFZ proofs; the MT read layout does not establish an EFZ owner.
+merged MBCS/narrow search extent. [Timezone and time formatting](KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting)
+then closes the full TZ and strftime graphs with three complete EH scopes.
+The remaining CRT review includes category dispatch, startup wrappers and
+security-handler state. The TH075 CRT graphs are investigation maps, not
+EFZ proofs; the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

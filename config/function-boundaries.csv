@@ -962,3 +962,10 @@ address,end,size,status,evidence
 0x00785F06,0x007860DB,469,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
 0x007860DB,0x00786106,43,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
 0x00786106,0x00786181,123,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
+0x00780859,0x00780ABF,614,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x00780ABF,0x00780F49,1162,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x00780F49,0x0078100E,197,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x0078100E,0x00781040,50,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x0078436B,0x00784613,680,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x00784613,0x007847CB,440,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting
+0x00784952,0x0078499E,76,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-timezone-and-time-formatting

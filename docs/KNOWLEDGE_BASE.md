@@ -13852,6 +13852,31 @@ not extra source or Exact credit.
 Use `.analysis/review_crt_mutable_environment.py`; full results are under
 `.analysis/crt-origin-review/mutable-environment/`.
 
+### CRT complete timezone and time formatting
+
+Seven inventory owners match all 3,219 code bytes and 111 typed fields:
+locked time-zone initialization, transition-date conversion, the one-time
+time-zone wrapper and the four time-formatting owners. Three complete EH
+scopes match as well. The locked initializer's exceptional entry is
+`00784581`; its normal path shares the cleanup at `00784586`. The full
+`___tzset` at `00784952` owns all 76 bytes through its finally tail, so
+`00784995` is also removed as a separate row. The 391-byte `__isindst_lk`
+worker is an independently compared auxiliary, not a new inventory row.
+
+The whole initialized timezone carrier includes both self-relative name
+pointers, and the full transition and calendar tables match. The actual
+184-byte loader-zero group keeps the Windows time-zone record plus the
+API-used flag, last-TZ pointer and one-time flag at +172/+176/+180. Complete
+`__store_winword` covers the original GetDateFormatA/GetTimeFormatA paths,
+its post-return EH island, localized fallback and actual recursive call to
+`__expandtime`. No specific timezone, locale or Windows API result is
+assumed. TH075 R131/R137 supply topology, not addresses; TH105's VC8
+`isindst_nolock` is a distinct body.
+
+Local reproducer `.analysis/review_crt_timezone_and_format.py`, full
+comparisons under `.analysis/crt-origin-review/timezone-format/`. No
+linked runtime or authored Exact claim follows.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI
