@@ -134,8 +134,16 @@ launcher, which now enforces one CPU, nice 10 and a 120-second bound.
 
 ## First-gap register availability
 
-A further read-only hardware trace observes the actual scratch-search step at
-10775B58. At request 6096 / owner offset C53B, all three integer candidates
+A corrected read-only trace observes the actual scratch-search step at
+10775B58, with an independent Standard trace at 10731A9B. The old collector
+omitted the container-to-head dereference, so its interval-mask evidence was
+invalid. A nonempty-list regression rejects that old walk (exit 10); both
+corrected observers pass nonempty hits, misses and empty-head checks.
+The walk now follows register slot -> container -> head -> next, matching
+the actual backend instructions.
+
+The new complete traces confirm that at request 6096 / owner offset C53B,
+all three integer candidates
 (EAX, ECX, EDX) have zero occupancy and no live-interval conflict. The operand
 has no preassigned register; type 1004 uses the ordinary integer search list.
 The cursor starts at 108A973C and accepts ECX immediately. This rules out
@@ -148,6 +156,12 @@ equal the canonical ordinary object. Private observer, bounded launcher and
 checked result: `.analysis/kanna-join/c2_lifetimes.cpp`, `trace-lifetimes.py`
 and `lifetimes-analysis.json`. The matched trace object is
 `build/character19-slot06/probes/c2-local-kanna-lifetimes.obj`.
+The Standard counterparts are `c2_standard_lifetimes.cpp`,
+`trace-standard-lifetimes.py`, `standard-lifetimes-analysis.json` and
+`c2-local-kanna-standard-lifetimes.obj` under the same analysis/build
+directories. `analyze-lifetimes.py standard` checks that trace. Both backends
+report occupancy/mask/conflict zero for EAX, ECX and EDX at point 0x3E58; their
+complete code and all fields remain ordinary, still with 40 native differences.
 
 Two complete source controls test the real counter's access/lifetime lowering:
 an explicit unsigned-short access at byte offset 0C, and an isolated view with

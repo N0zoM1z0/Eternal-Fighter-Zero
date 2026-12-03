@@ -11836,6 +11836,11 @@ Explicit byte-offset and volatile-counter source controls both reproduce
 the complete ordinary payload and actual destinations and remain unselected.
 See the [focused Kanna record](../workbench/character19-slot06/README.md#first-gap-register-availability)
 and `.analysis/kanna-join/lifetimes-analysis.json`. The owner is still not Exact.
+This interval evidence was re-established after correcting a missing
+container-to-head dereference in the old collector. A nonempty-list regression
+rejects the old walk; corrected fixed and actual Standard traces agree on
+zero occupancy/mask/conflict for all three candidates at point 0x3E58. Both
+complete objects and all 1,205 fields still equal the ordinary candidate.
 
 Further landing-result controls distinguish the desired register from a valid
 reconstruction: using state259's assignment value as a real guard selects EDX

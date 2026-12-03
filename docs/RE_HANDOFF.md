@@ -142,6 +142,11 @@ allocation starts/advances, emission offsets/opcodes and common entry-binding
 IDs agree with the fixed trace. Request 6096 still starts at ECX without an
 entry binding.
 Keep both observers: their metadata-pointer/node-operand offsets differ.
+The [availability collector](../workbench/character19-slot06/README.md#first-gap-register-availability)
+was also corrected to dereference the interval container's head. Its old
+mask evidence is superseded. Nonempty-list regression checks and fresh
+fixed/Standard full traces now verify all three candidates are free at the
+first gap; complete payloads/fields remain unchanged.
 The [spawn-layout `/GS` control](../workbench/character19-slot06/README.md#member-reference-and-compiler-input-controls)
 also retains the 40-byte gap: natural alignment preserves every used offset
 while removing the cookie triggered by explicit padding arrays. Absence of
