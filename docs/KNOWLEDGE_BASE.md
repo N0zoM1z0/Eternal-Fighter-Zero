@@ -13806,6 +13806,30 @@ complete pinned definitions and writes results under
 and thread-locale release are separate from qualification; no authored
 Exact credit changes.
 
+### CRT complete locale construction and thread update
+
+Ten inventory owners match all 3,696 code bytes and 232 typed fields:
+three time-name copiers, time/numeric/monetary/CTYPE construction and
+all three thread-locale release/update functions. The 59-byte outer
+updater at `0077D904` matches its entire original 12-byte EH scope as
+well. Its accepted implementation supersedes the previous call-contract
+only evidence. The separately compared 95-byte `__init_time` auxiliary
+has ten exact fields but does not add a function ledger row.
+
+The 36-byte `__lc_id` BSS group at `007B1644` is the whole source
+array; independent construction contexts agree after the real WORD
+addends are removed. Matching constructors and the release path bind
+the actual international descriptors and refcounts. The separate
+`__lc_time_curr` pointer at `0078FC08` has its complete relocated
+initializer; the duplicate value inside the default locale carrier
+is an existing inline field, not the exported pointer. Existing time,
+CTYPE, lconv and nlsdata defaults were retained whole.
+
+Local replay: `.analysis/review_crt_locale_construction.py`; results
+under `.analysis/crt-origin-review/locale-construction/`. This closes
+these vendor implementations, not the full category dispatch or linked
+CRT/runtime behavior. No authored Exact credit changes.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

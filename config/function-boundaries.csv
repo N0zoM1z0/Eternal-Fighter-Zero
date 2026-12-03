@@ -784,7 +784,7 @@ address,end,size,status,evidence
 0x0077897A,0x00778984,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x00780205,0x00780265,96,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion
 0x00782828,0x007829E2,442,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
-0x0077D904,0x0077D93F,59,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
+0x0077D904,0x0077D93F,59,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00782E48,0x00782EBF,119,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
 0x00780265,0x0078028C,39,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
 0x0077EDAF,0x0077EDE9,58,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
@@ -919,7 +919,7 @@ address,end,size,status,evidence
 0x00778D82,0x00778EC9,327,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x00778EC9,0x00778EF8,47,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x00778F04,0x00778FF3,239,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
-0x0077D622,0x0077D6F2,208,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x0077D622,0x0077D6F2,208,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x0077D9FE,0x0077DB5A,348,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
 0x00784A6E,0x00784B51,227,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784B51,0x00784C78,295,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
@@ -948,3 +948,11 @@ address,end,size,status,evidence
 0x007824DC,0x00782562,134,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
 0x00782562,0x007825B7,85,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
 0x007825B7,0x0078276C,437,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x0077D6F2,0x0077D7B3,193,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00780443,0x007804C2,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x007804C2,0x00780557,149,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00780557,0x0078078A,563,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00781061,0x007813C8,871,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00781649,0x00781816,461,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00781922,0x00781B61,575,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00781B61,0x00781D4B,490,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
