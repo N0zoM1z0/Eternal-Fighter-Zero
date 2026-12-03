@@ -853,3 +853,12 @@ address,end,size,status,evidence
 0x0077E76E,0x0077E791,35,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
 0x0077E79A,0x0077E7B2,24,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
 0x0077E7B2,0x0077E9DB,553,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x00777ECD,0x00777F05,56,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x007792B6,0x007792BF,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x007792BF,0x007792C8,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C3FD,0x0077C446,73,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C446,0x0077C49B,85,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C49B,0x0077C4B0,21,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C4C8,0x0077C568,160,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x007803B8,0x00780443,139,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C4B0,0x0077C4C8,24,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers

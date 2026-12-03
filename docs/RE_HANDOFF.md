@@ -131,7 +131,7 @@ The floating-point initializer now closes `__fptrap` / 9, `__cfltcvt_init` / 56,
 `__fpmath` / 30 and the complete 24-byte writable `__cfltcvt_tab`, all 22
 original fields exact. The game-anchored getter and named-IAT lock context
 independently name the complete 37-byte fatal handler, now also compared
-strictly below. The lock implementation remains open. [Floating dispatch proof](KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer).
+strictly below. The lock code also closes in the later lock review. [Floating dispatch proof](KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer).
 
 Checkpoint `cc7b5850` closes tolower_mt / 200 bytes, public tolower / 34 and
 forcdecpt / 60. LCMapStringA call identity uses the whole 956-byte context,
@@ -181,9 +181,15 @@ The [unwind and frame-registration graph](KNOWLEDGE_BASE.md#crt-complete-unwind-
 now closes the whole SEH prolog, handler, validator and unwind/longjmp/NLG
 paths against their actual pinned members, not global linked SafeSEH.
 
-Next for exit core: recover actual pre-terminator/terminator ranges and onexit
-slots and complete lock/unlock. Startup still needs the remaining thread/RTC/
-I/O/cinit calls. The game startup object was compared without rebuilding.
+The [lock graph](KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers)
+now closes the 36-record table, pool, lazy allocator, spin-count wrapper and
+all nine reviewed lock functions. The 56-byte onexit scope/caller context
+distinguishes the exit unlock wrapper from another identical short routine.
+
+Next for exit core: recover full pre-terminator/terminator ranges and onexit
+slots, then close the allocation wrappers and onexit implementation. Startup
+still needs the remaining thread/RTC/I/O/cinit calls. The game startup object
+was compared without rebuilding.
 
 For flsbuf, the whole badioinfo definition is now bound; recover the whole
 iob/stdio initial state and actual handle/stream dependency graph rather

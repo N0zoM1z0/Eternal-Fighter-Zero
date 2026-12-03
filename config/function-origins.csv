@@ -641,7 +641,6 @@ address,origin,status,evidence
 0x00777E25,unknown,unreviewed,
 0x00777EA5,unknown,unreviewed,
 0x00777ECD,unknown,unreviewed,
-0x00777EFF,unknown,unreviewed,
 0x00777F05,unknown,unreviewed,
 0x00777F17,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
 0x00777F55,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-static-integer-conversion-and-locale-array-review
@@ -689,8 +688,8 @@ address,origin,status,evidence
 0x007790D9,unknown,unreviewed,
 0x00779241,unknown,unreviewed,
 0x00779286,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
-0x007792B6,unknown,unreviewed,
-0x007792BF,unknown,unreviewed,
+0x007792B6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x007792BF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
 0x007792C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007792E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
 0x007792FE,unknown,unreviewed,
@@ -783,12 +782,12 @@ address,origin,status,evidence
 0x0077C336,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C3B5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C3C0,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077C3FD,unknown,unreviewed,
-0x0077C446,unknown,unreviewed,
-0x0077C49B,unknown,unreviewed,
-0x0077C4C8,unknown,unreviewed,
-0x0077C55F,unknown,unreviewed,
-0x0077C568,unknown,unreviewed,
+0x0077C3FD,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C446,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C49B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C4B0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C4C8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x0077C568,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
 0x0077C5AE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C5F6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C621,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
@@ -870,7 +869,7 @@ address,origin,status,evidence
 0x00780298,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0078035F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x007803A8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
-0x007803B8,unknown,unreviewed,
+0x007803B8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
 0x00780443,unknown,unreviewed,
 0x007804C2,unknown,unreviewed,
 0x00780557,unknown,unreviewed,

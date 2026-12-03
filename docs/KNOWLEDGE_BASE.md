@@ -13373,3 +13373,49 @@ bodies, and the real RET 4 cleanup is included where present.
 Private reproducer `.analysis/review_crt_unwind_chain.py` records the full
 comparisons in `.analysis/crt-origin-review/unwind/unwind-chain-origin.json`.
 No compiler, source/profile change, or certificate refresh was needed.
+
+### CRT complete lock definitions and exit wrappers
+
+Nine pinned MT functions compare all 569 code bytes and 47 original fields.
+The full runtime state definitions and EH scope tables are separate from
+the counted code. This is library origin only, not authored Exact, linked
+SafeSEH or lock behavior observed at runtime.
+
+| Actual symbol | Entry | Exclusive end | Bytes |
+| --- | --- | --- | ---: |
+| __lockexit | 007792B6 | 007792BF | 9 |
+| __unlockexit | 007792BF | 007792C8 | 9 |
+| __mtinitlocks | 0077C3FD | 0077C446 | 73 |
+| __mtdeletelocks | 0077C446 | 0077C49B | 85 |
+| __unlock | 0077C49B | 0077C4B0 | 21 |
+| __lockerr_exit | 0077C4B0 | 0077C4C8 | 24 |
+| __mtinitlocknum | 0077C4C8 | 0077C568 | 160 |
+| __lock | 0077C568 | 0077C599 | 49 |
+| ___crtInitCritSecAndSpinCount | 007803B8 | 00780443 | 139 |
+
+The unique complete writable 288-byte lock table at 0078F3C0 has 36
+pointer/flag records. All pointers are initially null and fourteen flags
+select the actual local 336-byte pool at 007B1420. Kernel32's independently
+named init/deletion/enter/leave interfaces place the full operation contexts
+and corroborate the 24-byte pool element stride. Whole comparisons retain the
+actual one-past-table addends, separate teardown passes and lazy creation
+with its real 12-byte scope and nine-byte finally entry. The lazy initializer
+absorbs that former interior inventory row; no child exact credit is added.
+
+The complete spin-count wrapper preserves both aligned module/export
+strings, native imports, the actual four-byte cached function pointer in
+loader zero-fill, and the full 12-byte scope. Thirty-six formerly omitted
+EH instruction bytes are included. Its function-static slot is not an IAT
+alias. The unwind/prolog prerequisites now compare independently.
+
+The entire 56-byte onexit context plus its 12-byte owned scope supplies
+distinct source calls to both exit lock wrappers. Shape-only selection
+of the short unlock wrapper has two matches and is explicitly rejected.
+The six-byte finally body at 00777EFF belongs to onexit, not a new function.
+The onexit implementation and its table growth still require complete
+data/allocator closure; the recorded scope is not a substitute.
+
+TH075 R120 is useful source topology; none of its linked VAs is reused.
+Private reproducer `.analysis/review_crt_lock_chain.py` retains byte and
+scope comparisons and the duplicate-wrapper control in
+`.analysis/crt-origin-review/locks/lock-chain-origin.json`. No compiler ran.
