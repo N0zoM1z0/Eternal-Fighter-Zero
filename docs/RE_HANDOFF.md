@@ -318,7 +318,9 @@ seventeen complete code contributions. A combined device/startup host checks
 all 45 contributions and the original BSS displacement chain through the
 enumeration receiver. The file/replay I/O host checks all 31 contributions,
 and Scene6/8/10 now have their real constructor paths and verified vtables.
-Full linking and runtime validation remain open.
+The [battle collision link](KNOWLEDGE_BASE.md#complete-dispatch-and-body-contact-test)
+checks the real dispatcher, all five hit/effect resolvers, and their exact
+support objects. Full linking and runtime validation remain open.
 
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical

@@ -5631,6 +5631,15 @@ imports, 454 readonly input bytes (including original diagnostics), and full
 or hit response dispatch, and is not a battle runtime test. Local comparison:
 `.analysis/battle-pushbox-link/contact-comparison.json`.
 
+A third host adds the actual collision dispatcher, all five hit/effect
+resolvers, facing and the Context effect-pool object. It links without stubs
+and compares 47 complete authored bodies (34,320 bytes and 358 fields) and
+558 readonly input bytes, including named imports, shared literals and the
+complete CRT conversion helper. Rebinding the clash call to the effect-pair
+resolver fails. This closes the real linked dispatch contribution, not the
+battle scene constructor, renderer, or collision behavior during execution.
+Local comparison: `.analysis/battle-pushbox-link/dispatch-comparison.json`.
+
 DispatchCollisions first tests both character directions with TestBodyInteraction
 and clears field144 for both. Its 64-slot local-effect rings retain their signed
 read/write indices, explicit wrap and active checks. Pass order is effect clash,
