@@ -254,15 +254,15 @@
       "symbol": "?ResetState@Context@@QAEXXZ",
       "target_address": "0x00406440",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "db86697f032d91a3a34bb97e5e10a0ade5e2e337fa3a2a5cc4a8b39641ef06a5",
-      "source_sha256": "b4f6f42d564d8d2e22d33f24019c57580ad5997e3d53433a68927b2973fdc7d8",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "a5efdd37145d1cbab4da76315ebb5b8f83938e89f263b88f75015cbfc39f9e9c",
+      "source_sha256": "151977b5ba5777cc8411bee054118702fe84d9537a47ee3a9a0b58d27145b421",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "abbd6904d7f1408198a79e0d7a0e4ce72c83676124f544ac3379d137e78fcd37",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -372,15 +372,15 @@
       "symbol": "?ProbeCharacterData@Context@@QAEXXZ",
       "target_address": "0x00408100",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "db86697f032d91a3a34bb97e5e10a0ade5e2e337fa3a2a5cc4a8b39641ef06a5",
-      "source_sha256": "b4f6f42d564d8d2e22d33f24019c57580ad5997e3d53433a68927b2973fdc7d8",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "1670afaddd0e6b588b460aaf6dca8557aef7108461186f28cae789e5575d4b9d",
+      "source_sha256": "151977b5ba5777cc8411bee054118702fe84d9537a47ee3a9a0b58d27145b421",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "01ec2b911a1d2f6b1d2bec368d53c28d8ffcefa1196bab6b5850d7d57e8dfda8",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -721,15 +721,15 @@
       "symbol": "?UpdateFrameControls@Context@@QAEXXZ",
       "target_address": "0x004079C0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "db86697f032d91a3a34bb97e5e10a0ade5e2e337fa3a2a5cc4a8b39641ef06a5",
-      "source_sha256": "b4f6f42d564d8d2e22d33f24019c57580ad5997e3d53433a68927b2973fdc7d8",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "9eaee8fb3254e908df171512fcf9a9c0410d5c7811253d9440b5ddf071e1206c",
+      "source_sha256": "151977b5ba5777cc8411bee054118702fe84d9537a47ee3a9a0b58d27145b421",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "e4ef779def25601b4095d4f951269b18e196774dfab4d036ef3c1922cde7d7a4",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -911,15 +911,15 @@
       "symbol": "?UpdateCameraShake@Context@@QAEXXZ",
       "target_address": "0x00407B40",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "db86697f032d91a3a34bb97e5e10a0ade5e2e337fa3a2a5cc4a8b39641ef06a5",
-      "source_sha256": "b4f6f42d564d8d2e22d33f24019c57580ad5997e3d53433a68927b2973fdc7d8",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "7ded05cc0f9aab3c1ea2f52e15a943a31fde15773eda857db8d03a8b530b2355",
+      "source_sha256": "151977b5ba5777cc8411bee054118702fe84d9537a47ee3a9a0b58d27145b421",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "1208f40a35f8d084f4f2b8b7fc1e082199b30c0923a0b37d9beff9633d9ad796",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -1251,5 +1251,5 @@
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "latest_selected_replay": "29 selected exact Video, Scene and Minagi owners after Scene6 preview resource layout, not full cold replay."
+  "latest_selected_replay": "Replayed the four ContextState.cpp contributions after defining the six character-data path arrays. Unrelated reports retain their previous replays."
 }

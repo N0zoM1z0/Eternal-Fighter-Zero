@@ -2,8 +2,12 @@
 #include "Engine.h"
 #include <cmath>
 
-extern const char characterPath0[], characterPath1[], characterPath2[];
-extern const char characterPath3[], characterPath4[], characterPath5[];
+extern const char characterPath0[] = "misuzu\\misuzu.dat";
+extern const char characterPath1[] = "minagi\\minagi.dat";
+extern const char characterPath2[] = "kano\\kano.dat";
+extern const char characterPath3[] = "exnanase\\exnanase.dat";
+extern const char characterPath4[] = "ikumi\\ikumi.dat";
+extern const char characterPath5[] = "kaori\\kaori.dat";
 
 void Context::ResetState()
 {

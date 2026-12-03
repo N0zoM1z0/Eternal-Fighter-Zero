@@ -845,6 +845,14 @@ The 811-byte fade owner, 415-byte shake owner and both palette helpers matched
 on their first complete builds. No padding, dummy locals or forced ABI wrappers
 were used.
 
+`src/ContextState.cpp` now defines all six character-availability paths.
+Their complete 112-byte readonly section matches `0078752C..0078759C` with
+original inter-string alignment. The same object reproduces its eight
+complete floating COMDATs at their named original destinations. All four
+emitted bodies still match (1,352 bytes, 34 fields); substituting the next
+character's path in the second availability group fails. This proves the
+paths and operands, not the contents or presence of external character data.
+
 ## Raw file reader and audio loading
 
 Reader and Audio integration is complete; accepted code lives in `src/`.
