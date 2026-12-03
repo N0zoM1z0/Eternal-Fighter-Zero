@@ -177,10 +177,13 @@ termination and complete allocation/free/compaction paths. The general
 heap_alloc boundary now includes both the EH head and shared cleanup tail.
 Its SEH/lock dependencies and the outer public allocator still remain open.
 
+The [unwind and frame-registration graph](KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners)
+now closes the whole SEH prolog, handler, validator and unwind/longjmp/NLG
+paths against their actual pinned members, not global linked SafeSEH.
+
 Next for exit core: recover actual pre-terminator/terminator ranges and onexit
-slots, and complete lock/unlock and SEH contracts. For startup: independently
-bind the remaining thread/RTC/I/O/cinit calls and entry SEH helper. The game
-startup object was compared without rebuilding.
+slots and complete lock/unlock. Startup still needs the remaining thread/RTC/
+I/O/cinit calls. The game startup object was compared without rebuilding.
 
 For flsbuf, the whole badioinfo definition is now bound; recover the whole
 iob/stdio initial state and actual handle/stream dependency graph rather

@@ -13326,3 +13326,50 @@ COMMON evidence; its linked addresses are not used. Private reproducer
 defining storage and pending scope/call fields in
 `.analysis/crt-origin-review/heap/heap-chain-origin.json`. No source or
 profile changed and no compiler ran for this library review.
+
+### CRT complete unwind and frame registration owners
+
+Nine whole pinned CRT/support bodies match 1,098 code bytes and all 31
+fields. TH075 R117 supplies the same-version dependency map. EFZ's actual
+named Kernel32 imports, defining data, source extents and native instruction
+starts establish the comparisons. This is vendor/compiler origin, not
+authored Exact, linked SafeSEH or runtime EH acceptance.
+
+| Actual symbol | Entry | Exclusive end | Bytes |
+| --- | --- | --- | ---: |
+| __SEH_prolog | 007794E4 | 0077951F | 59 |
+| __except_handler3 | 00779538 | 0077961E | 230 |
+| __seh_longjmp_unwind@4 | 0077961E | 00779639 | 27 |
+| __global_unwind2 | 0077E6C4 | 0077E6E4 | 32 |
+| __unwind_handler | 0077E6E4 | 0077E706 | 34 |
+| __local_unwind2 | 0077E706 | 0077E76E | 104 |
+| __abnormal_termination | 0077E76E | 0077E791 | 35 |
+| __NLG_Notify | 0077E79A | 0077E7B2 | 24 |
+| __ValidateEH3RN | 0077E7B2 | 0077E9DB | 553 |
+
+The validator's entire 76-byte BSS has count at +0, the page cache at +8
+and modification state at +72. Named VirtualQuery and InterlockedExchange
+and actual source offsets establish the complete block in writable loader
+zero-fill. The -4 cache addend remains distinct from the definition address.
+No raw PE bytes are invented for BSS.
+
+The 238-byte exsup code carrier verifies all six fields. Its AUX partition
+distinguishes real entries from overlapping zero-size assembler debug labels.
+The global unwind continuation is the actual local +24, and the call binds
+the complete linker thunk at 00786378, not the raw 00787098 IAT slot.
+The nine-byte Notify1 entry jumps into the next function at 0077E7A4;
+the whole 33-byte two-entry region is checked, with no separate credit
+for the shared-tail prefix. The two entries use the full unique 16-byte
+NLG destination at 0078F7B8, not a matching writable signature prefix.
+
+The adjacent 265-byte exsup3 carrier includes its complete eight-byte
+VC20XC00 tag as data and both complete function definitions. The recognized
+scope callbacks remain application code; comparing the stock handler
+does not identify any runtime callbacks. The independently bound handler
+now permits checking the whole prolog. The stricter ordinary CFG decoder
+still rejects FS access; it is enabled only for these reviewed vendor
+bodies, and the real RET 4 cleanup is included where present.
+
+Private reproducer `.analysis/review_crt_unwind_chain.py` records the full
+comparisons in `.analysis/crt-origin-review/unwind/unwind-chain-origin.json`.
+No compiler, source/profile change, or certificate refresh was needed.

@@ -844,3 +844,12 @@ address,end,size,status,evidence
 0x0077C336,0x0077C3B5,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C3B5,0x0077C3BB,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077CDD5,0x0077CEA6,209,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
+0x007794E4,0x0077951F,59,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x00779538,0x0077961E,230,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x0077961E,0x00779639,27,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x0077E6C4,0x0077E6E4,32,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x0077E6E4,0x0077E706,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x0077E706,0x0077E76E,104,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x0077E76E,0x0077E791,35,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x0077E79A,0x0077E7B2,24,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
+0x0077E7B2,0x0077E9DB,553,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
