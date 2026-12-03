@@ -924,6 +924,12 @@ address,origin,status,evidence
 0x0078309E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x007834D2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stringtold-conversion-entry
 0x0078351E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
+0x007837AC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x0078383B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x00783869,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x00783872,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x0078387B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x00783A1C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
 0x00783B95,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00783C11,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00783C90,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners

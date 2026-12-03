@@ -924,6 +924,12 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0078309E,1076,0x007834D1,1028,___strgtold12,false,0x0078309E:0x007834A1,reviewed
 0x007834D2,76,0x0078351D,76,___STRINGTOLD,false,0x007834D2:0x0078351D,reviewed
 0x0078351E,654,0x007837AB,654,$I10_OUTPUT,false,0x0078351E:0x007837AB,reviewed
+0x007837AC,143,0x0078383A,143,_ctrlevent_capture@4,false,0x007837AC:0x0078383A,reviewed
+0x0078383B,46,0x00783868,46,_siglookup,false,0x0078383B:0x00783868,reviewed
+0x00783869,9,0x00783871,9,___fpecode,false,0x00783869:0x00783871,reviewed
+0x00783872,9,0x0078387A,9,___pxcptinfoptrs,false,0x00783872:0x0078387A,reviewed
+0x0078387B,417,0x00783A1B,417,_signal,false,0x0078387B:0x00783A1B,reviewed
+0x00783A1C,377,0x00783B94,377,_raise,false,0x00783A1C:0x00783B94,reviewed
 0x00783B95,124,0x00783C10,124,__set_osfhnd,false,0x00783B95:0x00783C10,reviewed
 0x00783C11,127,0x00783C8F,127,__free_osfhnd,false,0x00783C11:0x00783C8F,reviewed
 0x00783C90,65,0x00783CD0,65,__get_osfhandle,false,0x00783C90:0x00783CD0,reviewed

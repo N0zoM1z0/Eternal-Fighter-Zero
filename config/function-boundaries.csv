@@ -890,6 +890,12 @@ address,end,size,status,evidence
 0x0077FD0C,0x0077FDB7,171,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x0077FDB7,0x0077FF85,462,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x0077FF85,0x00780030,171,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
+0x007837AC,0x0078383B,143,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x0078383B,0x00783869,46,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x00783869,0x00783872,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x00783872,0x0078387B,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x0078387B,0x00783A1C,417,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
+0x00783A1C,0x00783B95,377,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-winsig-contribution
 0x00783B95,0x00783C11,124,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00783C11,0x00783C90,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00783C90,0x00783CD1,65,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners

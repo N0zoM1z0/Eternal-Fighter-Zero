@@ -11953,6 +11953,29 @@ __errno at 0077FC10 calls the still-open __getptd at 00778D11; TLS/FLS globals
 and the exception-action table require their own ownership evidence. No new
 compiler cohort was needed for this pinned-library origin/boundary review.
 
+### CRT complete winsig contribution
+
+The 1,001-byte gap `007837AC..00783B95` is exactly the six complete
+`winsig.obj` code sections from pinned `libcmt.lib` (archive data offset
+1,518,352): `_ctrlevent_capture@4` (143), `_siglookup` (46), `___fpecode` (9),
+`___pxcptinfoptrs` (9), `_signal` (417), and `_raise` (377). TH075's same-toolchain
+`_raise` and `_siglookup` supply the dependency hypothesis; the complete EFZ
+comparison binds all 60 code fields independently. The native FP reset path at
+`0077FA24` calls `___pxcptinfoptrs`; the signal path registers the console callback
+through the named `SetConsoleCtrlHandler` import.
+
+All three 12-byte scope records at `0078DCC0`, `0078DCD0`, and `0078DCE0`
+bind the actual parent finally entries. Replacing the raise EH entry with
+its interior cleanup instruction fails. The complete 20-byte zero-fill section
+at `007B166C` ends at the independently verified timezone BSS and has the
+five actual signal-state definitions. The `.sxdata` index names the already
+verified `__except_handler3`, present in both actual PE SafeSEH tables.
+An unexecuted, stub-free CRT console probe also verifies the whole object
+at linked placement, including the three scopes, BSS and the full initialized
+exception table it consumes. Local evidence: `.analysis/crt-gap-7837ac`.
+These are vendor origin/boundary rows, not authored Exact credit or an
+exception-delivery runtime test.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in
