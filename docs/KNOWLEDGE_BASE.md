@@ -11799,6 +11799,12 @@ away from Exact; its README identifies the retained trace and next discriminator
 
 ### Kanna allocation context controls
 
+The [external Kanna reference review](../workbench/character19-slot06/README.md#external-kanna-reference)
+finds an explicit constant-false allocation pad at the same 00673AAB join in
+sakuya9t/efz. Its repair script derives the pad from register differences;
+it supplies no independent original-source evidence. Keep that reference's
+matching claim separate from this repository's natural-source Exact frontier.
+
 The [actual Standard request controls](../workbench/character19-slot06/README.md#actual-standard-compiler-control)
 now include `/O2` and `/Od /Zi`: both preserve the ordinary complete payload
 and raw relocation inventory, retaining 40 native differences. `/O2` reports

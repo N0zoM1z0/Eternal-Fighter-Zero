@@ -121,6 +121,9 @@ retain the separate metadata and codegen conclusions.
 The [Kanna control record](../workbench/character19-slot06/README.md#resolved-controls)
 parks completed source/profile experiments. A landing-result guard selects
 native EDX with extra instructions and is rejected; do not trim it into Exact.
+The [external Kanna reference](../workbench/character19-slot06/README.md#external-kanna-reference)
+uses a constant-false register pad at this same join; it does not resolve the
+natural-source gap. Do not import its padding-based acceptance claim.
 
 A working local C2 hardware-breakpoint tracer is retained. Complete traces
 reproduce ordinary candidate code/relocations; they do not reveal the original

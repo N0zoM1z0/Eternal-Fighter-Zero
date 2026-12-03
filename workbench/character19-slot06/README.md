@@ -101,6 +101,21 @@ Next: use a specific compiler value-lifetime or availability prediction near
 inspection; their abstract forms and semantic checks do not replace strict
 complete-function comparison.
 
+## External Kanna reference
+
+A separate EFZ reconstruction was inspected at sakuya9t/efz commit
+`2a57da753b86172ade07fda87fcfaba363f8fdfa`. Its
+[Kanna state source](https://github.com/sakuya9t/efz/blob/2a57da753b86172ade07fda87fcfaba363f8fdfa/src/kanna_states.cpp#L4301)
+contains `if (0) {}` between the state256 landing path and `timer++`.
+Its [register-pad map](https://github.com/sakuya9t/efz/blob/2a57da753b86172ade07fda87fcfaba363f8fdfa/tools/regpads.json)
+records exactly `0x667570 / 0x673aab: 1`. The
+[regfix tool](https://github.com/sakuya9t/efz/blob/2a57da753b86172ade07fda87fcfaba363f8fdfa/tools/regfix.py)
+computes the shift from a register-only mismatch and inserts constant-false
+conditions. That is an allocation repair, not independent evidence of the
+original source or a missing game condition. The project's matching claim
+does not close this owner's natural-source gap under this repository's rules.
+No pad, external source or external build machinery is adopted.
+
 ## Diagnostic inputs
 
 Case inspection and the aligned-byte diagnostic now use the object selected
