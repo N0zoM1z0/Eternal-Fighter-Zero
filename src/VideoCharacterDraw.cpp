@@ -7,7 +7,6 @@ int Video::DrawCharacterTint(SurfaceRect destination, IUnknown *surface,
 {
     DDSURFACEDESC sourceLock;
     DDSURFACEDESC destinationLock;
-    typedef unsigned char TintRow[256];
     struct TintRows {
         unsigned char pixel;
         unsigned char key;
@@ -18,7 +17,7 @@ int Video::DrawCharacterTint(SurfaceRect destination, IUnknown *surface,
         int width;
         int rows;
         unsigned char *destinationPixels;
-        const TintRow *table;
+        const unsigned char *table;
     } work;
     work.originalSourceRight = source.right;
     if (destination.top >= destination.bottom || destination.left >= destination.right)
@@ -70,7 +69,7 @@ int Video::DrawCharacterTint(SurfaceRect destination, IUnknown *surface,
 
     work.sourcePixels = static_cast<const unsigned char *>(sourceLock.lpSurface);
     work.destinationPixels = static_cast<unsigned char *>(destinationLock.lpSurface);
-    work.table = sumBlend;
+    work.table = reinterpret_cast<const unsigned char *>(&sumBlend) + static_cast<unsigned char>(tint);
     work.width = destination.right - destination.left;
     work.rows = destination.bottom - destination.top;
     // Advance the two row pointers only when there is another row to copy.
@@ -83,7 +82,7 @@ int Video::DrawCharacterTint(SurfaceRect destination, IUnknown *surface,
                 do {
                     work.pixel = work.sourcePixels[work.width - 1 - work.column];
                     if (work.pixel != work.key)
-                        work.destinationPixels[work.column] = work.table[work.pixel][static_cast<unsigned char>(tint)];
+                        work.destinationPixels[work.column] = work.table[work.pixel << 8];
                 } while (--work.column >= 0);
                 if (--work.rows == 0) break;
                 work.sourcePixels += sourceLock.lPitch;
@@ -95,7 +94,7 @@ int Video::DrawCharacterTint(SurfaceRect destination, IUnknown *surface,
                 do {
                     work.pixel = work.sourcePixels[work.column];
                     if (work.pixel != work.key)
-                        work.destinationPixels[work.column] = work.table[work.pixel][static_cast<unsigned char>(tint)];
+                        work.destinationPixels[work.column] = work.table[work.pixel << 8];
                 } while (--work.column >= 0);
                 if (--work.rows == 0) break;
                 work.sourcePixels += sourceLock.lPitch;
@@ -107,7 +106,7 @@ int Video::DrawCharacterTint(SurfaceRect destination, IUnknown *surface,
             work.column = work.width - 1;
             do {
                 work.destinationPixels[work.column] =
-                    work.table[work.sourcePixels[work.column]][static_cast<unsigned char>(tint)];
+                    work.table[work.sourcePixels[work.column] << 8];
             } while (--work.column >= 0);
             if (--work.rows == 0) break;
             work.sourcePixels += sourceLock.lPitch;
