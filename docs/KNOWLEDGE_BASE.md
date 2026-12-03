@@ -5621,6 +5621,16 @@ establish EFZ's signed overlap result or asymmetric response. Local evidence:
 
 ### Complete dispatch and body-contact test
 
+`src/SceneCollisionContact.cpp` now isolates `TestBodyInteraction` from effect
+and hit dispatch. Both owners remain Exact after selected replays. A second
+stub-free host links the contact classifier, pushboxes, geometry, Secondary
+frame/combat, surface and word-file objects. All 35 complete emitted bodies,
+13,152 code bytes and 179 fields compare at both placements. The actual named
+imports, 454 readonly input bytes (including original diagnostics), and full
+`__ftol2` also match. This unexecuted host does not include the effects
+or hit response dispatch, and is not a battle runtime test. Local comparison:
+`.analysis/battle-pushbox-link/contact-comparison.json`.
+
 DispatchCollisions first tests both character directions with TestBodyInteraction
 and clears field144 for both. Its 64-slot local-effect rings retain their signed
 read/write indices, explicit wrap and active checks. Pass order is effect clash,

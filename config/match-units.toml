@@ -22643,9 +22643,9 @@ evidence = "resources/EFZ.exe @ 0x00767582: fdiv QWORD PTR ds:0x787328; relocati
 [units.scene-battle-test-body-interaction]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/SceneCollision.cpp"
+source = "src/SceneCollisionContact.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h"]
-object = "build/match-units/scene-battle-test-body-interaction/SceneCollision.obj"
+object = "build/match-units/scene-battle-test-body-interaction/SceneCollisionContact.obj"
 symbol = "?TestBodyInteraction@Scene3@@QAEHPAVSecondary@@0PBUBattleCollisionSnapshot@@1@Z"
 target_address = 0x007679b0
 size = 1456

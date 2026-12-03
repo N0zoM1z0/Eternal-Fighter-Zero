@@ -391,17 +391,17 @@
       "target_address": "0x007679B0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
-      "object_sha256": "2abac1ed09e8e3dcbeabe9bec8aca22fdd79efe863f223cec1a3a0ade8d6fc0c",
-      "source_sha256": "fc2d7f0745e07ab8a55ba217bba9221ff20053e8a7f6f281704dc88409b9cae5",
+      "object_sha256": "83ef89b7b5c349e73c7a66609d677850f812886edfeaa5e31314468377ce8e0d",
+      "source_sha256": "8e3f23991a2ba293b1457fc419c7eae43391288e1bb83ab2bfb144bdc9502b6f",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "71df2446369aed01411af819ff49eee8a7e564ebb5feca9d9bcabf6af747da59",
+      "units_manifest_sha256": "d741027c2c2ed7933ad78747f9aba1037cf0c9660792ed8d83698b7306b0a980",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "fe4341043cbb8e78fe7aaeb1c6b1049bafea8f7411321ee6f35b40a2b7113cc0",
+      "unit_sha256": "33e1f99e5fe2e2ca88d1e9c2f663c021a50ad87ecb3c2fa885927a5403a55415",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -519,15 +519,15 @@
       "target_address": "0x00766480",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
-      "object_sha256": "2abac1ed09e8e3dcbeabe9bec8aca22fdd79efe863f223cec1a3a0ade8d6fc0c",
-      "source_sha256": "fc2d7f0745e07ab8a55ba217bba9221ff20053e8a7f6f281704dc88409b9cae5",
+      "object_sha256": "62cf4968b839240d2b6c9b2a093dddc0279f16a335ca0856d9f10499355deaeb",
+      "source_sha256": "277f385818c6a38588f678ebd94e1838bf0463d55d60b7c1925586d136586039",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "71df2446369aed01411af819ff49eee8a7e564ebb5feca9d9bcabf6af747da59",
+      "units_manifest_sha256": "d741027c2c2ed7933ad78747f9aba1037cf0c9660792ed8d83698b7306b0a980",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "77d202907f6db27047632916d3d89adb5ec7ec5c0f8ca2a1b6597e1c1eed5ae1",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -535,5 +535,5 @@
     }
   ],
   "method": "selected complete contribution comparison; 67 cold source/profile/dependency artifacts cover four new Mizuka state/support units and244 Engine.h-dependent existing units; unaffected reports retain earlier artifacts; standalone Input, reader and configuration sources unchanged",
-  "latest_selected_replay": "All five collision functions replayed after isolating the three geometry functions from the dispatch translation unit."
+  "latest_selected_replay": "Both affected functions replayed after separating body-contact classification from runtime effect dispatch; other comparisons are unchanged."
 }
