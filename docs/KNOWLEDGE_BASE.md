@@ -331,6 +331,13 @@ complete final zero-difference result is accepted.
 
 Public comparison: `docs/evidence/activation-exact.json`.
 
+A stub-free console link combines Activation, Surface, Palette and the real
+SurfaceMessages object with the pinned CRT. All ten complete code bodies
+match at their native and linked placements (4,483 bytes, 64 fields);
+the nine activation paths, four CP932 diagnostics, named Win32 imports and
+initial security-cookie value also match. The host in `.analysis/scene-results-link`
+was not executed and does not initialize DirectDraw or load actual assets.
+
 ## Surface transfer
 
 `src/Surface.cpp` recovers the complete 905-byte raw bitmap loader at
