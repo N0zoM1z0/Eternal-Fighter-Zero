@@ -123,6 +123,10 @@ A working local C2 hardware-breakpoint tracer is retained. Complete traces
 reproduce ordinary candidate code/relocations; they do not reveal the original
 compiler input. Pointer reuse as BB table data does not prove MOV emission.
 The state READMEs describe the first divergent request and resolved controls.
+Kanna now also has a [complete cursor-write trace](../workbench/character19-slot06/README.md#complete-cursor-write-observation):
+a hardware data watchpoint includes both previously unobserved reset sites.
+Only the initial reset and ordinary advances execute; no hidden reset closes
+the first-gap explanation. Its matched object retains the same 40-byte gap.
 
 Retain these unusual reproduction inputs:
 

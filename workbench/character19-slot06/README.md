@@ -156,6 +156,35 @@ Neither source/view is selected. The ordinary source, shared headers, profile
 and acceptance ledgers remain unchanged. Continue this owner through strict
 Exact before selecting another large function.
 
+## Complete cursor-write observation
+
+The earlier observer watched the ordinary advance at 10776893, not every
+write to the cursor. Static inspection finds two additional literal-address
+stores: initial reset 10775844 and gated node reset 107DFF94. A four-byte
+hardware write watchpoint on 108A7D0C now observes actual writes independently
+of those instruction addresses. It records one initial reset (next EIP
+1077584E) and 6,918 ordinary advances (next EIP 10776898); the gated reset
+does not execute in this build. Each advance has exactly one matching write,
+and every request reads the last observed cursor value. There is no hidden
+reset between landing-store request 6095 and tick request 6096.
+
+The complete trace retains 6,949 requests and 16,277 emissions. All 59,145
+code/table bytes and all 1,205 relocation records equal the ordinary object.
+The first-gap cursor is still ECX; this is complete candidate-side write
+evidence, not proof of the original compiler's input or allocation decisions.
+Private observer/launcher/checker are `.analysis/kanna-join/c2_cursor_writes.cpp`,
+`trace-cursor-writes.py` and `analyze-cursor-writes.py`. Retain their matched
+`kanna-cursor-writes.local.trace`, `cursor-writes-analysis.json`,
+`build/character19-slot06/probes/c2_cursor_writes.exe` and
+`c2-local-kanna-cursor-writes.obj` under that build directory.
+
+An explicit pointer-result implementation of the actual ResetFrame callee
+(`return this` after the five real stores) compiles to 77 bytes, versus the
+complete 74-byte original. Its extra receiver reload rejects that contract
+hypothesis before changing any caller declaration. The selected void contract
+and shared headers remain unchanged. Using the real prefix increment directly
+as the timer-test value also retains the complete 40-byte frontier.
+
 ## Actual Standard compiler control
 
 The actual Standard 13.10.3077 compiler recovered from original 2003 Standard

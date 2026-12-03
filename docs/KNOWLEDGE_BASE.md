@@ -11835,6 +11835,17 @@ also completely neutral; `/G7` changes the extent and field inventory. The
 lists the measured boundaries. No shared header, selected source/profile or
 acceptance ledger changed; continue this owner before choosing another.
 
+A subsequent hardware data watchpoint closes a gap in the observer itself:
+the backend has two additional literal-address reset stores outside the
+previous advance breakpoint. The complete Kanna trace observes every actual
+cursor write, with only the initial reset and ordinary advances executing.
+No reset separates the landing store and first tick request. The entire
+traced code/table payload and relocation inventory remain unchanged. An
+explicit `return this` ResetFrame implementation is separately rejected by
+its complete 77-byte extent versus the original 74; no caller declaration
+was changed. Reproducer and exact measurement details are in the
+[cursor-write record](../workbench/character19-slot06/README.md#complete-cursor-write-observation).
+
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending
