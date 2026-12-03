@@ -142,12 +142,19 @@ pending implementation fields. Earlier full math, CTYPE/time/lconv/locale,
 thread-getter contracts and decimal reviews are recorded in the knowledge base.
 These library reviews add no authored source/Exact count.
 
-Next, inspect the complete formatter output dependencies: write_char,
-write_multi_char, write_string and malloc. The 2,042-byte output parent
-already has the complete 32-byte local table, 89-byte lookup, null strings,
-pctype and now the defining cfltcvt_tab. Also distinguish the fatal diagnostic
-message table and exit callback from raw operands if pursuing the fatal/lock
-implementations; TH075 R120/R124 are useful reference maps, not EFZ proofs.
+The [formatter output graph](KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers)
+now closes `__output` / 2,042 including its table, the three private write
+helpers, vsprintf/vscprintf and the scalar new wrapper. The independent
+flsbuf, nh_malloc and malloc call contexts have complete boundaries but
+remain open at the implementation level. Only `reader-printf` was cold
+replayed; the existing `startup-main` object was compared without rebuild.
+
+Next CRT work can pursue the independently named stream/heap dependencies
+or the fatal diagnostic message carrier and exit callback. For flsbuf, the
+whole badioinfo definition is now bound; recover the whole iob/stdio initial
+state and actual handle/stream dependency graph rather than treating the
+remaining operands as declarations. TH075 R120/R133/R134 are investigation
+maps, not EFZ proofs.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is
@@ -157,9 +164,10 @@ ledger before interpreting them. Heap, I/O, locale state, EH/SafeSEH and
 linked-product closure remain open.
 
 Retain `.analysis/crt-origin-review`, its private review scripts and the six
-accepted game-anchor objects/receipts and existing reports: `startup-main`,
+previous game-anchor objects/receipts and existing reports: `startup-main`,
 `secondary-random-range`, `scene9-step`, `context-update-effect`,
-`character-06-effect-proximity`, `pose-vector-angle`. These allow the bounded
+`character-06-effect-proximity`, `pose-vector-angle`; also keep the selected
+`reader-printf` proof object/receipt. These allow the bounded
 CRT scripts to recheck actual callers without rebuilding unrelated units.
 
 Keep these corrected identities:

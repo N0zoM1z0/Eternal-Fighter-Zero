@@ -632,7 +632,7 @@ address,origin,status,evidence
 0x00776A62,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
 0x00777A70,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
 0x00777D40,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#sdk-import-tail-jump-review
-0x00777D46,unknown,unreviewed,
+0x00777D46,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x00777D54,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
 0x00777D61,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-random-primitives-and-independent-thread-getter-identity
 0x00777D83,unknown,unreviewed,
@@ -663,8 +663,8 @@ address,origin,status,evidence
 0x007783B8,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-x87-floating-to-integer-helper
 0x0077842D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x007784E0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077856B,unknown,unreviewed,
-0x007785C2,unknown,unreviewed,
+0x0077856B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
+0x007785C2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x00778600,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x00778970,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077897A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
@@ -754,10 +754,10 @@ address,origin,status,evidence
 0x0077AAA8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077AACC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-floating-status-helper-and-private-initialized-operands
 0x0077AB22,unknown,unreviewed,
-0x0077AC3B,unknown,unreviewed,
-0x0077AC6E,unknown,unreviewed,
-0x0077AC92,unknown,unreviewed,
-0x0077ACE8,unknown,unreviewed,
+0x0077AC3B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
+0x0077AC6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
+0x0077AC92,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
+0x0077ACE8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x0077B50C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077B55C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077B5A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-c-dispatch-and-defining-fast-flag-storage

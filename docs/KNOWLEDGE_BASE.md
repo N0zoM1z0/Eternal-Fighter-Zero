@@ -11915,11 +11915,11 @@ that later proof, rather than these helpers alone, establishes its origin.
 
 Complete target boundary review now separates two large instruction bodies
 from their immediately owned jump tables. This section records boundary and
-specific data-definition evidence. Strgtold12 now has complete origin review
-below; output origin remains open. Parser inventory span now includes its
-table while body_size/body_ranges retain code only. Output inventory still
-spans code only; its boundary ledger includes the entire 2,042-byte contribution.
-These library reviews add no authored source/Exact credit.
+specific data-definition evidence. The later
+[parser](#crt-complete-decimal-parser-and-conversion-consumers) and
+[output](#crt-complete-output-and-private-write-helpers) comparisons close
+both origins. Inventory spans include the tables while body_size/body_ranges
+retain code only. These library reviews add no authored source/Exact credit.
 
 | Candidate | Entry | Code bytes | Owned table | Full bytes | Exclusive end | Instructions / direct branches |
 | --- | --- | ---: | --- | ---: | --- | --- |
@@ -11976,18 +11976,13 @@ ___wnullstring offset four. This complete relocated pair is independently
 unique too. All 118 data bytes match in MT/ST inputs; no pointer immutability
 or unique original TU is inferred.
 
-Output full-code acceptance is withheld. After the CTYPE carrier, free-call
-identity and complete public wctomb reviews, five identities remain unresolved:
-_write_char, _write_multi_char, _write_string, _malloc and __cfltcvt_tab. The
-free implementation remains open. The private boundary report predates those
-later reviews; its pending-field list is a historical snapshot.
-The last table's file initializer contains six pointers to the same trap
-entry at 0077FA1A; its later runtime bindings cannot be inferred by assuming
-the initialized pointers already name the conversion functions. Strgtold12
-now has a complete 1,076-byte/26-field comparison below, including all five
-isdigit fields. Other original operand identities and every local definition
-are recorded separately. Agreement outside relocation fields is only boundary-layout
-corroboration, never a masked or partial Exact claim.
+The boundary report's unresolved output fields are historical. The defining
+[converter table](#crt-complete-floating-point-dispatch-and-initializer) has
+six initial trap pointers, not the runtime converter pointers. The later
+output comparison binds the private writers and malloc independently and
+keeps the free implementation open. Strgtold12 has a complete
+1,076-byte/26-field comparison below, including all five isdigit fields.
+Agreement outside relocation fields is only boundary-layout corroboration.
 
 Reproducer `.analysis/review_crt_parser_output_boundaries.py` saves all original
 fields, pending identities, full local table comparisons, data definitions and
@@ -13067,3 +13062,51 @@ retains `.analysis/crt-origin-review/float-init/float-init-origin.json` with
 complete native CFGs, typed field comparisons and the shifted-carrier
 negative control. No game source, profile, historical certificate or authored
 Exact row changed, and no compiler cohort ran.
+
+### CRT complete output and private write helpers
+
+Seven pinned MT definitions now compare with every original field bound:
+2,333 complete bytes and 41 code/table fields. TH075 R134 identifies the
+actual output member and private helper family; the EFZ comparison uses
+canonical EFZ targets and its pinned archive. No external cdecl prototype
+is inferred for the private AL/ECX/ESI packed call.
+
+| Actual symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| ??2@YAPAXI@Z | 00777D46 | 00777D54 | 14 | 1 |
+| _vsprintf | 0077856B | 007785C2 | 87 | 2 |
+| __vscprintf | 007785C2 | 007785F2 | 48 | 1 |
+| _write_char | 0077AC3B | 0077AC6E | 51 | 1 |
+| _write_multi_char | 0077AC6E | 0077AC92 | 36 | 1 |
+| _write_string | 0077AC92 | 0077ACC9 | 55 | 1 |
+| __output | 0077ACE8 | 0077B4E2 | 2042 | 34 |
+
+The cold-selected 110-byte PatternReader::Printf independently anchors
+vsprintf and both /GS operands. The entire 87-byte vsprintf context names
+output and flsbuf before using either in the write helper comparisons.
+Flsbuf's full 281-byte context also independently locates through the
+unique writable 36-byte, zero-relocation badioinfo definition at 0078F390.
+Its iob, pioinfo and remaining stream/handle calls stay pending.
+
+The existing startup-main object strictly binds scalar operator new. Its
+complete 14-byte vendor wrapper pushes literal one and directly calls
+__nh_malloc, not public malloc. The independently anchored 44-byte
+__nh_malloc and 18-byte _malloc contexts bind the public entry at 00778CC6;
+the newmode, heap and new-handler fields remain open. These three partial
+implementations (flsbuf, nh_malloc, malloc) have boundary/call-contract review
+only and no origin credit here. Free retains the separate scalar-delete
+call-identity evidence and unresolved implementation.
+
+Output includes all 2,010 instruction bytes and the complete owned 32-byte
+table, its reference and eight source-local case fields. Every nonlocal
+field is independently assigned, including lookup arithmetic (addend -32
+and zero) and converter table offsets 0, 12 and 4. The null strings, full
+pointer pair and pctype retain their prior defining evidence. The helper
+paths preserve synthetic/counting FILE behavior and otherwise the original
+flsbuf call. This does not establish runtime FILE or heap behavior.
+
+Private reproducer `.analysis/review_crt_output_complete.py` records complete
+comparisons, independent game anchors, the I/O definition and pending
+contexts in `.analysis/crt-origin-review/decimal/output-complete-origin.json`.
+Only reader-printf was rebuilt; no source, profile, historical certificate
+or authored Exact row changed.
