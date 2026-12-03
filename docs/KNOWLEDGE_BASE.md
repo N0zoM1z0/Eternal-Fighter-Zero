@@ -11872,6 +11872,14 @@ preserves the whole ordinary payload; the unforced form emits 80 calls.
 Commuted/difference timing expressions change comparison bytes, and an inlined
 reference predicate retains explicit Boolean materialization. None is selected.
 
+The [landing-helper/convention controls](../workbench/character19-slot06/README.md#landing-helper-and-callee-convention-controls)
+also preserve the ordinary complete Kanna payload and its 40-byte gap:
+inlining all four actual landing operations, consistently implementing
+ResetFrame as no-argument fastcall, and marking Slot06's definition inline
+in the complete class TU. The corresponding six SecondaryState bodies and
+twelve Kanna companion bodies/name/vtable remain exact in their respective
+controls. None identifies the original convention or changes shared inputs.
+
 The [allocator-entry binding measurement](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
 classifies all 29 requests without a same-opcode MOV emission: each is already
 bound to EAX after an independently reviewed `__ftol2` call, and none advances

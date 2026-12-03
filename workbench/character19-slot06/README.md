@@ -356,3 +356,26 @@ The inlined predicate emits XOR/SETGE/MOVZX/TEST before its conditional jump;
 the native timing predicate has no such result materialization. Actual empty
 destructor inlining is byte-neutral and does not establish the original
 destructor declaration. These forms do not explain the first-gap allocation.
+
+## Landing helper and callee convention controls
+
+A genuine forced-inline member performs all four real landing operations in
+their original order. With `/Ob1`, both its void and object-reference return
+forms emit only Slot06 and reproduce the entire ordinary payload and all
+1,205 actual field destinations. Both retain the same 40 native differences.
+This extends the earlier state-setter control to the two real landing calls;
+neither helper form is selected.
+
+A separate isolated view consistently changes ResetFrame's declaration and
+actual definition to no-argument fastcall. All six complete SecondaryState
+bodies still compare exactly, including the 74-byte ResetFrame and all 20
+fields across that source. The complete Kanna caller's code and actual field
+destinations remain unchanged, including its 23 ResetFrame calls and 40-byte
+gap. This establishes neutrality of that explicit convention control, not
+the original ABI. The ordinary shared declarations remain unchanged.
+
+Finally, declaring Slot06's actual definition inline in the complete class TU
+leaves its entire payload and destinations unchanged. The other twelve
+complete methods, six-byte name and 52-byte/13-field vtable remain Exact.
+Retain the existing ordinary grouped reproducer; this inline control is
+unselected and does not explain the first-gap input.
