@@ -77,8 +77,9 @@ bytes, not Exact). Shared row work restores the native frame; the three
 branch-local register loops remain open. The neighboring `video-draw-surface`
 candidate also restores the native frame with shared row work (799 / 906
 bytes, not Exact). The same TU's `video-draw-blended-surface` (897 / 1,101)
-and `video-draw-shadow-surface` (806 / 820) now also use shared row state;
-all unaffected emitted bodies were compared after each change.
+and `video-draw-shadow-surface` (806 / 820) now also use shared row state.
+`video-draw-character-special` restores its frame and source descriptor home
+(808 / 895). All unaffected emitted bodies were compared after each change.
 [FillRectangle's natural candidate](../workbench/video-fill/README.md) has a
 selected `video-fill-rectangle` recipe (308 / 329 bytes, not Exact).
 [ConvertBackBuffer](../workbench/video-convert-backbuffer/README.md) now has a

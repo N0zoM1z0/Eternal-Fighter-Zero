@@ -459,17 +459,31 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
 int Video::DrawCharacterSpecial(SurfaceRect destination, IUnknown *surface,
     SurfaceRect source, unsigned char colorKey, int flip)
 {
-    int originalSourceRight = source.right;
-    if (destination.top >= destination.bottom || destination.left >= destination.right) return 1;
-    if (source.top >= source.bottom || source.left >= source.right) return 1;
+    DDSURFACEDESC sourceLock;
+    DDSURFACEDESC destinationLock;
+    struct SpecialRows {
+        unsigned char mask;
+        unsigned char key;
+        const unsigned char *sourcePixels;
+        int originalSourceRight;
+        HRESULT result;
+        int column;
+        int width;
+        int rows;
+        unsigned char *destinationPixels;
+    } work;
+    work.originalSourceRight = source.right;
+    if (destination.top >= destination.bottom || destination.left >= destination.right)
+        return 1;
+    if (source.top >= source.bottom || source.left >= source.right)
+        return 1;
 
     if (destination.top < 0) {
         source.top -= destination.top;
         destination.top = 0;
     }
     if (destination.left < 3) {
-        // The source edge only tracks the original destination clipping offset.
-        // The three-pixel destination inset is not also added to source.left.
+        // The source follows the original left coordinate, not the inset.
         source.left -= destination.left;
         destination.left = 3;
     }
@@ -482,81 +496,76 @@ int Video::DrawCharacterSpecial(SurfaceRect destination, IUnknown *surface,
         destination.right = 320;
     }
     if (flip != 0) {
-        int sourceWidth = originalSourceRight - source.left;
-        source.left = originalSourceRight - source.right;
-        source.right = sourceWidth;
+        work.column = work.originalSourceRight - source.left;
+        source.left = work.originalSourceRight - source.right;
+        source.right = work.column;
     }
 
-    if (destination.top >= destination.bottom || destination.left >= destination.right) return 1;
-    if (source.top >= source.bottom || source.left >= source.right) return 1;
+    if (destination.top >= destination.bottom || destination.left >= destination.right)
+        return 1;
+    if (source.top >= source.bottom || source.left >= source.right)
+        return 1;
 
-    DDSURFACEDESC sourceDescription;
-    DDSURFACEDESC destinationDescription;
-    HRESULT result;
-    sourceDescription.dwSize = sizeof(DDSURFACEDESC);
-    destinationDescription.dwSize = sizeof(DDSURFACEDESC);
-
-    result = reinterpret_cast<IDirectDrawSurface *>(surface)->Lock(
-        reinterpret_cast<RECT *>(&source), &sourceDescription, DDLOCK_WAIT | DDLOCK_READONLY, 0);
-    if (result != DD_OK) {
-        if (result == DDERR_SURFACELOST) return 0;
+    sourceLock.dwSize = sizeof(sourceLock);
+    destinationLock.dwSize = sizeof(destinationLock);
+    work.result = reinterpret_cast<IDirectDrawSurface *>(surface)->Lock(reinterpret_cast<RECT *>(&source),
+        &sourceLock, DDLOCK_WAIT | DDLOCK_READONLY, 0);
+    if (work.result != DD_OK) {
+        if (work.result == DDERR_SURFACELOST) return 0;
         return 1;
     }
-    result = backSurface->Lock(reinterpret_cast<RECT *>(&destination),
-        &destinationDescription, DDLOCK_WAIT, 0);
-    if (result != DD_OK) {
-        if (result == DDERR_SURFACELOST) return 0;
+    work.result = backSurface->Lock(reinterpret_cast<RECT *>(&destination),
+        &destinationLock, DDLOCK_WAIT, 0);
+    if (work.result != DD_OK) {
+        if (work.result == DDERR_SURFACELOST) return 0;
         return 1;
     }
 
-    unsigned char *sourcePixels = static_cast<unsigned char *>(sourceDescription.lpSurface);
-    unsigned char *destinationPixels = static_cast<unsigned char *>(destinationDescription.lpSurface);
-    int sourcePitch = sourceDescription.lPitch;
-    int destinationPitch = destinationDescription.lPitch;
-    int width = destination.right - destination.left;
-    int height = destination.bottom - destination.top;
-
-    // Source masks and destination copies advance one locked row at a time.
+    work.sourcePixels = static_cast<const unsigned char *>(sourceLock.lpSurface);
+    work.destinationPixels = static_cast<unsigned char *>(destinationLock.lpSurface);
+    work.width = destination.right - destination.left;
+    work.rows = destination.bottom - destination.top;
+    // Scan right to left so a destination tap three pixels to the left
+    // still reads the pixel from before this draw.
     if (colorKey > 0) {
+        work.key = colorKey;
         if (flip != 0) {
-        int rows = height - 1;
-        do {
-            int x = width - 1;
-            do {
-                unsigned char mask = sourcePixels[width - 1 - x];
-                if (mask != colorKey) {
-                    destinationPixels[x] = destinationPixels[x - 3];
-                }
-            } while (--x >= 0);
-            sourcePixels += sourcePitch;
-            destinationPixels += destinationPitch;
-        } while (--rows >= 0);
+            for (;;) {
+                work.column = work.width - 1;
+                do {
+                    work.mask = work.sourcePixels[work.width - 1 - work.column];
+                    if (work.mask != work.key)
+                        work.destinationPixels[work.column] = work.destinationPixels[work.column - 3];
+                } while (--work.column >= 0);
+                if (--work.rows == 0) break;
+                work.sourcePixels += sourceLock.lPitch;
+                work.destinationPixels += destinationLock.lPitch;
+            }
         } else {
-        int rows = height - 1;
-        do {
-            int x = width - 1;
-            do {
-                unsigned char mask = sourcePixels[x];
-                if (mask != colorKey) {
-                    destinationPixels[x] = destinationPixels[x - 3];
-                }
-            } while (--x >= 0);
-            sourcePixels += sourcePitch;
-            destinationPixels += destinationPitch;
-        } while (--rows >= 0);
+            for (;;) {
+                work.column = work.width - 1;
+                do {
+                    work.mask = work.sourcePixels[work.column];
+                    if (work.mask != work.key)
+                        work.destinationPixels[work.column] = work.destinationPixels[work.column - 3];
+                } while (--work.column >= 0);
+                if (--work.rows == 0) break;
+                work.sourcePixels += sourceLock.lPitch;
+                work.destinationPixels += destinationLock.lPitch;
+            }
         }
     } else {
-        int rows = height - 1;
-        do {
-            int x = width - 1;
+        for (;;) {
+            work.column = work.width - 1;
             do {
-                destinationPixels[x] = destinationPixels[x - 3];
-            } while (--x >= 0);
-            destinationPixels += destinationPitch;
-        } while (--rows >= 0);
+                work.destinationPixels[work.column] = work.destinationPixels[work.column - 3];
+            } while (--work.column >= 0);
+            if (--work.rows == 0) break;
+            work.destinationPixels += destinationLock.lPitch;
+        }
     }
 
-    backSurface->Unlock(destinationDescription.lpSurface);
-    reinterpret_cast<IDirectDrawSurface *>(surface)->Unlock(sourceDescription.lpSurface);
+    work.result = backSurface->Unlock(destinationLock.lpSurface);
+    work.result = reinterpret_cast<IDirectDrawSurface *>(surface)->Unlock(sourceLock.lpSurface);
     return 1;
 }

@@ -599,6 +599,15 @@ surface, gated by the mask only when the color key is nonzero. The descending
 column loop is important because each pixel reads three bytes to its left;
 processing right-to-left preserves the unmodified input pixels.
 
+The shared-row Special candidate restores the 0x104 frame and source lock
+home at EBP-0x70. Against 808 original bytes, it improves from 1,045 bytes
+and 974 raw union differences to 895 bytes and 837 differences. The
+three-pixel look-behind, keyed mask order, lock errors and destination unlock
+before source unlock are preserved. The unkeyed path need not update its
+unused source pointer. The complete disassembly and four other emitted
+bodies were checked; those bodies are unchanged. The destination lock home
+and branch-local register loops remain different.
+
 The ordinary, blended, tint, shadow and special rendering kernels now all have
 natural C++ semantic owners in `src/VideoCharacterDraw.cpp` and focused build
 units. None has passed complete strict code comparison. The target bodies use
