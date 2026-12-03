@@ -2910,6 +2910,29 @@ boundary and all five original call targets were independently
 reviewed. Proof: `docs/evidence/character-12-lifecycle-exact.json`.
 Codegen Exact does not establish full-game linkage or runtime parity.
 
+### Nanase and EX Nanase complete constructor contributions
+
+Selected constructor replays and complete COFF comparisons reproduce both
+52-byte vtables, including every slot. Normal Nanase's table is at
+`00788334`; EX Nanase's is at `00788DE4`. All 26 fields resolve through
+independently accepted virtual definitions. They differ at slot 11 as
+expected: Normal has its own LoadResources; EX inherits Secondary's.
+Each table has one complete occurrence in native `.rdata`. The two resource
+name literals also match their complete emitted sections at `00788318`
+(7 bytes) and `00788DD8` (9 bytes). The unreferenced `006D2410` entry is
+not a slot in either actual table; these comparisons do not assign its origin.
+
+The EX constructor object emits one 452-byte function. The Normal object
+emits six functions totaling 1,194 bytes, including both exact 106-byte
+vector deleting helpers and the complete compiler-generated 35-byte
+constructor and 48-byte destructor iterators. Those iterators bind to
+`00408380` and `004082A0` through actual accepted callers, not guessed
+local object placement. All emitted code and initialized data in both
+objects compare through their complete extents. A shifted slot target fails.
+Private reproduction: `.analysis/verify_nanase_link_data.py`, with complete
+reports in `.analysis/{nanase,exnanase}-link`. No ledger or source credit
+was added, and neither comparison establishes a full program link.
+
 ### EX Nanase Character12::Slot02: 4,460-byte original Exact command recognizer
 
 The original EX Nanase vtable `0x00788DE4`, slot 2 at `0x00788DEC`, selects

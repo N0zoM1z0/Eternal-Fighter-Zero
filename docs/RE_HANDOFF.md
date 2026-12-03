@@ -91,8 +91,11 @@ byte stores. Related TH075/TH105 code supplies hypotheses, not EFZ bytes.
 
 Minagi effects and state, Ayu effects and state, both Nanase effect/state modes,
 and the other ledgered owners are accepted. Old notes listing them as future
-targets describe earlier snapshots. Mai's complete natural state candidate
-supersedes the removed assembly-bearing draft; its register gap remains open.
+targets describe earlier snapshots. The [two Nanase constructor objects](KNOWLEDGE_BASE.md#nanase-and-ex-nanase-complete-constructor-contributions)
+now have complete code, vtable and name-literal comparisons. The neighboring
+anonymous entry is not in either vtable. Mai's complete natural state
+candidate supersedes the removed assembly-bearing draft; its register gap
+remains open.
 
 ## Compiler allocation evidence and required private context
 
