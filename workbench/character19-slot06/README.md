@@ -88,6 +88,13 @@ Neither grouping nor the Slot03 repair changes the 40-byte Slot06 gap.
 Local reproducer and comparison: `.analysis/kanna-join/Character19Grouped.cpp`
 and `compare_grouped.py` in that directory.
 
+A whole-switch exit control, distinct from the earlier local break test,
+changed all 79 real case returns to breaks into the same final epilogue.
+There are no nested loops or switches in those cases, and the pre-switch
+return stayed unchanged. The pinned build emitted identical complete
+code and tables and the same 1,205 typed field destinations. The 40-byte
+allocation gap is unchanged; no alternative source or recipe was retained.
+
 Next: use a specific compiler value-lifetime or availability prediction near
 00673AAB, then compare the complete owner. `case-map.csv`,
 `case_codegen_support.py` and the existing scoped diagnostics provide local

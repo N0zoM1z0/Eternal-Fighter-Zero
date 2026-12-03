@@ -30,5 +30,8 @@ has 246 instructions versus 226 original. Both row pointers advance only
 when another row remains. The selected source keeps separate keyed mirrored,
 keyed straight and opaque loops, all four COM dispatches and both lock-error
 paths. It does not reproduce all descriptor homes, the three branch-local
-ESI/EDI saves or the AH/AL color-key loop. No prefix or source/Exact ledger
+ESI/EDI saves or the AH/AL color-key loop. Putting the two descriptors
+inside the row aggregate changed homes in the wrong direction: 970 bytes,
+916 differences and frame 0xFC. That control was reverted and a selected
+replay restored the 870-byte result. No prefix or source/Exact ledger
 credit is claimed.
