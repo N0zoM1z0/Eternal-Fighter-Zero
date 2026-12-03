@@ -228,6 +228,33 @@ The checker also rejects replacing either fixed ECX receiver binding with
 EAX while preserving all event counts; failed checks leave its positive
 report untouched.
 
+## Actual Standard allocation trace
+
+A separate read-only observer now traces the genuine Standard backend under
+`/Od`. Its complete object reproduces the ordinary 59,145-byte payload and
+all 1,205 raw fields, retaining 40 native differences. The two backends use
+different operand layouts: Standard reads the allocation-metadata pointer
+at descriptor+0x18 rather than +0x1C. Its node operand slots are +0x1C/+0x20,
+versus +0x28/+0x2C in the fixed backend. These layouts were checked before tracing.
+
+Standard's allocator is 10731920, integer cursor 107BCA7C, cursor store
+10751735 and emission site 1070D5A3. The hardware watch sees one initial
+reset (next EIP 10731568) and 6,918 ordinary stores (next EIP 1075173A).
+All 6,949 allocation starts, 6,918 advances and 16,277 emission offsets/opcodes
+match the fixed-backend trace after normalizing register-list addresses.
+The 1,279 common entry-binding register IDs also agree. Request 6096 at C53B
+still starts at ECX without an entry binding; request 6095 starts at EAX.
+There is no additional reset between them. Original source/liveness is unknown.
+
+Retain `.analysis/kanna-join/c2_standard_cursor.cpp`, `trace-standard-cursor.py`,
+`analyze-standard-cursor.py`, `kanna-standard-cursor.local.trace` and
+`standard-cursor-analysis.json`, with the matched `c2-local-kanna-standard-cursor.obj`
+and `c2_standard_cursor.exe` under `build/character19-slot06/probes`.
+The wrong-backend guard rejects fixed C2 before collecting events. Corrupting
+the first-gap cursor ID, entry binding or cursor/write pairing is rejected
+without overwriting the positive report. This is candidate-side compiler
+evidence, not an Exact acceptance or recovery of the original input.
+
 ## Actual Standard compiler control
 
 The actual Standard 13.10.3077 compiler recovered from original 2003 Standard

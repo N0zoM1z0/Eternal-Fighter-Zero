@@ -11808,6 +11808,13 @@ Standard inline/forceinline modes, but the fixed compiler expands its forced
 form with `/Ob1`. Keep compiler/source conclusions scoped to the measured
 combination.
 
+The [actual Standard allocation trace](../workbench/character19-slot06/README.md#actual-standard-allocation-trace)
+now verifies the complete current `/Od` candidate independently of the fixed
+backend's internal layout. Both normalized allocation histories and emission
+offsets/opcodes agree, as do all common prebound-register IDs. Standard's
+first-gap request 6096 still starts at ECX with no entry binding. Its complete
+code/fields retain the same 40-byte gap; original source/liveness remains open.
+
 The complete current Character19 candidate remains 59,145 bytes with all
 1,205 original-bound relocations and 40 differing bytes at selector 0x68.
 Returning the real landing-state assignment as a void expression was

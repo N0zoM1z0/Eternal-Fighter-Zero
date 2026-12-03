@@ -136,6 +136,12 @@ conversion results after `__ftol2`, and two emitted opponent-call receivers
 already bind ECX. The candidate's landing state store and first tick receivers
 are unbound on entry and advance normally. Original input/liveness remains
 unknown. Keep completed controls parked without a new discriminator.
+The [actual Standard `/Od` trace](../workbench/character19-slot06/README.md#actual-standard-allocation-trace)
+now also reproduces the entire candidate and all fields. Its normalized
+allocation starts/advances, emission offsets/opcodes and common entry-binding
+IDs agree with the fixed trace. Request 6096 still starts at ECX without an
+entry binding.
+Keep both observers: their metadata-pointer/node-operand offsets differ.
 The [spawn-layout `/GS` control](../workbench/character19-slot06/README.md#member-reference-and-compiler-input-controls)
 also retains the 40-byte gap: natural alignment preserves every used offset
 while removing the cookie triggered by explicit padding arrays. Absence of
