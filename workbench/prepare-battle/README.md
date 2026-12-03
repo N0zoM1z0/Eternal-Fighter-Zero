@@ -75,6 +75,13 @@ restored the full 4,031-byte payload and all destinations, but not the
 original receiver. These controls were rejected; condition-first `if/else`
 and the original receiver expression remain selected.
 
+An explicit `default: break;` on the background constructor switch changes
+three switch-local symbol names but no actual offsets, destinations or
+relocated bytes. The 4,031-byte owner still has 419 raw differences. The
+strict recipe correctly rejects the renamed symbols; diagnostic rebinding
+proved the complete payload is unchanged. The control was reverted and the
+five sibling functions and both data contributions were compared again.
+
 The isolated TU now defines all eighteen loading and preparation path
 strings rather than leaving unresolved externals. Its full 190-byte
 readonly contribution at `007895F4..007896B2` matches, including all
