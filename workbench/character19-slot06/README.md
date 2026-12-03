@@ -481,6 +481,7 @@ required exit destination. It remains unselected.
 | The same increment through a const pointer | Identical to the reference control, including all 1,205 raw fields |
 | Expand all 99 case include sites into one source file | Entire ordinary payload and actual destinations unchanged; 40 native differences |
 | Generate/read CharacterViews with pinned `/Yc` and `/Yu` | Entire ordinary payload and actual destinations unchanged; 40 native differences |
+| Two const timing locals initialized after EffectSpawn construction in one scope, actual Standard `/Od` | 59,151 bytes, 1,205 fields; frame 0x248, receiver EBP-0x58 |
 
 Neither counter helper is selected. Its extra receiver/address calculation,
 spill and reloads cannot be trimmed out. Flattening and PCH loading cover

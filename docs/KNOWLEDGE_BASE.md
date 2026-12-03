@@ -11916,6 +11916,9 @@ extents/member offsets removes it. The latter complete `/GS` owner reproduces
 the ordinary payload and all actual fields, still with 40 native differences.
 Do not infer original `/GS-` solely from the absence of a cookie in this owner.
 The current shared declarations and profile remain unchanged.
+Initializing both timing locals as const after the real EffectSpawn construction
+in one lexical scope gives 59,151 bytes and frame 0x248 under actual Standard
+`/Od`; the complete boundary rejects this alternative.
 
 [Tick-result controls](../workbench/character19-slot06/README.md#tick-result-value-flow-and-case-order-controls)
 distinguish a materialized inline word return from a reference to the updated
