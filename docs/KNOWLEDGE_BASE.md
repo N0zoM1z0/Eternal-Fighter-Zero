@@ -1100,8 +1100,8 @@ The locked SDK's DirectInput 7 declarations and original GUID bytes identify
 IID_IDirectInput7A at 0x78AD6C, IID_IDirectInputDevice7A at 0x78ACEC and
 GUID_SysKeyboard at 0x78ABDC. Source explicitly sets DIRECTINPUT_VERSION 0x0700.
 The DirectInputCreateEx import thunk is 0x777A70. Original data-format headers
-at 0x78998C/0x7899A4 have sizes 24/16, state sizes 256/80 and object counts
-256/44. Their complete pinned SDK definitions now match as described in
+at 0x78998C/0x7899A4 are both 24 bytes, with state sizes 256/80 and object
+counts 256/44. Their complete pinned SDK definitions now match as described in
 [DirectInput formats](#sdk-complete-directinput-data-formats). They remain
 explicit external destinations in both function recipes.
 
@@ -1123,6 +1123,17 @@ failure returns continue without releasing the partial device or advancing the
 counter. No reset or new slot guard was added. Shutdown and destructor each
 unacquire/release keyboard and joysticks only under the outer DirectInput-present
 condition, then release DirectInput; they retain the original pointer clearing.
+
+`src/InputResources.cpp` now defines the actual enumeration receiver and the
+four readonly path/error strings. The 52-byte CP932/ASCII carrier matches
+`00787890..007878C4`. The extracted `src/InputEnumerate.cpp` owns the byte
+counter; both its complete 1-byte BSS contribution at `007B128C` and the
+4-byte receiver at `007B1278` match the original loader-zero state. The
+intervening range is not assigned to either object. Both objects were built
+once and all nine functions matched in full (4,552 code bytes), including
+33 fields bound to the new definitions. The equal-text path alias and a
+counter placed beside the receiver both fail. No original input TU order
+or runtime equivalence is assumed.
 
 ReadState accepts player 0/1 and returns a packed eight-bit state. It reads
 keyboard state and polls both joysticks, attempting reacquisition only for

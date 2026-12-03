@@ -1,8 +1,13 @@
 // Original DirectInput device setup, state translation and binding file reads.
 #include "Input.h"
-extern Input *enumeratingInput;
-extern unsigned char enumeratedJoysticks;
-extern const char inputErrorTitle[], inputErrorMessage[], inputDefaultPath[], inputProfilePath[];
+Input *enumeratingInput = 0;
+
+extern const char inputErrorTitle[] = "ERROR";
+// CP932: "Failed to initialize DirectInput."
+extern const char inputErrorMessage[] =
+    "DirectInput\x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94\x73";
+extern const char inputDefaultPath[] = "key.ini";
+extern const char inputProfilePath[] = "key.ini";
 
 Input::Input()
 {
@@ -76,34 +81,6 @@ void Input::ReportFailure()
 {
     MessageBoxA(0, inputErrorMessage, inputErrorTitle, 0);
     PostMessageA(window, WM_CLOSE, 0, 0);
-}
-
-extern "C" BOOL CALLBACK EnumerateInputDevice(const DIDEVICEINSTANCEA *instance, void *)
-{
-    DIPROPRANGE range;
-    HRESULT result;
-    result = enumeratingInput->directInput->CreateDeviceEx(instance->guidInstance, IID_IDirectInputDevice7A, reinterpret_cast<void **>(&enumeratingInput->joysticks[enumeratedJoysticks]), 0);
-    if (result < 0) return 1;
-    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetDataFormat(&c_dfDIJoystick);
-    if (result < 0) return 1;
-    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetCooperativeLevel(enumeratingInput->window, 0x16);
-    if (result < 0) return 1;
-    range.diph.dwSize = sizeof(range);
-    range.diph.dwHeaderSize = sizeof(range.diph);
-    range.diph.dwObj = 0;
-    range.diph.dwHow = DIPH_BYOFFSET;
-    range.lMin = -1000;
-    range.lMax = 1000;
-    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetProperty(DIPROP_RANGE, &range.diph);
-    if (result < 0) return 1;
-    range.diph.dwObj = 4;
-    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetProperty(DIPROP_RANGE, &range.diph);
-    if (result < 0) return 1;
-    result = enumeratingInput->joysticks[enumeratedJoysticks]->Acquire();
-    if (result < 0) return 1;
-    ++enumeratedJoysticks;
-    if (enumeratedJoysticks < 2) return 1;
-    return 0;
 }
 
 unsigned char Input::ReadState(unsigned char player)

@@ -7800,9 +7800,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#directinput-owner; reviewed complete original
 [units.input-enumerate]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/InputResources.cpp"
+source = "src/InputEnumerate.cpp"
 dependencies = ["src/Input.h"]
-object = "build/match-units/input-enumerate/InputResources.obj"
+object = "build/match-units/input-enumerate/InputEnumerate.obj"
 symbol = "_EnumerateInputDevice@8"
 target_address = 0x0040cae0
 size = 531

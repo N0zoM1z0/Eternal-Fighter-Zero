@@ -89,7 +89,7 @@ address,name,source,symbol,status,evidence
 0x0040C880,?Shutdown@Input@@QAEXXZ,src/InputResources.cpp,?Shutdown@Input@@QAEXXZ,complete,docs/evidence/input-exact.json
 0x0040C990,??1Input@@QAE@XZ,src/InputResources.cpp,??1Input@@QAE@XZ,complete,docs/evidence/input-exact.json
 0x0040CAA0,?ReportFailure@Input@@QAEXXZ,src/InputResources.cpp,?ReportFailure@Input@@QAEXXZ,complete,docs/evidence/input-exact.json
-0x0040CAE0,_EnumerateInputDevice@8,src/InputResources.cpp,_EnumerateInputDevice@8,complete,docs/evidence/input-exact.json
+0x0040CAE0,_EnumerateInputDevice@8,src/InputEnumerate.cpp,_EnumerateInputDevice@8,complete,docs/evidence/input-exact.json
 0x0040CD00,?ReadState@Input@@QAEEE@Z,src/InputResources.cpp,?ReadState@Input@@QAEEE@Z,complete,docs/evidence/input-exact.json
 0x0040D140,?Defaults@Input@@QAEXXZ,src/InputResources.cpp,?Defaults@Input@@QAEXXZ,complete,docs/evidence/input-exact.json
 0x0040D460,?Configure@Input@@QAEXI@Z,src/InputResources.cpp,?Configure@Input@@QAEXI@Z,complete,docs/evidence/input-exact.json
