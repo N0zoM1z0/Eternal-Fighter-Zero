@@ -1,8 +1,13 @@
 // Character counters use the original nine-word file record, including its reserved zero word.
 #include "Engine.h"
 #include <cstring>
-extern const char statisticsReadPrefix[], statisticsReadSeparator[], statisticsReadExtension[];
-extern const char statisticsWritePrefix[], statisticsWriteSeparator[], statisticsWriteExtension[];
+// Read and write use separate original path components.
+extern const char statisticsWritePrefix[] = "system\\";
+extern const char statisticsWriteSeparator[] = "\\";
+extern const char statisticsWriteExtension[] = ".rec";
+extern const char statisticsReadPrefix[] = "system\\";
+extern const char statisticsReadSeparator[] = "\\";
+extern const char statisticsReadExtension[] = ".rec";
 
 void CharacterStatistics::Write(const char *name)
 {

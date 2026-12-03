@@ -3800,6 +3800,10 @@ invalid open, retaining the original short-read/oversize/failure behavior.
 Separate six string operands at 0x787390/398/39C/3A4/3AC/3B0 are explicitly bound.
 Normal nested local scopes recover VC7.1's original stack allocation; complete
 comparisons after the scope change are retained, without unused padding locals.
+The six operands now bind actual distinct arrays in `src/CharacterStatistics.cpp`.
+Their complete 37-byte readonly carrier at `00787390` matches, including
+internal alignment. Both complete methods retain all 27 fields after selected
+replay; substituting the equal-text read prefix for the write prefix fails.
 
 ## Character resource loaders
 
