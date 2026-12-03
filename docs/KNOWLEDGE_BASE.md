@@ -48,8 +48,9 @@ the two functions below; production TU partitions and global flags remain open.
 
 Local Ghidra 12.1.3 completed default analysis and produced **950 non-external
 function candidates**. This count excludes imported external functions and is
-not a reviewed authored-code denominator. All automatic candidate rows remain
-`unreviewed`; reviewed boundaries and origins have separate ledgers.
+not a reviewed authored-code denominator. The original import marked its rows
+`unreviewed`; subsequent explicit reviews update the inventory and separate
+boundary/origin ledgers. Use generated progress for current candidate counts.
 
 The local attestation verifies the imported executable SHA, x86 Windows
 specification, image base, actual entrypoint and the complete initialized
@@ -2392,15 +2393,12 @@ The complete native contribution at 00607930 ends at 006163A8: 59,143 code
 bytes, 556 address-table bytes and 325 selector bytes (60,024 complete bytes).
 Origin and boundaries are reviewed separately from source acceptance.
 
-The legacy workbench/character04-state/Character04State.cpp retains recovered
-high-level case behavior, but uses assembly and a split stack allocation. It
-is reference-only and is not eligible for Exact acceptance. Its old verifier
-patched the prologue and literal operands in a generated final image. The
-resulting byte equality was not unmodified native C++ codegen and must not be
-reported as whole-function Exact. Those obsolete verifiers and image reports
-were removed. Rewrite the remaining assembly as natural C++ before a complete
-strict comparison. Accepted small helper owners remain independently ledgered;
-they do not establish acceptance of this state owner.
+The superseded draft used assembly and a split stack allocation; its verifier
+patched the prologue and literal operands in a generated final image. That
+byte equality was not unmodified native C++ codegen and supplies no whole-owner
+Exact proof. The obsolete draft, validators and image reports were removed
+after the complete natural candidate became available. Accepted small helper
+owners remain independently ledgered; they do not establish this state owner.
 
 The fresh complete natural replacement is now in `workbench/mai-state`.
 Its serial pinned VC7.1 build restores the native 60,024-byte extent and 0x2E8
@@ -9117,11 +9115,11 @@ This establishes boundary and authored origin only: no source or Exact credit.
 | Character16::Slot07 | 00729CC0 | 00788F74 | 26946 | 40 | 100 | 00730706 | 0x2E8 |
 | Character17::Slot07 | 007472C0 | 00788FD4 | 39269 | 40 | 100 | 00750D29 | 0x268 |
 
-Useful next targets are Kaori Slot02 (4,859 bytes), Akiko Slot02 (4,878 bytes),
-Kaori Slot07 (8,880 bytes including tables), and EX Nanase Slot07 (9,648 bytes
-including tables). Their existing command/effect siblings provide falsifiable
-source hypotheses; EFZ's own bytes remain the authority. Larger state owners
-can reuse the bounded native-reachable group analysis used for Mio and NayukiB.
+The former follow-up targets Kaori Slot02/Slot07, Akiko Slot02 and EX Nanase
+Slot07 are now accepted, as recorded in the later owner reviews and ledgers.
+Their complete sources provide hypotheses for other owners; EFZ's own bytes
+remain the authority. Larger state owners can reuse bounded native-reachable
+group analysis.
 Minagi Slot07 has 87,798 code bytes and should not be mistaken for a small
 leaf. Its later complete exact reconstruction is recorded below. The unusually 99-byte Mai effect selector spans cases 401..499;
 assuming a universal 100-byte selector would include unrelated padding.
@@ -10869,7 +10867,8 @@ differences and 954 original-bound relocations: 94 direct calls,
 789 initialized binary64 operands and 71 owned labels/table operands. No shared
 header changed. Certificate: docs/evidence/character-21-slot07-exact.json.
 Only character-21-slot07 was replayed; the completed workbench was removed.
-Minagi state and whole-product closure remain open.
+Minagi state is also accepted; see [its complete state review](#minagi-exact-complete-state-update).
+Whole-product closure remains open.
 
 The old progress checker counted direct calls but missed the receiver: all
 eight SetHorizontalShake calls target *opponentSlot. It also incorrectly
@@ -11816,10 +11815,11 @@ original threading flavor.
 Private reproducer `.analysis/review_crt_i10.py` validates archive member
 identity, all complete literals, independent bindings, full code and reachable
 boundaries. `.analysis/crt-origin-review/decimal/i10-fltout2-origin.json`
-retains the comparisons. The neighboring strgtold12 is still open: its MT
-function-definition auxiliary extent is 1,076 bytes, including a 48-byte
-jump table omitted by the provisional 1,028-byte inventory span. The separator
-definition is closed below, but _isdigit's TLS/locale dependency remains open.
+retains the comparisons. The neighboring strgtold12 is now reviewed across
+all 1,076 bytes, including the 48-byte table omitted by its former inventory
+span; see [the complete parser review](#crt-complete-decimal-parser-and-conversion-consumers).
+Isdigit call/byte closure is recorded in the locale contract review; underlying
+TLS/locale implementations remain open.
 
 ### CRT decimal separator definition and format conversion chain
 
@@ -11864,10 +11864,11 @@ runtime-equivalence claim. No authored source or Exact entry was added.
 Private reproducer `.analysis/review_crt_cvt.py` reuses the bounded private
 I10 review helpers and saves full evidence in
 `.analysis/crt-origin-review/decimal/cvt-nlsdata1-origin.json`. It does not run
-a compiler cohort or refresh historical certificates. ___strgtold12 remains
-open on the independently unresolved _isdigit/TLS-locale dependency; the
-separator initializer is now established. Its owned 48-byte table must still
-be included in any eventual complete 1,076-byte acceptance.
+a compiler cohort or refresh historical certificates. The later
+[complete parser review](#crt-complete-decimal-parser-and-conversion-consumers)
+closes ___strgtold12 across all 1,076 bytes, including its entire 48-byte table
+and independently bound isdigit call. Underlying TLS/locale implementations
+remain open.
 
 ### CRT format postprocessing and dispatch owners
 
@@ -11885,9 +11886,9 @@ entry or historical certificate changes.
 
 The complete DIR32-only cropzeros and positive bodies each have one full
 original-file occurrence after independently binding their defined operands.
-They fill exactly the gap after the sixty-byte forcdecpt candidate and before
-fassign at 00779D04. Their actual body ranges and complete reviewed boundaries
-do not overlap other owners. All three input functions occupy their own full
+They fill exactly the gap after the sixty-byte forcdecpt owner and before
+fassign at 00779D04; both neighbors now have complete reviews below. Their
+actual body ranges and complete reviewed boundaries do not overlap other owners. All three input functions occupy their own full
 code section and own no local tables or EH data.
 
 cropzeros binds the independently reviewed twelve-byte nlsdata1.obj separator
@@ -11906,16 +11907,19 @@ cleanup are included. The wrapper's actual default route must not be narrowed
 to only g/G without caller evidence. Reproducer
 `.analysis/review_crt_format_post.py` and private decimal report retain all
 five independent bindings, complete comparisons and reachable boundary checks.
-The large output owner and strgtold12 still need their external dependencies;
-these complete helpers do not establish those callers' origin or Exactness.
+The large output owner still needs its remaining external dependencies.
+Strgtold12 now closes in [the complete parser review](#crt-complete-decimal-parser-and-conversion-consumers);
+that later proof, rather than these helpers alone, establishes its origin.
 
 ### CRT parser and output complete code/table boundaries
 
 Complete target boundary review now separates two large instruction bodies
-from their immediately owned jump tables. Both origins remain unreviewed;
-these are boundary and specific data-definition results, not complete code
-comparisons or authored Exact acceptance. Inventory retains its instruction-
-only spans; the reviewed contribution extents are in function-boundaries.csv.
+from their immediately owned jump tables. This section records boundary and
+specific data-definition evidence. Strgtold12 now has complete origin review
+below; output origin remains open. Parser inventory span now includes its
+table while body_size/body_ranges retain code only. Output inventory still
+spans code only; its boundary ledger includes the entire 2,042-byte contribution.
+These library reviews add no authored source/Exact credit.
 
 | Candidate | Entry | Code bytes | Owned table | Full bytes | Exclusive end | Instructions / direct branches |
 | --- | --- | ---: | --- | ---: | --- | --- |
@@ -11972,16 +11976,17 @@ ___wnullstring offset four. This complete relocated pair is independently
 unique too. All 118 data bytes match in MT/ST inputs; no pointer immutability
 or unique original TU is inferred.
 
-Full-code acceptance is explicitly withheld. After the complete CTYPE carrier
-and free-call-identity reviews below, output still has fourteen fields with six
-independently unresolved identities: _write_char, _write_multi_char, _write_string,
-_wctomb, _malloc and __cfltcvt_tab. The free implementation remains open.
+Output full-code acceptance is withheld. After the CTYPE carrier, free-call
+identity and complete public wctomb reviews, five identities remain unresolved:
+_write_char, _write_multi_char, _write_string, _malloc and __cfltcvt_tab. The
+free implementation remains open. The private boundary report predates those
+later reviews; its pending-field list is a historical snapshot.
 The last table's file initializer contains six pointers to the same trap
 entry at 0077FA1A; its later runtime bindings cannot be inferred by assuming
-the initialized pointers already name the conversion functions. strgtold12
-still has five _isdigit fields pending independent callee/locale evidence.
-Other original operand identities and every local definition are recorded
-separately. Agreement outside relocation fields is only boundary-layout
+the initialized pointers already name the conversion functions. Strgtold12
+now has a complete 1,076-byte/26-field comparison below, including all five
+isdigit fields. Other original operand identities and every local definition
+are recorded separately. Agreement outside relocation fields is only boundary-layout
 corroboration, never a masked or partial Exact claim.
 
 Reproducer `.analysis/review_crt_parser_output_boundaries.py` saves all original
@@ -12041,8 +12046,10 @@ cmiscdat.obj separately defines the entire writable 24-byte table with six
 DIR32 references to __fptrap. Every original initialized slot contains
 0077FA1A, whose nine-byte crt0fp.obj candidate calls __amsg_exit at 007789AB.
 That trap/callee identity still needs independent closure; these observed
-fields are not promoted to full initializer or code Exact. Likewise fassign
-needs the conversion parser chain, and forcdecpt needs character classification.
+fields are not promoted to full initializer or code Exact. Fassign now closes
+through [the parser chain](#crt-complete-decimal-parser-and-conversion-consumers),
+and forcdecpt through [the case/format chain](#crt-complete-case-and-decimal-point-owners).
+All five writer callee identities are bound; trap/table closure remains open.
 
 Private reproducer `.analysis/review_crt_float_dispatch.py` and
 `.analysis/crt-origin-review/float-init/dispatch-writer-boundary.json` retain
@@ -12470,8 +12477,9 @@ Private reproducer `.analysis/review_crt_trandisp.py` saves the complete data,
 whole code, three entry comparisons and ST negative result in
 `.analysis/crt-origin-review/fp-status/trandisp-origin.json`. No authored source,
 match recipe, compiler profile or historical certificate changes; no compiler
-cohort was run. External runtime frame/callback state and the blocked matherr
-chain remain open. These vendor-input origin proofs do not authorize assembly
+cohort was run. External runtime frame/callback state remains open; the
+[math-error chain now closes separately](#crt-complete-math-error-chain-from-independent-game-anchors).
+These vendor-input origin proofs do not authorize assembly
 wrappers or target-byte arrays in reconstruction source.
 
 
@@ -12825,9 +12833,11 @@ parameter. Either API failure or use of a default replacement takes that same
 error path. The output-argument stack slot is genuinely reused for the BOOL
 result; it is not an extra guessed local or ABI declaration.
 
-This helper receives explicit locale context. It does not close the separate
-39-byte public _wctomb wrapper's TLS/locale-selection path or its update helper.
-Source/Exact credit and runtime locale/API equivalence are unchanged.
+This helper receives explicit locale context. The separate 39-byte public
+_wctomb wrapper now has complete review through
+[independent locale call contracts](#crt-independent-locale-call-contracts-and-three-complete-owners);
+its update-helper implementation remains open. Source/Exact credit and runtime
+locale/API equivalence are unchanged.
 Reproducer `.analysis/review_crt_wctomb.py` saves the whole input, both original
 fields and complete native CFG in
 `.analysis/crt-origin-review/locale/wctomb-mt-origin.json`. No source/header,

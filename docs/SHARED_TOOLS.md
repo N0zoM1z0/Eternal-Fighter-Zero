@@ -1,4 +1,4 @@
-# Shared Factory tools
+# Shared local tool runtime
 
 Ghidra, JDK and the Wine executable are provided by the common Factory
 installation. This repository's compiler and Ghidra frontends use that runtime.
@@ -37,6 +37,7 @@ Use existing headless/Xvfb compiler wrappers where required. Historical
 verifier recipes naming system Wine retain the same shared binary and their
 recorded game-specific prefix/profile.
 
-Read-only source access to other registered games remains available through
-Factory for cross-reference. Shared tools do not grant writes to their mutable
-state. Ordinary analysis and source browsing do not require a full replay.
+Browse other game trees read-only with local Bash for cross-reference; no
+Factory MCP workflow is required. Shared tools do not grant writes to another
+game's mutable state. Ordinary analysis and source browsing do not require a
+full replay.

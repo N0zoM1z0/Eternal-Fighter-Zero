@@ -69,8 +69,9 @@ strict receipts in `docs/evidence/`.
 The [current handoff](docs/RE_HANDOFF.md) lists the remaining substantial owners
 and active candidates. Nagamori's complete state candidate is still unaccepted:
 its native build is one byte too long, with a register-allocation gap in states
-306..309. Shiori, Mai, Kanna, Kano, NayukiB, Minagi effects, renderer candidates
-and Scene2 preparation also retain separate unresolved work. Old patched-image
+306..309. Shiori, Mai, Kanna, Kano, NayukiB, the nine graphics owners
+and Scene2 preparation also retain separate unresolved work. Minagi effects
+and state are accepted; use the ledgers for current ownership. Old patched-image
 and prefix comparisons do not establish Exact acceptance.
 
 Original translation-unit partitioning, linked data/resources, the full Windows
@@ -139,7 +140,7 @@ are open. [Oracle contract](docs/ORACLES.md), [workflow](docs/RE_WORKFLOW.md).
 | --- | --- |
 | `config/` | target/tool locks, build recipes and independent progress ledgers |
 | `src/` | handwritten natural C/C++ reconstruction |
-| `workbench/` | active unfinished candidates and a required isolated Nagamori view |
+| `workbench/` | unfinished candidates and required isolated Nagamori/Nanase declaration views |
 | `probes/` | compiler/linker/resource smoke inputs |
 | `scripts/` | verification, Ghidra, build, exact comparison and reporting |
 | `docs/` | handoff, durable findings, workflow and comparison evidence |

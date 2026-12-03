@@ -27,8 +27,8 @@ predicate order, opponent-first position additions and child-flag != 4 branches.
 The actual accepted Character04ConstructorFields view supplies child storage
 without shared-header changes. The final state calls the independently
 accepted opponent SetCharacterTint(unsigned char,int) helper at 00410AC0.
-The old `../character04-state` assembly-bearing reference is not used for
-codegen or acceptance; retain it only until this natural replacement converges.
+This complete natural source supersedes the removed assembly-bearing draft.
+Its old patched-image equality did not establish native Exact acceptance.
 
 The canonical unaccepted recipe is `character-04-slot06`. Reproduce only this
 complete owner through the serial one-CPU frontend:
