@@ -665,9 +665,12 @@ address,origin,status,evidence
 0x0077856B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x007785C2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x00778600,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077893D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
+0x00778951,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x00778970,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077897A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x00778984,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#unnamed-crt-integer-and-mantissa-helpers
+0x0077898F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x007789AB,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x007789D0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x007789F4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
@@ -969,6 +972,8 @@ address,origin,status,evidence
 0x00784B51,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784C78,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784CE1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784D69,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
+0x00784D6E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x00784E15,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784E94,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784ED7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
@@ -980,6 +985,7 @@ address,origin,status,evidence
 0x007854B1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
 0x00785571,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x007856A1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x007857F0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x00785830,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00785891,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00785914,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners

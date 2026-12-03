@@ -672,6 +672,7 @@ address,end,size,status,evidence
 0x00782F65,0x00782F93,46,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F93,0x00782FC0,45,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00784A20,0x00784A6E,78,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x007857F0,0x00785824,52,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x00785830,0x00785891,97,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00785AB8,0x00785AD4,28,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782A70,0x00782A8C,28,reviewed,docs/KNOWLEDGE_BASE.md#missing-runtime-definitions-in-inventory-gaps
@@ -782,6 +783,8 @@ address,end,size,status,evidence
 0x007782A0,0x0077834E,174,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
 0x0077B50C,0x0077B52C,32,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077B55C,0x0077B565,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
+0x0077893D,0x00778951,20,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
+0x00778951,0x00778961,16,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x00778970,0x0077897A,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077897A,0x00778984,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x00780205,0x00780265,96,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion
@@ -813,6 +816,7 @@ address,end,size,status,evidence
 0x0077EFE4,0x0077F0AC,200,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x0077F0AC,0x0077F0CE,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x00779C63,0x00779C9F,60,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
+0x0077898F,0x007789AB,28,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x007789AB,0x007789D0,37,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
 0x0077C568,0x0077C599,49,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
 0x0077FA1A,0x0077FA23,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
@@ -948,6 +952,8 @@ address,end,size,status,evidence
 0x00784B51,0x00784C78,295,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784C78,0x00784CE1,105,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784CE1,0x00784D69,136,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784D69,0x00784D6E,5,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
+0x00784D6E,0x00784E15,167,reviewed,docs/KNOWLEDGE_BASE.md#crt-pure-virtual-dispatch-and-integer-conversion
 0x00784E15,0x00784E94,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784E94,0x00784ED7,67,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784ED7,0x007850A0,457,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges

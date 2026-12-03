@@ -11997,6 +11997,26 @@ precision owner. All contributions also compare at actual linked placements
 in unexecuted pinned-library probes. Local evidence: `.analysis/crt-gap-77ecfc`,
 `.analysis/crt-gap-77efdc`, and `.analysis/crt-gap-77fa23`.
 
+### CRT pure virtual dispatch and integer conversion
+
+The pinned MT `purevirt.obj` owns the 20-byte `__purecall` at `0077893D`,
+the 16-byte handler setter at `00778951`, and the four-byte zero-fill
+`___pPurecall` at `007B129C`. The handler cell ends at the independently
+placed startup BSS. Its code references, eight raw base `Secondary` vtable
+fields and the fatal exit call are independently bound. Substituting the
+four-byte keyboard latch for the handler cell fails. Fifteen INT3 bytes
+follow the setter; they are not part of its body.
+
+`atox.obj` accounts for the full `_atol`, its separate five-byte `_atoi`
+tail entry, and `__atoi64` (167 bytes). `llmul.obj` supplies the true
+52-byte `__allmul` at `007857F0` with both RET 16 exits. `abs.obj` supplies
+`_abs` (11 bytes) and the adjacent `__abs64` (28 bytes). TH075's known
+absolute-value pair and multiply helper identify library candidates, not EFZ
+addresses. All eight complete bodies (435 bytes, 14 fields) also match at
+actual linked placements in a stub-free, unexecuted console probe. The six
+previously missing owners are classified as vendor code. Local evidence:
+`.analysis/crt-gap-784d69` and the corresponding member candidate directories.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in
