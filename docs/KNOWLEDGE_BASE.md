@@ -11893,6 +11893,14 @@ the ordinary payload and all actual fields, still with 40 native differences.
 Do not infer original `/GS-` solely from the absence of a cookie in this owner.
 The current shared declarations and profile remain unchanged.
 
+[Tick-result controls](../workbench/character19-slot06/README.md#tick-result-value-flow-and-case-order-controls)
+distinguish a materialized inline word return from a reference to the updated
+counter: the former grows the owner by fourteen bytes; the latter preserves
+the ordinary payload and 40-byte gap. Negated timing, a real call in the
+state-store RHS and whole-owner implicit member access are also neutral.
+Swapping state256/257 changes the physical entries and fails strict bindings.
+The selected source and profile remain unchanged.
+
 The [allocator-entry binding measurement](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
 classifies all 29 requests without a same-opcode MOV emission: each is already
 bound to EAX after an independently reviewed `__ftol2` call, and none advances

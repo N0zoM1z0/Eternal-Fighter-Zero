@@ -428,3 +428,27 @@ used member offsets, checked by compilation assertions. With this view,
 destinations, retaining the 40-byte gap and frame 0x244. Thus the absent native
 cookie does not independently prove `/GS-`: provisional padding declarations
 can trigger protection. Neither the shared view nor selected profile changes.
+
+## Tick-result value flow and case-order controls
+
+All controls use the complete owner and remain unselected. "Same" means the
+entire ordinary payload and all 1,205 actual field destinations agree, with
+the same 40 native differences.
+
+| Control | Complete result |
+| --- | --- |
+| `if (!(++field000c < frameDuration))` | Same |
+| Actual forced-inline member increment, ignored word or reference return | Same; only Slot06 emitted |
+| Consume its mutable/const reference return in the timing predicate | Same; only Slot06 emitted |
+| Consume its word return in the timing predicate | 59,159 bytes; result spill at EBP-0x52, frame 0x248 and receiver EBP-0x58 |
+| Put the real ResetFrame call in the state259 assignment's comma RHS | Same |
+| Use implicit member access throughout the complete flattened source | Same; covers all 4,386 explicit `this->` occurrences |
+
+Returning the updated counter by value preserves a real result home; a
+reference avoids that copy without supplying the missing register phase.
+
+Swapping the real state256/257 source blocks preserves the 59,145-byte extent
+and selector bytes, but moves table destinations 0x68/0x69 from owner offsets
+0xC4A7/0xC610 to 0xC767/0xC4A7. Strict comparison rejects the changed field inventory.
+The moved state256 still uses ECX for its first tick receiver. This control
+changes physical layout and does not close the allocation gap.
