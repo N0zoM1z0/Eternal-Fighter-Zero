@@ -370,6 +370,17 @@ The actual Standard compiler also keeps MOVZX/32-bit ADD for
 extent remains 59,144 bytes with 1,205 fields and the ECX tick receiver;
 converting the result does not restore the native word arithmetic.
 
+Three further complete-owner controls use the actual Standard compiler and
+private views, with the existing size assertions enabled. Replacing the two
+adjacent animation counters with a two-element unsigned-short array preserves
+the entire ordinary code and all 1,205 actual relocation destinations; only
+local label spellings change. A full-width 16-bit counter bitfield instead
+grows the owner to 62,970 bytes. Neither representation closes the gap.
+The standalone `field000c += 1;` also emits MOVZX and a 32-bit ADD, even when
+its result is discarded: 59,144 bytes and 1,205 fields. Strict comparison
+rejects both changed extents. These controls are unselected; keep the native
+word increment and the same 40-byte baseline.
+
 Two finite naming controls are also neutral: renaming the three real locals
 to duration/frameCount/effectSpawn, and renaming the class to Kanna. Each
 reproduces the entire ordinary payload and relocation inventory, with all

@@ -11875,6 +11875,11 @@ Standard compilation of an explicit unsigned-short conversion on the compound
 result still retains the 32-bit ADD and 59,144-byte extent, so this conversion
 does not repair the native word update. Two explicit local/class naming
 controls also preserve the complete ordinary payload.
+An actual Standard counter-array view is likewise neutral after complete
+original-bound comparison. A full-width counter bitfield grows the owner to
+62,970 bytes. Discarding a standalone `field000c += 1;` result still widens
+the ADD, giving 59,144 bytes; both changed extents fail the strict boundary.
+No alternative source/view is retained.
 Placing the other twelve Kanna methods before Slot06 does not change its
 40-byte gap; all twelve bodies, the name literal and vtable still compare
 exactly. This complements the earlier Slot06-first grouped control without
