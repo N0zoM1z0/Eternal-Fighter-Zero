@@ -150,9 +150,8 @@ These library reviews add no authored source/Exact count.
 
 The [formatter output graph](KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers)
 now closes `__output` / 2,042 including its table, the three private write
-helpers, vsprintf/vscprintf and the scalar new wrapper. The independent
-flsbuf context has a complete boundary but is not yet an implementation
-comparison. The later allocator review closes nh_malloc and malloc.
+helpers, vsprintf/vscprintf and the scalar new wrapper. The later lowio review closes
+flsbuf, and the allocator review closes nh_malloc and malloc.
 Only `reader-printf` was cold
 replayed; the existing `startup-main` object was compared without rebuild.
 
@@ -202,10 +201,11 @@ ranges. The game startup object was compared without rebuilding.
 The [stdio initialization](KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization)
 review closes the whole initial FILE carrier, handle array/count, six
 zero-fill definitions, initializer registration and ten code owners.
-Flsbuf now has the defining iob/badioinfo, isatty and getbuf bindings.
-Next bind the actual write and seek/handle children; then recover the
-complete stdio cleanup and doexit ranges. TH075 R120/R125/R133/R134 are
-investigation maps, not EFZ proofs.
+The [lowio follow-up](KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners)
+closes flsbuf and the full EFZ write, seek, handle-lock/allocation and close
+paths. Next bind stdio's flush/close wrappers and the genuine pre-terminator
+callback for doexit. TH075 R120/R125/R132–R134 are investigation maps, not
+EFZ proofs; the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

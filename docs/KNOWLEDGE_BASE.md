@@ -13559,3 +13559,54 @@ Private reproducer `.analysis/review_crt_stdio_state.py` records code,
 complete FILE data, loader-zero storage, close context and registration in
 `.analysis/crt-origin-review/stdio/stdio-state-origin.json`. No source,
 native cohort or historical certificate changed.
+
+### CRT complete lowio handle seek write and close owners
+
+Seventeen complete vendor definitions match 3,085 code bytes and all 162
+original fields, plus eight complete owned scopes. This resolves flsbuf
+and the underlying write/seek/handle/close chain. No runtime I/O behavior,
+linked SafeSEH, game source or authored Exact count is inferred.
+
+| Actual symbol | Entry | Complete bytes |
+| --- | --- | ---: |
+| __flsbuf | 0077AB22 | 281 |
+| __lseek_lk | 0077FC98 | 116 |
+| __lseek | 0077FD0C | 171 |
+| __write_lk | 0077FDB7 | 462 |
+| __write | 0077FF85 | 171 |
+| __set_osfhnd | 00783B95 | 124 |
+| __free_osfhnd | 00783C11 | 127 |
+| __get_osfhandle | 00783C90 | 65 |
+| __lock_fhandle | 00783CD1 | 160 |
+| __unlock_fhandle | 00783D71 | 34 |
+| __alloc_osfhnd | 00783D93 | 380 |
+| __open_osfhandle | 00783F0F | 199 |
+| __lseeki64_lk | 00783FD6 | 131 |
+| __lseeki64 | 00784059 | 190 |
+| __commit | 007853F5 | 188 |
+| __close_lk | 00785891 | 131 |
+| __close | 00785914 | 155 |
+
+The independent CRT startup, allocator, lock and SEH owners bind the full
+handle operations together with the actual named Kernel32 IATs, whole
+pioinfo/nhandle and app type definitions. Whole seek and write code retains
+the original checked and locked paths, signed or 64-bit offsets, append
+seek, text conversion and original error slots. Flsbuf's +32/+64 FILE
+references point to actual stdout/stderr in the full 640-byte initializer,
+and badioinfo remains the separate 36-byte carrier.
+
+The lock allocator's actual two-record scope is 24 bytes; a 12-byte prefix is
+explicitly rejected. The seven other scopes are complete 12-byte definitions.
+The four old cleanup candidates at 0077FD93, 0078000C, 00783D68 and 0078598B
+are actual same-section local labels. The enclosing parents include their
+separate EH heads and every byte; no additional owner counts are assigned.
+
+TH075 R132/R133 provides the comparable source graph, not EFZ addresses.
+Its read path is not carried over: EFZ has zero full layout candidates for
+the selected 475-byte MT read body and two ambiguous layout candidates for
+its generic 171-byte wrapper. Neither is accepted as an EFZ read identity.
+This bounded check does not exclude a different linked read implementation.
+
+Private reproducer `.analysis/review_crt_lowio_chain.py` retains typed
+code/scope comparisons in `.analysis/crt-origin-review/lowio/lowio-chain-origin.json`.
+No compiler or whole-cohort replay was needed.
