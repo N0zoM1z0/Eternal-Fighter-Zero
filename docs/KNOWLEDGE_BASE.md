@@ -12913,3 +12913,58 @@ No source, shared header, profile, recipe or historical certificate changed;
 no compiler cohort or authored Exact credit is added. This closes the old
 isdigit dependency of the complete strgtold12 parser; next compare that whole
 1,076-byte owner and its 48-byte table, not a prefix.
+
+
+### CRT complete decimal parser and conversion consumers
+
+The MT ___strgtold12 owner at 0078309E..007834D2 now closes complete library
+origin review: 1,028 code bytes plus its entire 48-byte owned table, all 1,076
+bytes and 26 original-bound fields, zero differences. The previously reviewed
+full boundary remains valid. The provisional inventory span is corrected from
+1,028 to 1,076, while body_size/body_ranges still describe the actual 1,028
+instruction bytes rather than misclassifying pointer data as code.
+
+All thirteen local fields are source-defined: one table-address operand and
+twelve case pointers. The table begins at 007834A2; every destination is an
+original instruction start at the actual source-defined offset. The native
+unsigned guard retains upper bound eleven. All 353 instructions, 96 direct
+branches, one indirect dispatch and the final RET are included and reachable.
+No table, alignment byte, branch or exceptional numeric path is masked.
+
+Five isdigit calls use the independently closed full 58-byte owner. The
+remaining external fields bind the separately complete mtold12/multtenpow12
+helpers, real /GS cookie/checker contracts and the whole twelve-byte nlsdata1
+initializer. Its decimal separator remains a BYTE at source offset four,
+not an invented pointer alias. Locale update/API implementation dependencies
+retain their open status beneath the already bound callable identities.
+
+The actual parser consumers also compare completely in sequence:
+
+| Source symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| __atodbl | 0077F47A | 0077F4B7 | 61 | 4 |
+| __atoldbl | 0077F4B7 | 0077F4F5 | 62 | 4 |
+| __atoflt | 0077F4F5 | 0077F532 | 61 | 4 |
+| __fassign | 00779D04 | 00779D42 | 62 | 2 |
+
+The two duplicated FID_conflict:__atodbl names are replaced by the actual
+source definitions: the second invokes ld12tof, not ld12tod. Atoldbl retains
+its distinct parser argument value one and ld12told route. All three preserve
+the original parser/converter call sequence, stack cleanup and cookie check;
+no return-status or private-type ABI is fabricated from their names.
+
+Fassign retains its real selector-dependent eight/four-byte writes. The float
+path reuses the selector argument's stack slot as its conversion destination;
+the double path copies both DWORDs from its real eight-byte local. Both native
+returns are kept. These four full consumers add 246 bytes/fourteen fields;
+the five complete contributions total 1,322 bytes, including the 48-byte table,
+and all forty fields compare strictly. No owned tables or EH data are omitted.
+
+Reproducer `.analysis/review_crt_parser_chain.py` saves every full owner, all
+original declarations, the entire table, CFGs and consumer ordering in
+`.analysis/crt-origin-review/decimal/parser-chain-origin.json`. No source,
+header, profile, recipe or historical certificate changed; no native compiler
+cohort or authored Exact credit is added. Numeric/runtime equivalence and
+current locale state remain later phases. Output formatting still needs its
+remaining write/allocation/dispatch identities; parser closure does not close
+that separate 2,042-byte owner.

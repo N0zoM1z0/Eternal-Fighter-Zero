@@ -723,7 +723,7 @@ address,origin,status,evidence
 0x00779C63,unknown,unreviewed,
 0x00779C9F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x00779CEA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
-0x00779D04,unknown,unreviewed,
+0x00779D04,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x00779D42,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x00779D5F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
 0x00779E0D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-decimal-separator-definition-and-format-conversion-chain
@@ -834,9 +834,9 @@ address,origin,status,evidence
 0x0077F3D2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
 0x0077F3E8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-float-double-format-records-and-wrappers
 0x0077F3FE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-mantissa-conversion-callees
-0x0077F47A,unknown,unreviewed,
-0x0077F4B7,unknown,unreviewed,
-0x0077F4F5,unknown,unreviewed,
+0x0077F47A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
+0x0077F4B7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
+0x0077F4F5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x0077F540,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F87D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x0077F8F4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -910,7 +910,7 @@ address,origin,status,evidence
 0x00782F65,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782F93,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782FC0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
-0x0078309E,unknown,unreviewed,
+0x0078309E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x007834D2,unknown,unreviewed,
 0x0078351E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
 0x00783C11,unknown,unreviewed,

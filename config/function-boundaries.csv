@@ -788,3 +788,7 @@ address,end,size,status,evidence
 0x00782E48,0x00782EBF,119,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
 0x00780265,0x0078028C,39,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
 0x0077EDAF,0x0077EDE9,58,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
+0x0077F47A,0x0077F4B7,61,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
+0x0077F4B7,0x0077F4F5,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
+0x0077F4F5,0x0077F532,61,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
+0x00779D04,0x00779D42,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers

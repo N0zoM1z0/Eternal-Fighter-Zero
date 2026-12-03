@@ -325,10 +325,9 @@ implementation, as with accepted runtime callers. In particular:
   Its RET precedes reachable trailing blocks; the complete end is 007837AC.
   This also closes MT __fltout2 0077F9AE, all 108 bytes/five relocations.
   Reproducer `.analysis/review_crt_i10.py`; private decimal report. No authored
-  Source/Exact credit. Next conversion candidate ___strgtold12 has a full MT
-  extent of 1,076 bytes (1,028 code plus 48 owned table), not the provisional
-  1,028-byte span; _isdigit and its TLS/locale dependencies still need
-  independent binding before closure.
+  Source/Exact credit. The full 1,076-byte parser (1,028 code plus its whole
+  48-byte table) and actual conversion consumers are now closed below; its
+  old provisional 1,028-byte span was incomplete.
 - The entire twelve-byte MT/ST nlsdata1.obj initializer is uniquely exact at
   0078F7D0..0078F7DC, independently binding ___decimal_point at offset four
   (a directly read separator byte, not a pointer). This closes all five MT
@@ -343,22 +342,23 @@ implementation, as with accepted runtime callers. In particular:
   fill the reviewed gap before fassign. positive includes equality to zero;
   cfltcvt's default routes to cftog, not just an assumed g/G restriction.
   Reproducer `.analysis/review_crt_format_post.py`; private decimal report.
-  _isdigit's dependencies contain SEH in locale update and calloc; they remain
-  open rather than being bound from a caller alone. The larger __output has
+  Isdigit's code now closes through independent call contracts below; locale
+  update/calloc implementations still remain open. The larger __output has
   a now-reviewed complete boundary of 2,042 bytes, including its 32-byte table;
   strgtold12's complete 1,076-byte boundary includes its 48-byte table too.
-  Origins remain open. All native branches and table entries are reviewed,
-  without promoting provisional external operands to code Exact. The complete
+  Output origin remains open; parser origin closes below. Native branches and
+  table entries are reviewed without promoting provisional external operands
+  to code Exact. The complete
   output lookup (89 bytes), null strings (21) and writable pointer pair (8,
   two independent relocations) also match MT/ST. Reproducer
   `.analysis/review_crt_parser_output_boundaries.py`; private decimal report.
-  Output still needs write helpers, wctomb, malloc and cfltcvt_tab;
+  Output still needs write helpers, malloc and cfltcvt_tab;
   the last table initially points six times to the trap, not the converters.
 - __cfltcvt_init 0077834F now has a complete 56-byte boundary (eight
   instructions). Its six stores assign cfltcvt/cropzeros/fassign/forcdecpt/
   positive/cfltcvt at 0078F0D0..0078F0E8. Slots zero and five share cfltcvt.
-  The separate 24-byte cmiscdat.obj initializer has six trap references;
-  __fptrap/amsg_exit and two conversion callees remain independently unproved.
+  The separate 24-byte cmiscdat.obj initializer has six trap references.
+  Trap/table and forcdecpt identity remain open; fassign closes below.
   This closes only the boundary and assignment map, not origin/data Exact.
   Private reproducer `.analysis/review_crt_float_dispatch.py`; float-init report.
 - Complete CTYPE defaults are independently bound in MT/ST: all 1,284
@@ -502,9 +502,16 @@ implementation, as with accepted runtime callers. In particular:
   cleanup candidate. Worker/lock/refcount/EH implementations stay open; no
   updater origin credit. Reproducer `.analysis/review_crt_locale_contracts.py`;
   private locale report. No source or native cohort changes.
-- Next: isdigit is now independently closed; compare all 1,076 bytes of
-  strgtold12 including its whole 48-byte table, then its actual conversion users.
-  Keep other ambiguous state/EH implementations open until full evidence exists.
+- Full MT decimal parser now closes all 1,076 bytes/26 fields: 1,028 code
+  and all 48 owned table bytes, twelve original-bound destinations, real guard
+  eleven, 353 instructions/96 direct branches. Correct the inventory span while
+  retaining body_size=1,028 actual code bytes. Three distinct atodbl/atoldbl/
+  atoflt consumers and fassign also close all 246 bytes/fourteen fields, with
+  correct float/double names and actual stack-slot reuse. Reproducer
+  `.analysis/review_crt_parser_chain.py`; decimal report. No authored Exact credit.
+- Next: remaining output write/allocation/dispatch identities, forcdecpt's
+  tolower path, or independent heap/I/O defining groups. Keep ambiguous state
+  and EH implementations open until complete evidence exists.
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention
