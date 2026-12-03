@@ -754,6 +754,12 @@ internal branch bounds and RET 0x2C were rechecked; all four sibling bodies
 are byte-identical. The destination lock home and branch-local register loops
 remain different. Local comparison: `.analysis/special-key-direct`.
 
+Holding a destination pixel pointer for both the leftward tap and the store
+was tested separately. Its spills increase the full candidate to 907 bytes
+and 844 differences. The indexed form was restored: 871 bytes, 802
+differences, the native frame, and four unchanged sibling bodies. Local
+control: `.analysis/special-tap`.
+
 The ordinary, blended, tint, shadow and special rendering kernels now all have
 natural C++ semantic owners in `src/VideoCharacterDraw.cpp` and focused build
 units. None has passed complete strict code comparison. The target bodies use
