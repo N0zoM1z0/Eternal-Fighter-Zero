@@ -1,114 +1,112 @@
 #!/usr/bin/env python3
-"""Selected VC7.1 proof for natural 320x240->640x480 conversion candidate.
+"""Compare the complete unaccepted ConvertBackBuffer owner without masking."""
+from __future__ import annotations
 
-This is NOT an Exact claim; the whole native owner remains 403 bytes.
-"""
+import argparse
+import csv
+import hashlib
+import importlib.util
+import json
+import re
+import struct
+import subprocess
+import sys
 from pathlib import Path
-import hashlib,json,re,subprocess,sys
-ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'scripts'))
-from common import verify_target,target_bytes,sha256
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
 from coff import object_function
-from native_build import compile_source
+from common import load_units, sha256, target_bytes, verify_target
+from oracle import replay_relocations, verify_boundary, verify_receipt
 
-SRC=ROOT/'workbench/video-convert-backbuffer/VideoConvert-natural.cpp'
-OBJ=ROOT/'build/video-convert-backbuffer/VideoConvert-natural.obj'
-LOG=ROOT/'.analysis/build/video-convert-backbuffer-natural.log'
-EVIDENCE=ROOT/'docs/evidence/video-convert-backbuffer-natural-progress.json'
-ADDR=0x0040B440
-ORIGINAL_SIZE=403
-SYMBOL='?ConvertBackBuffer@Video@@QAEHXZ'
-MAKE_RECT='?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z'
+UNIT = "video-convert-back-buffer"
+ARTIFACTS = ROOT / ".analysis/video-loop-review"
+EVIDENCE = ROOT / "docs/evidence/video-convert-backbuffer-natural-progress.json"
 
-def instruction_rows(code: bytes, suffix: str):
-    binary=ROOT/'.analysis/probes/video-convert-backbuffer'/f'{suffix}-verified.bin'
-    binary.parent.mkdir(parents=True,exist_ok=True)
-    binary.write_bytes(code)
-    result=subprocess.run(
-        ['objdump','-w','-z','-D','-b','binary','-m','i386','-Mintel',str(binary)],
-        text=True,capture_output=True,check=True).stdout
-    rows=[]
-    for line in result.splitlines():
-        match=re.match(r'^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2}\s+)+)\s+(.+)',line)
-        if match:
-            rows.append((int(match.group(1),16),bytes.fromhex(match.group(2)),
-                         match.group(3).strip()))
-    if sum(len(row[1]) for row in rows)!=len(code):
-        raise AssertionError(('partial native function disassembly',suffix))
-    return rows
 
-def com_calls(rows):
-    result=[]
-    for _offset,_bytes,asm in rows:
-        match=re.fullmatch(r'call\s+(?:DWORD PTR )?\[[a-z]{3}\+0x([0-9a-f]+)\]',asm)
-        if match:result.append(int(match.group(1),16))
-    return result
+def decode(blob: bytes, address: int, name: str) -> dict:
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    binary = ARTIFACTS / f"{name}.bin"
+    binary.write_bytes(blob)
+    listing = subprocess.check_output(
+        ["objdump", "-w", "-D", "-b", "binary", "-m", "i386", "-Mintel",
+         "--adjust-vma=" + hex(address), str(binary)], text=True,
+    )
+    binary.with_suffix(".asm").write_text(listing)
+    rows = [(int(m[1], 16), bytes.fromhex(m[2]), m[3]) for line in listing.splitlines()
+            if (m := re.match(r"\s*([0-9a-f]+):\s+((?:[0-9a-f]{2}\s+)+)\s+(.+)", line))]
+    if not rows or b"".join(row[1] for row in rows) != blob or rows[-1][2] != "ret":
+        raise ValueError(f"invalid complete {name} extent or return ABI")
+    entries = {row[0] for row in rows}
+    for _, _, asm in rows:
+        if "(bad)" in asm or asm.startswith((".byte", "int3")):
+            raise ValueError(f"unexpected instructions in {name}")
+        if asm.startswith("j") and int(asm.split()[1], 16) not in entries:
+            raise ValueError(f"branch in {name} outside decoded owner")
+    calls = [asm for _, _, asm in rows if asm.startswith("call")]
+    if len(calls) != 3 or calls[0].split()[1] != "0x40c590":
+        raise ValueError(f"unexpected calls in {name}")
+    slots = [int(m[1], 16) for c in calls[1:]
+             if (m := re.fullmatch(r"call\s+DWORD PTR \[[a-z]{3}\+0x([0-9a-f]+)\]", c))]
+    if slots != [0x64, 0x80]:
+        raise ValueError(f"Lock/Unlock dispatch changed in {name}")
+    return dict(size=len(blob), instructions=len(rows), com_slots=slots,
+                frame=int(rows[2][2].split(",")[1], 16), sha256=hashlib.sha256(blob).hexdigest())
 
-def verify():
-    source=SRC.read_text()
-    for bad in ('__asm','__emit','_emit','PADDING','FUN_','param_1'):
-        if bad in source:raise AssertionError(('non-natural source',bad))
-    for required in ('Video::ConvertBackBuffer()', 'MakeSurfaceRect(0, 0, 640, 480)',
-                     'base[y * surface.lPitch + x]', 'y * 2 * surface.lPitch + x * 2',
-                     'base[offset] = pixel;', 'base[offset + 1] = pixel;',
-                     'base[offset + surface.lPitch + 1] = pixel;',
-                     'base[offset + surface.lPitch] = pixel;',
-                     'for (int y = 239; y >= 0; --y)', 'for (int x = 319; x >= 0; --x)',
-                     'backSurface->Lock','result = backSurface->Unlock'):
-        if required not in source:
-            raise AssertionError(('missing in-place 2x2 expansion operation',required))
-    original=target_bytes(verify_target(),ADDR,ORIGINAL_SIZE)
-    compile_source(SRC,OBJ,['/Od','/G6','/MT','/Gy','/W3'],LOG)
-    candidate,relocations=object_function(OBJ,SYMBOL)
-    if len(relocations)!=1 or relocations[0]['symbol']!=MAKE_RECT or relocations[0]['type']!='REL32':
-        raise AssertionError(('unbound original native rectangle helper',relocations))
-    assert candidate[:5] == original[:5]
-    assert int.from_bytes(candidate[5:9], 'little') == int.from_bytes(original[5:9], 'little') == 0xbc
-    native_rows=instruction_rows(original,'original')
-    candidate_rows=instruction_rows(candidate,'candidate')
-    native_com=com_calls(native_rows)
-    candidate_com=com_calls(candidate_rows)
-    if native_com!=candidate_com or native_com!=[0x64,0x80]:
-        raise AssertionError(('DirectDraw Lock/Unlock COM dispatch changed',
-                              native_com,candidate_com))
-    if candidate==original:
-        raise AssertionError('Unexpected byte Exact; complete native proof and formal ledger required')
-    receipt=json.loads(OBJ.with_suffix('.build.json').read_text())
-    if receipt['source_sha256']!=sha256(SRC) or receipt['object_sha256']!=sha256(OBJ):
-        raise AssertionError('stale pinned compiler receipt')
-    report={
-      'schema_version':1,
-      'status':'video-convert-backbuffer-320x240-to-640x480-natural-cpp-prototype-not-exact',
-      'original':{'address':hex(ADDR),'full_function_bytes':ORIGINAL_SIZE,
-                  'sha256':hashlib.sha256(original).hexdigest(),
-                  'instruction_count':len(native_rows), 'stack_frame_bytes': 0xbc,
-                  'ordered_com_vtable_offsets':[hex(x) for x in native_com],
-                  'native_make_surface_rect_address':'0x0040C590'},
-      'candidate':{'source':str(SRC.relative_to(ROOT)), 'source_sha256':sha256(SRC),
-                   'code_sha256':hashlib.sha256(candidate).hexdigest(),
-                   'full_function_bytes':len(candidate),
-                   'native_size_delta':len(candidate)-ORIGINAL_SIZE,
-                   'instruction_count':len(candidate_rows), 'stack_frame_bytes': 0xbc,
-                   'coff_relocations':relocations,
-                   'ordered_com_vtable_offsets':[hex(x) for x in candidate_com],
-                   'toolchain_lock_sha256':receipt['toolchain_lock_sha256']},
-      'source_contains_inline_assembly_or_padding':False,
-      'strict_function_exact':False,
-      'strict_whole_owner_exact':False,
-      'qualification':(
-        'Full ordinary C++ algorithm for bottom-up/right-to-left in-place '
-        '8-bit 2x2 pixel expansion. The native SurfaceRect sret helper and '
-        'both DirectDraw Lock/Unlock virtual dispatch positions were verified '
-        'by original PE disassembly and compiled COFF. Original machine body '
-        'is 403 bytes; the candidate now has the original 0xBC local frame but differs in pixel-loop '
-        'register/codegen; no native runtime or full byte equivalence is claimed. '
-        'Remain outside implemented/matches Exact ledger.'
-      )
-    }
-    EVIDENCE.parent.mkdir(parents=True,exist_ok=True)
-    EVIDENCE.write_text(json.dumps(report,indent=2)+'\n')
-    print('Video::ConvertBackBuffer:',ORIGINAL_SIZE,'native bytes,',
-          len(candidate),'natural C++ bytes, 1 native-bound helper,',
-          len(native_com),'COM calls, STRICT Exact false')
 
-if __name__=='__main__':verify()
+def compare() -> dict:
+    unit = load_units()[UNIT]
+    obj = ROOT / unit["object"]
+    receipt = verify_receipt(UNIT, unit, obj)
+    verify_boundary(unit)
+    image = verify_target()
+    start = unit["target_address"]
+    native = target_bytes(image, start, unit["size"])
+    original, = unit["relocations"]
+    field = original["offset"]
+    if native[field - 1] != 0xe8 or start + field + 4 + struct.unpack_from("<i", native, field)[0] != original["target"]:
+        raise ValueError("original relocation is not the named rectangle helper call")
+    with (ROOT / "config/matches.csv").open() as f:
+        helper, = (r for r in csv.DictReader(f) if r["symbol"] == original["symbol"])
+    extent = target_bytes(image, int(helper["address"], 0), int(helper["size"]))
+    if (int(helper["address"], 0) != original["target"]
+            or hashlib.sha256(extent).hexdigest() != helper["target_extent_sha256"]):
+        raise ValueError("rectangle helper does not have its complete original comparison")
+    code, relocs = object_function(obj, unit["symbol"])
+    actual, = relocs
+    if (actual["symbol"], actual["type"]) != (original["symbol"], original["type"]):
+        raise ValueError("unbound candidate relocation")
+    # For the diagnostic only, apply the independently identified callee at
+    # the actual candidate field. An exact unit also needs the native offset.
+    relocated, fields = replay_relocations(code, relocs, [dict(original, offset=actual["offset"])], start)
+    differences = sum(a != b for a, b in zip(native, relocated)) + abs(len(native) - len(relocated))
+    if not differences:
+        raise ValueError("candidate matches: run the canonical Exact gate instead")
+    return dict(
+        schema_version=1, result="extent-mismatch" if len(native) != len(code) else "mismatch",
+        acceptance_authority="none", target_address=f"0x{start:08X}",
+        original=decode(native, start, "ConvertNative"), candidate=decode(relocated, start, "VideoConvert-natural"),
+        original_field=original, actual_fields=fields, difference_count=differences,
+        target_sha256=hashlib.sha256(image).hexdigest(), source_sha256=receipt["source_sha256"],
+        object_sha256=sha256(obj), profile_sha256=receipt["profile_sha256"],
+        qualification="Complete byte union and actual helper field; no masked or prefix acceptance.",
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-build", action="store_true", help="use only a current selected object")
+    if not parser.parse_args().no_build:
+        spec = importlib.util.spec_from_file_location("build_unit", ROOT / "scripts/build-match-unit.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        builder.build_unit(UNIT)
+    proof = compare()
+    EVIDENCE.write_text(json.dumps(proof, indent=2) + "\n")
+    print(f"{UNIT}: {proof['candidate']['size']} / {proof['original']['size']} bytes, "
+          f"{proof['difference_count']} differences; {proof['result']}, not Exact.")
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

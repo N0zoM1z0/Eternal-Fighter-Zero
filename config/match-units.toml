@@ -2726,6 +2726,23 @@ symbol = "?FillRectangle@Video@@QAEHUSurfaceRect@@E@Z"
 target_address = 0x0040B300
 size = 308
 
+[units.video-convert-back-buffer]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "workbench/video-convert-backbuffer/VideoConvert-natural.cpp"
+dependencies = ["src/Engine.h", "src/Input.h"]
+object = "build/match-units/video-convert-back-buffer/VideoConvert-natural.obj"
+symbol = "?ConvertBackBuffer@Video@@QAEHXZ"
+target_address = 0x0040B440
+size = 403
+
+[[units.video-convert-back-buffer.relocations]]
+offset = 40
+type = "REL32"
+symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
+target = 0x0040C590
+evidence = "Complete original ConvertBackBuffer: MakeSurfaceRect call at 0040B467; independently exact surface-rect helper at 0040C590."
+
 [units.video-draw-blended-surface]
 artifact_kind = "coff"
 profile = "vc71-od-static"

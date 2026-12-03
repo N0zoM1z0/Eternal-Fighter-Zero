@@ -1,42 +1,50 @@
 {
   "schema_version": 1,
-  "status": "video-convert-backbuffer-320x240-to-640x480-natural-cpp-prototype-not-exact",
+  "result": "extent-mismatch",
+  "acceptance_authority": "none",
+  "target_address": "0x0040B440",
   "original": {
-    "address": "0x40b440",
-    "full_function_bytes": 403,
-    "sha256": "e33ce504109cc160a3c7e29a6fd2586956258c3eea4e7c69193f514260889b2f",
-    "instruction_count": 109,
-    "stack_frame_bytes": 188,
-    "ordered_com_vtable_offsets": [
-      "0x64",
-      "0x80"
+    "size": 403,
+    "instructions": 109,
+    "com_slots": [
+      100,
+      128
     ],
-    "native_make_surface_rect_address": "0x0040C590"
+    "frame": 188,
+    "sha256": "e33ce504109cc160a3c7e29a6fd2586956258c3eea4e7c69193f514260889b2f"
   },
   "candidate": {
-    "source": "workbench/video-convert-backbuffer/VideoConvert-natural.cpp",
-    "source_sha256": "115f6d34ec1df90b6791c7631ffd2c8fd76d529c0a7d42024f4ad5863a9399e0",
-    "code_sha256": "1d5660cad3317b46d8773de0e5020f9688f4237137b4202ce6693d4ecee1d4b2",
-    "full_function_bytes": 495,
-    "native_size_delta": 92,
-    "instruction_count": 113,
-    "stack_frame_bytes": 188,
-    "coff_relocations": [
-      {
-        "offset": 37,
-        "type_id": 20,
-        "type": "REL32",
-        "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
-      }
+    "size": 412,
+    "instructions": 104,
+    "com_slots": [
+      100,
+      128
     ],
-    "ordered_com_vtable_offsets": [
-      "0x64",
-      "0x80"
-    ],
-    "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287"
+    "frame": 188,
+    "sha256": "fa1d1b2ad7d4b6dc1a0e654f5bac5c1b82c0524586f0109802690e0879ad6e04"
   },
-  "source_contains_inline_assembly_or_padding": false,
-  "strict_function_exact": false,
-  "strict_whole_owner_exact": false,
-  "qualification": "Full ordinary C++ algorithm for bottom-up/right-to-left in-place 8-bit 2x2 pixel expansion. The native SurfaceRect sret helper and both DirectDraw Lock/Unlock virtual dispatch positions were verified by original PE disassembly and compiled COFF. Original machine body is 403 bytes; the candidate now has the original 0xBC local frame but differs in pixel-loop register/codegen; no native runtime or full byte equivalence is claimed. Remain outside implemented/matches Exact ledger."
+  "original_field": {
+    "offset": 40,
+    "type": "REL32",
+    "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+    "target": 4244880,
+    "evidence": "Complete original ConvertBackBuffer: MakeSurfaceRect call at 0040B467; independently exact surface-rect helper at 0040C590."
+  },
+  "actual_fields": [
+    {
+      "offset": 37,
+      "target": 4244880,
+      "type": "REL32",
+      "type_id": 20,
+      "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+      "evidence": "Complete original ConvertBackBuffer: MakeSurfaceRect call at 0040B467; independently exact surface-rect helper at 0040C590.",
+      "addend": 0
+    }
+  ],
+  "difference_count": 379,
+  "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+  "source_sha256": "9622b11dfe8c7a515875be47548899a053322331d5230f46aba91c44d9999ea6",
+  "object_sha256": "ba270c300a0b563b1f1763b181f973e1e3d019cfbad3c3dfe5a888c5fcca5ce1",
+  "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+  "qualification": "Complete byte union and actual helper field; no masked or prefix acceptance."
 }

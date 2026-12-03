@@ -9,31 +9,41 @@ extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
 int Video::ConvertBackBuffer()
 {
-    SurfaceRect bounds;
-    bounds = MakeSurfaceRect(0, 0, 640, 480);
     DDSURFACEDESC surface;
+    struct Expansion {
+        unsigned char *destination;
+        SurfaceRect bounds;
+        HRESULT result;
+        int x;
+        int y;
+        unsigned char *pixels;
+        unsigned char pixel;
+    } work;
+    work.bounds = MakeSurfaceRect(0, 0, 640, 480);
     surface.dwSize = sizeof(surface);
 
-    HRESULT result = backSurface->Lock(
-        reinterpret_cast<RECT *>(&bounds), &surface, 1, 0);
-    if (result != DD_OK) {
-        if (result == DDERR_SURFACELOST) return 0;
+    work.result = backSurface->Lock(
+        reinterpret_cast<RECT *>(&work.bounds), &surface, 1, 0);
+    if (work.result != DD_OK) {
+        if (work.result == DDERR_SURFACELOST) return 0;
         return 1;
     }
 
     // Index each valid row from the locked base. Do not form a pointer
     // before the allocation when the last row has been expanded.
-    unsigned char *base = static_cast<unsigned char *>(surface.lpSurface);
-    for (int y = 239; y >= 0; --y) {
-        for (int x = 319; x >= 0; --x) {
-            unsigned char pixel = base[y * surface.lPitch + x];
-            int offset = y * 2 * surface.lPitch + x * 2;
-            base[offset] = pixel;
-            base[offset + 1] = pixel;
-            base[offset + surface.lPitch + 1] = pixel;
-            base[offset + surface.lPitch] = pixel;
-        }
-    }
-    result = backSurface->Unlock(surface.lpSurface);
+    work.pixels = static_cast<unsigned char *>(surface.lpSurface);
+    work.y = 239;
+    do {
+        work.x = 319;
+        do {
+            work.pixel = work.pixels[work.y * surface.lPitch + work.x];
+            work.destination = work.pixels + (work.y * 2 * surface.lPitch + work.x * 2);
+            work.destination[0] = work.pixel;
+            work.destination[1] = work.pixel;
+            work.destination[surface.lPitch + 1] = work.pixel;
+            work.destination[surface.lPitch] = work.pixel;
+        } while (--work.x >= 0);
+    } while (--work.y >= 0);
+    work.result = backSurface->Unlock(surface.lpSurface);
     return 1;
 }

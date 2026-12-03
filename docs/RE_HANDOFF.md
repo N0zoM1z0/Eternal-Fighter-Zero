@@ -75,11 +75,11 @@ at 0040B440 / 403 bytes. DrawRemappedLine is now
 natural candidate and selected `video-copy-surface-640` recipe (763 / 1,005
 bytes, not Exact). The native three branch-local register loops remain open.
 [FillRectangle's natural candidate](../workbench/video-fill/README.md) has a
-selected `video-fill-rectangle` recipe (308 / 329 bytes, not Exact). The natural
-prototype in `workbench/video-convert-backbuffer` is also not Exact.
-The conversion expands in place from bottom/right; preserve the native four
-byte stores rather than inventing word writes. Related TH075/TH105 code is
-only a hypothesis until checked against canonical EFZ bytes.
+selected `video-fill-rectangle` recipe (308 / 329 bytes, not Exact).
+[ConvertBackBuffer](../workbench/video-convert-backbuffer/README.md) now has a
+selected `video-convert-back-buffer` recipe and a 412-byte candidate for its
+403-byte original. It expands in place from bottom/right; retain the four
+byte stores. Related TH075/TH105 code supplies hypotheses, not EFZ bytes.
 
 Minagi effects and state, Ayu effects and state, both Nanase effect/state modes,
 and the other ledgered owners are accepted. Old notes listing them as future
