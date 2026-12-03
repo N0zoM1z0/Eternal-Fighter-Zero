@@ -524,6 +524,16 @@ complete strict exact in `docs/evidence/device-exact.json`. Revalidation used
 seven cold source/profile artifacts for 34 new/shared-header-dependent bodies;
 configuration recipes were untouched.
 
+`src/DeviceMessages.cpp` now defines the 28 original diagnostics in a single
+507-byte CP932/ASCII carrier at `007875D8`. All nine `Device.cpp` methods also
+link without stubs or a CRT into a `/NOENTRY` probe (2,324 code bytes and 58
+fields). The linked bytes compare at their actual placements, and the same
+complete contributions match the canonical target. The DirectDraw adapter
+uses the independently verified hint-8 archive; both PE IATs bind the real
+DirectDrawCreate name. Equal-text title substitution fails. The local
+proof is `.analysis/device-link`; the probe was not run and does not include
+the renderer or original full-product placement.
+
 The global definition exposed a COFF-reader defect: VC7.1 advertises the `.bss`
 allocation size (133,144 bytes) with raw pointer zero, while the previous reader
 required that allocation to fit inside the object file. The reader now accepts
