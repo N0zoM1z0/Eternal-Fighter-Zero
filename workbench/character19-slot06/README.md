@@ -54,6 +54,13 @@ assertion was retained. The restored ordinary-profile full replay confirms the
 same 40-byte frontier. No source expression or declaration was retained solely
 to steer registers.
 
+A compound gravity update directly inside the crossing test checked whether
+sharing the assignment result changed register availability at the join.
+It moved the `FLD` ahead of the second receiver load at `00673A69`, adding
+six byte differences without closing the register gap. Both complete
+59,145-byte builds retain all 1,205 typed fields. The compound form was
+reverted and a selected replay restored the 40-byte baseline.
+
 Next: use a specific compiler value-lifetime or availability prediction near
 00673AAB, then compare the complete owner. `case-map.csv`,
 `case_codegen_support.py` and the existing scoped diagnostics provide local
