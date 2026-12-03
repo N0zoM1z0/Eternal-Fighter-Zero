@@ -151,8 +151,9 @@ These library reviews add no authored source/Exact count.
 The [formatter output graph](KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers)
 now closes `__output` / 2,042 including its table, the three private write
 helpers, vsprintf/vscprintf and the scalar new wrapper. The independent
-flsbuf, nh_malloc and malloc call contexts have complete boundaries but
-remain open at the implementation level. Only `reader-printf` was cold
+flsbuf context has a complete boundary but is not yet an implementation
+comparison. The later allocator review closes nh_malloc and malloc.
+Only `reader-printf` was cold
 replayed; the existing `startup-main` object was compared without rebuild.
 
 The fatal diagnostic [message carrier and lookup](KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup)
@@ -175,7 +176,7 @@ The [heap startup and small-block graph](KNOWLEDGE_BASE.md#crt-complete-heap-sta
 now binds __heap_init and its whole selector and arena initializer, plus
 termination and complete allocation/free/compaction paths. The general
 heap_alloc boundary now includes both the EH head and shared cleanup tail.
-Its SEH/lock dependencies and the outer public allocator still remain open.
+The later allocator review compares the complete implementation.
 
 The [unwind and frame-registration graph](KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners)
 now closes the whole SEH prolog, handler, validator and unwind/longjmp/NLG
@@ -198,10 +199,13 @@ pre-terminator/terminator ranges and their actual stdio cleanup identity.
 Startup still needs the thread/RTC/I/O/cinit calls and the other initializer
 ranges. The game startup object was compared without rebuilding.
 
-For flsbuf, the whole badioinfo definition is now bound; recover the whole
-iob/stdio initial state and actual handle/stream dependency graph rather
-than treating the remaining operands as declarations. TH075 R120/R133/R134
-are investigation maps, not EFZ proofs.
+The [stdio initialization](KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization)
+review closes the whole initial FILE carrier, handle array/count, six
+zero-fill definitions, initializer registration and ten code owners.
+Flsbuf now has the defining iob/badioinfo, isatty and getbuf bindings.
+Next bind the actual write and seek/handle children; then recover the
+complete stdio cleanup and doexit ranges. TH075 R120/R125/R133/R134 are
+investigation maps, not EFZ proofs.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

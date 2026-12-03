@@ -875,3 +875,13 @@ address,end,size,status,evidence
 0x00777E25,0x00777EA5,128,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
 0x00777EA5,0x00777ECD,40,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
 0x00777F05,0x00777F17,18,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-onexit-registration-and-table-operations
+0x0077BFF9,0x0077C1F7,510,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x00780030,0x00780074,68,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x00780074,0x0078009E,42,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x0077C1F7,0x0077C243,76,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x0078009E,0x007800A4,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x007800A4,0x0078014D,169,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x00780161,0x00780190,47,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x00780190,0x007801B3,35,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x007801B3,0x007801E2,47,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x007801E2,0x00780205,35,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization

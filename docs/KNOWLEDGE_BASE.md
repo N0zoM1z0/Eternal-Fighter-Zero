@@ -13511,3 +13511,51 @@ bindings. Private reproducer `.analysis/review_crt_onexit_chain.py` records
 the full code, scope, storage and registration proof in
 `.analysis/crt-origin-review/onexit/onexit-chain-origin.json`. No compiler
 ran, and no authored source or Exact entry changed.
+
+### CRT complete stdio storage and lowio initialization
+
+Ten complete pinned MT functions match 1,035 code bytes and 54 fields
+with zero differences. EFZ's actual PE entry, named startup/stream APIs,
+and the earlier independent allocator and lock owners anchor this graph.
+TH075 R125/R133 identifies the comparable source objects; it supplies no
+EFZ addresses. TH105's VC8 initstdio has a different 177-byte extent.
+
+| Actual symbol | Entry | Complete bytes |
+| --- | --- | ---: |
+| __ioinit | 0077BFF9 | 510 |
+| __ioterm | 0077C1F7 | 76 |
+| __getbuf | 00780030 | 68 |
+| __isatty | 00780074 | 42 |
+| ___iob_func | 0078009E | 6 |
+| ___initstdio | 007800A4 | 169 |
+| __lock_file | 00780161 | 47 |
+| __lock_file2 | 00780190 | 35 |
+| __unlock_file | 007801B3 | 47 |
+| __unlock_file2 | 007801E2 | 35 |
+
+Distinct complete startup, termination and handle query contexts bind the
+full 256-byte pioinfo pointer-array COMMON at 007B2A00 and four-byte
+nhandle COMMON at 007B29F0. The latter is corroborated by the complete
+isatty body. Initialization preserves the real inherited/standard handle
+paths and actual critical-section initialization. Isatty checks the handle
+index and returns the original FDEV mask rather than a normalized boolean.
+
+Both full lock/unlock FILE contexts are independently anchored by their
+named API fields and previously verified runtime lock calls. Their +0
+and +608 operands place the 640-byte FILE initializer at 0078F980
+independently of flsbuf's stdout/stderr uses. All 20 records and both
+stdin pointer/base relocations compare, with the actual complete 4,096-byte
+bufin COMMON. The nstream/piob COMMONs agree in independently anchored
+stdio-init and close-all contexts. Close-all's complete scope is reviewed
+as context only; fclose is not yet bound for full implementation acceptance.
+
+Getbuf preserves the allocation failure fallback and binds the whole
+four-byte cflush defining BSS, not a COMMON or arbitrary zero. The source
+stdio initializer's complete four-byte .CRT$XIC contribution locates
+uniquely at 0078F024, with all field bytes exact. This does not prove the
+neighboring termination contribution or current loaded handle/FILE contents.
+
+Private reproducer `.analysis/review_crt_stdio_state.py` records code,
+complete FILE data, loader-zero storage, close context and registration in
+`.analysis/crt-origin-review/stdio/stdio-state-origin.json`. No source,
+native cohort or historical certificate changed.

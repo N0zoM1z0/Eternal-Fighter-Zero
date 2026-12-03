@@ -772,7 +772,8 @@ address,origin,status,evidence
 0x0077BCC9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BE35,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BED7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
-0x0077BFF9,unknown,unreviewed,
+0x0077BFF9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x0077C1F7,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x0077C243,unknown,unreviewed,
 0x0077C2CB,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C2E5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
@@ -862,8 +863,14 @@ address,origin,status,evidence
 0x0077FDB7,unknown,unreviewed,
 0x0077FF85,unknown,unreviewed,
 0x0078000C,unknown,unreviewed,
-0x00780030,unknown,unreviewed,
-0x00780074,unknown,unreviewed,
+0x00780030,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x00780074,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x0078009E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x007800A4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x00780161,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x00780190,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x007801B3,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
+0x007801E2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-storage-and-lowio-initialization
 0x00780205,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion
 0x00780265,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
 0x00780298,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners

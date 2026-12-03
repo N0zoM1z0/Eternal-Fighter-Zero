@@ -772,7 +772,8 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077BCC9,364,0x0077BE34,364,_parse_cmdline,false,0x0077BCC9:0x0077BE34,reviewed
 0x0077BE35,162,0x0077BED6,162,__setargv,false,0x0077BE35:0x0077BED6,reviewed
 0x0077BED7,290,0x0077BFF8,290,___crtGetEnvironmentStringsA,false,0x0077BED7:0x0077BFF8,reviewed
-0x0077BFF9,510,0x0077C1F6,510,__ioinit,false,0x0077BFF9:0x0077C1F6,unreviewed
+0x0077BFF9,510,0x0077C1F6,510,__ioinit,false,0x0077BFF9:0x0077C1F6,reviewed
+0x0077C1F7,76,0x0077C242,76,__ioterm,false,0x0077C1F7:0x0077C242,reviewed
 0x0077C243,68,0x0077C286,61,__RTC_Initialize,false,0x0077C243:0x0077C26F|0x0077C277:0x0077C286,unreviewed
 0x0077C2CB,26,0x0077C2E4,26,___heap_select,false,0x0077C2CB:0x0077C2E4,reviewed
 0x0077C2E5,81,0x0077C335,81,__heap_init,false,0x0077C2E5:0x0077C335,reviewed
@@ -862,8 +863,14 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077FDB7,462,0x0077FF84,462,__write_lk,false,0x0077FDB7:0x0077FF84,unreviewed
 0x0077FF85,171,0x0078002F,160,__write,false,0x0077FF85:0x00780008|0x00780014:0x0078002F,unreviewed
 0x0078000C,8,0x00780013,8,FUN_0078000c,false,0x0078000C:0x00780013,unreviewed
-0x00780030,68,0x00780073,68,__getbuf,false,0x00780030:0x00780073,unreviewed
-0x00780074,42,0x0078009D,42,__isatty,false,0x00780074:0x0078009D,unreviewed
+0x00780030,68,0x00780073,68,__getbuf,false,0x00780030:0x00780073,reviewed
+0x00780074,42,0x0078009D,42,__isatty,false,0x00780074:0x0078009D,reviewed
+0x0078009E,6,0x007800A3,6,___iob_func,false,0x0078009E:0x007800A3,reviewed
+0x007800A4,169,0x0078014C,169,___initstdio,false,0x007800A4:0x0078014C,reviewed
+0x00780161,47,0x0078018F,47,__lock_file,false,0x00780161:0x0078018F,reviewed
+0x00780190,35,0x007801B2,35,__lock_file2,false,0x00780190:0x007801B2,reviewed
+0x007801B3,47,0x007801E1,47,__unlock_file,false,0x007801B3:0x007801E1,reviewed
+0x007801E2,35,0x00780204,35,__unlock_file2,false,0x007801E2:0x00780204,reviewed
 0x00780205,96,0x00780264,96,___wctomb_mt,false,0x00780205:0x00780264,reviewed
 0x00780265,39,0x0078028B,39,_wctomb,false,0x00780265:0x0078028B,reviewed
 0x00780298,51,0x007802CA,51,_x_ismbbtype,false,0x00780298:0x007802CA,reviewed
