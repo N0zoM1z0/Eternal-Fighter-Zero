@@ -1,7 +1,7 @@
 // Loading scene character creation dispatcher.
 #include "Character24.h"
 #include <cstring>
-extern const char mizukaResourceName[];
+extern const char mizukaResourceName[] = "mizuka";
 
 void Scene2::LoadCharacter(Secondary **created, Secondary **opponent, char player, char character)
 {

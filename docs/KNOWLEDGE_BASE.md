@@ -6350,8 +6350,12 @@ branches, 47 direct calls, 43 actual virtual calls and all 92 relocation fields.
 The action selector alone has 2,655 instructions, 430 branches, 42 direct calls,
 42 genuine ResetPose slot0 calls and 87 relocation fields. Complete RET and
 following CC boundaries were checked. The 13-slot table at 7885D0 confirms
-these members and inherited Secondary::LoadResources at 410B70; other slot
-bodies remain independently open, even where a destination is shared.
+these members and inherited Secondary::LoadResources at 410B70. The later
+complete constructor-TU comparison now binds all thirteen fields to their
+independently accepted owners and matches the entire 52-byte vtable. The
+actual seven-byte `mizuka` name section at `007885C8` also matches. Both the
+383-byte constructor and 2,651-byte Scene2 factory match in the same compiled
+object, with all 80 relocation fields and the complete factory switch table.
 
 InitializeState resets four words at3138..3144, the four constructor pose
 coordinates, five words at3448..3458 and all three64-word arrays, then calls
