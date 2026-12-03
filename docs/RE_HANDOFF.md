@@ -276,6 +276,8 @@ Keep these corrected identities:
 ```bash
 # Source changes: select only actual affected units.
 scripts/repo-python scripts/replay-exact-units.py --unit NAME
+# An explicitly selected group with identical TU inputs can share one cold compile.
+scripts/repo-python scripts/replay-exact-units.py --share-tu --unit NAME --unit COMPANION
 # Optional historical certificate audit, separate from daily CI:
 scripts/repo-python scripts/validate-tracking.py --check-proofs --unit NAME
 # Ledger changes:
