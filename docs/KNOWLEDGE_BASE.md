@@ -676,6 +676,14 @@ The 0x10C frame is still four bytes larger than original. All four other
 functions from the same TU retained their complete pre-edit bytes and
 relocation inventories. No Exact row changed.
 
+Unlike Tint and Shadow, Blended has no constant color column to hoist.
+Flattening its two live palette bytes into one index gives 1,107 bytes and
+1,041 raw union differences. Using a local destination-byte reference to
+share the read/write address gives 1,128 bytes and 1,063 differences. Both
+controls were reverted. The selected replay restores 1,101 bytes and 1,036
+differences; all four sibling bodies, branch bounds, COM slots and return ABI
+were rechecked. Local controls: `.analysis/blended-flat-index`.
+
 The 808-byte target at `0x40AAE0` is now boundary-reviewed as
 `Video::DrawCharacterSpecial`. Its `ret 0x2c` is at `0x40AE05`, ending at
 `0x40AE08`; the next Video method starts at `0x40AE10` after eight INT3 bytes.
