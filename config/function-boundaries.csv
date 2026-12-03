@@ -920,7 +920,7 @@ address,end,size,status,evidence
 0x00778EC9,0x00778EF8,47,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x00778F04,0x00778FF3,239,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x0077D622,0x0077D6F2,208,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
-0x0077D9FE,0x0077DB5A,348,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry
+0x0077D9FE,0x0077DB5A,348,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
 0x00784A6E,0x00784B51,227,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784B51,0x00784C78,295,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00784C78,0x00784CE1,105,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
@@ -936,3 +936,15 @@ address,end,size,status,evidence
 0x0077E346,0x0077E3B5,111,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
 0x0077E3B5,0x0077E545,400,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
 0x007859DA,0x00785A28,78,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x00781E78,0x00781ED8,96,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x00781ED8,0x00781EF2,26,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x00781EF2,0x00781F68,118,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x00781F86,0x00782069,227,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x007820BB,0x0078214F,148,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x0078214F,0x007821C0,113,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x007821C0,0x007823DA,538,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x007823DA,0x007824A5,203,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x007824A5,0x007824DC,55,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x007824DC,0x00782562,134,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x00782562,0x007825B7,85,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x007825B7,0x0078276C,437,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion

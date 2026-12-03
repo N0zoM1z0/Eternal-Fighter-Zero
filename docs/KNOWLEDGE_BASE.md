@@ -13780,6 +13780,32 @@ Both the updater and public-setter scopes match in full. Local reproducer
 under `.analysis/crt-origin-review/multibyte/`. This is vendor provenance,
 not authored Exact or runtime equivalence.
 
+### CRT complete locale qualification and expansion
+
+`__expandlocale` at `0077D9FE` and twelve locale qualification functions
+match all 2,528 code bytes and 208 typed fields. The three pinned
+stdcall enumeration callbacks keep their complete RET 4 bodies and
+actual registration operands to `EnumSystemLocalesA`. The native
+compatibility fallback at `00781F86` retains RET 16; the dynamic query
+pointer is the real +32 definition in the complete 36-byte BSS group at
+`007B15FC`. This comparison does not assume which API branch runs.
+
+All four readonly tables match in full: 1,188 bytes of fallback records,
+20 bytes of nondefault language IDs, 184 country-name bytes and 520
+language-name bytes. The 142 table pointers bind independently to whole
+source COMDATs; aligned suffix hits inside longer known literals do not
+serve as a second definition. The comparison checks all 124 complete
+literal sections before replaying the tables. The expander's two
+initialized caches use the existing 403-byte carrier; its ID/codepage
+cache uses the entire 12-byte BSS at `007B1578` with real +0/+8 fields.
+
+TH075 R136 provides the dependency map, not target placement. The EFZ
+reproducer `.analysis/review_crt_locale_qualification.py` compares the
+complete pinned definitions and writes results under
+`.analysis/crt-origin-review/locale-qualification/`. Locale construction
+and thread-locale release are separate from qualification; no authored
+Exact credit changes.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

@@ -216,9 +216,11 @@ The [NLS/codepage bridge review](KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage
 then closes the conversion, classification, collation and locale query
 bridges with their actual state and EH scopes. The [multibyte follow-up](KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection)
 closes setmbcp, its 248-byte carrier and the complete thread updater.
-Use the anchored expandlocale context for the remaining locale selection
-and bind the international descriptors before accepting the locale updater. TH075 R123/R135 are investigation maps, not EFZ proofs;
-the MT read layout does not establish an EFZ owner.
+The [locale qualification review](KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion)
+closes expandlocale, named enumeration callbacks, complete lookup tables
+and the actual caches. Bind the international descriptors before accepting
+the locale updater. The TH075 CRT graphs are investigation maps, not EFZ
+proofs; the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is
