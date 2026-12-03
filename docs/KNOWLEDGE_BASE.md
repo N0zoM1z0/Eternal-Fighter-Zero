@@ -5983,6 +5983,18 @@ body-local ESI/EDI saves, AH/AL comparisons and three repeated source-pitch
 subtractions per row; those compiler-visible details remain unrecovered. No
 exactness credit is assigned. Use target disassembly to review these instructions.
 
+The later `video-draw-shadow-surface` replay retains one set of row work
+for both paths, indexes `meanBlend` as its actual two-dimensional table,
+and retains the original post-clip equality and first-iteration rules.
+It improves the complete extent from 1,005 to 820 bytes (806 original)
+and raw union differences from 959 to 784, with no relocations. The frame
+is 0x10C versus 0x114 original. Moving the reverse scanline offset into the
+source pointer before entering either branch worsened the result to 831
+bytes/792 differences without changing the frame; reverting reproduced
+820/784. Four COM slots, RET 0x30, all branch bounds and all four unchanged
+sibling bodies were compared. Body-local saves and pitch stepping still
+prevent Exact acceptance.
+
 ### Keyboard and replay behavior
 
 PollKeyboard uses the actual DirectInput keyboard interface, char state[256],
