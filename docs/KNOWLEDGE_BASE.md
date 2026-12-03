@@ -13915,6 +13915,15 @@ runtime failure behavior or authored Exact credit. Local reproducer:
 `.analysis/review_crt_security_entries.py`, results under
 `.analysis/crt-origin-review/security/`.
 
+### CRT complete STRINGTOLD conversion entry
+
+`___STRINGTOLD` at `007834D2` is its own 76-byte COFF function, not part of
+`___strgtold12`'s table or alignment. All four original fields and complete
+code match: the 1,076-byte parser including its table, `__ld12told`, the
+initialized cookie and its complete checker. The source spelling comes
+from the pinned parser member. Local proof: `.analysis/review_crt_stringtold.py`
+and `.analysis/crt-origin-review/small-entries/stringtold-origin.json`.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

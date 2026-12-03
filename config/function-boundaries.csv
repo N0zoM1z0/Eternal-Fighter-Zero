@@ -975,3 +975,4 @@ address,end,size,status,evidence
 0x007781AB,0x007781DC,49,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
 0x007781DC,0x007781EA,14,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
 0x0077973B,0x00779883,328,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
+0x007834D2,0x0078351E,76,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stringtold-conversion-entry

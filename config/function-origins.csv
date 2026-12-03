@@ -922,7 +922,7 @@ address,origin,status,evidence
 0x00782F93,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782FC0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up
 0x0078309E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
-0x007834D2,unknown,unreviewed,
+0x007834D2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stringtold-conversion-entry
 0x0078351E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-i10-output-and-fltout2-complete-owners
 0x00783B95,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00783C11,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
