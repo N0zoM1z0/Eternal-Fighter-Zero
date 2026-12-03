@@ -1,4 +1,4 @@
-// Palette submission and the complete original presentation wrapper.
+// Palette submission and clearing without the presentation dependencies.
 #include "Engine.h"
 
 int Video::ApplyPalette(unsigned char *colors)
@@ -19,18 +19,6 @@ int Video::ClearPaletteRGB(unsigned char *colors)
         colors[i * 4] = 0;
         colors[i * 4 + 1] = 0;
         colors[i * 4 + 2] = 0;
-    }
-    return 1;
-}
-
-int Video::Present()
-{
-    HRESULT result;
-    if (flag0004) ConvertBackBuffer();
-    result = primarySurface->Flip(0, 1);
-    if (result != DD_OK) {
-        if (result == DDERR_SURFACELOST) return 0;
-        return 1;
     }
     return 1;
 }

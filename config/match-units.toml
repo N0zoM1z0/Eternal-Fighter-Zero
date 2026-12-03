@@ -9205,9 +9205,9 @@ size = 81
 [units.video-present]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/VideoFrame.cpp"
+source = "src/VideoPresent.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-present/VideoFrame.obj"
+object = "build/match-units/video-present/VideoPresent.obj"
 symbol = "?Present@Video@@QAEHXZ"
 target_address = 0x0040b5e0
 size = 94

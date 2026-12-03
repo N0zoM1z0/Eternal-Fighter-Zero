@@ -956,6 +956,21 @@ and destinations; this was checked against the full 6,928-byte extent, then
 replayed with the corrected recipe. The path carrier does not establish the
 original source partition. Local comparison: `.analysis/scene-results-link`.
 
+The replay browser's real list loader, file primitives, palette and fade
+helpers now link without stubs in a separate console host. With `Present`
+in the palette object, pinned LINK rejected the unresolved `ConvertBackBuffer`
+reference even under `/OPT:REF`. `src/VideoPresent.cpp` now owns the same
+94-byte presentation wrapper; the wrapper and three palette functions all
+replay Exact. No renderer candidate is linked in the new probe.
+
+All 23 complete code contributions compare at both placements (5,600 bytes,
+96 fields), along with the named Win32/WinMM imports and initial cookie. The
+seven definitions in `src/Scene8ReplayPaths.cpp` reproduce 102 bytes at
+`00789774`; the linked WordFile diagnostics contribute another 115 verified
+bytes. Binding the initial DAT path to its equal-text restored path fails.
+Local comparison: `.analysis/replay-browser-link`. The host was not run and
+is not evidence of replay playback or the final image layout.
+
 ## Raw file reader and audio loading
 
 Reader and Audio integration is complete; accepted code lives in `src/`.
