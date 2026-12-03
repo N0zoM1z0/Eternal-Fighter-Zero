@@ -246,6 +246,28 @@ Standard input is now resolved for this investigation. Private input origins,
 hashes, macros, native command/exit logs and `compare_kanna.py` are retained
 in `.analysis/kanna-join/standard-backend/`.
 
+The paired Standard tools also reproduce all ordinary code and the raw
+1,205-field inventory when requesting `/O2`, or `/Od /Zi`. `/O2` emits
+D4029 (optimization unavailable); `/Zi` adds debug-type records. Both retain
+the same complete 40-byte native gap. Consequently unoptimized bytes do not
+independently identify the original requested `/Od` flag. The private
+`compare_kanna.py` now checks these four producer/profile modes; altered
+same-size code, a missing D4029 and missing debug types are rejected.
+
+An isolated member performing only `field0008 = 0x103` tests actual inlining:
+
+| Compiler and request | Complete Slot06 result |
+| --- | --- |
+| Actual Standard, ordinary inline member, `/O2` | 59,144 bytes, 1,206 fields; separate setter and call remain |
+| Actual Standard, ordinary inline member, `/Od /Ob1` | Same non-inlined result |
+| Actual Standard, `__forceinline` member, `/Od /Ob1` | Same non-inlined result |
+| Fixed compiler, `__forceinline` member, `/Od /Ob1` | Ordinary complete payload and actual destinations; only Slot06 emitted, still 40 native differences |
+
+Thus these tested helper forms have different lowering under the two real
+compilers. A fixed-compiler inlining control alone cannot establish the
+original Standard helper lowering. None of these controls changes the
+selected source, compiler pin, profile or acceptance ledgers.
+
 Additional narrow controls are parked: both explicit pointer and reference
 conversions through the real SecondaryPose base add a target-absent null test
 and temporary, growing the owner by 36 bytes. `/Op` grows it by 379 bytes;

@@ -109,6 +109,11 @@ original 2003 Standard media. Both the genuine backend and its paired full
 frontend/driver reproduce the entire ordinary Kanna candidate, including all
 1,205 fields and the same 40 differences. Producer substitution alone does
 not close this source gap; other owners were not compiled in this control.
+Requested `/O2` emits D4029 and the same payload; `/Od /Zi` also retains the
+gap. These results do not identify the original requested flags. The tested
+one-store inline member remains a call under Standard even with `/Ob1` and
+`__forceinline`, whereas the fixed compiler expands its forced form. Keep helper lowering
+claims tied to the actual compiler.
 The canonical pin/profile remains unchanged. Do not add inert expressions to
 rotate registers. [Original controls](KNOWLEDGE_BASE.md#compiler-producer-variant-controls)
 and the [actual Standard comparison](KNOWLEDGE_BASE.md#kanna-same-source-genuine-standard-compiler-control)

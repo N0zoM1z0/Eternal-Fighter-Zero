@@ -11799,6 +11799,15 @@ away from Exact; its README identifies the retained trace and next discriminator
 
 ### Kanna allocation context controls
 
+The [actual Standard request controls](../workbench/character19-slot06/README.md#actual-standard-compiler-control)
+now include `/O2` and `/Od /Zi`: both preserve the ordinary complete payload
+and raw relocation inventory, retaining 40 native differences. `/O2` reports
+D4029, while `/Zi` adds debug types. Unoptimized code does not uniquely imply
+a requested `/Od`. A real one-store member remains out of line in the tested
+Standard inline/forceinline modes, but the fixed compiler expands its forced
+form with `/Ob1`. Keep compiler/source conclusions scoped to the measured
+combination.
+
 The complete current Character19 candidate remains 59,145 bytes with all
 1,205 original-bound relocations and 40 differing bytes at selector 0x68.
 Returning the real landing-state assignment as a void expression was
