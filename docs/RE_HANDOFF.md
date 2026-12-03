@@ -310,8 +310,11 @@ now defines the actual CRT `WinMain` symbol and the sixteen shared startup
 objects consumed by WinMain, WindowProcedure and FrameThread. The seven
 [Input device functions](KNOWLEDGE_BASE.md#directinput-owner)
 also link without stubs against the pinned SDK, including both complete data
-formats. The file-backed binding readers are independently Exact. Full
-linking and runtime validation remain open.
+formats. The file-backed binding readers are independently Exact. The real
+[Audio object set](KNOWLEDGE_BASE.md#audio-resource-and-loop-owner) also links
+into an unexecuted console host, including its startup registration and all
+seventeen complete code contributions. Full linking and runtime validation
+remain open.
 
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical

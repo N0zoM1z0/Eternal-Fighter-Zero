@@ -1059,6 +1059,18 @@ message. Exchanging two equal titles fails the Initialize comparison.
 AudioResources uses `/Od /G6 /MT /Gy /GS /W3`; AudioGlobal uses the profile
 without `/GS`. Public comparisons: `audio-exact.json` and `audio-global-exact.json`.
 
+A separate console host links the real Audio resources, playback, volume,
+global and message objects without replacement symbols. Its own `main` calls
+Audio::Shutdown; the host is not an EFZ entry point and was not executed.
+All 17 complete Audio functions, including the two global lifetime wrappers,
+match at both native and probe placements (3,551 code bytes, 94 fields).
+The link binds the actual DSOUND ordinal-1 thunk, named MMIO/Win32 imports,
+and pinned CRT definitions. The 591-byte message carrier, full `0x718`-byte
+initial Audio storage, security cookie and actual four-byte `.CRT$XCU`
+registration all match their original contributions. The registration points
+to the initializer, not the exit wrapper. Local reproducer and comparison:
+`.analysis/audio-link`. Native full-image placement and runtime remain open.
+
 ## DirectInput owner
 
 On 2026-11-06, nine complete Input functions were accepted for 4,552 authored
