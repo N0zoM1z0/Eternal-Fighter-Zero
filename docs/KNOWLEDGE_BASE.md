@@ -196,6 +196,14 @@ FrameThread object needed compilation. Private reproducer and results:
 `.analysis/startup-link`. This does not establish global placement in the
 full program link.
 
+A separate `/NOENTRY` link of the actual FrameThread and StartupGlobals
+objects resolves every symbol without stubs, using pinned WinMM/Kernel32.
+It reproduces the full 157-byte worker at its linked placement with all 13
+fields evaluated, including the three independently named IAT entries. The
+actual linked timeout byte and both 80-byte data contributions match their
+original initial contents. A swapped event handle fails the comparison.
+The PE was not run; this is a closed link subset, not runtime equivalence.
+
 ## Context and pattern lifetime
 
 The original constructor at `0x406070..0x40625D` (493 bytes), destructor at
