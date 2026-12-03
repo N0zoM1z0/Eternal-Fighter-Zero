@@ -121,13 +121,17 @@ PrepareBattle and Shiori also require their own unfinished isolated views.
 
 ## Latest completed CRT review and next useful step
 
-The latest completed checkpoint is `cc7b5850`: tolower_mt / 200 bytes,
-public tolower / 34 and forcdecpt / 60, all nine original fields exact.
-LCMapStringA call identity uses the whole 956-byte API context, eleven named
-canonical API fields and its complete 36-byte/six-field scope. Seventy omitted
-EH instruction bytes were restored to boundary review. The API implementation
-remains open; a twelve-byte scope prefix is explicitly rejected.
-[Case/decimal-point proof](KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners).
+The floating-point initializer now closes `__fptrap` / 9, `__cfltcvt_init` / 56,
+`__fpmath` / 30 and the complete 24-byte writable `__cfltcvt_tab`, all 22
+original fields exact. The game-anchored getter and named-IAT lock context
+independently name the complete 37-byte fatal handler; fatal/lock code origins
+remain open. [Floating dispatch proof](KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer).
+
+Checkpoint `cc7b5850` closes tolower_mt / 200 bytes, public tolower / 34 and
+forcdecpt / 60. LCMapStringA call identity uses the whole 956-byte context,
+eleven named API fields and its complete 36-byte/six-field scope, including
+70 previously omitted EH instruction bytes. The API implementation remains
+open. [Case/decimal-point proof](KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners).
 
 The preceding parser checkpoint `a125009d` closes all 1,076 bytes/26 fields
 of strgtold12, including its complete 48-byte table, and atodbl/atoldbl/atoflt/
@@ -138,33 +142,19 @@ pending implementation fields. Earlier full math, CTYPE/time/lconv/locale,
 thread-getter contracts and decimal reviews are recorded in the knowledge base.
 These library reviews add no authored source/Exact count.
 
-A concrete next investigation is the converter dispatch chain. No part of
-this proposed next step has been accepted merely from its plan:
+Next, inspect the complete formatter output dependencies: write_char,
+write_multi_char, write_string and malloc. The 2,042-byte output parent
+already has the complete 32-byte local table, 89-byte lookup, null strings,
+pctype and now the defining cfltcvt_tab. Also distinguish the fatal diagnostic
+message table and exit callback from raw operands if pursuing the fatal/lock
+implementations; TH075 R120/R124 are useful reference maps, not EFZ proofs.
 
-1. Establish fatal-handler call identity independently of the trap/table.
-   The complete game-anchored `__getptd` / 113 context observes `__amsg_exit`
-   at 007789AB. Check an independent complete `__lock` / 49 context at
-   0077C568, anchored by named EnterCriticalSection IAT, then review the full
-   referenced fatal-handler / 37 bytes. Keep pending implementation fields open.
-2. With that independent call identity, compare the complete `__fptrap` / 9
-   candidate at 0077FA1A and all six fields of the defining writable 24-byte
-   cmiscdat table candidate at 0078F0D0..0078F0E8. Do not derive the trap's
-   identity circularly from this table. Keep its real caller cleanup/RET.
-3. All five converter destination functions are now independently bound.
-   Compare the complete `__cfltcvt_init` / 56 at 0077834F, all eleven fields,
-   then full `__fpmath` / 30 at 00778397. Its other dependencies include
-   reviewed fdiv test/default precision and the complete fastflag/adjust_fdiv
-   BSS pair. The writer still has boundary-only acceptance today.
-
-The existing bounded reproducer is `.analysis/review_crt_float_dispatch.py`;
-its `float-init/dispatch-writer-boundary.json` is a historical boundary report
-whose old pending callee list predates fassign/forcdecpt closure. Likewise the
-parser/output boundary report predates parser, isdigit and wctomb closure.
-Consult the later ledgers/proofs before interpreting those pending lists.
-Current output / 2,042 bytes still needs write_char/write_multi_char/write_string,
-malloc and independently defined cfltcvt_tab. Its complete 32-byte local table,
-89-byte lookup, null strings/pointer pair and pctype identity are already reviewed.
-Heap, I/O, locale state, EH/SafeSEH and linked-product closure remain open.
+The bounded floating-init reproducer is
+`.analysis/review_crt_float_init_complete.py` and its result is
+`float-init/float-init-origin.json` under the private CRT review tree. Older
+boundary-only reports retain historical pending lists; consult the current
+ledger before interpreting them. Heap, I/O, locale state, EH/SafeSEH and
+linked-product closure remain open.
 
 Retain `.analysis/crt-origin-review`, its private review scripts and the six
 accepted game-anchor objects/receipts and existing reports: `startup-main`,

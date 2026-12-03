@@ -796,3 +796,7 @@ address,end,size,status,evidence
 0x0077EFE4,0x0077F0AC,200,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x0077F0AC,0x0077F0CE,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x00779C63,0x00779C9F,60,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
+0x007789AB,0x007789D0,37,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
+0x0077C568,0x0077C599,49,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
+0x0077FA1A,0x0077FA23,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
+0x00778397,0x007783B5,30,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer

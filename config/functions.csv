@@ -657,9 +657,9 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x007781DC,14,0x007781E9,14,__security_check_cookie,false,0x007781DC:0x007781E9,unreviewed
 0x007781F0,174,0x0077829D,174,__CIsin,false,0x007781F0:0x0077829D,reviewed
 0x007782A0,174,0x0077834D,174,__CIcos,false,0x007782A0:0x0077834D,reviewed
-0x0077834F,56,0x00778386,56,FUN_0077834f,false,0x0077834F:0x00778386,unreviewed
+0x0077834F,56,0x00778386,56,__cfltcvt_init,false,0x0077834F:0x00778386,reviewed
 0x00778387,16,0x00778396,16,___setfflag,false,0x00778387:0x00778396,reviewed
-0x00778397,30,0x007783B4,30,__fpmath,false,0x00778397:0x007783B4,unreviewed
+0x00778397,30,0x007783B4,30,__fpmath,false,0x00778397:0x007783B4,reviewed
 0x007783B8,117,0x0077842C,117,FUN_007783b8,false,0x007783B8:0x0077842C,unreviewed
 0x0077842D,177,0x007784DD,177,_fabs,false,0x0077842D:0x007784DD,reviewed
 0x007784E0,139,0x0077856A,139,_strlen,false,0x007784E0:0x0077856A,reviewed
@@ -669,7 +669,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00778970,10,0x00778979,10,_atan2,false,0x00778970:0x00778979,reviewed
 0x0077897A,10,0x00778983,10,__CIatan2,false,0x0077897A:0x00778983,reviewed
 0x00778984,11,0x0077898E,11,FUN_00778984,false,0x00778984:0x0077898E,reviewed
-0x007789AB,37,0x007789CF,37,__amsg_exit,false,0x007789AB:0x007789CF,unreviewed
+0x007789AB,37,0x007789CF,37,__amsg_exit,false,0x007789AB:0x007789CF,reviewed
 0x007789D0,36,0x007789F3,36,fast_error_exit,false,0x007789D0:0x007789F3,unreviewed
 0x00778A4A,469,0x00778C1E,426,entry,false,0x00778A4A:0x00778BE4|0x00778C10:0x00778C1E,unreviewed
 0x00778C1F,111,0x00778C8D,111,__heap_alloc,false,0x00778C1F:0x00778C8D,unreviewed
@@ -784,7 +784,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077C49B,21,0x0077C4AF,21,FUN_0077c49b,false,0x0077C49B:0x0077C4AF,unreviewed
 0x0077C4C8,151,0x0077C55E,151,__mtinitlocknum,false,0x0077C4C8:0x0077C55E,unreviewed
 0x0077C55F,9,0x0077C567,9,FUN_0077c55f,false,0x0077C55F:0x0077C567,unreviewed
-0x0077C568,49,0x0077C598,49,__lock,false,0x0077C568:0x0077C598,unreviewed
+0x0077C568,49,0x0077C598,49,__lock,false,0x0077C568:0x0077C598,reviewed
 0x0077C5AE,72,0x0077C5F5,72,___sbh_heap_init,false,0x0077C5AE:0x0077C5F5,unreviewed
 0x0077C5F6,43,0x0077C620,43,___sbh_find_block,false,0x0077C5F6:0x0077C620,unreviewed
 0x0077C621,792,0x0077C938,792,___sbh_free_block,false,0x0077C621:0x0077C938,unreviewed
@@ -841,7 +841,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077F87D,119,0x0077F8F3,119,__fptostr,false,0x0077F87D:0x0077F8F3,reviewed
 0x0077F8F4,186,0x0077F9AD,186,___dtold,false,0x0077F8F4:0x0077F9AD,reviewed
 0x0077F9AE,108,0x0077FA19,108,__fltout2,false,0x0077F9AE:0x0077FA19,reviewed
-0x0077FA1A,9,0x0077FA22,9,FUN_0077fa1a,false,0x0077FA1A:0x0077FA22,unreviewed
+0x0077FA1A,9,0x0077FA22,9,__fptrap,false,0x0077FA1A:0x0077FA22,reviewed
 0x0077FA4E,146,0x0077FADF,146,__abstract_cw,false,0x0077FA4E:0x0077FADF,reviewed
 0x0077FAE0,142,0x0077FB6D,142,__hw_cw,false,0x0077FAE0:0x0077FB6D,reviewed
 0x0077FB6E,57,0x0077FBA6,57,__abstract_sw,false,0x0077FB6E:0x0077FBA6,reviewed

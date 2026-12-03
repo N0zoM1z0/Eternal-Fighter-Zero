@@ -12045,11 +12045,9 @@ the same dispatcher; the last slot is not a sixth distinct conversion owner.
 cmiscdat.obj separately defines the entire writable 24-byte table with six
 DIR32 references to __fptrap. Every original initialized slot contains
 0077FA1A, whose nine-byte crt0fp.obj candidate calls __amsg_exit at 007789AB.
-That trap/callee identity still needs independent closure; these observed
-fields are not promoted to full initializer or code Exact. Fassign now closes
-through [the parser chain](#crt-complete-decimal-parser-and-conversion-consumers),
-and forcdecpt through [the case/format chain](#crt-complete-case-and-decimal-point-owners).
-All five writer callee identities are bound; trap/table closure remains open.
+This initial review observed only the fields. The
+[complete floating-point dispatch review](#crt-complete-floating-point-dispatch-and-initializer)
+subsequently closes the trap, table, writer and fpmath.
 
 Private reproducer `.analysis/review_crt_float_dispatch.py` and
 `.analysis/crt-origin-review/float-init/dispatch-writer-boundary.json` retain
@@ -13021,8 +13019,9 @@ actual separator BYTE at 0078F7D4 and the original byte-carry insertion through
 the moved NUL. It does not substitute a decimal pointer, normalize the buffer
 or introduce another string-shift call. Its former FUN name is replaced by
 the actual full source definition. The runtime converter writer now has every
-converter destination independently bound; its defining initial trap/table
-identity still needs separate evidence.
+converter destination independently bound at this stage. The later
+[floating-point initializer review](#crt-complete-floating-point-dispatch-and-initializer)
+proves the defining trap/table separately.
 
 Private reproducer `.analysis/review_crt_case_format.py` reuses bounded private
 helpers without replaying the previous locale owner set. It saves all context
@@ -13030,3 +13029,41 @@ fields, full scope, rejected-prefix control and three strict comparisons in
 `.analysis/crt-origin-review/locale/case-format-origin.json`. No source/header,
 profile, recipe or historical certificate changed; no compiler cohort or
 authored Exact credit is added. Runtime locale/format behavior remains unverified.
+
+### CRT complete floating-point dispatch and initializer
+
+Three complete pinned MT input definitions now match 95 code bytes and all
+sixteen fields; the separate writable cmiscdat initializer matches all 24
+bytes and six fields. TH075 R120/R124 supplied a useful vendor dependency map;
+its addresses and comparisons are not EFZ evidence. TH105's CRT is VC8 and
+does not supply a source input for this VC7.1 comparison.
+
+| Actual symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| __fptrap | 0077FA1A | 0077FA23 | 9 | 1 |
+| __cfltcvt_init | 0077834F | 00778387 | 56 | 11 |
+| __fpmath | 00778397 | 007783B5 | 30 | 4 |
+
+The already game-anchored complete 113-byte getter and the independent
+49-byte lock context (actual named EnterCriticalSection IAT) both call
+007789AB. The full 37-byte fatal-handler context agrees with both pinned
+MT source alternatives. Its error mode, banner, message writer and exit
+callback remain unbound for implementation comparison. The lock context
+also leaves the lock table and initializer pending. The lock/fatal boundaries
+are reviewed; neither gets code-origin credit from this call contract.
+
+The trap preserves PUSH 2, the real call, caller cleanup and RET. Only after
+binding the trap independently does the full six-DIR32 cmiscdat definition
+uniquely locate the original file-backed writable carrier at
+0078F0D0..0078F0E8. A one-slot shift is rejected. The writer then resolves
+all six slot addends and five distinct function addresses, including reuse
+of the dispatcher in slot five. Fpmath calls it and the complete fdiv test,
+stores EAX at adjust_fdiv (the real +4 member of the eight-byte loader-zeroed
+fastflag pair), conditionally calls default precision and ends with
+FNCLEX/RET. No observed runtime initialization order is inferred.
+
+Private bounded reproducer `.analysis/review_crt_float_init_complete.py`
+retains `.analysis/crt-origin-review/float-init/float-init-origin.json` with
+complete native CFGs, typed field comparisons and the shifted-carrier
+negative control. No game source, profile, historical certificate or authored
+Exact row changed, and no compiler cohort ran.
