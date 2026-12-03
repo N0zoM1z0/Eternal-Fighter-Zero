@@ -13732,6 +13732,34 @@ code, fallback literals and storage in
 `.analysis/crt-origin-review/thread/thread-runtime-origin.json`.
 No compiler replay was needed.
 
+### CRT complete NLS and codepage bridges
+
+Twelve complete owners match the pinned MT CRT: stack overflow recovery
+(`00784A6E`), `atol`, `stricmp`, `strnicmp`, `__ansicp`, `__convertcp`,
+`__crtGetStringTypeA`, `__crtLCMapStringA`, `__crtCompareStringA`,
+`__crtGetLocaleInfoW/A` and `__getlocaleinfo`. All 4,336 code bytes and
+201 typed fields match. The six owned EH scopes also match in full,
+including the exception islands absent from the analyzer's provisional
+body ranges. The named VirtualQuery, VirtualAlloc and VirtualProtect
+IAT fields bind the complete recovery function; this is not a runtime
+stack-overflow test.
+
+Three complete, independently named-IAT-bound NLS wrappers place the
+32-byte `nlsdata2.obj` BSS group at `007B1620`: handle array +0,
+codepage +24 and collation codepage +28. All three also reference the
+same complete four-byte wide-empty COMDAT at `0078DC60`. Five flavor
+caches each match their own BSS extent. The eight-byte wide conversion
+buffer at `007B1738` has real +0 and one-past +8 operands; +8 does not
+rebind the buffer to the neighboring locale-info flavor cache.
+
+The prior whole locale-update call contract at `0077D904` binds the
+string wrappers' calls, not the updater's implementation. The TH075
+R123/R135 dependency topology helped locate the right VC7.1 input;
+TH105's patched VC8 archive is not EFZ byte evidence. Local reproducer:
+`.analysis/review_crt_nls_chain.py`, with complete comparison results at
+`.analysis/crt-origin-review/nls/nls-chain-origin.json`. No authored
+source or Exact credit changes.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

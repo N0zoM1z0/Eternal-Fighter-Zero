@@ -783,7 +783,7 @@ address,end,size,status,evidence
 0x00778970,0x0077897A,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077897A,0x00778984,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x00780205,0x00780265,96,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion
-0x00782828,0x007829E2,442,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
+0x00782828,0x007829E2,442,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x0077D904,0x0077D93F,59,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
 0x00782E48,0x00782EBF,119,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
 0x00780265,0x0078028C,39,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
@@ -792,7 +792,7 @@ address,end,size,status,evidence
 0x0077F4B7,0x0077F4F5,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x0077F4F5,0x0077F532,61,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x00779D04,0x00779D42,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
-0x00782A8C,0x00782E48,956,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
+0x00782A8C,0x00782E48,956,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x0077EFE4,0x0077F0AC,200,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x0077F0AC,0x0077F0CE,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x00779C63,0x00779C9F,60,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
@@ -921,3 +921,13 @@ address,end,size,status,evidence
 0x00778F04,0x00778FF3,239,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x0077D622,0x0077D6F2,208,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x0077D9FE,0x0077DB5A,348,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry
+0x00784A6E,0x00784B51,227,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784B51,0x00784C78,295,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784C78,0x00784CE1,105,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784CE1,0x00784D69,136,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784E15,0x00784E94,127,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784E94,0x00784ED7,67,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00784ED7,0x007850A0,457,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00785571,0x007856A1,304,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x007856A1,0x007857E1,320,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x00785AD4,0x00785E58,900,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges

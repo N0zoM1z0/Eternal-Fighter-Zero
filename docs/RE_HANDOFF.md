@@ -212,10 +212,12 @@ callback scope and real cache/index state. The
 [canonical PE entry check](KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry)
 then binds wincmdln's shared empty literal from a separate complete locale
 context and compares the entire entry. Whole-product closure remains open.
-Next CRT work can use the anchored expandlocale/setmbcp contexts to close
-actual locale state and helpers. TH075 R120/R122/R125/R126/R132–R134 are
-investigation maps, not EFZ proofs; the MT read layout does not establish
-an EFZ owner.
+The [NLS/codepage bridge review](KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges)
+then closes the conversion, classification, collation and locale query
+bridges with their actual state and EH scopes. Next use the anchored
+expandlocale/setmbcp contexts to close the remaining locale and multibyte
+state and helpers. TH075 R123/R135 are investigation maps, not EFZ proofs;
+the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is
