@@ -370,7 +370,6 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
     DDSURFACEDESC sourceDescription;
     DDSURFACEDESC destinationDescription;
     struct ShadowRows {
-        unsigned char mask;
         unsigned char key;
         const unsigned char *sourcePixels;
         int originalSourceRight;
@@ -436,8 +435,7 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
         for (;;) {
             work.column = work.width - 1;
             do {
-                work.mask = work.sourcePixels[work.sourceRowOffset + (work.width - 1 - work.column)];
-                if (work.mask != work.key) {
+                if (work.sourcePixels[work.sourceRowOffset + (work.width - 1 - work.column)] != work.key) {
                     work.destinationPixels[work.column] =
                         work.table[work.destinationPixels[work.column] << 8];
                 }
@@ -450,8 +448,7 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
         for (;;) {
             work.column = work.width - 1;
             do {
-                work.mask = work.sourcePixels[work.sourceRowOffset + work.column];
-                if (work.mask != work.key) {
+                if (work.sourcePixels[work.sourceRowOffset + work.column] != work.key) {
                     work.destinationPixels[work.column] =
                         work.table[work.destinationPixels[work.column] << 8];
                 }

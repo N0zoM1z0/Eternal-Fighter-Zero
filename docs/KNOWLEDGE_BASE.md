@@ -6278,8 +6278,14 @@ instead reduces the whole candidate to 814 bytes and 776 differences. The
 lookup still reads the selected column of each destination byte's row; it
 uses the byte representation of the complete table. Four COM slots, RET 0x30,
 all branch bounds and all four unchanged sibling bodies were compared.
-The 0x10C candidate frame, body-local saves and pitch stepping still prevent
-Exact acceptance. Local comparison: `.analysis/shadow-flat-index`.
+
+Testing the loaded source byte directly against the key removes the separate
+mask spill in both paths. The full candidate is now 798 bytes (original 806)
+with 755 raw differences, compared with 814/776. All four sibling bodies
+remain byte-identical, and the four COM slots, branch bounds and RET 0x30
+still match their reviewed forms. The 0x10C candidate frame, body-local saves
+and pitch stepping still prevent Exact acceptance. Local comparisons:
+`.analysis/shadow-flat-index` and `.analysis/shadow-key-direct`.
 
 ### Keyboard and replay behavior
 
