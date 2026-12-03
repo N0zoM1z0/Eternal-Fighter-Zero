@@ -9501,10 +9501,18 @@ boundary review covers the full 829-byte code/data contribution, including
 that alignment, independently of the inventory's reachable-body count.
 
 Other relocated runtime hypotheses remain open until all original targets and
-local data close. The empty 13-byte thiscall at 006D2410 still has unproven
-origin: the attested Ghidra project reports no xrefs, which does not prove
-absence of computed callers or identify its source owner. Adjacency and an
-empty method template are insufficient grounds to classify it.
+local data close.
+
+### Anonymous framed return at 006D2410
+
+The complete native interval is `006D2410..006D241D`: seven instructions,
+an ECX spill at EBP-4 and `RET 4`, with no calls, branches or owned data.
+Five INT3 bytes separate it from the preceding exact Slot01; three more
+separate it from Slot08. Complete decoding proves the boundary independently
+of origin. The attested Ghidra project reports no xrefs, and the canonical
+file has no matching absolute pointer or near REL32 transfer operand. This
+cannot rule out computed calls or identify a source class or argument type.
+Do not classify or author a nominal empty method from adjacency alone.
 
 ### EX Nanase exact local-effect owner
 

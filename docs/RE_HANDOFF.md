@@ -233,9 +233,10 @@ The [locale category review](KNOWLEDGE_BASE.md#crt-complete-locale-category-disp
 restores the omitted 35-byte listing prologue and closes the full category
 carrier and dispatch. The [complete debug banner](KNOWLEDGE_BASE.md#crt-complete-debug-banner-and-bss-placement)
 uses a pinned phase-matched linker control and two independently placed native
-neighbors to bind its callback cell. The unreferenced 13-byte authored-range
-candidate still lacks origin evidence. The TH075 CRT graphs are investigation
-maps, not EFZ proofs; the MT read layout does not establish an EFZ owner.
+neighbors to bind its callback cell. The [13-byte anonymous entry](KNOWLEDGE_BASE.md#anonymous-framed-return-at-006d2410)
+has a complete boundary but still lacks origin evidence. The TH075 CRT graphs
+are investigation maps, not EFZ proofs; the MT read layout does not establish
+an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is
