@@ -828,7 +828,7 @@ address,end,size,status,evidence
 0x0077BCC9,0x0077BE35,364,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BE35,0x0077BED7,162,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BED7,0x0077BFF9,290,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
-0x0077E555,0x0077E6A5,336,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
+0x0077E555,0x0077E6A5,336,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
 0x0077E6A5,0x0077E6C3,30,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x00780298,0x007802CB,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0078035F,0x00780370,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
@@ -931,3 +931,8 @@ address,end,size,status,evidence
 0x00785571,0x007856A1,304,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x007856A1,0x007857E1,320,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x00785AD4,0x00785E58,900,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
+0x0077E191,0x0077E1BA,41,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x0077E1BA,0x0077E346,396,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x0077E346,0x0077E3B5,111,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x0077E3B5,0x0077E545,400,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x007859DA,0x00785A28,78,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection

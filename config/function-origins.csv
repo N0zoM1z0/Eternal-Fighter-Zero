@@ -811,12 +811,11 @@ address,origin,status,evidence
 0x0077D962,unknown,unreviewed,
 0x0077D9FE,unknown,unreviewed,
 0x0077E162,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x0077E191,unknown,unreviewed,
-0x0077E1BA,unknown,unreviewed,
-0x0077E346,unknown,unreviewed,
-0x0077E3AC,unknown,unreviewed,
-0x0077E3B5,unknown,unreviewed,
-0x0077E555,unknown,unreviewed,
+0x0077E191,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x0077E1BA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x0077E346,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x0077E3B5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
+0x0077E555,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
 0x0077E6A5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077E6C4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
 0x0077E6E4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
@@ -965,7 +964,7 @@ address,origin,status,evidence
 0x00785891,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x00785914,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lowio-handle-seek-write-and-close-owners
 0x007859AF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-stdio-shutdown-and-process-exit
-0x007859DA,unknown,unreviewed,
+0x007859DA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
 0x00785A28,unknown,unreviewed,
 0x00785AB8,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00785AD4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges

@@ -13760,6 +13760,26 @@ TH105's patched VC8 archive is not EFZ byte evidence. Local reproducer:
 `.analysis/crt-origin-review/nls/nls-chain-origin.json`. No authored
 source or Exact credit changes.
 
+### CRT complete multibyte state and codepage selection
+
+The full public and locked `setmbcp`, `setSBCS`, `setSBUpLow`, thread
+multibyte updater and `mbsnbicoll` match 1,362 code bytes and 92 typed
+fields. Whole `mbctype.obj` state is bound, including all 248 initialized
+bytes at `0078F6C0` (four flags, alignment and five 48-byte codepage
+records), seven separate COMMONs and the real `_fSystemSet` BSS object.
+The state addresses are corroborated by full named-API/CRT-anchored code
+contexts; the previously proved NLS functions bind the case-map and
+collation calls. `__mbulinfo` is a complete 12-byte COMMON even though the
+copy in the public setter uses five entries.
+
+The thread updater at `0077E346` is 111 bytes, not 99. Its full scope
+enters at `0077E3A9`, and its normal path enters the shared cleanup at
+`0077E3AC`; the latter is no longer counted as a separate function.
+Both the updater and public-setter scopes match in full. Local reproducer
+`.analysis/review_crt_multibyte_chain.py` records complete comparisons
+under `.analysis/crt-origin-review/multibyte/`. This is vendor provenance,
+not authored Exact or runtime equivalence.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

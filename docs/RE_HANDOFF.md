@@ -214,9 +214,10 @@ then binds wincmdln's shared empty literal from a separate complete locale
 context and compares the entire entry. Whole-product closure remains open.
 The [NLS/codepage bridge review](KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges)
 then closes the conversion, classification, collation and locale query
-bridges with their actual state and EH scopes. Next use the anchored
-expandlocale/setmbcp contexts to close the remaining locale and multibyte
-state and helpers. TH075 R123/R135 are investigation maps, not EFZ proofs;
+bridges with their actual state and EH scopes. The [multibyte follow-up](KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection)
+closes setmbcp, its 248-byte carrier and the complete thread updater.
+Use the anchored expandlocale context for the remaining locale selection
+and bind the international descriptors before accepting the locale updater. TH075 R123/R135 are investigation maps, not EFZ proofs;
 the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
