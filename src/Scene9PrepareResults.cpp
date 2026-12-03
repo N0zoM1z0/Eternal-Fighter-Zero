@@ -4,13 +4,15 @@
 #include <cstdlib>
 #include <cstring>
 
-extern const char resultsSystemPrefix[];
-extern const char resultsOverlaySystemPrefix[];
-extern const char resultsPathSeparator[];
-extern const char resultsDataExtension[], resultsOverlayDatExtension[];
-extern const char resultsNumberZero[];
-extern const char resultsNumberExtension[];
-extern const char resultsPortraitBmpExtension[], resultsOverlayBmpExtension[];
+extern const char resultsSystemPrefix[] = "system\\";
+extern const char resultsPathSeparator[] = "\\";
+extern const char resultsDataExtension[] = ".dat";
+extern const char resultsPortraitBmpExtension[] = ".bmp";
+extern const char resultsOverlaySystemPrefix[] = "system\\";
+extern const char resultsNumberExtension[] = "\\";
+extern const char resultsNumberZero[] = "0";
+extern const char resultsOverlayDatExtension[] = ".dat";
+extern const char resultsOverlayBmpExtension[] = ".bmp";
 
 typedef char ResultOwnerSize[(sizeof(Scene9) == 0x474) ? 1 : -1];
 

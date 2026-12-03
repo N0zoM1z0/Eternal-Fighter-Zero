@@ -1,8 +1,14 @@
 // Title/menu scene; retain original resource alternatives and state transitions.
 #include "Engine.h"
 extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
-extern const char titleDat[], titleObjectsDat[], titlePaletteDat[], titleObjectsPaletteDat[];
-extern const char titleBmp[], titleObjectsBmp[], titlePaletteBmp[], titleObjectsPaletteBmp[];
+extern const char titleDat[] = "system\\title.dat";
+extern const char titleObjectsDat[] = "system\\title_ob.dat";
+extern const char titlePaletteDat[] = "system\\title.dat";
+extern const char titleObjectsPaletteDat[] = "system\\title_ob.dat";
+extern const char titleBmp[] = "system\\title.bmp";
+extern const char titleObjectsBmp[] = "system\\title_ob.bmp";
+extern const char titlePaletteBmp[] = "system\\title.bmp";
+extern const char titleObjectsPaletteBmp[] = "system\\title_ob.bmp";
 
 Scene0::Scene0(HWND handle, Secondary **first, Secondary **second, Context *context, Video *video, Input *input, Audio *audio)
 : Scene(handle, first, second, context, video, input, audio)

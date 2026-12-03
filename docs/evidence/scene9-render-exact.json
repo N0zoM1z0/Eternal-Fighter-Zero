@@ -949,19 +949,20 @@
       "symbol": "?Slot0@Scene9@@UAEXXZ",
       "target_address": "0x00772800",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "17037151009c239bfe2042539ce559e5c151a7501dccbd35b48179640730c6f6",
-      "object_sha256": "60b07e91aa48a0530e3d69f769e7ccadf46a072563dc957199f03df981854f9d",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "0ee8a5df6618b28978eea01807e08894e8770fe428b7166d2cc70c735417481b",
       "source_sha256": "6e8c60b95c1ab1bcd6bc6be489b6ea7d9273ff197bf7290fb2b13cc2e6749daa",
       "dependencies": {
-        "src/Engine.h": "16a74400234d7b541eaca126b160532e3e2162b9dafc13736aafcadedeee20da",
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "e144068d240b60a887e89f12a3d4878e7bf6b3bd37d0956e928eedc4b4fc4b6a",
+      "units_manifest_sha256": "537a09926c4b346aaa21ede5011395eed5a1c0dcf6157529606f319c69ab248e",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "cb4cdb73d84592e01bcd3ab97ddfaab9647384f734ba5a86df8a5d5e20ea17f0",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
-  ]
+  ],
+  "latest_selected_replay": "Selected native replay for the independently verified Scene9 vtable destination."
 }

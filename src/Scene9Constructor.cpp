@@ -2,8 +2,10 @@
 // Both packed .dat and fallback .bmp paths remain normal C++ source.
 #include "Engine.h"
 
-extern const char resultsWinnerDat[], resultsSummaryDat[];
-extern const char resultsWinnerBmp[], resultsSummaryBmp[];
+extern const char resultsWinnerDat[] = "system\\winner.dat";
+extern const char resultsSummaryDat[] = "system\\result.dat";
+extern const char resultsWinnerBmp[] = "system\\winner.bmp";
+extern const char resultsSummaryBmp[] = "system\\result.bmp";
 
 typedef char Scene9ConstructorLocalLayout[(sizeof(Scene9)==0x474) ? 1 : -1];
 

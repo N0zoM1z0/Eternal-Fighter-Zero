@@ -380,15 +380,15 @@
       "symbol": "?Step@Scene9@@UAEEXZ",
       "target_address": "0x007714E0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "5b901965c3a00002c6d03ddc0d896223a752bd82e81155cc29309a488b3799b3",
-      "object_sha256": "c9a1fb30ab3594427129dd0899eba83af6c031cc5e4cfcbeb0533db566da5afe",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "36c1c32008d0391832fe8b99e029958c79606acc698b7a89ee8396f982839f58",
       "source_sha256": "81fb767c7454cbdea6d59be6e051a9d46f28cb7a4ee540289a1c6fb403141896",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "19ce8ff5bb0dfa136fd67928c9fef5e71feee05ddd4082f4e733568f4fec6921",
+      "units_manifest_sha256": "537a09926c4b346aaa21ede5011395eed5a1c0dcf6157529606f319c69ab248e",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "6e5a2bc94917a141d3d22a0049ccbc8ac9a7ebd7065628c3b464400701985263",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -446,5 +446,6 @@
         "target_extent_sha256": "1afce46d1eedc426c885bb646330ef3560f360acc163ac5f70eda5720a09c74f"
       }
     }
-  ]
+  ],
+  "latest_selected_replay": "Selected native replay for the independently verified Scene9 vtable destination."
 }

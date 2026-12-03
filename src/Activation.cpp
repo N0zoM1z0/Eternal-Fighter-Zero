@@ -2,9 +2,15 @@
 #include "Engine.h"
 #include <cstdlib>
 #include <cstring>
-extern const char effectDataPath[], objectDataPath[], objectPalettePath[];
-extern const char effectPrefix[], effectPrefix0[], effectPrefix00[], bitmapExtension[];
-extern const char objectBitmapPath[], objectBitmapPalettePath[];
+extern const char effectDataPath[] = "system\\effect\\effect.dat";
+extern const char objectDataPath[] = "system\\object.dat";
+extern const char objectPalettePath[] = "system\\object.dat";
+extern const char effectPrefix[] = "system\\effect\\efe";
+extern const char effectPrefix0[] = "system\\effect\\efe0";
+extern const char effectPrefix00[] = "system\\effect\\efe00";
+extern const char bitmapExtension[] = ".bmp";
+extern const char objectBitmapPath[] = "system\\object.bmp";
+extern const char objectBitmapPalettePath[] = "system\\object.bmp";
 
 void Context::Activate()
 {

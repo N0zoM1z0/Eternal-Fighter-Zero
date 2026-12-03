@@ -924,6 +924,16 @@ field offset, table or code destination and complete byte extent is unchanged.
 The canonical recipe now names the actual emitted labels. Local complete data
 comparisons: `.analysis/resource-link` (the four selected unit names).
 
+Title, results and activation now define another 30 original paths in four
+complete carriers (469 bytes): `007898E0`, `007897E8`, `00789838` and
+`00787460`. Title and results each also reproduce a complete 12-byte vtable
+(`00789980` and `00789874`) with all six virtual destinations independently
+matched. The results preparation object owns three floating COMDATs, all
+checked. All nine code bodies in the changed translation units remain Exact
+(7,074 bytes, 167 fields). Equal-text path substitution fails in the title,
+results preparation and activation comparisons. The original external asset
+contents and final layout are not supplied by these pathname comparisons.
+
 ## Raw file reader and audio loading
 
 Reader and Audio integration is complete; accepted code lives in `src/`.
