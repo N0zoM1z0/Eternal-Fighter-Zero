@@ -987,6 +987,14 @@ method for unsupported origins. LoadBuffer retains repeated Size calls,
 size-plus-one allocation and the trailing zero. No original edge behavior was
 hardened. Open and ReadLine block scopes preserve observed /Od local allocation.
 
+The actual PatternReader, WordFile, Config and CharacterStatistics objects link
+without stubs in a separate console host with the pinned CRT. All 31 code
+contributions compare at their linked and native addresses (2,895 bytes,
+101 fields), with named PE imports and the original security-cookie value.
+The real config, statistics and replay diagnostics also reproduce 179
+contiguous readonly bytes at `00787378` with 13 named definitions. Local
+comparison: `.analysis/file-link`. This host was not run and is not EFZ startup.
+
 The complete original class size/alignment remains unresolved: only offsets
 0/4 are identified. The provisional 12-byte view preserves the accepted loader
 stack layout; the last four bytes remain explicitly unknown. The Read return
