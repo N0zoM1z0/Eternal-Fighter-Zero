@@ -169,7 +169,7 @@ profile = "vc71-od-static"
 source = "src/Startup.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h"]
 object = "build/match-units/startup-main/Startup.obj"
-symbol = "_GameMain@16"
+symbol = "_WinMain@16"
 target_address = 0x00401000
 size = 1638
 

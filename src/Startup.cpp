@@ -24,7 +24,7 @@ extern "C" unsigned char __cdecl ReadConfigByte(unsigned char);
 extern "C" DWORD WINAPI FrameThread(void *);
 extern "C" LRESULT CALLBACK WindowProcedure(HWND, UINT, WPARAM, LPARAM);
 
-extern "C" int WINAPI GameMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, int show)
+extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, int show)
 {
     MSG msg;
     WNDCLASSA wc;

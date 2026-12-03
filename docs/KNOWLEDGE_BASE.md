@@ -175,6 +175,13 @@ The compiler also reproduces the complete 44-byte scalar-deleting helpers at
 These are reviewed **compiler-generated** origins, not authored progress.
 Their strict units and comparison reports are retained as auxiliary ABI proof.
 
+The actual narrow GUI startup in pinned `wincrt0.obj` imports
+`_WinMain@16`; its complete original-bound comparison targets `00401000`.
+`src/Startup.cpp` now defines that real symbol rather than `_GameMain@16`.
+All four emitted functions were replayed: 1,638-byte WinMain, 468-byte
+WindowProcedure and both 44-byte deleting helpers. All 198 relocations
+and all 2,194 bytes retain the original bindings and bytes. This resolves
+one symbol at the CRT/application boundary, not the full game link.
 Public comparison: `docs/evidence/startup-exact.json`.
 
 ## Context and pattern lifetime
