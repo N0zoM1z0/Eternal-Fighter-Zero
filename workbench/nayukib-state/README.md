@@ -83,7 +83,12 @@ had 157 differences, with ECX rather than native EDX at `0073B0FA`, like the
 standalone short-circuit form. Expressing just the same guarded store as a
 conditional expression grew the body to 57,481 bytes and was also rejected.
 The original source was restored and selected replay confirmed the 157-byte
-baseline. Revisit this join only with a distinct allocation hypothesis.
+baseline. A void-valued conditional expression for the same real store
+avoids the earlier extent growth, but only renames two compiler-local labels.
+All 57,459 materialized bytes remain identical to the baseline, including
+its 157 differences; the two actual label destinations are unchanged. The
+control was reverted and the baseline replayed. Revisit this join only with a
+distinct allocation hypothesis.
 
 The baseline source/headers/recipe remain unchanged. Private reproducers
 `.analysis/nayukib-state-iteration/trace-results.py` and `analyze-c2-results.py`
