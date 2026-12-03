@@ -223,13 +223,30 @@ int Video::DrawSurface(SurfaceRect destination, IUnknown *surface,
 int Video::DrawBlendedSurface(SurfaceRect destination, IUnknown *surface,
     SurfaceRect source, unsigned char colorKey, int flip, int alpha)
 {
-    // The original dispatches on the low signed byte and accepts only 0 or 1.
-    signed char blendMode = static_cast<signed char>(alpha);
-    if (blendMode != 0 && blendMode != 1) return 0;
+    // Mode is interpreted as the low signed byte, not the full argument.
+    if (static_cast<signed char>(alpha) != 0 && static_cast<signed char>(alpha) != 1)
+        return 0;
 
-    int originalSourceRight = source.right;
-    if (destination.top >= destination.bottom || destination.left >= destination.right) return 1;
-    if (source.top >= source.bottom || source.left >= source.right) return 1;
+    DDSURFACEDESC sourceLock;
+    DDSURFACEDESC destinationLock;
+    typedef unsigned char BlendRow[256];
+    struct BlendRows {
+        unsigned char pixel;
+        unsigned char key;
+        const unsigned char *sourcePixels;
+        int originalSourceRight;
+        HRESULT result;
+        int column;
+        int width;
+        int rows;
+        unsigned char *destinationPixels;
+        const BlendRow *table;
+    } work;
+    work.originalSourceRight = source.right;
+    if (destination.top >= destination.bottom || destination.left >= destination.right)
+        return 1;
+    if (source.top >= source.bottom || source.left >= source.right)
+        return 1;
 
     if (destination.top < 0) {
         source.top -= destination.top;
@@ -248,96 +265,90 @@ int Video::DrawBlendedSurface(SurfaceRect destination, IUnknown *surface,
         destination.right = 320;
     }
     if (flip != 0) {
-        int sourceWidth = originalSourceRight - source.left;
-        source.left = originalSourceRight - source.right;
-        source.right = sourceWidth;
+        work.column = work.originalSourceRight - source.left;
+        source.left = work.originalSourceRight - source.right;
+        source.right = work.column;
     }
 
-    if (destination.top >= destination.bottom || destination.left >= destination.right) return 1;
-    if (source.top >= source.bottom || source.left >= source.right) return 1;
+    if (destination.top >= destination.bottom || destination.left >= destination.right)
+        return 1;
+    if (source.top >= source.bottom || source.left >= source.right)
+        return 1;
 
-    DDSURFACEDESC sourceDescription;
-    DDSURFACEDESC destinationDescription;
-    HRESULT result;
-    sourceDescription.dwSize = sizeof(DDSURFACEDESC);
-    destinationDescription.dwSize = sizeof(DDSURFACEDESC);
-
-    result = reinterpret_cast<IDirectDrawSurface *>(surface)->Lock(
-        reinterpret_cast<RECT *>(&source), &sourceDescription, DDLOCK_WAIT | DDLOCK_READONLY, 0);
-    if (result != DD_OK) {
-        if (result == DDERR_SURFACELOST) return 0;
+    sourceLock.dwSize = sizeof(sourceLock);
+    destinationLock.dwSize = sizeof(destinationLock);
+    work.result = reinterpret_cast<IDirectDrawSurface *>(surface)->Lock(reinterpret_cast<RECT *>(&source),
+        &sourceLock, DDLOCK_WAIT | DDLOCK_READONLY, 0);
+    if (work.result != DD_OK) {
+        if (work.result == DDERR_SURFACELOST) return 0;
         return 1;
     }
-    result = backSurface->Lock(reinterpret_cast<RECT *>(&destination),
-        &destinationDescription, DDLOCK_WAIT, 0);
-    if (result != DD_OK) {
-        if (result == DDERR_SURFACELOST) return 0;
+    work.result = backSurface->Lock(reinterpret_cast<RECT *>(&destination),
+        &destinationLock, DDLOCK_WAIT, 0);
+    if (work.result != DD_OK) {
+        if (work.result == DDERR_SURFACELOST) return 0;
         return 1;
     }
 
-    unsigned char *sourcePixels = static_cast<unsigned char *>(sourceDescription.lpSurface);
-    unsigned char *destinationPixels = static_cast<unsigned char *>(destinationDescription.lpSurface);
-    // meanBlend and sumBlend are adjacent 64 KiB tables; mode 1 selects sumBlend.
-    unsigned char *blendTable = reinterpret_cast<unsigned char *>(&meanBlend[0][0]) +
-        (static_cast<int>(blendMode) << 16);
-    int sourcePitch = sourceDescription.lPitch;
-    int destinationPitch = destinationDescription.lPitch;
-    int width = destination.right - destination.left;
-    int height = destination.bottom - destination.top;
-
-    // Use descending pixels inside pitch-stepped rows, matching the original
-    // keyed and unkeyed palette-blending paths.
+    work.sourcePixels = static_cast<const unsigned char *>(sourceLock.lpSurface);
+    work.destinationPixels = static_cast<unsigned char *>(destinationLock.lpSurface);
+    // Address the two adjacent palette tables through the complete Video
+    // object's byte representation, not past the end of meanBlend.
+    work.table = reinterpret_cast<const BlendRow *>(
+        reinterpret_cast<const unsigned char *>(this) +
+        (static_cast<int>(static_cast<signed char>(alpha)) << 16) +
+        FIELD_OFFSET(Video, meanBlend));
+    work.width = destination.right - destination.left;
+    work.rows = destination.bottom - destination.top;
+    // Advance the two row pointers only when there is another row to copy.
+    // The original opaque path ignores flip inside the loop.
     if (colorKey > 0) {
+        work.key = colorKey;
         if (flip != 0) {
-            int rows = height - 1;
-            do {
-                int x = width - 1;
+            for (;;) {
+                work.column = work.width - 1;
                 do {
-                    unsigned char pixel = sourcePixels[width - 1 - x];
-                    if (pixel != colorKey) {
-                        unsigned char destinationPixel = destinationPixels[x];
-                        destinationPixels[x] =
-                            blendTable[(static_cast<unsigned int>(pixel) << 8) | destinationPixel];
+                    work.pixel = work.sourcePixels[work.width - 1 - work.column];
+                    if (work.pixel != work.key) {
+                        work.destinationPixels[work.column] =
+                            work.table[work.pixel][work.destinationPixels[work.column]];
                     }
-                } while (--x >= 0);
-                sourcePixels += sourcePitch;
-                destinationPixels += destinationPitch;
-            } while (--rows >= 0);
+                } while (--work.column >= 0);
+                if (--work.rows == 0) break;
+                work.sourcePixels += sourceLock.lPitch;
+                work.destinationPixels += destinationLock.lPitch;
+            }
         } else {
-            int rows = height - 1;
-            do {
-                int x = width - 1;
+            for (;;) {
+                work.column = work.width - 1;
                 do {
-                    unsigned char pixel = sourcePixels[x];
-                    if (pixel != colorKey) {
-                        unsigned char destinationPixel = destinationPixels[x];
-                        destinationPixels[x] =
-                            blendTable[(static_cast<unsigned int>(pixel) << 8) | destinationPixel];
+                    work.pixel = work.sourcePixels[work.column];
+                    if (work.pixel != work.key) {
+                        work.destinationPixels[work.column] =
+                            work.table[work.pixel][work.destinationPixels[work.column]];
                     }
-                } while (--x >= 0);
-                sourcePixels += sourcePitch;
-                destinationPixels += destinationPitch;
-            } while (--rows >= 0);
+                } while (--work.column >= 0);
+                if (--work.rows == 0) break;
+                work.sourcePixels += sourceLock.lPitch;
+                work.destinationPixels += destinationLock.lPitch;
+            }
         }
     } else {
-            int rows = height - 1;
+        for (;;) {
+            work.column = work.width - 1;
             do {
-                int x = width - 1;
-                do {
-                    unsigned char pixel = sourcePixels[x];
-                    {
-                        unsigned char destinationPixel = destinationPixels[x];
-                        destinationPixels[x] =
-                            blendTable[(static_cast<unsigned int>(pixel) << 8) | destinationPixel];
-                    }
-                } while (--x >= 0);
-                sourcePixels += sourcePitch;
-                destinationPixels += destinationPitch;
-            } while (--rows >= 0);
+                work.pixel = work.sourcePixels[work.column];
+                work.destinationPixels[work.column] =
+                    work.table[work.pixel][work.destinationPixels[work.column]];
+            } while (--work.column >= 0);
+            if (--work.rows == 0) break;
+            work.sourcePixels += sourceLock.lPitch;
+            work.destinationPixels += destinationLock.lPitch;
+        }
     }
 
-    backSurface->Unlock(destinationDescription.lpSurface);
-    reinterpret_cast<IDirectDrawSurface *>(surface)->Unlock(sourceDescription.lpSurface);
+    work.result = backSurface->Unlock(destinationLock.lpSurface);
+    work.result = reinterpret_cast<IDirectDrawSurface *>(surface)->Unlock(sourceLock.lpSurface);
     return 1;
 }
 

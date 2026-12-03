@@ -565,6 +565,18 @@ relocations; strict comparison rejects the complete extents. All five pixel
 kernels now have independent reviewed boundaries, focused units and natural
 C++ semantic owners, but none has exactness credit.
 
+The shared-row `DrawBlendedSurface` build now reads the signed low mode
+byte directly and forms the table address through the complete Video
+object. It uses the actual `meanBlend` field offset and 64 KiB mode stride,
+rather than stepping outside the mean table as a subobject. Each source
+index selects a 256-byte table row and the old destination byte selects
+its entry. All three copy paths and native COM call order are retained.
+The selected `video-draw-blended-surface` object improves from 1,233 to
+1,101 bytes against 897 original, and 1,146 to 1,036 raw union differences.
+The 0x10C frame is still four bytes larger than original. All four other
+functions from the same TU retained their complete pre-edit bytes and
+relocation inventories. No Exact row changed.
+
 The 808-byte target at `0x40AAE0` is now boundary-reviewed as
 `Video::DrawCharacterSpecial`. Its `ret 0x2c` is at `0x40AE05`, ending at
 `0x40AE08`; the next Video method starts at `0x40AE10` after eight INT3 bytes.
