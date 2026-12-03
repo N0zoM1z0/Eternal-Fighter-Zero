@@ -156633,6 +156633,44 @@ type = "REL32"
 symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
 target = 0x00409a90
 evidence = "original native PE 0x0075D31F direct Video::DrawSurface call from complete 236-byte owner"
+[units.video-remapped-line]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/VideoRemappedLine.cpp"
+dependencies = ["workbench/video-remapped-line/VideoView.h"]
+object = "build/match-units/video-remapped-line/VideoRemappedLine.obj"
+symbol = "?DrawRemappedLine@Video@@QAEHHHHH@Z"
+target_address = 0x0040ae10
+size = 761
+
+[[units.video-remapped-line.relocations]]
+offset = 400
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875c0
+evidence = "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original 1.0 QWORD and independently reviewed initialized-constant binding"
+
+[[units.video-remapped-line.relocations]]
+offset = 454
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783b8
+evidence = "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original call operand and independently verified x87 conversion helper"
+
+[[units.video-remapped-line.relocations]]
+offset = 585
+type = "DIR32"
+symbol = "__real@3ff0000000000000"
+target = 0x007875c0
+evidence = "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original 1.0 QWORD and independently reviewed initialized-constant binding"
+
+[[units.video-remapped-line.relocations]]
+offset = 654
+type = "REL32"
+symbol = "__ftol2"
+target = 0x007783b8
+evidence = "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original call operand and independently verified x87 conversion helper"
+
 [units.video-frame-rectangle]
 artifact_kind = "coff"
 profile = "vc71-od-static"

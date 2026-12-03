@@ -47,7 +47,7 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves six state owners, Scene2 preparation and nine
+The current ledger join leaves six state owners, Scene2 preparation and eight
 graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
 
@@ -66,9 +66,11 @@ rejects extent mismatches; mapped instruction/register diagnostics are not
 Exact acceptance. Existing READMEs record neutral/rejected source controls.
 Do not repeat those controls without a new prediction.
 
-The nine graphics owners are seven surface-transfer renderers at
-00409A90..0040AE10, FillRectangle at 0040B300 / 308 bytes and ConvertBackBuffer
-at 0040B440 / 403 bytes. Natural prototypes remain in `workbench/video-fill`
+The eight graphics owners are six surface-transfer renderers at
+00409A90..0040AAE0, FillRectangle at 0040B300 / 308 bytes and ConvertBackBuffer
+at 0040B440 / 403 bytes. DrawRemappedLine is now
+[complete Exact](KNOWLEDGE_BASE.md#video-exact-remapped-line) after a selected
+761-byte replay with all four fields; keep its isolated Video view. Natural prototypes remain in `workbench/video-fill`
 and `workbench/video-convert-backbuffer`. Fill's EDI loop and conversion's
 pixel-loop codegen remain unresolved; neither has whole-owner Exact proof.
 The conversion expands in place from bottom/right; preserve the native four
@@ -113,11 +115,12 @@ These ignored private paths are local workspace context, not Git artifacts.
 Use explicit source/object arguments with trace launchers; inherited defaults
 are not interchangeable between owners. Keep the existing 120-second bounds.
 
-Accepted units require three isolated views: `workbench/nagamori-helper`,
-`workbench/nanase-effects` and `workbench/nanase-state-view`. Their headers
-supply real nonvirtual declarations without changing shared object layouts.
-Do not delete them or copy provisional headers over accepted shared views.
-PrepareBattle and Shiori also require their own unfinished isolated views.
+Accepted units require isolated views in `workbench/nagamori-helper`,
+`workbench/nanase-effects`, `workbench/nanase-state-view` and
+`workbench/video-remapped-line`. Their headers supply real nonvirtual
+declarations without changing shared object layouts. Do not delete them or
+copy provisional headers over accepted shared views. PrepareBattle and
+Shiori also require their own unfinished isolated views.
 
 ## Latest completed CRT review and next useful step
 

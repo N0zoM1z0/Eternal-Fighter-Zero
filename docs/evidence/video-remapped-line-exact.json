@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "authority": "complete original PE owner under native VC7.1 C++ codegen",
+  "owner": "Video::DrawRemappedLine",
+  "source": "src/VideoRemappedLine.cpp",
+  "original_boundary": {
+    "address": "0x0040AE10",
+    "exclusive_end": "0x0040B109",
+    "size": 761,
+    "native_instructions": 179,
+    "local_branches": 23,
+    "stack_frame_bytes": 204,
+    "callee_stack_cleanup_bytes": 16,
+    "com_calls": [
+      "IDirectDrawSurface::Lock +0x64",
+      "IDirectDrawSurface::Unlock +0x80"
+    ]
+  },
+  "behavior": "Lock the endpoint bounds, remap via sumBlend[0xE2] using inclusive floating Y runs and mirrored X for the opposite endpoint direction, then unlock.",
+  "reports": [
+    {
+      "result": "exact",
+      "size": 761,
+      "matched_bytes": 761,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 400,
+          "target": 7894464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff0000000000000",
+          "evidence": "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original 1.0 QWORD and independently reviewed initialized-constant binding",
+          "addend": 0
+        },
+        {
+          "offset": 454,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original call operand and independently verified x87 conversion helper",
+          "addend": 0
+        },
+        {
+          "offset": 585,
+          "target": 7894464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff0000000000000",
+          "evidence": "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original 1.0 QWORD and independently reviewed initialized-constant binding",
+          "addend": 0
+        },
+        {
+          "offset": 654,
+          "target": 7832504,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__ftol2",
+          "evidence": "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original call operand and independently verified x87 conversion helper",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "c55d4b0b7ed18d95c61f26ae5df6e670fb6b9c8071aba05b7959accf54cecc63",
+      "target_extent_sha256": "c55d4b0b7ed18d95c61f26ae5df6e670fb6b9c8071aba05b7959accf54cecc63",
+      "unit": "video-remapped-line",
+      "symbol": "?DrawRemappedLine@Video@@QAEHHHHH@Z",
+      "target_address": "0x0040AE10",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "48a77e2d194306b07d5e640073b3c2b8005394f7885244b8df43468232025094",
+      "object_sha256": "26cb7cce495aff094f3050ad46ec0c8d0784ac274c121ed3ede4d65ccab29477",
+      "source_sha256": "c9071d5ae22cafd353a4e8027c48a80c778464e23330f0e9c0013eb26565982e",
+      "dependencies": {
+        "workbench/video-remapped-line/VideoView.h": "ec4874e47a2d3425033eae854960863a309da2f14914d186ff61536ffad1c6d5"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "27beb235e3cf4f1f71bae82ec6737e69e0d6c02dea85b67ec6fc7ae6f474eaad",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "274f1f371530baff139eee1f396eb4325632c4cae39a7f474d2127388ff0d95f",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

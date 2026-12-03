@@ -9322,7 +9322,8 @@ product selects normal or mirrored X. Both floating-to-integer calls at
 0040AFD5 and 0040B09D target the real __ftol2 and consume the current run Y.
 It has one Lock and one Unlock, plus these two direct conversions. Preserve
 its inclusive inner comparison, native slope clamp and absence of a separate
-endpoint clip. The source/ABI and exact implementation remain open.
+endpoint clip. The later [exact source](#video-exact-remapped-line) preserves
+all of these operations.
 
 FillRectangle uses the genuine by-value rectangle, byte color, 0x84 frame and
 RET 14; its second body-local EDI save encloses the pixel loop. ConvertBackBuffer
@@ -13110,3 +13111,30 @@ comparisons, independent game anchors, the I/O definition and pending
 contexts in `.analysis/crt-origin-review/decimal/output-complete-origin.json`.
 Only reader-printf was rebuilt; no source, profile, historical certificate
 or authored Exact row changed.
+
+### Video exact remapped line
+
+`src/VideoRemappedLine.cpp` now strictly matches the complete 761-byte owner
+at 0040AE10..0040B109, including all 179 instructions, 23 local branches,
+RET 0x10 and four original fields. The native COM Lock/Unlock dispatch
+offsets are 0x64/0x80; the two Y casts call the independently reviewed
+`__ftol2` at 007783B8 and both increments use the exact double 1.0 at
+007875C0. The full selected certificate is
+[video-remapped-line-exact.json](evidence/video-remapped-line-exact.json).
+
+The initial typed candidate already recovered the instruction forms, but
+separate rectangle/descriptor and aligned line data put the stack homes in
+the wrong order, yielding only 740 bytes. One meaningful LockedLine aggregate
+holds the lock rectangle/result/descriptor and its pitch-based traversal state.
+Its natural aligned allocation restores the original EBP homes and complete
+761-byte encoding. Retain the native endpoint order, inclusive Y run bounds,
+mirrored X expression and original palette row E2. TH075's Graphics::DrawLine
+and TH105's RenderModeManager::draw_line submit Direct3D primitives rather
+than these DirectDraw indexed-pixel runs; no implementation is transferred.
+
+The isolated Video declaration is identical in data layout to the shared
+view and adds only one real nonvirtual method. It avoids changing the
+widely used Engine.h. No existing source caller or shared header changed;
+only `video-remapped-line` was replayed. Reconcile the declarations when
+constructing a linked product; this comparison does not demonstrate that
+product or runtime behavior.
