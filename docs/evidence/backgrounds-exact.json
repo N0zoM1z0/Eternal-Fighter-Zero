@@ -2025,17 +2025,17 @@
       "symbol": "?LoadImages@BattleBackground@@QAEXXZ",
       "target_address": "0x00750D30",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "3b9f31bcbb11700231670733f4a249cd3307eaa50cd399ac7b2c9615d7835f6f",
-      "source_sha256": "e51d650cb3b53fd7fc6bf92acb32547e167b98a10057c9e9334bafd3685d0107",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "3a31898eea65660a33a6a88bcca2eaf6aa0a6a21c8b835eafcff405449c73c4a",
+      "source_sha256": "04c28226dd28010b7c68414944223a802910cff865cbb237792d28ca976e1bd9",
       "dependencies": {
         "src/PatternReader.h": "51675fe8ccee73017802ecccb44e84cb355228a3e713eb1d691320fe567fd342",
         "src/Backgrounds.h": "5e96c5bc7d20a4e6e4918fb7b91bb33bc1b021f5c95ff84d586101f5a612e57d",
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "0d70480cab0d926ce9ad5ab05ef9c68862d6118d2e2decb76a5eb1ddaf1d6a4f",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -2478,17 +2478,17 @@
       "symbol": "?LoadPatterns@BattleBackground@@QAEXXZ",
       "target_address": "0x00751030",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "3b9f31bcbb11700231670733f4a249cd3307eaa50cd399ac7b2c9615d7835f6f",
-      "source_sha256": "e51d650cb3b53fd7fc6bf92acb32547e167b98a10057c9e9334bafd3685d0107",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "3a31898eea65660a33a6a88bcca2eaf6aa0a6a21c8b835eafcff405449c73c4a",
+      "source_sha256": "04c28226dd28010b7c68414944223a802910cff865cbb237792d28ca976e1bd9",
       "dependencies": {
         "src/PatternReader.h": "51675fe8ccee73017802ecccb44e84cb355228a3e713eb1d691320fe567fd342",
         "src/Backgrounds.h": "5e96c5bc7d20a4e6e4918fb7b91bb33bc1b021f5c95ff84d586101f5a612e57d",
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "875278dd47e0ab33c209d219fde8ad3e1703bc29020d68d44a80dd4f4120777d",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "18d27bc016a34f165768eaf7cc933ae00b365c0f416d01c12a3e94d1d9a723d1",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -4382,6 +4382,6 @@
       "exit": "ret    0x4"
     }
   ],
-  "latest_selected_replay": "18 authored background functions and two compiler auxiliaries plus six actual SceneBattleLoop source consumers; three selected serial cold artifacts; all26 complete strict comparisons exact; all local destinations/offsets independently checked before symbol-name refresh",
+  "latest_selected_replay": "Replayed the two BackgroundResources.cpp functions after defining all seventeen original path components. Reports for unrelated units are unchanged.",
   "method": "selected complete contribution comparison; 67 cold source/profile/dependency artifacts cover four new Mizuka state/support units and244 Engine.h-dependent existing units; unaffected reports retain earlier artifacts; standalone Input, reader and configuration sources unchanged"
 }

@@ -6309,7 +6309,11 @@ original integer truncation, coordinate arithmetic and local frame copies.
 
 Image loading retains the enabled packed-data branch and full disabled BMP
 alternative. Paths are system\bg\bgNN\NNN.dat or .bmp, with independent original
-prefix/separator literals. The loader processes indices0 through lastSurface,
+prefix/separator literals. The complete 153-byte path contribution at
+`00789008` now matches from seventeen definitions in `src/BackgroundResources.cpp`.
+Both loaders and all three generated array helpers match in the same object
+(1,766 bytes and 95 fields). Equal-text prefix substitution fails. The loader
+processes indices0 through lastSurface,
 reads whole files with the original unchecked WINAPI calls and decodes from
 buffer + buffer[0]*3+1. Color key comes from surfaces[0]. Pattern paths use
 system\bg\bgNN\bgNN.pat. It reads a count, allocates new PatternSequence[count],

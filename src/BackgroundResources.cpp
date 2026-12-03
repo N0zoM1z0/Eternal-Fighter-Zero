@@ -3,12 +3,24 @@
 #include "PatternReader.h"
 #include <cstring>
 #include <cstdlib>
-extern const char bgImagePrefix[], bgImagePrefixZero[], bgImageSeparator[];
-extern const char bgImageSeparatorZero[], bgImageSeparatorTwoZeros[], bgImageDat[];
-extern const char bgBitmapPrefix[], bgBitmapPrefixZero[], bgBitmapSeparator[];
-extern const char bgBitmapSeparatorZero[], bgBitmapSeparatorTwoZeros[], bgBitmapExtension[];
-extern const char bgPatternPrefix[], bgPatternPrefixZero[], bgPatternSeparator[];
-extern const char bgPatternSeparatorZero[], bgPatternExtension[];
+// The DAT, BMP and pattern loaders own separate path components.
+extern const char bgImagePrefix[] = "system\\bg\\bg";
+extern const char bgImagePrefixZero[] = "system\\bg\\bg0";
+extern const char bgImageSeparator[] = "\\";
+extern const char bgImageSeparatorZero[] = "\\0";
+extern const char bgImageSeparatorTwoZeros[] = "\\00";
+extern const char bgImageDat[] = ".dat";
+extern const char bgBitmapPrefix[] = "system\\bg\\bg";
+extern const char bgBitmapPrefixZero[] = "system\\bg\\bg0";
+extern const char bgBitmapSeparator[] = "\\";
+extern const char bgBitmapSeparatorZero[] = "\\0";
+extern const char bgBitmapSeparatorTwoZeros[] = "\\00";
+extern const char bgBitmapExtension[] = ".bmp";
+extern const char bgPatternPrefix[] = "system\\bg\\bg";
+extern const char bgPatternPrefixZero[] = "system\\bg\\bg0";
+extern const char bgPatternSeparator[] = "\\bg";
+extern const char bgPatternSeparatorZero[] = "\\bg0";
+extern const char bgPatternExtension[] = ".pat";
 
 void BattleBackground::LoadImages()
 {
