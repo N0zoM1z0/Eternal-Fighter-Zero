@@ -303,6 +303,10 @@ unproven; the probe is not executed. The [linked Load Configuration and
 SafeSEH table](KNOWLEDGE_BASE.md#pe-load-configuration-and-linked-safeseh)
 also match from pinned CRT inputs. The two handler records are distinct from
 the earlier object-directive proofs; exception runtime behavior is untested.
+The [application startup boundary](KNOWLEDGE_BASE.md#startup-and-window-ownership)
+now defines the actual CRT `WinMain` symbol and the sixteen shared startup
+objects consumed by WinMain, WindowProcedure and FrameThread. Full linking
+and runtime validation remain open.
 
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical

@@ -184,6 +184,21 @@ and all 2,194 bytes retain the original bindings and bytes. This resolves
 one symbol at the CRT/application boundary, not the full game link.
 Public comparison: `docs/evidence/startup-exact.json`.
 
+`src/StartupGlobals.cpp` now defines twelve shared startup objects and four
+separate name arrays. Its complete 80-byte zero-initialized contribution
+matches `00790100..00790150`, including the nine scene pointers and the
+natural alignment before `ready`. Its complete 80-byte readonly contribution
+matches `0078720C..0078725C`. All four strings have identical content,
+but the compiler and native WinMain retain four different addresses.
+
+A pinned data-only link confirms all sixteen symbol offsets and actual loader
+zero initialization. The complete WinMain, WindowProcedure and FrameThread
+comparisons rebind all 91 fields for these definitions; the equal-text name
+substitution fails the WinMain comparison. Only the new data and the missing
+FrameThread object needed compilation. Private reproducer and results:
+`.analysis/startup-link`. This does not establish global placement in the
+full program link.
+
 ## Context and pattern lifetime
 
 The original constructor at `0x406070..0x40625D` (493 bytes), destructor at
