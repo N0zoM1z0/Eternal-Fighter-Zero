@@ -9332,7 +9332,20 @@ bottom-right-first 2x expansion. All four writes of each source pixel are
 owned by the same 403-byte contribution. Natural candidates already exist
 in workbench/video-fill and workbench/video-convert-backbuffer; this origin
 review does not turn their unresolved codegen into Exact. No source, header,
-unit recipe or certificate changed, so no native source replay was needed.
+unit recipe or certificate changed for the origin review.
+
+A selected ConvertBackBuffer experiment tested incremental signed row offsets
+from pitch * 239 and pitch * 478, two destination pitch decrements and one
+source decrement per row. The four destination byte writes stayed in native
+order, and the final negative offsets never formed pointers. This did not
+recover the native 403-byte register kernel. The current indexed candidate
+reproduced 495 bytes, frame 0xBC and 456 raw differences across the complete
+relocated union; the row-offset aggregate grew to 559 bytes, frame 0xD4 and
+517 differences. Both builds preserved both COM slots and the independently
+bound MakeSurfaceRect field. The row-offset variant was rejected, and no
+source or ledger credit changed. TH075's opaque-alpha copy and TH105's
+composite texture upload are different Direct3D operations, not alternate
+implementations of this in-place DirectDraw expansion.
 
 ### Akiko exact command-recognition owner
 
