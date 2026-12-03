@@ -59,7 +59,7 @@ from a complete candidate, a sibling owner or an old progress note.
 | Kano Slot06 / 006429C0 | 69,717 / 69,717 bytes | 125 register-byte differences in states 250/251/254, first 0064C955. [Candidate and full diagnostic](../workbench/kano-state/README.md). |
 | Kanna Slot06 / 00667570 | 59,145 / 59,145 bytes | 40 register-byte differences in state256, first receiver 00673AAB. [Candidate](../workbench/character19-slot06/README.md); selected unit `character-19-slot06`. |
 | NayukiB Slot06 / 00730710 | 57,459 / 57,459 bytes | 157 byte differences in states257/258, first instruction 0073B0FA. [Candidate](../workbench/nayukib-state/README.md); selected unit `character-17-state-slot06`. |
-| Scene2 PrepareBattle / 0076CA50 | 4,029 / 4,031 bytes | 419 raw differences across full extents. [Candidate and complete driver](../workbench/prepare-battle/README.md); recipe `scene-prepare-battle`. Preserve condition-first scale writes. |
+| Scene2 PrepareBattle / 0076CA50 | 4,029 / 4,031 bytes | 419 raw differences across full extents. [Candidate and complete driver](../workbench/prepare-battle/README.md); `scene-prepare-battle`. Complete 190-byte path data and 12-byte vtable now verified; condition-first scale writes remain. |
 
 All six state candidates include their full dispatch tables. The normal oracle
 rejects extent mismatches; mapped instruction/register diagnostics are not

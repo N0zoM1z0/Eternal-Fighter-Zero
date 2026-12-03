@@ -67,7 +67,27 @@ forms and per-case video locals were neutral or worse. Do not repeat them
 without new evidence. The explicit constant resource-format branches contain
 observed native code and remain present; no empty condition was added.
 
-The duplicate alternate source, instruction-deleting comparator and obsolete
-mismatch reports were removed. No accepted background-family certificate was
-refreshed. This owner, other unfinished functions and whole-product closure
-remain open.
+Direct object syntax for the first virtual receiver, without a new local,
+does not change any bytes or relocation targets. A conditional expression
+with two floating store arms materialized an extra result, increasing the
+body to 4,055 bytes and the field count to 117. Making each arm `void`
+restored the full 4,031-byte payload and all destinations, but not the
+original receiver. These controls were rejected; condition-first `if/else`
+and the original receiver expression remain selected.
+
+The isolated TU now defines all eighteen loading and preparation path
+strings rather than leaving unresolved externals. Its full 190-byte
+readonly contribution at `007895F4..007896B2` matches, including all
+naturally emitted inter-string alignment. The five Step and thirteen
+PrepareBattle path fields bind distinct real definitions. An equal-text
+BMP prefix is not interchangeable with the DAT prefix: substituting its
+address fails the actual operand comparison. The separate complete
+12-byte Scene2 vtable matches all three independently verified methods.
+This work does not establish the whole linked class or executable.
+
+Local data proof: `.analysis/prepare-battle/verify_owned_data.py` and
+`owned-resource-data.json` in that directory. The owned data build
+still has 419 whole-owner code differences. All five other compiled
+functions remain strict Exact against their original accepted recipes;
+no accepted source, header or certificate was modified. PrepareBattle
+and whole-product closure remain open.

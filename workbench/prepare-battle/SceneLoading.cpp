@@ -4,12 +4,28 @@
 #include <cstring>
 #include <cstdlib>
 extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
-extern const char loadingPrefix[], loadingZeroHundreds[], loadingZeroTens[];
-extern const char loadingDat[], loadingBmp[];
-extern const char loadingReplayPrefix[], loadingReplaySeparator[], loadingReplayExtension[];
-extern const char loadingBgZeroDat[], loadingBgDat[], loadingBgExtension[], loadingBgLayerDat[];
-extern const char loadingBgLayerZeroDat[], loadingBgLayerPrefixDat[];
-extern const char loadingBgZeroBmp[], loadingBgBmp[], loadingBgBitmapExtension[], loadingBgLayerBmp[];
+extern const char loadingPrefix[] = "system\\nl\\nl";
+extern const char loadingZeroHundreds[] = "0";
+extern const char loadingZeroTens[] = "0";
+extern const char loadingDat[] = ".dat";
+extern const char loadingBmp[] = ".bmp";
+
+// The replay, base-layer and overlay-layer paths have distinct owned strings
+// even where two prefixes have the same spelling.
+extern const char loadingReplayPrefix[] = "replay\\data";
+extern const char loadingReplaySeparator[] = "-";
+extern const char loadingReplayExtension[] = ".rep";
+extern const char loadingBgZeroDat[] = "system\\bg\\bg0";
+extern const char loadingBgDat[] = "system\\bg\\bg";
+extern const char loadingBgExtension[] = ".dat";
+extern const char loadingBgLayerZeroDat[] = "system\\bg\\bg0";
+extern const char loadingBgLayerPrefixDat[] = "system\\bg\\bg";
+extern const char loadingBgLayerDat[] = "b.dat";
+extern const char loadingBgBitmapExtension[] = ".bmp";
+extern const char loadingBgZeroBmp[] = "system\\bg\\bg0";
+extern const char loadingBgBmp[] = "system\\bg\\bg";
+extern const char loadingBgLayerBmp[] = "b.bmp";
+
 Scene2::Scene2(HWND handle, Secondary **first, Secondary **second, Context *context, Video *video, Input *input, Audio *audio)
 : Scene(handle, first, second, context, video, input, audio)
 {
