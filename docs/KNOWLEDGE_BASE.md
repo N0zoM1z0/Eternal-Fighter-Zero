@@ -531,6 +531,17 @@ bytes. Both remain larger than the 799-byte target and strict comparison
 rejects the complete extents. These are semantic C++ candidates, not exact
 owners; the target's body-local ESI/EDI saves and AH/AL loops remain unrecovered.
 
+A fresh selected replay of the current source produced 1,027 bytes, rather
+than the historical 1,098-byte candidate. A branch-order/pitch-displacement
+control kept the native keyed-mirrored, keyed-straight, opaque ordering and
+both Unlock status stores, but grew the body to 1,041 bytes. Full raw union
+comparison went from 936 to 975 differences; neither body restored the
+original 0x104 frame (both 0x128). All three complete extents retain the
+four Lock/Unlock vtable sites, the RET 0x2C and zero relocations. The control
+was reverted and the selected unit rebuilt; the four other emitted owners
+from `VideoCharacterDraw.cpp` were fully compared without separate builds
+and their bytes/relocations did not change. No source or Exact row changed.
+
 The 897-byte target at `0x40A0B0` is boundary-reviewed as
 `Video::DrawBlendedSurface`. Its `ret 0x30` is at `0x40A42E`, ending at
 `0x40A431`; the next method begins at `0x40A440` after 15 INT3 bytes. The
