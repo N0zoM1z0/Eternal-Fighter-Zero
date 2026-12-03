@@ -650,6 +650,9 @@ address,end,size,status,evidence
 0x0077B7E4,0x0077B820,60,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077C3C0,0x0077C3FD,61,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077CAF6,0x0077CDD5,735,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x0077DB5A,0x0077DDE9,655,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-locale-category-dispatch
+0x0077DDE9,0x0077DFC2,473,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-locale-category-dispatch
+0x0077DFC2,0x0077E11C,346,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-locale-category-dispatch
 0x0077E11C,0x0077E162,70,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
 0x0077E162,0x0077E191,47,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077EAE0,0x0077EC04,292,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations

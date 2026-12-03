@@ -12095,6 +12095,24 @@ against the actual pinned-link counterparts. All ten reviewed functions
 (289 bytes, 13 fields) compare at both placements in the unexecuted host.
 Local evidence: `.analysis/crt-wrapper-link`.
 
+### CRT linked locale category dispatch
+
+The actual pinned `setlocal.obj` code now compares at its native and linked
+placements: the 191-byte listing owner and the complete 655-byte category
+setter, 473-byte dispatcher and 346-byte public entry (1,665 bytes and 117
+fields). The last three enter the vendor boundary/origin ledgers. TH075's
+category and dispatch graphs corroborate the input family; this proof uses
+only the EFZ image and the actual pinned link for its addresses.
+
+The full 403-byte initialized carrier independently binds both the private
+locale cache and the public pointer. The 383-byte style carrier, 72-byte
+callback table, complete literals and public setter's 12-byte scope match
+at both placements (935 initialized/readonly bytes in all). Mixing the
+category table with the scope fails; the scope's local finally label binds
+at public entry +329, and the real PE SafeSEH table names its handler. This
+unexecuted console link is not original locale behavior or product placement.
+Local comparison: `.analysis/crt-wrapper-link/locale-dispatch-origin.json`.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in

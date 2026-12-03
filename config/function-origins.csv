@@ -817,6 +817,9 @@ address,origin,status,evidence
 0x0077D904,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x0077D93F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-category-dispatch
 0x0077D9FE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
+0x0077DB5A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-locale-category-dispatch
+0x0077DDE9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-locale-category-dispatch
+0x0077DFC2,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-linked-locale-category-dispatch
 0x0077E11C,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-classification-and-selectors
 0x0077E162,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077E191,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-multibyte-state-and-codepage-selection
