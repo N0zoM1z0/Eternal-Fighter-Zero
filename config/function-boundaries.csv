@@ -920,3 +920,4 @@ address,end,size,status,evidence
 0x00778EC9,0x00778EF8,47,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x00778F04,0x00778FF3,239,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x0077D622,0x0077D6F2,208,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x0077D9FE,0x0077DB5A,348,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry

@@ -671,7 +671,7 @@ address,origin,status,evidence
 0x007789AB,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x007789D0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x007789F4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
-0x00778A4A,unknown,unreviewed,
+0x00778A4A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry
 0x00778C1F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
 0x00778C9A,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
 0x00778CC6,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
@@ -767,7 +767,7 @@ address,origin,status,evidence
 0x0077B9C1,unknown,unreviewed,
 0x0077B9FA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x0077BA26,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
-0x0077BBA5,unknown,unreviewed,
+0x0077BBA5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry
 0x0077BC02,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BCC9,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BE35,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners

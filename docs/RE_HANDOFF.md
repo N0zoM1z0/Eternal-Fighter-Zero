@@ -161,15 +161,15 @@ lookup. The [GUI startup/exit review](KNOWLEDGE_BASE.md#crt-gui-startup-state-an
 then closes ten complete CRT definitions, including both error exit wrappers,
 the message writer, MessageBox wrapper and actual quick-exit callback.
 It binds the complete GUI startup initial data, both startup BSS groups and
-the full MessageBox cache. The 469-byte PE entry is a boundary/scope context;
-the later stdio review also closes the 195-byte doexit implementation.
-Banner still needs independent placement of its optional debug callback cell.
+the full MessageBox cache. The later stdio and PE entry reviews close the
+195-byte doexit and 469-byte entry implementations. Banner still needs
+independent placement of its optional debug callback cell.
 
 The [environment/argv follow-up](KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners)
 closes the full environment getter, argv/environment setup, command-line
-parser, multibyte startup/read helpers, and exception filter. The wincmdln
-context still needs the independent one-byte empty literal placement; the
-complete setmbcp scope and nine-byte finally body are now accounted for.
+parser, multibyte startup/read helpers, and exception filter. The complete
+setmbcp scope and nine-byte finally body are accounted for, but its code
+origin still needs the remaining multibyte state and helpers.
 
 The [heap startup and small-block graph](KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners)
 now binds __heap_init and its whole selector and arena initializer, plus
@@ -208,10 +208,14 @@ doexit implementation, including both XP/XT ranges. The
 closes the two RTC walkers, full XI/XC ranges and cinit. The
 [MT runtime graph](KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown)
 closes the thread initializer, getter and teardown, including the full FLS
-callback scope and real cache/index state. The remaining unclosed dependency
-implementation of the direct PE entry calls is wincmdln's empty literal
-field. TH075 R120/R122/R125/R132–R134 are investigation maps, not EFZ proofs;
-the MT read layout does not establish an EFZ owner.
+callback scope and real cache/index state. The
+[canonical PE entry check](KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry)
+then binds wincmdln's shared empty literal from a separate complete locale
+context and compares the entire entry. Whole-product closure remains open.
+Next CRT work can use the anchored expandlocale/setmbcp contexts to close
+actual locale state and helpers. TH075 R120/R122/R125/R126/R132–R134 are
+investigation maps, not EFZ proofs; the MT read layout does not establish
+an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

@@ -13731,3 +13731,34 @@ Private `.analysis/review_crt_thread_runtime.py` records whole scopes,
 code, fallback literals and storage in
 `.analysis/crt-origin-review/thread/thread-runtime-origin.json`.
 No compiler replay was needed.
+
+### CRT complete canonical GUI PE entry
+
+The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI
+wincrt0 definition: 469 bytes, all 37 original fields and the whole
+12-byte scope with both EH roots. The independently checked command-line
+wrapper at 0077BBA5..0077BC02 matches all 93 bytes and five fields.
+No new authored Exact credit is claimed.
+
+The one-byte empty string at 0078C4D2 is the actual shared source COMDAT,
+not an arbitrary zero byte. Independently locate the full 348-byte
+expandlocale context using already bound /GS fields, string helpers
+and locale-name conversion. Its original field and wincmdln's agree;
+both pinned objects define the full one-byte readonly COMDAT with the
+same symbol. Substituting the adjacent equal zero byte fails strict
+comparison. Expandlocale's complete boundary is reviewed; its locale
+cache and lookup implementation remain open.
+
+The complete CRT environment, heap, thread, RTC, I/O, cinit, SEH and exit
+definitions bind the original entry fields. The original direct game call
+to 00401000 binds the existing 1,638-byte startup-main object, independently
+compared with no recompilation. The PE32 and PE32+ CLR-directory checks,
+actual GUI module and show flag paths, and both exception roots
+remain in the complete comparison. This is entry and registration closure,
+not linked Windows product, global SafeSEH, runtime or portability evidence.
+
+TH075 R126 supplies the analogous startup graph; its game entry address and
+registration ordering are not used. Private `.analysis/review_crt_pe_entry.py`
+retains the original-bound comparisons and the wrong-zero negative control
+in `.analysis/crt-origin-review/pe-entry/pe-entry-origin.json`. No source,
+profile, recipe or certificate changed.
