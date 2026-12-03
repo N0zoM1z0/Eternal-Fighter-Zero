@@ -324,6 +324,10 @@ owner to 59,144 bytes. This differs from the neutral prefix-increment test.
 Explicit 16-bit wrapping with `& 0xffff` or `% 0x10000` adds real arithmetic:
 the complete owners are 59,150 and 59,160 bytes. None supplies the native
 word increment with its original register choices; no alternative is selected.
+The actual Standard compiler also keeps MOVZX/32-bit ADD for
+`(unsigned short)(field000c += 1)` used by the timing predicate. Its complete
+extent remains 59,144 bytes with 1,205 fields and the ECX tick receiver;
+converting the result does not restore the native word arithmetic.
 
 Two finite naming controls are also neutral: renaming the three real locals
 to duration/frameCount/effectSpawn, and renaming the class to Kanna. Each

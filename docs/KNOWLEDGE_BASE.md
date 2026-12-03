@@ -11858,8 +11858,11 @@ was changed. Reproducer and exact measurement details are in the
 The [counter/TU controls](../workbench/character19-slot06/README.md#counter-width-and-additional-tu-controls)
 further distinguish prefix increment from a compound-assignment value: the
 latter widens the arithmetic and loses a byte. Explicit wrapping emits extra
-work; the corresponding signed-short increment remains neutral. Two explicit
-local/class naming controls also preserve the complete ordinary payload.
+work; the corresponding signed-short increment remains neutral. Actual
+Standard compilation of an explicit unsigned-short conversion on the compound
+result still retains the 32-bit ADD and 59,144-byte extent, so this conversion
+does not repair the native word update. Two explicit local/class naming
+controls also preserve the complete ordinary payload.
 Placing the other twelve Kanna methods before Slot06 does not change its
 40-byte gap; all twelve bodies, the name literal and vtable still compare
 exactly. This complements the earlier Slot06-first grouped control without
