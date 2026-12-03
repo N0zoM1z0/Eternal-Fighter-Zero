@@ -113,6 +113,11 @@ The canonical pin/profile remains unchanged. Do not add inert expressions to
 rotate registers. [Original controls](KNOWLEDGE_BASE.md#compiler-producer-variant-controls)
 and the [actual Standard comparison](KNOWLEDGE_BASE.md#kanna-same-source-genuine-standard-compiler-control)
 retain the separate metadata and codegen conclusions.
+Kanna's [landing-result controls](../workbench/character19-slot06/README.md#landing-result-and-declaring-class-controls)
+can select native EDX only with extra result handling; they are rejected.
+A measured layout-equivalent direct-member view and `/G5` are completely
+neutral. The selected candidate still has 40 differences; do not repeat these
+controls or remove target-absent instructions to claim Exact.
 
 A working local C2 hardware-breakpoint tracer is retained. Complete traces
 reproduce ordinary candidate code/relocations; they do not reveal the original

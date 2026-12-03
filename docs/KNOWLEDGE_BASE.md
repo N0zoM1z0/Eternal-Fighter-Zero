@@ -11821,6 +11821,20 @@ the complete ordinary payload and actual destinations and remain unselected.
 See the [focused Kanna record](../workbench/character19-slot06/README.md#first-gap-register-availability)
 and `.analysis/kanna-join/lifetimes-analysis.json`. The owner is still not Exact.
 
+Further landing-result controls distinguish the desired register from a valid
+reconstruction: using state259's assignment value as a real guard selects EDX
+but emits an extra constant load/test/branch (nine bytes). Discarded nonvoid
+conditional/logical forms retain result handling; a void conditional redirects
+the landing jump and retains the register gap. These are rejected. A private
+direct-member view preserves every checked pose offset, both class extents
+and all existing size assertions, yet its complete original-bound comparison
+still has the same 40 differences. This rules out the pose-base declaration
+alone, including direct member-pointer access, for this candidate. `/G5` is
+also completely neutral; `/G7` changes the extent and field inventory. The
+[control record](../workbench/character19-slot06/README.md#landing-result-and-declaring-class-controls)
+lists the measured boundaries. No shared header, selected source/profile or
+acceptance ledger changed; continue this owner before choosing another.
+
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending

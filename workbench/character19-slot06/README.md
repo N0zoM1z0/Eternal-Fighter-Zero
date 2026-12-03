@@ -190,3 +190,32 @@ state word and an explicit unsigned-short store at its real byte offset 08
 both reproduce the ordinary complete payload and all original-bound field
 destinations, retaining the same 40 differences. These views are unselected;
 the shared state declaration and actual landing-store order remain unchanged.
+
+## Landing-result and declaring-class controls
+
+Using the real landing-state assignment as a short-circuit condition selects
+the desired EDX tick receiver, but adds nine bytes: `MOV ECX,259`, `TEST ECX,ECX`
+and a conditional branch. The explicit nonzero comparison does the same.
+Discarded nonvoid conditional/logical forms also retain result handling
+(55/eight extra bytes). These are rejected; deleting that work would conceal
+a source mismatch. A fully void conditional retains the register gap and
+redirects the landing exit through the case tail (42 differences). Duplicating
+the actual animation path in both airborne branches grows the owner by 217
+bytes; the compiler does not merge those paths into the original body.
+
+A private direct-member Secondary view, without the pose base, preserves the
+measured native layout: Secondary/Character19 sizes 3138/3458, state 08,
+patterns 10, positionY 28, field0060 60, opponentSlot 78 and statistics 3118
+(all hexadecimal). All existing size assertions remain enabled. Its complete
+code and all 1,205 actual field destinations retain the same 40 differences.
+Direct address/dereference accesses are also neutral. A member-pointer tick
+through the inherited pose adds the same 36 bytes as the explicit base cast;
+the layout-equivalent direct-member version is neutral. Keeping only the
+Character19 declaration is neutral as well. None of these views is selected.
+
+The `/G5` control reproduces the complete ordinary payload and relocation
+inventory. `/G7` produces 63,512 bytes and 1,103 fields, incompatible with this
+target. Parenthesizing the tick and commuting the crossing comparison are
+neutral. Explicitly assigning a narrowed increment loses a byte by widening
+the arithmetic, contrary to the original word `ADD`. Keep these controls
+parked; the canonical source, profile and 40-byte frontier are unchanged.
