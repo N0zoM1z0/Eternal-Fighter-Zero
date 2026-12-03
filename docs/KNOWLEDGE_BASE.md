@@ -110,16 +110,13 @@ names affect this VC7.1 `/Od` allocation. No target bytes, padding, inline
 assembly or instruction patching were used. `/GS` and `/Zi` controls were byte
 neutral for this mismatch and are parked.
 
+The three `key.ini` arrays are now actual definitions in `src/Config.cpp`.
+Their single 24-byte readonly contribution matches `00787378..00787390` in
+full. The two complete functions retain all twenty original field bindings;
+substituting the identical read path for the original update-write address
+fails. The neighboring 268-byte `00405BE0` is independently accepted as
+`CharacterStatistics::Write`, not another configuration owner.
 Public comparison: [configuration](evidence/config-exact.json).
-
-## Next owner leads
-
-`0x405BE0..0x405CEC` is the next 268-byte contiguous candidate. It builds a
-path through string operations, saves fields from an object and checks a stack
-cookie. Its source type/layout and full ownership remain open. Review it with
-the local Ghidra wrapper before extending the Config lane. The startup entry
-and DirectDraw/DirectInput/DirectSound imports are additional navigation leads,
-not recovered subsystem ownership.
 
 ## Startup and window ownership
 

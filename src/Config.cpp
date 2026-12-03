@@ -2,9 +2,10 @@
 // Complete function at 0x00405A20. Names and original TU partition are unknown.
 #include <windows.h>
 
-extern "C" const char efz_key_ini[];
-extern "C" const char efz_key_ini_update_read[];
-extern "C" const char efz_key_ini_update_write[];
+// Each original file-open site owns a separate copy of the path.
+extern "C" const char efz_key_ini[] = "key.ini";
+extern "C" const char efz_key_ini_update_read[] = "key.ini";
+extern "C" const char efz_key_ini_update_write[] = "key.ini";
 
 extern "C" unsigned char __cdecl ReadConfigByte(unsigned char index)
 {
