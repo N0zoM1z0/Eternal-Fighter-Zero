@@ -598,6 +598,17 @@ and lack of relocations were checked. The other four complete bodies
 emitted by the same TU are byte-identical to their pre-edit builds and
 retain their prior native comparison results. No Exact credit is added.
 
+Giving the source descriptor, destination descriptor, and row record
+successively nested scopes restores the native stack homes for both locks
+(EBP-0x70 and -0xE0), the HRESULT, and the mirror scratch values. The 115
+instructions from the receiver spill through the Lock checks align with
+identical operand forms apart from local branch addresses. This is an
+instruction diagnostic only: there are still missing saves, different live
+loop allocation, and 1,036 complete candidate bytes with 978 raw differences.
+The scoped form was reverted; the selected 906-byte baseline and all four
+unchanged siblings were verified again. Private evidence is in
+`.analysis/video-draw-surface/descriptor-scope-*`.
+
 The 897-byte target at `0x40A0B0` is boundary-reviewed as
 `Video::DrawBlendedSurface`. Its `ret 0x30` is at `0x40A42E`, ending at
 `0x40A431`; the next method begins at `0x40A440` after 15 INT3 bytes. The
