@@ -14607,9 +14607,9 @@ All nine literal sections and the actual four-byte handler cell are bound.
 Two complete neighboring setters corroborate the `_user_handler` address;
 identical setter bodies do not by themselves distinguish their names.
 The difference between original initialized state and a registered runtime
-callback is preserved. The unrelated `__adbgmsg` debug-banner cell still
-needs independent placement. This does not establish linked SafeSEH,
-runtime failure behavior or authored Exact credit. Local reproducer:
+callback is preserved. The unrelated `__adbgmsg` cell is placed by the separate
+[debug-banner proof](#crt-complete-debug-banner-and-bss-placement). This does
+not establish runtime failure behavior or authored Exact credit. Local reproducer:
 `.analysis/review_crt_security_entries.py`, results under
 `.analysis/crt-origin-review/security/`.
 

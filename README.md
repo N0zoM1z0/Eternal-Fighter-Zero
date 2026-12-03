@@ -66,18 +66,16 @@ state/effect modes, and MizukaB's complete state update are accepted in `src/`.
 Their full code, owned tables and original-bound relocations have selected
 strict receipts in `docs/evidence/`.
 
-The [current handoff](docs/RE_HANDOFF.md) lists the remaining substantial owners
-and active candidates. Nagamori's complete state candidate is still unaccepted:
-its native build is one byte too long, with a register-allocation gap in states
-306..309. Shiori, Mai, Kanna, Kano, NayukiB, the nine graphics owners
-and Scene2 preparation also retain separate unresolved work. Minagi effects
-and state are accepted; use the ledgers for current ownership. Old patched-image
-and prefix comparisons do not establish Exact acceptance.
+The [current handoff](docs/RE_HANDOFF.md) lists the unfinished state and
+rendering owners and Scene2 preparation. `DrawRemappedLine` is now Exact.
+A complete candidate is not acceptance; patched-image or prefix comparisons
+do not qualify.
 
-Original translation-unit partitioning, linked data/resources, the full Windows
-product, runtime comparison and portability remain open. Original game assets
-are retained privately in `_reference/game-assets`; the sole canonical code
-input remains `resources/EFZ.exe`.
+Scoped CRT, SDK, PE resource/import and application links have independent
+proofs. Original translation-unit partitioning, full linked placement,
+the complete Windows product, and original-vs-reconstructed runtime
+comparison remain open. Original game assets are retained privately in
+`_reference/game-assets`; the sole canonical code input is `resources/EFZ.exe`.
 
 ## Setup
 
@@ -140,7 +138,7 @@ are open. [Oracle contract](docs/ORACLES.md), [workflow](docs/RE_WORKFLOW.md).
 | --- | --- |
 | `config/` | target/tool locks, build recipes and independent progress ledgers |
 | `src/` | handwritten natural C/C++ reconstruction |
-| `workbench/` | unfinished candidates and required isolated Nagamori/Nanase declaration views |
+| `workbench/` | unfinished candidates, isolated declaration views and PE reproducers |
 | `probes/` | compiler/linker/resource smoke inputs |
 | `scripts/` | verification, Ghidra, build, exact comparison and reporting |
 | `docs/` | handoff, durable findings, workflow and comparison evidence |
