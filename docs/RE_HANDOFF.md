@@ -313,8 +313,9 @@ also link without stubs against the pinned SDK, including both complete data
 formats. The file-backed binding readers are independently Exact. The real
 [Audio object set](KNOWLEDGE_BASE.md#audio-resource-and-loop-owner) also links
 into an unexecuted console host, including its startup registration and all
-seventeen complete code contributions. Full linking and runtime validation
-remain open.
+seventeen complete code contributions. A combined device/startup host checks
+all 45 contributions and the original BSS displacement chain through the
+enumeration receiver. Full linking and runtime validation remain open.
 
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical

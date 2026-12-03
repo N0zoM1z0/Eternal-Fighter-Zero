@@ -204,6 +204,23 @@ actual linked timeout byte and both 80-byte data contributions match their
 original initial contents. A swapped event handle fails the comparison.
 The PE was not run; this is a closed link subset, not runtime equivalence.
 
+A separate combined console host links the real Video, Input, Audio, frame
+worker, and startup storage objects with the pinned CRT and SDK inputs. All
+45 emitted game contributions match at their native and linked placements
+(12,520 code bytes and 253 fields). The three device import adapters resolve
+through the correct named or ordinal slots, including hint 8 for DirectDraw.
+Five complete readonly contributions match their native data.
+
+In this link, the actual BSS offsets from `lastTick` through the enumeration
+receiver reproduce the native `00790100..007B127C` displacement chain and
+all `0x2117C` initial bytes. This includes the actual padding between Input
+and Audio. The joystick counter is separately verified as one zero byte, but
+its probe placement lacks the 16 intervening native bytes; their ownership
+remains open. The actual Video/Input/Audio `.CRT$XCU` contributions bind in
+that order, reproducing all three original registration fields at `0078F008`.
+An exchanged registration order fails. Local comparison: `.analysis/audio-link`.
+The console host is not the game entry point and was not executed.
+
 ## Context and pattern lifetime
 
 The original constructor at `0x406070..0x40625D` (493 bytes), destructor at
