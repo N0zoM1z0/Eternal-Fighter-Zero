@@ -34,15 +34,15 @@
       "symbol": "??0Scene2@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z",
       "target_address": "0x0076C6F0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "fc68d63fcfb44c006c76230c2107830188741a77daef3ed0c9918610d7c06a43",
-      "source_sha256": "739dd6459bafd748fd92515ac8e100208e0acd26e62c74774ff1cda0d6afebad",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "bb775bdc78c488d6b3c894d9fe88e67f2eb96aaf7eb102def9d1db4540d59e5f",
+      "source_sha256": "1254f4e2347dd66475bea37b3c84c2f63f464267f890bc7eddcbce0821d4f208",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "68cfa45d4ee5a72d35a5edc11c474af081d2946c81590a07cf46404003ad36d8",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "116c274934c5f72d4f255a29285329d1db2c946eefce54e6ed9bd5931b8ae37c",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -71,15 +71,15 @@
       "symbol": "??1Scene2@@QAE@XZ",
       "target_address": "0x0076C740",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "fc68d63fcfb44c006c76230c2107830188741a77daef3ed0c9918610d7c06a43",
-      "source_sha256": "739dd6459bafd748fd92515ac8e100208e0acd26e62c74774ff1cda0d6afebad",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "bb775bdc78c488d6b3c894d9fe88e67f2eb96aaf7eb102def9d1db4540d59e5f",
+      "source_sha256": "1254f4e2347dd66475bea37b3c84c2f63f464267f890bc7eddcbce0821d4f208",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "68cfa45d4ee5a72d35a5edc11c474af081d2946c81590a07cf46404003ad36d8",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "1b60d998e19172547e8a54b378ba3c584b70064091de27326d5c5f1bbba9c290",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -306,15 +306,15 @@
       "symbol": "?Step@Scene2@@UAEEXZ",
       "target_address": "0x0076C790",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "fc68d63fcfb44c006c76230c2107830188741a77daef3ed0c9918610d7c06a43",
-      "source_sha256": "739dd6459bafd748fd92515ac8e100208e0acd26e62c74774ff1cda0d6afebad",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "bb775bdc78c488d6b3c894d9fe88e67f2eb96aaf7eb102def9d1db4540d59e5f",
+      "source_sha256": "1254f4e2347dd66475bea37b3c84c2f63f464267f890bc7eddcbce0821d4f208",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "68cfa45d4ee5a72d35a5edc11c474af081d2946c81590a07cf46404003ad36d8",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "d78bfd40fdb41fd4e8d1ee9cf0a4e5744ca4e71abc475e1f23260d5fc839dcc3",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -370,15 +370,15 @@
       "symbol": "?Slot0@Scene2@@UAEXXZ",
       "target_address": "0x0076C980",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "fa9e6c98d22e76bee9b440d74b0547dca3b2c6ec42fe793d8092a9a712c66d4e",
-      "source_sha256": "739dd6459bafd748fd92515ac8e100208e0acd26e62c74774ff1cda0d6afebad",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "ad2d648712f90ad3e5fa0c25168d8a6dbef381c18bbc7fd6badf302c1436b030",
+      "source_sha256": "1254f4e2347dd66475bea37b3c84c2f63f464267f890bc7eddcbce0821d4f208",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "68cfa45d4ee5a72d35a5edc11c474af081d2946c81590a07cf46404003ad36d8",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "9bb3c5f5774c23579c483fc3f262fbd4e46cccfda26c8dfc3177ad588b69d51e",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -397,15 +397,15 @@
       "symbol": "?PollKeyboard@Scene2@@UAEXXZ",
       "target_address": "0x0076DA10",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "bb8e5e37bafe8341a184b79e849b818ace70858291a0df8f3b261020c46639d7",
-      "object_sha256": "fc68d63fcfb44c006c76230c2107830188741a77daef3ed0c9918610d7c06a43",
-      "source_sha256": "739dd6459bafd748fd92515ac8e100208e0acd26e62c74774ff1cda0d6afebad",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "bb775bdc78c488d6b3c894d9fe88e67f2eb96aaf7eb102def9d1db4540d59e5f",
+      "source_sha256": "1254f4e2347dd66475bea37b3c84c2f63f464267f890bc7eddcbce0821d4f208",
       "dependencies": {
-        "src/Engine.h": "33ba6c7d2b60fe5ad92c45d30952e09ef652e181547fb47be3bec4963d68496e",
-        "src/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b9718cd929ab8c46cefb7730aa93b818fd1f3d160caf31d630f48a0b3ee36b85",
+      "units_manifest_sha256": "68cfa45d4ee5a72d35a5edc11c474af081d2946c81590a07cf46404003ad36d8",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "d75894a2217a2c42c7cdbace3117aea9d0a39186806124ee5ae62104b9cc89e8",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -2086,6 +2086,6 @@
       "exit": "ret    0x18"
     }
   ],
-  "latest_selected_replay": "10 new Misuzu units and27 actual CharacterViews.h consumers;17 serial cold artifacts; all37 complete strict comparisons exact; unaffected reports retain earlier evidence",
+  "latest_selected_replay": "Complete selected replay after defining the five original loading-screen paths in the accepted source object.",
   "method": "Selected serial pinned VC7.1 native replay of actual shared-header consumers after adding the reviewed nonvirtual Ikumi alternate-state declaration; only affected reports updated."
 }

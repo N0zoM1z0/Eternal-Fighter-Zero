@@ -971,6 +971,17 @@ bytes. Binding the initial DAT path to its equal-text restored path fails.
 Local comparison: `.analysis/replay-browser-link`. The host was not run and
 is not evidence of replay playback or the final image layout.
 
+The two standalone Scene6 settings/preview path objects reproduce 229 and
+25 readonly bytes at `0078947C` and `00789564`. All 14 definitions bind
+through the complete Step and ReloadSelectedPreview comparisons; substituting
+the equal-text restore path for the initial menu path fails. The accepted
+`src/SceneLoading.cpp` object now also defines the five loading-screen paths
+(37 bytes at `007895F4`) and verifies its full 12-byte vtable and all five
+code bodies (845 bytes, 30 fields). The separately built PrepareBattle
+workbench TU still owns its diagnostic copy of these strings; it is not an
+additional production object. Local comparison: `.analysis/scene-path-replay`
+and `.analysis/resource-link`.
+
 ## Raw file reader and audio loading
 
 Reader and Audio integration is complete; accepted code lives in `src/`.

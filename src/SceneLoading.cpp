@@ -3,8 +3,13 @@
 #include <cstring>
 #include <cstdlib>
 extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
-extern const char loadingPrefix[], loadingZeroHundreds[], loadingZeroTens[];
-extern const char loadingDat[], loadingBmp[];
+
+extern const char loadingPrefix[] = "system\\nl\\nl";
+extern const char loadingZeroHundreds[] = "0";
+extern const char loadingZeroTens[] = "0";
+extern const char loadingDat[] = ".dat";
+extern const char loadingBmp[] = ".bmp";
+
 Scene2::Scene2(HWND handle, Secondary **first, Secondary **second, Context *context, Video *video, Input *input, Audio *audio)
 : Scene(handle, first, second, context, video, input, audio)
 {

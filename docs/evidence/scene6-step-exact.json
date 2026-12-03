@@ -647,8 +647,8 @@
       "symbol": "?Step@Scene6@@UAEEXZ",
       "target_address": "0x0075A4C0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "e46cccced8e10a758d731d76eaedd038ef548e02a0175a29ca946fb8589a0f99",
-      "object_sha256": "891afa5fb70550447cb04b3706ddf12f44ed5b7ccd005ee7bfd879baa2d4bca2",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "b5fe88c640db68ff8799e6fea106fc3a0bb4ac86d0b5b25a3392f8384a315fc8",
       "source_sha256": "94a2054314979cc1b1a79e453616daf1c7d89c1931e07a58a306f30a1d8413d9",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
@@ -656,11 +656,12 @@
         "src/Scene6StepPaths.cpp": "1087776449b4f47a0464335e8bdf2aeec7f15e85baf933fb45a324b9a31d1638"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "a8d996d7b26e375727a4d1ee65ce961d5226a99cb501020f552e4054a297f204",
+      "units_manifest_sha256": "68cfa45d4ee5a72d35a5edc11c474af081d2946c81590a07cf46404003ad36d8",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "e6b7d9e1e18ff56c8eaa070c7dfa732e8aca591329582762aea145b84c05a2b4",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
-  ]
+  ],
+  "latest_selected_replay": "Complete selected replay while verifying all ten settings paths and their independent named destinations."
 }
