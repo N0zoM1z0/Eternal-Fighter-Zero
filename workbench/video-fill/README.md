@@ -25,5 +25,11 @@ precomputed width/height and advanced integer pitch offsets. Its extra
 live loop state grew the frame to 0x8C and the full body to 379 bytes,
 with 341 raw differences. It preserved both COM slots, all internal branch
 bounds and the return ABI. The control was reverted and the 329-byte
-baseline was reproduced. The TH075 Direct3D rectangle and the TH105 line
-primitive do not establish EFZ's DirectDraw loop source or saved registers.
+baseline was reproduced. A four-field work record with a guarded row-pointer
+advance kept the 0x84 frame and removed per-pixel pitch multiplication. It
+produced 327 bytes but increased the full-union differences to 288. Moving
+width initialization ahead of the first height store and counting pixels down
+before each write produced 343 bytes and 302 differences. Both were rejected;
+a selected replay restored the 329-byte, 286-difference baseline. The TH075
+Direct3D rectangle and the TH105 line primitive do not establish EFZ's
+DirectDraw loop source or saved registers.
