@@ -11856,6 +11856,16 @@ Placing the other twelve Kanna methods before Slot06 does not change its
 exactly. This complements the earlier Slot06-first grouped control without
 changing the selected partition or any acceptance ledger.
 
+Further [state-value controls](../workbench/character19-slot06/README.md#state-value-storage-and-inline-controls)
+leave the same Kanna frontier. Typed constants, register timing locals, two
+layout-equivalent anonymous groups and a consistent no-argument fastcall
+implementation reproduce the ordinary complete payload. The calling-convention
+control does not identify the original declaration. `/Ob1` genuinely inlines
+the tested setter, including value/reference returns, without changing code;
+a setter returning the old state retains its load/spill and grows the owner.
+Member-function-pointer calls retain a two-slot representation and indirect
+call even with a matching base receiver type. No source or profile is selected.
+
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending

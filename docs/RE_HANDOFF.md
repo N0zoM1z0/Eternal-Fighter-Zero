@@ -131,6 +131,10 @@ The [additional counter/TU controls](../workbench/character19-slot06/README.md#c
 also leave that frontier open: signed access and two naming controls are
 neutral; compound-value/wrapping forms change the native arithmetic. A
 Slot06-last class TU preserves the other twelve bodies, name literal and vtable.
+The [state-value/inline controls](../workbench/character19-slot06/README.md#state-value-storage-and-inline-controls)
+retain that frontier: typed constants, storage/grouping and actual setter inlining
+are neutral; returning the old state retains target-absent read/spill work.
+The consistent fastcall control is neutral, not original-ABI identification.
 
 Retain these unusual reproduction inputs:
 

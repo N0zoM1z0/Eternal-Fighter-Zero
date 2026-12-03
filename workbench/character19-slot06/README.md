@@ -284,3 +284,32 @@ recipe is unchanged. Private control and complete comparison are
 `build/character19-slot06/probes/Character19StateLast.obj`. Do not infer source
 definition order solely from final linked addresses, or repeat these controls
 without evidence predicting a different result.
+
+## State-value storage and inline controls
+
+The following complete-owner controls are unselected. "Same" means the entire
+ordinary code/table payload and all 1,205 actual field identities agree,
+retaining the same 40-byte native gap. Changed extents are rejected in full.
+
+| Control | Complete result |
+| --- | --- |
+| Landing ID as enum, static const unsigned short, or narrowed literal | Same; no additional initialized constant object |
+| Both timing locals declared register | Same |
+| Anonymous structure grouping the two counters, or all three state words | Same; class sizes and state/pose offsets asserted |
+| Consistent no-argument fastcall Slot06 declaration and definition | Same; does not identify the original calling convention |
+| Landing ResetFrame member-function-pointer call with a Secondary pointer receiver | 59,175 bytes, still 30 extra |
+| Timer reference binding used for subsequent updates/reads | 59,156 bytes, 11 extra |
+| Timer condition expressed as an early return | 59,146 bytes, one extra |
+| Two-byte full-width bitfield view for the landing store only | 59,159 bytes, 14 extra |
+| Setter marked __forceinline under the ordinary profile | 59,153 bytes and 1,206 fields; setter is not inlined |
+| The same setter with /Ob1, returning void, the assigned value, or its reference | Same; only Slot06 emitted |
+| Unchanged ordinary source with /Ob1 | Same |
+| /Ob1 setter returning the previous state | 59,162 bytes, 17 extra; old-value load and local store survive |
+
+The typed member-function-pointer experiment still materializes a function
+address and a this-adjustment value in two stack slots, followed by an indirect
+call. Matching the receiver type leaves this materialization intact. The setter
+returning the old state retains its real word read and spill and moves the receiver
+home from EBP-54 to EBP-58. Neither can be trimmed into a reconstruction.
+The ordinary source, shared declarations, profile and acceptance ledgers
+remain unchanged; these controls do not reveal the original allocator input.
