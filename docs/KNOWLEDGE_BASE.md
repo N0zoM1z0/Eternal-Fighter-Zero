@@ -14087,6 +14087,28 @@ Use `.analysis/review_adbgmsg_layout.py` and
 `.analysis/crt-origin-review/banner-layout/`. No callback registration,
 linked-product or authored Exact credit is inferred.
 
+### PE Load Configuration and linked SafeSEH
+
+The complete 72-byte Load Configuration at `0078DE78` matches pinned
+`loadcfg.obj`, including its three COFF fields: the `seccook.obj` cookie at
+`0078F050`, the SafeSEH table address, and the absolute count 2. A pinned
+`/SAFESEH /NOENTRY` link retains the actual `wincrt0.obj` member via
+`/INCLUDE:_WinMainCRTStartup` and uses a minimal, unexecuted WinMain probe.
+The two records are emitted from the original `.sxdata` symbol indices:
+100 for external `__except_handler3` in `wincrt0.obj`, and 73 for local
+`__unwind_handler` in `exsup.obj`. Both handlers' complete native definitions
+were already compared and independently bound at `00779538` and `0077E6E4`.
+
+The probe places the handler table 24 bytes before the import descriptors.
+The same placement from the verified native import boundary predicts
+`0078DF00`, without reading the native Load Configuration's table pointer.
+Both sorted handler RVAs and all 16 following alignment bytes match.
+A handler-only link omitting the startup member produces one entry, not two.
+A four-byte table shift and a one-byte handler-RVA shift also fail. Retained
+private reproduction and full field report: `.analysis/pe-load-config`.
+This verifies these linked records, not runtime exception behavior or the
+full image link. The intervening CodeView record is separate.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

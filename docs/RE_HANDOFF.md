@@ -296,7 +296,10 @@ now also match: 488 bytes of IAT and 2,728 bytes of descriptors, lookups and
 names with 249 bound RVAs. Pinned LINK needs two symbol discovery passes and
 the independently verified hint-8 DirectDraw archive. Neither the one-pass
 nor bundled hint-7 control matches. Actual full-product input order remains
-unproven; the probe is not executed.
+unproven; the probe is not executed. The [linked Load Configuration and
+SafeSEH table](KNOWLEDGE_BASE.md#pe-load-configuration-and-linked-safeseh)
+also match from pinned CRT inputs. The two handler records are distinct from
+the earlier object-directive proofs; exception runtime behavior is untested.
 
 Cleanup removed redundant accepted-unit build products/local reports, completed
 legacy drafts and accumulated analyzer/replay logs. Public evidence, canonical
