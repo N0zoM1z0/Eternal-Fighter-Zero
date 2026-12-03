@@ -12494,6 +12494,13 @@ bindings. The matching objects are under `build/character19-slot06/probes/`.
 Canonical tool files, lock, profiles, source and acceptance ledgers are unchanged.
 This is a negative source/compiler hypothesis control, not Exact credit.
 
+Follow-up source controls isolate the landing state-word assignment preceding
+the first register gap. A 16-bit state bitfield expands the owner to 63,639
+bytes; state-word volatility and an explicit typed store at offset 08 are
+byte-neutral across the complete original-bound comparison. None is selected.
+The remaining explanation still needs real source lowering at this boundary,
+not another producer substitution or state-storage spelling.
+
 ### CRT multtenpow12 and complete power constant storage
 
 ___multtenpow12 at 007852D2 has a reviewed complete standard-library origin

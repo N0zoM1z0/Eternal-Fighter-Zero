@@ -182,3 +182,11 @@ Integer/float zero literals in the crossing predicate are also byte-neutral.
 A boolean conditional expression for the complete real airborne/crossing
 guard materializes extra work and grows the owner by 55 bytes. None changes
 the selected source or profile, and none supplies an acceptable register fix.
+
+The following source controls address the immediately preceding landing-state
+store rather than the tick load. A full-width unsigned-short state bitfield
+view grows the complete owner to 63,639 bytes and is rejected. A volatile
+state word and an explicit unsigned-short store at its real byte offset 08
+both reproduce the ordinary complete payload and all original-bound field
+destinations, retaining the same 40 differences. These views are unselected;
+the shared state declaration and actual landing-store order remain unchanged.
