@@ -9616,6 +9616,17 @@ file has no matching absolute pointer or near REL32 transfer operand. This
 cannot rule out computed calls or identify a source class or argument type.
 Do not classify or author a nominal empty method from adjacency alone.
 
+The same complete body is at `0045B850` in verified TH075. Decoding from
+four reviewed game-owner starts confirms fourteen direct calls, including
+Marisa's three beyond the earlier eleven-call evidence. That supports the
+TH075 game origin, not the EFZ origin. Verified TH105 contains no identical
+sequence. A separate scan of 248 pinned VC7.1 and Platform SDK archive/object
+inputs finds 48 complete relocation-free matches in two debug C++ runtime
+archives, spanning ten distinct `imbue`, facet initializer and message-locale
+symbols. No release or SDK input has the sequence. This rules out using a
+sole byte match to assign a nominal method or library owner. Private result:
+`.analysis/nanase-empty-entry/pinned-input-candidates.json`.
+
 ### EX Nanase exact local-effect owner
 
 Character12::Slot07 at 0x006D6E40 is strict Exact in
