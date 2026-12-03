@@ -2933,6 +2933,16 @@ Private reproduction: `.analysis/verify_nanase_link_data.py`, with complete
 reports in `.analysis/{nanase,exnanase}-link`. No ledger or source credit
 was added, and neither comparison establishes a full program link.
 
+A single grouped EX Nanase translation unit also reproduces all thirteen
+complete functions (108,996 bytes and 2,020 fields, including owned switch
+tables). All 141 emitted readonly definitions are independently placed and
+match 1,145 bytes, including the complete vtable and resource name. Local
+label renames were verified against actual COFF offsets and destinations;
+source recipes are unchanged. This is a compatible grouping control, not
+proof of the original TU boundary, linker ordering, or the adjacent empty
+entry's membership. Reproducer and code/data comparisons are retained in
+`.analysis/exnanase-link`.
+
 ### EX Nanase Character12::Slot02: 4,460-byte original Exact command recognizer
 
 The original EX Nanase vtable `0x00788DE4`, slot 2 at `0x00788DEC`, selects
