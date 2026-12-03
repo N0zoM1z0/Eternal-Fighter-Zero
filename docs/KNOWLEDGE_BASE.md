@@ -1005,8 +1005,9 @@ IID_IDirectInput7A at 0x78AD6C, IID_IDirectInputDevice7A at 0x78ACEC and
 GUID_SysKeyboard at 0x78ABDC. Source explicitly sets DIRECTINPUT_VERSION 0x0700.
 The DirectInputCreateEx import thunk is 0x777A70. Original data-format headers
 at 0x78998C/0x7899A4 have sizes 24/16, state sizes 256/80 and object counts
-256/44, supporting c_dfDIKeyboard/c_dfDIJoystick bindings. These data remain
-explicit external destinations; no linked-data acceptance is claimed.
+256/44. Their complete pinned SDK definitions now match as described in
+[DirectInput formats](#sdk-complete-directinput-data-formats). They remain
+explicit external destinations in both function recipes.
 
 Initialize obtains the instance with GetWindowLongA(window, -6), creates
 DirectInput 7, creates the keyboard, sets its format/cooperative flags 0x15 and
@@ -10593,10 +10594,36 @@ the public identity. Similar spelling or a Ghidra label was not the binding
 basis. These six-byte adapters own neither their IAT destinations' DLL code
 nor the DLL implementations; runtime import resolution remains separate.
 
-The unrelated 177-byte _fabs library hypothesis was inspected but remains
-open: its full pinned definition still needs independently established
-__except1 and __handle_qnan1 destinations. Its initialized 1.0 literal and
-already reviewed control/type helpers do not close those two call bindings.
+The complete linked runs were later checked as groups, without adding
+inventory rows for each glue function: 39 adapters at `0077697E..00776A68`,
+74 at `0078625E..0078641A`, plus the separate DirectInput and DirectSound
+entries. For all 115 adapters, a bounded link of actual SDK short-import
+members emits the same complete instruction; every operand is independently
+bound to the canonical named or ordinal IAT. All 690 code bytes and 115
+fields match. This uses no EFZ source rebuild or runtime execution of the
+probe DLL. Local reproducer `.analysis/review_sdk_thunk_runs.py`, with the
+full result at `.analysis/directinput-format/sdk-adapter-runs.json`.
+
+### SDK complete DirectInput data formats
+
+The full object arrays in original `.text` match the pinned `dinput.lib`
+contributions: 4,096 keyboard bytes at `00776A70` (256 GUID pointers) and
+704 joystick bytes at `00777A80` (12 GUID pointers and 32 unchanged null
+pointer fields). Both complete 24-byte headers in `.rdata` match, including
+their independently located array pointers. Twelve complete 16-byte
+`dxguid.lib` definitions independently bind the nine object GUIDs and
+three original input-call GUIDs. The existing native `Input::Initialize`
+and `EnumerateInputDevice` proofs corroborate both header locations without
+recompiling their source.
+
+`dinput8.lib` has the same arrays and interior 24-byte header values, but
+its full 516-byte readonly sections fail at the canonical placements. A
+one-record shift of either original array pointer also fails. TH075's
+keyboard format and TH105's DirectInput paths supplied comparison context;
+only EFZ and the pinned SDK establish these exact contributions. Reproduce
+with `.analysis/review_directinput_full_formats.py`; proof is under
+`.analysis/directinput-format/`. This is linked SDK contribution evidence,
+not a complete game link or new authored Exact credit.
 
 ### MizukaB complete exact state update
 
