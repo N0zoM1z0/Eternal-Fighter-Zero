@@ -764,7 +764,7 @@ address,origin,status,evidence
 0x0077B7E4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077B820,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x0077B997,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
-0x0077B9C1,unknown,unreviewed,
+0x0077B9C1,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-debug-banner-and-bss-placement
 0x0077B9FA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-default-exception-table-and-two-complete-helpers
 0x0077BA26,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0077BBA5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-canonical-gui-pe-entry

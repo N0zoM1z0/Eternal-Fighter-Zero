@@ -13957,6 +13957,32 @@ accessors are independently compared. Local proof:
 `.analysis/review_crt_locale_category.py`, with results under
 `.analysis/crt-origin-review/locale-category/`.
 
+### CRT complete debug banner and BSS placement
+
+The full `__FF_MSGBANNER` at `0077B9C1` matches 57 bytes and five
+fields. Earlier work located the whole body from the startup state and
+CRT message writer, but its sole reference to the optional callback was
+not sufficient to identify a zero cell independently.
+
+The pinned linker layout control uses the actual `secfail.obj`,
+`crt0msg.obj` and `stdargv.obj` inputs. Their original code contributions
+occur in that order. The independently placed handler and program-name
+BSS start at `007B1304` and `007B1310`, respectively; the complete
+source sections have sizes 4/4/261 and alignment 4/4/8. With the same
+four-byte alignment phase, the control places the callback at handler +4
+and the name at handler +12. The ordinary zero-phase link places the name
+at +8. Reversing two inputs reverses their relative BSS order as well as
+their code order, so that control does not describe EFZ. The phase-matched
+placement predicts `__adbgmsg` at `007B1308` before reading the original
+banner field. Substituting the neighboring zero-filled alignment address
+`007B130C` fails strict comparison.
+
+The control DLLs are not run and are not reconstructed game products.
+Use `.analysis/review_adbgmsg_layout.py` and
+`.analysis/review_crt_banner_complete.py`; logs and full comparison are in
+`.analysis/crt-origin-review/banner-layout/`. No callback registration,
+linked-product or authored Exact credit is inferred.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

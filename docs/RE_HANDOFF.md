@@ -163,8 +163,8 @@ then closes ten complete CRT definitions, including both error exit wrappers,
 the message writer, MessageBox wrapper and actual quick-exit callback.
 It binds the complete GUI startup initial data, both startup BSS groups and
 the full MessageBox cache. The later stdio and PE entry reviews close the
-195-byte doexit and 469-byte entry implementations. Banner still needs
-independent placement of its optional debug callback cell.
+195-byte doexit and 469-byte entry implementations. The later banner
+layout review independently places its optional debug callback cell.
 
 The [environment/argv follow-up](KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners)
 closes the full environment getter, argv/environment setup, command-line
@@ -231,9 +231,11 @@ The [security failure path](KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-f
 closes the pinned checker, both handlers and their actual callback state.
 The [locale category review](KNOWLEDGE_BASE.md#crt-complete-locale-category-dispatch)
 restores the omitted 35-byte listing prologue and closes the full category
-carrier and dispatch. The debug-banner cell and unreferenced 13-byte authored-
-range candidate remain open. The TH075 CRT graphs are investigation maps,
-not EFZ proofs; the MT read layout does not establish an EFZ owner.
+carrier and dispatch. The [complete debug banner](KNOWLEDGE_BASE.md#crt-complete-debug-banner-and-bss-placement)
+uses a pinned phase-matched linker control and two independently placed native
+neighbors to bind its callback cell. The unreferenced 13-byte authored-range
+candidate still lacks origin evidence. The TH075 CRT graphs are investigation
+maps, not EFZ proofs; the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

@@ -811,7 +811,7 @@ address,end,size,status,evidence
 0x0077AC92,0x0077ACC9,55,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-output-and-private-write-helpers
 0x0077B820,0x0077B997,375,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
 0x0077B997,0x0077B9C1,42,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
-0x0077B9C1,0x0077B9FA,57,reviewed,docs/KNOWLEDGE_BASE.md#crt-error-message-table-and-complete-lookup
+0x0077B9C1,0x0077B9FA,57,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-debug-banner-and-bss-placement
 0x007789D0,0x007789F4,36,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x00778A4A,0x00778C1F,469,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
 0x00779286,0x007792B6,48,reviewed,docs/KNOWLEDGE_BASE.md#crt-gui-startup-state-and-fatal-exit-owners
