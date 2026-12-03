@@ -82,6 +82,13 @@ strict recipe correctly rejects the renamed symbols; diagnostic rebinding
 proved the complete payload is unchanged. The control was reverted and the
 five sibling functions and both data contributions were compared again.
 
+Calling the first LoadResources through an explicit pointer to the actual
+virtual member does not recover the native receiver allocation. Pinned /Od
+emits a separate five-byte virtual thunk and an additional DIR32 reference;
+the complete owner becomes 4,054 bytes with 116 fields. No native binding for
+that extra thunk is established. The control was reverted and a selected
+replay reproduced the baseline, all five siblings and both data contributions.
+
 The isolated TU now defines all eighteen loading and preparation path
 strings rather than leaving unresolved externals. Its full 190-byte
 readonly contribution at `007895F4..007896B2` matches, including all
