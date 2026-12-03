@@ -165,10 +165,16 @@ the full MessageBox cache. The 469-byte PE entry and 195-byte doexit are
 complete boundary/scope contexts, not accepted implementations. Banner still
 needs independent placement of its optional debug callback cell.
 
-Next for exit core: recover the actual pre-terminator/terminator ranges and
-onexit slot definitions, complete lock/unlock and SEH contracts. For startup:
-the named runtime/I/O/heap callees and environment definitions still need
-independent proof. The game startup object was compared without rebuilding.
+The [environment/argv follow-up](KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners)
+closes the full environment getter, argv/environment setup, command-line
+parser, multibyte startup/read helpers, and exception filter. The wincmdln
+context still needs the independent one-byte empty literal placement; the
+complete setmbcp scope and nine-byte finally body are now accounted for.
+
+Next for exit core: recover actual pre-terminator/terminator ranges and onexit
+slots, and complete lock/unlock and SEH contracts. For startup: independently
+bind the remaining runtime/I/O/heap calls and entry SEH helper. The game
+startup object was compared without rebuilding.
 
 For flsbuf, the whole badioinfo definition is now bound; recover the whole
 iob/stdio initial state and actual handle/stream dependency graph rather

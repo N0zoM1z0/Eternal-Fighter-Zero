@@ -13228,3 +13228,54 @@ different (445 bytes) and supplies no EFZ binding. The private bounded
 data and negative controls in `.analysis/crt-origin-review/exit/exit-chain-origin.json`.
 The existing game startup object was compared without rebuilding; no other
 unit, recipe or certificate was changed.
+
+### CRT complete environment, argv and exception-filter owners
+
+Eight complete pinned MT definitions now compare all 1,469 code bytes and
+59 typed fields. TH075 R126 supplied the dependency order; the PE entry,
+target extents and imports come from canonical EFZ. This adds library
+origin only, not authored Exact credit or a PE entry implementation.
+
+| Actual symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| __XcptFilter | 0077BA26 | 0077BB8A | 356 | 7 |
+| __setenvp | 0077BC02 | 0077BCC9 | 199 | 17 |
+| _parse_cmdline | 0077BCC9 | 0077BE35 | 364 | 3 |
+| __setargv | 0077BE35 | 0077BED7 | 162 | 12 |
+| ___crtGetEnvironmentStringsA | 0077BED7 | 0077BFF9 | 290 | 14 |
+| ___initmbctable | 0077E6A5 | 0077E6C3 | 30 | 3 |
+| _x_ismbbtype | 00780298 | 007802CB | 51 | 2 |
+| __ismbblead | 0078035F | 00780370 | 17 | 1 |
+
+The environment getter binds six named APIs (including the original
+GetEnvironmentStrings import without an A suffix), the entire four-byte
+flavor-cache BSS and the independently proven malloc/free call contracts.
+Both encodings, their end-of-block searches, conversion and cleanup paths
+remain included. The exception filter binds the game-anchored getter,
+the canonical UnhandledExceptionFilter IAT and the actual count/first-index/
+FPE-count offsets in the complete 136-byte exception carrier. Its indirect
+one/two-argument handler paths receive no implementation credit.
+
+The standalone 364-byte parser keeps all three +1 addends of the whole
+257-byte mbctype COMMON, not just a single indexed cell. The independently
+anchored 336-byte setmbcp context (named GetACP/GetOEMCP, full owned 12-byte
+scope and heap call identities) places this defining storage. Its finally
+entry 0077E69C is actually within the parent; the old nine-byte separate
+candidate is absorbed and no implementation is accepted here. The parser
+and lead-byte helper corroborate the mbctype placement; the latter uses the
+prior complete pctype carrier for its other classification path.
+
+Setargv preserves the whole 261-byte program-name buffer and its +260
+reference, both parser calls and the actual narrow wincrt0 acmdln COMMON.
+The complete argv and environment setter contexts independently corroborate
+the real CRT initializer and initialized-flag COMMON. The later getenv
+context corroborates env_initialized in the environment setter; no getenv
+implementation is claimed. All six defining storage contributions are
+verified against native loader-zero geometry, not guessed raw zero cells.
+The wincmdln context binds four of five fields but its one-byte empty
+literal placement is still open; any arbitrary zero is not sufficient.
+
+Private bounded reproducer `.analysis/review_crt_environment_chain.py`
+records all typed fields, context and storage evidence in
+`.analysis/crt-origin-review/environment/environment-chain-origin.json`.
+No game source, unit recipe, or historical certificate changed.
