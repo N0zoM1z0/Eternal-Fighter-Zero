@@ -675,13 +675,13 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00778C1F,123,0x00778C99,123,__heap_alloc,false,0x00778C1F:0x00778C99,reviewed
 0x00778C9A,44,0x00778CC5,44,__nh_malloc,false,0x00778C9A:0x00778CC5,reviewed
 0x00778CC6,18,0x00778CD7,18,_malloc,false,0x00778CC6:0x00778CD7,reviewed
-0x00778CD8,9,0x00778CE0,9,FUN_00778cd8,false,0x00778CD8:0x00778CE0,unreviewed
-0x00778CE1,29,0x00778CFD,29,__mtterm,false,0x00778CE1:0x00778CFD,unreviewed
+0x00778CD8,9,0x00778CE0,9,___crtTlsAlloc@4,false,0x00778CD8:0x00778CE0,reviewed
+0x00778CE1,29,0x00778CFD,29,__mtterm,false,0x00778CE1:0x00778CFD,reviewed
 0x00778CFE,19,0x00778D10,19,__initptd,false,0x00778CFE:0x00778D10,reviewed
 0x00778D11,113,0x00778D81,113,__getptd,false,0x00778D11:0x00778D81,reviewed
-0x00778EB4,9,0x00778EBC,9,FUN_00778eb4,false,0x00778EB4:0x00778EBC,unreviewed
-0x00778EC0,9,0x00778EC8,9,FUN_00778ec0,false,0x00778EC0:0x00778EC8,unreviewed
-0x00778F04,239,0x00778FF2,239,__mtinit,false,0x00778F04:0x00778FF2,unreviewed
+0x00778D82,327,0x00778EC8,327,__freefls@4,false,0x00778D82:0x00778EC8,reviewed
+0x00778EC9,47,0x00778EF7,47,__freeptd,false,0x00778EC9:0x00778EF7,reviewed
+0x00778F04,239,0x00778FF2,239,__mtinit,false,0x00778F04:0x00778FF2,reviewed
 0x00779000,104,0x00779067,104,__aulldiv,false,0x00779000:0x00779067,reviewed
 0x00779068,113,0x007790D8,113,_free,false,0x00779068:0x007790D8,reviewed
 0x007790D9,429,0x00779285,429,_realloc,false,0x007790D9:0x00779285,reviewed
@@ -802,7 +802,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077D53A,6,0x0077D53F,6,?_query_new_handler@@YAP6AHI@ZXZ,false,0x0077D53A:0x0077D53F,reviewed
 0x0077D540,27,0x0077D55A,27,__callnewh,false,0x0077D540:0x0077D55A,reviewed
 0x0077D55B,187,0x0077D615,187,_calloc,false,0x0077D55B:0x0077D615,reviewed
-0x0077D622,208,0x0077D6F1,208,___freetlocinfo,false,0x0077D622:0x0077D6F1,unreviewed
+0x0077D622,208,0x0077D6F1,208,___freetlocinfo,false,0x0077D622:0x0077D6F1,reviewed
 0x0077D6F2,193,0x0077D7B2,193,___updatetlocinfo_lk,false,0x0077D6F2:0x0077D7B2,unreviewed
 0x0077D7B6,36,0x0077D7D9,36,__strcats,false,0x0077D7B6:0x0077D7D9,reviewed
 0x0077D7DA,220,0x0077D8B5,220,___lc_strtolc,false,0x0077D7DA:0x0077D8B5,reviewed

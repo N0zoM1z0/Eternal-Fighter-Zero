@@ -205,10 +205,13 @@ paths. The [complete stdio shutdown graph](KNOWLEDGE_BASE.md#crt-complete-stdio-
 then closes the flush/close wrappers, real stdio pre-terminator and whole
 doexit implementation, including both XP/XT ranges. The
 [cinit/RTC check](KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations)
-closes the two RTC walkers, full XI/XC ranges and cinit. The remaining PE
-entry dependencies are the MT thread initializer and wincmdln's empty
-literal field. TH075 R120/R125/R132–R134 are investigation maps, not EFZ
-proofs; the MT read layout does not establish an EFZ owner.
+closes the two RTC walkers, full XI/XC ranges and cinit. The
+[MT runtime graph](KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown)
+closes the thread initializer, getter and teardown, including the full FLS
+callback scope and real cache/index state. The remaining unclosed dependency
+implementation of the direct PE entry calls is wincmdln's empty literal
+field. TH075 R120/R122/R125/R132–R134 are investigation maps, not EFZ proofs;
+the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

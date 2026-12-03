@@ -914,3 +914,9 @@ address,end,size,status,evidence
 0x007792FE,0x00779368,106,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
 0x0077C243,0x0077C287,68,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
 0x0077C287,0x0077C2CB,68,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-cinit-and-rtc-registrations
+0x00778CD8,0x00778CE1,9,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x00778CE1,0x00778CFE,29,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x00778D82,0x00778EC9,327,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x00778EC9,0x00778EF8,47,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x00778F04,0x00778FF3,239,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x0077D622,0x0077D6F2,208,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown

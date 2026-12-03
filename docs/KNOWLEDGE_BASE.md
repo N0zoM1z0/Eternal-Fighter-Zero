@@ -13690,3 +13690,44 @@ Private `.analysis/review_crt_initializers.py` retains the comparisons,
 all actual source records and negative controls in
 `.analysis/crt-origin-review/initializers/initializer-origin.json`.
 No source, recipe, public certificate or authored Exact ledger changed.
+
+### CRT complete thread startup and FLS teardown
+
+Six pinned tidtable definitions match 764 code bytes and 72 fields with
+zero differences, including the whole 24-byte freefls scope. The initialized
+TLS index and complete four-pointer FLS cache are separate data proof.
+This does not establish the runtime-selected fallback, thread schedules,
+dynamic pointer values, linked SafeSEH or any authored Exact count.
+
+| Actual symbol | Entry | Complete bytes |
+| --- | --- | ---: |
+| ___crtTlsAlloc@4 | 00778CD8 | 9 |
+| __mtterm | 00778CE1 | 29 |
+| __getptd | 00778D11 | 113 |
+| __freefls@4 | 00778D82 | 327 |
+| __freeptd | 00778EC9 | 47 |
+| __mtinit | 00778F04 | 239 |
+
+The whole previously game-anchored __getptd context and the independently
+PE-entry-bound __mtinit agree on the real 0078F098 initial TLS index
+(0xffffffff) and relevant FLS cache storage. Five full aligned readonly
+definitions supply the DLL and dynamic calls; actual named imports bind
+the GetModuleHandle/GetProcAddress and TLS fallback fields. The complete
+16-byte cache at 007B12AC is writable loader zero-fill with the four actual
+source symbol offsets, not four unrelated file zeros. The teardown ends
+with the actual typed jump to __mtdeletelocks.
+
+The complete allocator and actual locale data/defaults bind freefls.
+Its two finally roots are 00778EAF and 00778EBD; the old nine-byte local
+entries at 00778EB4 and 00778EC0 are inside that owner. Original RET 4
+belongs to the complete stdcall callback. A separate complete 336-byte
+setmbcp context corroborates the actual ptmbcinfo COMMON. The 208-byte
+freetlocinfo context is anchored by free and all three complete locale
+release calls; its unresolved international descriptors and refcounts
+still prevent its implementation acceptance.
+
+TH075 R122 supports the topology, not EFZ's bytes or addresses.
+Private `.analysis/review_crt_thread_runtime.py` records whole scopes,
+code, fallback literals and storage in
+`.analysis/crt-origin-review/thread/thread-runtime-origin.json`.
+No compiler replay was needed.
