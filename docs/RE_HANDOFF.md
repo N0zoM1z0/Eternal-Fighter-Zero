@@ -127,6 +127,10 @@ Kanna now also has a [complete cursor-write trace](../workbench/character19-slot
 a hardware data watchpoint includes both previously unobserved reset sites.
 Only the initial reset and ordinary advances execute; no hidden reset closes
 the first-gap explanation. Its matched object retains the same 40-byte gap.
+The [additional counter/TU controls](../workbench/character19-slot06/README.md#counter-width-and-additional-tu-controls)
+also leave that frontier open: signed access and two naming controls are
+neutral; compound-value/wrapping forms change the native arithmetic. A
+Slot06-last class TU preserves the other twelve bodies, name literal and vtable.
 
 Retain these unusual reproduction inputs:
 

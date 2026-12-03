@@ -256,3 +256,31 @@ target. Parenthesizing the tick and commuting the crossing comparison are
 neutral. Explicitly assigning a narrowed increment loses a byte by widening
 the arithmetic, contrary to the original word `ADD`. Keep these controls
 parked; the canonical source, profile and 40-byte frontier are unchanged.
+
+## Counter width and additional TU controls
+
+Incrementing through the corresponding signed-short access preserves the
+complete ordinary code and actual field destinations. In contrast, using
+`(field000c += 1)` directly as the timing-test value promotes its load/add to
+32 bits, retaining the subsequent word store/reload and reducing the complete
+owner to 59,144 bytes. This differs from the neutral prefix-increment test.
+Explicit 16-bit wrapping with `& 0xffff` or `% 0x10000` adds real arithmetic:
+the complete owners are 59,150 and 59,160 bytes. None supplies the native
+word increment with its original register choices; no alternative is selected.
+
+Two finite naming controls are also neutral: renaming the three real locals
+to duration/frameCount/effectSpawn, and renaming the class to Kanna. Each
+reproduces the entire ordinary payload and relocation inventory, with all
+1,205 fields still independently bound to the original. These results cover
+those explicit controls, not arbitrary names or compilation contexts.
+
+The earlier grouped control placed Slot06 first. A second complete class TU
+places the twelve other methods before Slot06, testing compiler state carried
+from preceding definitions. Slot06 still has the same 40-byte difference;
+all twelve accepted bodies, the six-byte name literal and the complete
+52-byte/13-field vtable remain Exact in that object. The normal separate
+recipe is unchanged. Private control and complete comparison are
+`.analysis/kanna-join/Character19StateLast.cpp` and `compare_grouped.py`, with
+`build/character19-slot06/probes/Character19StateLast.obj`. Do not infer source
+definition order solely from final linked addresses, or repeat these controls
+without evidence predicting a different result.

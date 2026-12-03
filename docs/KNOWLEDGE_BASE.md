@@ -11846,6 +11846,16 @@ its complete 77-byte extent versus the original 74; no caller declaration
 was changed. Reproducer and exact measurement details are in the
 [cursor-write record](../workbench/character19-slot06/README.md#complete-cursor-write-observation).
 
+The [counter/TU controls](../workbench/character19-slot06/README.md#counter-width-and-additional-tu-controls)
+further distinguish prefix increment from a compound-assignment value: the
+latter widens the arithmetic and loses a byte. Explicit wrapping emits extra
+work; the corresponding signed-short increment remains neutral. Two explicit
+local/class naming controls also preserve the complete ordinary payload.
+Placing the other twelve Kanna methods before Slot06 does not change its
+40-byte gap; all twelve bodies, the name literal and vtable still compare
+exactly. This complements the earlier Slot06-first grouped control without
+changing the selected partition or any acceptance ledger.
+
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending
