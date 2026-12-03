@@ -77,6 +77,14 @@ machine instruction; the earlier Nagamori result about its own no-advance
 requests must not be generalized to every source form. This failed control is
 not a reason to add inert boolean operations or branches to the reconstruction.
 
+Sequencing the guarded clear inside the following frame-8 test kept the
+complete 57,459-byte extent and all 1,333 relocation destinations. It still
+had 157 differences, with ECX rather than native EDX at `0073B0FA`, like the
+standalone short-circuit form. Expressing just the same guarded store as a
+conditional expression grew the body to 57,481 bytes and was also rejected.
+The original source was restored and selected replay confirmed the 157-byte
+baseline. Revisit this join only with a distinct allocation hypothesis.
+
 The baseline source/headers/recipe remain unchanged. Private reproducers
 `.analysis/nayukib-state-iteration/trace-results.py` and `analyze-c2-results.py`
 retain both complete traces, validated ordinary/instrumented identity, the
