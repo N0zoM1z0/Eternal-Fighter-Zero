@@ -186,10 +186,15 @@ now closes the 36-record table, pool, lazy allocator, spin-count wrapper and
 all nine reviewed lock functions. The 56-byte onexit scope/caller context
 distinguishes the exit unlock wrapper from another identical short routine.
 
-Next for exit core: recover full pre-terminator/terminator ranges and onexit
-slots, then close the allocation wrappers and onexit implementation. Startup
-still needs the remaining thread/RTC/I/O/cinit calls. The game startup object
-was compared without rebuilding.
+The [allocator and new-handler review](KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners)
+now closes heap_alloc, malloc, free, realloc, calloc and msize, including
+five complete scopes and both four-byte BSS definitions. Four split cleanup
+labels are absorbed into their complete parents.
+
+Next for exit core: recover the full pre-terminator/terminator ranges and
+onexit slots, then complete onexit, atexit and doexit. Startup still needs
+the remaining thread/RTC/I/O/cinit calls. The game startup object was
+compared without rebuilding.
 
 For flsbuf, the whole badioinfo definition is now bound; recover the whole
 iob/stdio initial state and actual handle/stream dependency graph rather
@@ -214,7 +219,7 @@ Keep these corrected identities:
 
 - Matherr flag is **0078F978 = 9876**, not the unrelated zero cell 0078FA78.
 - Scene9 release calls scalar operator delete at **00777E20**, which forwards
-  to CRT free **00779068**. Free's implementation remains open.
+  to the now independently verified CRT free **00779068**.
 - Constructor selection ID2 is Mai / Character04 / 006163B0 / 0x3458 bytes; ID4 is Akane /
   Character02 / 007039D0 / 0x3450 bytes. Keep their accepted bindings distinct.
 

@@ -862,3 +862,13 @@ address,end,size,status,evidence
 0x0077C4C8,0x0077C568,160,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
 0x007803B8,0x00780443,139,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
 0x0077C4B0,0x0077C4C8,24,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-lock-definitions-and-exit-wrappers
+0x00779068,0x007790D9,113,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x007790D9,0x00779286,429,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077946B,0x007794E1,118,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077CEA6,0x0077D1BF,793,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077D540,0x0077D55B,27,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077D55B,0x0077D616,187,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077C599,0x0077C5AE,21,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077D1BF,0x0077D21A,91,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077D516,0x0077D53A,36,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners
+0x0077D53A,0x0077D540,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-allocation-and-new-handler-owners

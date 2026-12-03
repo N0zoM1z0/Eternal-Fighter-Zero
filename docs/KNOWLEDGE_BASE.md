@@ -13419,3 +13419,49 @@ TH075 R120 is useful source topology; none of its linked VAs is reused.
 Private reproducer `.analysis/review_crt_lock_chain.py` retains byte and
 scope comparisons and the duplicate-wrapper control in
 `.analysis/crt-origin-review/locks/lock-chain-origin.json`. No compiler ran.
+
+### CRT complete allocation and new-handler owners
+
+Thirteen complete pinned owners compare 2,006 bytes and all 95 original
+code fields, with zero differences. The five complete 12-byte EH scopes
+also compare with their real source-relative entries. No heap runtime,
+application callback, linked SafeSEH or authored Exact credit is inferred.
+
+| Actual owner | Entry | Complete bytes |
+| --- | --- | ---: |
+| __heap_alloc | 00778C1F | 123 |
+| __nh_malloc | 00778C9A | 44 |
+| _malloc | 00778CC6 | 18 |
+| _free | 00779068 | 113 |
+| _realloc | 007790D9 | 429 |
+| __msize | 0077946B | 118 |
+| __get_sbh_threshold | 0077C599 | 21 |
+| ___sbh_heap_check | 0077CEA6 | 793 |
+| __set_sbh_threshold | 0077D1BF | 91 |
+| _set_new_handler | 0077D516 | 36 |
+| _query_new_handler | 0077D53A | 6 |
+| __callnewh | 0077D540 | 27 |
+| _calloc | 0077D55B | 187 |
+
+The previously complete heap, unwind and lock graphs independently bind
+the small-block and system-heap paths. Free's implementation closes at the
+actual scalar-delete destination. The allocator wrappers keep their retry
+loops, resize/free behavior, named heap imports, actual cleanup paths and
+source-initialized modes. Free/realloc/msize/calloc now include their real
+cleanup bytes in the parent inventory, rather than separate interior
+functions. The 118-byte msize extent is not its old 106-byte prefix.
+
+The selected new-handler setter genuinely reads/writes the callback cell
+under the reviewed locks; the whole allocator-referenced callnewh body and
+query agree on the complete four-byte source BSS at 007B1570. Distinct
+named-IAT calloc/realloc contexts bind the four-byte _newmode.obj BSS at
+007B1574 independently of the raw malloc operand. Both are in writable
+loader zero-fill, not claimed runtime values. The actual optional callback
+is not an independently resolved application implementation.
+
+TH075 R120/R121 gives the comparable allocator/scope topology. No foreign
+address or binary byte is used to fill an EFZ field. Private bounded
+reproducer `.analysis/review_crt_allocator_chain.py` records byte, scope
+and defining storage comparisons in
+`.analysis/crt-origin-review/allocator/allocator-chain-origin.json`.
+No compiler, source or profile change was needed.
