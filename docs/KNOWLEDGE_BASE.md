@@ -13894,6 +13894,27 @@ tail and the independently bound `__87except` field. It does not treat
 extents do not overlap. Local comparison: `.analysis/review_crt_remaining_small_entries.py`;
 results under `.analysis/crt-origin-review/small-entries/`.
 
+### CRT complete security cookie and failure path
+
+The full pinned cookie checker, `_report_failure` and
+`__security_error_handler` match all 391 code bytes, 34 typed fields and two
+complete 12-byte scopes. The initialized cookie is independently located as
+the whole writable `seccook.obj` contribution and also corroborated by the
+existing authored `/GS` call contract. The cookie check's actual tail
+transfer enters `007781AB`; the failure extent is 49 bytes including its
+source terminal INT3 at `007781DB`, not the provisional 48. The 328-byte
+handler likewise includes its terminal trap and both EH entries.
+
+All nine literal sections and the actual four-byte handler cell are bound.
+Two complete neighboring setters corroborate the `_user_handler` address;
+identical setter bodies do not by themselves distinguish their names.
+The difference between original initialized state and a registered runtime
+callback is preserved. The unrelated `__adbgmsg` debug-banner cell still
+needs independent placement. This does not establish linked SafeSEH,
+runtime failure behavior or authored Exact credit. Local reproducer:
+`.analysis/review_crt_security_entries.py`, results under
+`.analysis/crt-origin-review/security/`.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

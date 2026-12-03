@@ -972,3 +972,6 @@ address,end,size,status,evidence
 0x00777D83,0x00777DBC,57,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
 0x00777E20,0x00777E25,5,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
 0x00779C10,0x00779C27,23,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-scalar-delete-and-shared-floating-error-entry
+0x007781AB,0x007781DC,49,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
+0x007781DC,0x007781EA,14,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
+0x0077973B,0x00779883,328,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path

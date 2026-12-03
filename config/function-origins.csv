@@ -652,8 +652,8 @@ address,origin,status,evidence
 0x00778080,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-strcpy-and-strcat-shared-copy-owner
 0x00778090,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-strcpy-and-strcat-shared-copy-owner
 0x00778180,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
-0x007781AB,unknown,unreviewed,
-0x007781DC,unknown,unreviewed,
+0x007781AB,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
+0x007781DC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
 0x007781F0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
 0x007782A0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-sine-cosine-primaries-and-public-c-entries
 0x0077834F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-floating-point-dispatch-and-initializer
@@ -703,7 +703,7 @@ address,origin,status,evidence
 0x0077961E,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-unwind-and-frame-registration-owners
 0x00779640,compiler-generated,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007796D5,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
-0x0077973B,unknown,unreviewed,
+0x0077973B,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-security-cookie-and-failure-path
 0x007798B0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779917,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
 0x00779A73,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-x87-dispatch-module-and-tag-carrier
