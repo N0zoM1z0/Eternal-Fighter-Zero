@@ -229,6 +229,17 @@ The console host is not the game entry point and was not executed.
 
 ## Context and pattern lifetime
 
+`src/EffectReset.cpp` now owns `ClearEffects`, separate from effect rendering.
+All four affected frame/reset bodies still replay Exact. A real console host
+links the Context lifetime, pattern loader, state and I/O with the actual
+Audio, Input, WordFile, Config and PatternReader objects. At both placements,
+71 complete code bodies match (13,222 bytes and 328 fields), along with
+1,014 bytes of application readonly data, the original security cookie,
+both device import adapters, and both complete DirectInput data formats with
+all 12 GUIDs. Exchanging two initialization paths fails. The host does not
+execute the loader, instantiate game state, or stand in for EFZ startup.
+Local comparison: `.analysis/context-audio-link`.
+
 The original constructor at `0x406070..0x40625D` (493 bytes), destructor at
 `0x406260..0x40643D` (477 bytes), and pattern loader at
 `0x406E60..0x4070FC` (668 bytes) were reviewed as complete contiguous bodies.

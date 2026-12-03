@@ -3,14 +3,6 @@
 
 extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
-void Context::ClearEffects()
-{
-    for (int i = 0; i < 640; ++i) {
-        effectActive[i] = 0;
-        effectOwner[i] = 0;
-    }
-}
-
 void Context::UpdateEffects()
 {
     int i = field1382;

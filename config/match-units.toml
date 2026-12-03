@@ -5606,9 +5606,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; pinned math.h overload
 [units.context-clear-effects]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/EffectFrame.cpp"
+source = "src/EffectReset.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-clear-effects/EffectFrame.obj"
+object = "build/match-units/context-clear-effects/EffectReset.obj"
 symbol = "?ClearEffects@Context@@QAEXXZ"
 target_address = 0x00407560
 size = 76

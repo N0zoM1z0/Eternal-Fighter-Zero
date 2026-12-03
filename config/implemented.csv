@@ -33,7 +33,7 @@ address,name,source,symbol,status,evidence
 0x00407100,?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z,src/EffectPool.cpp,?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z,complete,docs/evidence/effect-exact.json
 0x004072A0,?RemoveEffect@Context@@QAEXF@Z,src/EffectPool.cpp,?RemoveEffect@Context@@QAEXF@Z,complete,docs/evidence/effect-exact.json
 0x00407370,?AdvanceEffectWrite@Context@@QAEXXZ,src/EffectPool.cpp,?AdvanceEffectWrite@Context@@QAEXXZ,complete,docs/evidence/effect-exact.json
-0x00407560,?ClearEffects@Context@@QAEXXZ,src/EffectFrame.cpp,?ClearEffects@Context@@QAEXXZ,complete,docs/evidence/frame-exact.json
+0x00407560,?ClearEffects@Context@@QAEXXZ,src/EffectReset.cpp,?ClearEffects@Context@@QAEXXZ,complete,docs/evidence/frame-exact.json
 0x004075B0,?UpdateEffects@Context@@QAEXXZ,src/EffectFrame.cpp,?UpdateEffects@Context@@QAEXXZ,complete,docs/evidence/frame-exact.json
 0x004074C0,?RemoveEffectsOfType@Context@@QAEXH@Z,src/EffectFrame.cpp,?RemoveEffectsOfType@Context@@QAEXH@Z,complete,docs/evidence/frame-exact.json
 0x00407620,?RenderEffects@Context@@QAEXHHE@Z,src/EffectFrame.cpp,?RenderEffects@Context@@QAEXHHE@Z,complete,docs/evidence/frame-exact.json
