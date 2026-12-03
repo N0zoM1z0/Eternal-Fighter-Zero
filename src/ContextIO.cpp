@@ -3,8 +3,12 @@
 #include <cstring>
 #include <cstdlib>
 
-extern const char effectSoundPrefix[], effectSoundZero[], effectSoundExtension[];
-extern const char musicPrefix[], musicZero[], musicExtension[];
+extern const char effectSoundPrefix[] = "wave\\se\\";
+extern const char effectSoundZero[] = "0";
+extern const char effectSoundExtension[] = ".wav";
+extern const char musicPrefix[] = "wave\\bgm\\bgm";
+extern const char musicZero[] = "0";
+extern const char musicExtension[] = ".wav";
 
 void Context::PollInput()
 {

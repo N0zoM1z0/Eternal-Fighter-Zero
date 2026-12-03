@@ -1192,6 +1192,12 @@ is involved. Public proof is docs/evidence/context-io-exact.json.
 | ReleaseMusic | 0x406A10 | 85 |
 | FadeMusic | 0x406A70 | 39 |
 
+The sound and music path arrays are now defined in `src/ContextIO.cpp`.
+Their complete 49-byte readonly contribution matches at `0078742C`, including
+inter-string alignment and all six distinct owned symbols. The two `.wav`
+arrays have equal content but their addresses cannot be exchanged. Selected
+replays retain all six complete function bodies and their 31 bindings.
+
 The former unknown Context interval 0xC..0x37 is now represented by two signed
 horizontal and two vertical direction bytes at 0xC/0xE, four two-byte button
 pulse arrays at 0x10/0x12/0x14/0x16, and four two-int held-state arrays at
