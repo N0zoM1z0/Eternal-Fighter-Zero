@@ -663,6 +663,11 @@ address,end,size,status,evidence
 0x0077FAE0,0x0077FB6E,142,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0078078A,0x007807AA,32,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x007807E0,0x00780859,121,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
+0x00781D4B,0x00781D51,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
+0x00781D51,0x00781D6A,25,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
+0x00781D6A,0x00781D83,25,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
+0x00781D83,0x00781D9C,25,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
+0x00781D9C,0x00781D9F,3,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
 0x00781DA0,0x00781DE6,70,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00781DF0,0x00781E78,136,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x00782069,0x0078209E,53,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
@@ -692,6 +697,7 @@ address,end,size,status,evidence
 0x007796D5,0x0077973B,102,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077A0DD,0x0077A382,677,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077C9F0,0x0077CAF6,262,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
+0x0077D7B3,0x0077D7B6,3,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
 0x0077D7B6,0x0077D7DA,36,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F100,0x0077F14D,77,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F540,0x0077F87D,829,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
@@ -798,6 +804,7 @@ address,end,size,status,evidence
 0x00778970,0x0077897A,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x0077897A,0x00778984,10,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-atan2-kernel-descriptor-and-entry-contracts
 0x00780205,0x00780265,96,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-explicit-locale-wide-character-conversion
+0x00782770,0x00782828,184,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
 0x00782828,0x007829E2,442,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
 0x0077D904,0x0077D93F,59,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00782E48,0x00782EBF,119,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
@@ -966,6 +973,8 @@ address,end,size,status,evidence
 0x00778D82,0x00778EC9,327,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x00778EC9,0x00778EF8,47,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
 0x00778F04,0x00778FF3,239,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-thread-startup-and-fls-teardown
+0x0077D616,0x0077D61C,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
+0x0077D61C,0x0077D622,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
 0x0077D622,0x0077D6F2,208,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x0077D9FE,0x0077DB5A,348,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-qualification-and-expansion
 0x00784A6E,0x00784B51,227,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-nls-and-codepage-bridges
@@ -1003,6 +1012,7 @@ address,end,size,status,evidence
 0x007804C2,0x00780557,149,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00780557,0x0078078A,563,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781040,0x0078105B,27,reviewed,docs/KNOWLEDGE_BASE.md#crt-time-and-environment-public-wrappers
+0x0078105B,0x00781061,6,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-getters-and-mode-common-placement
 0x00781061,0x007813C8,871,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781649,0x00781816,461,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781922,0x00781B61,575,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update

@@ -12075,6 +12075,26 @@ seven fields) also compare in the unexecuted real CRT link, including both
 private grouping symbols from their actual defining members. Local proof:
 `.analysis/crt-wrapper-link`. No authored Exact credit changes.
 
+### CRT complete locale getters and mode COMMON placement
+
+Two six-byte `setlocal.obj` entries at `0077D616` and `0077D61C` read
+`___setlc_active` and return the address of `___unguarded_readlc_active`,
+respectively. The pinned order control links the real `setlocal.obj` and
+`mbctype.obj` inputs and places both four-byte COMMONs immediately after
+`__mbcasemap`. The independently verified native 256-byte case map gives
+`007B29C0` and `007B29C4`, exactly matching both whole original operands.
+The opposite object order does not predict that relative placement. This
+closes only the pair and its initialization, not other COMMONs or full
+original link order.
+
+The complete `lconv.obj` getter at `0078105B` binds the actual initialized
+`___lconv` pointer, not the neighboring storage. Four numeric-locale getters,
+two three-byte initializers and the 184-byte `memcmp` already had independent
+native counterparts in the locale category review. These now also compare
+against the actual pinned-link counterparts. All ten reviewed functions
+(289 bytes, 13 fields) compare at both placements in the unexecuted host.
+Local evidence: `.analysis/crt-wrapper-link`.
+
 ### CRT default exception table and two complete helpers
 
 The entire pinned MT winxfltr.obj .data contribution matches one location in

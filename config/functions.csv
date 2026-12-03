@@ -806,8 +806,11 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077D53A,6,0x0077D53F,6,?_query_new_handler@@YAP6AHI@ZXZ,false,0x0077D53A:0x0077D53F,reviewed
 0x0077D540,27,0x0077D55A,27,__callnewh,false,0x0077D540:0x0077D55A,reviewed
 0x0077D55B,187,0x0077D615,187,_calloc,false,0x0077D55B:0x0077D615,reviewed
+0x0077D616,6,0x0077D61B,6,____setlc_active_func,false,0x0077D616:0x0077D61B,reviewed
+0x0077D61C,6,0x0077D621,6,____unguarded_readlc_active_add_func,false,0x0077D61C:0x0077D621,reviewed
 0x0077D622,208,0x0077D6F1,208,___freetlocinfo,false,0x0077D622:0x0077D6F1,reviewed
 0x0077D6F2,193,0x0077D7B2,193,___updatetlocinfo_lk,false,0x0077D6F2:0x0077D7B2,reviewed
+0x0077D7B3,3,0x0077D7B5,3,___init_dummy,false,0x0077D7B3:0x0077D7B5,reviewed
 0x0077D7B6,36,0x0077D7D9,36,__strcats,false,0x0077D7B6:0x0077D7D9,reviewed
 0x0077D7DA,220,0x0077D8B5,220,___lc_strtolc,false,0x0077D7DA:0x0077D8B5,reviewed
 0x0077D8B6,78,0x0077D903,78,___lc_lctostr,false,0x0077D8B6:0x0077D903,reviewed
@@ -921,6 +924,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00780F49,197,0x0078100D,197,__Strftime_mt,false,0x00780F49:0x0078100D,reviewed
 0x0078100E,50,0x0078103F,50,__Strftime,false,0x0078100E:0x0078103F,reviewed
 0x00781040,27,0x0078105A,27,_strftime,false,0x00781040:0x0078105A,reviewed
+0x0078105B,6,0x00781060,6,_localeconv,false,0x0078105B:0x00781060,reviewed
 0x00781061,871,0x007813C7,871,__get_lc_time,false,0x00781061:0x007813C7,reviewed
 0x007813C8,400,0x00781557,400,___free_lc_time,false,0x007813C8:0x00781557,reviewed
 0x007815B7,51,0x007815E9,51,_fix_grouping,false,0x007815B7:0x007815E9,reviewed
@@ -930,6 +934,11 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00781849,217,0x00781921,217,___free_lconv_mon,false,0x00781849:0x00781921,reviewed
 0x00781922,575,0x00781B60,575,___init_monetary,false,0x00781922:0x00781B60,reviewed
 0x00781B61,490,0x00781D4A,490,___init_ctype,false,0x00781B61:0x00781D4A,reviewed
+0x00781D4B,6,0x00781D50,6,____mb_cur_max_func,false,0x00781D4B:0x00781D50,reviewed
+0x00781D51,25,0x00781D69,25,____lc_codepage_func,false,0x00781D51:0x00781D69,reviewed
+0x00781D6A,25,0x00781D82,25,____lc_collate_cp_func,false,0x00781D6A:0x00781D82,reviewed
+0x00781D83,25,0x00781D9B,25,____lc_handle_func,false,0x00781D83:0x00781D9B,reviewed
+0x00781D9C,3,0x00781D9E,3,___init_collate,false,0x00781D9C:0x00781D9E,reviewed
 0x00781DA0,70,0x00781DE5,70,_strcspn,false,0x00781DA0:0x00781DE5,reviewed
 0x00781DF0,136,0x00781E77,135,_strcmp,false,0x00781DF0:0x00781E32|0x00781E34:0x00781E77,reviewed
 0x00781E78,96,0x00781ED7,96,_TranslateName,false,0x00781E78:0x00781ED7,reviewed
@@ -947,6 +956,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x007824DC,134,0x00782561,134,_GetLcidFromLangCountry,false,0x007824DC:0x00782561,reviewed
 0x00782562,85,0x007825B6,85,_GetLcidFromLanguage,false,0x00782562:0x007825B6,reviewed
 0x007825B7,437,0x0078276B,437,___get_qualified_locale,false,0x007825B7:0x0078276B,reviewed
+0x00782770,184,0x00782827,184,_memcmp,false,0x00782770:0x00782827,reviewed
 0x00782828,442,0x007829E1,442,___crtGetStringTypeA,false,0x00782828:0x007829E1,reviewed
 0x007829F0,57,0x00782A28,57,_strncmp,false,0x007829F0:0x00782A28,reviewed
 0x00782A30,64,0x00782A6F,64,_strpbrk,false,0x00782A30:0x00782A6F,reviewed
