@@ -941,6 +941,15 @@ checked. All nine code bodies in the changed translation units remain Exact
 results preparation and activation comparisons. The original external asset
 contents and final layout are not supplied by these pathname comparisons.
 
+`src/SceneSelectPaths.cpp` restores the single 462-byte carrier at `007890F0`.
+Its 32 definitions keep the six character-factory paths between the two
+stage-selection groups. All six consuming functions pass strict native
+comparison (13,631 bytes, 286 fields), and equal-text address substitution
+fails in each. Six renumbered Scene1 Step labels bind their original offsets
+and destinations; this was checked against the full 6,928-byte extent, then
+replayed with the corrected recipe. The path carrier does not establish the
+original source partition. Local comparison: `.analysis/scene-results-link`.
+
 ## Raw file reader and audio loading
 
 Reader and Audio integration is complete; accepted code lives in `src/`.

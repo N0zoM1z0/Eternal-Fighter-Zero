@@ -967,8 +967,8 @@
       "symbol": "?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z",
       "target_address": "0x007586B0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "44b073265d7b0436cddd0ec3cbdfa937b7911c853da6af22c9b841ecbab44913",
-      "object_sha256": "f6ae1a1b591a16ce70298857d5f8769f11e45f224fb8c7b6846680a57ca34229",
+      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
+      "object_sha256": "137471d1c09ebdccfb6fb710c740a9af6126f05135c81ea29659ff2397ab17aa",
       "source_sha256": "1ee02dbc649e624917a48b3df473b0370916f3e7d926da71bd08b9501762ba4b",
       "dependencies": {
         "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1",
@@ -976,7 +976,7 @@
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "0d4834d2f8578f03e018d231e01003b2675aca46a029bb870056ee067cd4f1f1",
+      "units_manifest_sha256": "537a09926c4b346aaa21ede5011395eed5a1c0dcf6157529606f319c69ab248e",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "9a3911b6b0b9c59a0517000bc44ef2beff4544fe90d4c5247498edebc6132ff7",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
@@ -1929,5 +1929,5 @@
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "latest_selected_replay": "Both SceneLoadingCharacter.cpp contributions replayed after defining Mizuka's resource name; unrelated constructor reports retain their previous replays."
+  "latest_selected_replay": "Selected native replay of the character-factory path consumer after defining the shared readonly paths."
 }
