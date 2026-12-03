@@ -35,3 +35,13 @@ inside the row aggregate changed homes in the wrong direction: 970 bytes,
 916 differences and frame 0xFC. That control was reverted and a selected
 replay restored the 870-byte result. No prefix or source/Exact ledger
 credit is claimed.
+
+Separate nested scopes for the second descriptor and the row work reproduce
+both descriptor homes (`EBP-0x70`, `EBP-0xE0`) and the native HRESULT home
+(`EBP-0xF4`). They retain the frame and four COM calls but grow the full
+candidate to 1,000 bytes and 944 differences. An integer row-address control
+instead advances both addresses before its bottom test, matching that ordering
+without constructing an out-of-range pointer on the final iteration. Its
+zero-based count gives 885 bytes and 815 differences; using a remaining-row
+count gives 870 bytes and 801 differences, not a strict improvement. Both
+controls were reverted and the selected 870-byte pointer build reverified.
