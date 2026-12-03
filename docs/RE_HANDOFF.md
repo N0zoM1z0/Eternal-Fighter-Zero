@@ -308,7 +308,9 @@ also match from pinned CRT inputs. The two handler records are distinct from
 the earlier object-directive proofs; exception runtime behavior is untested.
 The [application startup boundary](KNOWLEDGE_BASE.md#startup-and-window-ownership)
 now defines the actual CRT `WinMain` symbol and the sixteen shared startup
-objects consumed by WinMain, WindowProcedure and FrameThread. The seven
+objects consumed by WinMain, WindowProcedure and FrameThread. The window
+callback now sits in a separate object with its deleting helpers; its stub-free
+lifetime host verifies 121 distinct code contributions without WinMain. The seven
 [Input device functions](KNOWLEDGE_BASE.md#directinput-owner)
 also link without stubs against the pinned SDK, including both complete data
 formats. The file-backed binding readers are independently Exact. The real

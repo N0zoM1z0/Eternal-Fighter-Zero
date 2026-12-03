@@ -1376,9 +1376,9 @@ evidence = "docs/evidence/frame-thread-exact.json; original instruction operands
 [units.startup-window-procedure]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Startup.cpp"
+source = "src/StartupWindow.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h"]
-object = "build/match-units/startup-window-procedure/Startup.obj"
+object = "build/match-units/startup-window-procedure/StartupWindow.obj"
 symbol = "_WindowProcedure@16"
 target_address = 0x00401670
 size = 468
@@ -1645,9 +1645,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#startup-and-window-ownership; original comple
 [units.startup-context-delete]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Startup.cpp"
+source = "src/StartupWindow.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h"]
-object = "build/match-units/startup-context-delete/Startup.obj"
+object = "build/match-units/startup-context-delete/StartupWindow.obj"
 symbol = "??_GContext@@QAEPAXI@Z"
 target_address = 0x004018f0
 size = 44
@@ -1669,9 +1669,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#startup-and-window-ownership; original comple
 [units.startup-secondary-delete]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Startup.cpp"
+source = "src/StartupWindow.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h"]
-object = "build/match-units/startup-secondary-delete/Startup.obj"
+object = "build/match-units/startup-secondary-delete/StartupWindow.obj"
 symbol = "??_GSecondary@@QAEPAXI@Z"
 target_address = 0x00401920
 size = 44

@@ -1431,15 +1431,15 @@
       "target_address": "0x00401000",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
-      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
-      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
+      "object_sha256": "554f87cc7469f5a88c6a4f498a3a1745cc81bae2bf563557270c6b76c98e0371",
+      "source_sha256": "41ed47d3b77256dff65996ebbe8060c44d4850c828ee13195620c2fc193919c8",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
+      "units_manifest_sha256": "84bed3ad3d67d34607dbba107774617d44c992a557e31f6b27f87a72bb9b4c93",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "e963729394387f748bdc12b9b8f228c1ad0e26c682722b8872f41b819a737139",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
@@ -1793,17 +1793,17 @@
       "target_address": "0x00401670",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
-      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
-      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
+      "object_sha256": "c4f6f7331479c330f0b8c3d09a9205a00d9989c48d60f7b2a55e976910083fc6",
+      "source_sha256": "df67953672a964bf11e9175ec96f177273492450d7e761a7b1231be55311f58b",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
+      "units_manifest_sha256": "84bed3ad3d67d34607dbba107774617d44c992a557e31f6b27f87a72bb9b4c93",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "482dee3bc03eccf86e79379c6505d343e4947b19148e71d3f42f889f97507201",
+      "unit_sha256": "10c8f846feecd591d1f3e5eef15f19eff950c2cebfdea658ee3a3fc7227ec3a0",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -1840,17 +1840,17 @@
       "target_address": "0x004018F0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
-      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
-      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
+      "object_sha256": "c4f6f7331479c330f0b8c3d09a9205a00d9989c48d60f7b2a55e976910083fc6",
+      "source_sha256": "df67953672a964bf11e9175ec96f177273492450d7e761a7b1231be55311f58b",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
+      "units_manifest_sha256": "84bed3ad3d67d34607dbba107774617d44c992a557e31f6b27f87a72bb9b4c93",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "1f1b0362dc9543155f2a52f7e1e538cd76ad5f5205e9a7b4f61e54f673eae361",
+      "unit_sha256": "785d9f36c8056d6d023b7523bdba6f08a7438402aafbe599dbb718631145e7e9",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -1887,20 +1887,20 @@
       "target_address": "0x00401920",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "e47c2c07eedb0d31b397fc3e949895845f0513f5db51f36abcec58ac5477e649",
-      "object_sha256": "e2fb139896e17c89e2ff73f5dc6022f9b513599148eceebf445971c47c91c478",
-      "source_sha256": "694cf5c3cde61a048a000d29629359a84c4d78d0c29d17ec4de1dcf591f216de",
+      "object_sha256": "c4f6f7331479c330f0b8c3d09a9205a00d9989c48d60f7b2a55e976910083fc6",
+      "source_sha256": "df67953672a964bf11e9175ec96f177273492450d7e761a7b1231be55311f58b",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/SceneBattle.h": "05fff8607eca3507e2575c0e667f69c72d03764dfb782b6eb0194ade59c81bff"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "b38d6cc7003ee5666e0d94c745c7112d47fb955554d66a0718e5a93535ca7220",
+      "units_manifest_sha256": "84bed3ad3d67d34607dbba107774617d44c992a557e31f6b27f87a72bb9b4c93",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "da300ccad7047c5e1e0c273a07fc86a84fc65021d4b864ae146aa3e320226930",
+      "unit_sha256": "c4b18ae3b2fd33f04502185e98873f5c852568fd988664858ee47bf0fb00deca",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
   ],
-  "latest_selected_replay": "All four Startup object contributions replayed after binding the results and staff-roll allocations to their actual existing constructor symbols."
+  "latest_selected_replay": "Complete selected replay after separating the window callback and deleting helpers from WinMain."
 }

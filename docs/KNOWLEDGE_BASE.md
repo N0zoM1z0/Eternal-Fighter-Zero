@@ -190,6 +190,19 @@ fails. The four Startup contributions still match all 2,194 bytes and 198
 fields. This resolves two real link names without inventing aliases or changing
 configuration, storage sizes, scene indices or original target addresses.
 
+`src/StartupWindow.cpp` now owns the original callback and its deleting
+helpers, separate from WinMain. All four affected functions remain Exact.
+A stub-free host links the complete callback and FrameThread with the real
+Context and Secondary lifetime and loader objects, device objects and global
+initializers. It verifies 121 distinct complete code contributions (29,938
+bytes, 733 fields) and 2,068 bytes of owned initialized input. It also checks
+both DirectInput formats and all 12 GUIDs, the linked Secondary base table,
+three startup registrations, original BSS offsets through the enumeration
+receiver, and the three actual device adapters. Substituting Input shutdown
+for Audio shutdown fails. No scene instances are constructed and the host was
+not executed; this is not a full application link. Local comparison:
+`.analysis/window-lifetime-link`.
+
 `src/StartupGlobals.cpp` now defines twelve shared startup objects and four
 separate name arrays. Its complete 80-byte zero-initialized contribution
 matches `00790100..00790150`, including the nine scene pointers and the
