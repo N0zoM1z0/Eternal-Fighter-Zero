@@ -369,7 +369,6 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
 {
     DDSURFACEDESC sourceDescription;
     DDSURFACEDESC destinationDescription;
-    typedef unsigned char BlendRow[256];
     struct ShadowRows {
         unsigned char mask;
         unsigned char key;
@@ -380,7 +379,7 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
         int width;
         int rows;
         unsigned char *destinationPixels;
-        const BlendRow *table;
+        const unsigned char *table;
         int sourceRowOffset;
     } work;
     work.originalSourceRight = source.right;
@@ -424,7 +423,7 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
 
     work.sourcePixels = static_cast<const unsigned char *>(sourceDescription.lpSurface);
     work.destinationPixels = static_cast<unsigned char *>(destinationDescription.lpSurface);
-    work.table = meanBlend;
+    work.table = reinterpret_cast<const unsigned char *>(&meanBlend) + colorIndex;
     work.width = destination.right - destination.left;
     work.rows = destination.bottom - destination.top;
     work.sourceRowOffset = (source.bottom - source.top - 1) * sourceDescription.lPitch;
@@ -440,7 +439,7 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
                 work.mask = work.sourcePixels[work.sourceRowOffset + (work.width - 1 - work.column)];
                 if (work.mask != work.key) {
                     work.destinationPixels[work.column] =
-                        work.table[work.destinationPixels[work.column]][colorIndex];
+                        work.table[work.destinationPixels[work.column] << 8];
                 }
             } while (--work.column >= 0);
             if (--work.rows <= 0) break;
@@ -454,7 +453,7 @@ int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
                 work.mask = work.sourcePixels[work.sourceRowOffset + work.column];
                 if (work.mask != work.key) {
                     work.destinationPixels[work.column] =
-                        work.table[work.destinationPixels[work.column]][colorIndex];
+                        work.table[work.destinationPixels[work.column] << 8];
                 }
             } while (--work.column >= 0);
             if (--work.rows <= 0) break;

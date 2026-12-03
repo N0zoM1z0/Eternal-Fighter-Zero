@@ -77,7 +77,8 @@ bytes, not Exact). Shared row work restores the native frame; the three
 branch-local register loops remain open. The neighboring `video-draw-surface`
 candidate also restores the native frame with shared row work (799 / 906
 bytes, not Exact). The same TU's `video-draw-blended-surface` (897 / 1,101)
-and `video-draw-shadow-surface` (806 / 820) now also use shared row state.
+and `video-draw-shadow-surface` (806 / 814) also use shared row state.
+Shadow's selected lookup binds the constant color column once.
 `video-draw-character-special` restores its frame and source descriptor home
 (808 / 895). `video-draw-character-tint` uses shared state and a typed palette
 row pointer (865 / 1,027). Unaffected emitted bodies were compared after each

@@ -6272,9 +6272,14 @@ and raw union differences from 959 to 784, with no relocations. The frame
 is 0x10C versus 0x114 original. Moving the reverse scanline offset into the
 source pointer before entering either branch worsened the result to 831
 bytes/792 differences without changing the frame; reverting reproduced
-820/784. Four COM slots, RET 0x30, all branch bounds and all four unchanged
-sibling bodies were compared. Body-local saves and pitch stepping still
-prevent Exact acceptance.
+820/784. A flat index using the destination byte as the high byte and the
+color as the low byte gives 824/784. Binding the constant color column once
+instead reduces the whole candidate to 814 bytes and 776 differences. The
+lookup still reads the selected column of each destination byte's row; it
+uses the byte representation of the complete table. Four COM slots, RET 0x30,
+all branch bounds and all four unchanged sibling bodies were compared.
+The 0x10C candidate frame, body-local saves and pitch stepping still prevent
+Exact acceptance. Local comparison: `.analysis/shadow-flat-index`.
 
 ### Keyboard and replay behavior
 
