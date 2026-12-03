@@ -11884,6 +11884,12 @@ The [allocator-entry binding measurement](../workbench/character19-slot06/README
 classifies all 29 requests without a same-opcode MOV emission: each is already
 bound to EAX after an independently reviewed `__ftol2` call, and none advances
 the cursor. This classifies them as fixed result aliases.
+The two remaining nonadvancing requests are emitted ECX opponent receivers
+at 0067288F and 006729FA, both before state221 slot0 calls. Each candidate
+entry binding is ECX, and the complete emitted load/vtable/call sequence
+agrees with the original. All 31 nonadvancing requests are now classified.
+Corrupting a receiver binding without changing event counts is rejected by
+the private checker.
 The landing-store and first tick receivers have no entry binding and do advance
 it. All code/fields and the independent allocation histories remain unchanged;
 original input/liveness at the 40-byte frontier is still unknown.

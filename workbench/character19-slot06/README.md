@@ -203,6 +203,14 @@ Each follows an independently bound original `__ftol2` call; none advances
 the scratch cursor. These requests reuse the fixed result register. Their
 live bindings can still constrain later allocation.
 
+The other two requests without a cursor advance do emit instructions:
+5538 at original 0067288F and 5602 at 006729FA. Both already bind ECX and
+load the opponent receiver for the state221 virtual ResetPose call at slot0.
+The checked six-byte instruction sequences include the receiver load, vtable
+load and indirect call in both COFF and the original. Thus all 31
+nonadvancing requests are classified; neither is an unexplained scratch
+selection or an omitted instruction.
+
 The candidate's landing-store receiver (6095) and first tick
 receiver (6096) have no entry binding and both advance the cursor. Request
 6096 still starts at ECX. The complete code/table payload and all 1,205
@@ -216,6 +224,9 @@ advance and hardware-write observations. Reproduce the classification with
 `call-results-analysis.json` in that directory. A corrupted return-register
 binding with unchanged trace counts is rejected. These are candidate compiler
 measurements and do not establish original source or original liveness.
+The checker also rejects replacing either fixed ECX receiver binding with
+EAX while preserving all event counts; failed checks leave its positive
+report untouched.
 
 ## Actual Standard compiler control
 
@@ -379,3 +390,13 @@ leaves its entire payload and destinations unchanged. The other twelve
 complete methods, six-byte name and 52-byte/13-field vtable remain Exact.
 Retain the existing ordinary grouped reproducer; this inline control is
 unselected and does not explain the first-gap input.
+
+Moving the complete state256 body into a forced-inline member with genuine
+const-reference timing arguments and an EffectSpawn reference also emits only
+Slot06, preserving the 59,145-byte extent and all 1,205 field destinations.
+Its only differences from the ordinary payload are two landing-JMP bytes:
+the helper's early return targets the case exit at 00673B7B instead of the
+function epilogue at 00675967. It retains the original 40 register differences,
+for 42 native differences in total. The timing/reference arguments add no
+instructions, but this control neither fixes the phase nor preserves the
+required exit destination. It remains unselected.

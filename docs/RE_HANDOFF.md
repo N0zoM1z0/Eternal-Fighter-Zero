@@ -126,11 +126,11 @@ a hardware data watchpoint includes both previously unobserved reset sites.
 Only the initial reset and ordinary advances execute; no hidden reset closes
 the first-gap explanation. Its matched object retains the same 40-byte gap.
 The [entry-binding trace](../workbench/character19-slot06/README.md#conversion-results-already-bound-to-eax)
-classifies all 29 unmatched MOV requests as EAX copies of conversion results,
-already bound after `__ftol2`; none advances the cursor. The candidate's landing
-state store and first tick receivers are unbound on entry and advance normally. Original
-input/liveness remains unknown. Keep completed controls parked without a new
-discriminator.
+classifies all 31 nonadvancing requests: 29 unmatched MOV requests reuse EAX
+conversion results after `__ftol2`, and two emitted opponent-call receivers
+already bind ECX. The candidate's landing state store and first tick receivers
+are unbound on entry and advance normally. Original input/liveness remains
+unknown. Keep completed controls parked without a new discriminator.
 
 Retain these unusual reproduction inputs:
 
