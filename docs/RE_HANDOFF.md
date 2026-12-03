@@ -220,10 +220,11 @@ The [locale qualification review](KNOWLEDGE_BASE.md#crt-complete-locale-qualific
 closes expandlocale, named enumeration callbacks, complete lookup tables
 and the actual caches. [Locale construction and thread update](KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update)
 then binds the international descriptors and closes release and both
-locale updaters. The full category dispatch, time formatting/timezone
-and mutable environment graph remain to review. The TH075 CRT graphs
-are investigation maps, not EFZ proofs; the MT read layout does not
-establish an EFZ owner.
+locale updaters. [Mutable environment and MBCS search](KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search)
+closes the full narrow getenv/setenv cycle and reconciles the incorrectly
+merged MBCS/narrow search extent. The complete category dispatch and time
+formatting/timezone are still open. The TH075 CRT graphs are investigation
+maps, not EFZ proofs; the MT read layout does not establish an EFZ owner.
 
 The bounded floating-init reproducer is
 `.analysis/review_crt_float_init_complete.py` and its result is

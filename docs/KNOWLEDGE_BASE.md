@@ -13830,6 +13830,28 @@ under `.analysis/crt-origin-review/locale-construction/`. This closes
 these vendor implementations, not the full category dispatch or linked
 CRT/runtime behavior. No authored Exact credit changes.
 
+### CRT complete mutable environment and MBCS search
+
+Seven inventory owners match 1,082 code bytes and 55 typed fields:
+`getenv_lk`, `__wtomb_environ`, the narrow find/copy helpers, `__crtsetenv`,
+`_strdup` and `_mbschr`. Actual named `SetEnvironmentVariableA` and
+`WideCharToMultiByte` imports independently locate the two ends of the
+mutation/conversion cycle. The complete CRT startup BSS and real
+`__env_initialized` COMMON bind the state; no current environment contents
+are inferred.
+
+The apparent 344-byte `00786106` body actually combines the 123-byte MBCS
+search, fifteen original INT3 alignment bytes and a separate, strictly
+compared 206-byte `strchr.obj` contribution at `00786190`. `_mbschr` tail
+jumps to the true `strchr` entry at `007861A0`. Its branch back to the
+separate success entry at `00786190` and the eleven source-emitted alignment
+bytes are covered by the full narrow-search comparison. The old combined
+row now describes only `_mbschr`; the narrow section is auxiliary evidence,
+not extra source or Exact credit.
+
+Use `.analysis/review_crt_mutable_environment.py`; full results are under
+`.analysis/crt-origin-review/mutable-environment/`.
+
 ### CRT complete canonical GUI PE entry
 
 The entire PE entry at 00778A4A..00778C1F matches the pinned narrow GUI

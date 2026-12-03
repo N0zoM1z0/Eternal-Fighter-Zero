@@ -832,7 +832,7 @@ address,end,size,status,evidence
 0x0077E6A5,0x0077E6C3,30,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x00780298,0x007802CB,51,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
 0x0078035F,0x00780370,17,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
-0x007854B1,0x00785532,129,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-environment-argv-and-exception-filter-owners
+0x007854B1,0x00785532,129,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
 0x00778C1F,0x00778C9A,123,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C2CB,0x0077C2E5,26,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
 0x0077C2E5,0x0077C336,81,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-heap-startup-and-small-block-owners
@@ -956,3 +956,9 @@ address,end,size,status,evidence
 0x00781649,0x00781816,461,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781922,0x00781B61,575,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
 0x00781B61,0x00781D4B,490,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-locale-construction-and-thread-update
+0x00785A28,0x00785AB8,144,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
+0x00785E58,0x00785EA5,77,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
+0x00785EA5,0x00785F06,97,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
+0x00785F06,0x007860DB,469,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
+0x007860DB,0x00786106,43,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
+0x00786106,0x00786181,123,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-mutable-environment-and-mbcs-search
