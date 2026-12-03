@@ -3919,9 +3919,15 @@ calls of provisional slots 1..8 and sampled complete child bodies support a
 no-stack-argument, unused-result interface. Their numerical names and void
 source view remain provisional, without claiming unique original declarations.
 All 23 child tables were read to declare the observed override sets in
-CharacterViews.h and keep the children concrete. A native COFF table inspection
-confirms the same thirteen source slots. This is structural evidence, with no
-linked-vtable/data placement acceptance or child-body credit.
+CharacterViews.h and keep the children concrete. The accepted lifetime object
+now verifies the complete 52-byte base vtable at `00787BCC`: all eight purecall
+fields bind the independently verified vendor entry and the other five bind
+complete exact virtual methods. Both the constructor and destructor publish
+this table. Substituting the adjacent purecall setter fails. All eleven code
+bodies emitted by the lifetime object, including the generated helpers, and
+its eight-byte floating zero were checked as complete contributions. Local
+comparison: `.analysis/secondary-base-link`. Original linked placement and
+child-body credit do not follow from this comparison.
 
 The current Secondary data view extends through 0x3138. VC7.1 naturally places
 its first short at offset 8 when the class has eight-byte alignment and a vptr;
