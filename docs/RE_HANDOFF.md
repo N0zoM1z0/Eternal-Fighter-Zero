@@ -509,9 +509,18 @@ implementation, as with accepted runtime callers. In particular:
   atoflt consumers and fassign also close all 246 bytes/fourteen fields, with
   correct float/double names and actual stack-slot reuse. Reproducer
   `.analysis/review_crt_parser_chain.py`; decimal report. No authored Exact credit.
-- Next: remaining output write/allocation/dispatch identities, forcdecpt's
-  tolower path, or independent heap/I/O defining groups. Keep ambiguous state
-  and EH implementations open until complete evidence exists.
+- Three case/format owners now close all 294 bytes/nine fields: tolower_mt
+  / 200, public tolower / 34 and forcdecpt / 60. Mapping call identity uses
+  the unique whole 956-byte LCMapStringA context, eleven named canonical API
+  fields and COMPLETE 36-byte/six-field scope; API implementation stays open.
+  All six EH roots/seventy omitted bytes are included in boundary review;
+  a twelve-byte prefix is rejected. The three ordinary owners compare every
+  byte/field, preserving actual byte packing, mapping capacity and insertion.
+  Reproducer `.analysis/review_crt_case_format.py`; private locale report.
+- Next: converter writer's callee values are all bound, but its defining
+  trap/table and fatal-handler identities need separate evidence. Output
+  write/allocation and independent heap/I/O defining groups remain open.
+
 - Mutable globals, EH and unsupported linked-data cases remain open.
 
 ## Checks and retention

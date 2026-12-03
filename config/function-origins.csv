@@ -720,7 +720,7 @@ address,origin,status,evidence
 0x00779B69,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-whole-common-module-and-shared-tail-correction
 0x00779C10,unknown,unreviewed,
 0x00779C27,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
-0x00779C63,unknown,unreviewed,
+0x00779C63,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x00779C9F,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x00779CEA,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-format-postprocessing-and-dispatch-owners
 0x00779D04,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
@@ -821,8 +821,8 @@ address,origin,status,evidence
 0x0077EAE0,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077EC04,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-math-error-chain-from-independent-game-anchors
 0x0077EDAF,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-independent-locale-call-contracts-and-three-complete-owners
-0x0077EFE4,unknown,unreviewed,
-0x0077F0AC,unknown,unreviewed,
+0x0077EFE4,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
+0x0077F0AC,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
 0x0077F0CE,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#vc71-runtime-members-without-relocations
 0x0077F100,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-symbol-and-table-review
 0x0077F14D,standard-library,reviewed,docs/KNOWLEDGE_BASE.md#closed-crt-floating-conversion-follow-up

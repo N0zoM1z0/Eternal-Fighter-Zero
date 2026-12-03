@@ -792,3 +792,7 @@ address,end,size,status,evidence
 0x0077F4B7,0x0077F4F5,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x0077F4F5,0x0077F532,61,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
 0x00779D04,0x00779D42,62,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-decimal-parser-and-conversion-consumers
+0x00782A8C,0x00782E48,956,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
+0x0077EFE4,0x0077F0AC,200,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
+0x0077F0AC,0x0077F0CE,34,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners
+0x00779C63,0x00779C9F,60,reviewed,docs/KNOWLEDGE_BASE.md#crt-complete-case-and-decimal-point-owners

@@ -720,7 +720,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x00779B69,163,0x00779C0B,163,__check_range_exit,false,0x00779B69:0x00779C0B,reviewed
 0x00779C10,23,0x00779C26,23,FUN_00779c10,false,0x00779C10:0x00779C26,unreviewed
 0x00779C27,60,0x00779C62,60,__startOneArgErrorHandling,false,0x00779C27:0x00779C62,reviewed
-0x00779C63,60,0x00779C9E,60,FUN_00779c63,false,0x00779C63:0x00779C9E,unreviewed
+0x00779C63,60,0x00779C9E,60,__forcdecpt,false,0x00779C63:0x00779C9E,reviewed
 0x00779C9F,75,0x00779CE9,75,__cropzeros,false,0x00779C9F:0x00779CE9,reviewed
 0x00779CEA,26,0x00779D03,26,__positive,false,0x00779CEA:0x00779D03,reviewed
 0x00779D04,62,0x00779D41,62,__fassign,false,0x00779D04:0x00779D41,reviewed
@@ -821,8 +821,8 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x0077EAE0,292,0x0077EC03,292,_strncpy,false,0x0077EAE0:0x0077EC03,reviewed
 0x0077EC04,248,0x0077ECFB,248,__87except,false,0x0077EC04:0x0077ECFB,reviewed
 0x0077EDAF,58,0x0077EDE8,58,_isdigit,false,0x0077EDAF:0x0077EDE8,reviewed
-0x0077EFE4,200,0x0077F0AB,200,___tolower_mt,false,0x0077EFE4:0x0077F0AB,unreviewed
-0x0077F0AC,34,0x0077F0CD,34,_tolower,false,0x0077F0AC:0x0077F0CD,unreviewed
+0x0077EFE4,200,0x0077F0AB,200,___tolower_mt,false,0x0077EFE4:0x0077F0AB,reviewed
+0x0077F0AC,34,0x0077F0CD,34,_tolower,false,0x0077F0AC:0x0077F0CD,reviewed
 0x0077F0CE,50,0x0077F0FF,50,__ZeroTail,false,0x0077F0CE:0x0077F0FF,reviewed
 0x0077F100,77,0x0077F14C,77,__IncMan,false,0x0077F100:0x0077F14C,reviewed
 0x0077F14D,114,0x0077F1BE,114,__RoundMan,false,0x0077F14D:0x0077F1BE,reviewed
@@ -903,7 +903,7 @@ address,size,span_end,body_size,current_name,is_thunk,body_ranges,boundary_statu
 0x007829F0,57,0x00782A28,57,_strncmp,false,0x007829F0:0x00782A28,reviewed
 0x00782A30,64,0x00782A6F,64,_strpbrk,false,0x00782A30:0x00782A6F,reviewed
 0x00782A70,28,0x00782A8B,28,_strncnt,false,0x00782A70:0x00782A8B,reviewed
-0x00782A8C,956,0x00782E47,886,___crtLCMapStringA,false,0x00782A8C:0x00782B81|0x00782B9D:0x00782C4F|0x00782C6B:0x00782D84|0x00782D95:0x00782E47,unreviewed
+0x00782A8C,956,0x00782E47,956,___crtLCMapStringA,false,0x00782A8C:0x00782E47,reviewed
 0x00782E48,119,0x00782EBE,119,___isctype_mt,false,0x00782E48:0x00782EBE,reviewed
 0x00782EE6,33,0x00782F06,33,___addl,false,0x00782EE6:0x00782F06,reviewed
 0x00782F07,94,0x00782F64,94,___add_12,false,0x00782F07:0x00782F64,reviewed

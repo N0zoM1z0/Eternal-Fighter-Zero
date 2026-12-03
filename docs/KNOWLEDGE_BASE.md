@@ -12968,3 +12968,55 @@ cohort or authored Exact credit is added. Numeric/runtime equivalence and
 current locale state remain later phases. Output formatting still needs its
 remaining write/allocation/dispatch identities; parser closure does not close
 that separate 2,042-byte owner.
+
+
+### CRT complete case and decimal-point owners
+
+Three further complete MT origins/boundaries close with zero differences:
+294 bytes and all nine explicit original-bound fields. Actual source function
+auxiliary extents and native CFGs include every instruction/return, without
+local tables, EH contributions or omitted tails in these three owners.
+
+| Actual symbol | Entry | Exclusive end | Bytes | Fields |
+| --- | --- | --- | ---: | ---: |
+| ___tolower_mt | 0077EFE4 | 0077F0AC | 200 | 2 |
+| _tolower | 0077F0AC | 0077F0CE | 34 | 4 |
+| __forcdecpt | 00779C63 | 00779C9F | 60 | 3 |
+
+The mapping API call identity is independent of these callers. The whole
+956-byte ___crtLCMapStringA source-operation context has a unique location at
+00782A8C when eleven original fields bind five actual named KERNEL32 APIs:
+LCMapStringA/W, MultiByteToWideChar, WideCharToMultiByte and GetLastError.
+Its complete thirty-six-byte owned scope includes all three records/six
+source-relative filter/handler fields and all six actual native entry roots.
+The seventy instruction bytes omitted by the provisional body ranges are
+included. A twelve-byte scope prefix is explicitly rejected; the separate
+existing twelve-byte GetStringTypeA scope still compares in full as a control.
+
+This reviews the complete API boundary/scope and call contract, not its
+implementation. Every remaining state/allocation/helper field is explicitly
+pending; source .sxdata remains an object directive, not an owned PE word.
+The API's origin stays unknown and no code Exact claim uses partial field
+agreement. Its actual named IAT anchors do not come from a tolower operand.
+
+The MT helper preserves both ASCII fast paths, actual uppercase classification,
+the high-byte lead test, one/two-byte input formation, three-byte mapping
+capacity and returned-byte packing. Classification or mapping failure keeps
+the original input. The public wrapper retains the independent thread getter,
+complete ptlocinfo defining cell and conditional update call contract; current
+locale/EH implementations remain open beneath that bound identity.
+
+Forcdecpt preserves the first-character tolower/e test, repeated isdigit scan,
+actual separator BYTE at 0078F7D4 and the original byte-carry insertion through
+the moved NUL. It does not substitute a decimal pointer, normalize the buffer
+or introduce another string-shift call. Its former FUN name is replaced by
+the actual full source definition. The runtime converter writer now has every
+converter destination independently bound; its defining initial trap/table
+identity still needs separate evidence.
+
+Private reproducer `.analysis/review_crt_case_format.py` reuses bounded private
+helpers without replaying the previous locale owner set. It saves all context
+fields, full scope, rejected-prefix control and three strict comparisons in
+`.analysis/crt-origin-review/locale/case-format-origin.json`. No source/header,
+profile, recipe or historical certificate changed; no compiler cohort or
+authored Exact credit is added. Runtime locale/format behavior remains unverified.
