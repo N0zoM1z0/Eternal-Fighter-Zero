@@ -542,6 +542,16 @@ was reverted and the selected unit rebuilt; the four other emitted owners
 from `VideoCharacterDraw.cpp` were fully compared without separate builds
 and their bytes/relocations did not change. No source or Exact row changed.
 
+The later shared row-work build applies the successful CopySurface640
+layout to this smaller back-buffer destination, preserving the distinct
+320×240 clip, original keyed-first branch order and destination-first
+unlock. It restores the 0x104 native frame. The selected `video-draw-surface`
+replay compares 906 candidate bytes to 799 original; raw union differences
+fall from 936 to 838. All actual branch bounds, four COM slots, RET 0x2C
+and lack of relocations were checked. The other four complete bodies
+emitted by the same TU are byte-identical to their pre-edit builds and
+retain their prior native comparison results. No Exact credit is added.
+
 The 897-byte target at `0x40A0B0` is boundary-reviewed as
 `Video::DrawBlendedSurface`. Its `ret 0x30` is at `0x40A42E`, ending at
 `0x40A431`; the next method begins at `0x40A440` after 15 INT3 bytes. The
