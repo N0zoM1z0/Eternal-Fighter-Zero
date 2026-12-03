@@ -49,6 +49,15 @@ instead of the original shared epilogue; reject it. Keeping the return and
 adding the `else` preserves all original branch destinations but leaves
 exactly the same 125-byte register gap. Neither variant was retained.
 
+The first original mismatch comes just after the collision latch is cleared.
+Sequencing that same real clear as the left operand of a comma expression
+inside the frame-7 condition tested whether the two operations' expression
+context changes the first allocation. It preserves the full owner extent,
+1,410 fields and 1,810 branch destinations, but still has 125 differing
+bytes in the same three cases. The independent statement was restored and
+the full diagnostic rerun. TH075's Meiling continuation case changes actual
+allocation requests; this Kano control does not close the corresponding gap.
+
 Next work needs evidence for a different compiler-visible expression or
 local context near the first divergence. Do not mask the concrete registers,
 patch code, or count a prefix/island diagnostic as full-owner Exact.
