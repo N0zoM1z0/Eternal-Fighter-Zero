@@ -54,7 +54,11 @@ from common import verify_target  # noqa: E402
 (out / "efz.ico").write_bytes(extract_icon(read_resources(verify_target())[2]))
 run_tool("rc.exe", ["/i" + winpath(out), "/fo" + winpath(res), winpath(ROOT / "src/EFZ.rc")], logs / "rc.log", timeout=60)
 sdk = TOOL_ROOT / "Vc7/PlatformSDK/Lib"
-libs = [sdk / s for s in ("WinMM.Lib", "Kernel32.Lib", "User32.Lib", "Gdi32.Lib")] + [DDRAW, sdk / "dinput.lib", sdk / "dsound.lib", sdk / "dxguid.lib"]
+# DirectX 2004 SDK archive (reviewed hint-8 ddraw.lib); its dinput.lib and
+# its dinput.lib carries the SafeSEH markers the original /SAFESEH link needs;
+# the PlatformSDK dxguid.lib reproduces the original GUID grouping.
+DXSDK = DDRAW.parent
+libs = [sdk / s for s in ("WinMM.Lib", "Kernel32.Lib", "User32.Lib", "Gdi32.Lib")] + [DDRAW, DXSDK / "dinput.lib", sdk / "dsound.lib", sdk / "dxguid.lib"]
 exe = out / "EFZ-rebuilt.exe"
 # One root symbol per LIBCMT member, in the member order recovered from the
 # original image (crt_members.py); LINK extracts members in reference order.
@@ -77,7 +81,9 @@ if _crt.exists() and _map.exists():
         if _root:
             crt_roots.append(_root)
 args = ["/nologo", "/subsystem:windows", "/machine:x86", "/fixed", "/filealign:4096",
-        "/opt:noicf", "/opt:noref", *("/include:" + s for s in import_roots), *("/include:" + s for s in crt_roots), "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
+        "/opt:noicf", "/opt:noref", "/debug", "/incremental:no", "/pdb:" + winpath(out / "EFZ.pdb"),
+        "/pdbaltpath:D:\\nonotaro\\works\\EFZ\\EFZ.pdb", "/safeseh", "/include:__load_config_used",
+        *("/include:" + s for s in import_roots), *("/include:" + s for s in crt_roots), "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
         *(winpath(o) for o in objs), winpath(res), *(winpath(l) for l in libs), winpath(TOOL_ROOT / "Vc7/lib/LIBCMT.lib")]
 rsp = out / "link.rsp"
 rsp.write_text("\r\n".join('"' + a + '"' if " " in a else a for a in args) + "\r\n", encoding="ascii")
