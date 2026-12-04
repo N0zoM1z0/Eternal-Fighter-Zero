@@ -7552,7 +7552,7 @@ Ten complete Character03 owners add17,018 strict exact instruction bytes without
 local tables:constructor5F6D90/393,initializer5F6F20/283,reset5F7040/58,
 removal5F7080/80,locomotion5F70D0/19,input5F70F0/11312,empty slots01/08
 at5F9D20/11 and5F9D30/11,emitter5F9D40/47,commands5F9D70/4804. Sources:
-`src/Character03Frame.cpp`, `src/Character03Input.cpp`,
+`src/Character03Frame.cpp`, `src/Character03Frame.cpp`,
 `src/Character03Commands.cpp`; profile:vc71-od-static; public proof:
 `docs/evidence/makoto-exact.json`. The 393-byte constructor was reselected
 on 2026-11-16 after a stale string-literal COFF symbol binding was found in its
