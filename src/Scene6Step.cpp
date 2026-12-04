@@ -2,7 +2,7 @@
 // Native 0x0075A4C0 state owner, followed by its eight-entry C++ switch table.
 #include "Engine.h"
 
-extern unsigned char __cdecl WriteSettingsIniByte(unsigned char key, unsigned char value);
+extern "C" unsigned char __cdecl WriteConfigByte(unsigned char index, unsigned char newValue);
 extern const char scene6StepMenuDat[], scene6StepMenuBmp[];
 extern const char scene6StepScoreDat[], scene6StepScoreBmp[];
 extern const char scene6StepMenuRestoreDat[], scene6StepMenuRestoreBmp[];
@@ -55,7 +55,7 @@ unsigned char Scene6::Step()
                     contextOwner->setting136c += contextOwner->directionX[player];
                     if (contextOwner->setting136c > 1) contextOwner->setting136c = 0;
                     if (contextOwner->setting136c < 0) contextOwner->setting136c = 1;
-                    WriteSettingsIniByte(0x22, contextOwner->setting136c + 1);
+                    WriteConfigByte(0x22, contextOwner->setting136c + 1);
                     contextOwner->PlayEffectSound(8);
                     unknown_044a[1 + player] = 1;
                 }
@@ -65,7 +65,7 @@ unsigned char Scene6::Step()
                     contextOwner->setting1370 += contextOwner->directionX[player];
                     if ((char)contextOwner->setting1370 > 3) contextOwner->setting1370 = 1;
                     if ((char)contextOwner->setting1370 < 1) contextOwner->setting1370 = 3;
-                    WriteSettingsIniByte(0x24, contextOwner->setting1370);
+                    WriteConfigByte(0x24, contextOwner->setting1370);
                     contextOwner->PlayEffectSound(8);
                     unknown_044a[1 + player] = 1;
                 }
@@ -75,7 +75,7 @@ unsigned char Scene6::Step()
                     contextOwner->setting1366 += contextOwner->directionX[player];
                     if (contextOwner->setting1366 > 1) contextOwner->setting1366 = 0;
                     if (contextOwner->setting1366 < 0) contextOwner->setting1366 = 1;
-                    WriteSettingsIniByte(0x23, contextOwner->setting1366 + 1);
+                    WriteConfigByte(0x23, contextOwner->setting1366 + 1);
                     contextOwner->PlayEffectSound(8);
                     unknown_044a[1 + player] = 1;
                 }
@@ -85,7 +85,7 @@ unsigned char Scene6::Step()
                     contextOwner->setting1365 += contextOwner->directionX[player];
                     if ((char)contextOwner->setting1365 > 4) contextOwner->setting1365 = 1;
                     if ((char)contextOwner->setting1365 < 1) contextOwner->setting1365 = 4;
-                    WriteSettingsIniByte(0x21, contextOwner->setting1365);
+                    WriteConfigByte(0x21, contextOwner->setting1365);
                     contextOwner->PlayEffectSound(8);
                     unknown_044a[1 + player] = 1;
                 }
@@ -95,7 +95,7 @@ unsigned char Scene6::Step()
                     contextOwner->setting134f += contextOwner->directionX[player];
                     if ((char)contextOwner->setting134f > 3) contextOwner->setting134f = 1;
                     if ((char)contextOwner->setting134f < 1) contextOwner->setting134f = 3;
-                    WriteSettingsIniByte(0x26, contextOwner->setting134f);
+                    WriteConfigByte(0x26, contextOwner->setting134f);
                     contextOwner->PlayEffectSound(8);
                     unknown_044a[1 + player] = 1;
                 }

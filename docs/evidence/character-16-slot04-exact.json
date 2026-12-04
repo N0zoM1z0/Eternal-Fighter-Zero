@@ -37,8 +37,8 @@
           "target": 7896112,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787c30",
-          "evidence": "Original EFZ.exe absolute operand at 0x00721E47 resolves to 0x00787C30.",
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 00721E45: original fcomp memory operand 00787C30; actual initialized COFF and native PE literal bytes 0000000000407f40 independently checked.",
           "addend": 0
         },
         {
@@ -47,7 +47,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00721EF0 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00721EF0: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -55,8 +55,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00721F06 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00721F04: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -64,8 +64,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00721F70 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00721F6E: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -74,7 +74,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00721FF4 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00721FF4: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -82,8 +82,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722045 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722043: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -92,7 +92,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x007220F3 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 007220F3: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -100,8 +100,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722152 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722150: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -110,7 +110,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x007221FF resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 007221FF: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -118,8 +118,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072226E resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072226C: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -128,7 +128,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x0072231B resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 0072231B: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -136,8 +136,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072235C resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072235A: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -146,7 +146,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x0072240A resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 0072240A: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -154,8 +154,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722459 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722457: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -164,7 +164,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722506 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722506: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -172,8 +172,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722565 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722563: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -182,7 +182,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722613 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722613: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -190,8 +190,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722654 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722652: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -200,7 +200,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722701 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722701: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -208,8 +208,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722751 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072274F: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -218,7 +218,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x007227FE resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 007227FE: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -226,8 +226,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072285C resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072285A: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -236,7 +236,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722909 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722909: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -244,8 +244,8 @@
           "target": 7896112,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787c30",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072293A resolves to 0x00787C30.",
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 00722938: original fcomp memory operand 00787C30; actual initialized COFF and native PE literal bytes 0000000000407f40 independently checked.",
           "addend": 0
         },
         {
@@ -253,8 +253,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072295C resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072295A: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -263,7 +263,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722A0A resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722A0A: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -271,8 +271,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722A44 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722A42: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -281,7 +281,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722AF1 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722AF1: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -289,8 +289,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722B1C resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722B1A: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -299,7 +299,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722BC9 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722BC9: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -307,8 +307,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722BF4 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722BF2: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -316,8 +316,8 @@
           "target": 7896112,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787c30",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722C13 resolves to 0x00787C30.",
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 00722C11: original fcomp memory operand 00787C30; actual initialized COFF and native PE literal bytes 0000000000407f40 independently checked.",
           "addend": 0
         },
         {
@@ -326,7 +326,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722CCA resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722CCA: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -334,8 +334,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722D04 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722D02: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -344,7 +344,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722DB1 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722DB1: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -352,8 +352,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722DDC resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722DDA: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -362,7 +362,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722E89 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722E89: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -370,8 +370,8 @@
           "target": 7896112,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787c30",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722EBA resolves to 0x00787C30.",
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 00722EB8: original fcomp memory operand 00787C30; actual initialized COFF and native PE literal bytes 0000000000407f40 independently checked.",
           "addend": 0
         },
         {
@@ -379,8 +379,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722EDC resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722EDA: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -389,7 +389,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00722F8A resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00722F8A: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -397,8 +397,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00722FC4 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00722FC2: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -407,7 +407,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723071 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723071: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -415,8 +415,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072309C resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072309A: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -425,7 +425,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723149 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723149: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -433,8 +433,8 @@
           "target": 7896112,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787c30",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072317A resolves to 0x00787C30.",
+          "symbol": "__real@407f400000000000",
+          "evidence": "EFZ.exe 00723178: original fcomp memory operand 00787C30; actual initialized COFF and native PE literal bytes 0000000000407f40 independently checked.",
           "addend": 0
         },
         {
@@ -442,8 +442,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x007231CE resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 007231CC: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -452,7 +452,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x0072324A resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 0072324A: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -460,8 +460,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x007232B6 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 007232B4: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -470,7 +470,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723331 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723331: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -478,8 +478,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072338E resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072338C: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -488,7 +488,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723409 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723409: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -496,8 +496,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723479 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723477: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -506,7 +506,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723508 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723508: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -514,8 +514,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x007235A7 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 007235A5: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -523,8 +523,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x007235F7 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 007235F5: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -532,8 +532,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723615 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723613: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -541,8 +541,8 @@
           "target": 7896648,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787e48",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723693 resolves to 0x00787E48.",
+          "symbol": "__real@c044000000000000",
+          "evidence": "EFZ.exe 00723691: original fcomp memory operand 00787E48; actual initialized COFF and native PE literal bytes 00000000000044c0 independently checked.",
           "addend": 0
         },
         {
@@ -551,7 +551,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
-          "evidence": "Original EFZ.exe CALL at 0x0072372D resolves to ?FaceOpponent@Secondary@@QAEHXZ at 0x0040E630.",
+          "evidence": "EFZ.exe 0072372D: direct original call to 0040E630; independently established symbol ?FaceOpponent@Secondary@@QAEHXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -559,8 +559,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723799 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723797: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -568,8 +568,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x007237B7 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 007237B5: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -578,7 +578,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
-          "evidence": "Original EFZ.exe CALL at 0x007238B5 resolves to ?FaceOpponent@Secondary@@QAEHXZ at 0x0040E630.",
+          "evidence": "EFZ.exe 007238B5: direct original call to 0040E630; independently established symbol ?FaceOpponent@Secondary@@QAEHXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -586,8 +586,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x007238F8 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 007238F6: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -595,8 +595,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072396C resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072396A: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -604,8 +604,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x0072398A resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723988: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -614,7 +614,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723A47 resolves to ?FaceOpponent@Secondary@@QAEHXZ at 0x0040E630.",
+          "evidence": "EFZ.exe 00723A47: direct original call to 0040E630; independently established symbol ?FaceOpponent@Secondary@@QAEHXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -622,8 +622,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723A9E resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723A9C: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -631,8 +631,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723ABC resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723ABA: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -641,7 +641,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?FaceOpponent@Secondary@@QAEHXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723B76 resolves to ?FaceOpponent@Secondary@@QAEHXZ at 0x0040E630.",
+          "evidence": "EFZ.exe 00723B76: direct original call to 0040E630; independently established symbol ?FaceOpponent@Secondary@@QAEHXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -649,8 +649,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723BD8 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723BD6: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -659,7 +659,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723C80 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723C80: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -668,7 +668,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723D61 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723D61: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -677,7 +677,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723E42 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723E42: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -685,8 +685,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00723E8E resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00723E8C: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -695,7 +695,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00723F36 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00723F36: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -704,7 +704,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00724018 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00724018: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -712,8 +712,8 @@
           "target": 7896640,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787e40",
-          "evidence": "Original EFZ.exe absolute operand at 0x007240CD resolves to 0x00787E40.",
+          "symbol": "__real@c051800000000000",
+          "evidence": "EFZ.exe 007240CB: original fcomp memory operand 00787E40; actual initialized COFF and native PE literal bytes 00000000008051c0 independently checked.",
           "addend": 0
         },
         {
@@ -721,8 +721,8 @@
           "target": 7896632,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787e38",
-          "evidence": "Original EFZ.exe absolute operand at 0x007240EB resolves to 0x00787E38.",
+          "symbol": "__real@4051800000000000",
+          "evidence": "EFZ.exe 007240E9: original fcomp memory operand 00787E38; actual initialized COFF and native PE literal bytes 0000000000805140 independently checked.",
           "addend": 0
         },
         {
@@ -731,7 +731,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00724138 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00724138: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -740,7 +740,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x007241E8 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 007241E8: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -748,8 +748,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00724234 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 00724232: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -757,8 +757,8 @@
           "target": 7894472,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007875c8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00724281 resolves to 0x007875C8.",
+          "symbol": "__real@c059000000000000",
+          "evidence": "EFZ.exe 0072427F: original fcomp memory operand 007875C8; actual initialized COFF and native PE literal bytes 00000000000059c0 independently checked.",
           "addend": 0
         },
         {
@@ -766,8 +766,8 @@
           "target": 7894480,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007875d0",
-          "evidence": "Original EFZ.exe absolute operand at 0x007242A3 resolves to 0x007875D0.",
+          "symbol": "__real@4059000000000000",
+          "evidence": "EFZ.exe 007242A1: original fcomp memory operand 007875D0; actual initialized COFF and native PE literal bytes 0000000000005940 independently checked.",
           "addend": 0
         },
         {
@@ -775,8 +775,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x007242BF resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 007242BD: original fcomp memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -785,7 +785,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00724394 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00724394: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -794,7 +794,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00724440 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00724440: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -803,7 +803,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x00724522 resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 00724522: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -811,8 +811,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00724581 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072457F: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -820,8 +820,8 @@
           "target": 7896624,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787e30",
-          "evidence": "Original EFZ.exe absolute operand at 0x007245A8 resolves to 0x00787E30.",
+          "symbol": "__real@c03e000000000000",
+          "evidence": "EFZ.exe 007245A6: original fcomp memory operand 00787E30; actual initialized COFF and native PE literal bytes 0000000000003ec0 independently checked.",
           "addend": 0
         },
         {
@@ -829,8 +829,8 @@
           "target": 7896456,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_00787d88",
-          "evidence": "Original EFZ.exe absolute operand at 0x007245CA resolves to 0x00787D88.",
+          "symbol": "__real@403e000000000000",
+          "evidence": "EFZ.exe 007245C8: original fcomp memory operand 00787D88; actual initialized COFF and native PE literal bytes 0000000000003e40 independently checked.",
           "addend": 0
         },
         {
@@ -838,8 +838,8 @@
           "target": 7893752,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "__DAT_007872f8",
-          "evidence": "Original EFZ.exe absolute operand at 0x00724610 resolves to 0x007872F8.",
+          "symbol": "__real@0000000000000000",
+          "evidence": "EFZ.exe 0072460E: original fld memory operand 007872F8; actual initialized COFF and native PE literal bytes 0000000000000000 independently checked.",
           "addend": 0
         },
         {
@@ -848,7 +848,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x007246BD resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 007246BD: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         },
         {
@@ -857,7 +857,7 @@
           "type": "REL32",
           "type_id": 20,
           "symbol": "?ClearBufferedButtons@Secondary@@QAEXXZ",
-          "evidence": "Original EFZ.exe CALL at 0x0072476A resolves to ?ClearBufferedButtons@Secondary@@QAEXXZ at 0x0040F170.",
+          "evidence": "EFZ.exe 0072476A: direct original call to 0040F170; independently established symbol ?ClearBufferedButtons@Secondary@@QAEXXZ agrees with existing reviewed manifest.",
           "addend": 0
         }
       ],
@@ -867,18 +867,18 @@
       "symbol": "?Slot04@Character16@@UAEXXZ",
       "target_address": "0x00721DC0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "a521a45e109cf805145ffc4b304b127ae072ed6099a6b0354f4e433a5d3e3ca9",
-      "source_sha256": "e317ae41d2d3a7e705dac33a38b1b7a9d8b9535d755e250416c87339b97a9ef1",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "cedd9ad4be02ecdd5d78d56d665c7daaac61988b7657bf4ca72b9c203dad3383",
+      "source_sha256": "17dc74adb9880d82a1c2fe464a846f984e0fea3ea2564a6f6cb4055046e8b1ce",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "408247309ac26d99b6cd6f0022c5450503e6793cc738f9e0d73304a3c025bbd8",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "4c26b10784f881cc0c3ba6d030a6dae3c10b240bbe40a448ec677c902dbe0d3a",
+      "unit_sha256": "a56485bc125f3b2a6ef9bf1ac52704d21ac94eb80fe1f6c2b6a5724f682b6be1",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

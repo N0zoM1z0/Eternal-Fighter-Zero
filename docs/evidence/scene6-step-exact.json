@@ -141,8 +141,8 @@
           "target": 4217568,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "?WriteSettingsIniByte@@YAEEE@Z",
-          "evidence": "Original EFZ PE operand 0x0075A7A5, independently reviewed ?WriteSettingsIniByte@@YAEEE@Z destination 0x00405AE0",
+          "symbol": "_WriteConfigByte",
+          "evidence": "Original EFZ PE operand 0x0075A7A5, independently reviewed _WriteConfigByte (config-write-byte) destination 0x00405AE0",
           "addend": 0
         },
         {
@@ -159,8 +159,8 @@
           "target": 4217568,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "?WriteSettingsIniByte@@YAEEE@Z",
-          "evidence": "Original EFZ PE operand 0x0075A86D, independently reviewed ?WriteSettingsIniByte@@YAEEE@Z destination 0x00405AE0",
+          "symbol": "_WriteConfigByte",
+          "evidence": "Original EFZ PE operand 0x0075A86D, independently reviewed _WriteConfigByte (config-write-byte) destination 0x00405AE0",
           "addend": 0
         },
         {
@@ -177,8 +177,8 @@
           "target": 4217568,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "?WriteSettingsIniByte@@YAEEE@Z",
-          "evidence": "Original EFZ PE operand 0x0075A938, independently reviewed ?WriteSettingsIniByte@@YAEEE@Z destination 0x00405AE0",
+          "symbol": "_WriteConfigByte",
+          "evidence": "Original EFZ PE operand 0x0075A938, independently reviewed _WriteConfigByte (config-write-byte) destination 0x00405AE0",
           "addend": 0
         },
         {
@@ -195,8 +195,8 @@
           "target": 4217568,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "?WriteSettingsIniByte@@YAEEE@Z",
-          "evidence": "Original EFZ PE operand 0x0075AA00, independently reviewed ?WriteSettingsIniByte@@YAEEE@Z destination 0x00405AE0",
+          "symbol": "_WriteConfigByte",
+          "evidence": "Original EFZ PE operand 0x0075AA00, independently reviewed _WriteConfigByte (config-write-byte) destination 0x00405AE0",
           "addend": 0
         },
         {
@@ -213,8 +213,8 @@
           "target": 4217568,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "?WriteSettingsIniByte@@YAEEE@Z",
-          "evidence": "Original EFZ PE operand 0x0075AAC8, independently reviewed ?WriteSettingsIniByte@@YAEEE@Z destination 0x00405AE0",
+          "symbol": "_WriteConfigByte",
+          "evidence": "Original EFZ PE operand 0x0075AAC8, independently reviewed _WriteConfigByte (config-write-byte) destination 0x00405AE0",
           "addend": 0
         },
         {
@@ -647,18 +647,18 @@
       "symbol": "?Step@Scene6@@UAEEXZ",
       "target_address": "0x0075A4C0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "71d2e984c9ded85b503fc68ff98c6d8851a34556a07313bcff6421ba065a5943",
-      "object_sha256": "b5fe88c640db68ff8799e6fea106fc3a0bb4ac86d0b5b25a3392f8384a315fc8",
-      "source_sha256": "94a2054314979cc1b1a79e453616daf1c7d89c1931e07a58a306f30a1d8413d9",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "f78b4568ff47918b79233007dd379cdbb37e9d6fc338d91fb84f72150f14d60a",
+      "source_sha256": "9f1013b0a8057000f2fd1b8bd5e51d20ab66d9b2f156eb36c89f88deb2ea995a",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/Scene6StepPaths.cpp": "1087776449b4f47a0464335e8bdf2aeec7f15e85baf933fb45a324b9a31d1638"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "68cfa45d4ee5a72d35a5edc11c474af081d2946c81590a07cf46404003ad36d8",
+      "units_manifest_sha256": "0da8354b80bc17db7f897089422deeba9138197df0275964f874036b9f9ac734",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "e6b7d9e1e18ff56c8eaa070c7dfa732e8aca591329582762aea145b84c05a2b4",
+      "unit_sha256": "f6c379898e5afe68a0ab6c6f3abfb079264523f203bacb0cf07d836c3c075340",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

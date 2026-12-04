@@ -9,15 +9,6 @@ typedef unsigned int uint;
 typedef unsigned short ushort;
 typedef unsigned char byte;
 
-extern "C" double _DAT_007872f8;
-extern "C" double _DAT_007875c8;
-extern "C" double _DAT_007875d0;
-extern "C" double _DAT_00787c30;
-extern "C" double _DAT_00787d88;
-extern "C" double _DAT_00787e30;
-extern "C" double _DAT_00787e38;
-extern "C" double _DAT_00787e40;
-extern "C" double _DAT_00787e48;
 
 #define param_1 (reinterpret_cast<undefined4 *>(this))
 void Character16::Slot04()
@@ -36,7 +27,7 @@ void Character16::Slot04()
     *(undefined1 *)((int)param_1 + 0x1aa) = 0;
   }
   if ((((*(short *)((int)param_1 + 0x262) == 0x34) &&
-       ((((*(double *)(param_1 + 0x46) >= _DAT_00787c30 && (1 < (int)param_1[0x5a])) &&
+       ((((*(double *)(param_1 + 0x46) >= 500.0 && (1 < (int)param_1[0x5a])) &&
          (param_1[0x5a] != 6)) || (('\0' < *(char *)(param_1 + 0x48) && (1 < (int)param_1[0x5a])))))
        ) && ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
      (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
@@ -44,7 +35,7 @@ void Character16::Slot04()
     ResetPose();
     ClearBufferedButtons();
     *(undefined2 *)(param_1 + 2) = 0xa7;
-    if (*(double *)(param_1 + 10) < _DAT_007872f8) {
+    if (*(double *)(param_1 + 10) < 0.0) {
       *(undefined2 *)(param_1 + 2) = 0xab;
     }
     return;
@@ -52,7 +43,7 @@ void Character16::Slot04()
   if ((int)param_1[0x57] < 2) {
     if (((((int)param_1[0x42] < 0xd05) && (*(short *)((int)param_1 + 0x262) == 0x5d)) &&
         ((*(short *)(param_1 + 0x52) >= 3000 &&
-         (((*(double *)(param_1 + 10) == _DAT_007872f8 && (param_1[0x5a] != 6)) &&
+         (((*(double *)(param_1 + 10) == 0.0 && (param_1[0x5a] != 6)) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
         *(short *)(param_1[0x59] + 0x9f0))) {
@@ -63,7 +54,7 @@ void Character16::Slot04()
     }
     if (((((*(short *)((int)param_1 + 0x262) == 0x7a) && (*(short *)(param_1 + 0x52) >= 3000)) &&
          ((param_1[0x58] == 0 &&
-          ((*(double *)(param_1 + 10) == _DAT_007872f8 &&
+          ((*(double *)(param_1 + 10) == 0.0 &&
            ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
         (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
@@ -76,7 +67,7 @@ void Character16::Slot04()
     }
     if (((((*(short *)((int)param_1 + 0x262) == 0x79) || (*(short *)((int)param_1 + 0x262) == 0x7a))
          && (*(short *)(param_1 + 0x52) >= 2000)) &&
-        (((param_1[0x58] == 0 && (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+        (((param_1[0x58] == 0 && (*(double *)(param_1 + 10) == 0.0)) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -91,7 +82,7 @@ void Character16::Slot04()
             (*(short *)((int)param_1 + 0x262) == 0x79)) ||
            (*(short *)((int)param_1 + 0x262) == 0x7a)) &&
           ((param_1[0x58] == 0 && (*(short *)(param_1 + 0x52) >= 1000)))) &&
-         (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+         (*(double *)(param_1 + 10) == 0.0)) &&
         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -103,7 +94,7 @@ void Character16::Slot04()
       return;
     }
     if (((((*(short *)((int)param_1 + 0x262) == 0x66) && (*(short *)(param_1 + 0x52) >= 3000)) &&
-         (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+         (*(double *)(param_1 + 10) == 0.0)) &&
         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -116,7 +107,7 @@ void Character16::Slot04()
     }
     if ((((*(short *)((int)param_1 + 0x262) == 0x65) || (*(short *)((int)param_1 + 0x262) == 0x66))
         && ((*(short *)(param_1 + 0x52) >= 2000 &&
-            ((*(double *)(param_1 + 10) == _DAT_007872f8 &&
+            ((*(double *)(param_1 + 10) == 0.0 &&
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
        ((((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -129,7 +120,7 @@ void Character16::Slot04()
     }
     if ((((((*(short *)((int)param_1 + 0x262) == 100) || (*(short *)((int)param_1 + 0x262) == 0x65))
           || (*(short *)((int)param_1 + 0x262) == 0x66)) &&
-         (((*(short *)(param_1 + 0x52) >= 1000 && (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+         (((*(short *)(param_1 + 0x52) >= 1000 && (*(double *)(param_1 + 10) == 0.0)) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
@@ -141,7 +132,7 @@ void Character16::Slot04()
       return;
     }
     if ((((((*(short *)((int)param_1 + 0x262) == 0x70) && (*(short *)(param_1 + 0x52) >= 3000)) &&
-          (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+          (*(double *)(param_1 + 10) == 0.0)) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
@@ -154,7 +145,7 @@ void Character16::Slot04()
     }
     if ((((*(short *)((int)param_1 + 0x262) == 0x6f) || (*(short *)((int)param_1 + 0x262) == 0x70))
         && ((*(short *)(param_1 + 0x52) >= 2000 &&
-            ((*(double *)(param_1 + 10) == _DAT_007872f8 &&
+            ((*(double *)(param_1 + 10) == 0.0 &&
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
        ((((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -167,7 +158,7 @@ void Character16::Slot04()
     }
     if ((((((*(short *)((int)param_1 + 0x262) == 0x6e) || (*(short *)((int)param_1 + 0x262) == 0x6f)
            ) || (*(short *)((int)param_1 + 0x262) == 0x70)) &&
-         (((*(short *)(param_1 + 0x52) >= 1000 && (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+         (((*(short *)(param_1 + 0x52) >= 1000 && (*(double *)(param_1 + 10) == 0.0)) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
@@ -179,8 +170,8 @@ void Character16::Slot04()
       return;
     }
     if ((((*(short *)((int)param_1 + 0x262) == 0x48) &&
-         (((*(double *)(param_1 + 0x46) >= _DAT_00787c30 || ('\0' < *(char *)(param_1 + 0x48))) &&
-          (*(double *)(param_1 + 10) == _DAT_007872f8)))) &&
+         (((*(double *)(param_1 + 0x46) >= 500.0 || ('\0' < *(char *)(param_1 + 0x48))) &&
+          (*(double *)(param_1 + 10) == 0.0)))) &&
         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -192,7 +183,7 @@ void Character16::Slot04()
       return;
     }
     if (((((*(short *)((int)param_1 + 0x262) == 0x47) || (*(short *)((int)param_1 + 0x262) == 0x48))
-         && ((*(double *)(param_1 + 10) == _DAT_007872f8 &&
+         && ((*(double *)(param_1 + 10) == 0.0 &&
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
@@ -203,7 +194,7 @@ void Character16::Slot04()
       *(undefined2 *)(param_1 + 2) = 0x109;
       return;
     }
-    if ((((*(short *)((int)param_1 + 0x262) == 0x46) && (*(double *)(param_1 + 10) == _DAT_007872f8)
+    if ((((*(short *)((int)param_1 + 0x262) == 0x46) && (*(double *)(param_1 + 10) == 0.0)
          ) && ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -214,8 +205,8 @@ void Character16::Slot04()
       *(undefined2 *)(param_1 + 2) = 0x107;
       return;
     }
-    if (((*(short *)((int)param_1 + 0x262) == 0x16) && (*(double *)(param_1 + 10) == _DAT_007872f8))
-       && (((*(double *)(param_1 + 0x46) >= _DAT_00787c30 || ('\0' < *(char *)(param_1 + 0x48))) &&
+    if (((*(short *)((int)param_1 + 0x262) == 0x16) && (*(double *)(param_1 + 10) == 0.0))
+       && (((*(double *)(param_1 + 0x46) >= 500.0 || ('\0' < *(char *)(param_1 + 0x48))) &&
            (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0 &&
             (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)
                ) || (*(ushort *)(param_1 + 2) < 200)) &&
@@ -227,7 +218,7 @@ void Character16::Slot04()
       return;
     }
     if ((((*(short *)((int)param_1 + 0x262) == 0x15) || (*(short *)((int)param_1 + 0x262) == 0x16))
-        && ((*(double *)(param_1 + 10) == _DAT_007872f8 &&
+        && ((*(double *)(param_1 + 10) == 0.0 &&
             ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -238,7 +229,7 @@ void Character16::Slot04()
       *(undefined2 *)(param_1 + 2) = 0x100;
       return;
     }
-    if ((((*(short *)((int)param_1 + 0x262) == 0x14) && (*(double *)(param_1 + 10) == _DAT_007872f8)
+    if ((((*(short *)((int)param_1 + 0x262) == 0x14) && (*(double *)(param_1 + 10) == 0.0)
          ) && ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
@@ -250,8 +241,8 @@ void Character16::Slot04()
       return;
     }
     if ((((*(short *)((int)param_1 + 0x262) == 0x20) &&
-         ((*(double *)(param_1 + 0x46) >= _DAT_00787c30 || ('\0' < *(char *)(param_1 + 0x48))))) &&
-        (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+         ((*(double *)(param_1 + 0x46) >= 500.0 || ('\0' < *(char *)(param_1 + 0x48))))) &&
+        (*(double *)(param_1 + 10) == 0.0)) &&
        (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0 &&
         (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
           (*(ushort *)(param_1 + 2) < 200)) &&
@@ -263,7 +254,7 @@ void Character16::Slot04()
       return;
     }
     if (((*(short *)((int)param_1 + 0x262) == 0x1f) || (*(short *)((int)param_1 + 0x262) == 0x20))
-       && ((((*(double *)(param_1 + 10) == _DAT_007872f8 &&
+       && ((((*(double *)(param_1 + 10) == 0.0 &&
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
             ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6))
              || (*(ushort *)(param_1 + 2) < 200)))) &&
@@ -275,7 +266,7 @@ void Character16::Slot04()
       return;
     }
     if (((((*(short *)((int)param_1 + 0x262) == 0x1e) &&
-          (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+          (*(double *)(param_1 + 10) == 0.0)) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
@@ -287,9 +278,9 @@ void Character16::Slot04()
       return;
     }
     if ((((*(short *)((int)param_1 + 0x262) == 0xc) &&
-         ((*(double *)(param_1 + 0x46) >= _DAT_00787c30 || ('\0' < *(char *)(param_1 + 0x48))))) &&
+         ((*(double *)(param_1 + 0x46) >= 500.0 || ('\0' < *(char *)(param_1 + 0x48))))) &&
         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
-       (((*(double *)(param_1 + 10) == _DAT_007872f8 &&
+       (((*(double *)(param_1 + 10) == 0.0 &&
          ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
           (*(ushort *)(param_1 + 2) < 200)))) &&
         (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
@@ -301,7 +292,7 @@ void Character16::Slot04()
     }
     if ((((*(short *)((int)param_1 + 0x262) == 0xb) || (*(short *)((int)param_1 + 0x262) == 0xc)) &&
         (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0 &&
-         (*(double *)(param_1 + 10) == _DAT_007872f8)))) &&
+         (*(double *)(param_1 + 10) == 0.0)))) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
         (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
@@ -313,7 +304,7 @@ void Character16::Slot04()
     }
     if ((((*(short *)((int)param_1 + 0x262) == 10) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
-        (*(double *)(param_1 + 10) == _DAT_007872f8)) &&
+        (*(double *)(param_1 + 10) == 0.0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
         (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
@@ -326,7 +317,7 @@ void Character16::Slot04()
   }
   if (((((int)param_1[0x57] < 3) && (*(short *)((int)param_1 + 0x262) == 6)) &&
       (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0 &&
-       (((*(double *)(param_1 + 10) < _DAT_007872f8 && (*(unsigned char *)((int)param_1 + 0x15a) < 1)) &&
+       (((*(double *)(param_1 + 10) < 0.0 && (*(unsigned char *)((int)param_1 + 0x15a) < 1)) &&
         (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
          *(short *)(param_1[0x59] + 0x70))))))) &&
      ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
@@ -345,16 +336,16 @@ void Character16::Slot04()
   }
   if (((int)param_1[0x57] < 1) &&
      ((*(short *)((int)param_1 + 0x262) == 0 || (*(short *)((int)param_1 + 0x262) == 1)))) {
-    if ((*(double *)(param_1 + 10) < _DAT_007872f8) && (*(byte *)((int)param_1 + 0x159) < 2)) {
+    if ((*(double *)(param_1 + 10) < 0.0) && (*(byte *)((int)param_1 + 0x159) < 2)) {
       if ((((((*(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8)) *
-              (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) < _DAT_007872f8
-             ) || ((_DAT_007872f8 ==
+              (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) < 0.0
+             ) || ((0.0 ==
                     *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8) &&
                    ((int)*(char *)(param_1 + 0x14) == ((1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) * -1)))
                   )) &&
            (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
             ((SecondarySequence *)param_1[0x59])[0xa5].field0000)) &&
-          (((*(ushort *)(param_1 + 2) != 0xaa && (*(double *)(param_1 + 10) < _DAT_00787e48)) &&
+          (((*(ushort *)(param_1 + 2) != 0xaa && (*(double *)(param_1 + 10) < (-40.0))) &&
            ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
          ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
           (*(ushort *)(param_1 + 2) < 200)))) {
@@ -368,10 +359,10 @@ void Character16::Slot04()
         *(undefined1 *)(param_1 + 0x6a) = 0;
         return;
       }
-      if ((((_DAT_007872f8 <
+      if ((((0.0 <
              (*(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8)) *
              (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1))) ||
-           ((_DAT_007872f8 == *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8)
+           ((0.0 == *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8)
             && ((int)*(char *)(param_1 + 0x14) == 1 - ((int)*(short *)((int)param_1 + 0x262) << 1))))) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
             ((SecondarySequence *)param_1[0x59])[0xa6].field0000 &&
@@ -390,11 +381,11 @@ void Character16::Slot04()
         return;
       }
     }
-    if ((*(double *)(param_1 + 10) == _DAT_007872f8) &&
+    if ((*(double *)(param_1 + 10) == 0.0) &&
        ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) {
       if (((((*(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8)) *
-             (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) < _DAT_007872f8)
-           || ((_DAT_007872f8 ==
+             (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) < 0.0)
+           || ((0.0 ==
                 *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8) &&
                ((int)*(char *)(param_1 + 0x14) == ((1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) * -1)))))
           && (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
@@ -410,10 +401,10 @@ void Character16::Slot04()
         *(undefined1 *)(param_1 + 0x6a) = 0;
         return;
       }
-      if (((_DAT_007872f8 <
+      if (((0.0 <
             (*(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8)) *
             (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1))) ||
-          ((_DAT_007872f8 == *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8) &&
+          ((0.0 == *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8) &&
            ((int)*(char *)(param_1 + 0x14) == 1 - ((int)*(short *)((int)param_1 + 0x262) << 1))))) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
            ((SecondarySequence *)param_1[0x59])[0xa4].field0000 &&
@@ -432,7 +423,7 @@ void Character16::Slot04()
   }
   if (((*(char *)((int)param_1 + 0x18a) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 0x10) != 0)) ||
      ((*(byte *)((int)param_1 + 0x1a9) & 0x10) != 0)) {
-    if (*(double *)(param_1 + 10) < _DAT_007872f8) {
+    if (*(double *)(param_1 + 10) < 0.0) {
       if (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
               *(short *)(param_1[0x59] + 0x678) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0) &&
@@ -471,7 +462,7 @@ void Character16::Slot04()
   }
   if (((*(char *)((int)param_1 + 0x18b) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 0x20) != 0)) ||
      ((*(byte *)((int)param_1 + 0x1a9) & 0x20) != 0)) {
-    if (*(double *)(param_1 + 10) < _DAT_007872f8) {
+    if (*(double *)(param_1 + 10) < 0.0) {
       if (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
               *(short *)(param_1[0x59] + 0x680) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0) &&
@@ -500,8 +491,8 @@ void Character16::Slot04()
       if ((((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
              *(short *)(param_1[0x59] + 0x648)) &&
            ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
-          ((_DAT_00787e40 < *(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) &&
-           (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) < _DAT_00787e38))))
+          (((-70.0) < *(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) &&
+           (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) < 70.0))))
          && ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6))
              || (*(ushort *)(param_1 + 2) < 200)))) {
         ResetPose();
@@ -523,15 +514,15 @@ void Character16::Slot04()
   }
   if (((*(char *)(param_1 + 99) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 0x40) != 0)) ||
      ((*(byte *)((int)param_1 + 0x1a9) & 0x40) != 0)) {
-    if (*(double *)(param_1 + 10) < _DAT_007872f8) {
+    if (*(double *)(param_1 + 10) < 0.0) {
       if (
           (*(char *)(param_1 + 0x62) == *(char *)(param_1 + 0x14)) &&
           (*(char *)((int)param_1 + 0x189) == '\0') &&
           (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) >
-           _DAT_007875c8) &&
+           (-100.0)) &&
           (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) <
-           _DAT_007875d0) &&
-          (*(double *)(*(int *)param_1[0x1e] + 0x28) < _DAT_007872f8) &&
+           100.0) &&
+          (*(double *)(*(int *)param_1[0x1e] + 0x28) < 0.0) &&
           (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
            *(short *)(param_1[0x59] + 0x780)) &&
           ((*(ushort *)(*(int *)param_1[0x1e] + 8) < 0x32) ||
@@ -571,14 +562,14 @@ void Character16::Slot04()
               || ((*(byte *)((int)param_1 + 0x1a9) & 4) == 0)) {
         if (
             (*(char *)(param_1 + 0x62) != '\0') &&
-            (*(double *)(*(int *)param_1[0x1e] + 0x28) == _DAT_007872f8) &&
+            (*(double *)(*(int *)param_1[0x1e] + 0x28) == 0.0) &&
             (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) >
-             _DAT_00787e30) &&
+             (-30.0)) &&
             (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) <
-             _DAT_00787d88) &&
+             30.0) &&
             (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
              *(short *)(param_1[0x59] + 0x6e0)) &&
-            (*(double *)(*(int *)param_1[0x1e] + 0x28) == _DAT_007872f8) &&
+            (*(double *)(*(int *)param_1[0x1e] + 0x28) == 0.0) &&
             ((*(ushort *)(*(int *)param_1[0x1e] + 8) < 0x32) ||
              (*(ushort *)(*(int *)param_1[0x1e] + 8) > 0x9c)) &&
             ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0) &&
