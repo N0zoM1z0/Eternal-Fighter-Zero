@@ -173,7 +173,7 @@ address,name,source,symbol,status,evidence
 0x00413100,?RenderLocalEffects@Secondary@@QAEXHHE@Z,src/Secondary.cpp,?RenderLocalEffects@Secondary@@QAEXHHE@Z,complete,docs/evidence/secondary-local-render-exact.json
 0x00413090,?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z,src/Secondary.cpp,?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z,complete,docs/evidence/secondary-local-render-exact.json
 0x00422D70,??0Character08@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,src/Character08.cpp,??0Character08@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-08-exact.json
-0x00423140,?Slot04@Character08@@UAEXXZ,src/Character08State.cpp,?Slot04@Character08@@UAEXXZ,complete,docs/evidence/character-08-exact.json
+0x00423140,?Slot04@Character08@@UAEXXZ,src/Character08Frame.cpp,?Slot04@Character08@@UAEXXZ,complete,docs/evidence/character-08-exact.json
 0x0040E630,?FaceOpponent@Secondary@@QAEHXZ,src/Secondary.cpp,?FaceOpponent@Secondary@@QAEHXZ,complete,docs/evidence/secondary-locomotion-exact.json
 0x0040E740,?UpdateLocomotionState@Secondary@@QAEXXZ,src/Secondary.cpp,?UpdateLocomotionState@Secondary@@QAEXXZ,complete,docs/evidence/secondary-locomotion-exact.json
 0x00422F40,?InitializeState@Character08@@UAEXXZ,src/Character08Frame.cpp,?InitializeState@Character08@@UAEXXZ,complete,docs/evidence/character-08-exact.json
@@ -460,7 +460,7 @@ address,name,source,symbol,status,evidence
 0x00616750,Character04::Slot03,src/Character04Lifecycle.cpp,?Slot03@Character04@@UAEXXZ,complete,docs/evidence/character-04-lifecycle-exact.json
 0x0061A830,Character04::EmitLocalEffect,src/Character04Lifecycle.cpp,?EmitLocalEffect@Character04@@UAEXPAUSecondaryEffectSpawn@@@Z,complete,docs/evidence/character-04-lifecycle-exact.json
 0x00619D50,Character04::Slot01,src/Character04Render.cpp,?Slot01@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot01-exact.json
-0x004261B0,Character08::Slot08,src/Character08Slot08.cpp,?Slot08@Character08@@UAEXXZ,complete,docs/evidence/character-08-slot08-exact.json
+0x004261B0,Character08::Slot08,src/Character08Frame.cpp,?Slot08@Character08@@UAEXXZ,complete,docs/evidence/character-08-slot08-exact.json
 0x0061A860,Character04::Slot02,src/Character04Commands.cpp,?Slot02@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot02-exact.json
 0x006163B0,Character04::Character04,src/Character04Constructor.cpp,??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
 0x006E8130,Character01::Character01,src/Character01Constructor.cpp,??0Character01@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-01-constructor-exact.json

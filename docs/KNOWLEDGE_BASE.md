@@ -2354,7 +2354,7 @@ linkage or actual graphics output parity.
 Original Shiori vtable at 0x00787DF8, slot8 at 0x00787E18,
 selects a complete **11-byte** `Character08::Slot08` owner
 `[0x004261B0,0x004261BB)`. Authored natural C++ in
-`src/Character08Slot08.cpp` deliberately implements the actual
+`src/Character08Frame.cpp` deliberately implements the actual
 empty hook. The selected original-bound VC7.1 `/Od /G6 /MT /Gy /W3`
 strict replay proves **11/11 identical code bytes, zero relocations
 and zero differences**, with native function boundaries and vtable

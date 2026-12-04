@@ -15719,9 +15719,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-local-effects-and-shiori-constructi
 [units.character-08-command-dispatch]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character08State.cpp"
+source = "src/Character08Frame.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-08-command-dispatch/Character08State.obj"
+object = "build/match-units/character-08-command-dispatch/Character08Frame.obj"
 symbol = "?Slot04@Character08@@UAEXXZ"
 target_address = 0x00423140
 size = 11306
@@ -152628,9 +152628,9 @@ evidence = "Canonical original Character04 vtable slot at 0x00788B80 independent
 [units.character-08-slot08]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character08Slot08.cpp"
+source = "src/Character08Frame.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-08-slot08/Character08Slot08.obj"
+object = "build/match-units/character-08-slot08/Character08Frame.obj"
 symbol = "?Slot08@Character08@@UAEXXZ"
 target_address = 0x004261B0
 size = 11
