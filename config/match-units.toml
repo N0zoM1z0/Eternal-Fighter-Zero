@@ -137407,9 +137407,9 @@ evidence = "Canonical EFZ.exe operand at 0x00468854: independently original-oper
 [units.character-10-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character10Action.cpp"
+source = "src/Character10Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-10-slot04/Character10Action.obj"
+object = "build/match-units/character-10-slot04/Character10Lifecycle.obj"
 symbol = "?Slot04@Character10@@UAEXXZ"
 target_address = 0x00461460
 size = 10605
@@ -138019,9 +138019,9 @@ evidence = "Original EFZ.exe at 0x00463DA3: original direct call destination ver
 [units.character-10-slot01]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character10Render.cpp"
+source = "src/Character10Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-10-slot01/Character10Render.obj"
+object = "build/match-units/character-10-slot01/Character10Lifecycle.obj"
 symbol = "?Slot01@Character10@@UAEXXZ"
 target_address = 0x00463DD0
 size = 939

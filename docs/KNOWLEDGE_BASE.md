@@ -4295,7 +4295,7 @@ points to 0x00463DD0. Complete owner
 alignment bytes. Canonical target SHA-256:
 5b69c934c7e73d23c52e191823b171281fcd05ded00dc3ef112c9060e751bc35.
 
-Complete natural C++ source is src/Character10Render.cpp.
+Complete natural C++ source is src/Character10Lifecycle.cpp.
 Pinned VC7.1 /Od /G6 /MT /Gy /W3 compiles
 **939/939 strict Exact original code bytes** with **8/8
 original-bound REL32 calls**, zero differences, and the
@@ -4424,7 +4424,7 @@ bytes / 2,690 original x86 instructions**, with three
 CC alignment bytes afterward. Original whole-function
 SHA-256: 9b36e02745b63428693a1fd39258d2fbbbccfdc120f2d16d915073fedde5806d.
 
-Full natural C++ is now **src/Character10Action.cpp**.
+Full natural C++ is now **src/Character10Lifecycle.cpp**.
 Pinned VC7.1 /Od /G6 /MT /Gy /W3 reproduces the
 original 0x14 stack frame, preserved EBX, original
 shared exit, and **10,605/10,605 strict Exact code

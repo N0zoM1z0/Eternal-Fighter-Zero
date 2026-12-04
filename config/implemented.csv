@@ -385,8 +385,8 @@ address,name,source,symbol,status,evidence
 0x00461260,Character10::InitializeState,src/Character10Lifecycle.cpp,?InitializeState@Character10@@UAEXXZ,complete,docs/evidence/character-10-initialize-state-exact.json
 0x004641C0,Character10::Slot02,src/Character10Commands.cpp,?Slot02@Character10@@UAEXXZ,complete,docs/evidence/character-10-slot02-exact.json
 0x004654A0,Character10::Slot05,src/Character10Cpu.cpp,?Slot05@Character10@@UAEXXZ,complete,docs/evidence/character-10-slot05-exact.json
-0x00461460,Character10::Slot04,src/Character10Action.cpp,?Slot04@Character10@@UAEXXZ,complete,docs/evidence/character-10-slot04-exact.json
-0x00463DD0,Character10::Slot01,src/Character10Render.cpp,?Slot01@Character10@@UAEXXZ,complete,docs/evidence/character-10-slot01-exact.json
+0x00461460,Character10::Slot04,src/Character10Lifecycle.cpp,?Slot04@Character10@@UAEXXZ,complete,docs/evidence/character-10-slot04-exact.json
+0x00463DD0,Character10::Slot01,src/Character10Lifecycle.cpp,?Slot01@Character10@@UAEXXZ,complete,docs/evidence/character-10-slot01-exact.json
 0x00468870,Character10::Slot07,src/Character10Effects.cpp,?Slot07@Character10@@UAEXXZ,complete,docs/evidence/character-10-slot07-exact.json
 0x00638F10,Character13::InitializeState,src/Character13Lifecycle.cpp,?InitializeState@Character13@@UAEXXZ,complete,docs/evidence/character-13-lifecycle-exact.json
 0x00639030,Character13::ResetPose,src/Character13Lifecycle.cpp,?ResetPose@Character13@@UAEXXZ,complete,docs/evidence/character-13-lifecycle-exact.json
