@@ -6287,7 +6287,7 @@ PatternSequence destructor and optional operator delete; it is not a vector
 ## Mizuka action selection and lifetime
 
 Eight additional Character24/Mizuka virtual bodies are complete exact in
-`src/Character24Input.cpp` and `src/Character24Frame.cpp`, adding 10,953
+`src/Character24Frame.cpp` and `src/Character24Frame.cpp`, adding 10,953
 instruction bytes with no local tables. The existing partial view moved from
 SceneLoadingCharacter.cpp into `src/Character24.h`; fields, allocation extent
 and virtual contracts are preserved. Engine.h and CharacterViews.h are unchanged.

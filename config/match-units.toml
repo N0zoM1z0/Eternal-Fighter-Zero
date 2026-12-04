@@ -29552,9 +29552,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#animated-background-owners; operand 00751A2C;
 [units.character-24-action-select]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character24Input.cpp"
+source = "src/Character24Frame.cpp"
 dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h"]
-object = "build/match-units/character-24-action-select/Character24Input.obj"
+object = "build/match-units/character-24-action-select/Character24Frame.obj"
 symbol = "?Slot04@Character24@@UAEXXZ"
 target_address = 0x004F8640
 size = 10464
