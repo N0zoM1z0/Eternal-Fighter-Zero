@@ -8185,7 +8185,7 @@ The original character vtable slot4 (`0x00788E5C`) selects the complete
 10,923-byte executable range `[0x006E84D0, 0x006EAF7B)`; its last instruction
 is `RET` at `0x006EAF7A`, followed by five `CC` alignment bytes that are
 excluded. The accepted **ordinary C++** translation unit is
-`src/Character01Action.cpp`; it is not a jump table, hand-patched object,
+`src/Character01Lifecycle.cpp`; it is not a jump table, hand-patched object,
 inline assembly or an emitted-opcode substitute.
 
 The full state machine reproduces all **38 original ClearBufferedButtons
@@ -8211,7 +8211,7 @@ certificate: `docs/evidence/character-01-slot04-exact.json`; recipe and
 hashes are in `config/match-units.toml` / `config/matches.csv`.
 
 The completed drafts and their preliminary report were removed. The selected
-strict receipt for src/Character01Action.cpp certifies this complete owner.
+strict receipt for src/Character01Lifecycle.cpp certifies this complete owner.
 Ayu Slot05 is independently Exact; Slot06/Slot07 remain open. No assembly,
 padding or unrelated native replay was used.
 

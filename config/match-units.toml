@@ -154141,9 +154141,9 @@ size = 4482
 [units.character-01-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character01Action.cpp"
+source = "src/Character01Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-01-slot04/Character01Action.obj"
+object = "build/match-units/character-01-slot04/Character01Lifecycle.obj"
 symbol = "?Slot04@Character01@@UAEXXZ"
 target_address = 0x006E84D0
 size = 10923
