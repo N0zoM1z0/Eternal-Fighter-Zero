@@ -1,0 +1,53 @@
+"""Compile every src/*.cpp TU once for a whole-product link (private).
+
+Each TU uses its units' profile (the /GS profile wins if any unit selects
+it; TUs without units use vc71-od-static). Objects go to build/product/obj.
+A TU is skipped when its receipt records the current source hash and the
+object is newer than every header the build can see. Serial, one CPU,
+nice 10 via the normal native frontend.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from common import load_toml, load_units, sha256  # noqa: E402
+from native_build import compile_source  # noqa: E402
+
+profiles = load_toml(ROOT / "config/build.toml")["profiles"]
+units = load_units()
+profile_of = {}
+for u in units.values():
+    s = u["source"]
+    if s.startswith("src/"):
+        if profile_of.get(s) != "vc71-od-static-gs":
+            profile_of[s] = u["profile"]
+headers = list((ROOT / "src").glob("*.h")) + list((ROOT / "workbench").glob("*/*.h"))
+newest_header = max(h.stat().st_mtime for h in headers)
+out = ROOT / "build/product/obj"
+done = skipped = 0
+failed = []
+sources = sorted((ROOT / "src").glob("*.cpp"))
+only = set(sys.argv[1:])
+for src in sources:
+    rel = str(src.relative_to(ROOT))
+    if only and src.stem not in only:
+        continue
+    prof = profile_of.get(rel, "vc71-od-static")
+    obj = out / (src.stem + ".obj")
+    rec = obj.with_suffix(".build.json")
+    if obj.exists() and rec.exists():
+        r = json.loads(rec.read_text())
+        if (r.get("source_sha256") == sha256(src) and r.get("flags") == profiles[prof]["flags"]
+                and obj.stat().st_mtime > newest_header):
+            skipped += 1
+            continue
+    try:
+        compile_source(src, obj, profiles[prof]["flags"], ROOT / "build/product/logs" / (src.stem + ".log"))
+        done += 1
+        print("compiled", rel, prof, flush=True)
+    except Exception as error:  # keep going; report every failing TU
+        failed.append((rel, str(error).splitlines()[0]))
+        print("FAILED", rel, str(error).splitlines()[0], flush=True)
+print(json.dumps({"compiled": done, "skipped": skipped, "failed": failed}, indent=1))
