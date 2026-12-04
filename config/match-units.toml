@@ -154918,9 +154918,9 @@ evidence = "Original Akane Character02 vtable slot2 0x00788EB8 selects full nati
 [units.character-02-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character02Action.cpp"
+source = "src/Character02Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-02-slot04/Character02Action.obj"
+object = "build/match-units/character-02-slot04/Character02Lifecycle.obj"
 symbol = "?Slot04@Character02@@UAEXXZ"
 target_address = 0x00703D40
 size = 11584
