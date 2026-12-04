@@ -230745,9 +230745,9 @@ evidence = "Original code/table operand 006D9388; reviewed owned compiler label 
 [units.character-13-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character13Action.cpp"
+source = "src/Character13Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-13-slot04/Character13Action.obj"
+object = "build/match-units/character-13-slot04/Character13Lifecycle.obj"
 symbol = "?Slot04@Character13@@UAEXXZ"
 target_address = 0x006390E0
 size = 9512

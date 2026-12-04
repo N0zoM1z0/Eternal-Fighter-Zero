@@ -9642,7 +9642,7 @@ including the actual COFF addends, agree in the complete 506-byte comparison.
 ### Kaori exact action selection
 
 Character13::Slot04 at 0x006390E0 is strict Exact in
-src/Character13Action.cpp: 9,512/9,512 bytes, all eighty original-bound
+src/Character13Lifecycle.cpp: 9,512/9,512 bytes, all eighty original-bound
 relocations and zero differences after final promoted-source canonical replay
 of character-13-slot04. The original vtable operand 0x00788C08, 2,420
 instructions, 389 local branches, 0x14 frame, EBP-0x4 receiver and complete
