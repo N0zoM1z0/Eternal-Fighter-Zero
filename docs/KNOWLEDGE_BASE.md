@@ -9339,6 +9339,17 @@ loops write `sumBlend[source][tint]`; the keyed ones skip source bytes equal
 to the key (held in AL), and the no-key loop tints every pixel.
 Certificate: `docs/evidence/video-draw-character-tint-exact.json`.
 
+#### Video::DrawBlendedSurface: strict Exact
+
+All 897 bytes at 0x0040A0B0 replay exactly from the same TU. It first
+returns 0 unless the signed-byte mode is 0 or 1, then follows
+DrawCharacterTint's clipping, locks and locals with
+`table = meanBlend[0] + (mode << 16)` (mean or additive table). Its `__asm`
+loops write `table[source][destination]`, skipping key source bytes in the
+keyed variants. All five renderers in `src/VideoCharacterDraw.cpp` are now
+Exact; their certificates come from one final shared-TU replay.
+Certificate: `docs/evidence/video-draw-blended-surface-exact.json`.
+
 #### VC7.1 /Od local slots follow a name hash
 
 Within one scope VC7.1 `/Od` assigns frame slots in the order of a fixed
