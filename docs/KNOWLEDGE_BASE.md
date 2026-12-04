@@ -2575,7 +2575,7 @@ The canonical Akiko vtable `0x00788F58`, slot 1 at `0x00788F5C`, selects
 `Character16::Slot01` at `0x00724780`. Its complete native extent is
 `[0x00724780,0x007256AF)`, **3,887 code bytes**, followed by one `CC`
 alignment byte and `Character16::Slot08` at `0x007256B0`. Natural C++ is
-implemented in `src/Character16Render.cpp`.
+implemented in `src/Character16Lifecycle.cpp`.
 
 The renderer draws seven layers in the original order: pattern 43's meter
 background; pattern 44's fill clipped by `field3148 / 1000`; three pattern 40
@@ -2614,7 +2614,7 @@ durations, evaluates state-specific action transitions, handles directional
 command branches using the original x87 floating-point comparisons, calls
 ClearBufferedButtons and FaceOpponent at transition points, and selects the
 resulting action state. The natural C++ reconstruction is
-src/Character16Action.cpp; SecondarySequence and SecondaryFrame accesses
+src/Character16Lifecycle.cpp; SecondarySequence and SecondaryFrame accesses
 use the recovered native structures rather than assembly or padding.
 
 The pinned VC7.1 /Od /G6 /MT /Gy /W3 selected-unit build passes strict
@@ -2631,7 +2631,7 @@ padding. Only this selected unit was replayed; no whole-game cold replay was run
 Original Akiko vtable `0x00788F78` points to the complete
 `Character16::Slot08` owner `[0x007256B0,0x00725BCE)` of **1,310
 native code bytes**. New authored natural C++ in
-`src/Character16Slot08.cpp` faithfully reconstructs the complex
+`src/Character16Lifecycle.cpp` faithfully reconstructs the complex
 stateful function (not a trivial initializer): guards both fighters'
 health, clears opponent field015c and local field3148 when the fight
 ends, manages field0160 activation/expiry and resets four Akiko

@@ -151429,9 +151429,9 @@ evidence = "Original EFZ.exe canonical Kano vtable slot 0x00788C7C independently
 [units.character-16-slot01]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character16Render.cpp"
+source = "src/Character16Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-16-slot01/Character16Render.obj"
+object = "build/match-units/character-16-slot01/Character16Lifecycle.obj"
 symbol = "?Slot01@Character16@@UAEXXZ"
 target_address = 0x00724780
 size = 3887
@@ -151663,9 +151663,9 @@ evidence = "Original x87 integer-conversion call resolves to the compiler helper
 [units.character-16-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character16Action.cpp"
+source = "src/Character16Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-16-slot04/Character16Action.obj"
+object = "build/match-units/character-16-slot04/Character16Lifecycle.obj"
 symbol = "?Slot04@Character16@@UAEXXZ"
 target_address = 0x00721DC0
 size = 10684
@@ -152317,9 +152317,9 @@ evidence = "EFZ.exe 0072476A: direct original call to 0040F170; independently es
 [units.character-16-slot08]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character16Slot08.cpp"
+source = "src/Character16Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-16-slot08/Character16Slot08.obj"
+object = "build/match-units/character-16-slot08/Character16Lifecycle.obj"
 symbol = "?Slot08@Character16@@UAEXXZ"
 target_address = 0x007256B0
 size = 1310
