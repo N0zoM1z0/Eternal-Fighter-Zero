@@ -620,3 +620,4 @@ address,name,source,symbol,status,evidence
 0x0040A440,Video::DrawCharacterTint,src/VideoCharacterDraw.cpp,?DrawCharacterTint@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHD@Z,complete,docs/evidence/video-draw-character-tint-exact.json
 0x0040A0B0,Video::DrawBlendedSurface,src/VideoCharacterDraw.cpp,?DrawBlendedSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHH@Z,complete,docs/evidence/video-draw-blended-surface-exact.json
 0x00409DB0,Video::CopySurface640,src/VideoCopySurface640.cpp,?CopySurface640@Video@@QAEHPAUIDirectDrawSurface@@USurfaceRect@@01EH@Z,complete,docs/evidence/video-copy-surface-640-exact.json
+0x006D2410,Character12::NoOpAt006D2410,src/Character12NoOp.cpp,?NoOpAt006D2410@Character12@@QAEXH@Z,complete,docs/evidence/character-12-noop-006d2410-exact.json

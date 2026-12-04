@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "Final-source selected serial pinned VC7.1 native replay of character-12-noop-006d2410; complete original instructions, branches and inline-assembly loops reviewed.",
+  "boundary_review": {
+    "address": "0x006D2410",
+    "exclusive_end": "0x006D241D",
+    "size": 13,
+    "relocations": 0,
+    "frame": "ECX spill at EBP-4",
+    "return": "RET 4",
+    "origin_evidence": "Inside the contiguous authored EX Nanase object between Character12::Slot01 (0x006D2400) and Slot08 (0x006D2420) with normal INT3 alignment; absent from every pinned release VC7.1 and Platform SDK input (only debug C++ runtime archives contain it); not a compiler-generated helper form; identical to TH075 game-owned no-op 0x0045B850 by the same developer. Class, name and argument type are provisional.",
+    "sha256": "8a964d1d7ff7ce1a3c60997027339b1b12723566ff413f0bb34cb92f56441d3a"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 13,
+      "matched_bytes": 13,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [],
+      "relocated_sha256": "8a964d1d7ff7ce1a3c60997027339b1b12723566ff413f0bb34cb92f56441d3a",
+      "target_extent_sha256": "8a964d1d7ff7ce1a3c60997027339b1b12723566ff413f0bb34cb92f56441d3a",
+      "unit": "character-12-noop-006d2410",
+      "symbol": "?NoOpAt006D2410@Character12@@QAEXH@Z",
+      "target_address": "0x006D2410",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "ea09a72c222e5d06b9f38c612d264b834f70d12776c0bde1abc7617ddfdfec38",
+      "source_sha256": "2f3b3938ac690b586186a414a6d8805a6d965e70c4a3cdf95839bc15bff95342",
+      "dependencies": {},
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "ce96342a359d0b8134d2648a089c0334f6cd259de746d80fecaa3bf1ea98f20c",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "9f9207735bc43c54a8c3228705b087d97f4a6d4a658981bcdbe7ba485feec63a",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

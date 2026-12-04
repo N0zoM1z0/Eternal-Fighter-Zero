@@ -461,7 +461,7 @@ address,origin,status,evidence
 0x006CFF60,authored,reviewed,docs/KNOWLEDGE_BASE.md#ex-nanase-character12-lifecycle-exact
 0x006CFF80,authored,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
 0x006D2400,authored,reviewed,docs/KNOWLEDGE_BASE.md#ex-nanase-character12-lifecycle-exact
-0x006D2410,unknown,unreviewed,
+0x006D2410,authored,reviewed,docs/KNOWLEDGE_BASE.md#anonymous-framed-return-at-006d2410
 0x006D2420,authored,reviewed,docs/KNOWLEDGE_BASE.md#ex-nanase-character12-slot08-exact
 0x006D2740,authored,reviewed,docs/KNOWLEDGE_BASE.md#ex-nanase-character12-lifecycle-exact
 0x006D2770,authored,reviewed,docs/evidence/character-12-slot02-exact.json

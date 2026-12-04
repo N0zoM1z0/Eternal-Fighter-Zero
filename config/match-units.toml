@@ -442119,3 +442119,13 @@ type = "DIR32"
 symbol = "$L61509"
 target = 0x0049d6bc
 evidence = "EFZ.exe 004ADC46: independently read native jump-table selector 0x8E -> 0049D6BC; complete compiled local case entry agrees."
+
+[units.character-12-noop-006d2410]
+artifact_kind = "coff"
+profile = "vc71-od-static"
+source = "src/Character12NoOp.cpp"
+dependencies = []
+object = "build/match-units/character-12-noop-006d2410/Character12NoOp.obj"
+symbol = "?NoOpAt006D2410@Character12@@QAEXH@Z"
+target_address = 0x006D2410
+size = 13

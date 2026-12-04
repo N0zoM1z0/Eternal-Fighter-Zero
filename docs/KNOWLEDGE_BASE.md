@@ -9540,6 +9540,18 @@ symbols. No release or SDK input has the sequence. This rules out using a
 sole byte match to assign a nominal method or library owner. Private result:
 `.analysis/nanase-empty-entry/pinned-input-candidates.json`.
 
+Origin review (2026-12-04): authored. The entry lies inside EX Nanase's
+contiguous authored object, with ordinary INT3 alignment on both sides; all
+library code is linked elsewhere and no release library or SDK input holds
+the body; its frame/`RET 4` shape is not a compiler-generated helper; and the
+same developer's TH075 has it as a game-owned no-op. `src/Character12NoOp.cpp`
+reconstructs it, as TH075 does, as a provisional empty member
+`Character12::NoOpAt006D2410(int)` behind a minimal in-file declaration
+(the shared header is unchanged). The class, name and argument type remain
+provisional; EFZ has no caller. Selected replay of
+`character-12-noop-006d2410` compares all 13 bytes with zero differences.
+Certificate: `docs/evidence/character-12-noop-006d2410-exact.json`.
+
 ### EX Nanase exact local-effect owner
 
 Character12::Slot07 at 0x006D6E40 is strict Exact in

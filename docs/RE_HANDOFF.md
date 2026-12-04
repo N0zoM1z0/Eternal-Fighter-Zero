@@ -12,7 +12,7 @@ Scene2 PrepareBattle by restoring eliminated conditions at VC7.1 register
 joins ([policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins)),
 and the eight Video renderers with their original inline assembly
 ([policy](KNOWLEDGE_BASE.md#video-renderer-inline-assembly)). Next work is
-the open origin review, whole-product linking and runtime comparison.
+whole-product linking and runtime comparison.
 
 ## Working rules and entry points
 
@@ -55,9 +55,9 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-None in the current ledger join; use generated progress for totals. One
-candidate (the 13-byte entry at 006D2410) still lacks a reviewed origin. Do
-not infer completion of the game from this: callee implementations, original
+None in the current ledger join; use generated progress for totals. Every
+candidate now has a reviewed origin and boundary; the 13-byte 006D2410 entry
+is a provisional authored no-op. Do not infer completion of the game from this: callee implementations, original
 TU partitioning, linked data and runtime behavior remain open.
 
 Isolated declaration views required by accepted units live in
@@ -137,8 +137,8 @@ ID 2 allocates `0x3458` for Mai at `006163B0`; ID 4 allocates `0x3450`
 for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
-With the authored owners closed, the remaining phases are origin review of
-the last candidate, whole-product linking and runtime comparison.
+With the authored owners and origin review closed, the remaining phases are
+whole-product linking and runtime comparison.
 
 ## Checks and retention
 
