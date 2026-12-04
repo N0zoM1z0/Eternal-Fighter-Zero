@@ -135,12 +135,35 @@ for f in with_files:
     files[f] = text
     parsed[f] = (text, [], text.splitlines(keepends=True))
     taken[f] = set()
+# Macros a file scopes with #undef (per-file views such as C00) wrap that
+# file's functions instead of joining the shared preamble.
+def scoped_macros(f):
+    text = files[f]
+    undone = set(re.findall(r"^#undef (\w+)", text, re.M))
+    pre_l = parsed[f][0].splitlines(keepends=True)
+    out, i = {}, 0
+    while i < len(pre_l):
+        m = re.match(r"#define (\w+)", pre_l[i])
+        j = i
+        while pre_l[j].rstrip().endswith("\\"):
+            j += 1
+        if m and m.group(1) in undone:
+            out[m.group(1)] = "".join(pre_l[i:j + 1])
+        i = j + 1
+    return out
+
+
+scoped = {f: scoped_macros(f) for f in files}
+scoped_text = {f: set(v.values()) for f, v in scoped.items()}
 seen_pre, pre_lines = set(), []
 for _, f, _ in out_blocks + [(0, f, "") for f in with_files]:
     if f in seen_pre:
         continue
     seen_pre.add(f)
-    for line in parsed[f][0].splitlines(keepends=True):
+    pre_text = parsed[f][0]
+    for d in scoped_text.get(f, ()):
+        pre_text = pre_text.replace(d, "")
+    for line in pre_text.splitlines(keepends=True):
         if line.startswith("//") and len(seen_pre) > 1:
             continue
         dedupe = line.startswith("#include") or re.match(r"^(extern |[A-Za-z_][\w\s*&:<>,]*\()[^=]*;\s*$", line)
@@ -177,8 +200,48 @@ for n, (name, s) in enumerate(stmts):
 pre_lines = [l for l in "".join(rest_lines).rstrip().splitlines(keepends=True)]
 if stmts:
     pre_lines += ["\n", "\n"] + [s for _, _, s in sorted(keyed)]
-body = "".join(pre_lines).rstrip() + "\n\n" + "\n".join(b for _, _, b in sorted(out_blocks)).rstrip() + "\n"
+chunks, prev = [], None
+ordered = sorted(out_blocks)
+for k, (_, f, b) in enumerate(ordered):
+    macros = scoped.get(f, {})
+    if macros:
+        b = re.sub(r"^#undef (" + "|".join(map(re.escape, macros)) + r")\n", "", b, flags=re.M)
+        if prev != f:
+            b = "".join(macros.values()) + "\n" + b
+        if k + 1 == len(ordered) or ordered[k + 1][1] != f:
+            b = b.rstrip("\n") + "\n\n" + "".join(f"#undef {m}\n" for m in macros)
+    chunks.append(b)
+    prev = f
+body = "".join(pre_lines).rstrip() + "\n\n" + "\n".join(chunks).rstrip() + "\n"
 body = drop_defined_declarations(body)
+
+
+def dedupe_types(text):
+    """Keep the first of identical top-level struct/class/union definitions."""
+    lines = text.splitlines(keepends=True)
+    out, seen, i = [], {}, 0
+    while i < len(lines):
+        m = re.match(r"^(struct|class|union) (\w+)\b[^;]*$", lines[i])
+        if m:
+            j = i
+            while j < len(lines) and not lines[j].startswith("};"):
+                j += 1
+            block = "".join(lines[i:j + 1])
+            name = m.group(2)
+            if name in seen:
+                if seen[name] != block:
+                    sys.exit(f"conflicting definitions of {name}: give one view a distinct name")
+                i = j + 1
+                while i < len(lines) and not lines[i].strip() and out and not out[-1].strip():
+                    i += 1
+                continue
+            seen[name] = block
+        out.append(lines[i])
+        i += 1
+    return "".join(out)
+
+
+body = dedupe_types(body)
 print(f"{len(out_blocks)} functions from {len(files)} files into {new_rel}")
 if dry:
     print(body[:1500])

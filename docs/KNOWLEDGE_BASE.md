@@ -7863,7 +7863,7 @@ whole-product linkage nor runtime equivalence is established by this owner.
 ## Nanase Character00 local effect and locomotion lifecycle
 
 Four additional native Nanase `Character00` vtable owners are recovered as
-**ordinary C++** in `src/Character00Lifecycle.cpp`. The canonical vtable at
+**ordinary C++** in `src/Character00Constructor.cpp`. The canonical vtable at
 `0x00788334` selects `ResetPose` slot0 (`0x0048ABF0`, 58 bytes),
 `RemoveLocalEffect` slot10 (`0x0048AC30`, 80 bytes), `Slot03` slot3
 (`0x0048AC80`, 19 bytes), and `EmitLocalEffect` slot9 (`0x0048E260`,
@@ -7894,7 +7894,7 @@ replayed, not the full cold replay. Other Nanase methods remain separately open.
 Nanase's original vtable at `0x00788334` slot12 selects complete
 `Character00::InitializeState` at `0x0048A9B0` (332 executable bytes), and
 slot8 selects `Slot08` at `0x0048E250` (11 bytes). Ordinary natural C++ in
-`src/Character00Initialize.cpp` restores both without inline assembly,
+`src/Character00Constructor.cpp` restores both without inline assembly,
 emitted opcodes or artificial storage. InitializeState clears the five child
 state words at `0x3138..0x3148` and three at `0x344C..0x3454`, calls the
 independently exact `Character00Layout::SetAlternateMode(0)` at `0x0048E140`,
@@ -7919,7 +7919,7 @@ reads the literal `nanase\nanase2.pat` (canonical string at `0x00788320`).
 It parses the original 505-entry `PatternSequence` and `SecondarySequence`
 banks at Nanase offsets `0x345C/0x3460` rather than Ikumi's `0x3464/0x3468`.
 The natural C++ member `Character00ResourceView::LoadAlternateResources`
-in `src/Character00AlternatePatterns.cpp` retains the exact original parser's
+in `src/Character00Constructor.cpp` retains the exact original parser's
 field read order, frame-duration conversion, two signed scaling divisors,
 eight attack/guard fields and rectangle serialization order. The review
 compared all **39 original relocation operands**, including original filename,
@@ -7933,7 +7933,7 @@ Nanase's vtable slot11 at `0x00788360` selects the **60-byte**
 nonvirtual alternate parser, then `Secondary::LoadResources` at `0x00410B70`,
 and saves current pattern/sequence pointers at Nanase offsets `0x3464/0x3468`.
 Both of its direct calls bind the original destinations. The normal
-C++ source is `src/Character00Resources.cpp`, with **60/60-byte** strict exact
+C++ source is `src/Character00Constructor.cpp`, with **60/60-byte** strict exact
 replay. Both TUs use an identical private layout view, avoiding changes to
 shared class declarations or previously accepted source receipts.
 
@@ -7949,7 +7949,7 @@ Nanase state/action/render owners remain separately open.
 ## Nanase Character00 dual gauge renderer
 
 `Character00::Slot01` is now fully recovered as ordinary natural C++ in
-`src/Character00Render.cpp`. Its canonical virtual slot1 at `0x00788338`
+`src/Character00Constructor.cpp`. Its canonical virtual slot1 at `0x00788338`
 selects the original complete **1,080-byte owner at `0x0048DD00`**, ending
 at RET `0x0048E137` before the following INT3 alignment. The function uses
 original pattern sprites 43 and 44, sharing the one Nanase `field3148`
@@ -8034,7 +8034,7 @@ cold replay or ASM/PADDING.
 
 Nanase's complete **11,424-byte** `Character00::Slot04` action-selection boss
 at `0x0048ACA0` is now recovered as **ordinary natural C++** in
-`src/Character00Action.cpp`. The original `Character00` virtual slot4
+`src/Character00Constructor.cpp`. The original `Character00` virtual slot4
 `0x00788344` points to this native owner, whose final `RET` is at
 `0x0048D93F`, directly before the next body at `0x0048D940`; no alignment
 or padding is included in the reconstructed source or matching extent.
@@ -8062,7 +8062,7 @@ certificate: `docs/evidence/character-00-slot04-exact.json`; recipe and
 hashes are in `config/match-units.toml` and `config/matches.csv`.
 
 The completed draft and diagnostic verifier were removed. Formal acceptance
-is anchored to src/Character00Action.cpp and its selected strict proof.
+is anchored to src/Character00Constructor.cpp and its selected strict proof.
 Nanase Slot05 is also independently Exact; its normal/alternate state and
 effect owners remain open. No assembly, emitted bytes or padding were used.
 
