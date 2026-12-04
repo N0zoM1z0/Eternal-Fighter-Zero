@@ -56,8 +56,12 @@ Keep inventory, boundary review, origin, source mapping and exact codegen
 separate. Inventory export is private and cannot overwrite reviewed ledgers.
 
 Write natural C/C++. Provisional numeric/offset names are acceptable. Do not
-copy target bytes into source, patch target code, use assembly/naked byte
+copy target bytes into source, patch target code, use `_emit`/naked byte
 wrappers, add inert padding, fake ABI declarations or conceal wrong relocations.
+Genuine inline `__asm` blocks are allowed only where the original evidently
+used inline assembly (operator decision, 2026-12-04; see the KB policy).
+Empty arms on real game-state conditions may restore eliminated conditions
+at VC7.1 register joins; constant conditions are not allowed.
 Unsupported LTCG, EH and linked-data cases remain open.
 
 Build a complete source early. Test falsifiable source/codegen hypotheses;

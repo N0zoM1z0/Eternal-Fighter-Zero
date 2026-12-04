@@ -2719,9 +2719,9 @@ size = 763
 [units.video-fill-rectangle]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "workbench/video-fill/VideoFill-natural.cpp"
+source = "src/VideoFill.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-fill-rectangle/VideoFill-natural.obj"
+object = "build/match-units/video-fill-rectangle/VideoFill.obj"
 symbol = "?FillRectangle@Video@@QAEHUSurfaceRect@@E@Z"
 target_address = 0x0040B300
 size = 308

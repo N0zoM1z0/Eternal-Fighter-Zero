@@ -1,9 +1,9 @@
-// Fill and clip an 8-bit surface rectangle using the original DirectDraw
-// back-buffer lock. Native owner: Video::FillRectangle at 0x0040B300.
-// Provisional typed C++ only: 308-byte original vs an unaccepted candidate.
-// The original loop uses EDI-register addressing that VC7.1 /Od has not
-// reproduced from this ordinary pointer/array loop. Do not claim Exact.
-#include "../../src/Engine.h"
+// Original Video::FillRectangle at 0x0040B300.
+// Clip a rectangle to the 320x240 back buffer, lock it and fill it with one
+// palette index. The fill loop is the original inline assembly: the native
+// body saves EDI around a register-only row/column loop, which VC7.1 /Od
+// C code cannot produce.
+#include "Engine.h"
 
 int Video::FillRectangle(SurfaceRect rectangle, unsigned char fillColor)
 {
@@ -21,12 +21,12 @@ int Video::FillRectangle(SurfaceRect rectangle, unsigned char fillColor)
         return 1;
 
     DDSURFACEDESC description;
+    unsigned char *pixels;
     description.dwSize = sizeof(description);
     {
+        int width;
+        int height;
         HRESULT result;
-        unsigned char *pixels;
-        int row;
-        int column;
         result = backSurface->Lock(
             reinterpret_cast<RECT *>(&rectangle), &description, 1, 0);
         if (result != DD_OK) {
@@ -35,14 +35,26 @@ int Video::FillRectangle(SurfaceRect rectangle, unsigned char fillColor)
         }
 
         pixels = static_cast<unsigned char *>(description.lpSurface);
-        row = 0;
-        do {
-            column = rectangle.right - rectangle.left - 1;
-            do {
-                pixels[row * description.lPitch + column] = fillColor;
-            } while (--column >= 0);
-            ++row;
-        } while (row < rectangle.bottom - rectangle.top);
+        width = rectangle.right - rectangle.left;
+        height = rectangle.bottom - rectangle.top;
+        __asm {
+            push edi
+            mov edi, pixels
+            mov edx, height
+            dec edx
+        fill_row:
+            mov ecx, width
+            dec ecx
+        fill_column:
+            mov al, fillColor
+            mov [edi+ecx], al
+            dec ecx
+            jns fill_column
+            add edi, description.lPitch
+            dec edx
+            jns fill_row
+            pop edi
+        }
         result = backSurface->Unlock(description.lpSurface);
         return 1;
     }

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte compared without masks",
+  "method": "Final-source selected serial pinned VC7.1 native replay of video-fill-rectangle; complete original instructions, branches and the inline-assembly fill loop reviewed.",
+  "boundary_review": {
+    "address": "0x0040B300",
+    "exclusive_end": "0x0040B434",
+    "size": 308,
+    "frame": "0x84",
+    "saved_registers": [
+      "EDI (compiler save for the inline assembly)"
+    ],
+    "return": "RET 0x14",
+    "relocations": 0,
+    "inline_assembly": {
+      "range": "0x0040B3E4..0x0040B400",
+      "evidence": "The body saves EDI again and runs a register-only row/column fill with DEC/JNS loops and a pitch add; the prologue EDI save is the compiler's save for registers used by an __asm block. VC7.1 /Od C code keeps loop state on the stack and cannot produce this sequence."
+    },
+    "local_layout": "description EBP-0x70, pixels EBP-0x74 (outer scope), height EBP-0x78, width EBP-0x7C, result EBP-0x80",
+    "sha256": "f530606762a97ad90fbe43f993ffa98eb2d522209ed54af418372c14447bd687"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 308,
+      "matched_bytes": 308,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [],
+      "relocated_sha256": "f530606762a97ad90fbe43f993ffa98eb2d522209ed54af418372c14447bd687",
+      "target_extent_sha256": "f530606762a97ad90fbe43f993ffa98eb2d522209ed54af418372c14447bd687",
+      "unit": "video-fill-rectangle",
+      "symbol": "?FillRectangle@Video@@QAEHUSurfaceRect@@E@Z",
+      "target_address": "0x0040B300",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "29ae5d31ed52de90fb4037feef0570f01814a9a455a9513f287960ffdd418ba6",
+      "source_sha256": "b9a3cae23295bc07c6c8be5f22c72e9da0a7ecd71c00b99feff152bd83f9cc6f",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "de58786b517e3660cd2fd4b9ca961b8ea67b805336703a7db4a37ca8c756776d",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "7fabee81a07ad7e1e9165aebc3e78ca2f3840267ce580a7c9d868b293c409b9f",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

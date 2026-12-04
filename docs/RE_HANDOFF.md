@@ -6,10 +6,13 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
-Current handoff focus: the eight graphics owners. All large Slot06 state
-owners and Scene2 PrepareBattle are now strict Exact; the last seven closed
-by restoring eliminated conditions at their register joins under the
+Current handoff focus: the seven remaining Video renderers. All large Slot06
+state owners and Scene2 PrepareBattle are now strict Exact; the last seven
+closed by restoring eliminated conditions at their register joins under the
 [eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins).
+The renderers' originals used inline assembly; FillRectangle is now Exact with
+a genuine `__asm` loop under the
+[renderer inline-assembly policy](KNOWLEDGE_BASE.md#video-renderer-inline-assembly).
 
 ## Working rules and entry points
 
@@ -52,16 +55,16 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves eight graphics owners. Use generated progress for totals; do not infer acceptance
+The current ledger join leaves seven graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
 
 The normal oracle rejects extent mismatches; mapped instruction/register
 diagnostics are not Exact acceptance. Existing READMEs record neutral/rejected source controls.
 Do not repeat those controls without a new prediction.
 
-The eight graphics owners are six surface-transfer renderers at
-00409A90..0040AAE0, FillRectangle at 0040B300 / 308 bytes and ConvertBackBuffer
-at 0040B440 / 403 bytes. DrawRemappedLine is now
+The seven graphics owners are six surface-transfer renderers at
+00409A90..0040AAE0 and ConvertBackBuffer at 0040B440 / 403 bytes; all use
+inline assembly in the original. DrawRemappedLine is now
 [complete Exact](KNOWLEDGE_BASE.md#video-exact-remapped-line) after a selected
 761-byte replay with all four fields; keep its isolated Video view.
 [CopySurface640](../workbench/video-copy-surface-640/README.md) now has a complete
@@ -76,8 +79,6 @@ Shadow binds the constant color column once and tests the source byte directly.
 and tests the mask byte directly (808 / 871). `video-draw-character-tint` uses shared state and an unsigned
 fixed-column lookup (865 / 1,020). Unaffected emitted bodies were compared after each
 change; none of these renderers is Exact.
-[FillRectangle's natural candidate](../workbench/video-fill/README.md) has a
-selected `video-fill-rectangle` recipe (308 / 329 bytes, not Exact).
 [ConvertBackBuffer](../workbench/video-convert-backbuffer/README.md) now has a
 selected `video-convert-back-buffer` recipe and a 412-byte candidate for its
 403-byte original. It expands in place from bottom/right; retain the four

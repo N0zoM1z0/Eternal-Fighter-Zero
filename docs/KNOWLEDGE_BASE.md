@@ -9267,6 +9267,33 @@ source or ledger credit changed. TH075's opaque-alpha copy and TH105's
 composite texture upload are different Direct3D operations, not alternate
 implementations of this in-place DirectDraw expansion.
 
+### Video renderer inline assembly
+
+Policy adopted on 2026-12-04 at the operator's direction: genuine MSVC inline
+`__asm` blocks may reconstruct functions whose original evidently used inline
+assembly. `_emit`, raw byte wrappers, naked functions and copied target bytes
+remain banned; the surrounding code stays natural C.
+
+The evidence is unambiguous for the eight Video renderers at
+00409A90..0040B440. VC7.1 `/Od` C code never keeps loop state in registers
+and never uses EBX/ESI/EDI except for struct copies. These bodies save
+EBX/ESI/EDI (or EDI alone) in the prologue, which the compiler does for
+registers an `__asm` block uses, then wrap hand-written loops in their own
+push/pop pairs: `DEC ECX`/`JNS` column loops, pitch adds and, in the keyed
+blits, the color key in AH (`MOV AL,[ESI+EBX]`, `CMP AH,AL`, `JE`).
+
+#### Video::FillRectangle: strict Exact
+
+`src/VideoFill.cpp` reproduces all 308 bytes at 0x0040B300 (no relocations).
+The C part clips to 320x240, locks the back surface, and computes the pixel
+address, width and height; the `__asm` block is the original row/column fill.
+The stack slots need `pixels` in the outer scope next to `description`
+(EBP-0x74), then `width`, `height`, `result` in the inner scope (EBP-0x7C,
+-0x78, -0x80). Inside one scope the declaration order of the two ints sets
+their slots; the pointer kept EBP-0x7C regardless of its name, type or
+declaration position until it moved to the outer scope.
+Certificate: `docs/evidence/video-fill-rectangle-exact.json`.
+
 ### Akiko exact command-recognition owner
 
 Character16::Slot02 at 0x00725C00 is strict Exact in
