@@ -26,6 +26,10 @@ for _u in load_units().values():
         _stem = Path(_u["source"]).stem
         _first[_stem] = min(_first.get(_stem, 1 << 32), _u["target_address"])
 # Data-only TUs without units: place them beside their owning code.
+# The original TU of the Video constructor (0x00401950) emitted the legacy
+# converter's WriteFile reference before the palette loader's ReadFile;
+# link the converter object first to reproduce that import order.
+_first["LegacyObjectConverter"] = 0x00401950 - 1
 _first.setdefault("StartupGlobals", 0x00401000)
 # Global-object TUs: their dynamic initializers live in .text$yc/$yd at the
 # end of .text, but their objects follow the startup window TU.
@@ -33,6 +37,16 @@ for _i, _stem in enumerate(("VideoGlobal", "InputGlobal", "AudioGlobal")):
     _first[_stem] = 0x00401670 + 1 + _i
 # Objects in original address order of their first unit; data-only TUs last.
 objs = sorted((out / "obj").glob("*.obj"), key=lambda o: (_first.get(o.stem, 1 << 32), o.stem))
+# The 41 application import roots, in the order proven by workbench/pe-imports.
+early_imports = [s for s in (ROOT / "workbench/pe-imports/import-order.txt").read_text().strip().split("\n\n")[0].splitlines()
+                 if s and not s.startswith("#")]
+assert len(early_imports) == 41
+import_roots = []
+# Optional data-driven object order written by data_order.py.
+_oo = out / "object-order.txt"
+if _oo.exists():
+    _rank = {s: i for i, s in enumerate(_oo.read_text().split())}
+    objs.sort(key=lambda o: _rank.get(o.stem, len(_rank)))
 res = out / "EFZ.res"
 sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
 from verify_icon import extract_icon, read_resources  # noqa: E402
@@ -63,7 +77,7 @@ if _crt.exists() and _map.exists():
         if _root:
             crt_roots.append(_root)
 args = ["/nologo", "/subsystem:windows", "/machine:x86", "/fixed", "/filealign:4096",
-        "/opt:noicf", "/opt:noref", *("/include:" + s for s in crt_roots), "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
+        "/opt:noicf", "/opt:noref", *("/include:" + s for s in import_roots), *("/include:" + s for s in crt_roots), "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
         *(winpath(o) for o in objs), winpath(res), *(winpath(l) for l in libs), winpath(TOOL_ROOT / "Vc7/lib/LIBCMT.lib")]
 rsp = out / "link.rsp"
 rsp.write_text("\r\n".join('"' + a + '"' if " " in a else a for a in args) + "\r\n", encoding="ascii")
