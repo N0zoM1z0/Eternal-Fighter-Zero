@@ -9254,18 +9254,8 @@ in workbench/video-fill and workbench/video-convert-backbuffer; this origin
 review does not turn their unresolved codegen into Exact. No source, header,
 unit recipe or certificate changed for the origin review.
 
-A selected ConvertBackBuffer experiment tested incremental signed row offsets
-from pitch * 239 and pitch * 478, two destination pitch decrements and one
-source decrement per row. The four destination byte writes stayed in native
-order, and the final negative offsets never formed pointers. This did not
-recover the native 403-byte register kernel. The current indexed candidate
-reproduced 495 bytes, frame 0xBC and 456 raw differences across the complete
-relocated union; the row-offset aggregate grew to 559 bytes, frame 0xD4 and
-517 differences. Both builds preserved both COM slots and the independently
-bound MakeSurfaceRect field. The row-offset variant was rejected, and no
-source or ledger credit changed. TH075's opaque-alpha copy and TH105's
-composite texture upload are different Direct3D operations, not alternate
-implementations of this in-place DirectDraw expansion.
+Both owners are now strict Exact with their original inline assembly; the
+earlier C-only row-offset experiments are superseded.
 
 ### Video renderer inline assembly
 
@@ -9293,6 +9283,31 @@ The stack slots need `pixels` in the outer scope next to `description`
 their slots; the pointer kept EBP-0x7C regardless of its name, type or
 declaration position until it moved to the outer scope.
 Certificate: `docs/evidence/video-fill-rectangle-exact.json`.
+
+#### Video::ConvertBackBuffer: strict Exact
+
+`src/VideoConvert.cpp` reproduces all 403 bytes at 0x0040B440 and binds its
+one relocation (MakeSurfaceRect at 0x0040C590). The C part initializes the
+640x480 lock rectangle from MakeSurfaceRect (two compiler copies: return
+temporary, then the variable), locks the back surface, and stores the pixel
+base, `pitch * 239`, `pitch * 478` and the unused 320/240 dimensions. The
+`__asm` block is the original bottom-right-first 2x expansion.
+Certificate: `docs/evidence/video-convert-back-buffer-exact.json`.
+
+#### VC7.1 /Od local slots follow a name hash
+
+Within one scope VC7.1 `/Od` assigns frame slots in the order of a fixed
+per-name hash bucket, top of frame first; names in the same bucket stack
+LIFO (the later declaration gets the higher slot). The order does not depend
+on the TU context or on the local's type, only on its name and, for ties, on
+declaration order. Outer-scope locals take the higher slots first. This is
+why renaming locals can be byte-neutral or can move them. The bucket
+function is not a standard string hash; measure it instead:
+`.analysis/stack-probe/rank.py NAME...` compiles forward and reversed probes
+and prints the candidate names grouped by bucket, top first. Pick names whose
+ranks are monotone in the original's top-down slot order. ConvertBackBuffer
+needed `surface`, `sourceOffset`, `bits`, `width`/`height` (one bucket),
+`lockArea`/`result` (one bucket) and `destinationOffset`.
 
 ### Akiko exact command-recognition owner
 

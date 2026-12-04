@@ -2729,9 +2729,9 @@ size = 308
 [units.video-convert-back-buffer]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "workbench/video-convert-backbuffer/VideoConvert-natural.cpp"
+source = "src/VideoConvert.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-convert-back-buffer/VideoConvert-natural.obj"
+object = "build/match-units/video-convert-back-buffer/VideoConvert.obj"
 symbol = "?ConvertBackBuffer@Video@@QAEHXZ"
 target_address = 0x0040B440
 size = 403

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "Final-source selected serial pinned VC7.1 native replay of video-convert-back-buffer; complete original instructions, branches, the MakeSurfaceRect call and the inline-assembly expansion reviewed.",
+  "boundary_review": {
+    "address": "0x0040B440",
+    "exclusive_end": "0x0040B5D3",
+    "size": 403,
+    "frame": "0xBC",
+    "saved_registers": [
+      "EBX",
+      "ESI",
+      "EDI (compiler saves for the inline assembly)"
+    ],
+    "return": "RET",
+    "relocations": 1,
+    "inline_assembly": {
+      "range": "0x0040B551..0x0040B59C",
+      "evidence": "The body saves ESI/EDI again and expands each source pixel into four destination bytes with EDX rows, ECX source columns and EBX destination columns, DEC/JNS loops and pitch arithmetic; VC7.1 /Od C code cannot keep this loop state in registers."
+    },
+    "local_layout": "surface EBP-0x70, sourceOffset -0x74, bits -0x78, height -0x7C, width -0x80, result -0x84, lockArea -0x94, destinationOffset -0x98, compiler struct-return temporaries -0xA8/-0xB8; names chosen from measured VC7.1 name-hash slot order",
+    "sha256": "e33ce504109cc160a3c7e29a6fd2586956258c3eea4e7c69193f514260889b2f"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 403,
+      "matched_bytes": 403,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 40,
+          "target": 4244880,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z",
+          "evidence": "Complete original ConvertBackBuffer: MakeSurfaceRect call at 0040B467; independently exact surface-rect helper at 0040C590.",
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "e33ce504109cc160a3c7e29a6fd2586956258c3eea4e7c69193f514260889b2f",
+      "target_extent_sha256": "e33ce504109cc160a3c7e29a6fd2586956258c3eea4e7c69193f514260889b2f",
+      "unit": "video-convert-back-buffer",
+      "symbol": "?ConvertBackBuffer@Video@@QAEHXZ",
+      "target_address": "0x0040B440",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "abdaac6510182335da78b5360b4a96baf4c4f6d47fc2e1f5a1cb128434caa528",
+      "source_sha256": "4fd370bb5ce4567b8d92c509647fc6bb713c7373369ac3116210922deb8cce8a",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d9d08067c68d73567f5e305665a6387c0101338a5497ab43675ecff6673807b",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "0bfe07b105729e69238a9e8016d1b606a5b6d0d61d48d2855090a4599a0456a5",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}
