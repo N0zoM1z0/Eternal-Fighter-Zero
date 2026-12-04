@@ -1192,17 +1192,18 @@
       "target_address": "0x0040BE20",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "5b8bfc98569aca1abf7a8e0d8c599320a1bac4003423a707e7d69dcd5ab99867",
-      "source_sha256": "a42b52076c76f9c07c15730960a306dc6e6f8b3f719f6942ec191d196ecd092e",
+      "object_sha256": "0077a12631455858b086fc9e0cf5a20fcc2dd84d6ddb22b160c0e8e05e691fee",
+      "source_sha256": "fb5283503a552f978302a64aaa19774b1bf9f6e8980f2a6409f2d80227694858",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
-        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "workbench/video/VideoView.h": "04bceeb24837f05e6bb08501781716697f72c0ef56e5a4a2ba40b87eb4ff4278"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "ea840cbfb24aadf33df1805a9ec7f55116a637288691ad3127635e5634cdea53",
+      "units_manifest_sha256": "b812bd3bbc60b1585440e55bbad91109f0945d6b72c415596863a841a5d001c5",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "b96a927e30ff0ce829463f49a413e1047f08b389eb24452df346663943ae6c56",
-      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "unit_sha256": "895531e63f77217a79502df211e6afce69586715b285c80ca99c9da626a3ad46",
+      "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     },
     {
@@ -1219,17 +1220,18 @@
       "target_address": "0x0040BF20",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "5b8bfc98569aca1abf7a8e0d8c599320a1bac4003423a707e7d69dcd5ab99867",
-      "source_sha256": "a42b52076c76f9c07c15730960a306dc6e6f8b3f719f6942ec191d196ecd092e",
+      "object_sha256": "0077a12631455858b086fc9e0cf5a20fcc2dd84d6ddb22b160c0e8e05e691fee",
+      "source_sha256": "fb5283503a552f978302a64aaa19774b1bf9f6e8980f2a6409f2d80227694858",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
-        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "workbench/video/VideoView.h": "04bceeb24837f05e6bb08501781716697f72c0ef56e5a4a2ba40b87eb4ff4278"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "ea840cbfb24aadf33df1805a9ec7f55116a637288691ad3127635e5634cdea53",
+      "units_manifest_sha256": "b812bd3bbc60b1585440e55bbad91109f0945d6b72c415596863a841a5d001c5",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "83c83974a7232b982f38d7bd626ceea3965ba67e5c739ab73bba53d13053e157",
-      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "unit_sha256": "541ea78594460b3354afecf9f1d49c8f81e5af97fe89ba2d30e33f06ad121324",
+      "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     },
     {

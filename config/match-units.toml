@@ -2453,10 +2453,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-activation; original complete disassem
 
 [units.video-load-bitmap]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Surface.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-load-bitmap/Surface.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-load-bitmap/Video.obj"
 symbol = "?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z"
 target_address = 0x00408d00
 size = 905
@@ -2533,10 +2533,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#surface-transfer; original complete disassemb
 
 [units.video-decode-packed]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Surface.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-decode-packed/Surface.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-decode-packed/Video.obj"
 symbol = "?DecodeSurface@Video@@QAEHPAPAUIUnknown@@PBEEE@Z"
 target_address = 0x00409470
 size = 711
@@ -2557,10 +2557,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#surface-transfer; original complete disassemb
 
 [units.surface-make-rect]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Surface.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/surface-make-rect/Surface.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/surface-make-rect/Video.obj"
 symbol = "?MakeSurfaceRect@@YA?AUSurfaceRect@@HHHH@Z"
 target_address = 0x0040c590
 size = 69
@@ -2577,10 +2577,10 @@ size = 95
 
 [units.video-load-bitmap-palette]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Palette.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-load-bitmap-palette/Palette.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-load-bitmap-palette/Video.obj"
 symbol = "?LoadBitmapPalette@Video@@QAEHPAEPBDHHH@Z"
 target_address = 0x0040b640
 size = 284
@@ -2629,10 +2629,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#palette-and-blend-tables; complete original b
 
 [units.video-load-palette]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Palette.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-load-palette/Palette.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-load-palette/Video.obj"
 symbol = "?LoadPalette@Video@@QAEHPAEPBDHHH@Z"
 target_address = 0x0040b760
 size = 316
@@ -2688,50 +2688,50 @@ evidence = "docs/KNOWLEDGE_BASE.md#palette-and-blend-tables; complete original b
 
 [units.video-surface-property]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Palette.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-surface-property/Palette.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-surface-property/Video.obj"
 symbol = "?SurfaceProperty@Video@@QAEEPAUIUnknown@@@Z"
 target_address = 0x0040bcc0
 size = 101
 
 [units.video-build-blend-tables]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Palette.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-build-blend-tables/Palette.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-build-blend-tables/Video.obj"
 symbol = "?BuildBlendTables@Video@@QAEXPAE@Z"
 target_address = 0x0040b8a0
 size = 1054
 
 [units.video-copy-surface-640]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCopySurface640.cpp"
-dependencies = ["workbench/video-copy-surface-640/VideoView.h"]
-object = "build/match-units/video-copy-surface-640/VideoCopySurface640.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-copy-surface-640/Video.obj"
 symbol = "?CopySurface640@Video@@QAEHPAUIDirectDrawSurface@@USurfaceRect@@01EH@Z"
 target_address = 0x00409DB0
 size = 763
 
 [units.video-fill-rectangle]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoFill.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-fill-rectangle/VideoFill.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-fill-rectangle/Video.obj"
 symbol = "?FillRectangle@Video@@QAEHUSurfaceRect@@E@Z"
 target_address = 0x0040B300
 size = 308
 
 [units.video-convert-back-buffer]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoConvert.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-convert-back-buffer/VideoConvert.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-convert-back-buffer/Video.obj"
 symbol = "?ConvertBackBuffer@Video@@QAEHXZ"
 target_address = 0x0040B440
 size = 403
@@ -2745,60 +2745,60 @@ evidence = "Complete original ConvertBackBuffer: MakeSurfaceRect call at 0040B46
 
 [units.video-draw-blended-surface]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCharacterDraw.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-draw-blended-surface/VideoCharacterDraw.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-draw-blended-surface/Video.obj"
 symbol = "?DrawBlendedSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHH@Z"
 target_address = 0x0040A0B0
 size = 897
 
 [units.video-draw-character-special]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCharacterDraw.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-draw-character-special/VideoCharacterDraw.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-draw-character-special/Video.obj"
 symbol = "?DrawCharacterSpecial@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
 target_address = 0x0040AAE0
 size = 808
 
 [units.video-draw-shadow-surface]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCharacterDraw.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-draw-shadow-surface/VideoCharacterDraw.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-draw-shadow-surface/Video.obj"
 symbol = "?DrawShadowSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHE@Z"
 target_address = 0x0040A7B0
 size = 806
 
 [units.video-draw-surface]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCharacterDraw.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-draw-surface/VideoCharacterDraw.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-draw-surface/Video.obj"
 symbol = "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z"
 target_address = 0x00409A90
 size = 799
 
 [units.video-draw-character-tint]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCharacterDraw.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-draw-character-tint/VideoCharacterDraw.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-draw-character-tint/Video.obj"
 symbol = "?DrawCharacterTint@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHD@Z"
 target_address = 0x0040A440
 size = 865
 
 [units.video-initialize]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-initialize/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-initialize/Video.obj"
 symbol = "?Initialize@Video@@QAEHPAUHWND__@@E@Z"
 target_address = 0x004083b0
 size = 654
@@ -2980,10 +2980,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#display-device-lifetime; complete original bo
 
 [units.video-recreate-8bit]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-recreate-8bit/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-recreate-8bit/Video.obj"
 symbol = "?Recreate8Bit@Video@@QAEHXZ"
 target_address = 0x00408640
 size = 519
@@ -3102,10 +3102,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#display-device-lifetime; complete original bo
 
 [units.video-recreate-16bit]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-recreate-16bit/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-recreate-16bit/Video.obj"
 symbol = "?Recreate16Bit@Video@@QAEHXZ"
 target_address = 0x00408850
 size = 519
@@ -3224,40 +3224,40 @@ evidence = "docs/KNOWLEDGE_BASE.md#display-device-lifetime; complete original bo
 
 [units.video-shutdown]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-shutdown/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-shutdown/Video.obj"
 symbol = "?Shutdown@Video@@QAEXXZ"
 target_address = 0x00408a60
 size = 231
 
 [units.video-destruct]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-destruct/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-destruct/Video.obj"
 symbol = "??1Video@@QAE@XZ"
 target_address = 0x00408b50
 size = 231
 
 [units.video-release-surface]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-release-surface/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-release-surface/Video.obj"
 symbol = "?ReleaseSurface@Video@@QAEXPAPAUIUnknown@@@Z"
 target_address = 0x00408c40
 size = 46
 
 [units.video-request-close]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-request-close/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-request-close/Video.obj"
 symbol = "?RequestClose@Video@@QAEHXZ"
 target_address = 0x00408c70
 size = 34
@@ -3271,20 +3271,20 @@ evidence = "docs/KNOWLEDGE_BASE.md#display-device-lifetime; complete original bo
 
 [units.video-restore-primary]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-restore-primary/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-restore-primary/Video.obj"
 symbol = "?RestorePrimarySurface@Video@@QAEHXZ"
 target_address = 0x00408ca0
 size = 48
 
 [units.video-restore-surface]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Device.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-restore-surface/Device.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-restore-surface/Video.obj"
 symbol = "?RestoreSurface@Video@@QAEHPAPAUIUnknown@@@Z"
 target_address = 0x00408cd0
 size = 42
@@ -6325,20 +6325,20 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.video-darken-palette]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/PaletteFade.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-darken-palette/PaletteFade.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-darken-palette/Video.obj"
 symbol = "?DarkenPalette@Video@@QAEXPBEEEE@Z"
 target_address = 0x0040be20
 size = 249
 
 [units.video-lighten-palette]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/PaletteFade.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-lighten-palette/PaletteFade.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-lighten-palette/Video.obj"
 symbol = "?LightenPalette@Video@@QAEXPBEEEE@Z"
 target_address = 0x0040bf20
 size = 336
@@ -6346,10 +6346,10 @@ size = 336
 
 [units.video-invert-palette]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/PaletteInvert.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-invert-palette/PaletteInvert.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-invert-palette/Video.obj"
 symbol = "?InvertPalette@Video@@QAEXPBEEEE@Z"
 target_address = 0x0040c070
 size = 321
@@ -9175,9 +9175,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#title-scene-and-shared-scene-base; independen
 [units.video-apply-palette]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/VideoFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-apply-palette/VideoFrame.obj"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-apply-palette/Video.obj"
 symbol = "?ApplyPalette@Video@@QAEHPAE@Z"
 target_address = 0x0040bd30
 size = 55
@@ -9185,9 +9185,9 @@ size = 55
 [units.video-apply-palette-range]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/VideoFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-apply-palette-range/VideoFrame.obj"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-apply-palette-range/Video.obj"
 symbol = "?ApplyPaletteRange@Video@@QAEHPAEEE@Z"
 target_address = 0x0040bd70
 size = 65
@@ -9195,9 +9195,9 @@ size = 65
 [units.video-clear-palette-rgb]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/VideoFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-clear-palette-rgb/VideoFrame.obj"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-clear-palette-rgb/Video.obj"
 symbol = "?ClearPaletteRGB@Video@@QAEHPAE@Z"
 target_address = 0x0040bdc0
 size = 81
@@ -9205,9 +9205,9 @@ size = 81
 [units.video-present]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/VideoPresent.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-present/VideoPresent.obj"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-present/Video.obj"
 symbol = "?Present@Video@@QAEHXZ"
 target_address = 0x0040b5e0
 size = 94
@@ -14498,10 +14498,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-resource-loaders; independently rev
 
 [units.video-load-character-bitmap]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCharacterSurface.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-load-character-bitmap/VideoCharacterSurface.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-load-character-bitmap/Video.obj"
 symbol = "?LoadBitmapSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z"
 target_address = 0x00409090
 size = 980
@@ -14578,10 +14578,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-resource-loaders; independently rev
 
 [units.video-decode-character-packed]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoCharacterSurface.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-decode-character-packed/VideoCharacterSurface.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-decode-character-packed/Video.obj"
 symbol = "?DecodeCharacterSurface@Video@@QAEHPAPAUIUnknown@@PBEEE@Z"
 target_address = 0x00409740
 size = 842
@@ -26836,9 +26836,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [units.video-save-screenshot]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/VideoScreenshot.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-save-screenshot/VideoScreenshot.obj"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-save-screenshot/Video.obj"
 symbol = "?SaveScreenshot@Video@@QAEXHPBE@Z"
 target_address = 0x0040C1C0
 size = 962
@@ -156672,10 +156672,10 @@ target = 0x00409a90
 evidence = "original native PE 0x0075D31F direct Video::DrawSurface call from complete 236-byte owner"
 [units.video-remapped-line]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoRemappedLine.cpp"
-dependencies = ["workbench/video-remapped-line/VideoView.h"]
-object = "build/match-units/video-remapped-line/VideoRemappedLine.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-remapped-line/Video.obj"
 symbol = "?DrawRemappedLine@Video@@QAEHHHHH@Z"
 target_address = 0x0040ae10
 size = 761
@@ -156710,10 +156710,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#video-exact-remapped-line; full original call
 
 [units.video-frame-rectangle]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/VideoFrameRectangle.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/video-frame-rectangle/VideoFrameRectangle.obj"
+profile = "vc71-od-static-gs"
+source = "src/Video.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "workbench/video/VideoView.h"]
+object = "build/match-units/video-frame-rectangle/Video.obj"
 symbol = "?FrameRectangle@Video@@QAEHUSurfaceRect@@E@Z"
 target_address = 0x0040b110
 size = 485

@@ -251,7 +251,7 @@ The console host is not the game entry point and was not executed.
 
 ## Context and pattern lifetime
 
-`src/EffectReset.cpp` now owns `ClearEffects`, separate from effect rendering.
+`src/Context.cpp` now owns `ClearEffects`, separate from effect rendering.
 All four affected frame/reset bodies still replay Exact. A real console host
 links the Context lifetime, pattern loader, state and I/O with the actual
 Audio, Input, WordFile, Config and PatternReader objects. At both placements,
@@ -330,7 +330,7 @@ Public comparison: `docs/evidence/context-exact.json`.
 
 `0x406AA0..0x406DA7` is a complete 775-byte activation owner, including the
 original integer-constant branch, inactive raw-BMP path and stack-cookie check.
-`src/Activation.cpp` preserves both branches. Ghidra pseudocode removes the
+`src/Context.cpp` preserves both branches. Ghidra pseudocode removes the
 entire `0x406C45..0x406D75` raw branch and replaces the cookie call with an
 injection; neither is sufficient evidence for reconstructing this owner.
 
@@ -379,7 +379,7 @@ was not executed and does not initialize DirectDraw or load actual assets.
 
 ## Surface transfer
 
-`src/Surface.cpp` recovers the complete 905-byte raw bitmap loader at
+`src/Video.cpp` recovers the complete 905-byte raw bitmap loader at
 `0x408D00..0x409089`, 711-byte packed decoder at `0x409470..0x409737`, and
 69-byte rectangle factory at `0x40C590..0x40C5D5`. Return instructions and
 following alignment were reviewed. The factory is an ordinary cdecl function
@@ -428,7 +428,7 @@ Public comparison: `docs/evidence/surface-exact.json`. The rectangle factory
 has no relocations; raw/packed bodies have ten/two. Error data bindings are
 `0x7877D4` and `0x787824`.
 
-`src/SurfaceMessages.cpp` defines all four original CP932 surface-creation
+`src/Video.cpp` defines all four original CP932 surface-creation
 errors in their interleaved native order, including the character-specific
 copies at `007877FC` and `0078784C`. The one 159-byte readonly section at
 `007877D4` matches both character and ordinary decoder contributions, with
@@ -519,7 +519,7 @@ actually calls **`0x4083B0`**, whose complete code returns an integer, so the
 previous void-return declaration was also corrected. Startup still compares
 exactly under the corrected COFF symbol.
 
-`src/Device.cpp` recovers the following complete authored bodies. The original
+`src/Video.cpp` recovers the following complete authored bodies. The original
 return instructions and following alignment were reviewed independently of
 Ghidra's candidate names and calling-convention guesses.
 
@@ -587,7 +587,7 @@ complete strict exact in `docs/evidence/device-exact.json`. Revalidation used
 seven cold source/profile artifacts for 34 new/shared-header-dependent bodies;
 configuration recipes were untouched.
 
-`src/DeviceMessages.cpp` now defines the 28 original diagnostics in a single
+`src/Video.cpp` now defines the 28 original diagnostics in a single
 507-byte CP932/ASCII carrier at `007875D8`. All nine `Device.cpp` methods also
 link without stubs or a CRT into a `/NOENTRY` probe (2,324 code bytes and 58
 fields). The linked bytes compare at their actual placements, and the same
@@ -614,7 +614,7 @@ This adds no linked-data acceptance lane or relaxation to function comparison.
 The 865-byte target at `0x40A440` is now boundary-reviewed as
 `Video::DrawCharacterTint`. Its `ret 0x30` is at `0x40A79E`, so the body ends at
 `0x40A7A1`; the next Video method starts at `0x40A7B0` after 15 INT3 alignment
-bytes. A natural C++ owner is present in `src/VideoCharacterDraw.cpp` under the
+bytes. A natural C++ owner is present in `src/Video.cpp` under the
 focused `video-draw-character-tint` unit. It reconstructs the four-sided clip,
 the source-right-relative mirror transform, source/destination DirectDraw lock
 flags (`0x11` and `1`), the special `DDERR_SURFACELOST` return, color-key
@@ -643,7 +643,7 @@ Local comparison: `.analysis/tint-flat-index`.
 The adjacent 799-byte `0x409A90` target is now boundary-reviewed as
 `Video::DrawSurface`. Its `ret 0x2c` is at `0x409DAC`, ending at `0x409DAF`;
 the next Video method starts at `0x409DB0` after one INT3 byte. The natural C++
-owner is in the same `src/VideoCharacterDraw.cpp` file under unit
+owner is in the same `src/Video.cpp` file under unit
 `video-draw-surface`. It preserves the same clipping and original-right-relative
 mirror transform, source/destination DirectDraw lock flags, lost-surface return,
 transparent-key branches, and destination-then-source unlock order. The pinned
@@ -687,7 +687,7 @@ unchanged siblings were verified again. Private evidence is in
 The 897-byte target at `0x40A0B0` is boundary-reviewed as
 `Video::DrawBlendedSurface`. Its `ret 0x30` is at `0x40A42E`, ending at
 `0x40A431`; the next method begins at `0x40A440` after 15 INT3 bytes. The
-natural C++ owner is in `src/VideoCharacterDraw.cpp` under unit
+natural C++ owner is in `src/Video.cpp` under unit
 `video-draw-blended-surface`. It reproduces the low-signed-byte mode check
 (only 0/1 accepted), selects the adjacent `meanBlend`/`sumBlend` 64 KiB table,
 indexes it with source pixel in the high byte and destination pixel in the low
@@ -720,7 +720,7 @@ were rechecked. Local controls: `.analysis/blended-flat-index`.
 The 808-byte target at `0x40AAE0` is now boundary-reviewed as
 `Video::DrawCharacterSpecial`. Its `ret 0x2c` is at `0x40AE05`, ending at
 `0x40AE08`; the next Video method starts at `0x40AE10` after eight INT3 bytes.
-The natural C++ owner is in `src/VideoCharacterDraw.cpp` under unit
+The natural C++ owner is in `src/Video.cpp` under unit
 `video-draw-character-special`. It preserves the unusual three-pixel minimum
 left edge, source-rectangle clipping/mirror transform, DirectDraw lock/error
 flow and destination-then-source unlock order. With a nonzero color key, the
@@ -768,7 +768,7 @@ five complete bodies compared again. Local control:
 `.analysis/special-counted-rows`.
 
 The ordinary, blended, tint, shadow and special rendering kernels now all have
-natural C++ semantic owners in `src/VideoCharacterDraw.cpp` and focused build
+natural C++ semantic owners in `src/Video.cpp` and focused build
 units. None has passed complete strict code comparison. The target bodies use
 hand-shaped register loops and local ESI/EDI saves that remain open research;
 these semantic implementations are not byte-exact claims.
@@ -868,7 +868,7 @@ general cross-contribution linked data and whole-product linking remain open.
 
 ## Effect frame and word files
 
-`src/EffectFrame.cpp`, `ContextState.cpp`, `PaletteFade.cpp`, `WordFile.cpp`
+`src/Context.cpp`, `src/Video.cpp` (palette fades), `WordFile.cpp`
 and `AudioVolume.cpp` recover 19 complete authored functions / 4,537 instruction
 bytes. Public proof is `docs/evidence/frame-exact.json`.
 
@@ -924,7 +924,7 @@ and retains both copies generated by VC7.1 assignment. Mirrored positioning,
 integer-truncated positions, payload-dependent camera offsets, baseline 210,
 color key and group-dependent normal/blended draw calls are preserved. Draw
 callees at 0x409A90 /0x40A0B0 now have natural C++ semantic owners in
-src/VideoCharacterDraw.cpp; strict exact codegen and the complete rendering
+src/Video.cpp; strict exact codegen and the complete rendering
 runtime remain open.
 
 UpdateEffects also uses the live write cursor while UpdateEffect may emit new
@@ -974,7 +974,7 @@ The 811-byte fade owner, 415-byte shake owner and both palette helpers matched
 on their first complete builds. No padding, dummy locals or forced ABI wrappers
 were used.
 
-`src/ContextState.cpp` now defines all six character-availability paths.
+`src/Context.cpp` now defines all six character-availability paths.
 Their complete 112-byte readonly section matches `0078752C..0078759C` with
 original inter-string alignment. The same object reproduces its eight
 complete floating COMDATs at their named original destinations. All four
@@ -1021,7 +1021,7 @@ original source partition. Local comparison: `.analysis/scene-results-link`.
 The replay browser's real list loader, file primitives, palette and fade
 helpers now link without stubs in a separate console host. With `Present`
 in the palette object, pinned LINK rejected the unresolved `ConvertBackBuffer`
-reference even under `/OPT:REF`. `src/VideoPresent.cpp` now owns the same
+reference even under `/OPT:REF`. `src/Video.cpp` now owns the same
 94-byte presentation wrapper; the wrapper and three palette functions all
 replay Exact. No renderer candidate is linked in the new probe.
 
@@ -1395,7 +1395,7 @@ before the shared-header replay above, avoiding a second dependency cohort.
 
 The five Video pixel kernels at 0x409A90, 0x40A0B0, 0x40A440,
 0x40A7B0 and 0x40AAE0 have complete reviewed target boundaries and natural C++
-semantic owners in src/VideoCharacterDraw.cpp, each with a focused match unit.
+semantic owners in src/Video.cpp, each with a focused match unit.
 Their complete target extents are 799, 897, 865, 806 and 808 bytes respectively.
 Strict complete comparisons reject every current candidate; none is byte-exact.
 The target loops contain body-local ESI/EDI saves and direct AH/AL operations
@@ -1436,7 +1436,7 @@ is involved. Public proof is docs/evidence/context-io-exact.json.
 | ReleaseMusic | 0x406A10 | 85 |
 | FadeMusic | 0x406A70 | 39 |
 
-The sound and music path arrays are now defined in `src/ContextIO.cpp`.
+The sound and music path arrays are now defined in `src/Context.cpp`.
 Their complete 49-byte readonly contribution matches at `0078742C`, including
 inter-string alignment and all six distinct owned symbols. The two `.wav`
 arrays have equal content but their addresses cannot be exchanged. Selected
@@ -1567,7 +1567,7 @@ ClearPaletteRGB clears only RGB in 256 entries, preserving each fourth byte.
 Present conditionally calls the external converter at 0x40B440 then Flip(0,1),
 returning zero only for DDERR_SURFACELOST and one for success or other errors.
 No surface restoration or converter implementation is inferred. DrawSurface
-now has a natural C++ semantic owner in src/VideoCharacterDraw.cpp, but strict
+now has a natural C++ semantic owner in src/Video.cpp, but strict
 exact codegen and the software conversion kernel remain open despite their
 exact callers.
 
@@ -1677,7 +1677,7 @@ contain normal loop instructions in the target, not accepted gaps or table
 padding. Do not copy that incomplete body extent into a comparison recipe.
 The character-loading owner at `0x7586B0` dispatches 24 allocation paths to 23 constructor destinations; arbitrary opaque constructor/size guesses are not
 accepted. DrawSurface now has a natural C++ semantic owner in
-src/VideoCharacterDraw.cpp, but its strict codegen and the software conversion
+src/Video.cpp, but its strict codegen and the software conversion
 callee remain open.
 
 ## Character selection rendering
@@ -3746,7 +3746,7 @@ wave-directory WAV paths and loads sounds. The shared LoadResources source and
 its two relocation symbol names were corrected while retaining both original
 call destinations and all 1,286 compared bytes. The call order remains image,
 animation data, then sound. Names remain reconstruction identifiers.
-`src/SecondaryResources.cpp` now defines all ten palette path components.
+`src/Secondary.cpp` now defines all ten palette path components.
 The full 69-byte readonly carrier at `00787B14` and all 49 fields in the
 complete LoadResources body match. The ordinary and fallback BMP suffixes
 have equal text but distinct native operands; exchanging them fails.
@@ -3769,7 +3769,7 @@ at 0x787B5C/60/68/6C/74/78/7C/84/88/8C/94/98/A0 are independently bound.
 Source uses ordinary constant alternatives and observed local scopes; no dead
 instruction bytes are omitted from acceptance. The eighteen path components
 for images, patterns and sounds now have real definitions in
-`src/SecondaryLoaders.cpp`. All 109 path bytes at `00787B5C` and both
+`src/Secondary.cpp`. All 109 path bytes at `00787B5C` and both
 four-byte scaling COMDATs match. The four emitted functions retain their
 complete 2,931 bytes and 121 bindings after one selected cold compile.
 
@@ -4146,7 +4146,7 @@ rectangle and destination edges are adjusted in the original left/right/top/bott
 order. Group 3 calls DrawCharacterSpecial (0x40AAE0), positive groups call
 DrawBlendedSurface (0x40A0B0) with group minus one, and other groups call
 DrawSurface (0x409A90). These kernels now have natural C++ semantic owners in
-src/VideoCharacterDraw.cpp, but their strict exact codegen remains open.
+src/Video.cpp, but their strict exact codegen remains open.
 MakeSurfaceRect is the already-reviewed 0x40C590 helper; its return and assignment
 temporaries explain both intermediate rectangle copies. Source uses two named
 rectangles and a PatternFrame pointer, with normal scopes yielding the original
@@ -4221,7 +4221,7 @@ facing direction changed. For X greater than self positionX the
 signed facing byte becomes +1, for smaller X it becomes -1,
 and equal X preserves facing and returns 0.
 
-src/SecondaryFacePosition.cpp compiled under pinned VC7.1
+src/Secondary.cpp compiled under pinned VC7.1
 /Od /G6 /MT /Gy /W3 is **strict Exact**: all
 116/116 original code bytes agree, with **zero relocations
 and zero byte differences**. Evidence:
@@ -5147,7 +5147,7 @@ refreshes do not modify compiler inputs or object bytes. Standalone Input,
 reader and configuration sources were unchanged and omitted. Focused ledger,
 progress and whitespace checks pass; no full CI/cohort or runtime matrix ran.
 
-Sources: `src/Character08Effects.cpp` and `src/SecondaryEffectControls.cpp`.
+Sources: `src/Character08Effects.cpp` and `src/Secondary.cpp`.
 Public comparisons: `character-08-exact.json` and `secondary-effect-controls-exact.json`.
 
 Authored acceptance is now **191 complete functions /164,306 instruction bytes**,
@@ -5436,7 +5436,7 @@ with a boundary Boolean before both position updates consumed it. Keep these
 live values separate; instruction-count similarity did not expose that error.
 
 The five Video pixel owners at `0x409A90`, `0x40A0B0`, `0x40A440`, `0x40A7B0`
-and `0x40AAE0` have natural C++ candidates in `src/VideoCharacterDraw.cpp` and
+and `0x40AAE0` have natural C++ candidates in `src/Video.cpp` and
 remain open for strict exact codegen.
 
 ## Battle body-hit resolution
@@ -6004,7 +6004,7 @@ The complete 806-byte original Video callee at `0x40A7B0` independently
 establishes `DrawShadowSurface(destination SurfaceRect, IUnknown*, source
 SurfaceRect, unsigned byte color key, int mirror, unsigned byte color index)`,
 the real Video receiver, int result and `RET 0x30`. Its natural C++ owner now
-lives in `src/VideoCharacterDraw.cpp` under unit `video-draw-shadow-surface`.
+lives in `src/Video.cpp` under unit `video-draw-shadow-surface`.
 The source preserves the asymmetric clipping rules (top and bottom only clamp
 the destination, while left/right also adjust the source), source-right-relative
 mirror transform, DirectDraw lock flags and lost-surface return. It reads the
@@ -6093,7 +6093,7 @@ Shiori constructor literal ID was independently checked against `shiori` at
 
 `Video::SaveScreenshot` at 0x40C1C0 is a complete authored 962-byte member,
 ending exclusively at 0x40C582 (RET8, followed by fourteen CC alignment bytes).
-Final natural C++ source in `src/VideoScreenshot.cpp` passes complete strict
+Final natural C++ source in `src/Video.cpp` passes complete strict
 native comparison with the pinned VC7.1 static /Od /GS profile. All twenty
 relocation fields bind explicit reviewed CRT, security-cookie, WINAPI IAT or
 literal destinations. No local tables or assembly wrappers are involved.
@@ -6518,7 +6518,7 @@ class/type names remain reconstruction views, not claims about recovered names.
 
 Four new complete authored units add65,964 exact instruction bytes and836
 associated local-table bytes. Main source: `src/Character24State.cpp`; support
-source: `src/MizukaStateSupport.cpp`. Public proof:
+sources: `src/Secondary.cpp` and `src/Context.cpp`. Public proof:
 `docs/evidence/mizuka-state-exact.json`. All four explicit recipes use pinned
 VC7.1 static /Od and complete strict comparison.
 
@@ -9274,7 +9274,7 @@ blits, the color key in AH (`MOV AL,[ESI+EBX]`, `CMP AH,AL`, `JE`).
 
 #### Video::FillRectangle: strict Exact
 
-`src/VideoFill.cpp` reproduces all 308 bytes at 0x0040B300 (no relocations).
+`src/Video.cpp` reproduces all 308 bytes at 0x0040B300 (no relocations).
 The C part clips to 320x240, locks the back surface, and computes the pixel
 address, width and height; the `__asm` block is the original row/column fill.
 The stack slots need `pixels` in the outer scope next to `description`
@@ -9286,7 +9286,7 @@ Certificate: `docs/evidence/video-fill-rectangle-exact.json`.
 
 #### Video::ConvertBackBuffer: strict Exact
 
-`src/VideoConvert.cpp` reproduces all 403 bytes at 0x0040B440 and binds its
+`src/Video.cpp` reproduces all 403 bytes at 0x0040B440 and binds its
 one relocation (MakeSurfaceRect at 0x0040C590). The C part initializes the
 640x480 lock rectangle from MakeSurfaceRect (two compiler copies: return
 temporary, then the variable), locks the back surface, and stores the pixel
@@ -9296,7 +9296,7 @@ Certificate: `docs/evidence/video-convert-back-buffer-exact.json`.
 
 #### Video::DrawSurface: strict Exact
 
-`src/VideoCharacterDraw.cpp` reproduces all 799 bytes at 0x00409A90 (no
+`src/Video.cpp` reproduces all 799 bytes at 0x00409A90 (no
 relocations). C code clips both rectangles to 320x240, optionally mirrors the
 source columns, locks the source (flags 0x11) and back surface (flag 1), then
 selects one of three original `__asm` row loops: mirrored keyed, keyed (both
@@ -9346,13 +9346,13 @@ returns 0 unless the signed-byte mode is 0 or 1, then follows
 DrawCharacterTint's clipping, locks and locals with
 `table = meanBlend[0] + (mode << 16)` (mean or additive table). Its `__asm`
 loops write `table[source][destination]`, skipping key source bytes in the
-keyed variants. All five renderers in `src/VideoCharacterDraw.cpp` are now
+keyed variants. All five renderers in `src/Video.cpp` are now
 Exact; their certificates come from one final shared-TU replay.
 Certificate: `docs/evidence/video-draw-blended-surface-exact.json`.
 
 #### Video::CopySurface640: strict Exact
 
-All 763 bytes at 0x00409DB0 replay exactly from `src/VideoCopySurface640.cpp`
+All 763 bytes at 0x00409DB0 replay exactly from `src/Video.cpp`
 with the isolated `workbench/video-copy-surface-640/VideoView.h`. It is
 DrawSurface with explicit destination (+8) and source (+0x1C) surfaces, a
 640x480 clip, and destination-then-source unlocks; its three `__asm` loops,
@@ -13225,7 +13225,7 @@ or authored Exact row changed.
 
 ### Video exact remapped line
 
-`src/VideoRemappedLine.cpp` now strictly matches the complete 761-byte owner
+`src/Video.cpp` now strictly matches the complete 761-byte owner
 at 0040AE10..0040B109, including all 179 instructions, 23 local branches,
 RET 0x10 and four original fields. The native COM Lock/Unlock dispatch
 offsets are 0x64/0x80; the two Y casts call the independently reviewed

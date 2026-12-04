@@ -3,7 +3,7 @@
 Each TU uses its units' profile (the /GS profile wins if any unit selects
 it; TUs without units use vc71-od-static). Objects go to build/product/obj.
 A TU is skipped when its receipt records the current source hash and the
-object is newer than every header the build can see. Serial, one CPU,
+object is newer than every repository header it includes (transitively). Serial, one CPU,
 nice 10 via the normal native frontend.
 """
 import json
@@ -23,8 +23,20 @@ for u in units.values():
     if s.startswith("src/"):
         if profile_of.get(s) != "vc71-od-static-gs":
             profile_of[s] = u["profile"]
-headers = list((ROOT / "src").glob("*.h")) + list((ROOT / "workbench").glob("*/*.h"))
-newest_header = max(h.stat().st_mtime for h in headers)
+import re
+
+
+def local_headers(path, seen=None):
+    """Repository headers reached from path through quoted includes."""
+    seen = set() if seen is None else seen
+    for inc in re.findall(r'^\s*#\s*include\s+"([^"]+)"', path.read_text(errors="replace"), re.M):
+        h = (path.parent / inc).resolve()
+        if h.exists() and h not in seen:
+            seen.add(h)
+            local_headers(h, seen)
+    return seen
+
+
 out = ROOT / "build/product/obj"
 # Objects whose source no longer exists (merged or removed TUs) must not link.
 for stale in out.glob("*.obj"):
@@ -45,7 +57,7 @@ for src in sources:
     if obj.exists() and rec.exists():
         r = json.loads(rec.read_text())
         if (r.get("source_sha256") == sha256(src) and r.get("flags") == profiles[prof]["flags"]
-                and obj.stat().st_mtime > newest_header):
+                and all(obj.stat().st_mtime > h.stat().st_mtime for h in local_headers(src))):
             skipped += 1
             continue
     try:

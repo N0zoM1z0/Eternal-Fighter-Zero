@@ -15,7 +15,8 @@
     "origin": "authored gameplay/engine palette method",
     "source_implementation": "src/PaletteInvert.cpp",
     "reviewed_decompile_evidence": ".analysis/factory-native-ghidra/call-35yutqac/result.txt",
-    "source_behavior": "blend each R/G/B byte toward 255-value by amount/100; preserve alpha/reserved byte, 255-entry palette COM GetEntries/SetEntries"
+    "source_behavior": "blend each R/G/B byte toward 255-value by amount/100; preserve alpha/reserved byte, 255-entry palette COM GetEntries/SetEntries",
+    "sha256": "21b06f0213e58283842154c6d1c105688de9bbc8c64aea2ceefe9b538229eb5d"
   },
   "source_contains_inline_assembly_or_padding": false,
   "reports": [
@@ -32,18 +33,19 @@
       "symbol": "?InvertPalette@Video@@QAEXPBEEEE@Z",
       "target_address": "0x0040C070",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "51a32e353c99b39bc93e1912e3c216cfc04a2334dd650b5c96cf2cbbff27af1a",
-      "object_sha256": "dd9f63bd2efb933457b1beb457cf119101521822770860797f610d7548b1d029",
-      "source_sha256": "201cd69ac2ff34b78a492057b1fba69aa0708d4ea7270f9a8b2b0b48923d6b4a",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "0077a12631455858b086fc9e0cf5a20fcc2dd84d6ddb22b160c0e8e05e691fee",
+      "source_sha256": "fb5283503a552f978302a64aaa19774b1bf9f6e8980f2a6409f2d80227694858",
       "dependencies": {
-        "src/Engine.h": "d95e3268f4466e1719ee247c5c9818488fe2f5e2085ed713e032f16c8c62cf2f",
-        "src/Input.h": "4b400709f6b28dee2d84f41f8bb173d84251d7b3949cc31f80afd8e6b3183a3c"
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
+        "workbench/video/VideoView.h": "04bceeb24837f05e6bb08501781716697f72c0ef56e5a4a2ba40b87eb4ff4278"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "bc6cc458a8553b7823dd0e24652600a45ca70842abc7554d595ece1a56ca2af3",
+      "units_manifest_sha256": "b812bd3bbc60b1585440e55bbad91109f0945d6b72c415596863a841a5d001c5",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "c5b4b5ca69df79a32c38c93bcc94cf77c158668180cac3758dbd6d5d671b957d",
-      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "unit_sha256": "ddf2b7e8a6293cbd96dbd30f1d296f6dee57c173be1145c6d35b470119f777fc",
+      "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     }
   ]

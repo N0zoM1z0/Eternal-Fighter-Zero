@@ -1,10 +1,11 @@
-#ifndef EFZ_VIDEO_REMAPPED_LINE_VIEW_H
-#define EFZ_VIDEO_REMAPPED_LINE_VIEW_H
+#ifndef EFZ_VIDEO_VIEW_H
+#define EFZ_VIDEO_VIEW_H
 #include <windows.h>
 #include <ddraw.h>
 
-// Isolated declaration used by VideoRemappedLine.cpp. It keeps the existing
-// Video layout and adds one nonvirtual method without changing Engine.h.
+// Isolated Video declaration of the original Video translation unit
+// (src/Video.cpp). It equals the shared Engine.h Video layout and adds the
+// two nonvirtual members only that TU uses; Engine.h is unchanged.
 struct SurfaceRect { int left, top, right, bottom; };
 class Video {
     HWND window;
@@ -53,6 +54,8 @@ public:
     int DrawBlendedSurface(SurfaceRect, IUnknown *, SurfaceRect, unsigned char, int, int);
     int DrawCharacterTint(SurfaceRect, IUnknown *, SurfaceRect, unsigned char, int, char);
     int DrawCharacterSpecial(SurfaceRect, IUnknown *, SurfaceRect, unsigned char, int);
+    int CopySurface640(IDirectDrawSurface *, SurfaceRect,
+        IDirectDrawSurface *, SurfaceRect, unsigned char, int);
     int DrawRemappedLine(int, int, int, int);
 };
 #endif

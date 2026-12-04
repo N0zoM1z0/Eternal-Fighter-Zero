@@ -8,7 +8,7 @@ scripts/repo-python -c "
 import sys,json;sys.path.insert(0,'scripts')
 from common import load_units
 json.dump({n:x['source'] for n,x in load_units().items()},open('$S/before.json','w'))"
-scripts/repo-python workbench/product-link/merge_tu.py "$1" "$2" "$3"
+scripts/repo-python workbench/product-link/merge_tu.py "$@"
 for f in src/*.cpp; do scripts/repo-python -c "
 from pathlib import Path; p=Path('$f'); t=p.read_text(); n=t.rstrip('\n')+'\n'
 if n!=t: p.write_text(n)"; done
