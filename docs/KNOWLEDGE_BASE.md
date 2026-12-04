@@ -3227,7 +3227,7 @@ produces runtime-equivalent behavior for the entire game.
 
 Canonical Mio `Character11` vtable slot1 at `0x00788880` points to
 the full **975-byte** native `Character11::Slot01`, original
-`[0x0058D6E0,0x0058DAAF)`. Natural C++ in `src/Character11Render.cpp`
+`[0x0058D6E0,0x0058DAAF)`. Natural C++ in `src/Character11Lifecycle.cpp`
 implements **two real sprite-gauge render variants** selected by
 field3150==0 or1. Each takes original `patterns[43/44].frames[0]`,
 constructs source and left-/right-facing destination rectangles
@@ -8773,7 +8773,7 @@ Character11::Slot04 at 0x00588680 is selected by original vtable operand
 0x0078888C. The complete 20,571-byte owner contains 5,238 instructions,
 839 reviewed direct local branches and no switch data. RET at 0x0058D6DA
 is followed by five excluded CC bytes before the gauge renderer 0x0058D6E0.
-Natural source in src/Character11Action.cpp reproduces frame 0x24 and the
+Natural source in src/Character11Lifecycle.cpp reproduces frame 0x24 and the
 EBP-0x4 receiver. All 175 relocations are independently original-bound:
 74 ClearBufferedButtons calls, nine FaceOpponent calls and 92 initialized
 floating operands. All 82 indirect calls select virtual slot zero. Canonical

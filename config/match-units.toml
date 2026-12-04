@@ -151081,9 +151081,9 @@ evidence = "Original EX Nanase vtable slot 0x00788E04 independently selects 789-
 [units.character-11-slot01]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character11Render.cpp"
+source = "src/Character11Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-11-slot01/Character11Render.obj"
+object = "build/match-units/character-11-slot01/Character11Lifecycle.obj"
 symbol = "?Slot01@Character11@@UAEXXZ"
 target_address = 0x0058D6E0
 size = 975
@@ -202680,9 +202680,9 @@ evidence = "EFZ.exe 007472A6 original direct call to 004108A0; established canon
 [units.character-11-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character11Action.cpp"
+source = "src/Character11Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-11-slot04/Character11Action.obj"
+object = "build/match-units/character-11-slot04/Character11Lifecycle.obj"
 symbol = "?Slot04@Character11@@UAEXXZ"
 target_address = 0x00588680
 size = 20571
