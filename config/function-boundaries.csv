@@ -568,7 +568,7 @@ address,end,size,status,evidence
 0x00678C30,0x0067CF48,17176,reviewed,docs/evidence/character-19-slot05-exact.json
 0x0067CF50,0x0068354B,26107,reviewed,workbench/character19-slot07/README.md
 0x0048AB00,0x0048ABA3,163,reviewed,docs/KNOWLEDGE_BASE.md#nanase-exact-alternate-bank-destructor
-0x00667570,0x00675C79,59145,reviewed,workbench/character19-slot06/README.md#complete-native-contribution-and-canonical-candidate
+0x00667570,0x00675C79,59145,reviewed,docs/KNOWLEDGE_BASE.md#kanna-character19-slot06-complete-strict-exact
 0x005AEA20,0x005B2D07,17127,reviewed,docs/KNOWLEDGE_BASE.md#minagi-exact-cpu-decision-owner
 0x00763C00,0x00763C14,20,reviewed,docs/KNOWLEDGE_BASE.md#battle-scene-native-empty-destructor
 0x0048F690,0x00492DA6,14102,reviewed,docs/KNOWLEDGE_BASE.md#nanase-exact-cpu-decision-owner

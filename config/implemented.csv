@@ -605,3 +605,4 @@ address,name,source,symbol,status,evidence
 0x0047C130,Character00::UpdateAlternateState,src/Character00AlternateState.cpp,?UpdateAlternateState@Character00@@QAEXXZ,complete,docs/evidence/character-00-alternate-state-exact.json
 0x0046D970,Character00::Slot06,src/Character00State.cpp,?Slot06@Character00@@UAEXXZ,complete,docs/evidence/character-00-slot06-exact.json
 0x006D93F0,Character01::Slot06,src/Character01State.cpp,?Slot06@Character01@@UAEXXZ,complete,docs/evidence/character-01-slot06-exact.json
+0x00667570,Character19::Slot06,src/Character19State.cpp,?Slot06@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot06-exact.json

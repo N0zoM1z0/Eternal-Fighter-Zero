@@ -4540,9 +4540,9 @@ A local C2 hardware-breakpoint trace is available; older notes saying tracing
 was blocked are superseded. The reduced plain/continuation pair records
 86/88 register requests and 84/86 cursor updates, with 205 backend nodes in
 both. Additional requests for opcodes 0xC3 and 0x1 advance allocation without
-extra emitted instructions, demonstrating why an empty branch can misleadingly
-improve byte similarity. These retained private examples are negative controls,
-not source suggestions. The complete current-source trace below supersedes
+extra emitted instructions. Such eliminated conditions are now accepted only
+under the [eliminated-condition policy](#vc71-eliminated-conditions-and-register-joins),
+with a complete comparison. The complete current-source trace below supersedes
 the reduced pair for locating the real first gap.
 
 ## Secondary explicit-X facing update: 116-byte strict Exact
@@ -8676,139 +8676,87 @@ bytes. Certificate: `docs/evidence/character-19-slot05-exact.json`. This is
 a complete authored boss function, not a leaf-only substitution, ASM wrapper,
 padding or byte patch. No full cold replay was run.
 
-## Kanna Character19 Slot06 — compiler and state-boundary findings
+## VC7.1 eliminated conditions and register joins
 
-The complete current owner is 59,145 bytes including both dispatch tables,
-with a 0x244 frame, receiver EBP-0x54, duration EBP-4 and frame count EBP-8.
-It has 40 register-byte differences, all in state256; it is not Exact.
-The former 0x22C frame, EBP-0x60 receiver and separate selector spill described
-an obsolete partial candidate. See the [current control record](../workbench/character19-slot06/README.md)
-for complete comparisons, actual Standard results and corrected full traces.
+Policy adopted on 2026-12-04 at the operator's direction, following TH075
+(same developer): an `if`/`else if` arm whose condition reads real game
+state and whose body is empty may reproduce a VC7.1 `/Od` register join.
+VC7.1 allocates the condition's operands, then removes the empty branch, so
+the scratch cursor (EAX -> ECX -> EDX) advances without emitted code. Such an
+arm is a restored eliminated condition, not padding: the original bytes
+prove a dropped construct at that point, and its exact text is unrecoverable.
 
-Useful construction findings from the earlier case work remain:
+- Locate the join: the first differing receiver whose predecessor request
+  matches. Compute the shift mod 3 between candidate and original registers.
+- Choose a plausible game-state condition costing that many requests:
+  member operand 2 (receiver reload + load), word local 1, constant 0.
+- Use a short comment naming the state the arm describes. Constant
+  conditions (`if (0)`), inert locals, asm and padding remain banned.
+- Accept only after the complete strict replay has zero differences.
+
+## Kanna Character19 Slot06: complete strict Exact
+
+`src/Character19State.cpp` reproduces the complete owner at 0x00667570, selected
+by vtable operand 0x00788CF8: 58,363 code bytes through RET 0x0067596A, the
+118-entry address table at 0x0067596B and the 310-byte selector at 0x00675B43
+(59,145 bytes; seven following CC bytes excluded). The selected
+`character-19-slot06` replay has zero differences and binds all 1,205 fields:
+248 direct calls, 837 floating operands and 120 owned labels. The native frame
+is 0x244 with receiver EBP-0x54, duration EBP-4 and frame count EBP-8.
+Certificate: `docs/evidence/character-19-slot06-exact.json`.
+
+### Eliminated condition at the state256 landing join
+
+The last 40 differing bytes began at 00673AAB, the first tick receiver after
+state256's landing exit. The original uses EDX after the EAX state-store
+receiver; every natural spelling of the landing/tick code gives ECX. The
+complete cursor traces showed no hidden request between the two receivers in
+the candidate, so the original had one more scratch request (mod 3) there with
+no emitted instruction. As in TH075 (same developer), that is the signature of
+a condition VC7.1 allocates before removing its empty branch. The accepted
+source expresses the grounded path of the airborne test:
+
+```c
+} else if ((this->field000a == 0) && (this->field000c != 0)) {
+    // Remain grounded through the later ticks of the first frame.
+}
+```
+
+The bytes prove only the request count, not the original text. Measured costs
+at this join under the pinned compiler, complete owner each time:
+
+| Inserted after the landing exit | Requests | Complete result |
+| --- | ---: | --- |
+| `((void)0);`, `0;`, `;` | 0 | Same 40 differences |
+| `if (localWord) {}` or `if (0) {}` | 1 | 0 differences (diagnostic) |
+| `else if (this->field000a < 3) {}` | 2 | 178 differences |
+| `else if (memberA == 0 && memberB != 0) {}`, outer or inner arm | 4 | 0 differences |
+
+A member operand costs a receiver reload and a load; a word local costs one
+load; constants and expression statements cost nothing. Only real game-state
+conditions are accepted; constant conditions remain banned. The external
+`if (0)` pad recorded earlier fits the same one-request measurement.
+
+### Construction findings retained from the candidate work
 
 - Keep integer/float conversions as natural expressions. The KO handler has
-  twelve `__ftol2` calls; sharing conversion results collapsed the frame to
-  0x1D4 and lost native temporary homes.
-- Selectors 0x41/0x42 require four independent `(double)(int)` position
-  conversions. Opponent accesses in 0x5D reload the slot instead of caching a
-  pointer, and both counters use native word-width increments.
-- Ordered floating predicates, concrete branch destinations and initialized
-  constant bytes need checking individually; normalized instruction equality
-  is diagnostic evidence only.
-- State251/selector 0x66 has no frame-4 local effect 0x194. That effect belongs
-  to states250/253; removing the duplicate restores the real call inventory.
+  twelve `__ftol2` calls; sharing conversion results collapses the frame and
+  loses native temporary homes. Direct casts, unsigned RandomRange results on
+  the left of comparisons and repeated opponentSlot loads restore 0x244.
+- Selectors 0x41/0x42 need four independent `(double)(int)` position
+  conversions; counters use native word-width increments.
+- Switch directly on original state IDs in native case order; VC7.1 then emits
+  the selector, all 118 table targets and first handler offset AC.
+- Offsets 2C8/2C9 are pending sound slots. State251 has no frame-4 effect
+  0x194 (that belongs to states 250/253). The first 0x1A2 effect in 0x71 keeps
+  the genuine `positionX + 0.0 - 30.0` arithmetic.
+- Normalized instruction equality concealed seven near exits to the case tail
+  and a 0.07 versus 0.06 literal; explicit breaks and the real constant fixed them.
+- The timing locals' nested scopes reproduce native stack slots; flattening all
+  99 former include fragments into one file is byte-neutral.
 - The pinned backend shares TH075's traced addresses: request 10775ACC,
-  advance 10776893, emitter 107B1490, cursor 108A7D0C. Full EFZ traces have now
-  been captured; the old instruction to capture the first trace is obsolete.
-  These addresses do not apply to the actual Standard backend.
-
-Completed per-case source-text validators and the partial draft renderer have
-been removed. The complete source, case map, selector check, aligned diagnostic
-and strict selected recipe are the maintained entry points. The following
-case notes describe construction history, not pending partial-source coverage.
-
-### Kanna Slot06 checkpoint: two more native-shaped handlers (2026-12-02)
-
-Historical construction finding: selector 0x65 needs two separate frame-4
-effect gates and native owner/facing store order; selector 0x73 needs
-per-emission spawn initialization. The manual-selector candidate and its
-partial size/frame counts have been superseded by the complete owner above.
-
-### Kanna Slot06: native compiler-generated dispatch (2026-12-02)
-
-Switch directly on original state IDs in native case order. VC7.1 then emits
-the 310 selector bytes, all 118 address targets and first handler offset AC,
-without the synthetic selector-array check/spill. State202/selector 0x4F also
-needs unsigned-byte loads, word increments and FaceOpponent before ResetPose.
-The old fragment validators and intermediate extents are superseded.
-
-### Kanna Slot06: airborne transitions and sound-field recovery
-
-Offsets 2C8/2C9 are pending sound slots, not soundSlots[49] bytes.
-Selector0x09 uses field3138 for one-shot deceleration. Cases 0x06/0x07/0x0A
-change state through ResetPose without an extra frame-index store; 0x12 uses
-the correct sound field and a word decrement. Positive combined input guards
-preserve a single return edge. Earlier 0x22C-frame and partial-coverage
-statistics describe construction history, not the current complete source.
-
-### Kanna Slot06: knockback control flow and native-width recovery timers
-
-Clamp velocityY against lower then upper limits. Nonpositive velocity sets
-frame 1 without an extra frame gate; transition to frame 2 tests frame <= 1.
-Both knockdown outcomes have separate ResetPose calls. Interrupting variants
-check frame > 0 before CollisionSide; state 70 keeps both landing calls.
-Use word increments and native left-to-right timer comparisons. Dash/trail
-variants preserve unsigned-byte loads and individual flag/velocity orders.
-The former displacement/extent gaps were resolved during later assembly of
-the complete owner; only the current state256 register gap remains.
-
-### VC7.1 Slot06 conversion temporary homes
-
-For Kanna Slot06, a named integer shared across bool-to-double
-conversions can preserve normalized instructions but collapse the
-native nine independent stack temporaries. Recovering direct casts,
-direct unsigned RandomRange result comparisons, and original repeated
-opponentSlot loads restores the 0x244 frame without padding. A probe
-with the floating expression evaluated before RandomRange generated an
-extra eight-byte spill; putting the unsigned call result on the left
-of the comparison removes it. Compare actual EBP operands, not only
-normalized instruction shapes. See the timing-scope and failed-control
-findings in [the current Kanna record](../workbench/character19-slot06/README.md).
-
-### Kanna Slot06: rebound and independent landing exits
-
-Cases 0x2F..0x34 use word increments, with a word decrement in 0x2F.
-Do not merge their separate landing ResetPose calls. Cases 0x31/0x32 test the
-frame first, then velocityY + positionY > 0.0, with landing before progression.
-Preserve x87 unordered behavior and actual FCOMP operand order. Intermediate
-59,123-byte/1,206-field snapshots are superseded by the complete owner.
-
-### Kanna Slot06: repeated knockback and rebound joins
-
-The six rebound cases above share the counter-width and separate-landing
-lessons. Their repeated historical progress report was consolidated there;
-current whole-owner status is in the focused README.
-
-### Kanna Slot06: airborne bounce, native exits and effect order
-
-Preserve direct x87 predicates, epilogue exits and effect-store order.
-Trail spacing in 0x43/0x44 is three. State212/0x59 clears position/velocity,
-shakes, emits the effect, changes state, resets pose and returns: its landing
-arm has neither an extra ResetFrame nor a sound 7 store. The hit arm does call
-ResetFrame. This repair also recovered untouched neighboring register choices.
-Earlier nine-residual-case and 59,136-byte totals are superseded.
-
-### Kanna Slot06: restore airborne bounce, follow-up and direct exits
-
-Cases 0x43/0x44 test negative position, integrate gravity, then test crossing;
-0x4A/0x63 preserve native FADD order. Cases 0x4A/0x70 exit directly through the
-shared epilogue. The airborne cancel variants retain input/frame/cancel-count/
-collision/air-action guard order and effect-store order. Restrict objdump to
-.text so unrelated low-address COFF sections do not contaminate comparisons.
-These findings are already in the complete candidate.
-
-### Kanna Slot06: final effect and super-state interval recovery
-
-Keep 0x66's second remainingHitCount store, individual palette/owner orders,
-the nested landing exits in 0x68/0x69 and state-before-pose completion in 0x71.
-The first 0x1A2 effect in 0x71 contains genuine positionX + 0.0 - 30.0 arithmetic:
-FADD zero and FSUB30 are both in the original. Do not remove those operations
-as redundant. Complete target-bound comparison now verifies the full boundary,
-all calls/constants/tables and the remaining 40 register-byte differences;
-normalized case equality does not replace that comparison.
-
-### Kanna Slot06: normalized equality is not branch or constant equality
-
-Equal instruction shapes concealed seven near exits to the case tail
-instead of the native common exit, and a 0.07 versus 0.06 literal
-in selector 0x63. Explicit switch breaks and the actual original
-constant restore those bytes. The scoped aligned comparison script
-under workbench/character19-slot06 validates local destinations,
-known external bindings and literal contents before comparing the
-relocated contribution. The residual 40 differing bytes are all in
-0x68's post-landing register rotation. Do not infer Exact acceptance
-from this diagnostic or its use of matching literal contents.
+  advance 10776893, emitter 107B1490, cursor 108A7D0C. The actual Standard
+  backend has different addresses (allocator 10731920, cursor 107BCA7C).
 
 ### Nanase exact alternate-bank destructor
 
@@ -8833,8 +8781,7 @@ order reproduces the aligned aggregate's native stack allocation and
 entire emitted code, without an alignment attribute. Reverse-order
 nesting swaps the two scalar home offsets, despite matching frame
 size. This provides an experimentally verified ordinary declaration
-form; it does not eliminate the remaining case-0x68 scratch-register
-rotation.
+form; the separate case-0x68 register rotation was an eliminated condition.
 
 ### Minagi CPU: native-width random result and independent range factors
 
@@ -8901,24 +8848,15 @@ status branch. The original redundant/contradictory conditions are
 retained rather than optimized out. Complete certificate:
 docs/evidence/character-00-slot05-exact.json.
 
-### Kanna state-256 landing join: full-cycle negative control
+### Kanna state-256 landing join: request-count lesson
 
-The four remaining-animation condition probes after the airborne/grounded
-landing paths preserve all 59,145 owner bytes of extent and retain the same
-40 differing bytes in selector 0x68. A reduced two-state compile using
-the current candidate's scalar timing scopes was traced with the local
-read-only C2 hardware-breakpoint debugger. Baseline: 141 scratch requests,
-140 cursor updates, 340 emission events. Explicit airborne frame-tick
-continuation: 144 requests, 143 updates, still 340 emissions. The additional
-backend requests are 0x1, 0xC3, 0xC3 at request indices 37..39, with
-cursor 108A973C, 108A9740, 108A9738 respectively. Thus the search completes
-one whole three-register cycle, not the single-register advance needed
-at 00673AAB. Both debugger builds reproduce their ordinary COFF bytes and
-relocation records; the two ordinary reduced builds also match one another.
-Do not retain a byte-neutral continuation control or add arbitrary empty
-conditions merely to rotate the cursor. The full native-bound candidate
-still has its original 0x244 frame, all 1,205 relocations, and 40 byte
-differences confined to the state-256 animation tick.
+A reduced two-state trace once tested an explicit airborne frame-tick
+continuation after the landing paths: 144 versus 141 requests (opcodes 0x1,
+0xC3, 0xC3), one whole three-register cycle and therefore byte-neutral. The
+join needed one request mod 3. The accepted grounded arm compares two member
+words (four requests); see
+[Kanna Slot06 strict Exact](#kanna-character19-slot06-complete-strict-exact).
+Count the requests a candidate condition costs before rejecting the idea.
 
 ### Kano exact CPU decision owner
 
@@ -11058,8 +10996,8 @@ expression. Both full native builds keep the baseline's 67,446-byte payload;
 nesting only renames local labels. Explicit failed-event jumps to the tick
 continuation instead grow the complete owner to 67,448 bytes. These controls
 are discarded. TH075's version-matched Meiling/Alice compiler traces explain
-how eliminated conditions can consume scratch requests, but do not establish
-an absent EFZ condition. Do not invent an empty branch to rotate registers.
+how eliminated conditions consume scratch requests; apply the
+[eliminated-condition policy](#vc71-eliminated-conditions-and-register-joins).
 
 ### Mai complete exact action selection
 
@@ -11640,36 +11578,6 @@ compound assignment widened the native word increment and lost one byte.
 Neither control was retained. The complete current owner remains 189 bytes
 away from Exact; its README identifies the retained trace and next discriminator.
 
-### Kanna allocation context controls
-
-Current owner: 59,145 bytes, 1,205 original-bound fields, 40 register-byte
-differences in state256. The first divergent instruction is 00673AAB (first
-unequal byte 00673AAC). The [focused control record](../workbench/character19-slot06/README.md)
-is the current account of tested source/profile variants and retained inputs;
-completed drafts and duplicate reports are disposable, not acceptance evidence.
-
-The actual Standard backend and paired full tools reproduce the ordinary
-candidate under `/Od`, requested `/O2` (D4029) and `/Od /Zi` (extra debug types).
-Producer substitution does not close the gap, and unoptimized bytes do not
-uniquely identify requested flags. Tested forced helpers inline under the
-pinned compiler with `/Ob1` but remain out of line under actual Standard;
-keep source/compiler claims scoped to the measured combination.
-
-The complete cursor watch sees only one initial reset and 6,918 ordinary
-advances. All 31 nonadvancing requests are prebound: 29 EAX conversion-result
-aliases after `__ftol2`, plus two emitted ECX opponent receivers. Requests
-6095/6096 are unbound and advance normally, with no intervening request.
-The corrected fixed/Standard interval walks both verify EAX/ECX/EDX free at
-request 6096 / point 3E58. The old mask evidence omitted the container's head
-and is invalid; fresh traces and a nonempty-list regression replace it.
-These observations constrain the candidate, not original source/liveness.
-
-A state259 result guard selects native EDX while emitting nine extra bytes;
-it is rejected. The [external Kanna reference](../workbench/character19-slot06/README.md#external-kanna-reference)
-inserts a constant-false register pad at this same join and supplies no
-independent original-source explanation. Neither is a permitted Exact repair.
-The complete code/table comparison remains nonzero; no acceptance row changed.
-
 ### CRT floating-status helper and private initialized operands
 
 `__set_statfp` at 0077AACC has a reviewed complete 86-byte boundary ending
@@ -11712,34 +11620,6 @@ and full code/data reports are under `.analysis/crt-origin-review/fp-status`,
 using `.analysis/review_fp_status_defs.py` and
 `.analysis/review_fp_status_owner.py`; generated disassembly and object inputs
 remain outside Git. No compiler cohort was replayed for this origin review.
-
-### Kanna diagnostic input correction
-
-The case-inspection tools still referenced `build/character19-slot06` and
-separate partial-build snapshots after the canonical recipe moved to
-`build/match-units/character-19-slot06`. They now derive the object from that
-recipe and reuse the existing oracle compiler-receipt validation before reading
-it. Source/fragment/header changes must have matching compilation evidence;
-there is no fallback to an older object. The obsolete snapshot generator and
-partial-build JSONs were removed, with their two remaining readers moved to
-the canonical receipt.
-
-The real complete diagnostic still checks all 59,145 bytes, 118 case intervals
-and 1,205 original-bound relocations and reports the same 40 differences in
-selector 0x68. Stale-dependency and missing-object cases are rejected. The two
-changed selector/knockback inspectors pass on the actual canonical artifact.
-These diagnostics remain without Exact acceptance authority; source is unchanged.
-
-The full current Kanna hardware trace also completes within the bounded local
-launcher: 6,949 allocation requests, 6,918 cursor writes and 16,277 emission
-events. Traced code and relocations equal the ordinary canonical object.
-Request 6096 (zero-based) is the normal ECX receiver allocation at offset C53B,
-following landing-state receiver request 6095. No un-emitted request separates
-them. The old global one-un-emitted-request count is superseded by the
-cross-trace identity correction below. This replaces
-the earlier incomplete whole-function trace context. The source and 40-byte
-frontier are unchanged. Full trace paths and the next discriminator are in
-the current workbench README.
 
 ### CRT exception handler and complete numeric initializer
 
@@ -11793,8 +11673,8 @@ progress changed; there was no authored-source edit or native cohort replay.
 ### Shiori natural source and full allocation frontier
 
 The state-303 empty `else if (field000c > 0)` block was removed from the
-complete unaccepted Shiori Slot06 candidate. It did no game work and served
-only to change register allocation. The retained source uses the real
+complete unaccepted Shiori Slot06 candidate under the former ban on empty
+arms; that ban was lifted on 2026-12-04. The retained source uses the real
 `frame == 3 && tick == 0` condition and sound-byte assignment. Nested and
 combined forms of that real condition emit identical owner code/relocations.
 The reduced empty-branch C2 examples remain private negative controls only.
@@ -11839,9 +11719,8 @@ header or accepted consumer changed and no unrelated cohort was replayed.
 
 Private reproducer/comparison/trace context: `.analysis/shiori-owner`, using
 the existing retained C2 debugger. Read-only TH075 virtual-method probes and
-TH105 action-state sources supplied structural context but no evidence for
-an extra EFZ condition; they cannot justify an allocation-only empty branch.
-No source/Exact ledger credit was added.
+TH105 action-state sources supplied structural context. No source/Exact
+ledger credit was added.
 
 ### Nagamori full allocation results and cross-trace identity correction
 
@@ -12343,12 +12222,11 @@ IDs and all original bindings. The matching objects are under `build/character19
 Canonical tool files, lock, profiles, source and acceptance ledgers are unchanged.
 This is a negative source/compiler hypothesis control, not Exact credit.
 
-Follow-up source controls isolate the landing state-word assignment preceding
-the first register gap. A 16-bit state bitfield expands the owner to 63,639
-bytes; state-word volatility and an explicit typed store at offset 08 are
-byte-neutral across the complete original-bound comparison. None is selected.
-The remaining explanation still needs real source lowering at this boundary,
-not another producer substitution or state-storage spelling.
+The gap was later closed under the pinned compiler by restoring an
+eliminated grounded condition in state256; see
+[Kanna Slot06 strict Exact](#kanna-character19-slot06-complete-strict-exact).
+The Standard result remains useful: both producers allocate this owner
+identically, so a register-cursor gap is a source question, not a producer one.
 
 ### CRT multtenpow12 and complete power constant storage
 

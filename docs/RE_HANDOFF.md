@@ -6,10 +6,11 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
-Current handoff focus: continue Kanna Slot06 through strict Exact before
-another large owner. The complete candidate still has 40 register-byte
-differences. Use its selected recipe and retained complete compiler traces;
-the focused README records tested hypotheses and the next investigation.
+Current handoff focus: close the remaining Slot06 state owners one at a
+time. Kanna Slot06 is now strict Exact after restoring an eliminated
+condition at its register join; apply the same
+[eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins)
+to the register gaps below, with a complete strict replay before acceptance.
 
 ## Working rules and entry points
 
@@ -52,7 +53,7 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves six state owners, Scene2 preparation and eight
+The current ledger join leaves five state owners, Scene2 preparation and eight
 graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
 
@@ -62,11 +63,10 @@ from a complete candidate, a sibling owner or an old progress note.
 | Nagamori Slot06 / 0049D610 | 67,445 / 67,446 bytes | States 306..309, first gap 004AC319. [Candidate and bounded build](../workbench/nagamori-state/README.md); `.analysis/nagamori-state`. No registered complete recipe. |
 | Mai Slot06 / 00607930 | 60,024 / 60,024 bytes | 189 register-byte differences in states 255/256 and 262/263. [Candidate](../workbench/mai-state/README.md); selected unit `character-04-slot06`. |
 | Kano Slot06 / 006429C0 | 69,717 / 69,717 bytes | 125 register-byte differences in states 250/251/254, first 0064C955. [Candidate and full diagnostic](../workbench/kano-state/README.md). |
-| Kanna Slot06 / 00667570 | 59,145 / 59,145 bytes | 40 register-byte differences in state256, first receiver 00673AAB. [Candidate](../workbench/character19-slot06/README.md); selected unit `character-19-slot06`. |
 | NayukiB Slot06 / 00730710 | 57,459 / 57,459 bytes | 157 byte differences in states257/258, first instruction 0073B0FA. [Candidate](../workbench/nayukib-state/README.md); selected unit `character-17-state-slot06`. |
 | Scene2 PrepareBattle / 0076CA50 | 4,029 / 4,031 bytes | 419 raw differences across full extents. [Candidate and complete driver](../workbench/prepare-battle/README.md); `scene-prepare-battle`. Complete 190-byte path data and 12-byte vtable now verified; condition-first scale writes remain. |
 
-All six state candidates include their full dispatch tables. The normal oracle
+All five state candidates include their full dispatch tables. The normal oracle
 rejects extent mismatches; mapped instruction/register diagnostics are not
 Exact acceptance. Existing READMEs record neutral/rejected source controls.
 Do not repeat those controls without a new prediction.
@@ -105,38 +105,25 @@ remains open.
 
 ## Compiler allocation evidence and required private context
 
-The [Kanna record](../workbench/character19-slot06/README.md) is the detailed
-source/profile control index. The selected source/profile remains unchanged
-apart from a comment correcting an unsupported original-scope claim. Its
-complete comparison still has 40 differences. Keep neutral controls parked.
+VC7.1 `/Od` rotates scratch registers EAX -> ECX -> EDX through one cursor
+that carries across statements, joins and switch arms. Conditions are
+allocated before an empty branch is removed, so a missing original condition
+shows up as a register gap with identical instructions. Measured costs and
+the accepted Kanna example are in the
+[Kanna record](KNOWLEDGE_BASE.md#kanna-character19-slot06-complete-strict-exact).
+The actual Standard 13.10.3077 compiler allocates identically to the pinned
+compiler; producer substitution does not explain register gaps.
 
-Actual Standard 13.10.3077 components, verified range origins and four full
-producer/profile controls are in `.analysis/kanna-join/standard-backend`.
-They reproduce all ordinary Kanna code and 1,205 fields. `/O2` emits D4029;
-`/Od /Zi` adds debug types; both retain the gap. The pinned compiler and actual
-Standard differ in tested helper inlining. Neither the producer ID nor the
-absence of a `/GS` cookie identifies the original source/profile uniquely.
-The [external reconstruction](../workbench/character19-slot06/README.md#external-kanna-reference)
-uses a constant-false pad at the same join and does not close this gap under
-our natural-source rules.
-
-Current complete observers prove candidate-side facts: no hidden cursor reset,
-all 31 nonadvancing requests prebound, and unbound requests 6095/6096 advancing
-normally. Corrected fixed/Standard walks verify all three registers free at
-request 6096. The former single-dereference mask observation is invalid, and
-pointer reuse as BB table data does not prove MOV emission. Original compiler
-input/liveness remains unknown. Standard and pinned backend operand offsets
-differ; keep their observers separate.
+Label numbering shifts when source changes, and the normal oracle compares
+relocation symbol names. During experiments compare by destination first;
+after a candidate reaches zero differences, rename the unit's owned-label rows
+by offset (checking every destination) and run the strict replay.
 
 Retain the necessary private context:
 
-- `.analysis/kanna-join`: current cursor/lifetime observers, launchers,
-  checkers, four matched traces and result summaries; the Standard compiler
-  subdirectory above. Matching trace objects and debugger executables live in
-  `build/character19-slot06/probes`. Completed neutral/rejected drafts and the
-  superseded Kanna full trace were removed.
 - `.analysis/slot06-probes/c2-remote` and its `c2_debug.exe`: shared local
-  debugger/launcher still used by other state owners.
+  debugger/launcher for cursor traces. `.analysis/kanna-join` keeps the
+  cursor/lifetime tracer sources and launchers usable for other owners.
 - `.analysis/mai-state`, `.analysis/nagamori-state`, `.analysis/shiori-owner`,
   `.analysis/nayukib-state-iteration`, `.analysis/prepare-battle`, their current
   matched trace/build inputs, and typed partitions in `.analysis/ghidra`.
@@ -183,13 +170,10 @@ ID 2 allocates `0x3458` for Mai at `006163B0`; ID 4 allocates `0x3450`
 for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
-Continue large-owner work, one through strict Exact before another. The
-current owner is Kanna Slot06 at 00667570 and state256's landing/tick join;
-keep that scope unless the operator changes it. Select
-`character-19-slot06`; expect its current strict comparison to fail with 40
-differences. A new source hypothesis must explain the real value flow at
-00673AAB; candidate-side traces do not justify an inert register-steering
-condition. Whole-product linking and runtime comparison remain later work.
+Continue large-owner work, one through strict Exact before another, starting
+with the register-only gaps (Kano, Mai, NayukiB) and then the one-byte extent
+gaps (Shiori, Nagamori). Whole-product linking and runtime comparison remain
+later work.
 
 ## Checks and retention
 

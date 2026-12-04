@@ -166514,9 +166514,9 @@ evidence = "EFZ.exe 0048AB9A second Secondary destructor call matches compiler-e
 [units.character-19-slot06]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "workbench/character19-slot06/Character19Slot06.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h", "workbench/character19-slot06/Character19Slot06Case03.inc", "workbench/character19-slot06/Character19Slot06Case04.inc", "workbench/character19-slot06/Character19Slot06Case05.inc", "workbench/character19-slot06/Character19Slot06Case08.inc", "workbench/character19-slot06/Character19Slot06Case09.inc", "workbench/character19-slot06/Character19Slot06Case0B.inc", "workbench/character19-slot06/Character19Slot06Case0C.inc", "workbench/character19-slot06/Character19Slot06Case0D.inc", "workbench/character19-slot06/Character19Slot06Case0E.inc", "workbench/character19-slot06/Character19Slot06Case0F.inc", "workbench/character19-slot06/Character19Slot06Case10.inc", "workbench/character19-slot06/Character19Slot06Case11.inc", "workbench/character19-slot06/Character19Slot06Case13.inc", "workbench/character19-slot06/Character19Slot06Case14.inc", "workbench/character19-slot06/Character19Slot06Case15.inc", "workbench/character19-slot06/Character19Slot06Case16.inc", "workbench/character19-slot06/Character19Slot06Case17.inc", "workbench/character19-slot06/Character19Slot06Case18.inc", "workbench/character19-slot06/Character19Slot06Case19.inc", "workbench/character19-slot06/Character19Slot06Case1A.inc", "workbench/character19-slot06/Character19Slot06Case1B.inc", "workbench/character19-slot06/Character19Slot06Case1C.inc", "workbench/character19-slot06/Character19Slot06Case1D.inc", "workbench/character19-slot06/Character19Slot06Case1E.inc", "workbench/character19-slot06/Character19Slot06Case1F.inc", "workbench/character19-slot06/Character19Slot06Case20.inc", "workbench/character19-slot06/Character19Slot06Case21.inc", "workbench/character19-slot06/Character19Slot06Case22.inc", "workbench/character19-slot06/Character19Slot06Case23.inc", "workbench/character19-slot06/Character19Slot06Case24.inc", "workbench/character19-slot06/Character19Slot06Case25.inc", "workbench/character19-slot06/Character19Slot06Case26.inc", "workbench/character19-slot06/Character19Slot06Case28.inc", "workbench/character19-slot06/Character19Slot06Case29.inc", "workbench/character19-slot06/Character19Slot06Case2A.inc", "workbench/character19-slot06/Character19Slot06Case2B.inc", "workbench/character19-slot06/Character19Slot06Case2C.inc", "workbench/character19-slot06/Character19Slot06Case2D.inc", "workbench/character19-slot06/Character19Slot06Case2E.inc", "workbench/character19-slot06/Character19Slot06Case2F.inc", "workbench/character19-slot06/Character19Slot06Case30.inc", "workbench/character19-slot06/Character19Slot06Case31.inc", "workbench/character19-slot06/Character19Slot06Case32.inc", "workbench/character19-slot06/Character19Slot06Case33.inc", "workbench/character19-slot06/Character19Slot06Case34.inc", "workbench/character19-slot06/Character19Slot06Case35.inc", "workbench/character19-slot06/Character19Slot06Case36.inc", "workbench/character19-slot06/Character19Slot06Case37.inc", "workbench/character19-slot06/Character19Slot06Case39.inc", "workbench/character19-slot06/Character19Slot06Case43.inc", "workbench/character19-slot06/Character19Slot06Case44.inc", "workbench/character19-slot06/Character19Slot06Case45.inc", "workbench/character19-slot06/Character19Slot06Case46.inc", "workbench/character19-slot06/Character19Slot06Case47.inc", "workbench/character19-slot06/Character19Slot06Case48.inc", "workbench/character19-slot06/Character19Slot06Case49.inc", "workbench/character19-slot06/Character19Slot06Case4A.inc", "workbench/character19-slot06/Character19Slot06Case4B.inc", "workbench/character19-slot06/Character19Slot06Case4C.inc", "workbench/character19-slot06/Character19Slot06Case4D.inc", "workbench/character19-slot06/Character19Slot06Case4E.inc", "workbench/character19-slot06/Character19Slot06Case4F.inc", "workbench/character19-slot06/Character19Slot06Case50.inc", "workbench/character19-slot06/Character19Slot06Case51.inc", "workbench/character19-slot06/Character19Slot06Case52.inc", "workbench/character19-slot06/Character19Slot06Case53.inc", "workbench/character19-slot06/Character19Slot06Case54.inc", "workbench/character19-slot06/Character19Slot06Case55.inc", "workbench/character19-slot06/Character19Slot06Case56.inc", "workbench/character19-slot06/Character19Slot06Case57.inc", "workbench/character19-slot06/Character19Slot06Case58.inc", "workbench/character19-slot06/Character19Slot06Case59.inc", "workbench/character19-slot06/Character19Slot06Case5A.inc", "workbench/character19-slot06/Character19Slot06Case5B.inc", "workbench/character19-slot06/Character19Slot06Case5C.inc", "workbench/character19-slot06/Character19Slot06Case5D.inc", "workbench/character19-slot06/Character19Slot06Case5E.inc", "workbench/character19-slot06/Character19Slot06Case5F.inc", "workbench/character19-slot06/Character19Slot06Case60.inc", "workbench/character19-slot06/Character19Slot06Case61.inc", "workbench/character19-slot06/Character19Slot06Case62.inc", "workbench/character19-slot06/Character19Slot06Case63.inc", "workbench/character19-slot06/Character19Slot06Case64.inc", "workbench/character19-slot06/Character19Slot06Case65.inc", "workbench/character19-slot06/Character19Slot06Case66.inc", "workbench/character19-slot06/Character19Slot06Case67.inc", "workbench/character19-slot06/Character19Slot06Case68.inc", "workbench/character19-slot06/Character19Slot06Case69.inc", "workbench/character19-slot06/Character19Slot06Case6B.inc", "workbench/character19-slot06/Character19Slot06Case6C.inc", "workbench/character19-slot06/Character19Slot06Case6D.inc", "workbench/character19-slot06/Character19Slot06Case6E.inc", "workbench/character19-slot06/Character19Slot06Case6F.inc", "workbench/character19-slot06/Character19Slot06Case70.inc", "workbench/character19-slot06/Character19Slot06Case71.inc", "workbench/character19-slot06/Character19Slot06Case72.inc", "workbench/character19-slot06/Character19Slot06Case73.inc", "workbench/character19-slot06/Character19Slot06Case74.inc", "workbench/character19-slot06/CharacterViews.h"]
-object = "build/match-units/character-19-slot06/Character19Slot06.obj"
+source = "src/Character19State.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-19-slot06/Character19State.obj"
 symbol = "?Slot06@Character19@@UAEXXZ"
 target_address = 0x00667570
 size = 59145
@@ -166551,14 +166551,14 @@ evidence = "EFZ.exe 006675EA: direct original call to 00413090; independently es
 [[units.character-19-slot06.relocations]]
 offset = 161
 type = "DIR32"
-symbol = "$L64077"
+symbol = "$L63980"
 target = 0x00675b43
 evidence = "EFZ.exe 0066760E: native switch dispatch movzx operand 00675B43; complete owned table offset independently reviewed."
 
 [[units.character-19-slot06.relocations]]
 offset = 168
 type = "DIR32"
-symbol = "$L64215"
+symbol = "$L64118"
 target = 0x0067596b
 evidence = "EFZ.exe 00667615: native switch dispatch jmp operand 0067596B; complete owned table offset independently reviewed."
 
@@ -174146,826 +174146,826 @@ evidence = "EFZ.exe 00675958: direct original call to 0040E630; independently es
 [[units.character-19-slot06.relocations]]
 offset = 58363
 type = "DIR32"
-symbol = "$L62488"
+symbol = "$L62487"
 target = 0x00667697
 evidence = "EFZ.exe 0067596B: independently read native jump-table selector 0x00 -> 00667697; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58367
 type = "DIR32"
-symbol = "$L62491"
+symbol = "$L62490"
 target = 0x00667712
 evidence = "EFZ.exe 0067596F: independently read native jump-table selector 0x01 -> 00667712; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58371
 type = "DIR32"
-symbol = "$L62494"
+symbol = "$L62493"
 target = 0x0066778d
 evidence = "EFZ.exe 00675973: independently read native jump-table selector 0x02 -> 0066778D; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58375
 type = "DIR32"
-symbol = "$L62497"
+symbol = "$L62496"
 target = 0x00667810
 evidence = "EFZ.exe 00675977: independently read native jump-table selector 0x03 -> 00667810; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58379
 type = "DIR32"
-symbol = "$L62516"
+symbol = "$L62514"
 target = 0x00667b99
 evidence = "EFZ.exe 0067597B: independently read native jump-table selector 0x04 -> 00667B99; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58383
 type = "DIR32"
-symbol = "$L62535"
+symbol = "$L62532"
 target = 0x00667f29
 evidence = "EFZ.exe 0067597F: independently read native jump-table selector 0x05 -> 00667F29; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58387
 type = "DIR32"
-symbol = "$L62554"
+symbol = "$L62550"
 target = 0x006682b9
 evidence = "EFZ.exe 00675983: independently read native jump-table selector 0x06 -> 006682B9; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58391
 type = "DIR32"
-symbol = "$L62557"
+symbol = "$L62553"
 target = 0x00668346
 evidence = "EFZ.exe 00675987: independently read native jump-table selector 0x07 -> 00668346; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58395
 type = "DIR32"
-symbol = "$L62560"
+symbol = "$L62556"
 target = 0x006683d3
 evidence = "EFZ.exe 0067598B: independently read native jump-table selector 0x08 -> 006683D3; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58399
 type = "DIR32"
-symbol = "$L62576"
+symbol = "$L62571"
 target = 0x006686d2
 evidence = "EFZ.exe 0067598F: independently read native jump-table selector 0x09 -> 006686D2; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58403
 type = "DIR32"
-symbol = "$L62593"
+symbol = "$L62587"
 target = 0x00668a08
 evidence = "EFZ.exe 00675993: independently read native jump-table selector 0x0A -> 00668A08; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58407
 type = "DIR32"
-symbol = "$L62597"
+symbol = "$L62591"
 target = 0x00668aad
 evidence = "EFZ.exe 00675997: independently read native jump-table selector 0x0B -> 00668AAD; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58411
 type = "DIR32"
-symbol = "$L62616"
+symbol = "$L62609"
 target = 0x00668e50
 evidence = "EFZ.exe 0067599B: independently read native jump-table selector 0x0C -> 00668E50; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58415
 type = "DIR32"
-symbol = "$L62635"
+symbol = "$L62627"
 target = 0x006691f3
 evidence = "EFZ.exe 0067599F: independently read native jump-table selector 0x0D -> 006691F3; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58419
 type = "DIR32"
-symbol = "$L62654"
+symbol = "$L62645"
 target = 0x00669596
 evidence = "EFZ.exe 006759A3: independently read native jump-table selector 0x0E -> 00669596; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58423
 type = "DIR32"
-symbol = "$L62673"
+symbol = "$L62663"
 target = 0x00669939
 evidence = "EFZ.exe 006759A7: independently read native jump-table selector 0x0F -> 00669939; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58427
 type = "DIR32"
-symbol = "$L62692"
+symbol = "$L62681"
 target = 0x00669cdc
 evidence = "EFZ.exe 006759AB: independently read native jump-table selector 0x10 -> 00669CDC; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58431
 type = "DIR32"
-symbol = "$L62711"
+symbol = "$L62699"
 target = 0x0066a07f
 evidence = "EFZ.exe 006759AF: independently read native jump-table selector 0x11 -> 0066A07F; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58435
 type = "DIR32"
-symbol = "$L62730"
+symbol = "$L62717"
 target = 0x0066a422
 evidence = "EFZ.exe 006759B3: independently read native jump-table selector 0x12 -> 0066A422; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58439
 type = "DIR32"
-symbol = "$L62736"
+symbol = "$L62723"
 target = 0x0066a552
 evidence = "EFZ.exe 006759B7: independently read native jump-table selector 0x13 -> 0066A552; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58443
 type = "DIR32"
-symbol = "$L62749"
+symbol = "$L62735"
 target = 0x0066a743
 evidence = "EFZ.exe 006759BB: independently read native jump-table selector 0x14 -> 0066A743; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58447
 type = "DIR32"
-symbol = "$L62762"
+symbol = "$L62747"
 target = 0x0066a934
 evidence = "EFZ.exe 006759BF: independently read native jump-table selector 0x15 -> 0066A934; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58451
 type = "DIR32"
-symbol = "$L62775"
+symbol = "$L62759"
 target = 0x0066ab25
 evidence = "EFZ.exe 006759C3: independently read native jump-table selector 0x16 -> 0066AB25; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58455
 type = "DIR32"
-symbol = "$L62788"
+symbol = "$L62771"
 target = 0x0066ad16
 evidence = "EFZ.exe 006759C7: independently read native jump-table selector 0x17 -> 0066AD16; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58459
 type = "DIR32"
-symbol = "$L62801"
+symbol = "$L62783"
 target = 0x0066af07
 evidence = "EFZ.exe 006759CB: independently read native jump-table selector 0x18 -> 0066AF07; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58463
 type = "DIR32"
-symbol = "$L62814"
+symbol = "$L62795"
 target = 0x0066b0f8
 evidence = "EFZ.exe 006759CF: independently read native jump-table selector 0x19 -> 0066B0F8; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58467
 type = "DIR32"
-symbol = "$L62826"
+symbol = "$L62806"
 target = 0x0066b2d1
 evidence = "EFZ.exe 006759D3: independently read native jump-table selector 0x1A -> 0066B2D1; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58471
 type = "DIR32"
-symbol = "$L62838"
+symbol = "$L62817"
 target = 0x0066b4aa
 evidence = "EFZ.exe 006759D7: independently read native jump-table selector 0x1B -> 0066B4AA; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58475
 type = "DIR32"
-symbol = "$L62850"
+symbol = "$L62828"
 target = 0x0066b683
 evidence = "EFZ.exe 006759DB: independently read native jump-table selector 0x1C -> 0066B683; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58479
 type = "DIR32"
-symbol = "$L62864"
+symbol = "$L62841"
 target = 0x0066b882
 evidence = "EFZ.exe 006759DF: independently read native jump-table selector 0x1D -> 0066B882; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58483
 type = "DIR32"
-symbol = "$L62878"
+symbol = "$L62854"
 target = 0x0066ba81
 evidence = "EFZ.exe 006759E3: independently read native jump-table selector 0x1E -> 0066BA81; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58487
 type = "DIR32"
-symbol = "$L62892"
+symbol = "$L62867"
 target = 0x0066bc80
 evidence = "EFZ.exe 006759E7: independently read native jump-table selector 0x1F -> 0066BC80; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58491
 type = "DIR32"
-symbol = "$L62903"
+symbol = "$L62877"
 target = 0x0066be37
 evidence = "EFZ.exe 006759EB: independently read native jump-table selector 0x20 -> 0066BE37; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58495
 type = "DIR32"
-symbol = "$L62914"
+symbol = "$L62887"
 target = 0x0066bfe2
 evidence = "EFZ.exe 006759EF: independently read native jump-table selector 0x21 -> 0066BFE2; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58499
 type = "DIR32"
-symbol = "$L62929"
+symbol = "$L62901"
 target = 0x0066c213
 evidence = "EFZ.exe 006759F3: independently read native jump-table selector 0x22 -> 0066C213; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58503
 type = "DIR32"
-symbol = "$L62944"
+symbol = "$L62915"
 target = 0x0066c444
 evidence = "EFZ.exe 006759F7: independently read native jump-table selector 0x23 -> 0066C444; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58507
 type = "DIR32"
-symbol = "$L62956"
+symbol = "$L62926"
 target = 0x0066c62d
 evidence = "EFZ.exe 006759FB: independently read native jump-table selector 0x24 -> 0066C62D; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58511
 type = "DIR32"
-symbol = "$L62968"
+symbol = "$L62937"
 target = 0x0066c80a
 evidence = "EFZ.exe 006759FF: independently read native jump-table selector 0x25 -> 0066C80A; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58515
 type = "DIR32"
-symbol = "$L62977"
+symbol = "$L62945"
 target = 0x0066c946
 evidence = "EFZ.exe 00675A03: independently read native jump-table selector 0x26 -> 0066C946; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58519
 type = "DIR32"
-symbol = "$L62985"
+symbol = "$L62952"
 target = 0x0066ca5b
 evidence = "EFZ.exe 00675A07: independently read native jump-table selector 0x27 -> 0066CA5B; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58523
 type = "DIR32"
-symbol = "$L62997"
+symbol = "$L62964"
 target = 0x0066cc3b
 evidence = "EFZ.exe 00675A0B: independently read native jump-table selector 0x28 -> 0066CC3B; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58527
 type = "DIR32"
-symbol = "$L63008"
+symbol = "$L62974"
 target = 0x0066cde6
 evidence = "EFZ.exe 00675A0F: independently read native jump-table selector 0x29 -> 0066CDE6; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58531
 type = "DIR32"
-symbol = "$L63018"
+symbol = "$L62983"
 target = 0x0066cf3b
 evidence = "EFZ.exe 00675A13: independently read native jump-table selector 0x2A -> 0066CF3B; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58535
 type = "DIR32"
-symbol = "$L63028"
+symbol = "$L62992"
 target = 0x0066d090
 evidence = "EFZ.exe 00675A17: independently read native jump-table selector 0x2B -> 0066D090; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58539
 type = "DIR32"
-symbol = "$L63037"
+symbol = "$L63000"
 target = 0x0066d1cd
 evidence = "EFZ.exe 00675A1B: independently read native jump-table selector 0x2C -> 0066D1CD; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58543
 type = "DIR32"
-symbol = "$L63050"
+symbol = "$L63012"
 target = 0x0066d3ca
 evidence = "EFZ.exe 00675A1F: independently read native jump-table selector 0x2D -> 0066D3CA; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58547
 type = "DIR32"
-symbol = "$L63063"
+symbol = "$L63024"
 target = 0x0066d5c7
 evidence = "EFZ.exe 00675A23: independently read native jump-table selector 0x2E -> 0066D5C7; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58551
 type = "DIR32"
-symbol = "$L63075"
+symbol = "$L63035"
 target = 0x0066d7ac
 evidence = "EFZ.exe 00675A27: independently read native jump-table selector 0x2F -> 0066D7AC; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58555
 type = "DIR32"
-symbol = "$L63090"
+symbol = "$L63049"
 target = 0x0066d991
 evidence = "EFZ.exe 00675A2B: independently read native jump-table selector 0x30 -> 0066D991; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58559
 type = "DIR32"
-symbol = "$L63103"
+symbol = "$L63061"
 target = 0x0066dbb3
 evidence = "EFZ.exe 00675A2F: independently read native jump-table selector 0x31 -> 0066DBB3; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58563
 type = "DIR32"
-symbol = "$L63120"
+symbol = "$L63077"
 target = 0x0066ddf8
 evidence = "EFZ.exe 00675A33: independently read native jump-table selector 0x32 -> 0066DDF8; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58567
 type = "DIR32"
-symbol = "$L63137"
+symbol = "$L63093"
 target = 0x0066e03d
 evidence = "EFZ.exe 00675A37: independently read native jump-table selector 0x33 -> 0066E03D; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58571
 type = "DIR32"
-symbol = "$L63152"
+symbol = "$L63107"
 target = 0x0066e210
 evidence = "EFZ.exe 00675A3B: independently read native jump-table selector 0x34 -> 0066E210; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58575
 type = "DIR32"
-symbol = "$L63168"
+symbol = "$L63122"
 target = 0x0066e3f2
 evidence = "EFZ.exe 00675A3F: independently read native jump-table selector 0x35 -> 0066E3F2; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58579
 type = "DIR32"
-symbol = "$L63173"
+symbol = "$L63126"
 target = 0x0066e4a5
 evidence = "EFZ.exe 00675A43: independently read native jump-table selector 0x36 -> 0066E4A5; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58583
 type = "DIR32"
-symbol = "$L63179"
+symbol = "$L63131"
 target = 0x0066e53a
 evidence = "EFZ.exe 00675A47: independently read native jump-table selector 0x37 -> 0066E53A; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58587
 type = "DIR32"
-symbol = "$L63188"
+symbol = "$L63139"
 target = 0x0066e632
 evidence = "EFZ.exe 00675A4B: independently read native jump-table selector 0x38 -> 0066E632; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58591
 type = "DIR32"
-symbol = "$L63196"
+symbol = "$L63147"
 target = 0x0066e72a
 evidence = "EFZ.exe 00675A4F: independently read native jump-table selector 0x39 -> 0066E72A; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58595
 type = "DIR32"
-symbol = "$L63202"
+symbol = "$L63152"
 target = 0x0066e7e4
 evidence = "EFZ.exe 00675A53: independently read native jump-table selector 0x3A -> 0066E7E4; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58599
 type = "DIR32"
-symbol = "$L63212"
+symbol = "$L63162"
 target = 0x0066e960
 evidence = "EFZ.exe 00675A57: independently read native jump-table selector 0x3B -> 0066E960; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58603
 type = "DIR32"
-symbol = "$L63222"
+symbol = "$L63172"
 target = 0x0066eadc
 evidence = "EFZ.exe 00675A5B: independently read native jump-table selector 0x3C -> 0066EADC; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58607
 type = "DIR32"
-symbol = "$L63232"
+symbol = "$L63182"
 target = 0x0066ec58
 evidence = "EFZ.exe 00675A5F: independently read native jump-table selector 0x3D -> 0066EC58; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58611
 type = "DIR32"
-symbol = "$L63241"
+symbol = "$L63191"
 target = 0x0066edbc
 evidence = "EFZ.exe 00675A63: independently read native jump-table selector 0x3E -> 0066EDBC; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58615
 type = "DIR32"
-symbol = "$L63250"
+symbol = "$L63200"
 target = 0x0066ef20
 evidence = "EFZ.exe 00675A67: independently read native jump-table selector 0x3F -> 0066EF20; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58619
 type = "DIR32"
-symbol = "$L63259"
+symbol = "$L63209"
 target = 0x0066f084
 evidence = "EFZ.exe 00675A6B: independently read native jump-table selector 0x40 -> 0066F084; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58623
 type = "DIR32"
-symbol = "$L63264"
+symbol = "$L63214"
 target = 0x0066f194
 evidence = "EFZ.exe 00675A6F: independently read native jump-table selector 0x41 -> 0066F194; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58627
 type = "DIR32"
-symbol = "$L63274"
+symbol = "$L63224"
 target = 0x0066f2ea
 evidence = "EFZ.exe 00675A73: independently read native jump-table selector 0x42 -> 0066F2EA; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58631
 type = "DIR32"
-symbol = "$L63284"
+symbol = "$L63234"
 target = 0x0066f440
 evidence = "EFZ.exe 00675A77: independently read native jump-table selector 0x43 -> 0066F440; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58635
 type = "DIR32"
-symbol = "$L63295"
+symbol = "$L63244"
 target = 0x0066f5dc
 evidence = "EFZ.exe 00675A7B: independently read native jump-table selector 0x44 -> 0066F5DC; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58639
 type = "DIR32"
-symbol = "$L63303"
+symbol = "$L63251"
 target = 0x0066f719
 evidence = "EFZ.exe 00675A7F: independently read native jump-table selector 0x45 -> 0066F719; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58643
 type = "DIR32"
-symbol = "$L63322"
+symbol = "$L63269"
 target = 0x0066fabd
 evidence = "EFZ.exe 00675A83: independently read native jump-table selector 0x46 -> 0066FABD; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58647
 type = "DIR32"
-symbol = "$L63341"
+symbol = "$L63287"
 target = 0x0066fe60
 evidence = "EFZ.exe 00675A87: independently read native jump-table selector 0x47 -> 0066FE60; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58651
 type = "DIR32"
-symbol = "$L63357"
+symbol = "$L63302"
 target = 0x00670048
 evidence = "EFZ.exe 00675A8B: independently read native jump-table selector 0x48 -> 00670048; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58655
 type = "DIR32"
-symbol = "$L63367"
+symbol = "$L63311"
 target = 0x00670192
 evidence = "EFZ.exe 00675A8F: independently read native jump-table selector 0x49 -> 00670192; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58659
 type = "DIR32"
-symbol = "$L63377"
+symbol = "$L63320"
 target = 0x006702dc
 evidence = "EFZ.exe 00675A93: independently read native jump-table selector 0x4A -> 006702DC; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58663
 type = "DIR32"
-symbol = "$L63390"
+symbol = "$L63332"
 target = 0x006704a5
 evidence = "EFZ.exe 00675A97: independently read native jump-table selector 0x4B -> 006704A5; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58667
 type = "DIR32"
-symbol = "$L63410"
+symbol = "$L63351"
 target = 0x006706ed
 evidence = "EFZ.exe 00675A9B: independently read native jump-table selector 0x4C -> 006706ED; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58671
 type = "DIR32"
-symbol = "$L63419"
+symbol = "$L63359"
 target = 0x00670825
 evidence = "EFZ.exe 00675A9F: independently read native jump-table selector 0x4D -> 00670825; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58675
 type = "DIR32"
-symbol = "$L63434"
+symbol = "$L63373"
 target = 0x006709f8
 evidence = "EFZ.exe 00675AA3: independently read native jump-table selector 0x4E -> 006709F8; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58679
 type = "DIR32"
-symbol = "$L63455"
+symbol = "$L63393"
 target = 0x00670c43
 evidence = "EFZ.exe 00675AA7: independently read native jump-table selector 0x4F -> 00670C43; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58683
 type = "DIR32"
-symbol = "$L63473"
+symbol = "$L63410"
 target = 0x00670df5
 evidence = "EFZ.exe 00675AAB: independently read native jump-table selector 0x50 -> 00670DF5; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58687
 type = "DIR32"
-symbol = "$L63494"
+symbol = "$L63430"
 target = 0x00671040
 evidence = "EFZ.exe 00675AAF: independently read native jump-table selector 0x51 -> 00671040; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58691
 type = "DIR32"
-symbol = "$L63510"
+symbol = "$L63445"
 target = 0x0067122b
 evidence = "EFZ.exe 00675AB3: independently read native jump-table selector 0x52 -> 0067122B; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58695
 type = "DIR32"
-symbol = "$L63532"
+symbol = "$L63466"
 target = 0x0067148e
 evidence = "EFZ.exe 00675AB7: independently read native jump-table selector 0x53 -> 0067148E; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58699
 type = "DIR32"
-symbol = "$L63545"
+symbol = "$L63478"
 target = 0x00671641
 evidence = "EFZ.exe 00675ABB: independently read native jump-table selector 0x54 -> 00671641; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58703
 type = "DIR32"
-symbol = "$L63559"
+symbol = "$L63491"
 target = 0x006718e4
 evidence = "EFZ.exe 00675ABF: independently read native jump-table selector 0x55 -> 006718E4; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58707
 type = "DIR32"
-symbol = "$L63579"
+symbol = "$L63510"
 target = 0x00671c01
 evidence = "EFZ.exe 00675AC3: independently read native jump-table selector 0x56 -> 00671C01; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58711
 type = "DIR32"
-symbol = "$L63599"
+symbol = "$L63529"
 target = 0x00671f1e
 evidence = "EFZ.exe 00675AC7: independently read native jump-table selector 0x57 -> 00671F1E; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58715
 type = "DIR32"
-symbol = "$L63611"
+symbol = "$L63540"
 target = 0x006720e4
 evidence = "EFZ.exe 00675ACB: independently read native jump-table selector 0x58 -> 006720E4; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58719
 type = "DIR32"
-symbol = "$L63620"
+symbol = "$L63548"
 target = 0x00672267
 evidence = "EFZ.exe 00675ACF: independently read native jump-table selector 0x59 -> 00672267; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58723
 type = "DIR32"
-symbol = "$L63631"
+symbol = "$L63558"
 target = 0x00672422
 evidence = "EFZ.exe 00675AD3: independently read native jump-table selector 0x5A -> 00672422; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58727
 type = "DIR32"
-symbol = "$L63636"
+symbol = "$L63562"
 target = 0x006724de
 evidence = "EFZ.exe 00675AD7: independently read native jump-table selector 0x5B -> 006724DE; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58731
 type = "DIR32"
-symbol = "$L63646"
+symbol = "$L63571"
 target = 0x006725fd
 evidence = "EFZ.exe 00675ADB: independently read native jump-table selector 0x5C -> 006725FD; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58735
 type = "DIR32"
-symbol = "$L63659"
+symbol = "$L63583"
 target = 0x006727dd
 evidence = "EFZ.exe 00675ADF: independently read native jump-table selector 0x5D -> 006727DD; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58739
 type = "DIR32"
-symbol = "$L63676"
+symbol = "$L63599"
 target = 0x00672a2f
 evidence = "EFZ.exe 00675AE3: independently read native jump-table selector 0x5E -> 00672A2F; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58743
 type = "DIR32"
-symbol = "$L63685"
+symbol = "$L63607"
 target = 0x00672b62
 evidence = "EFZ.exe 00675AE7: independently read native jump-table selector 0x5F -> 00672B62; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58747
 type = "DIR32"
-symbol = "$L63694"
+symbol = "$L63615"
 target = 0x00672c95
 evidence = "EFZ.exe 00675AEB: independently read native jump-table selector 0x60 -> 00672C95; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58751
 type = "DIR32"
-symbol = "$L63708"
+symbol = "$L63628"
 target = 0x00672e47
 evidence = "EFZ.exe 00675AEF: independently read native jump-table selector 0x61 -> 00672E47; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58755
 type = "DIR32"
-symbol = "$L63717"
+symbol = "$L63636"
 target = 0x00672f7a
 evidence = "EFZ.exe 00675AF3: independently read native jump-table selector 0x62 -> 00672F7A; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58759
 type = "DIR32"
-symbol = "$L63726"
+symbol = "$L63644"
 target = 0x006730ad
 evidence = "EFZ.exe 00675AF7: independently read native jump-table selector 0x63 -> 006730AD; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58763
 type = "DIR32"
-symbol = "$L63741"
+symbol = "$L63658"
 target = 0x00673290
 evidence = "EFZ.exe 00675AFB: independently read native jump-table selector 0x64 -> 00673290; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58767
 type = "DIR32"
-symbol = "$L63751"
+symbol = "$L63667"
 target = 0x006733d0
 evidence = "EFZ.exe 00675AFF: independently read native jump-table selector 0x65 -> 006733D0; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58771
 type = "DIR32"
-symbol = "$L63769"
+symbol = "$L63684"
 target = 0x006735a1
 evidence = "EFZ.exe 00675B03: independently read native jump-table selector 0x66 -> 006735A1; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58775
 type = "DIR32"
-symbol = "$L63793"
+symbol = "$L63707"
 target = 0x00673865
 evidence = "EFZ.exe 00675B07: independently read native jump-table selector 0x67 -> 00673865; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58779
 type = "DIR32"
-symbol = "$L63808"
+symbol = "$L63721"
 target = 0x00673a17
 evidence = "EFZ.exe 00675B0B: independently read native jump-table selector 0x68 -> 00673A17; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58783
 type = "DIR32"
-symbol = "$L63817"
+symbol = "$L63731"
 target = 0x00673b80
 evidence = "EFZ.exe 00675B0F: independently read native jump-table selector 0x69 -> 00673B80; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58787
 type = "DIR32"
-symbol = "$L63836"
+symbol = "$L63749"
 target = 0x00673e40
 evidence = "EFZ.exe 00675B13: independently read native jump-table selector 0x6A -> 00673E40; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58791
 type = "DIR32"
-symbol = "$L63839"
+symbol = "$L63752"
 target = 0x00673eb8
 evidence = "EFZ.exe 00675B17: independently read native jump-table selector 0x6B -> 00673EB8; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58795
 type = "DIR32"
-symbol = "$L63852"
+symbol = "$L63764"
 target = 0x0067401b
 evidence = "EFZ.exe 00675B1B: independently read native jump-table selector 0x6C -> 0067401B; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58799
 type = "DIR32"
-symbol = "$L63865"
+symbol = "$L63776"
 target = 0x0067417e
 evidence = "EFZ.exe 00675B1F: independently read native jump-table selector 0x6D -> 0067417E; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58803
 type = "DIR32"
-symbol = "$L63878"
+symbol = "$L63788"
 target = 0x006742e1
 evidence = "EFZ.exe 00675B23: independently read native jump-table selector 0x6E -> 006742E1; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58807
 type = "DIR32"
-symbol = "$L63897"
+symbol = "$L63806"
 target = 0x006744d5
 evidence = "EFZ.exe 00675B27: independently read native jump-table selector 0x6F -> 006744D5; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58811
 type = "DIR32"
-symbol = "$L63916"
+symbol = "$L63824"
 target = 0x006746e1
 evidence = "EFZ.exe 00675B2B: independently read native jump-table selector 0x70 -> 006746E1; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58815
 type = "DIR32"
-symbol = "$L63947"
+symbol = "$L63854"
 target = 0x00674aab
 evidence = "EFZ.exe 00675B2F: independently read native jump-table selector 0x71 -> 00674AAB; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58819
 type = "DIR32"
-symbol = "$L63963"
+symbol = "$L63869"
 target = 0x00674d65
 evidence = "EFZ.exe 00675B33: independently read native jump-table selector 0x72 -> 00674D65; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58823
 type = "DIR32"
-symbol = "$L63975"
+symbol = "$L63880"
 target = 0x00674f5a
 evidence = "EFZ.exe 00675B37: independently read native jump-table selector 0x73 -> 00674F5A; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58827
 type = "DIR32"
-symbol = "$L64029"
+symbol = "$L63933"
 target = 0x006758ba
 evidence = "EFZ.exe 00675B3B: independently read native jump-table selector 0x74 -> 006758BA; complete compiled local case entry agrees."
 
 [[units.character-19-slot06.relocations]]
 offset = 58831
 type = "DIR32"
-symbol = "$L62485"
+symbol = "$L62484"
 target = 0x0066761c
 evidence = "EFZ.exe 00675B3F: independently read native jump-table selector 0x75 -> 0066761C; complete compiled local case entry agrees."
 
