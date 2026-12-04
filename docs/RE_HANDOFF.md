@@ -7,8 +7,8 @@ in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
 Current handoff focus: close the remaining Slot06 state owners one at a
-time. Kanna Slot06 is now strict Exact after restoring an eliminated
-condition at its register join; apply the same
+time. Kanna and Kano Slot06 are now strict Exact after restoring an
+eliminated condition at each register join; apply the same
 [eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins)
 to the register gaps below, with a complete strict replay before acceptance.
 
@@ -53,7 +53,7 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves five state owners, Scene2 preparation and eight
+The current ledger join leaves four state owners, Scene2 preparation and eight
 graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
 
@@ -62,11 +62,10 @@ from a complete candidate, a sibling owner or an old progress note.
 | Shiori Slot06 / 004136D0 | 63,132 / 63,133 bytes | Fourteen late states; first register gap 0041FC1E. [Natural candidate](../workbench/shiori-state/README.md); full comparison/trace `.analysis/shiori-owner`. No registered complete recipe. |
 | Nagamori Slot06 / 0049D610 | 67,445 / 67,446 bytes | States 306..309, first gap 004AC319. [Candidate and bounded build](../workbench/nagamori-state/README.md); `.analysis/nagamori-state`. No registered complete recipe. |
 | Mai Slot06 / 00607930 | 60,024 / 60,024 bytes | 189 register-byte differences in states 255/256 and 262/263. [Candidate](../workbench/mai-state/README.md); selected unit `character-04-slot06`. |
-| Kano Slot06 / 006429C0 | 69,717 / 69,717 bytes | 125 register-byte differences in states 250/251/254, first 0064C955. [Candidate and full diagnostic](../workbench/kano-state/README.md). |
 | NayukiB Slot06 / 00730710 | 57,459 / 57,459 bytes | 157 byte differences in states257/258, first instruction 0073B0FA. [Candidate](../workbench/nayukib-state/README.md); selected unit `character-17-state-slot06`. |
 | Scene2 PrepareBattle / 0076CA50 | 4,029 / 4,031 bytes | 419 raw differences across full extents. [Candidate and complete driver](../workbench/prepare-battle/README.md); `scene-prepare-battle`. Complete 190-byte path data and 12-byte vtable now verified; condition-first scale writes remain. |
 
-All five state candidates include their full dispatch tables. The normal oracle
+All four state candidates include their full dispatch tables. The normal oracle
 rejects extent mismatches; mapped instruction/register diagnostics are not
 Exact acceptance. Existing READMEs record neutral/rejected source controls.
 Do not repeat those controls without a new prediction.
@@ -171,7 +170,7 @@ for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
 Continue large-owner work, one through strict Exact before another, starting
-with the register-only gaps (Kano, Mai, NayukiB) and then the one-byte extent
+with the register-only gaps (Mai, NayukiB) and then the one-byte extent
 gaps (Shiori, Nagamori). Whole-product linking and runtime comparison remain
 later work.
 

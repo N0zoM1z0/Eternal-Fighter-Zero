@@ -1,7 +1,5 @@
-// Kano Character20::Slot06: workbench reconstruction of full-size native boss.
-// Only explicitly reviewed cases are real source; generated neutral marker
-// cases in the temporary probe are NOT accepted and have no proof credit.
-#include "../../src/CharacterViews.h"
+// Original Kano complete state update at 0x006429C0.
+#include "CharacterViews.h"
 void Character20::Slot06()
 {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;
@@ -3569,7 +3567,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 250: // EXPERIMENTAL Kano 0x0064C750: charged dual-effect special; tail codegen OPEN
+    case 250: // Kano 0x0064C750: charged dual-effect special
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -3608,6 +3606,9 @@ void Character20::Slot06()
             field000c = 0;
             ++field000a;
             attackCollisionResult = 0;
+            if (field000a < 7) {
+                // Startup and charge frames advance normally.
+            }
             if (field000a == 7)
                 field000a = (unsigned short)(field000a - 4);
             if (field000a >= timing.animationFrameCount) {
@@ -3617,7 +3618,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 251: // EXPERIMENTAL Kano 0x0064C999: special resource drain and dual effect
+    case 251: // Kano 0x0064C999: special resource drain and dual effect
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -3657,7 +3658,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 254: // EXPERIMENTAL Kano 0x0064CB5F: charged dual-effect finisher and cancellable launcher
+    case 254: // Kano 0x0064CB5F: charged dual-effect finisher and cancellable launcher
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -3725,7 +3726,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 255: // EXPERIMENTAL Kano 0x0064CEA2: charged dual-effect finisher variant
+    case 255: // Kano 0x0064CEA2: charged dual-effect finisher variant
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -3794,7 +3795,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 256: // EXPERIMENTAL Kano 0x0064D1FC: charged dual-effect finisher variant
+    case 256: // Kano 0x0064D1FC: charged dual-effect finisher variant
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -3863,7 +3864,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 257: // EXPERIMENTAL Kano 0x0064D556: charged aerial finisher with distinct frame19 loop
+    case 257: // Kano 0x0064D556: charged aerial finisher with distinct frame19 loop
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -3934,7 +3935,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 258: // EXPERIMENTAL Kano 0x0064D8D9: repeated aerial finisher with three impact effects
+    case 258: // Kano 0x0064D8D9: repeated aerial finisher with three impact effects
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4030,7 +4031,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 259: // EXPERIMENTAL Kano 0x0064DDBF: charged four-tier multi-impact finisher
+    case 259: // Kano 0x0064DDBF: charged four-tier multi-impact finisher
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4148,7 +4149,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 260: // EXPERIMENTAL Kano 0x0064E3F1: charged paired effect and frame12 -80 launcher
+    case 260: // Kano 0x0064E3F1: charged paired effect and frame12 -80 launcher
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4217,7 +4218,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 261: // EXPERIMENTAL Kano 0x0064E726: charged effect0x1B9 and frame12 resource cost
+    case 261: // Kano 0x0064E726: charged effect0x1B9 and frame12 resource cost
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4287,7 +4288,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 262: // EXPERIMENTAL Kano 0x0064EA72: charged effect0x1BA and 50-meter launch
+    case 262: // Kano 0x0064EA72: charged effect0x1BA and 50-meter launch
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4357,7 +4358,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 263: // EXPERIMENTAL Kano 0x0064EDBE: charged paired effects and frame12 lance
+    case 263: // Kano 0x0064EDBE: charged paired effects and frame12 lance
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4422,7 +4423,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 264: // EXPERIMENTAL Kano 0x0064F0E7: charged extended-range frame12 lance
+    case 264: // Kano 0x0064F0E7: charged extended-range frame12 lance
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4487,7 +4488,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 265: // EXPERIMENTAL Kano original 0x0064F413: triple facing-weighted effects
+    case 265: // Kano 0x0064F413: triple facing-weighted effects
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4522,7 +4523,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 266: // EXPERIMENTAL Kano original 0x0064F5FF: triple facing-weighted effects
+    case 266: // Kano 0x0064F5FF: triple facing-weighted effects
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4557,7 +4558,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 267: // EXPERIMENTAL Kano original 0x0064F7F1: triple facing-weighted effects
+    case 267: // Kano 0x0064F7F1: triple facing-weighted effects
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4592,7 +4593,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 268: // EXPERIMENTAL Kano 0x0064F9E3: airborne deceleration and repeatable hit
+    case 268: // Kano 0x0064F9E3: airborne deceleration and repeatable hit
         if (field000a == 0 && field000c == 0) {
             velocityX *= 0.5;
             velocityY *= 0.5;
@@ -4628,7 +4629,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 269: // EXPERIMENTAL Kano 0x0064FBA2: airborne deceleration and repeatable hit
+    case 269: // Kano 0x0064FBA2: airborne deceleration and repeatable hit
         if (field000a == 0 && field000c == 0) {
             velocityX *= 0.5;
             velocityY *= 0.5;
@@ -4664,7 +4665,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 270: // EXPERIMENTAL Kano 0x0064FD61: resource-backed airborne pulse and four-hit wave
+    case 270: // Kano 0x0064FD61: resource-backed airborne pulse and four-hit wave
         if (field000a == 0 && field000c == 0) {
             velocityX *= 0.5;
             velocityY *= 0.5;
@@ -4740,7 +4741,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 300: // EXPERIMENTAL Kano 0x00650140: super start, charged shockwave and staged finisher
+    case 300: // Kano 0x00650140: super start, charged shockwave and staged finisher
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4826,7 +4827,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 301: // EXPERIMENTAL Kano 0x006505D0: two-k meter super with repeated frame19 strike
+    case 301: // Kano 0x006505D0: two-k meter super with repeated frame19 strike
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4903,7 +4904,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 302: // EXPERIMENTAL Kano 0x00650992: super shock with continuous screen shake
+    case 302: // Kano 0x00650992: super shock with continuous screen shake
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -4977,7 +4978,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 303: // EXPERIMENTAL Kano 0x00650D10: second-stage super with frame14 launch
+    case 303: // Kano 0x00650D10: second-stage super with frame14 launch
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5050,7 +5051,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 304: // EXPERIMENTAL Kano 0x00651084: four-wave super with native vertical shake
+    case 304: // Kano 0x00651084: four-wave super with native vertical shake
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5137,7 +5138,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 305: // EXPERIMENTAL Kano 0x00651533: scene-timed super with repeating local aura
+    case 305: // Kano 0x00651533: scene-timed super with repeating local aura
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5223,7 +5224,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 306: // EXPERIMENTAL Kano 0x00651988: charged super with timed 0x19E follow-ups
+    case 306: // Kano 0x00651988: charged super with timed 0x19E follow-ups
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5287,7 +5288,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 307: // EXPERIMENTAL Kano 0x00651CC5: charged super with timed 0x19F follow-ups
+    case 307: // Kano 0x00651CC5: charged super with timed 0x19F follow-ups
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5351,7 +5352,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 308: // EXPERIMENTAL Kano 0x00652002: timed super with scene timer and 0x1A0 follow-ups
+    case 308: // Kano 0x00652002: timed super with scene timer and 0x1A0 follow-ups
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5418,7 +5419,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 309: // EXPERIMENTAL Kano 0x00652361: stage9 super with local 0x1AE finisher
+    case 309: // Kano 0x00652361: stage9 super with local 0x1AE finisher
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5491,7 +5492,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 312: // EXPERIMENTAL Kano 0x006526DF: stage13 super with frame17 0x1A7 finisher
+    case 312: // Kano 0x006526DF: stage13 super with frame17 0x1A7 finisher
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5564,7 +5565,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 313: // EXPERIMENTAL Kano 0x00652A6D: stage9 super with frame12 0x1AC finisher
+    case 313: // Kano 0x00652A6D: stage9 super with frame12 0x1AC finisher
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5637,7 +5638,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 314: // EXPERIMENTAL Kano 0x00652DEE: shaken frame8 stage super and 0x1B2 launch
+    case 314: // Kano 0x00652DEE: shaken frame8 stage super and 0x1B2 launch
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
@@ -5711,7 +5712,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 315: // EXPERIMENTAL Kano 0x00653171: super impact into opponent throw
+    case 315: // Kano 0x00653171: super impact into opponent throw
         SetHorizontalShake(50, 3);
         if (field000a == 0 && field000c == 0) {
             dashMomentumFlag = 0;
@@ -5760,7 +5761,7 @@ void Character20::Slot06()
         }
         return;
 
-    case 316: // EXPERIMENTAL Kano 0x0065338F: opponent-positioned super throw finisher
+    case 316: // Kano 0x0065338F: opponent-positioned super throw finisher
         SetHorizontalShake(50, 3);
         if (field000a == 0 && field000c == 0)
             pendingCharacterSoundSlot = 27;

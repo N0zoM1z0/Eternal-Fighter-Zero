@@ -2252,145 +2252,35 @@ jump destinations before complete byte checks. Canonical evidence:
 checks neither refresh unrelated stale certificates nor imply full
 linked/runtime equivalence; no full cold replay was run.
 
-### Kano Slot06 partial original-bound state reconstruction
+### Kano Character20 Slot06: complete strict Exact
 
-Original Kano `Character20::Slot06` vtable `0x00788C90` selects
-`[0x006429C0,0x006536B5)` (**68,853 native code bytes**) plus
-137 four-byte switch entries and 316 selector bytes (136 live,
-180 default). Natural source `workbench/kano-state/Character20State.cpp`
-now matches `[0x006429C0,0x0064C750)` = **40,336 original bytes /
-11,096 x86 instructions**, selected SHA-256
-`c919786c0a1cb38c73818936db0dd297c6f02574021224c7a636f59ad7b31f75`.
-Default plus **102 reviewed native live cases** through249.
+`src/Character20State.cpp` reproduces the complete owner at 0x006429C0,
+selected by vtable operand 0x00788C90: 68,853 code bytes through RET
+0x006536B4, 137 address entries at 0x006536B5 and 316 selectors at
+0x006538D9 (136 explicit states, 180 default), 69,717 bytes; eleven CC
+bytes follow before 0x00653A20. The selected `character-20-slot06` replay
+has zero differences and binds all 1,410 fields: 473 direct calls, 798
+floating operands and 139 owned labels. The frame is 0x4A4, receiver EBP-0x54.
+Certificate: `docs/evidence/character-20-slot06-exact.json`.
 
-Pinned VC7.1 `/Od /G6 /MT /Gy /W3` selected checker validates all
-**11,096 original instruction offsets/widths/forms**, **1,032
-internal / 136 outbound native branch targets**, **906 original-
-bound COFF call/float refs** and two switch table operands. The
-candidate stack0x148 differs from full canonical0x4A4 but uses the
-same six-byte instruction width. Selected prefix ONLY, NOT Exact.
+The former 125-byte gap (states 250, 251 and 254) was one register join.
+After state250 advances its frame and clears `attackCollisionResult` (EDX),
+the original frame-7 loop test reuses EDX: two hidden requests, one member
+compared with a constant. The restored arm states the uncharged path:
 
-State249 (822 bytes) now implements Kano's actual complex aerial
-throw: early screen offset/shake, opponent facing inversion,
-frame2/3/4 positional tracking and action state changes, frame5
-`ApplyDamage(1200,500.0)` and opponent X/Y knockback (-1.0,-2.3),
-strict landing >0 and frame12 gravity0.035. The original animations
-and relative/float/direct call operands are native-reviewed.
-**Next state250 begins at `0x0064C750`**. Remaining 34 original
-case bodies, full stack/switch tables/shared return open.
-No cold full replay or credit for neutral probe markers.
+```c
+if (field000a < 7) {
+    // Startup and charge frames advance normally.
+}
+if (field000a == 7)
+    field000a = (unsigned short)(field000a - 4);
+```
 
-#### Kano state254 independent structural island (unaccepted)
-
-State254 native `[0x0064CB5F,0x0064CEA2)` comprises **835 original
-bytes / 223 instruction boundaries**. New natural C++ in the Kano
-workbench reconstructs the full charged dual-effect, resource-cancel,
-frame16 launcher and effect owner/position arithmetic. Scoped script
-`check_case254_shape.py` original-binds **20 internal branches, 3
-shared-return branches and 10 native COFF operands**, and verifies
-all 223 instruction shapes after abstracting EAX/EDX/ECX register
-selection. The original concrete register bytes do **not** match and
-case250 still blocks the strict continuous prefix. Thus case254 is
-**NOT full or partial Exact acceptance** and changes neither formal
-function ledger nor original-bound continuous prefix of 40,336 bytes.
-
-#### Kano cases255–256: native-bound but unaccepted special tiers
-
-The original states255/256 each span 858 bytes and 228 x86
-instructions. The natural workbench C++ now implements original
-charge10000 thresholds with 5000/2500 residues, native effect types
-0x1BC/0x1BD, exactly paired effects0x196/0x197, and 20/50 meter
-cost. A strict-scope register-abstracted checker
-`workbench/kano-state/check_case255_256_shape.py` independently verifies
-**1,716 original bytes / 456 matching x86 instruction positions,
-40 internal jumps, 6 original return jumps and 20 original-bound
-COFF call/float operands**. These are **independent structural
-islands only**, NOT Exact; the continuous selected strict checkpoint
-remains before original state250 at `0x0064C750` (40,336 bytes).
-
-#### Kano state257 independent 899-byte structural island
-
-Kano case257 original `[0x0064D556,0x0064D8D9)` is reconstructed in
-natural C++ and checked by
-`workbench/kano-state/check_case257_shape.py`. **241 native instruction
-positions/widths/register-abstracted forms**, **22 exact local
-branches**, **3 canonical returns**, and **10 original-bound
-COFF/IEEE-754 operands** match. Frame17 launches native effect0x191
-at X+facing*38/Y−45, frame19 rewinds three poses once, with distinct
-field316c counter and effect owner semantics. This is **NOT Exact**:
-concrete register allocation remains open after case250, and the
-strict original prefix stays 40,336 bytes. No formal ledger credit.
-
-#### Kano state257: 899-byte charged finisher structural island
-
-Native case257 `[0x0064D556,0x0064D8D9)` has **899 original code
-bytes / 241 x86 instructions**. Authored natural C++ includes the
-charge/command-cancel sequence, dual `0x196`/`0x197` effects, frame17
-`0x191` launch with facing-dependent X/Y, and frame19 conditional
-three-frame rewind. `check_case257_shape.py` verifies all 241 original
-register-abstracted instruction forms/widths/offsets, **22 internal
-and 3 native shared-return branches**, and **10 original-bound
-call/IEEE-754 operands**. The concrete register assignment still
-differs; this is **NOT Exact**, and does not extend the independently
-strict native prefix past 40,336 bytes (state250 remains open).
-
-#### Kano state258 original-bound triple-impact structural island
-
-New native source case258 covers **1,254 original bytes / 330
-instruction locations** of the 68,853-byte Kano boss. The triple
-0x191 impact effects, frame17 tier, 0x196/0x197 paired startup,
-charge/cancel gates and up-to-two frame19 rewinds are implemented in
-real C++. The independent `check_case258_shape.py` audits **23
-internal + 3 shared-return native jumps, 14 native-bound COFF/float
-operands**, the 330 native opcode forms/widths/positions and pinned
-canonical SHA. Concrete VC7.1 register allocation differs after
-state250; thus **NOT Exact** and it does not expand the independently
-accepted 40,336-byte continuous prefix or full Exact ledger.
-
-#### Kano state259: native five-impact structural island
-
-The natural C++ for state259 covers the full **1,586 original bytes /
-414 x86 instruction positions** of `[0x0064DDBF,0x0064E3F1)`.
-Its real charge10000 and residue2500, three-tier field3138 paths,
-five effect0x191 emissions at distinct Y offsets, meter-10 per hit
-and three-round frame19 rewind were directly reconstructed.
-`check_case259_shape.py` original-binds 414 register-abstracted
-instruction shapes/widths/offsets, **24 internal + 3 shared-return
-branches**, and **18 call/IEEE-754 operands**. These are structural
-island comparisons only, **NOT whole Exact**; the strict original
-Kano prefix remains 40,336 bytes pending case250 closure.
-
-#### Kano case259 original-bound 1,586-byte island (NOT Exact)
-
-The charged special case259 `[0x0064DDBF,0x0064E3F1)` is authored
-in full as natural C++ in the Kano state workbench. Independently
-original-bound diagnostic `check_case259_shape.py` verifies the
-**414 original instruction positions/widths/register-abstracted
-forms**, **24 original in-state jump destinations**, **3 original
-shared-return targets**, and **18 original COFF call/IEEE-754 operands**.
-Its three stages issue five original `0x191` effects at Y−45,
-Y−20/−70 and Y+5/−95, all with X+facing*38, native owner/layer,
-charge residue2500, meter−10, and frame19 looping until field3138=3.
-Correct assignment order was necessary to match compiler instruction
-structure. This is **not native byte Exact**, because state250's
-concrete register mismatch is still open. The strict selected
-original prefix remains 40,336 bytes, unchanged; no formal
-acceptance/ledger credit for this case.
-
-#### Kano case260 independent original-bound island (NOT Exact)
-
-The original 821-byte state260 `[0x0064E3F1,0x0064E726)` is
-now authored as real natural C++ in the Kano Slot06 workbench.
-Its `check_case260_shape.py` confirms **all 220 original x86
-instruction positions/widths/register-abstracted forms**, **20
-internal branch destinations**, **3 shared-return paths**, **9
-independent original COFF call/IEEE-754 operands** including
-500.0 and -80.0 double constants. The frame12 effect0x1B8
-at raw positionX/Y=-80.0 and native sound/counter writes were
-carefully reconstructed; ordering of original frame7 reset,
-frame3 paired effects and `effect.owner`/facing mattered. **Not
-native Exact** until state250's concrete-register phase is solved;
-strict contiguous original-bound prefix remains 40,336 bytes.
+States 251 and 254 needed no change; their differences were the same
+cursor offset carried through the following arms. Earlier equality,
+comma-sequenced clears and `else`-structured continuations were byte-neutral
+because they added no requests. The per-state structural island notes and
+shape checkers from the construction phase were retired with the workbench.
 
 ### Kano Character20 Slot08: 765-byte native Exact meter/effect controller
 
@@ -2431,237 +2321,6 @@ complete owner extent and all 16 relocations were reviewed before
 registration. Proof: `docs/evidence/character-20-slot08-exact.json`.
 This is complete codegen Exact for one owner, not whole-game runtime
 or linkage equivalence.
-
-#### Kano states261/262 original-bound paired launcher islands
-
-Native cases261/262 each comprise **844 original code bytes / 225
-instruction locations**. Their fully authored natural C++ includes
-original distinct full-charge residue5000/2500, frame12 effects
-0x1B9/0x1BA, and native 20/50 meter cost, while preserving separate
-sound and effect-counter write ordering. Original-bound audit
-`workbench/kano-state/check_case261_262_shape.py` verifies **450
-instruction positions/register-abstracted forms, 40 internal and
-6 shared-return native jumps, and 18 original COFF call/float
-operands**. This is a native structural island, **NOT full Exact**;
-the real stack and original case250 compiler phase remain open.
-
-#### Kano states263/264 native structural islands
-
-Authored C++ now includes the native **809/812-byte cases263/264**
-with distinct frame12 0x199 launcher X offsets ±110/160 (facing),
-Y=−40, charge+300 frames3–5, frame6 reset, and original animation
-rewind. Dedicated `check_case263_264_shape.py` original-binds **434
-original instruction offsets/forms/widths**, **38 internal plus 4
-canonical shared-return branches**, and **16 original COFF call/float
-operands**, using both canonical SHA-256 extents. The register-
-abstracted shape matches, but concrete-register bytes are not Exact;
-the strict prefix still ends before case250 (40,336 bytes).
-
-#### Kano states265–267: triple-effect attack islands
-
-Three original native Kano cases have fully authored natural C++:
-265 (492 bytes), 266 (498), 267 (498), each 132 original x86
-instructions. They emit three layer1/group2 effect0x1A2 images at
-frame3 with distinct original facing-scaled X ranges and Y offsets
--480, -520, -530; native completion returns to state0 with exact
-pose/face call ordering. `check_case265_267_shape.py` independently
-pins three original SHA-256 subranges and matches **396 native
-instruction offsets/forms/widths**, **18 local + 3 shared-return
-branches**, and **24 original-bound COFF REL32 calls**. This is a
-structural island only, NOT full Exact, due pending native concrete
-register closure after case250; 40,336 strict Boss prefix unchanged.
-
-#### Kano states268–269: original airborne recovery islands
-
-Both native 447-byte case bodies (268 and269, 123 x86 instructions
-each) are natural C++ with original entry velocityX/Y×0.5,
-gravity0.01, meter+45, effect0x197 at frame2, frame7 three-tier
-loop, and gravity0.035/state9 exit. The original-bound checker
-`check_case268_269_shape.py` pins both original SHA-256 hashes,
-**246 instruction offsets/widths and register-abstracted forms**,
-**16 internal and 4 shared-return branches** and **12 native COFF
-call/float references**. Structural island only, **NOT Exact**;
-strict contiguous Boss prefix remains 40,336 bytes.
-
-#### Kano state270 resource-backed four-pulse airborne structural island
-
-Original `[0x0064FD61,0x00650140)` is **991 code bytes / 265 x86
-instructions**. New C++ restores native resource spending by
-field0120, context effect0x21, frame2/field313c-triggered four
-local0x197 effects, velocity/landing gravity updates and frame7
-repetition. Original-bound checker `check_case270_shape.py` confirms
-265 native instruction offsets/widths/register-abstracted forms,
-**14 original internal and 2 shared-return branches**, **17 independently
-native-bound COFF call/IEEE-754 operands**, and the canonical
-SHA-256. This is **NOT full Exact** due to the unresolved case250
-concrete-register phase; 40,336-byte strict contiguous prefix is
-unchanged.
-
-#### Kano state270 original-bound airborne multiwave island
-
-The source-authored Kano state270 spans original
-`[0x0064FD61,0x00650140)`, **991 native bytes / 265 x86 instruction
-positions**. Its original first-frame half-speed, resource cost,
-stage effect0x21 and four follow-on effect0x197 bursts at staged
-field313c intervals are implemented in real C++. The independent
-`workbench/kano-state/check_case270_shape.py` validates **265
-original register-abstracted instruction forms, 14 internal and 2
-shared-return branches, 17 original-bound COFF call/float operands**
-and the pinned native SHA. This is a structural island, **NOT full
-Exact**; the strict Kano code prefix remains 40,336 bytes pending
-case250 compiler-register closure.
-
-#### Kano case300: super-sequence structural native island
-
-State300 original `[0x00650140,0x006505D0)` is **1,168 machine-code
-bytes / 305 original x86 instructions**. The authored natural C++
-restores hitstop, resource spend1000, stage impact/tint, a frame3
-paired local effect, charge10000 fast-forward and multi-path frame16
-impact with frame18 rewinds. The selected
-`workbench/kano-state/check_case300_shape.py` binds all **305 original
-instruction offsets/widths/forms**, **27 internal + 2 shared-return
-jumps** and **13 original COFF call/IEEE-754 operands**. Concrete
-register allocation still differs in the original state250 phase,
-so this is native-bound structural evidence, **NOT full Exact**;
-strict continuous Kano prefix remains **40,336 bytes**.
-
-#### Kano state300 native-bound super startup island
-
-New natural C++ reconstructs the full **1,168 original code bytes /
-305 x86 instruction positions** of Kano state300 at
-`[0x00650140,0x006505D0)`. It includes authentic frame13 freeze,
-1,000-meter cost, SetTint and effect0x44, frame3 paired local effects,
-frame16 0x1C7 and tiered animation rewinds. Scoped
-`check_case300_shape.py` pins all **305 instruction widths/offsets
-and register-abstracted forms**, **27 original internal plus 2
-shared-return branches**, **13 true COFF call/IEEE-754 operands** and
-canonical SHA. This is a separate original-bound **structural island,
-NOT complete Exact** while the strict Boss prefix remains 40,336 bytes.
-
-#### Kano state301 original-bound second-tier super island
-
-Natural Kano `Slot06` C++ now includes state301 original
-`[0x006505D0,0x00650992)` = **962 code bytes / 254 x86 instruction
-positions**, with distinct 2,000-meter freeze/tint sequence,
-context0x45/palette5, frame15 0x1A3 local pulse and six-round
-frame19 repetition. Native checker `check_case301_shape.py`
-independently validates the pinned SHA, **254 native instruction
-widths/offsets/register-abstracted forms**, **20 internal and 2
-shared-return jumps**, and **13 native COFF call/float references**.
-This is a structural island, **NOT complete original-owner Exact**;
-the strict selected contiguous Boss prefix remains 40,336 bytes.
-
-#### Kano state302: shaken super native structural island
-
-Case302 `[0x00650992,0x00650D10)` is **894 bytes / 235 original
-x86 instructions** of natural C++ including unconditional
-`SetHorizontalShake(50,3)`, meter−3000 at frame10, stage0x46
-palette0x40, frame13 effect0x1C1 and original `field0030=1`
-effect payload. `check_case302_shape.py` verifies **235 original
-instruction widths/forms/positions**, **18 native internal and 2
-shared-return jumps**, and **13 original-bound REL32 operands**.
-This is a register-abstracted structural island, **NOT full Exact**;
-state250 still blocks the strict 40,336-byte continuous prefix.
-
-#### Kano state303 884-byte super-launch structural island
-
-The natural C++ state303 reproduces **884 original code bytes /
-233 native instruction boundaries** at `[0x00650D10,0x00651084)`.
-It implements native frame13 freeze/tint/spend1000 plus frame14
-0x19C local launcher and charges/rewinds. Scoped
-`check_case303_shape.py` confirms native SHA, **233 x86 register-
-abstracted opcode forms/widths/offsets**, **18 internal and 2 shared-
-return original branches**, and **13 direct-call COFF operands**.
-This remains a structural island; concrete-register parity and
-whole Boss Exact are still open at state250.
-
-#### Kano state304 1,199-byte original-bound four-wave super island
-
-New natural C++ state304 `[0x00651084,0x00651533)` rebuilds the
-original **1,199-byte / 316-instruction** super with frame9 freeze,
-2,000-meter cost, frame13 four local effect launches and
-SetVerticalShake(4,0). Focused `check_case304_shape.py` original-
-binds **316 register-abstracted native x86 instruction positions/
-widths/forms**, **18 internal and 2 shared-return branches**,
-**20 COFF call/float references** and canonical native SHA.
-It remains an independent structural island, NOT whole-function
-Exact while state250 has unresolved concrete VC7.1 registers.
-
-#### Kano state305: 1,109-byte original-bound timed-aura super island
-
-Authored natural C++ reconstructs Kano state305 native
-`[0x00651533,0x00651988)` with **1,109 bytes / 292 x86 instruction
-positions**. It restores 3,000-meter freeze/tint/context effect,
-frame13 0x1C2 aura launch with 600-tick field3160 timer,
-`Context::SetSceneTimer(15)` and two independent frame12/17 loop
-bounds. Scoped `check_case305_shape.py` original-binds **292 x86
-widths/offsets/register-abstracted forms**, **23 internal + 2
-shared-return branches**, **14 COFF call/float operands** and
-canonical native SHA. This is structural evidence, **NOT complete
-Exact** while case250 concrete registers remain unclosed.
-
-#### Kano case305: original-bound 1,109-byte timed super
-
-Natural Kano C++ now includes original state305
-`[0x00651533,0x00651988)` (1,109 code bytes / 292 x86
-instructions). It has the original 3,000 meter expenditure,
-frame13 local0x1C2 aura, repeated frame12/17 states and
-`SetSceneTimer(15)` during later frames. Scoped
-`check_case305_shape.py` verifies 292 original register-abstracted
-instruction positions/widths/forms, **23 internal and 2 shared-return
-branches**, **14 independently bound call/float operands**, original
-SHA. As with other case250-gapped states this is structural source
-evidence, **NOT full Exact**; strict prefix remains 40,336 bytes.
-
-#### Kano cases306/307 timed super follow-up structural islands
-
-Two real C++ cases `[0x00651988,0x00651CC5)` and
-`[0x00651CC5,0x00652002)` restore **1,658 original native bytes /
-416 x86 instructions** with original frame2 120-hitstun impact,
-charge+200 and timed aura loops. State306 uses meter−1000/0x19E,
-3 aura launches and invulnerability15; state307 uses
-meter−2000/0x19F, 4 launches and invulnerability45. Independent
-`check_case306_307_shape.py` freezes native SHA-256 boundaries,
-all 416 register-abstracted instruction forms/widths/offsets,
-38 internal and 2 return branches and 18 original COFF call refs.
-These are structural islands, **NOT accepted full Exact**; the strict
-original-bound Kano prefix remains 40,336 bytes before state250.
-
-#### Kano state308/309 original-bound super islands
-
-Source-authored Kano states308/309 cover **863+894=1,757
-native bytes / 454 real x86 instructions**, respectively a
-scene-timed meter−3000 0x1A0 aura and a stage9 meter−2000
-frame12 0x1AE strike. The dedicated
-`workbench/kano-state/check_case308_309_shape.py` validates original
-SHA-256, all 454 original instruction widths/offsets and register-
-abstracted opcode forms, **38 internal and 3 canonical shared-return
-branches**, and **23 independently bound original REL32 calls**.
-State312 is currently an authored draft but awaits original-sized
-return jump closure; it is not counted in this proof. These are
-structural islands only; **NOT full-owner Exact**. The strict Kano
-prefix remains 40,336 bytes pending original case250.
-
-#### Kano Slot06 complete 136-case structural reconstruction (NOT Exact)
-
-Natural `workbench/kano-state/Character20State.cpp` now implements
-**every one of 136 native live case IDs**. The pinned native VC7.1
-compile reserves the original **0x4A4** frame and produces **68,853
-code bytes + 548 native pointer-table bytes + 316 selector bytes**.
-The independent original-bound `check_full_shape.py` verifies **all
-18,634 native x86 instruction offsets/widths/abstracted forms, 1,810
-relative branch targets, 1,271 original direct-call/float COFF
-operands and 139 local switch/dispatch relocations**. Every table
-pointer resolves to the original selector target, and all **316
-selector bytes** match original exactly.
-
-**No full Exact claim:** **125 non-relocation code bytes** remain
-concretely different within **123 x86 instructions** of native
-cases250 (17), 251 (79), 254 (27). The strict original-bound
-continuous prefix remains **40,336 bytes**; the rest is full-source
-structural matching only, not accepted complete reconstruction.
-The compiler-register expression ordering and a future full strict
-replay remain open. No all-unit cold replay or fake probe markers.
 
 ### Kano Character20 Slot01: 1,643-byte original Exact three-layer gauge renderer
 
