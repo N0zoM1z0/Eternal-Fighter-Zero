@@ -9294,6 +9294,19 @@ base, `pitch * 239`, `pitch * 478` and the unused 320/240 dimensions. The
 `__asm` block is the original bottom-right-first 2x expansion.
 Certificate: `docs/evidence/video-convert-back-buffer-exact.json`.
 
+#### Video::DrawSurface: strict Exact
+
+`src/VideoCharacterDraw.cpp` reproduces all 799 bytes at 0x00409A90 (no
+relocations). C code clips both rectangles to 320x240, optionally mirrors the
+source columns, locks the source (flags 0x11) and back surface (flag 1), then
+selects one of three original `__asm` row loops: mirrored keyed, keyed (both
+skip bytes equal to the key in AH) or plain copy; both surfaces are unlocked.
+The native frame needs three scope levels: {sourceLock, destinationLock,
+destinationPixels}, {rows, width, newRight, originalSourceRight, result} and
+{sourcePixels, key}, with names chosen by the name-hash rule below.
+Certificate: `docs/evidence/video-draw-surface-exact.json`. The other four
+renderers in this TU are still C candidates; replay DrawSurface after any TU edit.
+
 #### VC7.1 /Od local slots follow a name hash
 
 Within one scope VC7.1 `/Od` assigns frame slots in the order of a fixed

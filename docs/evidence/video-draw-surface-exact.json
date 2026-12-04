@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "Final-source selected serial pinned VC7.1 native replay of video-draw-surface; complete original instructions, branches and inline-assembly loops reviewed.",
+  "boundary_review": {
+    "address": "0x00409A90",
+    "exclusive_end": "0x00409DAF",
+    "size": 799,
+    "relocations": 0,
+    "frame": "0x104",
+    "saved_registers": [
+      "EBX",
+      "ESI",
+      "EDI (compiler saves for the inline assembly)"
+    ],
+    "return": "RET 0x2C",
+    "inline_assembly": {
+      "ranges": [
+        "0x00409CA0..0x00409CE6",
+        "0x00409CE8..0x00409D25",
+        "0x00409D27..0x00409D5A"
+      ],
+      "evidence": "Three push/pop-wrapped register row loops (mirrored keyed, keyed, plain) with the color key in AH and DEC/JNS counters; VC7.1 /Od C code cannot produce them."
+    },
+    "local_layout": "sourceLock EBP-0x70, destinationLock -0xE0, destinationPixels -0xE4, rows -0xE8, width -0xEC, newRight -0xF0, result -0xF4, originalSourceRight -0xF8, sourcePixels -0xFC, key -0xFD; three scope levels and names chosen from measured VC7.1 name-hash slot order",
+    "sha256": "86cd5a97542710993a76f84f262a3e59d5098bbd27e9c563a52705d4d36625f0"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 799,
+      "matched_bytes": 799,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [],
+      "relocated_sha256": "86cd5a97542710993a76f84f262a3e59d5098bbd27e9c563a52705d4d36625f0",
+      "target_extent_sha256": "86cd5a97542710993a76f84f262a3e59d5098bbd27e9c563a52705d4d36625f0",
+      "unit": "video-draw-surface",
+      "symbol": "?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z",
+      "target_address": "0x00409A90",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "732ec106fd26bb1b9d3cbeea132b391e5ccb465b23b48e15676278f3253cb66a",
+      "source_sha256": "5176c5f4cd97fc726c1282d7a218f7e690dfcc14e1109a5375e8af696492fe06",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d9d08067c68d73567f5e305665a6387c0101338a5497ab43675ecff6673807b",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "bc573a7119e803a8883063bfe5e450caa150aff08114e80f82b47d4aa1d12b0d",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

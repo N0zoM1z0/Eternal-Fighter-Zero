@@ -6,12 +6,12 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
-Current handoff focus: the six remaining Video renderers. All large Slot06
+Current handoff focus: the five remaining Video renderers. All large Slot06
 state owners and Scene2 PrepareBattle are now strict Exact; the last seven
 closed by restoring eliminated conditions at their register joins under the
 [eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins).
-The renderers' originals used inline assembly; FillRectangle and
-ConvertBackBuffer are now Exact with genuine `__asm` loops under the
+The renderers' originals used inline assembly; FillRectangle,
+ConvertBackBuffer and DrawSurface are now Exact with genuine `__asm` loops under the
 [renderer inline-assembly policy](KNOWLEDGE_BASE.md#video-renderer-inline-assembly).
 
 ## Working rules and entry points
@@ -55,15 +55,15 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves six graphics owners. Use generated progress for totals; do not infer acceptance
+The current ledger join leaves five graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
 
 The normal oracle rejects extent mismatches; mapped instruction/register
 diagnostics are not Exact acceptance. Existing READMEs record neutral/rejected source controls.
 Do not repeat those controls without a new prediction.
 
-The six graphics owners are the surface-transfer renderers at
-00409A90..0040AAE0; all use inline assembly in the original. Local slot order
+The five graphics owners are the surface-transfer renderers at
+00409DB0..0040AAE0; all use inline assembly in the original. Local slot order
 follows a measurable name hash; see the KB note and `.analysis/stack-probe`. DrawRemappedLine is now
 [complete Exact](KNOWLEDGE_BASE.md#video-exact-remapped-line) after a selected
 761-byte replay with all four fields; keep its isolated Video view.
