@@ -4645,7 +4645,7 @@ targets inside the function. The shared epilogue RET at
 Whole-original target SHA-256:
 fd248e424f2ebcdddb59462a3101f653e9931e4053d53eb2af9a067e2c0bb286.
 
-Complete natural C++ source is now **src/Character09Input.cpp**.
+Complete natural C++ source is now **src/Character09Effects.cpp**.
 The pinned VC7.1 /Od /G6 /MT /Gy /W3 compiled source
 matches **11,119/11,119 original bytes, 2,815 original
 instructions, the original 0x14 stack frame and 95/95
@@ -4764,7 +4764,7 @@ not a claim of complete-game linkage or runtime equivalence.
 Three additional Sayuri/Character09 virtual functions have been restored
 from the canonical vtable at 0x00788138. Slot01 at vtable 0x0078813C
 selects [0x004492F0,0x004492FB), **11 bytes** of empty natural
-C++ code in src/Character09Delegates.cpp; the five following CC
+C++ code in src/Character09Effects.cpp; the five following CC
 alignment bytes are excluded. Slot03 at 0x00788144 selects
 [0x00446760,0x00446773), **19 bytes**, delegating to
 Secondary::UpdateLocomotionState at original 0x0040E740.

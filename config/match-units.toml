@@ -133180,9 +133180,9 @@ evidence = "Original EFZ.exe CALL displacement at 0x00446756 directs to reviewed
 [units.character-09-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character09Input.cpp"
+source = "src/Character09Effects.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-09-slot04/Character09Input.obj"
+object = "build/match-units/character-09-slot04/Character09Effects.obj"
 symbol = "?Slot04@Character09@@UAEXXZ"
 target_address = 0x00446780
 size = 11119
@@ -133855,9 +133855,9 @@ evidence = "EFZ.exe original operand at 0x004492DE, reviewed direct authored cal
 [units.character-09-slot01]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character09Delegates.cpp"
+source = "src/Character09Effects.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-09-slot01/Character09Delegates.obj"
+object = "build/match-units/character-09-slot01/Character09Effects.obj"
 symbol = "?Slot01@Character09@@UAEXXZ"
 target_address = 0x004492F0
 size = 11
@@ -133865,9 +133865,9 @@ size = 11
 [units.character-09-slot03]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character09Delegates.cpp"
+source = "src/Character09Effects.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-09-slot03/Character09Delegates.obj"
+object = "build/match-units/character-09-slot03/Character09Effects.obj"
 symbol = "?Slot03@Character09@@UAEXXZ"
 target_address = 0x00446760
 size = 19
