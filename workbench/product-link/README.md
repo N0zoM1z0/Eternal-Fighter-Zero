@@ -47,11 +47,15 @@ link also uses `/DEBUG /INCREMENTAL:NO /PDBALTPATH:D:\nonotaro\works\EFZ\EFZ.pdb
 `dinput.lib`. Imports, all function addresses and the `.rdata` prefix up to
 0x00787BCC match; about 5,200 `.text` bytes (data operands only) differ.
 
-Remaining differences: `data_runs.py` lists objects whose original data is
-split by other objects' data. Each is a TU-partition mismatch (for example
-`SecondaryLoaders.cpp` defines path strings that the original emitted
-before Secondary's vtable but uses ±100.0f literals that the original
-emitted after Secondary's state literals); fix by moving data-only
-definitions into separate TUs as the existing `*Paths.cpp` TUs do, then
-replay the affected units. Then `.data`/`.bss` order, the CodeView GUID and
-timestamps (not reproducible by any link: per-build values).
+Remaining differences: without `object-order.txt` the link keeps code
+order, which is the original object order (imports identical). Under it,
+`data_inversions.py` lists original `.rdata` runs whose defining object comes
+earlier in the link than the previous run's object. A class's strings spread
+over several of our TUs and followed by its vtable show that the original
+compiled them as one TU: `merge_tu.py NEW LO HI` moves every unit function in
+an original address range into one source in address order (then replay all
+affected units under one profile and relabel). Secondary
+(0x0040E630..0x004136CF, 54 functions from 16 files) was merged this way and
+is now one contiguous run with its vtable. Data-only `*Messages`/`*Paths`
+TUs belong to the code TUs around their original data. Then `.data`/`.bss`
+order, the CodeView GUID and timestamps (per-build values).

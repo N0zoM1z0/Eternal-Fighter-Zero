@@ -12623,9 +12623,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently re
 [units.secondary-construct]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-construct/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-construct/Secondary.obj"
 symbol = "??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
 target_address = 0x0040eae0
 size = 463
@@ -12689,9 +12689,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-destruct]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-destruct/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-destruct/Secondary.obj"
 symbol = "??1Secondary@@QAE@XZ"
 target_address = 0x0040ecb0
 size = 313
@@ -12734,9 +12734,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-sequence-construct]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-sequence-construct/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-sequence-construct/Secondary.obj"
 symbol = "??0SecondarySequence@@QAE@XZ"
 target_address = 0x00412820
 size = 24
@@ -12744,9 +12744,9 @@ size = 24
 [units.secondary-sequence-destruct]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-sequence-destruct/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-sequence-destruct/Secondary.obj"
 symbol = "??1SecondarySequence@@QAE@XZ"
 target_address = 0x004128e0
 size = 43
@@ -12761,9 +12761,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-sequence-vector-delete]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-sequence-vector-delete/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-sequence-vector-delete/Secondary.obj"
 symbol = "??_ESecondarySequence@@QAEPAXI@Z"
 target_address = 0x00412870
 size = 106
@@ -12806,9 +12806,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-input-construct]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-input-construct/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-input-construct/Secondary.obj"
 symbol = "??0SecondaryTrail@@QAE@XZ"
 target_address = 0x00412840
 size = 39
@@ -12816,9 +12816,9 @@ size = 39
 [units.secondary-input-finish]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-input-finish/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-input-finish/Secondary.obj"
 symbol = "?FinishSample@SecondaryTrail@@QAEXXZ"
 target_address = 0x00412910
 size = 32
@@ -12826,9 +12826,9 @@ size = 32
 [units.secondary-reset-pose]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLifetime.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-reset-pose/SecondaryLifetime.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-reset-pose/Secondary.obj"
 symbol = "?ResetPose@Secondary@@UAEXXZ"
 target_address = 0x0040f110
 size = 84
@@ -12850,9 +12850,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-reset-frame]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-reset-frame/SecondaryState.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-reset-frame/Secondary.obj"
 symbol = "?ResetFrame@Secondary@@QAEXXZ"
 target_address = 0x0040f1e0
 size = 74
@@ -12895,9 +12895,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-initialize-state]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-initialize-state/SecondaryState.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-initialize-state/Secondary.obj"
 symbol = "?InitializeState@Secondary@@UAEXXZ"
 target_address = 0x0040edf0
 size = 795
@@ -12961,9 +12961,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-emit-local-effect]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-emit-local-effect/SecondaryState.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-emit-local-effect/Secondary.obj"
 symbol = "?EmitLocalEffect@Secondary@@UAEXPAUSecondaryEffectSpawn@@@Z"
 target_address = 0x00412b10
 size = 846
@@ -13020,9 +13020,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-remove-local-effect]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-remove-local-effect/SecondaryState.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-remove-local-effect/Secondary.obj"
 symbol = "?RemoveLocalEffect@Secondary@@UAEXF@Z"
 target_address = 0x00412e60
 size = 167
@@ -13030,9 +13030,9 @@ size = 167
 [units.secondary-advance-local-effect]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-advance-local-effect/SecondaryState.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-advance-local-effect/Secondary.obj"
 symbol = "?AdvanceEffectWrite@Secondary@@QAEXXZ"
 target_address = 0x00412f10
 size = 292
@@ -13040,9 +13040,9 @@ size = 292
 [units.secondary-clear-local-effects]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-clear-local-effects/SecondaryState.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-clear-local-effects/Secondary.obj"
 symbol = "?ClearLocalEffects@Secondary@@QAEXXZ"
 target_address = 0x00413040
 size = 73
@@ -13050,9 +13050,9 @@ size = 73
 [units.secondary-load-resources]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryResources.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-load-resources/SecondaryResources.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-load-resources/Secondary.obj"
 symbol = "?LoadResources@Secondary@@UAEXXZ"
 target_address = 0x00410b70
 size = 1286
@@ -13612,9 +13612,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#shared-character-base; independently reviewed
 [units.secondary-load-images]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLoaders.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
-object = "build/match-units/secondary-load-images/SecondaryLoaders.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-load-images/Secondary.obj"
 symbol = "?LoadImages@Secondary@@QAEXXZ"
 target_address = 0x00411080
 size = 1560
@@ -14049,9 +14049,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-resource-loaders; independently rev
 [units.secondary-load-patterns]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLoaders.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
-object = "build/match-units/secondary-load-patterns/SecondaryLoaders.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-load-patterns/Secondary.obj"
 symbol = "?LoadPatterns@Secondary@@QAEXXZ"
 target_address = 0x004116a0
 size = 1079
@@ -14381,9 +14381,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-resource-loaders; independently rev
 [units.secondary-load-sounds]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLoaders.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
-object = "build/match-units/secondary-load-sounds/SecondaryLoaders.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-load-sounds/Secondary.obj"
 symbol = "?LoadSounds@Secondary@@QAEXXZ"
 target_address = 0x00411ae0
 size = 241
@@ -14482,9 +14482,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-resource-loaders; independently rev
 [units.secondary-sequence-allocate]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SecondaryLoaders.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
-object = "build/match-units/secondary-sequence-allocate/SecondaryLoaders.obj"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-sequence-allocate/Secondary.obj"
 symbol = "?Allocate@SecondarySequence@@QAEXH@Z"
 target_address = 0x00412ad0
 size = 51
@@ -14602,10 +14602,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-resource-loaders; independently rev
 
 [units.secondary-update-input]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryInput.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-update-input/SecondaryInput.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-update-input/Secondary.obj"
 symbol = "?UpdateInput@Secondary@@QAEXXZ"
 target_address = 0x00411be0
 size = 1467
@@ -14640,30 +14640,30 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-input-trails-and-rendering; indepen
 
 [units.secondary-trail-capture]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryInput.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-trail-capture/SecondaryInput.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-trail-capture/Secondary.obj"
 symbol = "?Capture@SecondaryTrail@@QAEXPBVSecondaryPose@@@Z"
 target_address = 0x00412930
 size = 212
 
 [units.secondary-trail-begin]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryInput.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-trail-begin/SecondaryInput.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-trail-begin/Secondary.obj"
 symbol = "?Begin@SecondaryTrail@@QAEXPBVSecondaryPose@@E@Z"
 target_address = 0x00412a10
 size = 177
 
 [units.secondary-advance-trail]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryInput.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-advance-trail/SecondaryInput.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-advance-trail/Secondary.obj"
 symbol = "?AdvanceTrail@Secondary@@QAEXXZ"
 target_address = 0x00410940
 size = 134
@@ -14677,10 +14677,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-input-trails-and-rendering; indepen
 
 [units.secondary-start-trail]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryInput.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-start-trail/SecondaryInput.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-start-trail/Secondary.obj"
 symbol = "?StartTrail@Secondary@@QAEXE@Z"
 target_address = 0x004109d0
 size = 61
@@ -14694,10 +14694,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-input-trails-and-rendering; indepen
 
 [units.secondary-render]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryRender.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-render/SecondaryRender.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-render/Secondary.obj"
 symbol = "?Render@Secondary@@QAEXHH@Z"
 target_address = 0x004121a0
 size = 1649
@@ -14795,10 +14795,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-input-trails-and-rendering; indepen
 
 [units.secondary-dispatch-state]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-dispatch-state/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-dispatch-state/Secondary.obj"
 symbol = "?DispatchState@Secondary@@QAEXXZ"
 target_address = 0x0040f230
 size = 575
@@ -14854,10 +14854,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-frame-state-and-movement; independe
 
 [units.secondary-check-air-action]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-check-air-action/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-check-air-action/Secondary.obj"
 symbol = "?CheckAirAction@Secondary@@QAEXXZ"
 target_address = 0x0040f470
 size = 262
@@ -14871,10 +14871,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-frame-state-and-movement; independe
 
 [units.secondary-update-movement]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-update-movement/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-update-movement/Secondary.obj"
 symbol = "?UpdateMovement@Secondary@@QAEXXZ"
 target_address = 0x0040f580
 size = 1012
@@ -14972,10 +14972,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-frame-state-and-movement; independe
 
 [units.secondary-update-timers]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-update-timers/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-update-timers/Secondary.obj"
 symbol = "?UpdateTimers@Secondary@@QAEXXZ"
 target_address = 0x0040f980
 size = 1509
@@ -15115,10 +15115,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-frame-state-and-movement; independe
 
 [units.secondary-collision-side]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-collision-side/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-collision-side/Secondary.obj"
 symbol = "?CollisionSide@Secondary@@QAEDXZ"
 target_address = 0x0040ff70
 size = 222
@@ -15167,50 +15167,50 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-frame-state-and-movement; independe
 
 [units.secondary-state-group-a]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-state-group-a/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-state-group-a/Secondary.obj"
 symbol = "?IsStateGroupA@Secondary@@QAEHXZ"
 target_address = 0x00410340
 size = 91
 
 [units.secondary-state-group-b]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-state-group-b/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-state-group-b/Secondary.obj"
 symbol = "?IsStateGroupB@Secondary@@QAEHXZ"
 target_address = 0x004103a0
 size = 126
 
 [units.secondary-clear-buffered-buttons]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-clear-buffered-buttons/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-clear-buffered-buttons/Secondary.obj"
 symbol = "?ClearBufferedButtons@Secondary@@QAEXXZ"
 target_address = 0x0040f170
 size = 31
 
 [units.secondary-clear-input-history]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-clear-input-history/SecondaryFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-clear-input-history/Secondary.obj"
 symbol = "?ClearInputHistory@Secondary@@QAEXXZ"
 target_address = 0x0040f190
 size = 67
 
 [units.secondary-can-guard]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-can-guard/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-can-guard/Secondary.obj"
 symbol = "?CanGuard@Secondary@@QAEHPBUSecondaryFrame@@0@Z"
 target_address = 0x00410050
 size = 149
@@ -15231,10 +15231,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-guard-input]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-guard-input/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-guard-input/Secondary.obj"
 symbol = "?GuardInput@Secondary@@QAEHPBUSecondaryFrame@@@Z"
 target_address = 0x004100f0
 size = 494
@@ -15297,10 +15297,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-air-action-ready]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-air-action-ready/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-air-action-ready/Secondary.obj"
 symbol = "?AirActionReady@Secondary@@QAEHXZ"
 target_address = 0x004102e0
 size = 89
@@ -15321,20 +15321,20 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-state-group-c]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-state-group-c/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-state-group-c/Secondary.obj"
 symbol = "?IsStateGroupC@Secondary@@QAEHXZ"
 target_address = 0x00410420
 size = 91
 
 [units.secondary-damage-factor]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-damage-factor/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-damage-factor/Secondary.obj"
 symbol = "?DamageFactor@Secondary@@QAENXZ"
 target_address = 0x00410480
 size = 163
@@ -15404,10 +15404,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-health-factor]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-health-factor/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-health-factor/Secondary.obj"
 symbol = "?HealthFactor@Secondary@@QAENXZ"
 target_address = 0x00410530
 size = 47
@@ -15435,10 +15435,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-combo-factor]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-combo-factor/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-combo-factor/Secondary.obj"
 symbol = "?ComboFactor@Secondary@@QAENXZ"
 target_address = 0x00410560
 size = 62
@@ -15473,10 +15473,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-apply-damage]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-apply-damage/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-apply-damage/Secondary.obj"
 symbol = "?ApplyDamage@Secondary@@QAEXHN@Z"
 target_address = 0x004105a0
 size = 489
@@ -15546,10 +15546,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-award-combo-score]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-award-combo-score/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-award-combo-score/Secondary.obj"
 symbol = "?AwardComboScore@Secondary@@QAEXPBUSecondaryFrame@@@Z"
 target_address = 0x00410790
 size = 172
@@ -15563,20 +15563,20 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-add-score]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-add-score/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-add-score/Secondary.obj"
 symbol = "?AddScore@Secondary@@QAEXI@Z"
 target_address = 0x00410840
 size = 96
 
 [units.secondary-random-range]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryCombat.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-random-range/SecondaryCombat.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-random-range/Secondary.obj"
 symbol = "?RandomRange@Secondary@@QAEFFF@Z"
 target_address = 0x004108a0
 size = 148
@@ -15604,10 +15604,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-guard-damage-and-score; independent
 
 [units.secondary-render-local-effects]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryLocalRender.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-render-local-effects/SecondaryLocalRender.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-render-local-effects/Secondary.obj"
 symbol = "?RenderLocalEffects@Secondary@@QAEXHHE@Z"
 target_address = 0x00413100
 size = 1488
@@ -15670,10 +15670,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#character-local-effects-and-shiori-constructi
 
 [units.secondary-reset-local-effect-spawn]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondarySpawn.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-reset-local-effect-spawn/SecondarySpawn.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-reset-local-effect-spawn/Secondary.obj"
 symbol = "?ResetLocalEffectSpawn@Secondary@@QAEXPAUSecondaryEffectSpawn@@@Z"
 target_address = 0x00413090
 size = 106
@@ -16407,20 +16407,20 @@ evidence = "docs/KNOWLEDGE_BASE.md#shiori-command-state-and-shared-locomotion; i
 
 [units.secondary-face-opponent]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFacing.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-face-opponent/SecondaryFacing.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-face-opponent/Secondary.obj"
 symbol = "?FaceOpponent@Secondary@@QAEHXZ"
 target_address = 0x0040e630
 size = 130
 
 [units.secondary-update-locomotion-state]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryLocomotion.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-update-locomotion-state/SecondaryLocomotion.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-update-locomotion-state/Secondary.obj"
 symbol = "?UpdateLocomotionState@Secondary@@QAEXXZ"
 target_address = 0x0040e740
 size = 923
@@ -21783,30 +21783,30 @@ evidence = "docs/KNOWLEDGE_BASE.md#shiori-local-effect-dispatch-and-controls; in
 
 [units.secondary-set-vertical-shake]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryEffectControls.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-set-vertical-shake/SecondaryEffectControls.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-set-vertical-shake/Secondary.obj"
 symbol = "?SetVerticalShake@Secondary@@QAEXHH@Z"
 target_address = 0x00410a10
 size = 43
 
 [units.secondary-set-horizontal-shake]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryEffectControls.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-set-horizontal-shake/SecondaryEffectControls.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-set-horizontal-shake/Secondary.obj"
 symbol = "?SetHorizontalShake@Secondary@@QAEXHH@Z"
 target_address = 0x00410a80
 size = 63
 
 [units.secondary-set-tint]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryEffectControls.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-set-tint/SecondaryEffectControls.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-set-tint/Secondary.obj"
 symbol = "?SetTint@Secondary@@QAEXEH@Z"
 target_address = 0x00410b10
 size = 96
@@ -23218,10 +23218,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-body-hit-resolution; operand 007697B9;
 
 [units.secondary-set-character-tint]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SceneBodyHit.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h"]
-object = "build/match-units/secondary-set-character-tint/SceneBodyHit.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-set-character-tint/Secondary.obj"
 symbol = "?SetCharacterTint@Secondary@@QAEXEH@Z"
 target_address = 0x00410ac0
 size = 75
@@ -46461,10 +46461,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#mizuka-animation-and-state-owner; original sw
 
 [units.secondary-horizontal-offset]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/MizukaStateSupport.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-horizontal-offset/MizukaStateSupport.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-horizontal-offset/Secondary.obj"
 symbol = "?SetHorizontalOffset@Secondary@@QAEXHH@Z"
 target_address = 0x00410a40
 size = 63
@@ -132894,10 +132894,10 @@ evidence = "EFZ.exe original operand at 0x004B6665: EFZ.exe direct call to revie
 
 [units.secondary-face-position]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryFacePosition.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/secondary-face-position/SecondaryFacePosition.obj"
+profile = "vc71-od-static-gs"
+source = "src/Secondary.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h", "src/SceneBattle.h"]
+object = "build/match-units/secondary-face-position/Secondary.obj"
 symbol = "?FacePosition@Secondary@@QAEHN@Z"
 target_address = 0x0040E6C0
 size = 116

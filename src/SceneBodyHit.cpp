@@ -346,12 +346,3 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
         }
     }
 }
-
-void Secondary::SetCharacterTint(unsigned char value, int duration)
-{
-    tint30b8 = value;
-    field30bc = duration;
-    if (contextOwner->setting136c == 0) {
-        field30bc = field30bc / 2;
-    }
-}

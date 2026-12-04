@@ -1,12 +1,6 @@
 // Shared camera, reverse fade and scene-timer controls used by Mizuka states.
 #include "Engine.h"
 
-void Secondary::SetHorizontalOffset(int magnitude, int hold)
-{
-    contextOwner->state14238 = (1 - player * 2) * magnitude;
-    contextOwner->state14240 = hold;
-}
-
 void Context::StartReverseFade(int attack, int hold, int release)
 {
     fadeDirection = -1;

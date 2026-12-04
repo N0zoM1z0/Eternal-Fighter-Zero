@@ -26,6 +26,11 @@ for u in units.values():
 headers = list((ROOT / "src").glob("*.h")) + list((ROOT / "workbench").glob("*/*.h"))
 newest_header = max(h.stat().st_mtime for h in headers)
 out = ROOT / "build/product/obj"
+# Objects whose source no longer exists (merged or removed TUs) must not link.
+for stale in out.glob("*.obj"):
+    if not (ROOT / "src" / (stale.stem + ".cpp")).exists():
+        stale.unlink(); stale.with_suffix(".build.json").unlink(missing_ok=True)
+        print("removed stale", stale.name)
 done = skipped = 0
 failed = []
 sources = sorted((ROOT / "src").glob("*.cpp"))
