@@ -85,8 +85,12 @@ def qname(symbol):
 def drop_defined_declarations(text):
     """Remove extern declarations of arrays the merged file itself defines."""
     defined = set(re.findall(r"^extern const [^=;(]*?\b([A-Za-z_]\w*)\s*\[\s*\]\s*=", text, re.M))
+    scalars = set(re.findall(r"^(?!extern\b)[A-Za-z_][\w\s*]*?[\s*]([A-Za-z_]\w*)\s*=[^=]", text, re.M))
     out = []
     for line in text.splitlines(keepends=True):
+        m = re.match(r"^extern (?!const char )[A-Za-z_][\w\s*]*?[\s*]([A-Za-z_]\w*)\s*;\s*$", line)
+        if m and m.group(1) in scalars:
+            continue
         m = re.match(r"^extern const char ([^=;]*);\s*$", line)
         if m:
             names = [re.sub(r"\s*\[\s*\]", "", n).strip() for n in m.group(1).split(",")]

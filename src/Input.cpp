@@ -2,10 +2,15 @@
 #include "Input.h"
 Input *enumeratingInput = 0;
 
-extern const char inputErrorTitle[] = "ERROR";
 // CP932: "Failed to initialize DirectInput."
+
+unsigned char enumeratedJoysticks = 0;
+
+extern const char inputErrorTitle[] = "ERROR";
 extern const char inputErrorMessage[] =
     "DirectInput\x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94\x73";
+extern const char inputDefaultPath[] = "key.ini";
+extern const char inputProfilePath[] = "key.ini";
 
 Input::Input()
 {
@@ -81,6 +86,34 @@ void Input::ReportFailure()
     PostMessageA(window, WM_CLOSE, 0, 0);
 }
 
+extern "C" BOOL CALLBACK EnumerateInputDevice(const DIDEVICEINSTANCEA *instance, void *)
+{
+    DIPROPRANGE range;
+    HRESULT result;
+    result = enumeratingInput->directInput->CreateDeviceEx(instance->guidInstance, IID_IDirectInputDevice7A, reinterpret_cast<void **>(&enumeratingInput->joysticks[enumeratedJoysticks]), 0);
+    if (result < 0) return 1;
+    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetDataFormat(&c_dfDIJoystick);
+    if (result < 0) return 1;
+    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetCooperativeLevel(enumeratingInput->window, 0x16);
+    if (result < 0) return 1;
+    range.diph.dwSize = sizeof(range);
+    range.diph.dwHeaderSize = sizeof(range.diph);
+    range.diph.dwObj = 0;
+    range.diph.dwHow = DIPH_BYOFFSET;
+    range.lMin = -1000;
+    range.lMax = 1000;
+    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetProperty(DIPROP_RANGE, &range.diph);
+    if (result < 0) return 1;
+    range.diph.dwObj = 4;
+    result = enumeratingInput->joysticks[enumeratedJoysticks]->SetProperty(DIPROP_RANGE, &range.diph);
+    if (result < 0) return 1;
+    result = enumeratingInput->joysticks[enumeratedJoysticks]->Acquire();
+    if (result < 0) return 1;
+    ++enumeratedJoysticks;
+    if (enumeratedJoysticks < 2) return 1;
+    return 0;
+}
+
 unsigned char Input::ReadState(unsigned char player)
 {
     int i;
@@ -143,4 +176,56 @@ unsigned char Input::ReadState(unsigned char player)
             return state;
         }
     }
+}
+
+void Input::Defaults()
+{
+    HANDLE file = 0;
+    file = CreateFileA(inputDefaultPath, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    if (file != INVALID_HANDLE_VALUE && GetFileSize(file, 0) >= 32) {
+        DWORD size = GetFileSize(file, 0);
+        {
+            unsigned char *data = new unsigned char[size];
+            DWORD transferred;
+            ReadFile(file, data, size, &transferred, 0);
+            for (int i = 0; i < 2; ++i) {
+                bindings[i][3] = data[i * 16 + 1] + (data[i * 16] << 8) - (data[i * 16] > 0);
+                bindings[i][2] = data[i * 16 + 3] + (data[i * 16 + 2] << 8) - (data[i * 16 + 2] > 0);
+                bindings[i][1] = data[i * 16 + 5] + (data[i * 16 + 4] << 8) - (data[i * 16 + 4] > 0);
+                bindings[i][0] = data[i * 16 + 7] + (data[i * 16 + 6] << 8) - (data[i * 16 + 6] > 0);
+                bindings[i][4] = data[i * 16 + 9] + (data[i * 16 + 8] << 8) - (data[i * 16 + 8] > 0);
+                bindings[i][5] = data[i * 16 + 11] + (data[i * 16 + 10] << 8) - (data[i * 16 + 10] > 0);
+                bindings[i][6] = data[i * 16 + 13] + (data[i * 16 + 12] << 8) - (data[i * 16 + 12] > 0);
+                bindings[i][7] = data[i * 16 + 15] + (data[i * 16 + 14] << 8) - (data[i * 16 + 14] > 0);
+            }
+            delete[] data;
+        }
+    }
+    CloseHandle(file);
+}
+
+void Input::Configure(unsigned int profile)
+{
+    HANDLE file = 0;
+    file = CreateFileA(inputProfilePath, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    if (file != INVALID_HANDLE_VALUE && GetFileSize(file, 0) >= 32) {
+        DWORD size = GetFileSize(file, 0);
+        {
+            unsigned char *data = new unsigned char[size];
+            DWORD transferred;
+            ReadFile(file, data, size, &transferred, 0);
+            for (int i = 0; i < 2; ++i) {
+                bindings[i][3] = data[profile * 39 + i * 16 + 1] + (data[profile * 39 + i * 16] << 8) - (data[profile * 39 + i * 16] > 0);
+                bindings[i][2] = data[profile * 39 + i * 16 + 3] + (data[profile * 39 + i * 16 + 2] << 8) - (data[profile * 39 + i * 16 + 2] > 0);
+                bindings[i][1] = data[profile * 39 + i * 16 + 5] + (data[profile * 39 + i * 16 + 4] << 8) - (data[profile * 39 + i * 16 + 4] > 0);
+                bindings[i][0] = data[profile * 39 + i * 16 + 7] + (data[profile * 39 + i * 16 + 6] << 8) - (data[profile * 39 + i * 16 + 6] > 0);
+                bindings[i][4] = data[profile * 39 + i * 16 + 9] + (data[profile * 39 + i * 16 + 8] << 8) - (data[profile * 39 + i * 16 + 8] > 0);
+                bindings[i][5] = data[profile * 39 + i * 16 + 11] + (data[profile * 39 + i * 16 + 10] << 8) - (data[profile * 39 + i * 16 + 10] > 0);
+                bindings[i][6] = data[profile * 39 + i * 16 + 13] + (data[profile * 39 + i * 16 + 12] << 8) - (data[profile * 39 + i * 16 + 12] > 0);
+                bindings[i][7] = data[profile * 39 + i * 16 + 15] + (data[profile * 39 + i * 16 + 14] << 8) - (data[profile * 39 + i * 16 + 14] > 0);
+            }
+            delete[] data;
+        }
+    }
+    CloseHandle(file);
 }

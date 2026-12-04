@@ -869,7 +869,7 @@ general cross-contribution linked data and whole-product linking remain open.
 ## Effect frame and word files
 
 `src/Context.cpp`, `src/Video.cpp` (palette fades), `WordFile.cpp`
-and `AudioVolume.cpp` recover 19 complete authored functions / 4,537 instruction
+and `Audio.cpp` recover 19 complete authored functions / 4,537 instruction
 bytes. Public proof is `docs/evidence/frame-exact.json`.
 
 | Owner | Address | Bytes |
@@ -1224,7 +1224,7 @@ identify the API; ordinal metadata alone does not identify every original type.
 MMIO imports are mmioOpenA 0x7871C4, mmioDescend 0x7871C8, mmioClose 0x7871CC,
 mmioRead 0x7871D0 and mmioAscend 0x7871D4. Other bindings use reviewed existing
 Win32/CRT destinations, including memset 0x777DC0 and the CreateBuffer cookie/
-check at 0x78F050/0x7781DC. `src/AudioMessages.cpp` now defines all 32 original
+check at 0x78F050/0x7781DC. `src/Audio.cpp` now defines all 32 original
 CP932/ASCII messages and titles in the complete 591-byte carrier at `007878C4`.
 The full-slot title at `0078798C` retains its text after DS, and repeated DS
 titles retain distinct addresses. All seven actual callers match in full
@@ -1314,15 +1314,15 @@ counter. No reset or new slot guard was added. Shutdown and destructor each
 unacquire/release keyboard and joysticks only under the outer DirectInput-present
 condition, then release DirectInput; they retain the original pointer clearing.
 
-`src/InputResources.cpp` now defines the enumeration receiver and both
+`src/Input.cpp` now defines the enumeration receiver and both
 error strings. Its full 34-byte CP932/ASCII carrier at `00787890` matches.
-`src/InputEnumerate.cpp` owns the one-byte counter at `007B128C`; both it and
+`src/Input.cpp` owns the one-byte counter at `007B128C`; both it and
 the four-byte receiver at `007B1278` match their original loader-zero extent.
 The native intervening range is not assigned to either object. An adjacent
 counter binding fails, and the original TU order is not assumed.
 
 The two file-backed binding readers and their distinct `key.ini` arrays
-are now in `src/InputBindings.cpp`; their full 16-byte readonly contribution
+are now in `src/Input.cpp`; their full 16-byte readonly contribution
 at `007878B4` matches. This split removes their allocator dependencies from
 the device object without changing either reader. All eight affected
 functions replay Exact from two cold compilations; the unchanged enumeration
