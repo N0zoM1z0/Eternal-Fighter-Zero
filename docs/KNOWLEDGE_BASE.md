@@ -2286,7 +2286,7 @@ shape checkers from the construction phase were retired with the workbench.
 
 The canonical Kano `Character20` vtable slot8 at **`0x00788C98`**
 points to the original 765-byte `Character20::Slot08`
-`[0x00657B70,0x00657E6D)`. Natural C++ in `src/Character20Slot08.cpp`
+`[0x00657B70,0x00657E6D)`. Natural C++ in `src/Character20Lifecycle.cpp`
 compiled with pinned VC7.1 `/Od /G6 /MT /Gy /W3` has passed strict
 selected-only native replay: **765/765 code bytes, 16 independently
 original-bound COFF call/IEEE-754 operands, zero differences**.
@@ -2327,7 +2327,7 @@ or linkage equivalence.
 The original Kano `Character20` vtable slot1 at `0x00788C7C`
 identifies the **complete 1,643-byte** original render function
 `[0x00657500,0x00657B6B)`. Authored natural C++ in
-`src/Character20Render.cpp` reconstructs **three independent
+`src/Character20Lifecycle.cpp` reconstructs **three independent
 graphical layers**: a full-charge pattern42 when field3150 is10000;
 an intermediate full-size pattern43 for0<field3150<10000;
 and pattern44 clipped to `field3150 * frame.width / 10000` for
@@ -10243,7 +10243,7 @@ that register gap or whole-product/runtime work.
 ### Kano exact action selection
 
 Character20::Slot04 at 0x00653E80 is strict Exact in
-src/Character20Action.cpp: 13,942/13,942 bytes and 107 original-bound
+src/Character20Lifecycle.cpp: 13,942/13,942 bytes and 107 original-bound
 relocations, zero differences after final-source selected replay. Complete
 boundary ends at 006574F6 after RET at 006574F5, followed by ten CC bytes
 before Slot01 at 00657500. Original vtable operand 00788C88, 3,444 decoded

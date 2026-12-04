@@ -1,6 +1,8 @@
 // Kano's original character-specific state initializer and effect management.
 #include "CharacterViews.h"
 
+extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
+
 void Character20::InitializeState()
 {
     field3138 = 0;
@@ -55,6 +57,592 @@ void Character20::RemoveLocalEffect(short index)
 void Character20::Slot03()
 {
     UpdateLocomotionState();
+}
+
+void Character20::Slot04()
+{
+    if (field0008 < 200) {
+        actionBufferedInput = 0;
+    }
+    if (stateGroupCBufferFrames <= 0) {
+        stateGroupCBufferedInput = 0;
+    }
+    else {
+        --stateGroupCBufferFrames;
+    }
+    if (stateGroupCBufferedInput == '\0') {
+        stateGroupCBufferFrames = 0;
+    }
+    if ((((recognizedCommand == 0x34) && (((field0118 >= 500.0 && (1 < attackCollisionResult)) || (('\0' < field0120 && ((1 < attackCollisionResult && (attackCollisionResult != 6))))))) ) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (sequences[field0008].field0002 <= sequences[167].field0000)) {
+        ResetPose();
+        ClearBufferedButtons();
+        field0008 = 0xa7;
+        if (positionY < 0.0) {
+            field0008 = 0xab;
+        }
+        return;
+    }
+    if (field015c < 2) {
+        if ((((health < 0xd05) && ((((field0008 == 0xa8 || (field0008 == 0xa9)) && (recognizedCommand == 0xad)) && ((meter >= 3000 && (positionY == 0.0)))))) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[315].field0000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x13b;
+            return;
+        }
+        if ((((((recognizedCommand == 0x70) && (meter >= 3000)) && (positionY == 0.0)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) && (sequences[field0008].field0002 <= sequences[314].field0000)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x13a;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if (((((recognizedCommand == 0x6f) && (meter >= 2000)) && ((positionY == 0.0 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) && (sequences[field0008].field0002 <= sequences[313].field0000)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x139;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if (((recognizedCommand == 0x6e) && (meter >= 1000)) && (((positionY == 0.0 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[312].field0000)))))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x138;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if ((((((recognizedCommand == 0x66) && (meter >= 3000)) && (positionY == 0.0)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) && (sequences[field0008].field0002 <= sequences[305].field0000)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x131;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if (((((recognizedCommand == 0x65) && (meter >= 2000)) && ((positionY == 0.0 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) && (sequences[field0008].field0002 <= sequences[304].field0000)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x130;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if ((((recognizedCommand == 100) && (meter >= 1000)) && ((positionY == 0.0 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[303].field0000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x12f;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if (((((recognizedCommand == 0xac) && (positionY == 0.0)) && (meter >= 3000)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[308].field0000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x134;
+            return;
+        }
+        if (((((recognizedCommand == 0xab) || (recognizedCommand == 0xac)) && ((positionY == 0.0 && ((meter >= 2000 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))))) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) && (sequences[field0008].field0002 <= sequences[307].field0000)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x133;
+            return;
+        }
+        if ((((((recognizedCommand == 0xaa) || (recognizedCommand == 0xab) ) || (recognizedCommand == 0xac)) && ((positionY == 0.0 && (meter >= 1000)))) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[306].field0000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x132;
+            return;
+        }
+        if (((((recognizedCommand == 0x33) && (meter >= 2000)) && (positionY == 0.0)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[309].field0000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x135;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if (((((recognizedCommand == 0x7a) && (meter >= 3000)) && ((positionY == 0.0 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) && (sequences[field0008].field0002 <= sequences[302].field0000)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x12e;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if ((((recognizedCommand == 0x79) && (meter >= 2000)) && ((positionY == 0.0 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[301].field0000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x12d;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if (((((recognizedCommand == 0x78) && (meter >= 1000)) && (positionY == 0.0)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)) && (sequences[field0008].field0002 <= sequences[300].field0000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 300;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0;
+            }
+            return;
+        }
+        if (((recognizedCommand == 0x3e) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)) && (((field3168 == 0 && (sequences[field0008].field0002 <= sequences[262].field0000)) && (positionY == 0.0)))))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x106;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0x9c4;
+            }
+            return;
+        }
+        if (((recognizedCommand == 0x3d) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)) && (((field3168 == 0 && (sequences[field0008].field0002 <= sequences[261].field0000)) && (positionY == 0.0)))))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x105;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 5000;
+            }
+            return;
+        }
+        if (((recognizedCommand == 0x3c) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)) && (((field3168 == 0 && (sequences[field0008].field0002 <= sequences[260].field0000)) && (positionY == 0.0)))))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x104;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0x1d4c;
+            }
+            return;
+        }
+        if ((((recognizedCommand == 0x20) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) && (((field316c == 0 && (sequences[field0008].field0002 <= sequences[259].field0000)) && (positionY == 0.0)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x103;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0x9c4;
+            }
+            return;
+        }
+        if ((((recognizedCommand == 0x1f) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) && (((field316c == 0 && (sequences[field0008].field0002 <= sequences[258].field0000)) && (positionY == 0.0)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x102;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 5000;
+            }
+            return;
+        }
+        if ((((recognizedCommand == 0x1e) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) && (((field316c == 0 && (sequences[field0008].field0002 <= sequences[257].field0000)) && (positionY == 0.0)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x101;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0x1d4c;
+            }
+            return;
+        }
+        if ((((recognizedCommand == 0xc) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) && (((field3170 == 0 && (sequences[field0008].field0002 <= sequences[256].field0000)) && (positionY == 0.0)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0x100;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0x9c4;
+            }
+            return;
+        }
+        if (((recognizedCommand == 0xb) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)) && (((field3170 == 0 && (sequences[field0008].field0002 <= sequences[255].field0000)) && (positionY == 0.0)))))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xff;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 5000;
+            }
+            return;
+        }
+        if (((recognizedCommand == 10) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)) && (((field3170 == 0 && (sequences[field0008].field0002 <= sequences[254].field0000)) && (positionY == 0.0)))))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xfe;
+            if (field3150 >= 10000) {
+                field000a = 7;
+                field000c = 0;
+                field3150 = 0x1d4c;
+            }
+            return;
+        }
+        if (((((recognizedCommand == 0xd) && ((field0118 >= 500.0 || ('\0' < field0120)))) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) && (((sequences[field0008].field0002 <= sequences[251].field0000 && (positionY == 0.0)) && ((int)field3150 < 10000)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xfb;
+            return;
+        }
+    }
+    if ((field015c < 1) && ((recognizedCommand == 0 || (recognizedCommand == 1)))) {
+        if ((positionY < 0.0) && (airDashCount < 1)) {
+            if (((((((*opponentSlot)->positionX - positionX) * (double)(1 - recognizedCommand * 2) < 0.0 ) || ((0.0 == (*opponentSlot)->positionX - positionX && ((int)facing == (1 - recognizedCommand * 2) * -1)) )) && (sequences[field0008].field0002 <= sequences[165].field0000)) && (((field0008 != 0xaa && (positionY < -40.0)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                if (field0008 != 0xa5) {
+                    ResetPose();
+                }
+                field0008 = 0xa5;
+                FaceOpponent();
+                ++airDashCount;
+                ++airActionCount;
+                actionBufferedInput = 0;
+                return;
+            }
+            if (((((0.0 < ((*opponentSlot)->positionX - positionX) * (double)(1 - recognizedCommand * 2)) || ((0.0 == (*opponentSlot)->positionX - positionX && ((int)facing == 1 - recognizedCommand * 2)))) && (sequences[field0008].field0002 <= sequences[166].field0000)) && ((field0008 != 0xaa && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+                if (field0008 != 0xa6) {
+                    ResetPose();
+                }
+                field0008 = 0xa6;
+                FaceOpponent();
+                ++airDashCount;
+                ++airActionCount;
+                actionBufferedInput = 0;
+                return;
+            }
+        }
+        if ((positionY == 0.0) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) {
+            if (((((*opponentSlot)->positionX - positionX) * (double)(1 - recognizedCommand * 2) < 0.0) || ((0.0 == (*opponentSlot)->positionX - positionX && ((int)facing == (1 - recognizedCommand * 2) * -1)))) && ((sequences[field0008].field0002 <= sequences[163].field0000 && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6) ) || (field0008 < 200)))))) {
+                if (field0008 != 0xa3) {
+                    ResetPose();
+                }
+                field0008 = 0xa3;
+                FaceOpponent();
+                ++dashMomentumFlag;
+                actionBufferedInput = 0;
+                return;
+            }
+            if ((((0.0 < ((*opponentSlot)->positionX - positionX) * (double)(1 - recognizedCommand * 2)) || ((0.0 == (*opponentSlot)->positionX - positionX && ((int)facing == 1 - recognizedCommand * 2)))) && (sequences[field0008].field0002 <= sequences[164].field0000)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                if (field0008 != 0xa4) {
+                    ResetPose();
+                }
+                field0008 = 0xa4;
+                FaceOpponent();
+                actionBufferedInput = 0;
+                return;
+            }
+        }
+    }
+    if ((((((field015c < 3) && (recognizedCommand == 6)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((positionY < 0.0 && (airActionCount < 1)))) && (sequences[field0008].field0002 <= sequences[14].field0000)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+        ResetPose();
+        ClearBufferedButtons();
+        ++airActionCount;
+        field0008 = 0xe;
+        if (inputX == facing) {
+            field0008 = 0xf;
+        }
+        if ((int)inputX == -(int)facing) {
+            field0008 = 0x10;
+        }
+        return;
+    }
+    if (((buttonPulse[0] == '\x01') || ((actionBufferedInput & 0x10) != 0)) || ((stateGroupCBufferedInput & 0x10) != 0)) {
+        if ((field0008 == 0xa3) && ((int)inputX != -(int)facing)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xe6;
+            if (inputY == '\x01') {
+                field0008 = 0xe9;
+            }
+            return;
+        }
+        if (positionY < 0.0) {
+            if ((((positionY < -25.0) && (inputY == '\x01')) && ((sequences[field0008].field0002 <= sequences[213].field0000 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xd5;
+                return;
+            }
+            if (sequences[field0008].field0002 <= sequences[207].field0000 &&
+            (sequences[field0008].data[field000a].frameFlags & 8) > 0 &&
+            ((field0008 >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || field0008 < 200)) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xcf;
+            }
+            return;
+        }
+        if (((((inputY == '\x01') || ((actionBufferedInput & 4) != 0)) || ((stateGroupCBufferedInput & 4) != 0)) && ((sequences[field0008].field0002 <= sequences[204].field0000 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xcc;
+            return;
+        }
+        if (((((inputY == '\0') || ((actionBufferedInput & 4) == 0)) || ((stateGroupCBufferedInput & 4) == 0)) && ((sequences[field0008].field0002 <= sequences[200].field0000 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 200;
+            return;
+        }
+    }
+    if (((buttonPulse[1] == '\x01') || ((actionBufferedInput & 0x20) != 0)) || ((stateGroupCBufferedInput & 0x20) != 0)) {
+        if ((field0008 == 0xa3) && ((int)inputX != -(int)facing)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xe7;
+            if (inputY == '\x01') {
+                field0008 = 0xea;
+            }
+            return;
+        }
+        if (positionY < 0.0) {
+            if ((((positionY < -30.0) && (inputY == '\x01')) && ((sequences[field0008].field0002 <= sequences[214].field0000 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xd6;
+                return;
+            }
+            if (sequences[field0008].field0002 <= sequences[208].field0000 &&
+            (sequences[field0008].data[field000a].frameFlags & 8) > 0 &&
+            ((field0008 >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || field0008 < 200)) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xd0;
+            }
+            return;
+        }
+        if (((((inputY == '\x01') || ((actionBufferedInput & 4) != 0)) || ((stateGroupCBufferedInput & 4) != 0)) && ((sequences[field0008].field0002 <= sequences[205].field0000 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xcd;
+            return;
+        }
+        if (((inputY == '\0') || ((actionBufferedInput & 4) == 0)) || ((stateGroupCBufferedInput & 4) == 0)) {
+            if ((((sequences[field0008].field0002 <= sequences[217].field0000) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (inputX == facing)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xd9;
+                return;
+            }
+            if (((((sequences[field0008].field0002 <= sequences[201].field0000) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (positionX - (*opponentSlot)->positionX > -70.0)) && (positionX - (*opponentSlot)->positionX < 70.0)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xc9;
+                return;
+            }
+            if (((sequences[field0008].field0002 <= sequences[202].field0000) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xca;
+                return;
+            }
+        }
+    }
+    if (((buttonPulse[2] == '\x01') || ((actionBufferedInput & 0x40) != 0)) || ((stateGroupCBufferedInput & 0x40) != 0)) {
+        if ((field0008 == 0xa3) && ((int)inputX != -(int)facing)) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xe8;
+            if (inputY == '\x01') {
+                field0008 = 0xeb;
+            }
+            return;
+        }
+        if (positionY < 0.0) {
+            if ((((inputX == facing) && (inputY == '\0')) && ((positionX - (*opponentSlot)->positionX > -100.0 && (((((positionX - (*opponentSlot)->positionX < 100.0 && ((*opponentSlot)->positionY < 0.0)) && (sequences[field0008].field0002 <= sequences[248].field0000)) && (((*opponentSlot)->field0008 < 0x32 || (0x9c < (*opponentSlot)->field0008)))) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xf8;
+                return;
+            }
+            if ((((positionY < -25.0) && (inputY == '\x01')) && (sequences[field0008].field0002 <= sequences[215].field0000)) && (((sequences[field0008].data[field000a].frameFlags & 8) > 0 && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xd7;
+                return;
+            }
+            if (((sequences[field0008].field0002 <= sequences[209].field0000) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xd1;
+                return;
+            }
+        }
+        if ((((((inputY == '\x01') || ((actionBufferedInput & 4) != 0)) || ((stateGroupCBufferedInput & 4) != 0)) && ((inputX == facing && (sequences[field0008].field0002 <= sequences[212].field0000)))) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xd4;
+            return;
+        }
+        if (((((inputY == '\x01') || ((actionBufferedInput & 4) != 0)) || ((stateGroupCBufferedInput & 4) != 0)) && ((sequences[field0008].field0002 <= sequences[206].field0000 && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)))) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+            ResetPose();
+            ClearBufferedButtons();
+            field0008 = 0xce;
+            return;
+        }
+        if (((inputY == '\0') || ((actionBufferedInput & 4) == 0)) || ((stateGroupCBufferedInput & 4) == 0)) {
+            if (((((*opponentSlot)->positionY == 0.0) && (inputX != '\0')) && ((positionX - (*opponentSlot)->positionX > -30.0 && ((positionX - (*opponentSlot)->positionX < 30.0 && (sequences[field0008].field0002 <= sequences[220].field0000)))))) && (((((*opponentSlot)->field0008 < 0x32 || (0x9c < (*opponentSlot)->field0008)) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xdc;
+                return;
+            }
+            if ((((positionY == 0.0) && (sequences[field0008].field0002 <= sequences[210].field0000)) && (((sequences[field0008].data[field000a].frameFlags & 8) > 0 && (inputX == facing)))) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xd2;
+                return;
+            }
+            if (((sequences[field0008].field0002 <= sequences[203].field0000) && ((sequences[field0008].data[field000a].frameFlags & 8) > 0)) && (((field0008 >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (field0008 < 200)))) {
+                ResetPose();
+                ClearBufferedButtons();
+                field0008 = 0xcb;
+                return;
+            }
+        }
+    }
+    if (((field015c < 2) && ((((buttonPulse[3] == '\x01' || ((actionBufferedInput & 0x80) != 0)) || ((stateGroupCBufferedInput & 0x80) != 0)) && (((int)field3150 < 10000 && (sequences[field0008].field0002 <= sequences[250].field0000)))))) && ((((sequences[field0008].data[field000a].frameFlags & 8) > 0 && (positionY == 0.0)) && ((((field0008 >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (field0008 < 200)))))) {
+        ResetPose();
+        ClearBufferedButtons();
+        field0008 = 0xfa;
+    }
+    return;
+}
+
+void Character20::Slot01()
+{
+    SurfaceRect destination;
+    {
+        PatternFrame frame;
+        {
+            SurfaceRect source;
+            if (field3150 == 10000) {
+                frame = patterns[42].frames[0];
+                source = MakeSurfaceRect(0, 0, frame.width, frame.height);
+                if (player == 0) {
+                    destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v,
+                                                  frame.width, frame.height);
+                } else {
+                    destination = MakeSurfaceRect((frame.u + 271) - frame.width,
+                                                  31 - frame.v, frame.width, frame.height);
+                }
+                videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
+            }
+            if (field3150 != 0 && field3150 < 10000) {
+                frame = patterns[43].frames[0];
+                source = MakeSurfaceRect(0, 0, frame.width, frame.height);
+                if (player == 0) {
+                    destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v,
+                                                  frame.width, frame.height);
+                } else {
+                    destination = MakeSurfaceRect((frame.u + 271) - frame.width,
+                                                  31 - frame.v, frame.width, frame.height);
+                }
+                videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
+            }
+            if (field3150 != 0 && field3150 < 10000) {
+                frame = patterns[44].frames[0];
+                source = MakeSurfaceRect(0, 0,
+                            field3150 * frame.width / 10000, frame.height);
+                if (player == 0) {
+                    destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v,
+                            field3150 * frame.width / 10000, frame.height);
+                } else {
+                    destination = MakeSurfaceRect((frame.u + 271) - field3150 * frame.width / 10000,
+                                                  31 - frame.v, field3150 * frame.width / 10000, frame.height);
+                }
+                videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
+            }
+        }
+    }
+}
+
+void Character20::Slot08()
+{
+    EffectSpawn effect;
+    ResetLocalEffectSpawn(&effect);
+
+    if ((*opponentSlot)->hitstunFrames == 0 && field0008 < 300)
+        ++field3154;
+
+    if (field3154 > 30 - (28 - ((int)((double)meter * 0.001) << 2))) {
+        ++meter;
+        field3154 = 0;
+    }
+    if (((field3154 > 30 - (28 - ((int)((double)meter * 0.001) << 2))) * 0.5) != 0.0 &&
+        field0008 == 3) {
+        ++meter;
+        field3154 = 0;
+    }
+    if (velocityX == 0.0 && (*opponentSlot)->hitstunFrames == 0 &&
+        field0008 < 300 && (field0008 < 50 || field0008 > 200)) {
+        ++field3158;
+    } else {
+        field3158 = 0;
+    }
+    if (field3158 > 630) {
+        meter = (short)(meter + 300);
+        field3158 = 0;
+        effect.type = 0x19b;
+        effect.x = (double)(int)positionX;
+        effect.y = positionY - 50.0;
+        effect.flag0018 = 1;
+        effect.group = 0;
+        effect.layer = 1;
+        EmitLocalEffect(&effect);
+    }
+    --field3160;
+    if (field315c > 0 && field3160 <= 0) {
+        effect.type = 0x1c3;
+        effect.x = (double)((int)positionX + 120 -
+                            (unsigned short)RandomRange(0,240) -
+                            (int)((double)field3164 * 192.0));
+        effect.y = -480.0;
+        effect.flag0018 = (unsigned char)field3164;
+        effect.group = 2;
+        effect.layer = 1;
+        effect.owner = 1;
+        EmitLocalEffect(&effect);
+        --field315c;
+        field3160 = 180;
+    }
 }
 
 void Character20::EmitLocalEffect(SecondaryEffectSpawn *effect)
