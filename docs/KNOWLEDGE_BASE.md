@@ -3035,7 +3035,7 @@ b1f3a40ab03af31d6a15b5f882f1efea4ccb1f3962fb490348aa9ad5002f7e29.
 The independent boundary-only proof is retained in
 docs/evidence/ikumi-slot08-boundary-review.json.
 
-The **complete natural C++ owner** is now src/Character14Effects.cpp.
+The **complete natural C++ owner** is now src/Character14Delegates.cpp.
 Pinned VC7.1 /Od /G6 /MT /Gy /W3 produces **strict Exact**:
 1,592/1,592 original code bytes, 434 instructions and 33/33
 original-bound relocations with zero differences. The proof is
@@ -3204,7 +3204,7 @@ owner remains unaccepted in its separate workbench.
 ### Ikumi alternate mode switch: 257-byte strict Exact (2026-11-09)
 
 `Character14::SetAlternateMode(char)` at `0x006AB6A0` is now a natural
-C++ member source in `src/Character14Mode.cpp`, accepted as selected
+C++ member source in `src/Character14Delegates.cpp`, accepted as selected
 unit `character-14-alternate-mode`, with full **257/257 original code
 bytes**, **zero different bytes and zero relocation entries**.
 Its provenance is not inferred from a name: the exact Ikumi constructor
@@ -10441,7 +10441,7 @@ no private inventory import or candidate-count expansion was needed.
 
 ### Ikumi complete exact action selection
 
-Character14::Slot04 at 006A6330 is strict Exact in src/Character14Action.cpp:
+Character14::Slot04 at 006A6330 is strict Exact in src/Character14Delegates.cpp:
 12,470/12,470 bytes, 95 independently original-bound relocations and zero
 differences after canonical selected replay of the final source. All 3,112
 instructions and 522 local branches are decoded and reviewed. The complete
@@ -10485,7 +10485,7 @@ supplied hypotheses; the full EFZ owner bytes remain acceptance authority.
 
 ### Ikumi complete exact resource-gauge renderer
 
-Character14::Slot01 at 006A93F0 is strict Exact in src/Character14Render.cpp:
+Character14::Slot01 at 006A93F0 is strict Exact in src/Character14Delegates.cpp:
 7,272/7,272 bytes, 48 independently original-bound call relocations and
 zero differences after canonical selected replay of the final source. The
 full owner has 1,965 instructions, 61 local branches, 36 MakeSurfaceRect

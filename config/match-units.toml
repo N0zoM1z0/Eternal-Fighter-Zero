@@ -129006,9 +129006,9 @@ evidence = "resources/EFZ.exe @ 0x006A5ABE: original direct CRT strcpy into reso
 [units.character-14-alternate-mode]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character14Mode.cpp"
+source = "src/Character14Delegates.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-14-alternate-mode/Character14Mode.obj"
+object = "build/match-units/character-14-alternate-mode/Character14Delegates.obj"
 symbol = "?SetAlternateMode@Character14@@QAEXD@Z"
 target_address = 0x006AB6A0
 size = 257
@@ -132905,9 +132905,9 @@ size = 116
 [units.character-14-slot08]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character14Effects.cpp"
+source = "src/Character14Delegates.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-14-slot08/Character14Effects.obj"
+object = "build/match-units/character-14-slot08/Character14Delegates.obj"
 symbol = "?Slot08@Character14@@UAEXXZ"
 target_address = 0x006AB060
 size = 1592
@@ -257716,9 +257716,9 @@ evidence = "Original code/table operand 006B7890; reviewed owned compiler label 
 [units.character-14-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character14Action.cpp"
+source = "src/Character14Delegates.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-14-slot04/Character14Action.obj"
+object = "build/match-units/character-14-slot04/Character14Delegates.obj"
 symbol = "?Slot04@Character14@@UAEXXZ"
 target_address = 0x006A6330
 size = 12470
@@ -258391,9 +258391,9 @@ evidence = "EFZ.exe 006A93D5 original direct call to 0040F170; established canon
 [units.character-14-slot01]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character14Render.cpp"
+source = "src/Character14Delegates.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-14-slot01/Character14Render.obj"
+object = "build/match-units/character-14-slot01/Character14Delegates.obj"
 symbol = "?Slot01@Character14@@UAEXXZ"
 target_address = 0x006A93F0
 size = 7272
