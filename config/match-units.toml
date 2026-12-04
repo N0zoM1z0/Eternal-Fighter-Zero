@@ -63983,9 +63983,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#mishio-construction-input-and-indicator-owner
 [units.character-15-action-input]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character15Input.cpp"
+source = "src/Character15Frame.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-15-action-input/Character15Input.obj"
+object = "build/match-units/character-15-action-input/Character15Frame.obj"
 symbol = "?Slot04@Character15@@UAEXXZ"
 target_address = 0x005468e0
 size = 13534

@@ -6887,7 +6887,7 @@ its creation ID, full virtual extents and exact source still require review.
 
 Ten complete authored functions add 23,968 exact instruction bytes without
 associated local tables. Sources: `src/Character15Frame.cpp`,
-`src/Character15Input.cpp` and `src/Character15Commands.cpp`. Public proof:
+`src/Character15Frame.cpp` and `src/Character15Commands.cpp`. Public proof:
 `docs/evidence/mishio-exact.json`. Explicit recipes use pinned VC7.1 static /Od
 and complete strict comparison, without masks, size overrides or prefix credit.
 
