@@ -7389,7 +7389,7 @@ Ten complete Character05 owners add17,957 strict exact instruction bytes without
 local tables: constructor5DDDF0/410, initializer5DDF90/270, reset5DE0A0/58,
 removal5DE0E0/80, locomotion5DE130/19, input5DE150/12047, empty indicator/frame
 slots5E1060/11 and5E1070/11, emitter5E1080/47, commands5E10B0/5004. Sources:
-`src/Character05Frame.cpp`, `src/Character05Input.cpp` and
+`src/Character05Frame.cpp`, `src/Character05Frame.cpp` and
 `src/Character05Commands.cpp`; pinned profile:vc71-od-static. Public proof:
 `docs/evidence/mayu-exact.json`; explicit recipes:character-05-*.
 

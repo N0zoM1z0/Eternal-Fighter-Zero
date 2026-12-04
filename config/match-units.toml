@@ -95333,9 +95333,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#mayu-construction-input-and-indicator-owners;
 [units.character-05-action-input]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character05Input.cpp"
+source = "src/Character05Frame.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-05-action-input/Character05Input.obj"
+object = "build/match-units/character-05-action-input/Character05Frame.obj"
 symbol = "?Slot04@Character05@@UAEXXZ"
 target_address = 0x005de150
 size = 12047
