@@ -6596,7 +6596,7 @@ new falsifiable evidence.
 
 Ten complete authored functions add 21,917 exact instruction bytes without
 associated local tables. Sources: `src/Character23Frame.cpp`,
-`src/Character23Input.cpp` and `src/Character23Commands.cpp`. Public proof:
+`src/Character23Frame.cpp` and `src/Character23Commands.cpp`. Public proof:
 `docs/evidence/misuzu-exact.json`. Explicit recipes use pinned VC7.1 static /Od
 and complete strict comparison, with no masks, size overrides or prefix credit.
 

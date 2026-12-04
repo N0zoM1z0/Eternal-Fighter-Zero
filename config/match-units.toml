@@ -46810,9 +46810,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#misuzu-construction-input-and-indicator-owner
 [units.character-23-action-input]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character23Input.cpp"
+source = "src/Character23Frame.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-23-action-input/Character23Input.obj"
+object = "build/match-units/character-23-action-input/Character23Frame.obj"
 symbol = "?Slot04@Character23@@UAEXXZ"
 target_address = 0x0051a350
 size = 12340
