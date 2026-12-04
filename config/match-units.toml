@@ -155610,9 +155610,9 @@ evidence = "Original Minagi vtable slot2 0x00788948 selects [0x005AD550,0x005AEA
 [units.character-21-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character21Action.cpp"
+source = "src/Character21Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-21-slot04/Character21Action.obj"
+object = "build/match-units/character-21-slot04/Character21Lifecycle.obj"
 symbol = "?Slot04@Character21@@UAEXXZ"
 target_address = 0x005AA3F0
 size = 12553
