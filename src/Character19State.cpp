@@ -1779,7 +1779,7 @@ void Character19::Slot06()
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
-    
+
                 this->gravity = 0.032;
             }
 
@@ -1828,7 +1828,7 @@ void Character19::Slot06()
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
-    
+
                 this->gravity = 0.032;
             }
 
@@ -1998,7 +1998,7 @@ void Character19::Slot06()
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
-    
+
                 this->gravity = 0.032;
             }
 
@@ -2052,7 +2052,7 @@ void Character19::Slot06()
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
-    
+
                 this->gravity = 0.032;
             }
 
@@ -2210,7 +2210,7 @@ void Character19::Slot06()
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
-    
+
                 this->gravity = 0.072;
             }
 
@@ -5235,9 +5235,9 @@ void Character19::Slot06()
                 }
 
                 if ((this->field000a == 0) && (this->field000c == 0)) {
-        
+
                     spawn.type = 0x190;
-        
+
                     spawn.x = (double)((int)this->positionX + (int)this->facing * 0x1e);
                     spawn.y = (double)((int)this->positionY - 0x28);
                     spawn.group = 0;
@@ -5274,9 +5274,9 @@ void Character19::Slot06()
                 }
 
                 if ((this->field000a == 0) && (this->field000c == 0)) {
-        
+
                     spawn.type = 0x191;
-        
+
                     spawn.x = (double)((int)this->positionX + (int)this->facing * 0x1e);
                     spawn.y = (double)((int)this->positionY - 0x28);
                     spawn.group = 0;
@@ -5313,9 +5313,9 @@ void Character19::Slot06()
                 }
 
                 if ((this->field000a == 0) && (this->field000c == 0)) {
-        
+
                     spawn.type = 0x192;
-        
+
                     spawn.x = (double)((int)this->positionX + (int)this->facing * 0x1e);
                     spawn.y = (double)((int)this->positionY - 0x28);
                     spawn.group = 0;

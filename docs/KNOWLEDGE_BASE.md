@@ -2157,7 +2157,7 @@ silently refreshed, and no full cold replay was run.
 Canonical NayukiB `Character17` original vtable slot1 at
 `0x00788FBC` selects the complete native `Character17::Slot01`
 `[0x00741680,0x00741AB8)`, **1,080 code bytes**. The authored
-natural C++ `src/Character17Render.cpp` reproduces its two real
+natural C++ `src/Character17Lifecycle.cpp` reproduces its two real
 sprite-gauge draws, gated by field314c>0. The base gauge uses
 pattern43 frame0 at full width; its overlay uses pattern44 frame0
 with width `field3150 * frame.width / 3000` and clips both source
@@ -8819,7 +8819,7 @@ Character17::Slot04 at 0x0073EB70 is selected by original vtable operand
 0x00788FC8. The complete 11,016-byte owner has 2,798 instructions, 455
 reviewed direct local branches and no switch data. RET at 0x00741677 is
 followed by eight excluded CC bytes before the gauge renderer 0x00741680.
-Natural src/Character17Action.cpp reproduces frame 0x14 and EBP-0x4 receiver.
+Natural src/Character17Lifecycle.cpp reproduces frame 0x14 and EBP-0x4 receiver.
 All 93 relocations independently bind 39 ClearBufferedButtons calls, four
 FaceOpponent calls and 50 initialized floating operands. The 43 indirect
 calls all select virtual slot zero. Canonical selected replay after source

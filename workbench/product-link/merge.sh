@@ -10,7 +10,7 @@ from common import load_units
 json.dump({n:x['source'] for n,x in load_units().items()},open('$S/before.json','w'))"
 scripts/repo-python workbench/product-link/merge_tu.py "$@"
 for f in src/*.cpp; do scripts/repo-python -c "
-from pathlib import Path; p=Path('$f'); t=p.read_text(); n=t.rstrip('\n')+'\n'
+from pathlib import Path; p=Path('$f'); t=p.read_text(); import re; n=re.sub(r'[ \t]+$', '', t, flags=re.M).rstrip('\n')+'\n'
 if n!=t: p.write_text(n)"; done
 scripts/repo-python workbench/product-link/finish_merge.py "$1"
 scripts/repo-python - <<PY > $S/affected-$stem.txt

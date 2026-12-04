@@ -448,7 +448,7 @@ address,name,source,symbol,status,evidence
 0x006D2420,Character12::Slot08,src/Character12Lifecycle.cpp,?Slot08@Character12@@UAEXXZ,complete,docs/evidence/character-12-slot08-exact.json
 0x0058D6E0,Character11::Slot01,src/Character11Lifecycle.cpp,?Slot01@Character11@@UAEXXZ,complete,docs/evidence/character-11-slot01-exact.json
 0x00657B70,Character20::Slot08,src/Character20Lifecycle.cpp,?Slot08@Character20@@UAEXXZ,complete,docs/evidence/character-20-slot08-exact.json
-0x00741680,Character17::Slot01,src/Character17Render.cpp,?Slot01@Character17@@UAEXXZ,complete,docs/evidence/character-17-slot01-exact.json
+0x00741680,Character17::Slot01,src/Character17Lifecycle.cpp,?Slot01@Character17@@UAEXXZ,complete,docs/evidence/character-17-slot01-exact.json
 0x00657500,Character20::Slot01,src/Character20Lifecycle.cpp,?Slot01@Character20@@UAEXXZ,complete,docs/evidence/character-20-slot01-exact.json
 0x00721DC0,Character16::Slot04,src/Character16Lifecycle.cpp,?Slot04@Character16@@UAEXXZ,complete,docs/evidence/character-16-slot04-exact.json
 0x00724780,Character16::Slot01,src/Character16Lifecycle.cpp,?Slot01@Character16@@UAEXXZ,complete,docs/evidence/character-16-slot01-exact.json
@@ -562,7 +562,7 @@ address,name,source,symbol,status,evidence
 0x00742EB0,Character17::Slot05,src/Character17Cpu.cpp,?Slot05@Character17@@UAEXXZ,complete,docs/evidence/character-17-slot05-exact.json
 0x00588680,Character11::Slot04,src/Character11Lifecycle.cpp,?Slot04@Character11@@UAEXXZ,complete,docs/evidence/character-11-slot04-exact.json
 0x0058DAF0,Character11::Slot02,src/Character11Commands.cpp,?Slot02@Character11@@UAEXXZ,complete,docs/evidence/character-11-slot02-exact.json
-0x0073EB70,Character17::Slot04,src/Character17Action.cpp,?Slot04@Character17@@UAEXXZ,complete,docs/evidence/character-17-slot04-exact.json
+0x0073EB70,Character17::Slot04,src/Character17Lifecycle.cpp,?Slot04@Character17@@UAEXXZ,complete,docs/evidence/character-17-slot04-exact.json
 0x00741BF0,Character17::Slot02,src/Character17Commands.cpp,?Slot02@Character17@@UAEXXZ,complete,docs/evidence/character-17-slot02-exact.json
 0x00594EA0,Character11::Slot07,src/Character11Effects.cpp,?Slot07@Character11@@UAEXXZ,complete,docs/evidence/character-11-slot07-exact.json
 0x005736D0,Character11::Slot06,src/Character11State.cpp,?Slot06@Character11@@UAEXXZ,complete,docs/evidence/character-11-state-slot06-exact.json

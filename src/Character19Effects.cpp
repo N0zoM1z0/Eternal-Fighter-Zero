@@ -9,7 +9,7 @@ void Character19::Slot07()
   if ((*opponentSlot)->hitstunFrames > 0) return;
   i = (int)effectRead;
     EffectSpawn spawn;
-    
+
   while (i != effectWrite) {
       if (((effectActive[i] != 0) &&
           (effects[i].field0086 == 0)) &&
