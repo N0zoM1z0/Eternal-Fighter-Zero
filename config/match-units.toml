@@ -220030,9 +220030,9 @@ evidence = "Original code/table operand 005881BD; reviewed owned compiler label 
 [units.character-17-state-slot06]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "workbench/nayukib-state/Character17State-natural.cpp"
+source = "src/Character17State.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-17-state-slot06/Character17State-natural.obj"
+object = "build/match-units/character-17-state-slot06/Character17State.obj"
 symbol = "?Slot06@Character17@@UAEXXZ"
 target_address = 0x00730710
 size = 57459
@@ -220067,16 +220067,16 @@ evidence = "EFZ.exe 0073078B original direct call to 00413090; established canon
 [[units.character-17-state-slot06.relocations]]
 offset = 0xA1
 type = "DIR32"
-symbol = "$L64137"
+symbol = "$L64140"
 target = 0x0073E64D
-evidence = "Original code/table operand 007307B1; reviewed owned compiler label $L64137 at owner offset DF3D."
+evidence = "Original code/table operand 007307B1; reviewed owned compiler label $L64140 at owner offset DF3D."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xA8
 type = "DIR32"
-symbol = "$L64295"
+symbol = "$L64298"
 target = 0x0073E44D
-evidence = "Original code/table operand 007307B8; reviewed owned compiler label $L64295 at owner offset DD3D."
+evidence = "Original code/table operand 007307B8; reviewed owned compiler label $L64298 at owner offset DD3D."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xB1
@@ -229251,128 +229251,128 @@ evidence = "Original code/table operand 0073E5FD; reviewed owned compiler label 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDEF1
 type = "DIR32"
-symbol = "$L63671"
+symbol = "$L63673"
 target = 0x0073B179
-evidence = "Original code/table operand 0073E601; reviewed owned compiler label $L63671 at owner offset AA69."
+evidence = "Original code/table operand 0073E601; reviewed owned compiler label $L63673 at owner offset AA69."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDEF5
 type = "DIR32"
-symbol = "$L63701"
+symbol = "$L63704"
 target = 0x0073B58D
-evidence = "Original code/table operand 0073E605; reviewed owned compiler label $L63701 at owner offset AE7D."
+evidence = "Original code/table operand 0073E605; reviewed owned compiler label $L63704 at owner offset AE7D."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDEF9
 type = "DIR32"
-symbol = "$L63714"
+symbol = "$L63717"
 target = 0x0073B78F
-evidence = "Original code/table operand 0073E609; reviewed owned compiler label $L63714 at owner offset B07F."
+evidence = "Original code/table operand 0073E609; reviewed owned compiler label $L63717 at owner offset B07F."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDEFD
 type = "DIR32"
-symbol = "$L63727"
+symbol = "$L63730"
 target = 0x0073B991
-evidence = "Original code/table operand 0073E60D; reviewed owned compiler label $L63727 at owner offset B281."
+evidence = "Original code/table operand 0073E60D; reviewed owned compiler label $L63730 at owner offset B281."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF01
 type = "DIR32"
-symbol = "$L63749"
+symbol = "$L63752"
 target = 0x0073BC33
-evidence = "Original code/table operand 0073E611; reviewed owned compiler label $L63749 at owner offset B523."
+evidence = "Original code/table operand 0073E611; reviewed owned compiler label $L63752 at owner offset B523."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF05
 type = "DIR32"
-symbol = "$L63762"
+symbol = "$L63765"
 target = 0x0073BE00
-evidence = "Original code/table operand 0073E615; reviewed owned compiler label $L63762 at owner offset B6F0."
+evidence = "Original code/table operand 0073E615; reviewed owned compiler label $L63765 at owner offset B6F0."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF09
 type = "DIR32"
-symbol = "$L63775"
+symbol = "$L63778"
 target = 0x0073BFCD
-evidence = "Original code/table operand 0073E619; reviewed owned compiler label $L63775 at owner offset B8BD."
+evidence = "Original code/table operand 0073E619; reviewed owned compiler label $L63778 at owner offset B8BD."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF0D
 type = "DIR32"
-symbol = "$L63795"
+symbol = "$L63798"
 target = 0x0073C23A
-evidence = "Original code/table operand 0073E61D; reviewed owned compiler label $L63795 at owner offset BB2A."
+evidence = "Original code/table operand 0073E61D; reviewed owned compiler label $L63798 at owner offset BB2A."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF11
 type = "DIR32"
-symbol = "$L63815"
+symbol = "$L63818"
 target = 0x0073C4F2
-evidence = "Original code/table operand 0073E621; reviewed owned compiler label $L63815 at owner offset BDE2."
+evidence = "Original code/table operand 0073E621; reviewed owned compiler label $L63818 at owner offset BDE2."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF15
 type = "DIR32"
-symbol = "$L63835"
+symbol = "$L63838"
 target = 0x0073C7B6
-evidence = "Original code/table operand 0073E625; reviewed owned compiler label $L63835 at owner offset C0A6."
+evidence = "Original code/table operand 0073E625; reviewed owned compiler label $L63838 at owner offset C0A6."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF19
 type = "DIR32"
-symbol = "$L63856"
+symbol = "$L63859"
 target = 0x0073CA9E
-evidence = "Original code/table operand 0073E629; reviewed owned compiler label $L63856 at owner offset C38E."
+evidence = "Original code/table operand 0073E629; reviewed owned compiler label $L63859 at owner offset C38E."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF1D
 type = "DIR32"
-symbol = "$L63879"
+symbol = "$L63882"
 target = 0x0073CD8A
-evidence = "Original code/table operand 0073E62D; reviewed owned compiler label $L63879 at owner offset C67A."
+evidence = "Original code/table operand 0073E62D; reviewed owned compiler label $L63882 at owner offset C67A."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF21
 type = "DIR32"
-symbol = "$L63902"
+symbol = "$L63905"
 target = 0x0073D076
-evidence = "Original code/table operand 0073E631; reviewed owned compiler label $L63902 at owner offset C966."
+evidence = "Original code/table operand 0073E631; reviewed owned compiler label $L63905 at owner offset C966."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF25
 type = "DIR32"
-symbol = "$L63926"
+symbol = "$L63929"
 target = 0x0073D385
-evidence = "Original code/table operand 0073E635; reviewed owned compiler label $L63926 at owner offset CC75."
+evidence = "Original code/table operand 0073E635; reviewed owned compiler label $L63929 at owner offset CC75."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF29
 type = "DIR32"
-symbol = "$L63954"
+symbol = "$L63957"
 target = 0x0073D656
-evidence = "Original code/table operand 0073E639; reviewed owned compiler label $L63954 at owner offset CF46."
+evidence = "Original code/table operand 0073E639; reviewed owned compiler label $L63957 at owner offset CF46."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF2D
 type = "DIR32"
-symbol = "$L63982"
+symbol = "$L63985"
 target = 0x0073D927
-evidence = "Original code/table operand 0073E63D; reviewed owned compiler label $L63982 at owner offset D217."
+evidence = "Original code/table operand 0073E63D; reviewed owned compiler label $L63985 at owner offset D217."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF31
 type = "DIR32"
-symbol = "$L64011"
+symbol = "$L64014"
 target = 0x0073DC28
-evidence = "Original code/table operand 0073E641; reviewed owned compiler label $L64011 at owner offset D518."
+evidence = "Original code/table operand 0073E641; reviewed owned compiler label $L64014 at owner offset D518."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF35
 type = "DIR32"
-symbol = "$L64092"
+symbol = "$L64095"
 target = 0x0073E378
-evidence = "Original code/table operand 0073E645; reviewed owned compiler label $L64092 at owner offset DC68."
+evidence = "Original code/table operand 0073E645; reviewed owned compiler label $L64095 at owner offset DC68."
 
 [[units.character-17-state-slot06.relocations]]
 offset = 0xDF39

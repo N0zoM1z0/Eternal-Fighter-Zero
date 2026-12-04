@@ -589,7 +589,7 @@ address,end,size,status,evidence
 0x00741BF0,0x00742EAF,4799,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-exact-command-recognition-owner
 0x00594EA0,0x0059C495,30197,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-local-effect-owner
 0x005736D0,0x0058830C,85052,reviewed,docs/KNOWLEDGE_BASE.md#mio-exact-state-update-owner
-0x00730710,0x0073E783,57459,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-complete-state-candidate
+0x00730710,0x0073E783,57459,reviewed,docs/KNOWLEDGE_BASE.md#nayukib-complete-state-update-strict-exact
 0x00434060,0x004463D2,74610,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
 0x0044DB60,0x0045184B,15595,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review
 0x0046D970,0x0047C130,59328,reviewed,docs/KNOWLEDGE_BASE.md#remaining-character-owner-review

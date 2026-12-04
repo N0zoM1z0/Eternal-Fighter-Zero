@@ -8941,36 +8941,30 @@ Exact ledger entries. Only the new state owner was replayed for this change;
 shared headers were unchanged. Other characters' large state owners and
 whole-product reconstruction remain open.
 
-### NayukiB complete state candidate
+### NayukiB complete state update: strict Exact
 
-Character17::Slot06 at 0x00730710, original vtable operand 0x00788FD0,
-has a complete natural candidate in
-workbench/nayukib-state/Character17State-natural.cpp. The reviewed contribution
-is 57,459 bytes: 56,637 code bytes through RET at 0x0073E44C, 512 address-table
-bytes at 0x0073E44D and 310 selector bytes at 0x0073E64D, ending at 0x0073E783.
-Thirteen following CC bytes are excluded. Reviewed all 15,357 instructions,
-1,483 direct branches, 128 distinct original table targets, 127 explicit
-states and the default, 0x27C frame and EBP-0x54 receiver. Boundary and authored
-origin are reviewed independently; there is no Exact or source credit.
+`src/Character17State.cpp` reproduces Character17::Slot06 at 0x00730710,
+selected by vtable operand 0x00788FD0: 56,637 code bytes through RET
+0x0073E44C, 128 address entries at 0x0073E44D and 310 selectors at 0x0073E64D
+(127 explicit states, 183 default), 57,459 bytes; thirteen CC bytes precede
+0x0073E790. The selected `character-17-state-slot06` replay has zero
+differences and binds all 1,333 fields: 319 direct calls (126 floating
+conversions), 884 floating operands and 130 owned labels. The frame is 0x27C,
+receiver EBP-0x54. Certificate: `docs/evidence/character-17-state-slot06-exact.json`.
 
-Canonical selected replay of character-17-state-slot06 reports 57,302 matched
-bytes and 157 differing bytes. All 1,333 relocations independently bind 319
-direct calls (126 floating conversions), 884 initialized floating operands
-and 130 local operands. Actual branches, callees, literals and complete tables
-agree. The remaining 153 instruction operands reflect a cyclic EAX/ECX/EDX
-allocation shift in states 257/258, first instruction 0x0073B0FA / byte
-0x0073B0FB, resynchronizing at 0x0073B486. Equal instruction shapes and complete
-size do not establish Exact. Shared headers are unchanged.
+The former 157-byte gap was two consecutive two-request joins:
 
-The default's frame-6 loop increments field3138 below 15 and restarts frame 0;
-frame 20 subtracts five with a zero clamp and restarts frame 7. Restore this
-native body rather than borrowing Mio's default. Sixteen bounded read-only
-Ghidra groups recovered all states. All 46 actual epilogue exit corrections
-are retained. Unbracing the first state-257 frame condition, folding the
-257/258 frame increments into their conditions, and literal-left comparison
-were byte-neutral and reverted. Park those controls until new evidence
-explains the register cursor transition. The complete selected unit and
-workbench README preserve the current falsifiable mismatch.
+- State257: after `if (field000a < 2) { attackCollisionResult = 0; }` the
+  frame-8 test reuses the clear's EDX receiver. Restored
+  `else if (field000a < 8) {}` (rising frames keep the collision result).
+- State258: copied from 257 with the collision reset moved into the
+  first-frame block; restoring the copied `if (field000a < 2) {}` guard after
+  the frame advance closes its frame-3 test at 0073B486.
+
+The earlier "resynchronization" at 0073B486 was the second join masking the
+first; fixing state257 alone exposes it. The old short-circuit clear control
+added one request where two were needed. The default keeps its own frame-6
+restart and frame-20 decrement loop; all 46 epilogue exits are retained.
 
 ### Remaining character owner review
 
@@ -12211,39 +12205,6 @@ all eleven writer fields, all six initializer fields and explicit pending
 statuses. No authored source, Exact row, accepted proof or compiler cohort
 changed. This distinguishes initialized trap state from the later conversion
 assignments without assuming startup order or runtime coverage.
-
-### NayukiB complete allocator returns and real conditional-clear control
-
-The complete Character17 Slot06 candidate remains unaccepted: selected native
-replay compares all 57,459 bytes and 1,333 fields with 157 differences. A fresh
-read-only C2 result trace equals ordinary code/relocations. All 6,627 requests
-pair with their next post-lookup return; 581 other hits are cached paths.
-
-The first mismatch at 0073B0FA / offset A9EA is request 5194: EAX result with
-normal cursor advance, while original code uses EDX. Previous request 5193
-emits the matching receiver before attackCollisionResult's clear at A9DD;
-no intervening request appears. Sixty requested pointers later hold only owned
-kindBB table data and one has no later occurrence; these 61 return EAX without
-advancing. Three other no-advance requests do emit virtual-call receiver loads
-and return ECX. Pointer-only matching and no-advance are not emission proofs.
-
-A real conditional-clear short-circuit control adds one advancing request at
-5194, without a later MOV-kind emission for that request; its pointer is reused
-for table data at DEB5. The next receiver becomes ECX, not original EDX. The
-full comparison still differs at the same 157 positions; all 15,357 normalized
-instruction forms, lengths, addresses and non-register operands agree. The
-inverse-guard OR control generates identical complete code/relocations and
-its duplicate products were removed. Neither control changes the baseline.
-
-This advancing request differs from the no-advance requests measured in the
-retained Nagamori experiment. Keep both findings owner-specific; no original
-backend stream or Standard-producer cause is proved, and inert source must
-not compensate for the gap. Details and parked controls are in
-[the NayukiB workbench](../workbench/nayukib-state/README.md#read-only-allocator-result-trace).
-Private `c2-results-analysis.json` and reproducers under
-`.analysis/nayukib-state-iteration` retain paired observations, full comparisons
-and bounded single-CPU/nice-10 exit logs. Source, shared headers, Exact entries
-and historical certificates remain unchanged.
 
 ### CRT complete CTYPE default carriers
 

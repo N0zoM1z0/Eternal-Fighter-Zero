@@ -1,5 +1,5 @@
-// NayukiB complete state-update candidate at 0x00730710 (not Exact).
-#include "../../src/CharacterViews.h"
+// Original NayukiB complete state update at 0x00730710.
+#include "CharacterViews.h"
 void Character17::Slot06() {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;
     EffectSpawn effect;
@@ -4007,6 +4007,8 @@ void Character17::Slot06() {
                 ++field000a;
                 if (field000a < 2) {
                     attackCollisionResult = 0;
+                } else if (field000a < 8) {
+                    // Keep the collision result through the rising frames.
                 }
                 if (field000a == 8) {
                     pendingContextSoundSlot = 0x15;
@@ -4090,6 +4092,9 @@ void Character17::Slot06() {
             if (field000c >= timing.frameDuration) {
                 field000c = 0;
                 ++field000a;
+                if (field000a < 2) {
+                    // The first-frame block already cleared the collision result.
+                }
                 if (field000a == 3) {
                     pendingContextSoundSlot = 0x15;
                     remainingHitCount = 1;
