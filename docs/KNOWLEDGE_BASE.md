@@ -2110,7 +2110,7 @@ The complete 52-byte Character19 vtable at `00788CE0` binds all thirteen
 fields. At `00788CEC` (slot +0x0C) the original points to the 1,000-byte
 locomotion body at `00675FD0`. The former nonvirtual definition reproduced
 that code but left `Character19::Slot03` undefined in the emitted table.
-`src/Character19Locomotion.cpp` now defines the virtual member itself. Its
+`src/Character19Lifecycle.cpp` now defines the virtual member itself. Its
 selected exact replay matches the whole body and all nine fields without
 an alias, wrapper, ABI change or shared-header edit. The old extra declaration
 is unused; no caller or relocation recipe uses its symbol.

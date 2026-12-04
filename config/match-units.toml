@@ -162016,9 +162016,9 @@ evidence = "Original EFZ PE 0x0075D8BF independently reviewed @__security_check_
 [units.character-19-locomotion]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character19Locomotion.cpp"
-dependencies = ["src/CharacterViews.h", "src/Engine.h", "src/Input.h"]
-object = "build/match-units/character-19-locomotion/Character19Locomotion.obj"
+source = "src/Character19Lifecycle.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
+object = "build/match-units/character-19-locomotion/Character19Lifecycle.obj"
 symbol = "?Slot03@Character19@@UAEXXZ"
 target_address = 0x00675fd0
 size = 1000
@@ -162099,9 +162099,9 @@ size = 3528
 [units.character-19-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character19Action.cpp"
+source = "src/Character19Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-19-slot04/Character19Action.obj"
+object = "build/match-units/character-19-slot04/Character19Lifecycle.obj"
 symbol = "?Slot04@Character19@@UAEXXZ"
 target_address = 0x006763c0
 size = 6725

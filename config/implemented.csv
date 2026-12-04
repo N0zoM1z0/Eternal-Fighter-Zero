@@ -540,9 +540,9 @@ address,name,source,symbol,status,evidence
 0x0075A4C0,Scene6::Step,src/Scene6Step.cpp,?Step@Scene6@@UAEEXZ,complete,docs/evidence/scene6-step-exact.json
 0x0075B0A0,Scene6::Slot0,src/Scene6Render.cpp,?Slot0@Scene6@@UAEXXZ,complete,docs/evidence/scene6-render-exact.json
 0x0075D660,Scene6::TransitionNumberBackdrop,src/Scene6NumberBackdrop.cpp,?TransitionNumberBackdrop@Scene6@@QAEXXZ,complete,docs/evidence/scene6-number-backdrop-exact.json
-0x00675FD0,Character19::Slot03,src/Character19Locomotion.cpp,?Slot03@Character19@@UAEXXZ,complete,docs/evidence/character-19-locomotion-exact.json
+0x00675FD0,Character19::Slot03,src/Character19Lifecycle.cpp,?Slot03@Character19@@UAEXXZ,complete,docs/evidence/character-19-locomotion-exact.json
 0x00677E60,Character19::Slot02,src/Character19Commands.cpp,?Slot02@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot02-exact.json
-0x006763C0,Character19::Slot04,src/Character19Action.cpp,?Slot04@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot04-exact.json
+0x006763C0,Character19::Slot04,src/Character19Lifecycle.cpp,?Slot04@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot04-exact.json
 0x00678C30,Character19::Slot05,src/Character19Cpu.cpp,?Slot05@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot05-exact.json
 0x0067CF50,Character19::Slot07,src/Character19Effects.cpp,?Slot07@Character19@@UAEXXZ,complete,docs/evidence/character-19-slot07-exact.json
 0x0048AB00,Character00::~Character00,src/Character00Constructor.cpp,??1Character00@@QAE@XZ,complete,docs/evidence/character-00-destructor-exact.json
