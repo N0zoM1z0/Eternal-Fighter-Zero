@@ -38,6 +38,20 @@ lists the objects in original address order with the global-object TUs
 after the startup window TU. Run `crt_members.py` on a previous link's map,
 then link again.
 
-Remaining differences: `.rdata` order (literal pool, strings, vtables) and
-`.data` globals order, hence absolute data operands in `.text`. Next: map
-every original data object to its defining TU and reproduce that order.
+Data order (2026-12-04): `iterate_data.sh N` runs `data_map.py`
+(original↔rebuilt data addresses from `.text` operands), `data_order.py`
+(objects ranked by the original position of data only they define; COMDAT
+literals/vtables shared by several objects do not rank) and a relink. The
+link also uses `/DEBUG /INCREMENTAL:NO /PDBALTPATH:D:\nonotaro\works\EFZ\EFZ.pdb
+/SAFESEH /INCLUDE:__load_config_used` and the SafeSEH-marked DX2004
+`dinput.lib`. Imports, all function addresses and the `.rdata` prefix up to
+0x00787BCC match; about 5,200 `.text` bytes (data operands only) differ.
+
+Remaining differences: `data_runs.py` lists objects whose original data is
+split by other objects' data. Each is a TU-partition mismatch (for example
+`SecondaryLoaders.cpp` defines path strings that the original emitted
+before Secondary's vtable but uses ±100.0f literals that the original
+emitted after Secondary's state literals); fix by moving data-only
+definitions into separate TUs as the existing `*Paths.cpp` TUs do, then
+replay the affected units. Then `.data`/`.bss` order, the CodeView GUID and
+timestamps (not reproducible by any link: per-build values).

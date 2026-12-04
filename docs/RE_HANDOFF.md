@@ -6,13 +6,12 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
-Current handoff focus: every currently classified authored owner is strict
-Exact. The last fifteen closed this session: six Slot06 state owners and
-Scene2 PrepareBattle by restoring eliminated conditions at VC7.1 register
-joins ([policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins)),
-and the eight Video renderers with their original inline assembly
-([policy](KNOWLEDGE_BASE.md#video-renderer-inline-assembly)). Next work is
-whole-product linking and runtime comparison.
+Current handoff focus: whole-product link. Every authored and CRT-region
+function is strict Exact individually and sits at its original address in
+the [product-link candidate](../workbench/product-link/README.md); imports
+match; the remaining image differences are `.rdata`/`.data` order (and the
+per-build CodeView GUID/timestamps). Continue with the split-object list from
+`data_runs.py`.
 
 ## Working rules and entry points
 

@@ -26,6 +26,17 @@ dm = ROOT / "build/product/data-map.json"
 if dm.exists():
     for x in json.loads(dm.read_text()):
         opmap.setdefault(x["rebuilt"] - x["offset"], x["orig"] - x["offset"])
+# COMDAT data (literals, vtables, string pools) shared by several objects is
+# placed with whichever comes first, so only object-unique items rank objects.
+import collections, sys as _sys
+_sys.path.insert(0, str(ROOT / "scripts"))
+from coff import coff_object  # noqa: E402
+owners = collections.defaultdict(set)
+for objf in (ROOT / "build/product/obj").glob("*.obj"):
+    _d, _secs, _syms = coff_object(objf)
+    for _s in _syms.values():
+        if int(_s["section"]) > 0 and (_s["name"].startswith("__real@") or _s["name"].startswith("??_7")):
+            owners[_s["name"]].add(objf.stem)
 located = {}
 for i, (a, s, ob) in enumerate(syms):
     if ":" in ob or not (LO <= a < 0x0078DEC0 + 0x1000):
@@ -37,7 +48,7 @@ for i, (a, s, ob) in enumerate(syms):
         pos = LO + orig_rdata.find(body)
     elif a in opmap:
         pos = opmap[a]
-    if pos >= 0:
+    if pos >= 0 and len(owners.get(s, {ob[:-4]})) <= 1:
         stem = ob[:-4]
         located[stem] = min(located.get(stem, 1 << 32), pos)
 current = [Path(l.strip('"').split("Z:")[-1].replace("\\", "/")).stem
