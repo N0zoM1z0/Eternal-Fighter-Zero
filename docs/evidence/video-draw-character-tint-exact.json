@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "Final-source selected serial pinned VC7.1 native replay of video-draw-character-tint; complete original instructions, branches and inline-assembly loops reviewed.",
+  "boundary_review": {
+    "address": "0x0040A440",
+    "exclusive_end": "0x0040A7A1",
+    "size": 865,
+    "relocations": 0,
+    "frame": "0x108",
+    "saved_registers": [
+      "EBX",
+      "ESI",
+      "EDI (compiler saves for the inline assembly)"
+    ],
+    "return": "RET 0x30",
+    "inline_assembly": {
+      "ranges": [
+        "0x0040A662..0x0040A6BA",
+        "0x0040A6BC..0x0040A70B",
+        "0x0040A70D..0x0040A74C"
+      ],
+      "evidence": "Three push/pop-wrapped register row loops (mirrored keyed, keyed, untinted-key) mapping source pixels through sumBlend[source][tint] with DEC/JNS counters; VC7.1 /Od C code cannot produce them."
+    },
+    "local_layout": "DrawSurface layout with table (sumBlend, this+0x10405) at EBP-0xE4 in the outer scope",
+    "sha256": "f9a638d7bc9d9467f15dbb4ee553c71cd57ecba374d19e58115718fd816eb024"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 865,
+      "matched_bytes": 865,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [],
+      "relocated_sha256": "f9a638d7bc9d9467f15dbb4ee553c71cd57ecba374d19e58115718fd816eb024",
+      "target_extent_sha256": "f9a638d7bc9d9467f15dbb4ee553c71cd57ecba374d19e58115718fd816eb024",
+      "unit": "video-draw-character-tint",
+      "symbol": "?DrawCharacterTint@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHD@Z",
+      "target_address": "0x0040A440",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "b115fdf573833114fd9103a59ad86099248a02fa9f8dd871202ee012804bee02",
+      "source_sha256": "2e63026852a75168da43cfaaff636691dd08a01b93b2f356502ae224bcd5dd31",
+      "dependencies": {
+        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "0d9d08067c68d73567f5e305665a6387c0101338a5497ab43675ecff6673807b",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "a5b921a1869e53e64917892aaa52239248b1b6a19c5164fa5e79ad8002b66e03",
+      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

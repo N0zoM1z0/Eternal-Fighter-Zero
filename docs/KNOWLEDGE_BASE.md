@@ -9330,6 +9330,15 @@ scope levels ({key}, {descriptors, offset, table, destination, lineCount},
 under the byte key is scope alignment: two extra unused ints would add 16.
 Certificate: `docs/evidence/video-draw-shadow-surface-exact.json`.
 
+#### Video::DrawCharacterTint: strict Exact
+
+All 865 bytes at 0x0040A440 replay exactly from the same TU. Clipping and
+locks are DrawSurface's; `table = sumBlend[0]` (this+0x10405) joins the outer
+scope between the descriptors and the destination pointer. The three `__asm`
+loops write `sumBlend[source][tint]`; the keyed ones skip source bytes equal
+to the key (held in AL), and the no-key loop tints every pixel.
+Certificate: `docs/evidence/video-draw-character-tint-exact.json`.
+
 #### VC7.1 /Od local slots follow a name hash
 
 Within one scope VC7.1 `/Od` assigns frame slots in the order of a fixed
