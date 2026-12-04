@@ -80267,9 +80267,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#misaki-construction-input-and-indicator-owner
 [units.character-07-action-input]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character07Input.cpp"
+source = "src/Character07Frame.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-07-action-input/Character07Input.obj"
+object = "build/match-units/character-07-action-input/Character07Frame.obj"
 symbol = "?Slot04@Character07@@UAEXXZ"
 target_address = 0x00567c50
 size = 10656

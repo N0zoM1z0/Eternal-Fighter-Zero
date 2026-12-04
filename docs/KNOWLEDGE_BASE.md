@@ -7188,7 +7188,7 @@ resources/data, original TU partitioning, runtime and game remain open.
 ## Misaki construction input and indicator owners
 
 Ten complete authored functions add15,615 exact instruction bytes without local
-tables. Sources: `src/Character07Frame.cpp`, `src/Character07Input.cpp` and
+tables. Sources: `src/Character07Frame.cpp`, `src/Character07Frame.cpp` and
 `src/Character07Commands.cpp`. Public proof: `docs/evidence/misaki-exact.json`.
 Explicit recipes use pinned VC7.1 static /Od and complete strict comparison;
 no masks, size overrides or partial-function credit are used.
