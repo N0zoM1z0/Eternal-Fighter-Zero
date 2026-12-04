@@ -453,13 +453,13 @@ address,name,source,symbol,status,evidence
 0x00721DC0,Character16::Slot04,src/Character16Action.cpp,?Slot04@Character16@@UAEXXZ,complete,docs/evidence/character-16-slot04-exact.json
 0x00724780,Character16::Slot01,src/Character16Render.cpp,?Slot01@Character16@@UAEXXZ,complete,docs/evidence/character-16-slot01-exact.json
 0x007256B0,Character16::Slot08,src/Character16Slot08.cpp,?Slot08@Character16@@UAEXXZ,complete,docs/evidence/character-16-slot08-exact.json
-0x0061A620,Character04::Slot08,src/Character04Slot08.cpp,?Slot08@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot08-exact.json
+0x0061A620,Character04::Slot08,src/Character04Lifecycle.cpp,?Slot08@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot08-exact.json
 0x00616570,Character04::InitializeState,src/Character04Lifecycle.cpp,?InitializeState@Character04@@UAEXXZ,complete,docs/evidence/character-04-lifecycle-exact.json
 0x006166C0,Character04::ResetPose,src/Character04Lifecycle.cpp,?ResetPose@Character04@@UAEXXZ,complete,docs/evidence/character-04-lifecycle-exact.json
 0x00616700,Character04::RemoveLocalEffect,src/Character04Lifecycle.cpp,?RemoveLocalEffect@Character04@@UAEXF@Z,complete,docs/evidence/character-04-lifecycle-exact.json
 0x00616750,Character04::Slot03,src/Character04Lifecycle.cpp,?Slot03@Character04@@UAEXXZ,complete,docs/evidence/character-04-lifecycle-exact.json
 0x0061A830,Character04::EmitLocalEffect,src/Character04Lifecycle.cpp,?EmitLocalEffect@Character04@@UAEXPAUSecondaryEffectSpawn@@@Z,complete,docs/evidence/character-04-lifecycle-exact.json
-0x00619D50,Character04::Slot01,src/Character04Render.cpp,?Slot01@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot01-exact.json
+0x00619D50,Character04::Slot01,src/Character04Lifecycle.cpp,?Slot01@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot01-exact.json
 0x004261B0,Character08::Slot08,src/Character08Frame.cpp,?Slot08@Character08@@UAEXXZ,complete,docs/evidence/character-08-slot08-exact.json
 0x0061A860,Character04::Slot02,src/Character04Commands.cpp,?Slot02@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot02-exact.json
 0x006163B0,Character04::Character04,src/Character04Constructor.cpp,??0Character04@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
@@ -590,7 +590,7 @@ address,name,source,symbol,status,evidence
 0x00694D00,Character14::UpdateAlternateState,src/Character14AlternateState.cpp,?UpdateAlternateState@Character14@@QAEXXZ,complete,docs/evidence/character-14-alternate-state-exact.json
 0x00683550,Character14::Slot06,src/Character14State.cpp,?Slot06@Character14@@UAEXXZ,complete,docs/evidence/character-14-slot06-exact.json
 0x004C04B0,Character18::Slot06,src/Character18State.cpp,?Slot06@Character18@@UAEXXZ,complete,docs/evidence/character-18-slot06-exact.json
-0x00616770,Character04::Slot04,src/Character04Action.cpp,?Slot04@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot04-exact.json
+0x00616770,Character04::Slot04,src/Character04Lifecycle.cpp,?Slot04@Character04@@UAEXXZ,complete,docs/evidence/character-04-slot04-exact.json
 0x006EF410,Character01::Slot07,src/Character01Effects.cpp,?Slot07@Character01@@UAEXXZ,complete,docs/evidence/character-01-slot07-exact.json
 0x00492DB0,Character00::Slot07,src/Character00Effects.cpp,?Slot07@Character00@@UAEXXZ,complete,docs/evidence/character-00-slot07-exact.json
 0x00497540,Character00::UpdateAlternateEffects,src/Character00AlternateEffects.cpp,?UpdateAlternateEffects@Character00@@QAEXXZ,complete,docs/evidence/character-00-alternate-effects-exact.json

@@ -152362,9 +152362,9 @@ evidence = "Canonical native Akiko Character16 vtable slot0x00788F78 independent
 [units.character-04-slot08]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character04Slot08.cpp"
+source = "src/Character04Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-04-slot08/Character04Slot08.obj"
+object = "build/match-units/character-04-slot08/Character04Lifecycle.obj"
 symbol = "?Slot08@Character04@@UAEXXZ"
 target_address = 0x0061A620
 size = 528
@@ -152506,9 +152506,9 @@ evidence = "Canonical original Character04 vtable slot 0x00788BA0 independently 
 [units.character-04-slot01]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character04Render.cpp"
+source = "src/Character04Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-04-slot01/Character04Render.obj"
+object = "build/match-units/character-04-slot01/Character04Lifecycle.obj"
 symbol = "?Slot01@Character04@@UAEXXZ"
 target_address = 0x00619D50
 size = 2248
@@ -291638,9 +291638,9 @@ evidence = "Original code/table operand 004D2705; reviewed owned compiler label 
 [units.character-04-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character04Action.cpp"
+source = "src/Character04Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-04-slot04/Character04Action.obj"
+object = "build/match-units/character-04-slot04/Character04Lifecycle.obj"
 symbol = "?Slot04@Character04@@UAEXXZ"
 target_address = 0x00616770
 size = 13788

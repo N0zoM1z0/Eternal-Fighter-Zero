@@ -2423,7 +2423,7 @@ removed earlier; they never established native Exact.
 
 Original `Character04` vtable slot1 at **`0x00788B80`** selects the
 complete native owner `[0x00619D50,0x0061A618)` of **2,248 executable
-code bytes**. Authored natural C++ at `src/Character04Render.cpp`
+code bytes**. Authored natural C++ at `src/Character04Lifecycle.cpp`
 performs four genuine patterned draws with player-dependent geometry:
 when child field3148>0 and field3144!=3, it draws a full
 `patterns[41].frames[0]` sprite; when field3144==3, it draws full
@@ -2487,7 +2487,7 @@ Codegen Exact is not whole-game linkage/runtime parity.
 The original Character04 vtable at `0x00788B7C`, slot8
 `0x00788B9C`, identifies complete native `Character04::Slot08`
 `[0x0061A620,0x0061A830)`, **528 original code bytes**.
-Ordinary authored C++ in `src/Character04Slot08.cpp` uses an
+Ordinary authored C++ in `src/Character04Lifecycle.cpp` uses an
 **offset-accurate, provisional local field view**, not modifications
 to shared CharacterViews.h: `0x3144` selects behavior, `0x3148`
 is countdown, `0x3150` determines alternate countdown rates.
@@ -10784,7 +10784,7 @@ palette-2 stores before their 0x16 overwrites.
 
 ### Mai complete exact action selection
 
-Character04::Slot04 at 00616770 is strict Exact in src/Character04Action.cpp:
+Character04::Slot04 at 00616770 is strict Exact in src/Character04Lifecycle.cpp:
 13,788 complete bytes, 106 original-bound relocations, zero differences after
 final-source selected native replay. The complete body has 3,467 instructions,
 581 internal direct branches, a 0x14 frame and receiver at EBP-4. Its original
