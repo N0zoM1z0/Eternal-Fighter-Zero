@@ -25,7 +25,7 @@ prof = "vc71-od-static-gs" if "vc71-od-static-gs" in profs else sorted(profs)[0]
 p = ROOT / "config/match-units.toml"
 t = p.read_text()
 for n in mine:
-    head = f"[units.{n}]\n"; s = t.index(head); e = t.index("\n[", s + len(head))
+    head = f"[units.{n}]\n"; s = t.index(head); e = t.find("\n[", s + len(head)); e = len(t) if e < 0 else e
     blk = re.sub(r'^dependencies = \[.*\]$', "dependencies = " + json.dumps(deps), t[s:e], count=1, flags=re.M)
     blk = re.sub(r'^profile = ".*"$', f'profile = "{prof}"', blk, count=1, flags=re.M)
     t = t[:s] + blk + t[e:]

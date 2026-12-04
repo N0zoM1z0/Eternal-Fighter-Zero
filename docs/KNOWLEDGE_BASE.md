@@ -2783,7 +2783,7 @@ checks do not assert freshness of unrelated older header proofs.
 Canonical EX Nanase vtable `0x00788DE4`, slot8 `0x00788E04`,
 points to a complete **789-byte native `Character12::Slot08` at
 `0x006D2420`**. New *natural C++* owner
-`src/Character12Slot08.cpp` compiles using pinned VC7.1
+`src/Character12Lifecycle.cpp` compiles using pinned VC7.1
 `/Od /G6 /MT /Gy /W3`; the strict selected-only oracle validates
 **789 / 789 original code bytes**, **18 original-bound relocations**
 (17 REL32 direct calls and one native zero-valued double DIR32),
@@ -9693,7 +9693,7 @@ matching relocation-free spans alone are not the basis for this attribution.
 ### EX Nanase exact action selection
 
 Character12::Slot04 at 0x006CFF80 is strict Exact in
-src/Character12Action.cpp: 9,333/9,333 bytes, all 79 original-bound
+src/Character12Lifecycle.cpp: 9,333/9,333 bytes, all 79 original-bound
 relocations and zero differences after final promoted-source canonical replay
 of character-12-slot04. Original vtable operand 0x00788DF4, 2,386 instructions,
 381 local branches, 0x14 frame, EBP-0x4 receiver and terminal RET at

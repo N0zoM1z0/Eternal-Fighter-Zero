@@ -1,6 +1,6 @@
 """Merge the functions of an original address range into one translation unit.
 
-usage: merge_tu.py NEW_SOURCE LO HI [--with DATA_ONLY.cpp]... [--dry-run]
+usage: merge_tu.py NEW_SOURCE LO HI [--with DATA_ONLY.cpp]... [--skip UNIT]... [--dry-run]
 Every unit whose target address lies in [LO, HI) has its top-level function
 definition moved, in original address order, into NEW_SOURCE (under src/).
 Preambles (includes, declarations and data definitions before the first
@@ -20,6 +20,7 @@ from common import load_units  # noqa: E402
 new_rel, lo, hi = sys.argv[1], int(sys.argv[2], 16), int(sys.argv[3], 16)
 dry = "--dry-run" in sys.argv
 with_files = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--with"]
+skip_units = {sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--skip"}
 units = load_units()
 DEF = re.compile(r"^(?:[A-Za-z_][^;{}()=]*?[\s*&])?(?:([A-Za-z_]\w*)::)?(~?[A-Za-z_]\w*|operator\S+)\s*\(", re.M)
 KEYWORDS = {"if", "for", "while", "switch", "return", "sizeof", "do"}
@@ -107,7 +108,7 @@ GENERATED = re.compile(r"^\?\?_[EGHI]")
 
 
 moving = sorted((u["target_address"], n, u) for n, u in units.items()
-                if lo <= u["target_address"] < hi and u["source"].startswith("src/"))
+                if lo <= u["target_address"] < hi and u["source"].startswith("src/") and n not in skip_units)
 files = {}
 for _, n, u in moving:
     files.setdefault(u["source"], (ROOT / u["source"]).read_text())
@@ -267,7 +268,7 @@ stem = Path(new_rel).stem
 for _, n, u in moving:
     head = f"[units.{n}]\n"
     s = t.index(head)
-    e = t.index("\n[", s + len(head))
+    e = t.find("\n[", s + len(head)); e = len(t) if e < 0 else e
     blk = t[s:e]
     blk = re.sub(r'^source = ".*"$', f'source = "{new_rel}"', blk, count=1, flags=re.M)
     blk = re.sub(r'^object = ".*"$', f'object = "build/match-units/{n}/{stem}.obj"', blk, count=1, flags=re.M)

@@ -150945,9 +150945,9 @@ evidence = "Canonical EX Nanase Character12 original vtable 0x00788E08 selects c
 [units.character-12-slot08]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character12Slot08.cpp"
+source = "src/Character12Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-12-slot08/Character12Slot08.obj"
+object = "build/match-units/character-12-slot08/Character12Lifecycle.obj"
 symbol = "?Slot08@Character12@@UAEXXZ"
 target_address = 0x006D2420
 size = 789
@@ -231315,9 +231315,9 @@ evidence = "EFZ.exe 0063B5F7 original direct call to 0040F170; established canon
 [units.character-12-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character12Action.cpp"
+source = "src/Character12Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-12-slot04/Character12Action.obj"
+object = "build/match-units/character-12-slot04/Character12Lifecycle.obj"
 symbol = "?Slot04@Character12@@UAEXXZ"
 target_address = 0x006CFF80
 size = 9333
