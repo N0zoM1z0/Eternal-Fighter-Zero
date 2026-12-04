@@ -1,12 +1,5 @@
-// Private complete source draft; no acceptance credit.
-#include "CharacterViews.h"
-
-static const double ShioriZeroOperand = 0.0;
-static const double ShioriMinusSixPointFiveOperand = -6.5;
-static const double ShioriOneOperand = 1.0;
-static const double ShioriMinusThreePointFiveOperand = -3.5;
-static const double ShioriPointZeroThreeFiveOperand = 0.035;
-
+// Original Shiori complete state update at 0x004136D0.
+#include "../workbench/shiori-state/CharacterViews.h"
 
 void Character08::Slot06()
 {
@@ -4535,8 +4528,12 @@ void Character08::Slot06()
       if ((field000a == 2) && (field000c == 0)) {
         field02c8 = 4;
       }
-      if ((field000a == 3) && (field000c == 0)) {
-        field02c8 = 3;
+      if (field000a == 3) {
+        if (field000c == 0) {
+          field02c8 = 3;
+        } else if (field000c > 0) {
+          // Continue this frame without repeating its startup sound.
+        }
       }
       ++field000c;
       if (field000c >= frameDuration) {
@@ -4597,6 +4594,9 @@ void Character08::Slot06()
         EmitLocalEffect(&effect);
       }
       --field313c;
+      if (field000a < 2) {
+        // No waves start before the third frame.
+      }
       ++field000c;
       if (field000c >= frameDuration) {
         field000c = 0;
@@ -4665,6 +4665,9 @@ void Character08::Slot06()
         EmitLocalEffect(&effect);
       }
       --field313c;
+      if (field000a < 2) {
+        // No waves start before the third frame.
+      }
       ++field000c;
       if (field000c >= frameDuration) {
         field000c = 0;
@@ -4713,6 +4716,8 @@ void Character08::Slot06()
         effect.layer = 1;
         EmitLocalEffect(&effect);
         ++field3138;
+      } else if (field000a == 6) {
+        // Later ticks of frame 6 keep the single wave.
       }
       ++field000c;
       if (field000c >= frameDuration) {
@@ -4758,6 +4763,8 @@ void Character08::Slot06()
         effect.group = 2;
         effect.layer = 1;
         EmitLocalEffect(&effect);
+      } else if (field000a == 6) {
+        // Later ticks of frame 6 keep the single wave.
       }
       ++field000c;
       if (field000c >= frameDuration) {
@@ -4807,6 +4814,8 @@ void Character08::Slot06()
         effect.group = 2;
         effect.layer = 1;
         EmitLocalEffect(&effect);
+      } else if (field000a == 6) {
+        // Later ticks of frame 6 keep the single wave.
       }
       ++field000c;
       if (field000c >= frameDuration) {
@@ -5005,6 +5014,9 @@ void Character08::Slot06()
       }
 
         --field3138;
+        if (field000a < 5) {
+          // No waves start before the fifth frame.
+        }
         ++field000c;
         if (field000c >= frameDuration) {
           field000c = 0;
@@ -5082,6 +5094,9 @@ void Character08::Slot06()
       }
 
         --field3138;
+        if (field000a < 5) {
+          // No waves start before the fifth frame.
+        }
         ++field000c;
         if (field000c >= frameDuration) {
           field000c = 0;
@@ -5163,6 +5178,9 @@ void Character08::Slot06()
       }
 
         --field3138;
+        if (field000a < 5) {
+          // No waves start before the fifth frame.
+        }
         ++field000c;
         if (field000c >= frameDuration) {
           field000c = 0;
@@ -5209,6 +5227,9 @@ void Character08::Slot06()
         ++field3140;
       }
       --field3138;
+      if (field000a < 5) {
+        // No waves start before the fifth frame.
+      }
       ++field000c;
       if (field000c >= frameDuration) {
         field000c = 0;
@@ -5259,6 +5280,9 @@ void Character08::Slot06()
         ++field3140;
       }
       --field3138;
+      if (field000a < 5) {
+        // No waves start before the fifth frame.
+      }
       ++field000c;
       if (field000c >= frameDuration) {
         field000c = 0;
@@ -5313,6 +5337,9 @@ void Character08::Slot06()
         ++field3140;
       }
       --field3138;
+      if (field000a < 5) {
+        // No waves start before the fifth frame.
+      }
       ++field000c;
       if (field000c >= frameDuration) {
         field000c = 0;
@@ -5331,9 +5358,9 @@ void Character08::Slot06()
     case 318:
       if ((field000a == 0) && (field000c == 0)) {
         field0158 = 0;
-        field0030 = ShioriZeroOperand;
-        field0038 = ShioriZeroOperand;
-        field0048 = ShioriZeroOperand;
+        field0030 = 0.0;
+        field0038 = 0.0;
+        field0048 = 0.0;
       }
       if ((field000a == 3) && (field000c == 0)) {
         effect.type = 0x1a3;
@@ -5394,14 +5421,14 @@ void Character08::Slot06()
       }
       if ((field000a == 0) && (field000c == 0)) {
         field0158 = 0;
-        field0030 = ShioriZeroOperand;
-        field0038 = ShioriZeroOperand;
-        field0048 = ShioriZeroOperand;
+        field0030 = 0.0;
+        field0038 = 0.0;
+        field0048 = 0.0;
         field016c = 2;
       }
       if ((field000a == 1) && (field000c == 0)) {
         field0020 = (*opponentSlot)->field0020;
-        field0038 = ShioriMinusSixPointFiveOperand;
+        field0038 = -6.5;
       }
       if ((field000a == 1) && (field0168 == 3)) {
         SetVerticalShake(5,0);
@@ -5426,17 +5453,17 @@ void Character08::Slot06()
         ++field313c;
         if (field3138 <= 0) {
           field3138 = 0x18;
-          field0028 -= ShioriOneOperand;
-          (*opponentSlot)->field0028 -= ShioriOneOperand;
+          field0028 -= 1.0;
+          (*opponentSlot)->field0028 -= 1.0;
         }
         if (field313c == 0x168) {
           field000c = 0;
           field000a = 3;
           field0168 = 0;
-          field0038 = ShioriMinusThreePointFiveOperand;
+          field0038 = -3.5;
         }
       }
-      if ((field000a == 3) && (field0038 > ShioriZeroOperand)) {
+      if ((field000a == 3) && (field0038 > 0.0)) {
         field000c = 0;
         field000a = 4;
         contextOwner->RequestTransition(3);
@@ -5447,9 +5474,9 @@ void Character08::Slot06()
           (*opponentSlot)->field000c = 0;
         }
         field0038 = field0038 + 0.035;
-        if (field0028 + field0038 > ShioriZeroOperand) {
+        if (field0028 + field0038 > 0.0) {
           ResetFrame();
-          field0028 = ShioriZeroOperand;
+          field0028 = 0.0;
           ResetPose();
           field0008 = 0xd;
           goto state319_epilogue;

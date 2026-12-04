@@ -7,8 +7,8 @@ in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
 Current handoff focus: close the remaining Slot06 state owners one at a
-time. Kanna, Kano, Mai and NayukiB Slot06 are now strict Exact after
-restoring eliminated conditions at their register joins; apply the same
+time. Kanna, Kano, Mai, NayukiB and Shiori Slot06 are now strict Exact
+after restoring eliminated conditions at their register joins; apply the same
 [eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins)
 to the register gaps below, with a complete strict replay before acceptance.
 
@@ -53,17 +53,16 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves two state owners, Scene2 preparation and eight
+The current ledger join leaves one state owner, Scene2 preparation and eight
 graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
 
 | Owner / entry | Complete target / candidate | Current gap and reproduction |
 | --- | --- | --- |
-| Shiori Slot06 / 004136D0 | 63,132 / 63,133 bytes | Fourteen late states; first register gap 0041FC1E. [Natural candidate](../workbench/shiori-state/README.md); full comparison/trace `.analysis/shiori-owner`. No registered complete recipe. |
 | Nagamori Slot06 / 0049D610 | 67,445 / 67,446 bytes | States 306..309, first gap 004AC319. [Candidate and bounded build](../workbench/nagamori-state/README.md); `.analysis/nagamori-state`. No registered complete recipe. |
 | Scene2 PrepareBattle / 0076CA50 | 4,029 / 4,031 bytes | 419 raw differences across full extents. [Candidate and complete driver](../workbench/prepare-battle/README.md); `scene-prepare-battle`. Complete 190-byte path data and 12-byte vtable now verified; condition-first scale writes remain. |
 
-Both remaining state candidates include their full dispatch tables. The normal oracle
+The remaining state candidate includes their full dispatch tables. The normal oracle
 rejects extent mismatches; mapped instruction/register diagnostics are not
 Exact acceptance. Existing READMEs record neutral/rejected source controls.
 Do not repeat those controls without a new prediction.
@@ -121,7 +120,7 @@ Retain the necessary private context:
 - `.analysis/slot06-probes/c2-remote` and its `c2_debug.exe`: shared local
   debugger/launcher for cursor traces. `.analysis/kanna-join` keeps the
   cursor/lifetime tracer sources and launchers usable for other owners.
-- `.analysis/nagamori-state`, `.analysis/shiori-owner`,
+- `.analysis/nagamori-state`,
   `.analysis/prepare-battle`, their current
   matched trace/build inputs, and typed partitions in `.analysis/ghidra`.
   Root Nagamori generation scripts are not idempotent updates to final source.
@@ -133,7 +132,8 @@ The normal oracle remains the authority for complete original-bound comparison.
 Accepted units need isolated views in `workbench/nagamori-helper`,
 `workbench/nanase-effects`, `workbench/nanase-state-view` and
 `workbench/video-remapped-line`. Keep them; do not replace shared headers with
-provisional views. PrepareBattle and Shiori have their own unfinished views.
+provisional views. PrepareBattle has its own unfinished view; the accepted
+Shiori state unit keeps its isolated `workbench/shiori-state` view.
 
 ## Linked runtime and product frontier
 
@@ -168,8 +168,8 @@ for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
 Continue large-owner work, one through strict Exact before another, now the
-one-byte extent gaps (Shiori, Nagamori): their size differences come from
-register-dependent SUB encodings, so fix the joins first. Whole-product linking and runtime comparison remain
+one-byte extent gap (Nagamori): as in Shiori, its size difference can come
+from register-dependent SUB encodings, so fix the joins first. Whole-product linking and runtime comparison remain
 later work.
 
 ## Checks and retention
