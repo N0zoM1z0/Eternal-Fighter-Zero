@@ -2392,29 +2392,32 @@ independently. Certificate:
 Exact command decoding does not itself establish all gameplay
 runtime or external Windows linkage equivalence.
 
-### Character04 Slot06: original-bound 59,143-byte state boss workbench
+### Character04 Slot06: complete strict Exact
 
-The complete native contribution at 00607930 ends at 006163A8: 59,143 code
-bytes, 556 address-table bytes and 325 selector bytes (60,024 complete bytes).
-Origin and boundaries are reviewed separately from source acceptance.
+`src/Character04State.cpp` reproduces Mai's complete owner at 0x00607930,
+selected by vtable operand 0x00788B94: 59,143 code bytes through RET
+0x00616036, 139 address entries at 0x00616037 and 325 selectors at
+0x00616263 (138 explicit states, 187 default), 60,024 bytes; eight CC bytes
+precede 0x006163B0. The selected `character-04-slot06` replay has zero
+differences and binds all 1,345 fields: 338 direct calls, 866 floating
+operands and 141 owned labels. The frame is 0x2E8, receiver EBP-0x54.
+Certificate: `docs/evidence/character-04-slot06-exact.json`.
 
-The superseded draft used assembly and a split stack allocation; its verifier
-patched the prologue and literal operands in a generated final image. That
-byte equality was not unmodified native C++ codegen and supplies no whole-owner
-Exact proof. The obsolete draft, validators and image reports were removed
-after the complete natural candidate became available. Accepted small helper
-owners remain independently ledgered; they do not establish this state owner.
+The former 189-byte gap was two eliminated conditions:
 
-The fresh complete natural replacement is now in `workbench/mai-state`.
-Its serial pinned VC7.1 build restores the native 60,024-byte extent and 0x2E8
-frame, all 16,130 instructions, all concrete branch destinations and all 1,345
-original-bound relocations. Strict comparison still has 189 register-byte
-differences across states255/256 and 262/263. The two gaps start at 00611F8E
-and 00612D17. Increment/condition fusion, nested equivalent tests and reversed
-integer comparison operands were byte-neutral and reverted. The README records
-current repro context. Canonical selected replay of unaccepted unit
-`character-04-slot06` reproduces all 189 differences and 59,835 matched bytes.
-This replacement is not Exact and receives no ledger credit.
+- State255: after `++field000a` (EDX store) the original frame-6 teleport
+  test reuses EDX, two requests later. Restored `if (field000a < 6) {}`
+  before that test; states 255/256 then match.
+- State262: after the first-frame initialization the original uses EAX, one
+  cursor step past the candidate's EDX. A single member arm (two requests)
+  moved it to ECX instead; the TH075 first-frame pattern
+  `else if ((field000a == 0) && (field000c != 0)) {}` costs four and closes
+  states 262/263.
+
+Count the shift from the candidate's actual next register, not from the
+previous receiver: the state262 join looked like +2 but was +1.
+The superseded assembly-bearing draft and its patched-image verifier were
+removed earlier; they never established native Exact.
 
 ### Character04 Slot01: 2,248-byte four-layer native Exact renderer
 
@@ -11221,21 +11224,6 @@ observed failure. All 19 target-free oracle tests pass; the original swapped
 manifest was also rejected before the actual source/caller repair passed its
 complete native smoke. This guard does not equate TU-local labels or floating
 literal symbols across independent compilation recipes.
-
-### Mai register-allocation trace after the constructor repair
-
-The complete candidate now has a bounded C2 hardware trace with 7,057 register
-requests, 6,985 cursor writes and 16,620 emission events. The traced code and
-relocation inventory equal the ordinary full build. Requests 5131/5503
-(zero-based) select the normal cursor registers at owner offsets A65E/B3E7;
-all nearby requests have matching emitted opcode/offset identities. The old
-global one-un-emitted-request count was based on pointer identity alone and is
-superseded by the cross-trace identity correction below. This is candidate-side
-evidence only.
-A verified 0x3458 direct-member view was byte-neutral; an increment-value
-compound assignment widened the native word increment and lost one byte.
-Neither control was retained. The complete current owner remains 189 bytes
-away from Exact; its README identifies the retained trace and next discriminator.
 
 ### CRT floating-status helper and private initialized operands
 

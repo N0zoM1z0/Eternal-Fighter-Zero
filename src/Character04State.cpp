@@ -1,5 +1,5 @@
-// Mai complete state-update candidate at 0x00607930 (not Exact).
-#include "../../src/CharacterViews.h"
+// Original Mai complete state update at 0x00607930.
+#include "CharacterViews.h"
 struct Character04ConstructorFields {
     unsigned char base[0x3138];
     int field3138, field313c, field3140, field3144;
@@ -3799,6 +3799,9 @@ void Character04::Slot06() {
         if (field000c >= timing.frameDuration) {
             field000c = 0;
             ++field000a;
+            if (field000a < 6) {
+                // Earlier frames advance without the teleport check.
+            }
             if ((field000a == 6) && (C04->field3138 == 1)) {
                 field000a = 0;
                 field000c = 0;
@@ -4115,6 +4118,8 @@ void Character04::Slot06() {
             velocityX = 1.0;
             velocityY = 0.0;
             remainingHitCount = 1;
+        } else if ((field000a == 0) && (field000c != 0)) {
+            // Keep the launch velocity on later ticks of the first frame.
         }
         if (2 < field000a) {
             velocityY = velocityY + 0.035;
