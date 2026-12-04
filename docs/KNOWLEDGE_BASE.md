@@ -9304,8 +9304,17 @@ skip bytes equal to the key in AH) or plain copy; both surfaces are unlocked.
 The native frame needs three scope levels: {sourceLock, destinationLock,
 destinationPixels}, {rows, width, newRight, originalSourceRight, result} and
 {sourcePixels, key}, with names chosen by the name-hash rule below.
-Certificate: `docs/evidence/video-draw-surface-exact.json`. The other four
-renderers in this TU are still C candidates; replay DrawSurface after any TU edit.
+Certificate: `docs/evidence/video-draw-surface-exact.json`. Replay every
+accepted unit of this TU after any edit to it (`--share-tu`).
+
+#### Video::DrawCharacterSpecial: strict Exact
+
+All 808 bytes at 0x0040AAE0 replay exactly from the same TU. It is DrawSurface
+with two differences: the left clip is 3, and each loop writes the destination
+byte three to the left (`MOV AL,[EDI+ECX-3]`) instead of the source byte; the
+keyed loops still test the source mask against the AH key. Its locals,
+scopes and names are DrawSurface's.
+Certificate: `docs/evidence/video-draw-character-special-exact.json`.
 
 #### VC7.1 /Od local slots follow a name hash
 

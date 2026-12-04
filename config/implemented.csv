@@ -615,3 +615,4 @@ address,name,source,symbol,status,evidence
 0x0040B300,Video::FillRectangle,src/VideoFill.cpp,?FillRectangle@Video@@QAEHUSurfaceRect@@E@Z,complete,docs/evidence/video-fill-rectangle-exact.json
 0x0040B440,Video::ConvertBackBuffer,src/VideoConvert.cpp,?ConvertBackBuffer@Video@@QAEHXZ,complete,docs/evidence/video-convert-back-buffer-exact.json
 0x00409A90,Video::DrawSurface,src/VideoCharacterDraw.cpp,?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z,complete,docs/evidence/video-draw-surface-exact.json
+0x0040AAE0,Video::DrawCharacterSpecial,src/VideoCharacterDraw.cpp,?DrawCharacterSpecial@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z,complete,docs/evidence/video-draw-character-special-exact.json
