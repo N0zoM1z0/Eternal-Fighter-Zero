@@ -917,18 +917,18 @@
       "symbol": "?Slot04@Character06@@UAEXXZ",
       "target_address": "0x004AE2E0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "d45413a0648c91e834912e87e50c9cf693efda3cec6c373c0222c860be0411ed",
-      "source_sha256": "0a89047fdec18a1e97e32a54cd673e2e29cbe5450bb05aeb3ff0da5f8cecfed6",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "535063cad73abbc5bedb4d16e890a1089faf4ed6d57e1c3a32ab37cd992514b0",
+      "source_sha256": "2a16989c2e26c3ba2e51ecf35dbfd5de539232b117ef6c4d1e95a0bf0f4ce360",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "732ee2015f5f8c8dd2c34c92ecec3ae30e7da85fc874c13c23c99f85bb019311",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "72c34cf7a0cc61c49080a53959bea06d93f5897e3e25bc14a6b781121f4b57e2",
+      "unit_sha256": "51f8ec5002fee849142426b3a8461c8c1f88b91c130c14329de47108c467597f",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

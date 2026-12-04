@@ -129693,9 +129693,9 @@ evidence = "EFZ.exe original base effect spawn call at 0x004B1774 after calling 
 [units.character-06-slot01]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character06Render.cpp"
+source = "src/Character06Delegates.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-06-slot01/Character06Render.obj"
+object = "build/match-units/character-06-slot01/Character06Delegates.obj"
 symbol = "?Slot01@Character06@@UAEXXZ"
 target_address = 0x004B12E0
 size = 1080
@@ -129759,9 +129759,9 @@ evidence = "EFZ.exe @ 0x004B170F second original Video::DrawSurface call to 0x00
 [units.character-06-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character06Input.cpp"
+source = "src/Character06Delegates.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-06-slot04/Character06Input.obj"
+object = "build/match-units/character-06-slot04/Character06Delegates.obj"
 symbol = "?Slot04@Character06@@UAEXXZ"
 target_address = 0x004AE2E0
 size = 12277

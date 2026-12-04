@@ -3443,7 +3443,7 @@ The original Nagamori vtable slot 4 at `0x0078840C` points to
 `Character06::Slot04` at `0x004AE2E0`; independently verified complete
 extent `[0x004AE2E0,0x004B12D5)` is **12,277 code bytes**, followed
 by 11 `CC` alignment bytes excluded from the function. The full
-natural C++ owner `src/Character06Input.cpp` is now **strict Exact**
+natural C++ owner `src/Character06Delegates.cpp` is now **strict Exact**
 under selected pinned VC7.1: **12,277/12,277 code bytes, zero byte
 differences and 100/100 original-bound relocations**. All 3,092
 original x86 instructions match. The SHA-256 of the complete original
@@ -3472,7 +3472,7 @@ locals. Its exact source, relocation and target receipt is
 ### Nagamori 1,080-byte meter overlay renderer: complete Exact (2026-11-09)
 
 The substantial nontrivial `Character06::Slot01` at `0x004B12E0`
-now has natural accepted C++ in `src/Character06Render.cpp` and a
+now has natural accepted C++ in `src/Character06Delegates.cpp` and a
 selected **1,080/1,080-byte Strict Exact** certificate. Original
 Nagamori vtable slot 1 at `0x788400` points directly to this entry.
 Unlike an empty delegate, it draws both animation-bank sprites 43 and
