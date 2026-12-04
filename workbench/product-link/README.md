@@ -22,10 +22,22 @@ deleting destructors, `??_H`/`??_I` vector iterators). Libraries: WinMM,
 Kernel32, User32, Gdi32, the reviewed hint-8 `ddraw.lib`, dinput, dsound,
 dxguid and the default LIBCMT/libcpmt.
 
-Current result (2026-12-04): no unresolved or duplicate symbols; file size
-3,743,744 bytes and all four section VAs equal the original; `.rsrc` is
-byte-identical; all 618 accepted authored functions sit at their original
-addresses. Remaining differences: `.rdata` (import table is 13 entries
-short, literal/string/vtable order), `.data` globals order, and therefore
-absolute data operands in `.text`, plus CRT code placement. Next: reproduce
-the import roots (see `workbench/pe-imports`), then `.rdata`/`.data` order.
+Current result (2026-12-04): no unresolved or duplicate symbols; file size,
+all four section VAs and the `.text` size equal the original; `.rsrc` is
+byte-identical; the import set matches; every function sits at its original
+address: all 618 authored functions and all 421 CRT-region functions.
+
+How the CRT order is reproduced: `crt_members.py` matches each original
+CRT-region function against the rebuilt library functions (tolerating only
+address and rel32 fields, disambiguating identical stubs with KB-recorded
+names and x87 wrappers by their error-name strings) and recovers the
+original LIBCMT member order. `link_product.py` then passes one `/include:`
+root per member in that order (LINK extracts members in reference order),
+links LIBCMT's own `new.obj` ahead of libcpmt's throwing operator new, and
+lists the objects in original address order with the global-object TUs
+after the startup window TU. Run `crt_members.py` on a previous link's map,
+then link again.
+
+Remaining differences: `.rdata` order (literal pool, strings, vtables) and
+`.data` globals order, hence absolute data operands in `.text`. Next: map
+every original data object to its defining TU and reproduce that order.

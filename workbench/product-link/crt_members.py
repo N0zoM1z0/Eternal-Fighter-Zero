@@ -97,7 +97,7 @@ for m in re.finditer(r"^\|\s*`?([_?@$A-Za-z][^|`\s]*)`?\s*\|\s*`?(00[0-9A-Fa-f]{
     KB_NAMES.setdefault(int(m.group(2), 16), m.group(1))
 KB_NAMES[0x00777E20] = "??3@YAXPAX@Z"  # handoff: scalar delete calls free
 KB_NAMES[0x0078105B] = "_localeconv"  # KB: the complete lconv.obj getter
-KB_NAMES[0x00781D9C] = "__matherr"  # tested: matherr.obj here gives the next placements
+KB_NAMES[0x00781D9C] = "___init_collate"  # initcoll.obj: the original links it after initctyp
 for m in re.finditer(r"`?(_[_A-Za-z0-9@$]+|\?[^\s`]+)`? at `?(00[0-9A-Fa-f]{6})`?",
                      (ROOT / "docs/KNOWLEDGE_BASE.md").read_text()):
     KB_NAMES.setdefault(int(m.group(2), 16), m.group(1))
@@ -122,7 +122,7 @@ for a in sorted(x for x, org in origins.items() if org in ("standard-library", "
                 if w.isalnum(): strings.add(w.decode())
         named = [c for c in cands if c[2].split(":")[-1][:-4] in strings]
         cands = named or cands
-    if not cands:
+    if not cands or (a in KB_NAMES and all(c[1] != KB_NAMES[a] for c in cands)):
         # Short bodies or key collisions: compare against every library symbol.
         allc = {id(c): c for v in index.values() for c in v}
         cands = [c for c in allc.values() if same(c)]
