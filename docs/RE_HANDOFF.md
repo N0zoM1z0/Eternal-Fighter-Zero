@@ -6,11 +6,11 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
-Current handoff focus: close the remaining Slot06 state owners one at a
-time. Kanna, Kano, Mai, NayukiB and Shiori Slot06 are now strict Exact
-after restoring eliminated conditions at their register joins; apply the same
-[eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins)
-to the register gaps below, with a complete strict replay before acceptance.
+Current handoff focus: Scene2 PrepareBattle and the graphics owners. All
+large Slot06 state owners are now strict Exact; the last six (Kanna, Kano,
+Mai, NayukiB, Shiori, Nagamori) closed by restoring eliminated conditions at
+their register joins under the
+[eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins).
 
 ## Working rules and entry points
 
@@ -53,18 +53,15 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves one state owner, Scene2 preparation and eight
-graphics owners. Use generated progress for totals; do not infer acceptance
+The current ledger join leaves Scene2 preparation and eight graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
 
 | Owner / entry | Complete target / candidate | Current gap and reproduction |
 | --- | --- | --- |
-| Nagamori Slot06 / 0049D610 | 67,445 / 67,446 bytes | States 306..309, first gap 004AC319. [Candidate and bounded build](../workbench/nagamori-state/README.md); `.analysis/nagamori-state`. No registered complete recipe. |
 | Scene2 PrepareBattle / 0076CA50 | 4,029 / 4,031 bytes | 419 raw differences across full extents. [Candidate and complete driver](../workbench/prepare-battle/README.md); `scene-prepare-battle`. Complete 190-byte path data and 12-byte vtable now verified; condition-first scale writes remain. |
 
-The remaining state candidate includes their full dispatch tables. The normal oracle
-rejects extent mismatches; mapped instruction/register diagnostics are not
-Exact acceptance. Existing READMEs record neutral/rejected source controls.
+The normal oracle rejects extent mismatches; mapped instruction/register
+diagnostics are not Exact acceptance. Existing READMEs record neutral/rejected source controls.
 Do not repeat those controls without a new prediction.
 
 The eight graphics owners are six surface-transfer renderers at
@@ -95,9 +92,7 @@ Minagi effects and state, Ayu effects and state, both Nanase effect/state modes,
 and the other ledgered owners are accepted. Old notes listing them as future
 targets describe earlier snapshots. The [two Nanase constructor objects](KNOWLEDGE_BASE.md#nanase-and-ex-nanase-complete-constructor-contributions)
 now have complete code, vtable and name-literal comparisons. The neighboring
-anonymous entry is not in either vtable. Mai's complete natural state
-candidate supersedes the removed assembly-bearing draft; its register gap
-remains open.
+anonymous entry is not in either vtable.
 
 ## Compiler allocation evidence and required private context
 
@@ -106,7 +101,9 @@ that carries across statements, joins and switch arms. Conditions are
 allocated before an empty branch is removed, so a missing original condition
 shows up as a register gap with identical instructions. Measured costs and
 the accepted Kanna example are in the
-[Kanna record](KNOWLEDGE_BASE.md#kanna-character19-slot06-complete-strict-exact).
+[Kanna record](KNOWLEDGE_BASE.md#kanna-character19-slot06-complete-strict-exact);
+the Shiori record lists twelve joins found one after another. A one-byte
+extent difference can be register-dependent SUB encodings, not missing code.
 The actual Standard 13.10.3077 compiler allocates identically to the pinned
 compiler; producer substitution does not explain register gaps.
 
@@ -120,18 +117,16 @@ Retain the necessary private context:
 - `.analysis/slot06-probes/c2-remote` and its `c2_debug.exe`: shared local
   debugger/launcher for cursor traces. `.analysis/kanna-join` keeps the
   cursor/lifetime tracer sources and launchers usable for other owners.
-- `.analysis/nagamori-state`,
-  `.analysis/prepare-battle`, their current
-  matched trace/build inputs, and typed partitions in `.analysis/ghidra`.
-  Root Nagamori generation scripts are not idempotent updates to final source.
+- `.analysis/prepare-battle`, its matched build inputs, and typed partitions
+  in `.analysis/ghidra`.
 
 These are ignored local inputs, not Git artifacts. Use explicit source/object
 arguments with launchers and their existing one-CPU/nice10/120-second bounds.
 The normal oracle remains the authority for complete original-bound comparison.
 
 Accepted units need isolated views in `workbench/nagamori-helper`,
-`workbench/nanase-effects`, `workbench/nanase-state-view` and
-`workbench/video-remapped-line`. Keep them; do not replace shared headers with
+`workbench/nanase-effects`, `workbench/nanase-state-view`,
+`workbench/shiori-state` and `workbench/video-remapped-line`. Keep them; do not replace shared headers with
 provisional views. PrepareBattle has its own unfinished view; the accepted
 Shiori state unit keeps its isolated `workbench/shiori-state` view.
 
@@ -167,10 +162,9 @@ ID 2 allocates `0x3458` for Mai at `006163B0`; ID 4 allocates `0x3450`
 for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
-Continue large-owner work, one through strict Exact before another, now the
-one-byte extent gap (Nagamori): as in Shiori, its size difference can come
-from register-dependent SUB encodings, so fix the joins first. Whole-product linking and runtime comparison remain
-later work.
+Continue owner work one through strict Exact before another: PrepareBattle
+first, then the graphics renderers. Whole-product linking and runtime
+comparison remain later work.
 
 ## Checks and retention
 

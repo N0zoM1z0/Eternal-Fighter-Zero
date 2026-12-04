@@ -10622,40 +10622,26 @@ That prefix cannot establish its complete owner. It remains unreviewed until
 the shared tail and independent __87except destination are resolved. Computed
 math descriptors, mutable globals and EH owners remain open as recorded.
 
-### Nagamori complete state candidate
+### Nagamori complete state update: strict Exact
 
-Character06::Slot06 at 0049D610 now has a complete natural candidate in
-workbench/nagamori-state/Character06State-natural.cpp, using the unchanged
-isolated Nagamori helper declaration. Its reviewed contribution is 67,445
-bytes: 66,558 code bytes, 572 address-table bytes and 315 selectors. Full
-inspection covers 18,132 instructions, 1,661 direct local branches, all 143
-table destinations and 142 explicit cases. The native frame is 0x394,
-receiver EBP-0x54, with no saved scratch register.
+`src/Character06State.cpp` reproduces Character06::Slot06 at 0x0049D610,
+selected by vtable operand 0x00788414: 66,558 code bytes through RET
+0x004ADA0D, 143 address entries at 0x004ADA0E and 315 selectors at 0x004ADC4A
+(142 explicit states, 173 default), 67,445 bytes; eleven CC bytes precede
+0x004ADD90. The selected `character-06-slot06` replay has zero differences and
+binds all 1,620 fields: 458 direct calls (207 floating conversions), 1,017
+floating operands and 145 owned labels. The frame is 0x394, receiver EBP-0x54.
+It uses the isolated `workbench/nagamori-helper` declaration view.
+Certificate: `docs/evidence/character-06-slot06-exact.json`.
 
-The latest complete pinned VC7.1 build is 67,446 bytes with 1,620 relocations
-and 207 floating conversions. The normal oracle rejects the one-byte extent
-mismatch; no source or Exact ledger credit is claimed. A cyclic scratch
-allocation gap begins at 004AC319 in state 306 and ends after 004AC7D3 in
-state 309, with 204 differing instruction operand strings under full case
-mapping. Both complete tables and every actual branch are reviewed, but
-instruction-shape agreement does not establish byte equality.
-
-Keep the three original palette-2 stores before their palette-0x16 overwrites,
-opponent-position-first additions in 221/303/304/305, integer coordinate
-conversions before the four-short helper arguments, and all restored early
-exits. The +0xF2 short stores use the existing unknown byte storage. Postfix
-tick spelling, an explicit base receiver and a same-size typed +0xF2 header
-were byte-neutral controls and were reverted. The workbench README contains
-the complete build command and remaining frontier; no probe header is needed.
-
-The final state-306 emission guard was tested with nested frame/tick tests,
-and with the actual field0030 store in the emission argument's comma
-expression. Both full native builds keep the baseline's 67,446-byte payload;
-nesting only renames local labels. Explicit failed-event jumps to the tick
-continuation instead grow the complete owner to 67,448 bytes. These controls
-are discarded. TH075's version-matched Meiling/Alice compiler traces explain
-how eliminated conditions consume scratch requests; apply the
-[eliminated-condition policy](#vc71-eliminated-conditions-and-register-joins).
+The former one-byte-long candidate had three two-request joins, each after a
+single local-effect emission: `else if (field000a == 3) {}` in states 306 and
+307 and `else if (field000a == 5) {}` in state 308. State 309 and the three
+register-dependent SUB encodings (004AC3EE, 004AC5D5, 004AC7A7) then match
+without change. Keep the unsigned momentum reads, native comparison
+immediates, early exits, integer coordinate casts before the four-short
+MarkEffectCollision calls, opponent-first position additions and the
+palette-2 stores before their 0x16 overwrites.
 
 ### Mai complete exact action selection
 
@@ -11313,63 +11299,13 @@ members remain the reproducible authority. MT/ST equality does not determine
 the original threading flavor. Only origin/boundary ledgers and generated
 progress changed; there was no authored-source edit or native cohort replay.
 
-### Nagamori full allocation results and cross-trace identity correction
+### C2 trace identity lesson
 
-The complete unchanged natural Nagamori state source was rebuilt serially and
-compared with every original operand, branch and table destination. All 18,132
-instruction shapes, 1,661 direct branches, 1,620 relocations, 143 address-table
-entries and 315 selector bytes map completely. Its strict extent still fails:
-67,446 versus 67,445 bytes. Concrete nonbranch/nonlinked differing byte counts
-are 28/84/88/19 across states 306/307/308/309. SUB accumulator encodings at
-004AC3EE/004AC5D5 add one byte each, while 004AC7A7 saves one. The event-test
-logical-NOT control, suggested by TH105's zero-timer idiom, was byte-neutral
-across the full code and actual relocation targets and was reverted. No
-shared header, accepted source, source/Exact ledger or unrelated cohort changed.
-
-A complete ordinary-build-equivalent C2 hardware trace records 7,804 allocation
-calls, 7,691 cursor writes and 18,614 backend emission events. First-gap request
-7199 emits at ED09 / 004AC319, selecting candidate EAX rather than original EDX.
-The preceding vtable-load request 7198 emits at ED01. An extended read-only
-trace additionally observes the post-lookup point and each cursor writer's
-return address. All 7,804 allocation calls pair with results; another 650
-post-lookup hits follow the cached-result path without entering the allocation
-routine. They must not be counted as additional allocation returns. All 7,691
-cursor writes return to 10775BCF inside the allocator.
-
-This exposed a flaw in the old pointer-only analysis: a requested MOV node's
-address can later identify a BB table-data node. A later pointer occurrence
-alone does not prove the earlier instruction emitted. Checking temporal order
-and opcode gives these categories for the four retained complete traces:
-
-| Candidate | Allocation calls | Later same-opcode identity | Later different-opcode identity only | No later pointer occurrence |
-| --- | ---: | ---: | ---: | ---: |
-| Nagamori | 7804 | 7696 | 107 | 1 |
-| Mai | 7057 | 6989 | 67 | 1 |
-| Kanna | 6949 | 6920 | 28 | 1 |
-| Shiori | 7307 | 7194 | 112 | 1 |
-
-Every different-opcode-only case requests opcode 1 and later appears as BB
-inside table data. These categories supersede the old global claims of one
-un-emitted request. Same-opcode identity is a stronger association, not a
-general proof of node lifetime. First-gap instruction identities in all four
-traces agree in opcode and concrete code offset; the address-identity problem
-does not move those independently checked gaps.
-
-For Nagamori, all 108 requests lacking same-opcode emission identity return
-register descriptor 108A9804 (EAX) without advancing the cursor. In particular,
-requests 7189 and 7193 before the first gap have that behavior. They cannot
-supply an unseen cursor rotation. At request 7199 the observed cursor is
-108A9738, the returned EAX descriptor is 108A9804, and the cursor advances to
-108A973C. The original EDX selection still needs a real source explanation;
-no empty condition or fake declaration was introduced.
-
-Private context is `.analysis/nagamori-state`: `compare_complete.py`,
-`trace-results.py`, `c2_debug_results.cpp`, and the complete extended trace.
-The superseded ordinary trace was removed. The existing debugger remains
-unchanged for the older traces; the result observer uses the fourth hardware breakpoint and
-performs no target/compiler code or data writes. The paired-call chronology,
-matching code/relocations and actual returned descriptors establish the
-bounded observation; raw post-lookup hit counts alone do not.
+A requested node pointer can later be reused for switch-table data (opcode 1
+requests reappearing as BB table nodes), so pointer identity alone never
+proves an instruction was emitted. Every Slot06 register gap that these
+traces bounded turned out to be an eliminated condition; count requests at
+the join before investing in a trace.
 
 ### CRT operation-name owner and complete private records
 

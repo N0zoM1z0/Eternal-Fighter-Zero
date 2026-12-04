@@ -1,5 +1,5 @@
-// Nagamori complete state-update candidate at 0x0049D610 (not Exact).
-#include "../nagamori-helper/CharacterViews.h"
+// Original Nagamori complete state update at 0x0049D610.
+#include "../workbench/nagamori-helper/CharacterViews.h"
 void Character06::Slot06() {
     if (hitstopFrames > 0 || (*opponentSlot)->hitstunFrames > 0) return;
     EffectSpawn effect;
@@ -5357,6 +5357,8 @@ void Character06::Slot06() {
             effect.layer = 1;
             effect.field0030 = 1;
             EmitLocalEffect(&effect);
+        } else if (field000a == 3) {
+            // Later ticks of frame 3 keep the single effect.
         }
         ++field000c;
         if (field000c >= timing.frameDuration) {
@@ -5399,6 +5401,8 @@ void Character06::Slot06() {
             effect.group = '\x02';
             effect.layer = 1;
             EmitLocalEffect(&effect);
+        } else if (field000a == 3) {
+            // Later ticks of frame 3 keep the single effect.
         }
         ++field000c;
         if (field000c >= timing.frameDuration) {
@@ -5441,6 +5445,8 @@ void Character06::Slot06() {
             effect.group = '\x02';
             effect.layer = 1;
             EmitLocalEffect(&effect);
+        } else if (field000a == 5) {
+            // Later ticks of frame 5 keep the single effect.
         }
         ++field000c;
         if (field000c >= timing.frameDuration) {
