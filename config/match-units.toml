@@ -410409,9 +410409,9 @@ evidence = "Original code/table operand 0061625F; reviewed owned compiler label 
 [units.scene-prepare-battle]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "workbench/prepare-battle/SceneLoading.cpp"
+source = "src/ScenePrepareBattle.cpp"
 dependencies = ["workbench/prepare-battle/Engine.h", "workbench/prepare-battle/Input.h", "workbench/prepare-battle/Backgrounds.h"]
-object = "build/match-units/scene-prepare-battle/SceneLoading.obj"
+object = "build/match-units/scene-prepare-battle/ScenePrepareBattle.obj"
 symbol = "?PrepareBattle@Scene2@@QAEXXZ"
 target_address = 0x0076CA50
 size = 4029
@@ -410666,9 +410666,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict
 [[units.scene-prepare-battle.relocations]]
 offset = 2008
 type = "DIR32"
-symbol = "$L61664"
-target = 0x0076D987
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61664 at candidate offset F37. Original corresponding destination 0076D985; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+symbol = "$L61602"
+target = 0x0076d985
+evidence = "EFZ.exe 0076D225: native switch dispatch jmp operand 0076D985; complete owned table offset independently reviewed."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 2436
@@ -410897,16 +410897,16 @@ evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict
 [[units.scene-prepare-battle.relocations]]
 offset = 3285
 type = "DIR32"
-symbol = "$L61656"
-target = 0x0076D9FF
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61656 at candidate offset FAF. Original corresponding destination 0076D9FD; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+symbol = "$L61592"
+target = 0x0076d9fd
+evidence = "EFZ.exe 0076D722: native switch dispatch movzx operand 0076D9FD; complete owned table offset independently reviewed."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3292
 type = "DIR32"
-symbol = "$L61665"
-target = 0x0076D9EB
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61665 at candidate offset F9B. Original corresponding destination 0076D9E9; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+symbol = "$L61603"
+target = 0x0076d9e9
+evidence = "EFZ.exe 0076D729: native switch dispatch jmp operand 0076D9E9; complete owned table offset independently reviewed."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3299
@@ -410979,249 +410979,249 @@ target = 0x007875C0
 evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D867 resolves to 007875C0; EFZ.exe 006E3246 original x87 operand 007875C0; initialized COFF and PE bytes 000000000000f03f agree."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3706
+offset = 3704
 type = "DIR32"
 symbol = "__real@3fc00000"
 target = 0x007896C0
 evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; complete initialized readonly COFF __real@3fc00000 equals original operand 0076D8C8 destination 007896C0, all 4 bytes 0000c03f."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3751
+offset = 3749
 type = "DIR32"
 symbol = "__real@3fc00000"
 target = 0x007896C0
 evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; complete initialized readonly COFF __real@3fc00000 equals original operand 0076D8F5 destination 007896C0, all 4 bytes 0000c03f."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3856
+offset = 3854
 type = "REL32"
 symbol = "?ResetState@Context@@QAEXXZ"
 target = 0x00406440
 evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D95E resolves to 00406440; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766371; explicit reviewed context-reset-state destination; original complete call receiver/arguments and result width"
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3879
+offset = 3877
 type = "REL32"
 symbol = "?BuildBlendTables@Video@@QAEXPAE@Z"
 target = 0x0040B8A0
 evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D975 resolves to 0040B8A0; Independently accepted complete owner video-build-blend-tables."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3887
+offset = 3885
 type = "REL32"
 symbol = "@__security_check_cookie@4"
 target = 0x007781DC
 evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D97D resolves to 007781DC; Original EFZ PE 0x0075D8BF independently reviewed @__security_check_cookie@4 operand target 0x007781DC"
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3895
+offset = 3893
 type = "DIR32"
-symbol = "$L61542"
+symbol = "$L61497"
 target = 0x0076D22C
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61542 at candidate offset 7DC. Original corresponding destination 0076D22C; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+evidence = "EFZ.exe 0076D985: independently read native jump-table entry 0x00 -> 0076D22C; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3899
+offset = 3897
 type = "DIR32"
-symbol = "$L61543"
+symbol = "$L61498"
 target = 0x0076D23E
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61543 at candidate offset 7EE. Original corresponding destination 0076D23E; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+evidence = "EFZ.exe 0076D989: independently read native jump-table entry 0x01 -> 0076D23E; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3903
+offset = 3901
+type = "DIR32"
+symbol = "$L61499"
+target = 0x0076D250
+evidence = "EFZ.exe 0076D98D: independently read native jump-table entry 0x02 -> 0076D250; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3905
+type = "DIR32"
+symbol = "$L61500"
+target = 0x0076D262
+evidence = "EFZ.exe 0076D991: independently read native jump-table entry 0x03 -> 0076D262; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3909
+type = "DIR32"
+symbol = "$L61501"
+target = 0x0076D274
+evidence = "EFZ.exe 0076D995: independently read native jump-table entry 0x04 -> 0076D274; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3913
+type = "DIR32"
+symbol = "$L61502"
+target = 0x0076D286
+evidence = "EFZ.exe 0076D999: independently read native jump-table entry 0x05 -> 0076D286; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3917
+type = "DIR32"
+symbol = "$L61503"
+target = 0x0076D298
+evidence = "EFZ.exe 0076D99D: independently read native jump-table entry 0x06 -> 0076D298; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3921
+type = "DIR32"
+symbol = "$L61504"
+target = 0x0076D2AA
+evidence = "EFZ.exe 0076D9A1: independently read native jump-table entry 0x07 -> 0076D2AA; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3925
+type = "DIR32"
+symbol = "$L61505"
+target = 0x0076D2BC
+evidence = "EFZ.exe 0076D9A5: independently read native jump-table entry 0x08 -> 0076D2BC; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3929
+type = "DIR32"
+symbol = "$L61506"
+target = 0x0076D2CE
+evidence = "EFZ.exe 0076D9A9: independently read native jump-table entry 0x09 -> 0076D2CE; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3933
+type = "DIR32"
+symbol = "$L61507"
+target = 0x0076D2E0
+evidence = "EFZ.exe 0076D9AD: independently read native jump-table entry 0x0A -> 0076D2E0; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3937
+type = "DIR32"
+symbol = "$L61508"
+target = 0x0076D2F2
+evidence = "EFZ.exe 0076D9B1: independently read native jump-table entry 0x0B -> 0076D2F2; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3941
+type = "DIR32"
+symbol = "$L61509"
+target = 0x0076D304
+evidence = "EFZ.exe 0076D9B5: independently read native jump-table entry 0x0C -> 0076D304; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3945
+type = "DIR32"
+symbol = "$L61510"
+target = 0x0076D316
+evidence = "EFZ.exe 0076D9B9: independently read native jump-table entry 0x0D -> 0076D316; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3949
+type = "DIR32"
+symbol = "$L61511"
+target = 0x0076D328
+evidence = "EFZ.exe 0076D9BD: independently read native jump-table entry 0x0E -> 0076D328; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3953
+type = "DIR32"
+symbol = "$L61512"
+target = 0x0076D33A
+evidence = "EFZ.exe 0076D9C1: independently read native jump-table entry 0x0F -> 0076D33A; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3957
+type = "DIR32"
+symbol = "$L61513"
+target = 0x0076D349
+evidence = "EFZ.exe 0076D9C5: independently read native jump-table entry 0x10 -> 0076D349; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3961
+type = "DIR32"
+symbol = "$L61514"
+target = 0x0076D358
+evidence = "EFZ.exe 0076D9C9: independently read native jump-table entry 0x11 -> 0076D358; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3965
+type = "DIR32"
+symbol = "$L61515"
+target = 0x0076D367
+evidence = "EFZ.exe 0076D9CD: independently read native jump-table entry 0x12 -> 0076D367; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3969
+type = "DIR32"
+symbol = "$L61516"
+target = 0x0076D376
+evidence = "EFZ.exe 0076D9D1: independently read native jump-table entry 0x13 -> 0076D376; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3973
+type = "DIR32"
+symbol = "$L61517"
+target = 0x0076D385
+evidence = "EFZ.exe 0076D9D5: independently read native jump-table entry 0x14 -> 0076D385; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3977
+type = "DIR32"
+symbol = "$L61518"
+target = 0x0076D394
+evidence = "EFZ.exe 0076D9D9: independently read native jump-table entry 0x15 -> 0076D394; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3981
+type = "DIR32"
+symbol = "$L61442"
+target = 0x0076D3BF
+evidence = "EFZ.exe 0076D9DD: independently read native jump-table entry 0x16 -> 0076D3BF; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3985
+type = "DIR32"
+symbol = "$L61519"
+target = 0x0076D3A3
+evidence = "EFZ.exe 0076D9E1: independently read native jump-table entry 0x17 -> 0076D3A3; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3989
+type = "DIR32"
+symbol = "$L61520"
+target = 0x0076D3B2
+evidence = "EFZ.exe 0076D9E5: independently read native jump-table entry 0x18 -> 0076D3B2; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3993
+type = "DIR32"
+symbol = "$L61540"
+target = 0x0076D730
+evidence = "EFZ.exe 0076D9E9: independently read native jump-table entry 0x00 -> 0076D730; complete compiled local case entry agrees."
+
+[[units.scene-prepare-battle.relocations]]
+offset = 3997
 type = "DIR32"
 symbol = "$L61544"
-target = 0x0076D250
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61544 at candidate offset 800. Original corresponding destination 0076D250; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+target = 0x0076D772
+evidence = "EFZ.exe 0076D9ED: independently read native jump-table entry 0x01 -> 0076D772; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3907
-type = "DIR32"
-symbol = "$L61545"
-target = 0x0076D262
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61545 at candidate offset 812. Original corresponding destination 0076D262; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3911
-type = "DIR32"
-symbol = "$L61546"
-target = 0x0076D274
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61546 at candidate offset 824. Original corresponding destination 0076D274; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3915
-type = "DIR32"
-symbol = "$L61547"
-target = 0x0076D286
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61547 at candidate offset 836. Original corresponding destination 0076D286; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3919
+offset = 4001
 type = "DIR32"
 symbol = "$L61548"
-target = 0x0076D298
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61548 at candidate offset 848. Original corresponding destination 0076D298; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+target = 0x0076D7B4
+evidence = "EFZ.exe 0076D9F1: independently read native jump-table entry 0x02 -> 0076D7B4; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 3923
-type = "DIR32"
-symbol = "$L61549"
-target = 0x0076D2AA
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61549 at candidate offset 85A. Original corresponding destination 0076D2AA; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3927
-type = "DIR32"
-symbol = "$L61550"
-target = 0x0076D2BC
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61550 at candidate offset 86C. Original corresponding destination 0076D2BC; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3931
-type = "DIR32"
-symbol = "$L61551"
-target = 0x0076D2CE
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61551 at candidate offset 87E. Original corresponding destination 0076D2CE; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3935
+offset = 4005
 type = "DIR32"
 symbol = "$L61552"
-target = 0x0076D2E0
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61552 at candidate offset 890. Original corresponding destination 0076D2E0; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3939
-type = "DIR32"
-symbol = "$L61553"
-target = 0x0076D2F2
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61553 at candidate offset 8A2. Original corresponding destination 0076D2F2; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3943
-type = "DIR32"
-symbol = "$L61554"
-target = 0x0076D304
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61554 at candidate offset 8B4. Original corresponding destination 0076D304; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3947
-type = "DIR32"
-symbol = "$L61555"
-target = 0x0076D316
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61555 at candidate offset 8C6. Original corresponding destination 0076D316; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3951
-type = "DIR32"
-symbol = "$L61556"
-target = 0x0076D328
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61556 at candidate offset 8D8. Original corresponding destination 0076D328; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3955
-type = "DIR32"
-symbol = "$L61557"
-target = 0x0076D33A
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61557 at candidate offset 8EA. Original corresponding destination 0076D33A; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3959
-type = "DIR32"
-symbol = "$L61558"
-target = 0x0076D349
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61558 at candidate offset 8F9. Original corresponding destination 0076D349; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3963
-type = "DIR32"
-symbol = "$L61559"
-target = 0x0076D358
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61559 at candidate offset 908. Original corresponding destination 0076D358; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3967
-type = "DIR32"
-symbol = "$L61560"
-target = 0x0076D367
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61560 at candidate offset 917. Original corresponding destination 0076D367; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3971
-type = "DIR32"
-symbol = "$L61561"
-target = 0x0076D376
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61561 at candidate offset 926. Original corresponding destination 0076D376; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3975
-type = "DIR32"
-symbol = "$L61562"
-target = 0x0076D385
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61562 at candidate offset 935. Original corresponding destination 0076D385; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3979
-type = "DIR32"
-symbol = "$L61563"
-target = 0x0076D394
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61563 at candidate offset 944. Original corresponding destination 0076D394; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3983
-type = "DIR32"
-symbol = "$L61487"
-target = 0x0076D3BF
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61487 at candidate offset 96F. Original corresponding destination 0076D3BF; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3987
-type = "DIR32"
-symbol = "$L61564"
-target = 0x0076D3A3
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61564 at candidate offset 953. Original corresponding destination 0076D3A3; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3991
-type = "DIR32"
-symbol = "$L61565"
-target = 0x0076D3B2
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61565 at candidate offset 962. Original corresponding destination 0076D3B2; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3995
-type = "DIR32"
-symbol = "$L61584"
-target = 0x0076D730
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61584 at candidate offset CE0. Original corresponding destination 0076D730; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 3999
-type = "DIR32"
-symbol = "$L61588"
-target = 0x0076D772
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61588 at candidate offset D22. Original corresponding destination 0076D772; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 4003
-type = "DIR32"
-symbol = "$L61592"
-target = 0x0076D7B4
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61592 at candidate offset D64. Original corresponding destination 0076D7B4; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
-
-[[units.scene-prepare-battle.relocations]]
-offset = 4007
-type = "DIR32"
-symbol = "$L61596"
 target = 0x0076D7F3
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61596 at candidate offset DA3. Original corresponding destination 0076D7F3; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+evidence = "EFZ.exe 0076D9F5: independently read native jump-table entry 0x03 -> 0076D7F3; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
-offset = 4011
+offset = 4009
 type = "DIR32"
-symbol = "$L61581"
+symbol = "$L61536"
 target = 0x0076D839
-evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; compiler-owned $L61581 at candidate offset DE9. Original corresponding destination 0076D839; the candidate retains its real layout, including the two-byte receiver copy. This unaccepted binding is never rebased to conceal that displacement."
+evidence = "EFZ.exe 0076D9F9: independently read native jump-table entry 0x04 -> 0076D839; complete compiled local case entry agrees."
 
 [units.character-20-slot06]
 artifact_kind = "coff"

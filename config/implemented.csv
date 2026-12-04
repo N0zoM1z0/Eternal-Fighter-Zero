@@ -611,3 +611,4 @@ address,name,source,symbol,status,evidence
 0x00730710,Character17::Slot06,src/Character17State.cpp,?Slot06@Character17@@UAEXXZ,complete,docs/evidence/character-17-state-slot06-exact.json
 0x004136D0,Character08::Slot06,src/Character08StateUpdate.cpp,?Slot06@Character08@@UAEXXZ,complete,docs/evidence/character-08-slot06-exact.json
 0x0049D610,Character06::Slot06,src/Character06State.cpp,?Slot06@Character06@@UAEXXZ,complete,docs/evidence/character-06-slot06-exact.json
+0x0076CA50,Scene2::PrepareBattle,src/ScenePrepareBattle.cpp,?PrepareBattle@Scene2@@QAEXXZ,complete,docs/evidence/scene-prepare-battle-exact.json

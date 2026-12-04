@@ -6,10 +6,9 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
-Current handoff focus: Scene2 PrepareBattle and the graphics owners. All
-large Slot06 state owners are now strict Exact; the last six (Kanna, Kano,
-Mai, NayukiB, Shiori, Nagamori) closed by restoring eliminated conditions at
-their register joins under the
+Current handoff focus: the eight graphics owners. All large Slot06 state
+owners and Scene2 PrepareBattle are now strict Exact; the last seven closed
+by restoring eliminated conditions at their register joins under the
 [eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins).
 
 ## Working rules and entry points
@@ -53,12 +52,8 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves Scene2 preparation and eight graphics owners. Use generated progress for totals; do not infer acceptance
+The current ledger join leaves eight graphics owners. Use generated progress for totals; do not infer acceptance
 from a complete candidate, a sibling owner or an old progress note.
-
-| Owner / entry | Complete target / candidate | Current gap and reproduction |
-| --- | --- | --- |
-| Scene2 PrepareBattle / 0076CA50 | 4,029 / 4,031 bytes | 419 raw differences across full extents. [Candidate and complete driver](../workbench/prepare-battle/README.md); `scene-prepare-battle`. Complete 190-byte path data and 12-byte vtable now verified; condition-first scale writes remain. |
 
 The normal oracle rejects extent mismatches; mapped instruction/register
 diagnostics are not Exact acceptance. Existing READMEs record neutral/rejected source controls.
@@ -117,8 +112,7 @@ Retain the necessary private context:
 - `.analysis/slot06-probes/c2-remote` and its `c2_debug.exe`: shared local
   debugger/launcher for cursor traces. `.analysis/kanna-join` keeps the
   cursor/lifetime tracer sources and launchers usable for other owners.
-- `.analysis/prepare-battle`, its matched build inputs, and typed partitions
-  in `.analysis/ghidra`.
+- typed partitions in `.analysis/ghidra`.
 
 These are ignored local inputs, not Git artifacts. Use explicit source/object
 arguments with launchers and their existing one-CPU/nice10/120-second bounds.
@@ -127,8 +121,8 @@ The normal oracle remains the authority for complete original-bound comparison.
 Accepted units need isolated views in `workbench/nagamori-helper`,
 `workbench/nanase-effects`, `workbench/nanase-state-view`,
 `workbench/shiori-state` and `workbench/video-remapped-line`. Keep them; do not replace shared headers with
-provisional views. PrepareBattle has its own unfinished view; the accepted
-Shiori state unit keeps its isolated `workbench/shiori-state` view.
+provisional views. The accepted Shiori state and PrepareBattle units keep
+their isolated `workbench/shiori-state` and `workbench/prepare-battle` views.
 
 ## Linked runtime and product frontier
 
@@ -162,8 +156,8 @@ ID 2 allocates `0x3458` for Mai at `006163B0`; ID 4 allocates `0x3450`
 for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
-Continue owner work one through strict Exact before another: PrepareBattle
-first, then the graphics renderers. Whole-product linking and runtime
+Continue owner work one through strict Exact before another: the graphics
+renderers next. Whole-product linking and runtime
 comparison remain later work.
 
 ## Checks and retention

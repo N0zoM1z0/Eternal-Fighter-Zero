@@ -1,0 +1,1150 @@
+{
+  "schema_version": 1,
+  "authority": "complete native codegen; every owner byte and every original-bound relocation compared without masks",
+  "method": "Final-source selected serial pinned VC7.1 native replay of scene-prepare-battle; complete original instructions, all three tables, all branches and original-bound relocations reviewed.",
+  "boundary_review": {
+    "address": "0x0076CA50",
+    "exclusive_end": "0x0076DA0D",
+    "size": 4029,
+    "code_size": 3893,
+    "instructions": 1090,
+    "caller": "Scene2::Step direct call at 0x0076C8FD",
+    "tables": "25-entry address table 0x0076D985, five-entry background table 0x0076D9E9, 16-byte selector 0x0076D9FD",
+    "boundary_evidence": "docs/evidence/prepare-battle-boundary-review.json",
+    "relocations": {
+      "DIR32": 14,
+      "REL32": 64,
+      "label": 33,
+      "real": 4
+    },
+    "total_relocations": 115,
+    "eliminated_condition": {
+      "location": "start of background case 1, before the Background01 allocation",
+      "first_affected_instruction": "0x0076D743",
+      "requests": 2,
+      "evidence": "The original constructor-argument receiver uses ECX right after the ECX selector load, two scratch requests past the natural candidate; the restored existing-background test supplies them with no emitted instruction and removes the candidate's two-byte receiver copy before the first LoadResources call. Its exact original text is not recoverable."
+    },
+    "sha256": "1b529588799198f4fd6d913e877c029fe53e129cccb391a928cea0a1dae03d99"
+  },
+  "reports": [
+    {
+      "result": "exact",
+      "size": 4029,
+      "matched_bytes": 4029,
+      "difference_count": 0,
+      "first_differences": [],
+      "relocations": [
+        {
+          "offset": 10,
+          "target": 7925840,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "___security_cookie",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CA5A resolves to 0078F050; Original EFZ PE 0x0075D667 independently reviewed ___security_cookie operand target 0x0078F050",
+          "addend": 0
+        },
+        {
+          "offset": 62,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CA8E resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 194,
+          "target": 7789088,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CB12 resolves to 0076DA20; Independently accepted complete owner scene-loading-character.",
+          "addend": 0
+        },
+        {
+          "offset": 218,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CB2A resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 350,
+          "target": 7789088,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CBAE resolves to 0076DA20; Independently accepted complete owner scene-loading-character.",
+          "addend": 0
+        },
+        {
+          "offset": 468,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CC24 resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 633,
+          "target": 7902748,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingReplayPrefix@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingReplayPrefix at 0078961C; complete NUL-terminated payload 7265706c61795c6461746100 agrees with original operand 0076CCC9 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 642,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CCD2 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080",
+          "addend": 0
+        },
+        {
+          "offset": 673,
+          "target": 7831381,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__itoa",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CCF1 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55",
+          "addend": 0
+        },
+        {
+          "offset": 689,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD01 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 697,
+          "target": 7902760,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingReplaySeparator@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingReplaySeparator at 00789628; complete NUL-terminated payload 2d00 agrees with original operand 0076CD09 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 706,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD12 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 737,
+          "target": 7831381,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__itoa",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD31 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55",
+          "addend": 0
+        },
+        {
+          "offset": 753,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD41 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 761,
+          "target": 7902764,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingReplayExtension@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingReplayExtension at 0078962C; complete NUL-terminated payload 2e72657000 agrees with original operand 0076CD49 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 770,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD52 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 816,
+          "target": 4218512,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?OpenRead@WordFile@@QAEIPBD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD80 resolves to 00405E90; EFZ original PE operand at 0x00771019 targeting ?OpenRead@WordFile@@QAEIPBD@Z at 0x00405E90",
+          "addend": 0
+        },
+        {
+          "offset": 833,
+          "target": 4218800,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ReadWord@WordFile@@QAEGXZ",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CD91 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0",
+          "addend": 0
+        },
+        {
+          "offset": 858,
+          "target": 7789088,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDAA resolves to 0076DA20; Independently accepted complete owner scene-loading-character.",
+          "addend": 0
+        },
+        {
+          "offset": 875,
+          "target": 4218800,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ReadWord@WordFile@@QAEGXZ",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDBB resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0",
+          "addend": 0
+        },
+        {
+          "offset": 900,
+          "target": 7789088,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDD4 resolves to 0076DA20; Independently accepted complete owner scene-loading-character.",
+          "addend": 0
+        },
+        {
+          "offset": 917,
+          "target": 4218800,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ReadWord@WordFile@@QAEGXZ",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CDE5 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0",
+          "addend": 0
+        },
+        {
+          "offset": 988,
+          "target": 4218800,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ReadWord@WordFile@@QAEGXZ",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CE2C resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0",
+          "addend": 0
+        },
+        {
+          "offset": 1032,
+          "target": 4218800,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ReadWord@WordFile@@QAEGXZ",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CE58 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0",
+          "addend": 0
+        },
+        {
+          "offset": 1063,
+          "target": 4218800,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ReadWord@WordFile@@QAEGXZ",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CE77 resolves to 00405FB0; EFZ original PE operand at 0x00771070 targeting ?ReadWord@WordFile@@QAEGXZ at 0x00405FB0",
+          "addend": 0
+        },
+        {
+          "offset": 1125,
+          "target": 4218624,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?OpenWrite@WordFile@@QAEXPBD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CEB5 resolves to 00405F00; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 007662AB; explicit reviewed word-file-open-write destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 1159,
+          "target": 4218912,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?WriteWord@WordFile@@QAEXG@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CED7 resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 1193,
+          "target": 4218912,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?WriteWord@WordFile@@QAEXG@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CEF9 resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 1212,
+          "target": 4218912,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?WriteWord@WordFile@@QAEXG@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF0C resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 1244,
+          "target": 4218912,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?WriteWord@WordFile@@QAEXG@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF2C resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 1278,
+          "target": 4218912,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?WriteWord@WordFile@@QAEXG@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF4E resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 1312,
+          "target": 4218912,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?WriteWord@WordFile@@QAEXG@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CF70 resolves to 00406020; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766366; explicit reviewed word-file-write destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 1427,
+          "target": 7830881,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_rand",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076CFE3 resolves to 00777D61; EFZ.exe 006E016C original direct call to 00777D61; established canonical symbol _rand.",
+          "addend": 0
+        },
+        {
+          "offset": 1786,
+          "target": 7789088,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D14A resolves to 0076DA20; Independently accepted complete owner scene-loading-character.",
+          "addend": 0
+        },
+        {
+          "offset": 1899,
+          "target": 7789088,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D1BB resolves to 0076DA20; Independently accepted complete owner scene-loading-character.",
+          "addend": 0
+        },
+        {
+          "offset": 2008,
+          "target": 7788933,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61602",
+          "evidence": "EFZ.exe 0076D225: native switch dispatch jmp operand 0076D985; complete owned table offset independently reviewed.",
+          "local_target_offset": 3893,
+          "addend": 0
+        },
+        {
+          "offset": 2436,
+          "target": 7831381,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__itoa",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D3D4 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55",
+          "addend": 0
+        },
+        {
+          "offset": 2462,
+          "target": 7902772,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgZeroDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgZeroDat at 00789634; complete NUL-terminated payload 73797374656d5c62675c62673000 agrees with original operand 0076D3EE and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 2471,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D3F7 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080",
+          "addend": 0
+        },
+        {
+          "offset": 2481,
+          "target": 7902788,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgDat at 00789644; complete NUL-terminated payload 73797374656d5c62675c626700 agrees with original operand 0076D401 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 2490,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D40A resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080",
+          "addend": 0
+        },
+        {
+          "offset": 2506,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D41A resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 2527,
+          "target": 7902804,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgExtension@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgExtension at 00789654; complete NUL-terminated payload 2e64617400 agrees with original operand 0076D42F and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 2536,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D438 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 2632,
+          "target": 4222384,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D498 resolves to 00406DB0; Original EFZ PE 0x0075D7CA independently reviewed ?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z operand target 0x00406DB0",
+          "addend": 0
+        },
+        {
+          "offset": 2666,
+          "target": 4241248,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadPalette@Video@@QAEHPAEPBDHHH@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D4BA resolves to 0040B760; Original EFZ PE 0x0075D7E9 independently reviewed ?LoadPalette@Video@@QAEHPAEPBDHHH@Z operand target 0x0040B760",
+          "addend": 0
+        },
+        {
+          "offset": 2691,
+          "target": 7831381,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__itoa",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D4D3 resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55",
+          "addend": 0
+        },
+        {
+          "offset": 2717,
+          "target": 7902812,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgLayerZeroDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerZeroDat at 0078965C; complete NUL-terminated payload 73797374656d5c62675c62673000 agrees with original operand 0076D4ED and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 2726,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D4F6 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080",
+          "addend": 0
+        },
+        {
+          "offset": 2736,
+          "target": 7902828,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgLayerPrefixDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerPrefixDat at 0078966C; complete NUL-terminated payload 73797374656d5c62675c626700 agrees with original operand 0076D500 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 2745,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D509 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080",
+          "addend": 0
+        },
+        {
+          "offset": 2761,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D519 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 2769,
+          "target": 7902844,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgLayerDat@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerDat at 0078967C; complete NUL-terminated payload 622e64617400 agrees with original operand 0076D521 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 2778,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D52A resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 2876,
+          "target": 4222384,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D58C resolves to 00406DB0; Original EFZ PE 0x0075D7CA independently reviewed ?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z operand target 0x00406DB0",
+          "addend": 0
+        },
+        {
+          "offset": 2886,
+          "target": 7902852,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgBitmapExtension@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgBitmapExtension at 00789684; complete NUL-terminated payload 2e626d7000 agrees with original operand 0076D596 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 2895,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D59F resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 2993,
+          "target": 4230400,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D601 resolves to 00408D00; Original EFZ PE 0x0075D81B independently reviewed ?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z operand target 0x00408D00",
+          "addend": 0
+        },
+        {
+          "offset": 3027,
+          "target": 4240960,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadBitmapPalette@Video@@QAEHPAEPBDHHH@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D623 resolves to 0040B640; Original EFZ PE 0x0075D83A independently reviewed ?LoadBitmapPalette@Video@@QAEHPAEPBDHHH@Z operand target 0x0040B640",
+          "addend": 0
+        },
+        {
+          "offset": 3052,
+          "target": 7831381,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "__itoa",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D63C resolves to 00777F55; Original EFZ PE 0x0075D750 independently reviewed __itoa operand target 0x00777F55",
+          "addend": 0
+        },
+        {
+          "offset": 3078,
+          "target": 7902860,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgZeroBmp@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgZeroBmp at 0078968C; complete NUL-terminated payload 73797374656d5c62675c62673000 agrees with original operand 0076D656 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 3087,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D65F resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080",
+          "addend": 0
+        },
+        {
+          "offset": 3097,
+          "target": 7902876,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgBmp@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgBmp at 0078969C; complete NUL-terminated payload 73797374656d5c62675c626700 agrees with original operand 0076D669 and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 3106,
+          "target": 7831680,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcpy",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D672 resolves to 00778080; Original EFZ PE 0x0075D6FE independently reviewed _strcpy operand target 0x00778080",
+          "addend": 0
+        },
+        {
+          "offset": 3122,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D682 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 3130,
+          "target": 7902892,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "?loadingBgLayerBmp@@3QBDB",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; real readonly char-array definition loadingBgLayerBmp at 007896AC; complete NUL-terminated payload 622e626d7000 agrees with original operand 0076D68A and the documented loading path.",
+          "addend": 0
+        },
+        {
+          "offset": 3139,
+          "target": 7831696,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "_strcat",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D693 resolves to 00778090; Original EFZ PE 0x0075D7F9 independently reviewed _strcat operand target 0x00778090",
+          "addend": 0
+        },
+        {
+          "offset": 3240,
+          "target": 4230400,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D6F8 resolves to 00408D00; Original EFZ PE 0x0075D81B independently reviewed ?LoadSurface@Video@@QAE?AUSurfaceRect@@PAPAUIUnknown@@PBDE@Z operand target 0x00408D00",
+          "addend": 0
+        },
+        {
+          "offset": 3285,
+          "target": 7789053,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61592",
+          "evidence": "EFZ.exe 0076D722: native switch dispatch movzx operand 0076D9FD; complete owned table offset independently reviewed.",
+          "local_target_offset": 4013,
+          "addend": 0
+        },
+        {
+          "offset": 3292,
+          "target": 7789033,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61603",
+          "evidence": "EFZ.exe 0076D729: native switch dispatch jmp operand 0076D9E9; complete owned table offset independently reviewed.",
+          "local_target_offset": 3993,
+          "addend": 0
+        },
+        {
+          "offset": 3299,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D733 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new",
+          "addend": 0
+        },
+        {
+          "offset": 3326,
+          "target": 7672688,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Background01@@QAE@PAVVideo@@@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D74E resolves to 00751370; Independently accepted complete owner background-01-ctor.",
+          "addend": 0
+        },
+        {
+          "offset": 3365,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D775 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new",
+          "addend": 0
+        },
+        {
+          "offset": 3392,
+          "target": 7674432,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Background10@@QAE@PAVVideo@@@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D790 resolves to 00751A40; Independently accepted complete owner background-10-ctor.",
+          "addend": 0
+        },
+        {
+          "offset": 3431,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D7B7 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new",
+          "addend": 0
+        },
+        {
+          "offset": 3458,
+          "target": 7676080,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Background12@@QAE@PAVVideo@@@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D7D2 resolves to 007520B0; Independently accepted complete owner background-12-ctor.",
+          "addend": 0
+        },
+        {
+          "offset": 3494,
+          "target": 7830854,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??2@YAPAXI@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D7F6 resolves to 00777D46; resources/EFZ.exe @ 0x0048A7CC: second 0xFCC array allocation calls original operator new",
+          "addend": 0
+        },
+        {
+          "offset": 3521,
+          "target": 7678208,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "??0Background16@@QAE@PAVVideo@@@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D811 resolves to 00752900; Independently accepted complete owner background-16-ctor.",
+          "addend": 0
+        },
+        {
+          "offset": 3587,
+          "target": 7898872,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc0000000000000",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D853 resolves to 007886F8; docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original 64-bit double operand at 0x7886f8; literal 0.125 and native COFF payload independently verified",
+          "addend": 0
+        },
+        {
+          "offset": 3607,
+          "target": 7894464,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3ff0000000000000",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D867 resolves to 007875C0; EFZ.exe 006E3246 original x87 operand 007875C0; initialized COFF and PE bytes 000000000000f03f agree.",
+          "addend": 0
+        },
+        {
+          "offset": 3704,
+          "target": 7902912,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc00000",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; complete initialized readonly COFF __real@3fc00000 equals original operand 0076D8C8 destination 007896C0, all 4 bytes 0000c03f.",
+          "addend": 0
+        },
+        {
+          "offset": 3749,
+          "target": 7902912,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "__real@3fc00000",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; complete initialized readonly COFF __real@3fc00000 equals original operand 0076D8F5 destination 007896C0, all 4 bytes 0000c03f.",
+          "addend": 0
+        },
+        {
+          "offset": 3854,
+          "target": 4219968,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?ResetState@Context@@QAEXXZ",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D95E resolves to 00406440; docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 00766371; explicit reviewed context-reset-state destination; original complete call receiver/arguments and result width",
+          "addend": 0
+        },
+        {
+          "offset": 3877,
+          "target": 4241568,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "?BuildBlendTables@Video@@QAEXPAE@Z",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D975 resolves to 0040B8A0; Independently accepted complete owner video-build-blend-tables.",
+          "addend": 0
+        },
+        {
+          "offset": 3885,
+          "target": 7832028,
+          "type": "REL32",
+          "type_id": 20,
+          "symbol": "@__security_check_cookie@4",
+          "evidence": "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict-selected-unit; original mapped operand 0076D97D resolves to 007781DC; Original EFZ PE 0x0075D8BF independently reviewed @__security_check_cookie@4 operand target 0x007781DC",
+          "addend": 0
+        },
+        {
+          "offset": 3893,
+          "target": 7787052,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61497",
+          "evidence": "EFZ.exe 0076D985: independently read native jump-table entry 0x00 -> 0076D22C; complete compiled local case entry agrees.",
+          "local_target_offset": 2012,
+          "addend": 0
+        },
+        {
+          "offset": 3897,
+          "target": 7787070,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61498",
+          "evidence": "EFZ.exe 0076D989: independently read native jump-table entry 0x01 -> 0076D23E; complete compiled local case entry agrees.",
+          "local_target_offset": 2030,
+          "addend": 0
+        },
+        {
+          "offset": 3901,
+          "target": 7787088,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61499",
+          "evidence": "EFZ.exe 0076D98D: independently read native jump-table entry 0x02 -> 0076D250; complete compiled local case entry agrees.",
+          "local_target_offset": 2048,
+          "addend": 0
+        },
+        {
+          "offset": 3905,
+          "target": 7787106,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61500",
+          "evidence": "EFZ.exe 0076D991: independently read native jump-table entry 0x03 -> 0076D262; complete compiled local case entry agrees.",
+          "local_target_offset": 2066,
+          "addend": 0
+        },
+        {
+          "offset": 3909,
+          "target": 7787124,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61501",
+          "evidence": "EFZ.exe 0076D995: independently read native jump-table entry 0x04 -> 0076D274; complete compiled local case entry agrees.",
+          "local_target_offset": 2084,
+          "addend": 0
+        },
+        {
+          "offset": 3913,
+          "target": 7787142,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61502",
+          "evidence": "EFZ.exe 0076D999: independently read native jump-table entry 0x05 -> 0076D286; complete compiled local case entry agrees.",
+          "local_target_offset": 2102,
+          "addend": 0
+        },
+        {
+          "offset": 3917,
+          "target": 7787160,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61503",
+          "evidence": "EFZ.exe 0076D99D: independently read native jump-table entry 0x06 -> 0076D298; complete compiled local case entry agrees.",
+          "local_target_offset": 2120,
+          "addend": 0
+        },
+        {
+          "offset": 3921,
+          "target": 7787178,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61504",
+          "evidence": "EFZ.exe 0076D9A1: independently read native jump-table entry 0x07 -> 0076D2AA; complete compiled local case entry agrees.",
+          "local_target_offset": 2138,
+          "addend": 0
+        },
+        {
+          "offset": 3925,
+          "target": 7787196,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61505",
+          "evidence": "EFZ.exe 0076D9A5: independently read native jump-table entry 0x08 -> 0076D2BC; complete compiled local case entry agrees.",
+          "local_target_offset": 2156,
+          "addend": 0
+        },
+        {
+          "offset": 3929,
+          "target": 7787214,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61506",
+          "evidence": "EFZ.exe 0076D9A9: independently read native jump-table entry 0x09 -> 0076D2CE; complete compiled local case entry agrees.",
+          "local_target_offset": 2174,
+          "addend": 0
+        },
+        {
+          "offset": 3933,
+          "target": 7787232,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61507",
+          "evidence": "EFZ.exe 0076D9AD: independently read native jump-table entry 0x0A -> 0076D2E0; complete compiled local case entry agrees.",
+          "local_target_offset": 2192,
+          "addend": 0
+        },
+        {
+          "offset": 3937,
+          "target": 7787250,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61508",
+          "evidence": "EFZ.exe 0076D9B1: independently read native jump-table entry 0x0B -> 0076D2F2; complete compiled local case entry agrees.",
+          "local_target_offset": 2210,
+          "addend": 0
+        },
+        {
+          "offset": 3941,
+          "target": 7787268,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61509",
+          "evidence": "EFZ.exe 0076D9B5: independently read native jump-table entry 0x0C -> 0076D304; complete compiled local case entry agrees.",
+          "local_target_offset": 2228,
+          "addend": 0
+        },
+        {
+          "offset": 3945,
+          "target": 7787286,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61510",
+          "evidence": "EFZ.exe 0076D9B9: independently read native jump-table entry 0x0D -> 0076D316; complete compiled local case entry agrees.",
+          "local_target_offset": 2246,
+          "addend": 0
+        },
+        {
+          "offset": 3949,
+          "target": 7787304,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61511",
+          "evidence": "EFZ.exe 0076D9BD: independently read native jump-table entry 0x0E -> 0076D328; complete compiled local case entry agrees.",
+          "local_target_offset": 2264,
+          "addend": 0
+        },
+        {
+          "offset": 3953,
+          "target": 7787322,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61512",
+          "evidence": "EFZ.exe 0076D9C1: independently read native jump-table entry 0x0F -> 0076D33A; complete compiled local case entry agrees.",
+          "local_target_offset": 2282,
+          "addend": 0
+        },
+        {
+          "offset": 3957,
+          "target": 7787337,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61513",
+          "evidence": "EFZ.exe 0076D9C5: independently read native jump-table entry 0x10 -> 0076D349; complete compiled local case entry agrees.",
+          "local_target_offset": 2297,
+          "addend": 0
+        },
+        {
+          "offset": 3961,
+          "target": 7787352,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61514",
+          "evidence": "EFZ.exe 0076D9C9: independently read native jump-table entry 0x11 -> 0076D358; complete compiled local case entry agrees.",
+          "local_target_offset": 2312,
+          "addend": 0
+        },
+        {
+          "offset": 3965,
+          "target": 7787367,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61515",
+          "evidence": "EFZ.exe 0076D9CD: independently read native jump-table entry 0x12 -> 0076D367; complete compiled local case entry agrees.",
+          "local_target_offset": 2327,
+          "addend": 0
+        },
+        {
+          "offset": 3969,
+          "target": 7787382,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61516",
+          "evidence": "EFZ.exe 0076D9D1: independently read native jump-table entry 0x13 -> 0076D376; complete compiled local case entry agrees.",
+          "local_target_offset": 2342,
+          "addend": 0
+        },
+        {
+          "offset": 3973,
+          "target": 7787397,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61517",
+          "evidence": "EFZ.exe 0076D9D5: independently read native jump-table entry 0x14 -> 0076D385; complete compiled local case entry agrees.",
+          "local_target_offset": 2357,
+          "addend": 0
+        },
+        {
+          "offset": 3977,
+          "target": 7787412,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61518",
+          "evidence": "EFZ.exe 0076D9D9: independently read native jump-table entry 0x15 -> 0076D394; complete compiled local case entry agrees.",
+          "local_target_offset": 2372,
+          "addend": 0
+        },
+        {
+          "offset": 3981,
+          "target": 7787455,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61442",
+          "evidence": "EFZ.exe 0076D9DD: independently read native jump-table entry 0x16 -> 0076D3BF; complete compiled local case entry agrees.",
+          "local_target_offset": 2415,
+          "addend": 0
+        },
+        {
+          "offset": 3985,
+          "target": 7787427,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61519",
+          "evidence": "EFZ.exe 0076D9E1: independently read native jump-table entry 0x17 -> 0076D3A3; complete compiled local case entry agrees.",
+          "local_target_offset": 2387,
+          "addend": 0
+        },
+        {
+          "offset": 3989,
+          "target": 7787442,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61520",
+          "evidence": "EFZ.exe 0076D9E5: independently read native jump-table entry 0x18 -> 0076D3B2; complete compiled local case entry agrees.",
+          "local_target_offset": 2402,
+          "addend": 0
+        },
+        {
+          "offset": 3993,
+          "target": 7788336,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61540",
+          "evidence": "EFZ.exe 0076D9E9: independently read native jump-table entry 0x00 -> 0076D730; complete compiled local case entry agrees.",
+          "local_target_offset": 3296,
+          "addend": 0
+        },
+        {
+          "offset": 3997,
+          "target": 7788402,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61544",
+          "evidence": "EFZ.exe 0076D9ED: independently read native jump-table entry 0x01 -> 0076D772; complete compiled local case entry agrees.",
+          "local_target_offset": 3362,
+          "addend": 0
+        },
+        {
+          "offset": 4001,
+          "target": 7788468,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61548",
+          "evidence": "EFZ.exe 0076D9F1: independently read native jump-table entry 0x02 -> 0076D7B4; complete compiled local case entry agrees.",
+          "local_target_offset": 3428,
+          "addend": 0
+        },
+        {
+          "offset": 4005,
+          "target": 7788531,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61552",
+          "evidence": "EFZ.exe 0076D9F5: independently read native jump-table entry 0x03 -> 0076D7F3; complete compiled local case entry agrees.",
+          "local_target_offset": 3491,
+          "addend": 0
+        },
+        {
+          "offset": 4009,
+          "target": 7788601,
+          "type": "DIR32",
+          "type_id": 6,
+          "symbol": "$L61536",
+          "evidence": "EFZ.exe 0076D9F9: independently read native jump-table entry 0x04 -> 0076D839; complete compiled local case entry agrees.",
+          "local_target_offset": 3561,
+          "addend": 0
+        }
+      ],
+      "relocated_sha256": "1b529588799198f4fd6d913e877c029fe53e129cccb391a928cea0a1dae03d99",
+      "target_extent_sha256": "1b529588799198f4fd6d913e877c029fe53e129cccb391a928cea0a1dae03d99",
+      "code_size": 3893,
+      "local_data_bytes": 136,
+      "local_data": [
+        {
+          "offset": 3893,
+          "size": 100,
+          "kind": "switch-address-table",
+          "evidence": "Reviewed original 25-entry address table at 0076D985; complete code/table boundary in prepare-battle-boundary-review.json."
+        },
+        {
+          "offset": 3993,
+          "size": 20,
+          "kind": "switch-address-table",
+          "evidence": "Reviewed original five-entry background-dispatch table at 0076D9E9; all original destinations are code instruction starts."
+        },
+        {
+          "offset": 4013,
+          "size": 16,
+          "kind": "switch-index-table",
+          "evidence": "Reviewed original compact background selector at 0076D9FD; complete 16 bytes end at 0076DA0D."
+        }
+      ],
+      "unit": "scene-prepare-battle",
+      "symbol": "?PrepareBattle@Scene2@@QAEXXZ",
+      "target_address": "0x0076CA50",
+      "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "1a8f7b7adc7c2860c4597da2403c4aba92490b38d14b5f39f9bfd6d9e3b31288",
+      "source_sha256": "2cc74df0c98d7ed8b3db6153c7187fb390435c14c438f4570d8041d081fcb310",
+      "dependencies": {
+        "workbench/prepare-battle/Engine.h": "1648d0a64e52881635a2c2224c2087cef1253a0f0c4382815fbd1391ba9ed3c4",
+        "workbench/prepare-battle/Input.h": "731278fa72f9ff4341d47bf39b0fee62ee0e81d1a0efba992c06588bac99167d",
+        "workbench/prepare-battle/Backgrounds.h": "5e96c5bc7d20a4e6e4918fb7b91bb33bc1b021f5c95ff84d586101f5a612e57d"
+      },
+      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
+      "units_manifest_sha256": "9cbce99536ab3d7b6d8e80d2489baef2b1e933533844da794e760e012f67d5ae",
+      "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
+      "unit_sha256": "d840f823cf4b702f3c9aedb24980fd34174f5cc2a6f427770a4cf3d7ec49c567",
+      "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
+      "acceptance_authority": "complete-function-codegen"
+    }
+  ]
+}

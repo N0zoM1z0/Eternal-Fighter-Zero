@@ -11608,65 +11608,30 @@ private reports and disassembly are in `.analysis/crt-origin-review/tls`.
 
 ### PrepareBattle original scale order and strict selected unit
 
+Scene2::PrepareBattle at 0x0076CA50 is strict Exact. `src/ScenePrepareBattle.cpp`
+holds only this owner and its thirteen path strings and compiles against the
+isolated `workbench/prepare-battle` Engine/Input/Backgrounds view with the
+pinned `vc71-od-static-gs` profile. The selected `scene-prepare-battle` replay
+compares all 4,029 bytes (3,893 code bytes, the 25-entry and five-entry
+address tables and the 16-byte background selector) with zero differences
+and binds all 115 relocations (82 external, 33 local).
+Certificate: `docs/evidence/scene-prepare-battle-exact.json`.
+
 Canonical bytes at 0076D839..0076D871 first read the stage flag and test 16,
-then write either 0.125 or 1.0 to Context+14258. The former default-first
-candidate wrote 1.0 before reading the flag and overwrote it for stage 16.
-That form happened to have the same total extent, but did not restore the
-native write sequence. The main source now preserves the actual if/else
-order. It remains unaccepted: 4,031 candidate bytes versus 4,029 target bytes,
-including the real extra receiver copy at candidate E33.
+then write either 0.125 or 1.0 to Context+14258; keep that if/else order.
+The former 419-byte gap and two-byte overrun were one register join at the
+start of background case 1: the constructor-argument receiver at 0076D743
+uses ECX right after the ECX selector load, two requests past the candidate.
+Restoring `if (contextOwner->blob) {}` before the Background01 allocation
+fixes every later case and removes the candidate's `mov ecx,edx` receiver copy
+before the first LoadResources call, which was only a consequence of the
+shifted rotation. The earlier receiver-alias, member-pointer and conditional-
+expression controls were neutral or worse because they added no requests.
 
-The new canonical `scene-prepare-battle` recipe uses the existing pinned
-vc71-od-static-gs profile, isolated source/headers, reviewed 4,029-byte target
-boundary and all three original local-data extents. Every one of its 115
-actual relocations is explicit: 82 external and 33 local. Calls and the
-security-cookie operand use independently accepted definitions/bindings;
-all thirteen full NUL-terminated loading path strings and four initialized
-COFF floating operands agree with the canonical PE. Source-local labels retain
-their compiled offsets. They are not rebound to original addresses to hide
-the two-byte layout shift. No source or Exact ledger row was added.
-
-The comparison tool now builds that one selected recipe once, validates its
-complete receipt and boundary, and compares all bytes in both full extents.
-It reports a real size mismatch and 419 differing byte positions across their
-union. The first raw difference, 0076D228, is a local table-address displacement;
-the first concrete constructor-register difference remains 0076D744. The full
-private report is `.analysis/prepare-battle/complete-comparison.json`. When
-sizes agree, the tool uses the standard strict oracle. No instruction is
-deleted and no target, local pointer, size or byte is normalized for acceptance.
-The old normalized 48-byte figure is superseded and is not comparable to this
-complete raw count.
-
-All five other functions emitted by this edited translation unit were also
-compared completely against their accepted recipes: Scene2 constructor 74,
-destructor 69, Step 488, Slot0 203 and PollKeyboard 11 bytes, all zero differences.
-Their accepted source/header files and historical certificates are unchanged.
-The canonical build and a bounded result-observing C2 trace have identical
-code and relocation inventories for all six emitted functions. The full-TU
-trace records 585 allocation calls, 568 cursor writes, 1,422 emission events
-and 630 post-lookup hits, of which 45 take the cached path. These are TU
-counts, not isolated PrepareBattle instruction counts.
-
-Allocation call 513 (zero-based in that TU) selects the EDX descriptor at
-candidate CF3 / 0076D743; the original receiver uses ECX. Immediately preceding
-call 512 emits the real selector MOVZX at CD2 and advances ECX to EDX. The
-retained trace constrains where to inspect register availability and lifetime;
-it is not evidence for an extra empty condition or the unavailable original
-source. Trace context: `.analysis/prepare-battle/trace-results.py` and
-`prepare-results.local.trace`, reusing the retained read-only C2 result observer.
-
-The tool's real smoke preserves the full mismatch and all 115 bindings. Negative
-cases reject a stale dependency receipt before relocation replay and reject a
-missing object/receipt without an alternate-object fallback. CLI comparison
-clears an old private report before building/inspection, so a failure cannot
-leave a stale result presented as current. Full fast CI passes.
-
-The duplicate alternate source, obsolete instruction-deleting comparator,
-old mismatch JSON reports and outdated experiment summary were removed. The
-concise workbench README retains useful failed hypotheses. No unrelated
-native cohort, shared-header replay, accepted-proof refresh or new reporting
-framework was introduced. This function and whole-product reconstruction
-remain open.
+The five accepted Scene2 siblings remain in `src/SceneLoading.cpp`; splitting
+PrepareBattle into its own TU does not change its code. The original TU
+partition and the 190-byte readonly contribution's linked layout stay a later
+whole-product question.
 
 ### Compiler producer variant controls
 
