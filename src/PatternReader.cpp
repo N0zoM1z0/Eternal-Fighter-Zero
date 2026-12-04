@@ -4,9 +4,6 @@
 #include <cstdio>
 #include <cstring>
 
-PatternReader::PatternReader(const char *path, int mode) { Reset(); Open(path, mode); }
-PatternReader::~PatternReader() { Close(); }
-
 int PatternReader::Open(const char *path, int mode)
 {
     SECURITY_ATTRIBUTES attributes;

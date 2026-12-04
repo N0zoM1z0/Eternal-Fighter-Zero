@@ -1382,5 +1382,3 @@ kanna_state11_deeper:
   }
   return;
 }
-
-

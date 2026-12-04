@@ -1,6 +1,6 @@
 """Merge the functions of an original address range into one translation unit.
 
-usage: merge_tu.py NEW_SOURCE LO HI [--dry-run]
+usage: merge_tu.py NEW_SOURCE LO HI [--with DATA_ONLY.cpp]... [--dry-run]
 Every unit whose target address lies in [LO, HI) has its top-level function
 definition moved, in original address order, into NEW_SOURCE (under src/).
 Preambles (includes, declarations and data definitions before the first
@@ -19,6 +19,7 @@ from common import load_units  # noqa: E402
 
 new_rel, lo, hi = sys.argv[1], int(sys.argv[2], 16), int(sys.argv[3], 16)
 dry = "--dry-run" in sys.argv
+with_files = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--with"]
 units = load_units()
 DEF = re.compile(r"^(?:[A-Za-z_][^;{}()]*?[\s*&])?([A-Za-z_]\w*)::(~?[A-Za-z_]\w*|operator\S+)\s*\(", re.M)
 
@@ -94,8 +95,14 @@ for addr, n, u in moving:
 if missing:
     print("cannot place:", missing)
     sys.exit(1)
+for f in with_files:
+    text = (ROOT / f).read_text()
+    assert not split(text)[1], f"{f} defines functions"
+    files[f] = text
+    parsed[f] = (text, [], text.splitlines(keepends=True))
+    taken[f] = set()
 seen_pre, pre_lines = set(), []
-for _, f, _ in out_blocks:
+for _, f, _ in out_blocks + [(0, f, "") for f in with_files]:
     if f in seen_pre:
         continue
     seen_pre.add(f)
@@ -104,13 +111,38 @@ for _, f, _ in out_blocks:
             continue
         if line not in pre_lines or not line.strip():
             pre_lines.append(line)
+# Named data definitions are emitted in definition order: arrange them by
+# their reviewed original addresses (relocation targets of the units).
+orig_addr = {}
+for x in units.values():
+    for rr in x.get("relocations", []):
+        m = re.match(r"\?([A-Za-z_]\w*)@@3", rr["symbol"])
+        if m and isinstance(rr.get("target"), int):
+            orig_addr.setdefault(m.group(1), rr["target"])
+DATA = re.compile(r"^extern const [^=;(]*?\b([A-Za-z_]\w*)\s*\[\s*\]\s*=.*;\s*$")
+slots = [i for i, l in enumerate(pre_lines) if DATA.match(l)]
+defs = [pre_lines[i] for i in slots]
+unknown = [l.strip() for l in defs if DATA.match(l).group(1) not in orig_addr]
+if unknown:
+    print("data without a reviewed address keep their relative order:", unknown[:5])
+key = {l: (orig_addr.get(DATA.match(l).group(1), None), n) for n, l in enumerate(defs)}
+last = -1
+for l in defs:
+    a = key[l][0]
+    last = a if a is not None else last
+    key[l] = (last, key[l][1])
+for i, l in zip(slots, sorted(defs, key=lambda l: key[l])):
+    pre_lines[i] = l
 body = "".join(pre_lines).rstrip() + "\n\n" + "\n".join(b for _, _, b in sorted(out_blocks)).rstrip() + "\n"
 print(f"{len(out_blocks)} functions from {len(files)} files into {new_rel}")
 if dry:
     print(body[:1500])
     sys.exit()
-(ROOT / new_rel).write_text(body)
 for f, (pre, blocks, lines) in parsed.items():
+    if f == new_rel:
+        left = [b for b in blocks if (b[2], b[3]) not in taken[f]]
+        assert not left, f"{f} keeps functions outside the range: merge into another name"
+        continue
     spans = sorted(taken[f])
     keep = [l for i, l in enumerate(lines) if not any(a <= i < b for a, b in spans)]
     rest = [b for b in blocks if (b[2], b[3]) not in taken[f]]
@@ -120,6 +152,7 @@ for f, (pre, blocks, lines) in parsed.items():
     else:
         (ROOT / f).write_text(re.sub(r"\n{3,}", "\n\n", "".join(keep)))
         print("kept", len(rest), "functions in", f)
+(ROOT / new_rel).write_text(body)
 p = ROOT / "config/match-units.toml"
 t = p.read_text()
 stem = Path(new_rel).stem

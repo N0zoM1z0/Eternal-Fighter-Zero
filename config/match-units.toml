@@ -1692,9 +1692,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#startup-and-window-ownership; original comple
 
 [units.context-construct]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/context-construct/Context.obj"
 symbol = "??0Context@@QAE@PAVVideo@@PAVInput@@PAVAudio@@@Z"
 target_address = 0x00406070
@@ -1765,9 +1765,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-and-pattern-lifetime; complete origin
 
 [units.context-destruct]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/context-destruct/Context.obj"
 symbol = "??1Context@@QAE@XZ"
 target_address = 0x00406260
@@ -1810,9 +1810,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-and-pattern-lifetime; complete origin
 
 [units.context-load-patterns]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/context-load-patterns/Context.obj"
 symbol = "?Load@Context@@QAEXXZ"
 target_address = 0x00406e60
@@ -2051,9 +2051,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-and-pattern-lifetime; complete origin
 
 [units.pattern-construct]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/pattern-construct/Context.obj"
 symbol = "??0PatternSequence@@QAE@XZ"
 target_address = 0x00408310
@@ -2061,9 +2061,9 @@ size = 24
 
 [units.pattern-destruct]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/pattern-destruct/Context.obj"
 symbol = "??1PatternSequence@@QAE@XZ"
 target_address = 0x00408270
@@ -2078,9 +2078,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-and-pattern-lifetime; complete origin
 
 [units.pattern-allocate]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/pattern-allocate/Context.obj"
 symbol = "?Allocate@PatternSequence@@QAEXH@Z"
 target_address = 0x004082d0
@@ -2095,9 +2095,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-and-pattern-lifetime; complete origin
 
 [units.pattern-vector-delete]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/pattern-vector-delete/Context.obj"
 symbol = "??_EPatternSequence@@QAEPAXI@Z"
 target_address = 0x00408200
@@ -2140,9 +2140,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-and-pattern-lifetime; complete origin
 
 [units.pattern-vector-destruct]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/pattern-vector-destruct/Context.obj"
 symbol = "??_I@YGXPAXIHP6EX0@Z@Z"
 target_address = 0x004082a0
@@ -2150,9 +2150,9 @@ size = 48
 
 [units.pattern-vector-construct]
 artifact_kind = "coff"
-profile = "vc71-od-static"
+profile = "vc71-od-static-gs"
 source = "src/Context.cpp"
-dependencies = ["src/Engine.h", "src/PatternReader.h", "src/Input.h"]
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
 object = "build/match-units/pattern-vector-construct/Context.obj"
 symbol = "??_H@YGXPAXIHP6EPAX0@Z@Z"
 target_address = 0x00408380
@@ -2161,9 +2161,9 @@ size = 35
 [units.context-activate]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Activation.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-activate/Activation.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-activate/Context.obj"
 symbol = "?Activate@Context@@QAEXXZ"
 target_address = 0x00406aa0
 size = 775
@@ -2395,9 +2395,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-activation; original complete disassem
 [units.context-load-object]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Activation.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-load-object/Activation.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-load-object/Context.obj"
 symbol = "?LoadObjectFile@Context@@QAEXPAPAUIUnknown@@PBDEE@Z"
 target_address = 0x00406db0
 size = 173
@@ -5500,10 +5500,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; reviewed complete pool
 
 [units.context-emit-effect]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/EffectPool.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-emit-effect/EffectPool.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-emit-effect/Context.obj"
 symbol = "?EmitEffect@Context@@QAEXPAUEffectSpawn@@@Z"
 target_address = 0x00407100
 size = 406
@@ -5517,20 +5517,20 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; reviewed complete pool
 
 [units.context-remove-effect]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/EffectPool.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-remove-effect/EffectPool.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-remove-effect/Context.obj"
 symbol = "?RemoveEffect@Context@@QAEXF@Z"
 target_address = 0x004072a0
 size = 193
 
 [units.context-advance-effect-write]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/EffectPool.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-advance-effect-write/EffectPool.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-advance-effect-write/Context.obj"
 symbol = "?AdvanceEffectWrite@Context@@QAEXXZ"
 target_address = 0x00407370
 size = 327
@@ -5605,20 +5605,20 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; pinned math.h overload
 
 [units.context-clear-effects]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/EffectReset.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-clear-effects/EffectReset.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-clear-effects/Context.obj"
 symbol = "?ClearEffects@Context@@QAEXXZ"
 target_address = 0x00407560
 size = 76
 
 [units.context-update-effects]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/EffectFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-update-effects/EffectFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-update-effects/Context.obj"
 symbol = "?UpdateEffects@Context@@QAEXXZ"
 target_address = 0x004075b0
 size = 97
@@ -5632,10 +5632,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.context-remove-effect-type]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/EffectFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-remove-effect-type/EffectFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-remove-effect-type/Context.obj"
 symbol = "?RemoveEffectsOfType@Context@@QAEXH@Z"
 target_address = 0x004074c0
 size = 150
@@ -5649,10 +5649,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.context-render-effects]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/EffectFrame.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-render-effects/EffectFrame.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-render-effects/Context.obj"
 symbol = "?RenderEffects@Context@@QAEXHHE@Z"
 target_address = 0x00407620
 size = 919
@@ -5708,10 +5708,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.context-reset-state]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/ContextState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-reset-state/ContextState.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-reset-state/Context.obj"
 symbol = "?ResetState@Context@@QAEXXZ"
 target_address = 0x00406440
 size = 322
@@ -5753,10 +5753,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.context-probe-character-data]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/ContextState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-probe-character-data/ContextState.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-probe-character-data/Context.obj"
 symbol = "?ProbeCharacterData@Context@@QAEXXZ"
 target_address = 0x00408100
 size = 246
@@ -5994,10 +5994,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.context-update-frame-controls]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/ContextState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-update-frame-controls/ContextState.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-update-frame-controls/Context.obj"
 symbol = "?UpdateFrameControls@Context@@QAEXXZ"
 target_address = 0x004079c0
 size = 369
@@ -6011,10 +6011,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.context-update-camera-shake]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/ContextState.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-update-camera-shake/ContextState.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-update-camera-shake/Context.obj"
 symbol = "?UpdateCameraShake@Context@@QAEXXZ"
 target_address = 0x00407b40
 size = 415
@@ -6147,10 +6147,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-frame-and-word-files; original complet
 
 [units.context-update-palette-fade]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/PaletteFade.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-update-palette-fade/PaletteFade.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-update-palette-fade/Context.obj"
 symbol = "?UpdatePaletteFade@Context@@QAEXXZ"
 target_address = 0x00407d10
 size = 811
@@ -6367,9 +6367,9 @@ size = 81
 [units.reader-construct]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/PatternReader.cpp"
-dependencies = ["src/PatternReader.h"]
-object = "build/match-units/reader-construct/PatternReader.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/reader-construct/Context.obj"
 symbol = "??0PatternReader@@QAE@PBDH@Z"
 target_address = 0x00408330
 size = 40
@@ -6391,9 +6391,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#pattern-reader-exact; reviewed complete origi
 [units.reader-destruct]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/PatternReader.cpp"
-dependencies = ["src/PatternReader.h"]
-object = "build/match-units/reader-destruct/PatternReader.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/reader-destruct/Context.obj"
 symbol = "??1PatternReader@@QAE@XZ"
 target_address = 0x00408360
 size = 19
@@ -8265,9 +8265,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#audio-playback-controls; reviewed complete or
 [units.context-poll-input]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/ContextIO.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-poll-input/ContextIO.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-poll-input/Context.obj"
 symbol = "?PollInput@Context@@QAEXXZ"
 target_address = 0x00406590
 size = 490
@@ -8282,9 +8282,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-input-and-audio-transitions; independ
 [units.context-initialize]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/ContextIO.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-initialize/ContextIO.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-initialize/Context.obj"
 symbol = "?Initialize@Context@@QAEXXZ"
 target_address = 0x00406780
 size = 213
@@ -8376,9 +8376,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-input-and-audio-transitions; independ
 [units.context-play-effect-sound]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/ContextIO.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-play-effect-sound/ContextIO.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-play-effect-sound/Context.obj"
 symbol = "?PlayEffectSound@Context@@QAEXG@Z"
 target_address = 0x00406860
 size = 65
@@ -8393,9 +8393,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-input-and-audio-transitions; independ
 [units.context-load-music]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/ContextIO.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-load-music/ContextIO.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-load-music/Context.obj"
 symbol = "?LoadMusic@Context@@QAEXG@Z"
 target_address = 0x004068b0
 size = 340
@@ -8508,9 +8508,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-input-and-audio-transitions; independ
 [units.context-release-music]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/ContextIO.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-release-music/ContextIO.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-release-music/Context.obj"
 symbol = "?ReleaseMusic@Context@@QAEXXZ"
 target_address = 0x00406a10
 size = 85
@@ -8532,9 +8532,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#context-input-and-audio-transitions; independ
 [units.context-fade-music]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/ContextIO.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-fade-music/ContextIO.obj"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-fade-music/Context.obj"
 symbol = "?FadeMusic@Context@@QAEXHF@Z"
 target_address = 0x00406a70
 size = 39
@@ -21813,10 +21813,10 @@ size = 96
 
 [units.context-request-transition]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SecondaryEffectControls.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-request-transition/SecondaryEffectControls.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-request-transition/Context.obj"
 symbol = "?RequestTransition@Context@@QAEXD@Z"
 target_address = 0x00407ce0
 size = 38
@@ -36250,10 +36250,10 @@ evidence = "docs/KNOWLEDGE_BASE.md#mizuka-local-effect-dispatch-and-controls; or
 
 [units.context-start-fade]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/MizukaEffectSupport.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-start-fade/MizukaEffectSupport.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-start-fade/Context.obj"
 symbol = "?StartFade@Context@@QAEXHHH@Z"
 target_address = 0x00408040
 size = 59
@@ -46471,20 +46471,20 @@ size = 63
 
 [units.context-reverse-fade]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/MizukaStateSupport.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-reverse-fade/MizukaStateSupport.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-reverse-fade/Context.obj"
 symbol = "?StartReverseFade@Context@@QAEXHHH@Z"
 target_address = 0x00408080
 size = 59
 
 [units.context-scene-timer]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/MizukaStateSupport.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/context-scene-timer/MizukaStateSupport.obj"
+profile = "vc71-od-static-gs"
+source = "src/Context.cpp"
+dependencies = ["src/Engine.h", "src/Input.h", "src/PatternReader.h"]
+object = "build/match-units/context-scene-timer/Context.obj"
 symbol = "?SetSceneTimer@Context@@QAEXH@Z"
 target_address = 0x004080c0
 size = 60

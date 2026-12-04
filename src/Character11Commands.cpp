@@ -371,4 +371,3 @@ void Character11::Slot02()
         }
     }
 }
-
