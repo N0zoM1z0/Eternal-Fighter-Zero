@@ -9968,7 +9968,7 @@ Character09Effects.cpp owners are unchanged; the completed draft was removed.
 ### MizukaB exact action selection
 
 Character18::Slot04 at 0x004D2BB0 is strict Exact in
-src/Character18Action.cpp: all 11,808 code bytes and 103 original-bound
+src/Character18Lifecycle.cpp: all 11,808 code bytes and 103 original-bound
 relocations compare with zero differences after final promoted-source
 canonical selected replay of character-18-slot04. Original vtable operand
 00788500, 2,995 instructions, 480 direct local branches, 0x14 frame,

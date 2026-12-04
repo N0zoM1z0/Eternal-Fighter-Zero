@@ -240753,9 +240753,9 @@ evidence = "Original code/table operand 004517E3; reviewed owned compiler label 
 [units.character-18-slot04]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/Character18Action.cpp"
+source = "src/Character18Lifecycle.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/CharacterViews.h"]
-object = "build/match-units/character-18-slot04/Character18Action.obj"
+object = "build/match-units/character-18-slot04/Character18Lifecycle.obj"
 symbol = "?Slot04@Character18@@UAEXXZ"
 target_address = 0x004D2BB0
 size = 11808
