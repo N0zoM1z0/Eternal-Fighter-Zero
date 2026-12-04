@@ -414,101 +414,151 @@ int Video::DrawBlendedSurface(SurfaceRect destination, IUnknown *surface,
 int Video::DrawShadowSurface(SurfaceRect destination, IUnknown *surface,
     SurfaceRect source, unsigned char colorKey, int flip, unsigned char colorIndex)
 {
-    DDSURFACEDESC sourceDescription;
-    DDSURFACEDESC destinationDescription;
-    struct ShadowRows {
-        unsigned char key;
-        const unsigned char *sourcePixels;
-        int originalSourceRight;
-        HRESULT result;
-        int column;
-        int width;
-        int rows;
+    unsigned char key;
+    {
+        DDSURFACEDESC sourceLock;
+        int srcOffset;
+        DDSURFACEDESC destinationLock;
+        unsigned char *table;
         unsigned char *destinationPixels;
-        const unsigned char *table;
-        int sourceRowOffset;
-    } work;
-    work.originalSourceRight = source.right;
-    if (destination.top >= destination.bottom || destination.left >= destination.right) return 1;
-    if (source.top >= source.bottom || source.left >= source.right) return 1;
+        int lineCount;
+        {
+            int cols;
+            int column;
+            int index;
+            HRESULT code;
+            int originalSourceRight;
+            unsigned char *srcBits;
+            originalSourceRight = source.right;
+            // The original clears this counter but never reads it.
+            index = 0;
+            if (destination.top >= destination.bottom || destination.left >= destination.right) return 1;
+            if (source.top >= source.bottom || source.left >= source.right) return 1;
 
-    if (destination.top < 0) destination.top = 0;
-    if (destination.left < 0) {
-        source.left -= destination.left;
-        destination.left = 0;
-    }
-    if (destination.bottom >= 240) destination.bottom = 240;
-    if (destination.right >= 320) {
-        source.right -= destination.right - 320;
-        destination.right = 320;
-    }
-    if (flip != 0) {
-        work.column = work.originalSourceRight - source.left;
-        source.left = work.originalSourceRight - source.right;
-        source.right = work.column;
-    }
+            if (destination.top < 0) destination.top = 0;
+            if (destination.left < 0) {
+                source.left -= destination.left;
+                destination.left = 0;
+            }
+            if (destination.bottom >= 240) destination.bottom = 240;
+            if (destination.right >= 320) {
+                source.right -= destination.right - 320;
+                destination.right = 320;
+            }
+            if (flip != 0) {
+                column = originalSourceRight - source.left;
+                source.left = originalSourceRight - source.right;
+                source.right = column;
+            }
 
-    if (destination.top > destination.bottom || destination.left > destination.right) return 1;
-    if (source.top > source.bottom || source.left > source.right) return 1;
+            if (destination.top > destination.bottom || destination.left > destination.right) return 1;
+            if (source.top > source.bottom || source.left > source.right) return 1;
 
-    sourceDescription.dwSize = sizeof(DDSURFACEDESC);
-    destinationDescription.dwSize = sizeof(DDSURFACEDESC);
+            sourceLock.dwSize = sizeof(DDSURFACEDESC);
+            destinationLock.dwSize = sizeof(DDSURFACEDESC);
+            code = reinterpret_cast<IDirectDrawSurface *>(surface)->Lock(
+                reinterpret_cast<RECT *>(&source), &sourceLock, DDLOCK_WAIT | DDLOCK_READONLY, 0);
+            if (code != DD_OK) {
+                if (code == DDERR_SURFACELOST) return 0;
+                return 1;
+            }
+            code = backSurface->Lock(reinterpret_cast<RECT *>(&destination),
+                &destinationLock, DDLOCK_WAIT, 0);
+            if (code != DD_OK) {
+                if (code == DDERR_SURFACELOST) return 0;
+                return 1;
+            }
 
-    work.result = reinterpret_cast<IDirectDrawSurface *>(surface)->Lock(
-        reinterpret_cast<RECT *>(&source), &sourceDescription, DDLOCK_WAIT | DDLOCK_READONLY, 0);
-    if (work.result != DD_OK) {
-        if (work.result == DDERR_SURFACELOST) return 0;
-        return 1;
-    }
-    work.result = backSurface->Lock(reinterpret_cast<RECT *>(&destination),
-        &destinationDescription, DDLOCK_WAIT, 0);
-    if (work.result != DD_OK) {
-        if (work.result == DDERR_SURFACELOST) return 0;
-        return 1;
-    }
-
-    work.sourcePixels = static_cast<const unsigned char *>(sourceDescription.lpSurface);
-    work.destinationPixels = static_cast<unsigned char *>(destinationDescription.lpSurface);
-    work.table = reinterpret_cast<const unsigned char *>(&meanBlend) + colorIndex;
-    work.width = destination.right - destination.left;
-    work.rows = destination.bottom - destination.top;
-    work.sourceRowOffset = (source.bottom - source.top - 1) * sourceDescription.lPitch;
-    work.key = colorKey;
-
-    // Unlike the ordinary copies, the post-clip checks above admit equality.
-    // Keep the first iteration and the signed countdown, and do not advance
-    // the row pointers after the last draw.
-    if (flip != 0) {
-        for (;;) {
-            work.column = work.width - 1;
-            do {
-                if (work.sourcePixels[work.sourceRowOffset + (work.width - 1 - work.column)] != work.key) {
-                    work.destinationPixels[work.column] =
-                        work.table[work.destinationPixels[work.column] << 8];
+            srcBits = static_cast<unsigned char *>(sourceLock.lpSurface);
+            destinationPixels = static_cast<unsigned char *>(destinationLock.lpSurface);
+            table = meanBlend[0];
+            cols = destination.right - destination.left;
+            lineCount = destination.bottom - destination.top;
+            srcOffset = (source.bottom - source.top - 1) * sourceLock.lPitch;
+            key = colorKey;
+            // The shadow loops are the original inline assembly: source rows
+            // are read bottom-up three at a time, and each destination pixel
+            // under a non-key source byte becomes meanBlend[pixel][colorIndex].
+            if (flip != 0) {
+                __asm {
+                    push esi
+                    push edi
+                    mov ah, key
+                    mov edi, destinationPixels
+                    mov esi, srcBits
+                    add esi, srcOffset
+                    mov edx, lineCount
+                    dec edx
+                flipped_row:
+                    mov ecx, cols
+                    dec ecx
+                flipped_column:
+                    mov ah, key
+                    mov ebx, cols
+                    dec ebx
+                    sub ebx, ecx
+                    mov al, [esi+ebx]
+                    cmp ah, al
+                    je flipped_skip
+                    mov ebx, table
+                    mov ah, [edi+ecx]
+                    mov al, colorIndex
+                    mov al, [ebx+eax]
+                    mov [edi+ecx], al
+                flipped_skip:
+                    dec ecx
+                    jns flipped_column
+                    sub esi, sourceLock.lPitch
+                    sub esi, sourceLock.lPitch
+                    sub esi, sourceLock.lPitch
+                    add edi, destinationLock.lPitch
+                    dec edx
+                    jns flipped_row
+                    pop edi
+                    pop esi
                 }
-            } while (--work.column >= 0);
-            if (--work.rows <= 0) break;
-            work.sourceRowOffset -= sourceDescription.lPitch * 3;
-            work.destinationPixels += destinationDescription.lPitch;
-        }
-    } else {
-        for (;;) {
-            work.column = work.width - 1;
-            do {
-                if (work.sourcePixels[work.sourceRowOffset + work.column] != work.key) {
-                    work.destinationPixels[work.column] =
-                        work.table[work.destinationPixels[work.column] << 8];
+            } else {
+                __asm {
+                    push esi
+                    push edi
+                    mov ah, key
+                    mov edi, destinationPixels
+                    mov esi, srcBits
+                    add esi, srcOffset
+                    mov edx, lineCount
+                    dec edx
+                shadow_row:
+                    mov ecx, cols
+                    dec ecx
+                shadow_column:
+                    mov ah, key
+                    mov al, [esi+ecx]
+                    cmp ah, al
+                    je shadow_skip
+                    mov ebx, table
+                    mov ah, [edi+ecx]
+                    mov al, colorIndex
+                    mov al, [ebx+eax]
+                    mov [edi+ecx], al
+                shadow_skip:
+                    dec ecx
+                    jns shadow_column
+                    sub esi, sourceLock.lPitch
+                    sub esi, sourceLock.lPitch
+                    sub esi, sourceLock.lPitch
+                    add edi, destinationLock.lPitch
+                    dec edx
+                    jns shadow_row
+                    pop edi
+                    pop esi
                 }
-            } while (--work.column >= 0);
-            if (--work.rows <= 0) break;
-            work.sourceRowOffset -= sourceDescription.lPitch * 3;
-            work.destinationPixels += destinationDescription.lPitch;
+            }
+
+            code = backSurface->Unlock(destinationLock.lpSurface);
+            code = reinterpret_cast<IDirectDrawSurface *>(surface)->Unlock(sourceLock.lpSurface);
+            return 1;
         }
     }
-
-    work.result = backSurface->Unlock(destinationDescription.lpSurface);
-    work.result = reinterpret_cast<IDirectDrawSurface *>(surface)->Unlock(sourceDescription.lpSurface);
-    return 1;
 }
 
 int Video::DrawCharacterSpecial(SurfaceRect destination, IUnknown *surface,

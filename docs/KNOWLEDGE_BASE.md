@@ -9316,6 +9316,20 @@ keyed loops still test the source mask against the AH key. Its locals,
 scopes and names are DrawSurface's.
 Certificate: `docs/evidence/video-draw-character-special-exact.json`.
 
+#### Video::DrawShadowSurface: strict Exact
+
+All 806 bytes at 0x0040A7B0 replay exactly from the same TU. It clips with
+inclusive post-checks, takes `table = meanBlend[0]` (this+0x405) and a source
+row offset `(source.bottom - source.top - 1) * pitch`, then one of two
+`__asm` loops reads source rows bottom-up three at a time and replaces each
+destination pixel under a non-key source byte with
+`meanBlend[pixel][colorIndex]`. The original clears one counter at entry and
+never reads it; the source keeps that dead store. Its frame needs three
+scope levels ({key}, {descriptors, offset, table, destination, lineCount},
+{cols, column, index, code, originalSourceRight, srcBits}). The 8-byte gap
+under the byte key is scope alignment: two extra unused ints would add 16.
+Certificate: `docs/evidence/video-draw-shadow-surface-exact.json`.
+
 #### VC7.1 /Od local slots follow a name hash
 
 Within one scope VC7.1 `/Od` assigns frame slots in the order of a fixed
