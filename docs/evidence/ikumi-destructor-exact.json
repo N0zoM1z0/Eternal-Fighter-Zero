@@ -62,18 +62,19 @@
       "symbol": "??1Character14@@QAE@XZ",
       "target_address": "0x006A5DC0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "a5e2525e61ae7631a2d30beb1ff8c1142b853bd29102547004f9de6db0d392ad",
-      "source_sha256": "e4b5fa3047846e0ec49c1a19750d76fba9b5512e55ab1d84366c51006a60a753",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "d5a0a6de65a41cd6ad2e5894cdfbb147ac03c113d97822bca0987f12f9e4157e",
+      "source_sha256": "6a71ab3dbaed2bfb597190408c2635ae4787e039d03d3358a38bb4ec9a18f354",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
+        "src/CharacterViews.h": "87c42d239d3fc90edc65c0fd40e03cfc977955856a2b436029781268279ac3d1",
+        "src/PatternReader.h": "51675fe8ccee73017802ecccb44e84cb355228a3e713eb1d691320fe567fd342"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "57e4b8c77811ff0a8362f5a68a4ebaa0ca293055800f3b55046fe9d7738aae56",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "cdb8e31316e8d7db805e75e76e09b7dae60bd593c37f0e0fe7f417d938025c71",
+      "unit_sha256": "b6f3d876b9ff5c6b7245ed827a4e6f1ee7705d269893f02192295f5a17ceedf4",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

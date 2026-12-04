@@ -3035,7 +3035,7 @@ b1f3a40ab03af31d6a15b5f882f1efea4ccb1f3962fb490348aa9ad5002f7e29.
 The independent boundary-only proof is retained in
 docs/evidence/ikumi-slot08-boundary-review.json.
 
-The **complete natural C++ owner** is now src/Character14Delegates.cpp.
+The **complete natural C++ owner** is now src/Character14Frame.cpp.
 Pinned VC7.1 /Od /G6 /MT /Gy /W3 produces **strict Exact**:
 1,592/1,592 original code bytes, 434 instructions and 33/33
 original-bound relocations with zero differences. The proof is
@@ -3065,7 +3065,7 @@ equivalence remains separate from this codegen acceptance.
 Ikumi's extra animation-bank file reader is a substantial independent
 **949/949-byte strict Exact** function,
 `Character14::LoadAlternatePatterns` at `0x006A5EB0`, reconstructed
-entirely in natural C++ in `src/Character14Loader.cpp`. The original
+entirely in natural C++ in `src/Character14Frame.cpp`. The original
 entry is reached by Ikumi's vtable slot-11 `LoadResources` override;
 it reads the original NUL-terminated resource path
 `ikumi\ikumi2.pat` into the two existing 505-element pattern and
@@ -3110,7 +3110,7 @@ Unrelated older proof-freshness debt and full game runtime remain open.
 
 `Character14::~Character14` at `0x006A5DC0` is now an independently
 accepted **163/163-byte strict Exact** natural C++ owner in
-`src/Character14Destructor.cpp`. It restores the two saved
+`src/Character14Frame.cpp`. It restores the two saved
 base-owned animation bank pointers, then performs real C++
 `delete[] alternatePatterns` and `delete[] alternateSequences` using
 the correct vector-deleting destructors. It has **5/5 original-bound
@@ -3141,7 +3141,7 @@ linkage claim.
 Ikumi's original vtable slot 12 at `0x788DA4` points to the real
 `Character14::InitializeState` at `0x6A5C50`, whose complete
 un-padded function ends at **`0x6A5DC0`**. Newly authored natural
-source `src/Character14Initialize.cpp` strictly matches **368/368
+source `src/Character14Frame.cpp` strictly matches **368/368
 original bytes with 2/2 relocations**, targeting the separately Exact
 `Character14::SetAlternateMode(0)` and the already-Exact base
 `Secondary::InitializeState` (`0x40EDF0`). It restores the mode flag,
@@ -3159,7 +3159,7 @@ remains open.
 ### Ikumi locomotion and local-effect delegates: two exact functions (2026-11-09)
 
 Two more Ikumi overrides now have independently accepted normal C++
-source `src/Character14Delegates.cpp`. Vtable slot 3
+source `src/Character14Frame.cpp`. Vtable slot 3
 (`0x788D80`) selects `Character14::Slot03` at `0x6A6310`, an exact
 **19/19-byte** delegate to the reviewed `Secondary::UpdateLocomotionState`
 at `0x40E740`. Vtable slot 9 (`0x788D98`) selects
@@ -3185,7 +3185,7 @@ Exact status on Ikumi's 1,592-byte Slot08 effect-state boss.
 The original Ikumi child vtable at `0x788D74` confirms its
 `Character14::ResetPose` entry at `0x6A6270` (slot 0) and
 `Character14::RemoveLocalEffect` entry at `0x6A62C0` (slot 10).
-Both now have normal C++ in `src/Character14Core.cpp`, with selected
+Both now have normal C++ in `src/Character14Frame.cpp`, with selected
 **71/71** and **80/80** exact code bytes, respectively. Every byte
 and one original-bound base-call relocation per function matched under
 VC7.1. ResetPose clears only the four original child integers
@@ -3204,7 +3204,7 @@ owner remains unaccepted in its separate workbench.
 ### Ikumi alternate mode switch: 257-byte strict Exact (2026-11-09)
 
 `Character14::SetAlternateMode(char)` at `0x006AB6A0` is now a natural
-C++ member source in `src/Character14Delegates.cpp`, accepted as selected
+C++ member source in `src/Character14Frame.cpp`, accepted as selected
 unit `character-14-alternate-mode`, with full **257/257 original code
 bytes**, **zero different bytes and zero relocation entries**.
 Its provenance is not inferred from a name: the exact Ikumi constructor
@@ -10441,7 +10441,7 @@ no private inventory import or candidate-count expansion was needed.
 
 ### Ikumi complete exact action selection
 
-Character14::Slot04 at 006A6330 is strict Exact in src/Character14Delegates.cpp:
+Character14::Slot04 at 006A6330 is strict Exact in src/Character14Frame.cpp:
 12,470/12,470 bytes, 95 independently original-bound relocations and zero
 differences after canonical selected replay of the final source. All 3,112
 instructions and 522 local branches are decoded and reviewed. The complete
@@ -10485,7 +10485,7 @@ supplied hypotheses; the full EFZ owner bytes remain acceptance authority.
 
 ### Ikumi complete exact resource-gauge renderer
 
-Character14::Slot01 at 006A93F0 is strict Exact in src/Character14Delegates.cpp:
+Character14::Slot01 at 006A93F0 is strict Exact in src/Character14Frame.cpp:
 7,272/7,272 bytes, 48 independently original-bound call relocations and
 zero differences after canonical selected replay of the final source. The
 full owner has 1,965 instructions, 61 local branches, 36 MakeSurfaceRect
