@@ -4742,7 +4742,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; independently reviewed
 [[units.context-update-effect.relocations]]
 offset = 11229
 type = "REL32"
-symbol = "?sqrt@@YAMM@Z"
+symbol = "?fabs@@YAMM@Z"
 target = 0x00405410
 evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; independently reviewed original call operands, constants and case-table mapping"
 
@@ -5541,16 +5541,16 @@ profile = "vc71-od-static"
 source = "src/EffectUpdate.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
 object = "build/match-units/math-sqrt-float/EffectUpdate.obj"
-symbol = "?sqrt@@YAMM@Z"
+symbol = "?fabs@@YAMM@Z"
 target_address = 0x00405410
 size = 17
 
 [[units.math-sqrt-float.relocations]]
 offset = 8
 type = "REL32"
-symbol = "_sqrtf"
+symbol = "_fabsf"
 target = 0x00405430
-evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; pinned math.h overload chain and reviewed original calls"
+evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; pinned math.h fabs(float) overload chain; the whole-product link shows 0x0077842D is fabs.obj"
 
 [units.math-sqrtf]
 artifact_kind = "coff"
@@ -5558,16 +5558,16 @@ profile = "vc71-od-static"
 source = "src/EffectUpdate.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
 object = "build/match-units/math-sqrtf/EffectUpdate.obj"
-symbol = "_sqrtf"
+symbol = "_fabsf"
 target_address = 0x00405430
 size = 28
 
 [[units.math-sqrtf.relocations]]
 offset = 14
 type = "REL32"
-symbol = "_sqrt"
+symbol = "_fabs"
 target = 0x0077842d
-evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; pinned math.h overload chain and reviewed original calls"
+evidence = "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; 0x0077842D is fabs.obj (complete body match in the whole-product link), the same _fabs destination 26 accepted units bind"
 
 [units.math-sin-float]
 artifact_kind = "coff"

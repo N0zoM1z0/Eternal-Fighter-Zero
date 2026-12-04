@@ -1772,7 +1772,7 @@
           "target": 4215824,
           "type": "REL32",
           "type_id": 20,
-          "symbol": "?sqrt@@YAMM@Z",
+          "symbol": "?fabs@@YAMM@Z",
           "evidence": "docs/KNOWLEDGE_BASE.md#effect-state-dispatch; independently reviewed original call operands, constants and case-table mapping",
           "addend": 0
         },
@@ -2778,17 +2778,17 @@
       "symbol": "?UpdateEffect@Context@@QAEXF@Z",
       "target_address": "0x00401C20",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "cd5a89394710a7a35a6fed586d2172a15f8cc49796303cbddd89e34c804e6a1b",
-      "object_sha256": "edc21d8695b2bdb9ef512a9911f0ee78c98b1726a02997c61aa8ad7e9b929c14",
-      "source_sha256": "7364cfdfcb8304f1243910d464d3ff380b416ad209ae9cd8b39321bca83170d3",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "cc2ea5328de1fa6b5f3db9c020b8cfefe3be3bfab178aab7077d2c8e88dff1d0",
+      "source_sha256": "29158f6b22680f17c58f053b26707a6753c76e8bf74c05f4f778945aa4953ea6",
       "dependencies": {
         "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "318dcd774e26b9a88e0d46c312bd55c2c31d7996b1e6def9941d36ff80623e95",
+      "units_manifest_sha256": "2383a393ffd70176d8ec8712ae8dea3ffe5cc021f26000d7cfa82c228fa6a334",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "8436726ade829d93aecbd7a492586323a8e5429fc3546c252e80fcf125bf0089",
+      "unit_sha256": "fc595fb3287d13cf561542a10eb28dc406019e82063995e57003437e7fd79266",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },

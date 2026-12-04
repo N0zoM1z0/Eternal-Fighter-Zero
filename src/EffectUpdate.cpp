@@ -534,7 +534,7 @@ void Context::UpdateEffect(short slot)
         }
         case 0x2f: {
             if (effects[slot].frame == 0 && effects[slot].tick == 0) {
-                effects[slot].vx = (effects[slot].facing * 2 - 1) * -std::sqrt(std::sin((float)std::rand()) * 4.0f);
+                effects[slot].vx = (effects[slot].facing * 2 - 1) * -std::fabs(std::sin((float)std::rand()) * 4.0f);
                 effects[slot].vy = -(double)std::rand() / 7000.0 - 2.0;
             }
             effects[slot].vy = effects[slot].vy + 0.2;

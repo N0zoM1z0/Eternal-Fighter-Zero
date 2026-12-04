@@ -9374,6 +9374,26 @@ ranks are monotone in the original's top-down slot order. ConvertBackBuffer
 needed `surface`, `sourceOffset`, `bits`, `width`/`height` (one bucket),
 `lockArea`/`result` (one bucket) and `destinationOffset`.
 
+### Whole-product link: corrections found by linking
+
+Linking every `src/` TU into one image exposes defects that per-function
+replays cannot, because each replay binds relocations by name to reviewed
+addresses. Corrected so far, each with a selected replay of the affected units:
+
+- `Context::UpdateEffect` called `std::sqrt` on a float where the original
+  calls `fabs`: the header inlines at 0x00405410/0x00405430 are
+  `fabs(float)`/`fabsf`, and 0x0077842D is `fabs.obj` (a complete body match
+  in the linked image; 26 other units already bound `_fabs` there). The unit
+  names `math-sqrt-float`/`math-sqrtf` are historical; their symbols are now
+  `?fabs@@YAMM@Z`/`_fabsf`.
+- Character16 Slot04 read nine Ghidra-named extern doubles instead of
+  literals; Scene6 called `WriteConfigByte` under an undefined second name;
+  Config used `/MD` and SceneLoading mixed two profiles.
+
+A ledger audit now finds no address bound to two symbols and no symbol bound
+to two addresses (apart from the TU-local `$E1`/`$E2` initializers).
+See `workbench/product-link/README.md` for the current image comparison.
+
 ### Akiko exact command-recognition owner
 
 Character16::Slot02 at 0x00725C00 is strict Exact in

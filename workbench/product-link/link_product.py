@@ -19,7 +19,20 @@ DDRAW = (ROOT / "../../th08/archive/external/references-external-20260731/202607
          "hourglass-win32/src/external/lib/ddraw.lib").resolve()
 out = ROOT / "build/product"
 logs = ROOT / ".analysis/product-link"
-objs = sorted((out / "obj").glob("*.obj"))
+from common import load_units  # noqa: E402
+_first = {}
+for _u in load_units().values():
+    if _u["source"].startswith("src/"):
+        _stem = Path(_u["source"]).stem
+        _first[_stem] = min(_first.get(_stem, 1 << 32), _u["target_address"])
+# Data-only TUs without units: place them beside their owning code.
+_first.setdefault("StartupGlobals", 0x00401000)
+# Global-object TUs: their dynamic initializers live in .text$yc/$yd at the
+# end of .text, but their objects follow the startup window TU.
+for _i, _stem in enumerate(("VideoGlobal", "InputGlobal", "AudioGlobal")):
+    _first[_stem] = 0x00401670 + 1 + _i
+# Objects in original address order of their first unit; data-only TUs last.
+objs = sorted((out / "obj").glob("*.obj"), key=lambda o: (_first.get(o.stem, 1 << 32), o.stem))
 res = out / "EFZ.res"
 sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
 from verify_icon import extract_icon, read_resources  # noqa: E402
@@ -29,9 +42,29 @@ run_tool("rc.exe", ["/i" + winpath(out), "/fo" + winpath(res), winpath(ROOT / "s
 sdk = TOOL_ROOT / "Vc7/PlatformSDK/Lib"
 libs = [sdk / s for s in ("WinMM.Lib", "Kernel32.Lib", "User32.Lib", "Gdi32.Lib")] + [DDRAW, sdk / "dinput.lib", sdk / "dsound.lib", sdk / "dxguid.lib"]
 exe = out / "EFZ-rebuilt.exe"
+# One root symbol per LIBCMT member, in the member order recovered from the
+# original image (crt_members.py); LINK extracts members in reference order.
+import json as _json
+import re as _re
+_crt = ROOT / "build/product/crt-order.json"
+_map = ROOT / "build/product/crt-publics.json"
+crt_roots = []
+if _crt.exists() and _map.exists():
+    _publics = _json.loads(_map.read_text())  # member -> public symbols (from an earlier map)
+    _pubset = {s for v in _publics.values() for s in v}
+    _seen = set()
+    for _a, _syms, _mems in _json.loads(_crt.read_text())["matches"]:
+        if len(_mems) != 1 or not _mems[0].startswith("LIBCMT:") or _mems[0] in _seen:
+            continue
+        _seen.add(_mems[0])
+        _root = {"LIBCMT:wincrt0.obj": "_WinMainCRTStartup"}.get(_mems[0])
+        _root = _root or next((s for s in _syms if s in _pubset), None)
+        _root = _root or next(iter(_publics.get(_mems[0], [])), None)
+        if _root:
+            crt_roots.append(_root)
 args = ["/nologo", "/subsystem:windows", "/machine:x86", "/fixed", "/filealign:4096",
-        "/opt:noicf", "/opt:noref", "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
-        *(winpath(o) for o in objs), winpath(res), *(winpath(l) for l in libs)]
+        "/opt:noicf", "/opt:noref", *("/include:" + s for s in crt_roots), "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
+        *(winpath(o) for o in objs), winpath(res), *(winpath(l) for l in libs), winpath(TOOL_ROOT / "Vc7/lib/LIBCMT.lib")]
 rsp = out / "link.rsp"
 rsp.write_text("\r\n".join('"' + a + '"' if " " in a else a for a in args) + "\r\n", encoding="ascii")
 try:
