@@ -9350,6 +9350,15 @@ keyed variants. All five renderers in `src/VideoCharacterDraw.cpp` are now
 Exact; their certificates come from one final shared-TU replay.
 Certificate: `docs/evidence/video-draw-blended-surface-exact.json`.
 
+#### Video::CopySurface640: strict Exact
+
+All 763 bytes at 0x00409DB0 replay exactly from `src/VideoCopySurface640.cpp`
+with the isolated `workbench/video-copy-surface-640/VideoView.h`. It is
+DrawSurface with explicit destination (+8) and source (+0x1C) surfaces, a
+640x480 clip, and destination-then-source unlocks; its three `__asm` loops,
+locals and names are DrawSurface's. The saved receiver is unused.
+Certificate: `docs/evidence/video-copy-surface-640-exact.json`.
+
 #### VC7.1 /Od local slots follow a name hash
 
 Within one scope VC7.1 `/Od` assigns frame slots in the order of a fixed

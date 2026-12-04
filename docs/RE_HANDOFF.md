@@ -6,14 +6,13 @@ This file describes current work; detailed proofs and failed hypotheses live
 in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the workbench READMEs.
 The reconstruction is incomplete and is not a runnable replacement game.
 
-Current handoff focus: Video::CopySurface640, the last authored owner. All large Slot06
-state owners and Scene2 PrepareBattle are now strict Exact; the last seven
-closed by restoring eliminated conditions at their register joins under the
-[eliminated-condition policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins).
-The renderers' originals used inline assembly; FillRectangle,
-ConvertBackBuffer and all five renderers in `src/VideoCharacterDraw.cpp`
-are now Exact with genuine `__asm` loops under the
-[renderer inline-assembly policy](KNOWLEDGE_BASE.md#video-renderer-inline-assembly).
+Current handoff focus: every currently classified authored owner is strict
+Exact. The last fifteen closed this session: six Slot06 state owners and
+Scene2 PrepareBattle by restoring eliminated conditions at VC7.1 register
+joins ([policy](KNOWLEDGE_BASE.md#vc71-eliminated-conditions-and-register-joins)),
+and the eight Video renderers with their original inline assembly
+([policy](KNOWLEDGE_BASE.md#video-renderer-inline-assembly)). Next work is
+the open origin review, whole-product linking and runtime comparison.
 
 ## Working rules and entry points
 
@@ -56,21 +55,17 @@ certificates retain their actual hashes; never manufacture freshness.
 
 ## Current unfinished authored owners
 
-The current ledger join leaves one graphics owner. Use generated progress for totals; do not infer acceptance
-from a complete candidate, a sibling owner or an old progress note.
+None in the current ledger join; use generated progress for totals. One
+candidate (the 13-byte entry at 006D2410) still lacks a reviewed origin. Do
+not infer completion of the game from this: callee implementations, original
+TU partitioning, linked data and runtime behavior remain open.
 
-The normal oracle rejects extent mismatches; mapped instruction/register
-diagnostics are not Exact acceptance. Existing READMEs record neutral/rejected source controls.
-Do not repeat those controls without a new prediction.
-
-The remaining graphics owner is CopySurface640 at 00409DB0 (763 bytes,
-[workbench candidate](../workbench/video-copy-surface-640/README.md), selected
-`video-copy-surface-640`). Like the eight accepted Video renderers it uses
-inline assembly for its keyed/mirrored row loops: reconstruct those as
-`__asm` and pick local names with `.analysis/stack-probe/rank.py` (see the KB
-name-hash note). DrawRemappedLine is
-[complete Exact](KNOWLEDGE_BASE.md#video-exact-remapped-line); keep its
-isolated Video view.
+Isolated declaration views required by accepted units live in
+`workbench/nagamori-helper`, `workbench/nanase-effects`,
+`workbench/nanase-state-view`, `workbench/shiori-state`,
+`workbench/prepare-battle`, `workbench/video-copy-surface-640` and
+`workbench/video-remapped-line`. Local slot order follows a measurable name
+hash; see the KB note and `.analysis/stack-probe/rank.py`.
 
 Minagi effects and state, Ayu effects and state, both Nanase effect/state modes,
 and the other ledgered owners are accepted. Old notes listing them as future
@@ -107,11 +102,8 @@ These are ignored local inputs, not Git artifacts. Use explicit source/object
 arguments with launchers and their existing one-CPU/nice10/120-second bounds.
 The normal oracle remains the authority for complete original-bound comparison.
 
-Accepted units need isolated views in `workbench/nagamori-helper`,
-`workbench/nanase-effects`, `workbench/nanase-state-view`,
-`workbench/shiori-state` and `workbench/video-remapped-line`. Keep them; do not replace shared headers with
-provisional views. The accepted Shiori state and PrepareBattle units keep
-their isolated `workbench/shiori-state` and `workbench/prepare-battle` views.
+Keep the isolated declaration views listed above; do not replace shared
+headers with provisional views.
 
 ## Linked runtime and product frontier
 
@@ -145,9 +137,8 @@ ID 2 allocates `0x3458` for Mai at `006163B0`; ID 4 allocates `0x3450`
 for Akane at `007039D0`. Original DirectDraw uses the hint-8 archive, not
 the bundled hint-7 member.
 
-Continue owner work one through strict Exact before another: the graphics
-renderers next. Whole-product linking and runtime
-comparison remain later work.
+With the authored owners closed, the remaining phases are origin review of
+the last candidate, whole-product linking and runtime comparison.
 
 ## Checks and retention
 
