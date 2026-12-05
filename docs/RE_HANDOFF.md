@@ -47,13 +47,27 @@ call linking, data placement or runtime "open", this file supersedes them.
   splash, and both EXEs exit cleanly (`exit_code = 232`). Method and results
   are in the product-link README.
 
+- **Position independence (Windows i386).** Verified and documented in
+  [POSITION_INDEPENDENCE.md](POSITION_INDEPENDENCE.md): static and COFF audits
+  find 0 hardcoded virtual addresses, 0 integer-to-pointer literal casts, 0
+  unexpected absolute symbols across all 191 objects (62,731 `DIR32`/`REL32`
+  relocations), position-independent `src/Video.cpp` `__asm` blocks, bounded
+  `memset`/`memcpy` calls, and 20 cleanly owned game globals. Linking the same
+  191 objects in reversed order without `/ORDER` or manual CRT ordering, with
+  `/FIXED:NO` and `/BASE:0x00500000` (`link_reordered.py`, `check_pi.py`),
+  emits 45,031 `.reloc` entries, displaces 621/621 authored functions in VA
+  and RVA and 20/20 globals in VA (19/20 in RVA), and passes headless menu and
+  cross-executable replay playback comparisons against `resources/EFZ.exe`
+  (`0` differing pixels on all static screens, identical opened files modulo
+  random loading splash, clean `exit_code = 232`).
+
 ## Next actions
 
 1. **Portability.** With exact codegen (618/618), byte-identical sections in
-   `EFZ-rebuilt.exe`, the genuine Standard Edition compiler pinned, and a
-   passing headless runtime baseline with game assets, the reconstruction is
-   ready for portability planning and implementation (platform/graphics/input/
-   audio abstraction and modern compiler/OS builds) once scoped by the
+   `EFZ-rebuilt.exe`, the genuine Standard Edition compiler pinned, a passing
+   headless runtime baseline with game assets, and verified Windows i386
+   position independence, the reconstruction is ready for modern-compiler and
+   cross-platform portability planning and implementation once scoped by the
    operator.
 2. **Rich header object count (optional).** The Standard Edition compiler is
    pinned and reproduces all 12 Rich `(prod_id, build)` rows in order

@@ -72,11 +72,12 @@ libraries. `.text`, `.data` and `.rsrc` are byte-identical to the target;
 `.rdata` differs only in the debug timestamp and CodeView GUID, and the headers
 only in `TimeDateStamp` and the Rich header object count (`e_lfanew = 0x100`,
 all 12 Rich `(prod_id, build)` rows match in order; the original 152-object TU
-partition is not determined by the image). Headless runtime traces and
-screenshots of both executables match with the supplied game assets (kept
-privately in `_reference/game-assets`) across title, menus, character select,
-live battle and deterministic replay playback. The sole canonical code input is
-`resources/EFZ.exe`.
+partition is not determined by the image). Headless runtime traces and screenshots of both executables match with the
+supplied game assets (kept privately in `_reference/game-assets`) across title,
+menus, character select, live battle and deterministic replay playback. Windows
+i386 [position independence](docs/POSITION_INDEPENDENCE.md) is also verified by
+a reversed-order relocatable link (`/FIXED:NO /BASE:0x00500000`, 45,031 `.reloc`
+entries). The sole canonical code input is `resources/EFZ.exe`.
 
 ## Setup
 

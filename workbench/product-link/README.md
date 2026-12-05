@@ -10,6 +10,8 @@ scripts/repo-python workbench/product-link/link_product.py    # pinned LINK, CRT
 scripts/repo-python workbench/product-link/placement.py       # accepted symbols at original addresses?
 scripts/repo-python workbench/product-link/compare_image.py -v
 scripts/repo-python workbench/product-link/data_map.py        # optional: original<->rebuilt data addresses
+scripts/repo-python workbench/product-link/link_reordered.py  # PI check: reversed objects, /FIXED:NO, /BASE:0x500000
+scripts/repo-python workbench/product-link/check_pi.py        # verify VA/RVA displacement and .reloc table
 ```
 
 ## Result (2026-12-05)
