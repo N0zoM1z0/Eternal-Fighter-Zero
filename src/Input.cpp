@@ -1,6 +1,10 @@
 // Original DirectInput device setup, state translation and binding file reads.
 #include "Input.h"
 Input *enumeratingInput = 0;
+// The original Input object defines 16 bytes of storage (alignment at most 4)
+// here that no instruction or data references; name and type are provisional
+// (operator decision, 2026-12-05).
+unsigned char unknown_007B127C[16] = {0};
 
 // CP932: "Failed to initialize DirectInput."
 

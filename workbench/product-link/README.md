@@ -66,12 +66,14 @@ replay of every affected unit with one relabel retry. `finalize.sh STEM`
 refreshes accepted certificates and ledgers. A shared-header change needs a
 replay of every consumer (one build per TU, `relabel.py`, then the replay).
 After the Scene merges and the Scene3 render/core split, every game object's
-`.rdata` matches. The GUID block is one monolithic `dxguid.obj`; the original's
-revision (550 GUIDs, DxDiag first) is that of the DirectX 9.0 SDK Update
-(Summer 2003): archive.org item `dx90updatesdk`, `dx90updatesdk.exe` md5
-`ed328da4033e18124801265ee91f690e`, nested `dx9updatesdk.exe` `Lib/dxguid.lib`
-(sha256 `6f9bdb88...7f846`), kept read-only at `../../external/dxsdk-9.0b/lib/`
-and pinned by `link_product.py`. With it `.rdata` is identical except the
+`.rdata` matches. The GUID block is one monolithic `dxguid.obj` (550 GUIDs, DxDiag
+first): the DirectX SDK Summer 2004 `Lib/dxguid.lib` (archive.org item
+`dxsdk_sum2004`, `dxsdk_sum2004.exe` md5 `dc2645e3a811268ca2b11fcae3ef241b`,
+sha256 `42a1585a...22d47`), kept read-only at
+`../../external/dxsdk-2004/sum2004/` and pinned by `link_product.py`. The 9.0b
+library has the same GUIDs but a VC6-era comp.id; with the Summer 2004 one and
+the DX2004 `ddraw`/`dinput`/`dsound` import libraries every library row of
+the Rich header matches. With it `.rdata` is identical except the
 debug directory timestamp and the CodeView GUID (per-build values), once the
 data-only `timeset.obj` is rooted before `tzset.obj` and `__load_config_used`
 is included after the CRT roots. Each link starts from a fresh PDB (CodeView
@@ -84,12 +86,10 @@ places it next to (`DATA_BEFORE`/`DATA_AFTER`). Several members carry empty
 16-aligned `.data` sections whose padding fixes the exact neighbour. With
 that, every LIBCMT `.data` contribution sits at its original address and
 initialized `.data` differs only in 11 pointers into `.bss`. `.bss` (positions from code operands,
-`data-map.json`) matches through the game objects up to `Input.obj`: the
-original has 16 unreferenced bytes between `enumeratingInput` (0x007B1278)
-and `enumeratedJoysticks` (0x007B128C). No original instruction touches them
-and `.CRT$XCU` rules out a constructed global (TH075 keeps a 16-byte
-`std::vector` there), so the variable is unknown. Every later `.bss` item,
-CRT members included (`_newmode`, `nlsdata2`, `nlsdata3` rooted too), sits at
-original-0x10; the communal block follows at -0x20 through `__bufin`'s
-alignment. Then `.data`/`.bss`
+`data-map.json`) also matches: `_newmode`, `nlsdata2` and `nlsdata3` are
+rooted too, and the original Input object's 16 bytes between
+`enumeratingInput` and `enumeratedJoysticks`, which no instruction or data
+references, are the provisional `unknown_007B127C[16]` in `src/Input.cpp`
+(operator decision, 2026-12-05; explicitly zero-initialized, as VC7.1 emits
+uninitialized definitions ahead of initialized ones). Then `.data`/`.bss`
 order, the CodeView GUID and timestamps (per-build values).

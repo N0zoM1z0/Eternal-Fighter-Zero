@@ -13,12 +13,13 @@ match; the remaining image differences are `.rdata`/`.data` order (and the
 per-build CodeView GUID/timestamps). The `.rdata` differences come from the
 TU partition: merge each original object's functions into one source
 (`merge.sh`, see the README and the KB "Original TU partition" note), then
-relink. `.rdata` and `.rsrc` are identical except per-build values (debug
-timestamp, CodeView GUID), using the DirectX 9.0 Summer 2003 `dxguid.lib`
-(see the README). The one remaining difference is an unknown 16-byte `.bss`
-item in the Input object: every other `.data`/`.bss` item and every `.text`
-operand difference (778 bytes) is that 16-byte shift. Runtime comparison is
-the next phase.
+relink. The linked image is identical to the original in `.text`, `.data`,
+`.rsrc` and `.rdata` except per-build values (debug timestamp, CodeView
+GUID), using the DirectX SDK Summer 2004 `dxguid.lib` (see the README) and a
+provisional 16-byte Input `.bss` item. The Rich header shows the original
+compiled 152 game C++ objects with `/GL` (LTCG, comp.id 0x62) and 4 without;
+we have 195 plain objects, so the TU partition still has about 39 objects
+too many and the LTCG build is open. Runtime comparison is the next phase.
 
 ## Working rules and entry points
 
