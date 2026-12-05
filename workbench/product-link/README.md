@@ -159,3 +159,16 @@ afterwards):
   open 388 files (386 identical; differing only in the 2 opens of the random
   `system\nl\nl*.dat` splash), execute the same 137 unique API call sites, and
   exit cleanly (`exit_code = 232`, 42.05 s vs 41.96 s).
+
+## Target-free standalone build & play (2026-12-05)
+
+`link_reordered.py` (default) and `link_product.py --placeholder-icon` (or when
+`resources/EFZ.exe` is absent) build the PE resource section directly from the
+project-owned `resources/placeholder.ico` via `scripts/prepare-icon.py`, and
+both link scripts accept `EFZ_DDRAW_LIB` / `EFZ_DXGUID_LIB` overrides for
+isolated checkouts. Verified by exporting a clean `git archive` without
+`resources/EFZ.exe`, cold-compiling all 191 TUs and linking
+`EFZ-reordered.exe`, and running it headlessly in a separate directory
+containing only game assets (title, character select, `NOW LOADING`, 60 FPS
+live Practice combat with a 3-hit / 509-damage combo, and clean `EXIT` with
+`exit_code = 232`).
