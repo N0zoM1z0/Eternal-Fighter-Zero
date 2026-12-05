@@ -66,16 +66,16 @@ replay of every affected unit with one relabel retry. `finalize.sh STEM`
 refreshes accepted certificates and ledgers. A shared-header change needs a
 replay of every consumer (one build per TU, `relabel.py`, then the replay).
 After the Scene merges and the Scene3 render/core split, every game object's
-`.rdata` matches up to the dxguid block at 0x007899BC. That block is one
-monolithic `dxguid.obj` in both images, but the original's revision (550
-GUIDs: DxDiag `IID_IDxDiagContainer`, `IID_IDxDiagProvider`,
-`CLSID_DxDiagProvider` first, five more DirectMusic 8 GUIDs, no D3DX8 or
-DirectMusic melody/song GUIDs) is a DirectX 9.0-era SDK library that no local
-SDK copy provides (PlatformSDK: 556 GUIDs; the Nov 2008 SDK splits members).
-Everything after it in `.rdata` matches at +0x60 except the `.data` cookie
-pointer and the CodeView GUID, once the data-only `timeset.obj` is rooted
-before `tzset.obj` and `__load_config_used` is included after the CRT roots.
-Each link starts from a fresh PDB (CodeView age 1, as in the original).
+`.rdata` matches. The GUID block is one monolithic `dxguid.obj`; the original's
+revision (550 GUIDs, DxDiag first) is that of the DirectX 9.0 SDK Update
+(Summer 2003): archive.org item `dx90updatesdk`, `dx90updatesdk.exe` md5
+`ed328da4033e18124801265ee91f690e`, nested `dx9updatesdk.exe` `Lib/dxguid.lib`
+(sha256 `6f9bdb88...7f846`), kept read-only at `../../external/dxsdk-9.0b/lib/`
+and pinned by `link_product.py`. With it `.rdata` is identical except the
+debug directory timestamp and the CodeView GUID (per-build values), once the
+data-only `timeset.obj` is rooted before `tzset.obj` and `__load_config_used`
+is included after the CRT roots. Each link starts from a fresh PDB (CodeView
+age 1, as in the original).
 
 Data-only LIBCMT members (`seccook`, `cmiscdat`, `nlsdata1`, `nlsdata2`,
 `days`, `constpow`, `timeset`) have no code address in the recovered member
@@ -83,8 +83,7 @@ order, so `link_product.py` roots each beside the member the original data
 places it next to (`DATA_BEFORE`/`DATA_AFTER`). Several members carry empty
 16-aligned `.data` sections whose padding fixes the exact neighbour. With
 that, every LIBCMT `.data` contribution sits at its original address and
-initialized `.data` differs only in pointers: 102 into `.rdata` (+0x60, the
-dxguid revision) and 11 into `.bss`. `.bss` (positions from code operands,
+initialized `.data` differs only in 11 pointers into `.bss`. `.bss` (positions from code operands,
 `data-map.json`) matches through the game objects up to `Input.obj`: the
 original has 16 unreferenced bytes between `enumeratingInput` (0x007B1278)
 and `enumeratedJoysticks` (0x007B128C). No original instruction touches them

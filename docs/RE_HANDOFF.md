@@ -13,14 +13,11 @@ match; the remaining image differences are `.rdata`/`.data` order (and the
 per-build CodeView GUID/timestamps). The `.rdata` differences come from the
 TU partition: merge each original object's functions into one source
 (`merge.sh`, see the README and the KB "Original TU partition" note), then
-relink. Game-object `.rdata` now matches up to the dxguid block; that block
-needs the original DirectX 9.0-era `dxguid.lib` (see the product-link README),
-an input not available locally. `.data`/`.bss` match except pointers caused
-by that block and one unknown 16-byte `.bss` item in the Input object (see
-the README). Every remaining `.text` difference (1,494 bytes) is a data
-operand shifted by exactly one of those two causes; `.rsrc` and the file size
-are identical. Closing the image needs the original DirectX 9.0-era
-`dxguid.lib` and evidence for the Input `.bss` item; runtime comparison is
+relink. `.rdata` and `.rsrc` are identical except per-build values (debug
+timestamp, CodeView GUID), using the DirectX 9.0 Summer 2003 `dxguid.lib`
+(see the README). The one remaining difference is an unknown 16-byte `.bss`
+item in the Input object: every other `.data`/`.bss` item and every `.text`
+operand difference (778 bytes) is that 16-byte shift. Runtime comparison is
 the next phase.
 
 ## Working rules and entry points

@@ -17,6 +17,13 @@ from native_build import TOOL_ROOT, run_tool, winpath  # noqa: E402
 
 DDRAW = (ROOT / "../../th08/archive/external/references-external-20260731/20260730/"
          "hourglass-win32/src/external/lib/ddraw.lib").resolve()
+# dxguid.lib of the DirectX 9.0 SDK Update (Summer 2003, archive.org item
+# dx90updatesdk, dx90updatesdk.exe md5 ed328da4033e18124801265ee91f690e,
+# Lib/dxguid.lib): its dxguid.obj holds the original's 550 GUIDs in order.
+DXGUID = (ROOT / "../../external/dxsdk-9.0b/lib/dxguid.lib").resolve()
+import hashlib as _hashlib  # noqa: E402
+if _hashlib.sha256(DXGUID.read_bytes()).hexdigest() != "6f9bdb8860b28756c396e1ebc1192d06df4e3cc75186e46f2c09f9748487f846":
+    raise SystemExit("unexpected dxguid.lib")
 out = ROOT / "build/product"
 logs = ROOT / ".analysis/product-link"
 from common import load_units  # noqa: E402
@@ -56,9 +63,9 @@ run_tool("rc.exe", ["/i" + winpath(out), "/fo" + winpath(res), winpath(ROOT / "s
 sdk = TOOL_ROOT / "Vc7/PlatformSDK/Lib"
 # DirectX 2004 SDK archive (reviewed hint-8 ddraw.lib); its dinput.lib and
 # its dinput.lib carries the SafeSEH markers the original /SAFESEH link needs;
-# the PlatformSDK dxguid.lib reproduces the original GUID grouping.
+# the DirectX 9.0 Summer 2003 dxguid.lib (DXGUID) holds the original GUIDs.
 DXSDK = DDRAW.parent
-libs = [sdk / s for s in ("WinMM.Lib", "Kernel32.Lib", "User32.Lib", "Gdi32.Lib")] + [DDRAW, DXSDK / "dinput.lib", sdk / "dsound.lib", sdk / "dxguid.lib"]
+libs = [sdk / s for s in ("WinMM.Lib", "Kernel32.Lib", "User32.Lib", "Gdi32.Lib")] + [DDRAW, DXSDK / "dinput.lib", sdk / "dsound.lib", DXGUID]
 exe = out / "EFZ-rebuilt.exe"
 # One root symbol per LIBCMT member, in the member order recovered from the
 # original image (crt_members.py); LINK extracts members in reference order.
