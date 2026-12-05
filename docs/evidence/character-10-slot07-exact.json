@@ -33,7 +33,7 @@
           "target": 4643077,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63671",
+          "symbol": "$L63927",
           "evidence": "Canonical EFZ.exe address 0x004689C7: original local compiler switch-table or owned code label; COFF DIR32 $L63412 -> 0x0046D905, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 20629,
           "addend": 0
@@ -43,7 +43,7 @@
           "target": 4642965,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63745",
+          "symbol": "$L64001",
           "evidence": "Canonical EFZ.exe address 0x004689CE: original local compiler switch-table or owned code label; COFF DIR32 $L63486 -> 0x0046D895, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 20517,
           "addend": 0
@@ -2141,7 +2141,7 @@
           "target": 4622802,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63208",
+          "symbol": "$L63464",
           "evidence": "Canonical EFZ.exe address 0x0046D895: original local compiler switch-table or owned code label; COFF DIR32 $L62951 -> 0x004689D2, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 354,
           "addend": 0
@@ -2151,7 +2151,7 @@
           "target": 4623378,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63218",
+          "symbol": "$L63474",
           "evidence": "Canonical EFZ.exe address 0x0046D899: original local compiler switch-table or owned code label; COFF DIR32 $L62961 -> 0x00468C12, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 930,
           "addend": 0
@@ -2161,7 +2161,7 @@
           "target": 4624998,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63241",
+          "symbol": "$L63497",
           "evidence": "Canonical EFZ.exe address 0x0046D89D: original local compiler switch-table or owned code label; COFF DIR32 $L62984 -> 0x00469266, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 2550,
           "addend": 0
@@ -2171,7 +2171,7 @@
           "target": 4626491,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63263",
+          "symbol": "$L63519",
           "evidence": "Canonical EFZ.exe address 0x0046D8A1: original local compiler switch-table or owned code label; COFF DIR32 $L63006 -> 0x0046983B, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 4043,
           "addend": 0
@@ -2181,7 +2181,7 @@
           "target": 4628179,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63287",
+          "symbol": "$L63543",
           "evidence": "Canonical EFZ.exe address 0x0046D8A5: original local compiler switch-table or owned code label; COFF DIR32 $L63030 -> 0x00469ED3, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 5731,
           "addend": 0
@@ -2191,7 +2191,7 @@
           "target": 4628607,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63295",
+          "symbol": "$L63551",
           "evidence": "Canonical EFZ.exe address 0x0046D8A9: original local compiler switch-table or owned code label; COFF DIR32 $L63038 -> 0x0046A07F, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 6159,
           "addend": 0
@@ -2201,7 +2201,7 @@
           "target": 4628821,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63299",
+          "symbol": "$L63555",
           "evidence": "Canonical EFZ.exe address 0x0046D8AD: original local compiler switch-table or owned code label; COFF DIR32 $L63042 -> 0x0046A155, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 6373,
           "addend": 0
@@ -2211,7 +2211,7 @@
           "target": 4629579,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63311",
+          "symbol": "$L63567",
           "evidence": "Canonical EFZ.exe address 0x0046D8B1: original local compiler switch-table or owned code label; COFF DIR32 $L63054 -> 0x0046A44B, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 7131,
           "addend": 0
@@ -2221,7 +2221,7 @@
           "target": 4630513,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63328",
+          "symbol": "$L63584",
           "evidence": "Canonical EFZ.exe address 0x0046D8B5: original local compiler switch-table or owned code label; COFF DIR32 $L63071 -> 0x0046A7F1, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 8065,
           "addend": 0
@@ -2231,7 +2231,7 @@
           "target": 4631626,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63350",
+          "symbol": "$L63606",
           "evidence": "Canonical EFZ.exe address 0x0046D8B9: original local compiler switch-table or owned code label; COFF DIR32 $L63093 -> 0x0046AC4A, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 9178,
           "addend": 0
@@ -2241,7 +2241,7 @@
           "target": 4632161,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63363",
+          "symbol": "$L63619",
           "evidence": "Canonical EFZ.exe address 0x0046D8BD: original local compiler switch-table or owned code label; COFF DIR32 $L63106 -> 0x0046AE61, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 9713,
           "addend": 0
@@ -2251,7 +2251,7 @@
           "target": 4632696,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63376",
+          "symbol": "$L63632",
           "evidence": "Canonical EFZ.exe address 0x0046D8C1: original local compiler switch-table or owned code label; COFF DIR32 $L63119 -> 0x0046B078, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 10248,
           "addend": 0
@@ -2261,7 +2261,7 @@
           "target": 4633231,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63389",
+          "symbol": "$L63645",
           "evidence": "Canonical EFZ.exe address 0x0046D8C5: original local compiler switch-table or owned code label; COFF DIR32 $L63132 -> 0x0046B28F, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 10783,
           "addend": 0
@@ -2271,7 +2271,7 @@
           "target": 4633676,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63400",
+          "symbol": "$L63656",
           "evidence": "Canonical EFZ.exe address 0x0046D8C9: original local compiler switch-table or owned code label; COFF DIR32 $L63143 -> 0x0046B44C, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 11228,
           "addend": 0
@@ -2281,7 +2281,7 @@
           "target": 4634494,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63415",
+          "symbol": "$L63671",
           "evidence": "Canonical EFZ.exe address 0x0046D8CD: original local compiler switch-table or owned code label; COFF DIR32 $L63158 -> 0x0046B77E, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 12046,
           "addend": 0
@@ -2291,7 +2291,7 @@
           "target": 4635306,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63430",
+          "symbol": "$L63686",
           "evidence": "Canonical EFZ.exe address 0x0046D8D1: original local compiler switch-table or owned code label; COFF DIR32 $L63173 -> 0x0046BAAA, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 12858,
           "addend": 0
@@ -2301,7 +2301,7 @@
           "target": 4635700,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63439",
+          "symbol": "$L63695",
           "evidence": "Canonical EFZ.exe address 0x0046D8D5: original local compiler switch-table or owned code label; COFF DIR32 $L63182 -> 0x0046BC34, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 13252,
           "addend": 0
@@ -2311,7 +2311,7 @@
           "target": 4636094,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63448",
+          "symbol": "$L63704",
           "evidence": "Canonical EFZ.exe address 0x0046D8D9: original local compiler switch-table or owned code label; COFF DIR32 $L63191 -> 0x0046BDBE, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 13646,
           "addend": 0
@@ -2321,7 +2321,7 @@
           "target": 4636542,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63454",
+          "symbol": "$L63710",
           "evidence": "Canonical EFZ.exe address 0x0046D8DD: original local compiler switch-table or owned code label; COFF DIR32 $L63197 -> 0x0046BF7E, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 14094,
           "addend": 0
@@ -2331,7 +2331,7 @@
           "target": 4637269,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63463",
+          "symbol": "$L63719",
           "evidence": "Canonical EFZ.exe address 0x0046D8E1: original local compiler switch-table or owned code label; COFF DIR32 $L63206 -> 0x0046C255, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 14821,
           "addend": 0
@@ -2341,7 +2341,7 @@
           "target": 4637996,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63472",
+          "symbol": "$L63728",
           "evidence": "Canonical EFZ.exe address 0x0046D8E5: original local compiler switch-table or owned code label; COFF DIR32 $L63215 -> 0x0046C52C, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 15548,
           "addend": 0
@@ -2351,7 +2351,7 @@
           "target": 4638723,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63481",
+          "symbol": "$L63737",
           "evidence": "Canonical EFZ.exe address 0x0046D8E9: original local compiler switch-table or owned code label; COFF DIR32 $L63224 -> 0x0046C803, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 16275,
           "addend": 0
@@ -2361,7 +2361,7 @@
           "target": 4639134,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63488",
+          "symbol": "$L63744",
           "evidence": "Canonical EFZ.exe address 0x0046D8ED: original local compiler switch-table or owned code label; COFF DIR32 $L63231 -> 0x0046C99E, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 16686,
           "addend": 0
@@ -2371,7 +2371,7 @@
           "target": 4639430,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63493",
+          "symbol": "$L63749",
           "evidence": "Canonical EFZ.exe address 0x0046D8F1: original local compiler switch-table or owned code label; COFF DIR32 $L63236 -> 0x0046CAC6, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 16982,
           "addend": 0
@@ -2381,7 +2381,7 @@
           "target": 4640831,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63531",
+          "symbol": "$L63787",
           "evidence": "Canonical EFZ.exe address 0x0046D8F5: original local compiler switch-table or owned code label; COFF DIR32 $L63274 -> 0x0046D03F, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 18383,
           "addend": 0
@@ -2391,7 +2391,7 @@
           "target": 4641755,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63548",
+          "symbol": "$L63804",
           "evidence": "Canonical EFZ.exe address 0x0046D8F9: original local compiler switch-table or owned code label; COFF DIR32 $L63291 -> 0x0046D3DB, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 19307,
           "addend": 0
@@ -2401,7 +2401,7 @@
           "target": 4642673,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63565",
+          "symbol": "$L63821",
           "evidence": "Canonical EFZ.exe address 0x0046D8FD: original local compiler switch-table or owned code label; COFF DIR32 $L63308 -> 0x0046D771, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 20225,
           "addend": 0
@@ -2411,7 +2411,7 @@
           "target": 4642932,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63200",
+          "symbol": "$L63456",
           "evidence": "Canonical EFZ.exe address 0x0046D901: original local compiler switch-table or owned code label; COFF DIR32 $L62943 -> 0x0046D874, in full 20,517-byte code + 112-byte targets + 100-byte indices",
           "local_target_offset": 20484,
           "addend": 0
@@ -2440,17 +2440,17 @@
       "target_address": "0x00468870",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "4a391108ec9a9e83d5f2f204fe624f425ca8f20e1c83b3b24ee7f25ccab8ae5f",
-      "source_sha256": "c8db16c91e7de51b62054e9aa40fff5ef13c80d02b1444d4f34a0460a737b0a5",
+      "object_sha256": "3393a0ef27a966e937979d948870a33f597256b96cf751b5f4c2446ba6d55d7b",
+      "source_sha256": "7a56aea782c3218c5f9f98f00ab08785b6e93417633566d5565cb0f744277557",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
       "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
-      "units_manifest_sha256": "27042ae37bba452fad8959ed889dd0f397795648c1cd27488a42dfd0070beffb",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "4cd64a30efbbf21eec1066b92266e6b936b434da9158d0004e8cea94b0a03afc",
+      "unit_sha256": "61f922b668afec11bdd4a106d69111fd04f4f44dcc9fddb6f49f38a75f544261",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

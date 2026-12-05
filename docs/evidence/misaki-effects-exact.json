@@ -1781,7 +1781,7 @@
           "target": 5715558,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62924",
+          "symbol": "$L63180",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 15686 independently checked",
           "local_target_offset": 15686,
           "addend": 0
@@ -1791,7 +1791,7 @@
           "target": 5715434,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62978",
+          "symbol": "$L63234",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 15562 independently checked",
           "local_target_offset": 15562,
           "addend": 0
@@ -3223,7 +3223,7 @@
           "target": 5700226,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62615",
+          "symbol": "$L62871",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 0 for effect types 400; compiler-local offset 354 and canonical destination independently checked",
           "local_target_offset": 354,
           "addend": 0
@@ -3233,7 +3233,7 @@
           "target": 5700440,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62619",
+          "symbol": "$L62875",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 1 for effect types 401; compiler-local offset 568 and canonical destination independently checked",
           "local_target_offset": 568,
           "addend": 0
@@ -3243,7 +3243,7 @@
           "target": 5700654,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62623",
+          "symbol": "$L62879",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 2 for effect types 402; compiler-local offset 782 and canonical destination independently checked",
           "local_target_offset": 782,
           "addend": 0
@@ -3253,7 +3253,7 @@
           "target": 5700868,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62627",
+          "symbol": "$L62883",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 3 for effect types 403; compiler-local offset 996 and canonical destination independently checked",
           "local_target_offset": 996,
           "addend": 0
@@ -3263,7 +3263,7 @@
           "target": 5701544,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62641",
+          "symbol": "$L62897",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 4 for effect types 404; compiler-local offset 1672 and canonical destination independently checked",
           "local_target_offset": 1672,
           "addend": 0
@@ -3273,7 +3273,7 @@
           "target": 5701997,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62650",
+          "symbol": "$L62906",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 5 for effect types 405; compiler-local offset 2125 and canonical destination independently checked",
           "local_target_offset": 2125,
           "addend": 0
@@ -3283,7 +3283,7 @@
           "target": 5702349,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62656",
+          "symbol": "$L62912",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 6 for effect types 406; compiler-local offset 2477 and canonical destination independently checked",
           "local_target_offset": 2477,
           "addend": 0
@@ -3293,7 +3293,7 @@
           "target": 5702855,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62664",
+          "symbol": "$L62920",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 7 for effect types 407; compiler-local offset 2983 and canonical destination independently checked",
           "local_target_offset": 2983,
           "addend": 0
@@ -3303,7 +3303,7 @@
           "target": 5703361,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62672",
+          "symbol": "$L62928",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 8 for effect types 408; compiler-local offset 3489 and canonical destination independently checked",
           "local_target_offset": 3489,
           "addend": 0
@@ -3313,7 +3313,7 @@
           "target": 5703618,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62677",
+          "symbol": "$L62933",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 9 for effect types 409; compiler-local offset 3746 and canonical destination independently checked",
           "local_target_offset": 3746,
           "addend": 0
@@ -3323,7 +3323,7 @@
           "target": 5703832,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62681",
+          "symbol": "$L62937",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 10 for effect types 410; compiler-local offset 3960 and canonical destination independently checked",
           "local_target_offset": 3960,
           "addend": 0
@@ -3333,7 +3333,7 @@
           "target": 5704046,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62685",
+          "symbol": "$L62941",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 11 for effect types 411; compiler-local offset 4174 and canonical destination independently checked",
           "local_target_offset": 4174,
           "addend": 0
@@ -3343,7 +3343,7 @@
           "target": 5704889,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62701",
+          "symbol": "$L62957",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 12 for effect types 412; compiler-local offset 5017 and canonical destination independently checked",
           "local_target_offset": 5017,
           "addend": 0
@@ -3353,7 +3353,7 @@
           "target": 5705363,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62710",
+          "symbol": "$L62966",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 13 for effect types 413; compiler-local offset 5491 and canonical destination independently checked",
           "local_target_offset": 5491,
           "addend": 0
@@ -3363,7 +3363,7 @@
           "target": 5706228,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62726",
+          "symbol": "$L62982",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 14 for effect types 414; compiler-local offset 6356 and canonical destination independently checked",
           "local_target_offset": 6356,
           "addend": 0
@@ -3373,7 +3373,7 @@
           "target": 5706702,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62735",
+          "symbol": "$L62991",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 15 for effect types 415; compiler-local offset 6830 and canonical destination independently checked",
           "local_target_offset": 6830,
           "addend": 0
@@ -3383,7 +3383,7 @@
           "target": 5707567,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62751",
+          "symbol": "$L63007",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 16 for effect types 416; compiler-local offset 7695 and canonical destination independently checked",
           "local_target_offset": 7695,
           "addend": 0
@@ -3393,7 +3393,7 @@
           "target": 5708041,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62760",
+          "symbol": "$L63016",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 17 for effect types 417; compiler-local offset 8169 and canonical destination independently checked",
           "local_target_offset": 8169,
           "addend": 0
@@ -3403,7 +3403,7 @@
           "target": 5708504,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62769",
+          "symbol": "$L63025",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 18 for effect types 418; compiler-local offset 8632 and canonical destination independently checked",
           "local_target_offset": 8632,
           "addend": 0
@@ -3413,7 +3413,7 @@
           "target": 5708718,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62773",
+          "symbol": "$L63029",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 19 for effect types 419; compiler-local offset 8846 and canonical destination independently checked",
           "local_target_offset": 8846,
           "addend": 0
@@ -3423,7 +3423,7 @@
           "target": 5709329,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62785",
+          "symbol": "$L63041",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 20 for effect types 421; compiler-local offset 9457 and canonical destination independently checked",
           "local_target_offset": 9457,
           "addend": 0
@@ -3433,7 +3433,7 @@
           "target": 5709731,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62793",
+          "symbol": "$L63049",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 21 for effect types 422; compiler-local offset 9859 and canonical destination independently checked",
           "local_target_offset": 9859,
           "addend": 0
@@ -3443,7 +3443,7 @@
           "target": 5710083,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62799",
+          "symbol": "$L63055",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 22 for effect types 423; compiler-local offset 10211 and canonical destination independently checked",
           "local_target_offset": 10211,
           "addend": 0
@@ -3453,7 +3453,7 @@
           "target": 5710777,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62813",
+          "symbol": "$L63069",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 23 for effect types 425; compiler-local offset 10905 and canonical destination independently checked",
           "local_target_offset": 10905,
           "addend": 0
@@ -3463,7 +3463,7 @@
           "target": 5711251,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62823",
+          "symbol": "$L63079",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 24 for effect types 426; compiler-local offset 11379 and canonical destination independently checked",
           "local_target_offset": 11379,
           "addend": 0
@@ -3473,7 +3473,7 @@
           "target": 5711603,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62829",
+          "symbol": "$L63085",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 25 for effect types 495; compiler-local offset 11731 and canonical destination independently checked",
           "local_target_offset": 11731,
           "addend": 0
@@ -3483,7 +3483,7 @@
           "target": 5711899,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62834",
+          "symbol": "$L63090",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 26 for effect types 496; compiler-local offset 12027 and canonical destination independently checked",
           "local_target_offset": 12027,
           "addend": 0
@@ -3493,7 +3493,7 @@
           "target": 5713300,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62872",
+          "symbol": "$L63128",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 27 for effect types 497; compiler-local offset 13428 and canonical destination independently checked",
           "local_target_offset": 13428,
           "addend": 0
@@ -3503,7 +3503,7 @@
           "target": 5714224,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62889",
+          "symbol": "$L63145",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 28 for effect types 498; compiler-local offset 14352 and canonical destination independently checked",
           "local_target_offset": 14352,
           "addend": 0
@@ -3513,7 +3513,7 @@
           "target": 5715142,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62906",
+          "symbol": "$L63162",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 29 for effect types 499; compiler-local offset 15270 and canonical destination independently checked",
           "local_target_offset": 15270,
           "addend": 0
@@ -3523,7 +3523,7 @@
           "target": 5715401,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62607",
+          "symbol": "$L62863",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-local-effect-dispatch-and-controls; original switch address entry 30 for effect types 420,424,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494; compiler-local offset 15529 and canonical destination independently checked",
           "local_target_offset": 15529,
           "addend": 0
@@ -3552,17 +3552,17 @@
       "target_address": "0x0056F920",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "44370f2d07a874d8e82ca7631bb99a5bf0d8e4c4ea8edd566ddeb14caa7cb609",
-      "source_sha256": "3764c1c3c68b6ba3a08f2cc5c2d073a6846b3713eea7f61d7ea272e02e42de2f",
+      "object_sha256": "a6896eda8f3e2a1a253209e1da6e9c66e46321ace31d1677c73f5c5fd93af5e4",
+      "source_sha256": "c324103e34eb54e1b3202d47b5513bb32778c8222534dc8440633f94b65009eb",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
       "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
-      "units_manifest_sha256": "27042ae37bba452fad8959ed889dd0f397795648c1cd27488a42dfd0070beffb",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "76608e948a5cc20bc881ca185ee9349a735cfb9bf26afb081c2df8e45193c890",
+      "unit_sha256": "f24c5448404150245e9c35d4b4de85b7f533f9957cac7d615a8e70cebf6f699c",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

@@ -52,7 +52,7 @@
           "target": 6829287,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63141",
+          "symbol": "$L63397",
           "evidence": "Canonical EFZ.exe local code reference field at 0x0067D0A7 stores 0x006834E7, resolving to 0x006834E7; compiled local target offset 0x00006597 matches the native reference.",
           "local_target_offset": 26007,
           "addend": 0
@@ -62,7 +62,7 @@
           "target": 6829067,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63235",
+          "symbol": "$L63491",
           "evidence": "Canonical EFZ.exe local code reference field at 0x0067D0AE stores 0x0068340B, resolving to 0x0068340B; compiled local target offset 0x000064BB matches the native reference.",
           "local_target_offset": 25787,
           "addend": 0
@@ -1926,7 +1926,7 @@
           "target": 6803634,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62614",
+          "symbol": "$L62870",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068340B stores 0x0067D0B2, matching native case entry 0x0067D0B2 and compiled local target offset 0x00000162.",
           "local_target_offset": 354,
           "addend": 0
@@ -1936,7 +1936,7 @@
           "target": 6804623,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62630",
+          "symbol": "$L62886",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068340F stores 0x0067D48F, matching native case entry 0x0067D48F and compiled local target offset 0x0000053F.",
           "local_target_offset": 1343,
           "addend": 0
@@ -1946,7 +1946,7 @@
           "target": 6805613,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62646",
+          "symbol": "$L62902",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683413 stores 0x0067D86D, matching native case entry 0x0067D86D and compiled local target offset 0x0000091D.",
           "local_target_offset": 2333,
           "addend": 0
@@ -1956,7 +1956,7 @@
           "target": 6806606,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62662",
+          "symbol": "$L62918",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683417 stores 0x0067DC4E, matching native case entry 0x0067DC4E and compiled local target offset 0x00000CFE.",
           "local_target_offset": 3326,
           "addend": 0
@@ -1966,7 +1966,7 @@
           "target": 6806912,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62667",
+          "symbol": "$L62923",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068341B stores 0x0067DD80, matching native case entry 0x0067DD80 and compiled local target offset 0x00000E30.",
           "local_target_offset": 3632,
           "addend": 0
@@ -1976,7 +1976,7 @@
           "target": 6807126,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62671",
+          "symbol": "$L62927",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068341F stores 0x0067DE56, matching native case entry 0x0067DE56 and compiled local target offset 0x00000F06.",
           "local_target_offset": 3846,
           "addend": 0
@@ -1986,7 +1986,7 @@
           "target": 6807340,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62675",
+          "symbol": "$L62931",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683423 stores 0x0067DF2C, matching native case entry 0x0067DF2C and compiled local target offset 0x00000FDC.",
           "local_target_offset": 4060,
           "addend": 0
@@ -1996,7 +1996,7 @@
           "target": 6807993,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62685",
+          "symbol": "$L62941",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683427 stores 0x0067E1B9, matching native case entry 0x0067E1B9 and compiled local target offset 0x00001269.",
           "local_target_offset": 4713,
           "addend": 0
@@ -2006,7 +2006,7 @@
           "target": 6808515,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62694",
+          "symbol": "$L62950",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068342B stores 0x0067E3C3, matching native case entry 0x0067E3C3 and compiled local target offset 0x00001473.",
           "local_target_offset": 5235,
           "addend": 0
@@ -2016,7 +2016,7 @@
           "target": 6808772,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62699",
+          "symbol": "$L62955",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068342F stores 0x0067E4C4, matching native case entry 0x0067E4C4 and compiled local target offset 0x00001574.",
           "local_target_offset": 5492,
           "addend": 0
@@ -2026,7 +2026,7 @@
           "target": 6808986,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62703",
+          "symbol": "$L62959",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683433 stores 0x0067E59A, matching native case entry 0x0067E59A and compiled local target offset 0x0000164A.",
           "local_target_offset": 5706,
           "addend": 0
@@ -2036,7 +2036,7 @@
           "target": 6809200,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62707",
+          "symbol": "$L62963",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683437 stores 0x0067E670, matching native case entry 0x0067E670 and compiled local target offset 0x00001720.",
           "local_target_offset": 5920,
           "addend": 0
@@ -2046,7 +2046,7 @@
           "target": 6810037,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62725",
+          "symbol": "$L62981",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068343B stores 0x0067E9B5, matching native case entry 0x0067E9B5 and compiled local target offset 0x00001A65.",
           "local_target_offset": 6757,
           "addend": 0
@@ -2056,7 +2056,7 @@
           "target": 6810505,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62735",
+          "symbol": "$L62991",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068343F stores 0x0067EB89, matching native case entry 0x0067EB89 and compiled local target offset 0x00001C39.",
           "local_target_offset": 7225,
           "addend": 0
@@ -2066,7 +2066,7 @@
           "target": 6811370,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62753",
+          "symbol": "$L63009",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683443 stores 0x0067EEEA, matching native case entry 0x0067EEEA and compiled local target offset 0x00001F9A.",
           "local_target_offset": 8090,
           "addend": 0
@@ -2076,7 +2076,7 @@
           "target": 6811844,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62763",
+          "symbol": "$L63019",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683447 stores 0x0067F0C4, matching native case entry 0x0067F0C4 and compiled local target offset 0x00002174.",
           "local_target_offset": 8564,
           "addend": 0
@@ -2086,7 +2086,7 @@
           "target": 6812405,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62775",
+          "symbol": "$L63031",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068344B stores 0x0067F2F5, matching native case entry 0x0067F2F5 and compiled local target offset 0x000023A5.",
           "local_target_offset": 9125,
           "addend": 0
@@ -2096,7 +2096,7 @@
           "target": 6813087,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62792",
+          "symbol": "$L63048",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068344F stores 0x0067F59F, matching native case entry 0x0067F59F and compiled local target offset 0x0000264F.",
           "local_target_offset": 9807,
           "addend": 0
@@ -2106,7 +2106,7 @@
           "target": 6813769,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62809",
+          "symbol": "$L63065",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683453 stores 0x0067F849, matching native case entry 0x0067F849 and compiled local target offset 0x000028F9.",
           "local_target_offset": 10489,
           "addend": 0
@@ -2116,7 +2116,7 @@
           "target": 6814158,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62817",
+          "symbol": "$L63073",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683457 stores 0x0067F9CE, matching native case entry 0x0067F9CE and compiled local target offset 0x00002A7E.",
           "local_target_offset": 10878,
           "addend": 0
@@ -2126,7 +2126,7 @@
           "target": 6814444,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62822",
+          "symbol": "$L63078",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068345B stores 0x0067FAEC, matching native case entry 0x0067FAEC and compiled local target offset 0x00002B9C.",
           "local_target_offset": 11164,
           "addend": 0
@@ -2136,7 +2136,7 @@
           "target": 6814811,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62829",
+          "symbol": "$L63085",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068345F stores 0x0067FC5B, matching native case entry 0x0067FC5B and compiled local target offset 0x00002D0B.",
           "local_target_offset": 11531,
           "addend": 0
@@ -2146,7 +2146,7 @@
           "target": 6815178,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62836",
+          "symbol": "$L63092",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683463 stores 0x0067FDCA, matching native case entry 0x0067FDCA and compiled local target offset 0x00002E7A.",
           "local_target_offset": 11898,
           "addend": 0
@@ -2156,7 +2156,7 @@
           "target": 6815545,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62843",
+          "symbol": "$L63099",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683467 stores 0x0067FF39, matching native case entry 0x0067FF39 and compiled local target offset 0x00002FE9.",
           "local_target_offset": 12265,
           "addend": 0
@@ -2166,7 +2166,7 @@
           "target": 6815912,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62850",
+          "symbol": "$L63106",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068346B stores 0x006800A8, matching native case entry 0x006800A8 and compiled local target offset 0x00003158.",
           "local_target_offset": 12632,
           "addend": 0
@@ -2176,7 +2176,7 @@
           "target": 6816279,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62857",
+          "symbol": "$L63113",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068346F stores 0x00680217, matching native case entry 0x00680217 and compiled local target offset 0x000032C7.",
           "local_target_offset": 12999,
           "addend": 0
@@ -2186,7 +2186,7 @@
           "target": 6816646,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62864",
+          "symbol": "$L63120",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683473 stores 0x00680386, matching native case entry 0x00680386 and compiled local target offset 0x00003436.",
           "local_target_offset": 13366,
           "addend": 0
@@ -2196,7 +2196,7 @@
           "target": 6816956,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62869",
+          "symbol": "$L63125",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683477 stores 0x006804BC, matching native case entry 0x006804BC and compiled local target offset 0x0000356C.",
           "local_target_offset": 13676,
           "addend": 0
@@ -2206,7 +2206,7 @@
           "target": 6817285,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62877",
+          "symbol": "$L63133",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068347B stores 0x00680605, matching native case entry 0x00680605 and compiled local target offset 0x000036B5.",
           "local_target_offset": 14005,
           "addend": 0
@@ -2216,7 +2216,7 @@
           "target": 6817530,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62882",
+          "symbol": "$L63138",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068347F stores 0x006806FA, matching native case entry 0x006806FA and compiled local target offset 0x000037AA.",
           "local_target_offset": 14250,
           "addend": 0
@@ -2226,7 +2226,7 @@
           "target": 6817984,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62891",
+          "symbol": "$L63147",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683483 stores 0x006808C0, matching native case entry 0x006808C0 and compiled local target offset 0x00003970.",
           "local_target_offset": 14704,
           "addend": 0
@@ -2236,7 +2236,7 @@
           "target": 6819213,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62912",
+          "symbol": "$L63168",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683487 stores 0x00680D8D, matching native case entry 0x00680D8D and compiled local target offset 0x00003E3D.",
           "local_target_offset": 15933,
           "addend": 0
@@ -2246,7 +2246,7 @@
           "target": 6819477,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62916",
+          "symbol": "$L63172",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068348B stores 0x00680E95, matching native case entry 0x00680E95 and compiled local target offset 0x00003F45.",
           "local_target_offset": 16197,
           "addend": 0
@@ -2256,7 +2256,7 @@
           "target": 6819844,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62923",
+          "symbol": "$L63179",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068348F stores 0x00681004, matching native case entry 0x00681004 and compiled local target offset 0x000040B4.",
           "local_target_offset": 16564,
           "addend": 0
@@ -2266,7 +2266,7 @@
           "target": 6820346,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62934",
+          "symbol": "$L63190",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683493 stores 0x006811FA, matching native case entry 0x006811FA and compiled local target offset 0x000042AA.",
           "local_target_offset": 17066,
           "addend": 0
@@ -2276,7 +2276,7 @@
           "target": 6820713,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62941",
+          "symbol": "$L63197",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x00683497 stores 0x00681369, matching native case entry 0x00681369 and compiled local target offset 0x00004419.",
           "local_target_offset": 17433,
           "addend": 0
@@ -2286,7 +2286,7 @@
           "target": 6821080,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62948",
+          "symbol": "$L63204",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068349B stores 0x006814D8, matching native case entry 0x006814D8 and compiled local target offset 0x00004588.",
           "local_target_offset": 17800,
           "addend": 0
@@ -2296,7 +2296,7 @@
           "target": 6821366,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62954",
+          "symbol": "$L63210",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x0068349F stores 0x006815F6, matching native case entry 0x006815F6 and compiled local target offset 0x000046A6.",
           "local_target_offset": 18086,
           "addend": 0
@@ -2306,7 +2306,7 @@
           "target": 6821652,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62960",
+          "symbol": "$L63216",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834A3 stores 0x00681714, matching native case entry 0x00681714 and compiled local target offset 0x000047C4.",
           "local_target_offset": 18372,
           "addend": 0
@@ -2316,7 +2316,7 @@
           "target": 6821938,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62966",
+          "symbol": "$L63222",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834A7 stores 0x00681832, matching native case entry 0x00681832 and compiled local target offset 0x000048E2.",
           "local_target_offset": 18658,
           "addend": 0
@@ -2326,7 +2326,7 @@
           "target": 6822890,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62978",
+          "symbol": "$L63234",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834AB stores 0x00681BEA, matching native case entry 0x00681BEA and compiled local target offset 0x00004C9A.",
           "local_target_offset": 19610,
           "addend": 0
@@ -2336,7 +2336,7 @@
           "target": 6823104,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62982",
+          "symbol": "$L63238",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834AF stores 0x00681CC0, matching native case entry 0x00681CC0 and compiled local target offset 0x00004D70.",
           "local_target_offset": 19824,
           "addend": 0
@@ -2346,7 +2346,7 @@
           "target": 6823318,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62986",
+          "symbol": "$L63242",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834B3 stores 0x00681D96, matching native case entry 0x00681D96 and compiled local target offset 0x00004E46.",
           "local_target_offset": 20038,
           "addend": 0
@@ -2356,7 +2356,7 @@
           "target": 6823602,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62992",
+          "symbol": "$L63248",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834B7 stores 0x00681EB2, matching native case entry 0x00681EB2 and compiled local target offset 0x00004F62.",
           "local_target_offset": 20322,
           "addend": 0
@@ -2366,7 +2366,7 @@
           "target": 6823886,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62998",
+          "symbol": "$L63254",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834BB stores 0x00681FCE, matching native case entry 0x00681FCE and compiled local target offset 0x0000507E.",
           "local_target_offset": 20606,
           "addend": 0
@@ -2376,7 +2376,7 @@
           "target": 6824170,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63004",
+          "symbol": "$L63260",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834BF stores 0x006820EA, matching native case entry 0x006820EA and compiled local target offset 0x0000519A.",
           "local_target_offset": 20890,
           "addend": 0
@@ -2386,7 +2386,7 @@
           "target": 6824454,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63010",
+          "symbol": "$L63266",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834C3 stores 0x00682206, matching native case entry 0x00682206 and compiled local target offset 0x000052B6.",
           "local_target_offset": 21174,
           "addend": 0
@@ -2396,7 +2396,7 @@
           "target": 6824738,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63016",
+          "symbol": "$L63272",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834C7 stores 0x00682322, matching native case entry 0x00682322 and compiled local target offset 0x000053D2.",
           "local_target_offset": 21458,
           "addend": 0
@@ -2406,7 +2406,7 @@
           "target": 6825022,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63022",
+          "symbol": "$L63278",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834CB stores 0x0068243E, matching native case entry 0x0068243E and compiled local target offset 0x000054EE.",
           "local_target_offset": 21742,
           "addend": 0
@@ -2416,7 +2416,7 @@
           "target": 6825236,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63026",
+          "symbol": "$L63282",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834CF stores 0x00682514, matching native case entry 0x00682514 and compiled local target offset 0x000055C4.",
           "local_target_offset": 21956,
           "addend": 0
@@ -2426,7 +2426,7 @@
           "target": 6825532,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63031",
+          "symbol": "$L63287",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834D3 stores 0x0068263C, matching native case entry 0x0068263C and compiled local target offset 0x000056EC.",
           "local_target_offset": 22252,
           "addend": 0
@@ -2436,7 +2436,7 @@
           "target": 6826933,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63089",
+          "symbol": "$L63345",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834D7 stores 0x00682BB5, matching native case entry 0x00682BB5 and compiled local target offset 0x00005C65.",
           "local_target_offset": 23653,
           "addend": 0
@@ -2446,7 +2446,7 @@
           "target": 6827857,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63106",
+          "symbol": "$L63362",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834DB stores 0x00682F51, matching native case entry 0x00682F51 and compiled local target offset 0x00006001.",
           "local_target_offset": 24577,
           "addend": 0
@@ -2456,7 +2456,7 @@
           "target": 6828775,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63123",
+          "symbol": "$L63379",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834DF stores 0x006832E7, matching native case entry 0x006832E7 and compiled local target offset 0x00006397.",
           "local_target_offset": 25495,
           "addend": 0
@@ -2466,7 +2466,7 @@
           "target": 6829034,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62606",
+          "symbol": "$L62862",
           "evidence": "Canonical EFZ.exe switch-address-table word at 0x006834E3 stores 0x006833EA, matching native case entry 0x006833EA and compiled local target offset 0x0000649A.",
           "local_target_offset": 25754,
           "addend": 0
@@ -2495,17 +2495,17 @@
       "target_address": "0x0067CF50",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "5f055d71485ffd4ab9801fd823af2de352b929e0303df025b956bd51707924af",
-      "source_sha256": "df1d88dac21b3ac3e61c80a7c5925a3bd634e29d136fd8e6f38cc6aec425636f",
+      "object_sha256": "c5ce9975a1ab81bdfa1dbc8bf869f14ee690829f8594c87064279ce22e8b1658",
+      "source_sha256": "d65758af25d6dc08c774703579b8838b23a3237bc327d7bde492738505d05203",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
       "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
-      "units_manifest_sha256": "27042ae37bba452fad8959ed889dd0f397795648c1cd27488a42dfd0070beffb",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "580ccc845b87c7fc6e701a024b00d6a0281341ccb7b38203b82419f3666430ad",
+      "unit_sha256": "ff757bdc55d745890243965ca6f135321329c3966e29077849791178bd289f4c",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

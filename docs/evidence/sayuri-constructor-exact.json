@@ -32,7 +32,7 @@
           "target": 7897392,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62605",
+          "symbol": "$SG62861",
           "evidence": "EFZ.exe @ 0x00446412: canonical sayuri NUL resource literal at 0x788130",
           "addend": 0
         },
@@ -53,17 +53,17 @@
       "target_address": "0x004463E0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "e412122029d189e4b2912430e57e41c80c3135e5f18f92ab9192dd2317a6c124",
-      "source_sha256": "1dd9c135cb8259a198ff87a775808b97b2d1acb342cd1191c1f3ddd4b6983e57",
+      "object_sha256": "80835f1146090965b5d7deeeaa8b4a355cd83fde7ead2e3951e8f6d82f4aeb67",
+      "source_sha256": "bada27ea77a170b67e5b8a73b12e3b62ac9826a2f4848f2082faeeb277a023fa",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
       "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
-      "units_manifest_sha256": "27042ae37bba452fad8959ed889dd0f397795648c1cd27488a42dfd0070beffb",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "df1dcca128fa08e70b4e7f5c2ca0ef0d0843d74fc6574b00aabbef5b91987ade",
+      "unit_sha256": "4662770adad16884989185098d958d927bbd388528189993671432ed8c4b06de",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
