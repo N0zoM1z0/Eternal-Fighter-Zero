@@ -57,5 +57,13 @@ an original address range into one source in address order (then replay all
 affected units under one profile and relabel). Secondary
 (0x0040E630..0x004136CF, 54 functions from 16 files) was merged this way and
 is now one contiguous run with its vtable. Data-only `*Messages`/`*Paths`
-TUs belong to the code TUs around their original data. Then `.data`/`.bss`
+TUs belong to the code TUs around their original data.
+
+`merge.sh NEW LO HI [--with DATA.cpp]...` runs the whole merge: `merge_tu.py`,
+`finish_merge.py` (one profile and dependency set; label rows get temporary
+unit-unique names, then `relabel.py` names them from the shared object),
+replay of every affected unit with one relabel retry. `finalize.sh STEM`
+refreshes accepted certificates and ledgers. A shared-header change needs a
+replay of every consumer (one build per TU, `relabel.py`, then the replay).
+Since Scene1 the first `.rdata` difference is at 0x0078947C (Scene6). Then `.data`/`.bss`
 order, the CodeView GUID and timestamps (per-build values).

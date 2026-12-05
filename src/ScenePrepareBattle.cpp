@@ -1,8 +1,6 @@
 // Original Scene2 battle-resource preparation at 0x0076CA50.
-// The isolated prepare-battle view declares the Context, Video and
-// background members this owner uses; the shared headers do not yet.
-#include "../workbench/prepare-battle/Engine.h"
-#include "../workbench/prepare-battle/Backgrounds.h"
+#include "Engine.h"
+#include "Backgrounds.h"
 #include <cstring>
 #include <cstdlib>
 

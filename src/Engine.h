@@ -84,6 +84,7 @@ public:
     void Shutdown();
 };
 class Context;
+class BattleBackground;
 class PatternSequence;
 struct SecondaryEffectSpawn;
 struct SecondaryFrame {
@@ -149,23 +150,22 @@ struct SecondaryEffectSlot {
     unsigned char unknown_0090[8];
     void SetVelocityPolar(double, double);
 };
+// Gaps are natural alignment, not arrays: Scene3's /GS object gives
+// functions with an EffectSpawn local no security cookie.
 struct SecondaryEffectSpawn {
     int owner;
     unsigned short type;
-    unsigned char unknown_0006[2];
     double x, y;
     char flag0018;
-    unsigned char unknown_0019[3];
     int facing;
     char group;
     unsigned char layer;
-    unsigned char unknown_0022[2];
     int payload, field0028;
     unsigned char palette;
-    unsigned char unknown_002d[3];
     int field0030;
     SurfaceRect bounds;
 };
+typedef char SecondaryEffectSpawnLayout[(sizeof(SecondaryEffectSpawn) == 0x48) ? 1 : -1];
 class CharacterStatistics {
 public:
     int values[8];
@@ -514,7 +514,7 @@ public:
 private:
     unsigned char unknown_137a[2];
 public:
-    unsigned char *blob;
+    BattleBackground *blob;
     short field1380, field1382;
     int effectActive[640], effectOwner[640];
     char effectFlags[640];

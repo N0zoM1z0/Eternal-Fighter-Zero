@@ -23,4 +23,9 @@ print("\n".join(sorted(n for n, x in u.items() if x["source"] in files or b.get(
 PY
 args=$(sed 's/^/--unit /' $S/affected-$stem.txt | tr '\n' ' ')
 nice -n 10 timeout 2400 scripts/repo-python scripts/replay-exact-units.py --share-tu $args > $S/merge-$stem.json 2>&1 || true
+if grep -q "relocation inventory differs" $S/merge-$stem.json; then
+  # label numbering moved: rename against the shared object and replay once more
+  scripts/repo-python workbench/product-link/relabel.py $(cat $S/affected-$stem.txt) > /dev/null
+  nice -n 10 timeout 2400 scripts/repo-python scripts/replay-exact-units.py --share-tu $args > $S/merge-$stem.json 2>&1 || true
+fi
 echo "affected $(wc -l < $S/affected-$stem.txt)"; grep '"result"' $S/merge-$stem.json | sort | uniq -c

@@ -1137,7 +1137,7 @@
           "target": 6194564,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62791",
+          "symbol": "$L62790",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 10580 independently checked",
           "local_target_offset": 10580,
           "addend": 0
@@ -1147,7 +1147,7 @@
           "target": 6194496,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62865",
+          "symbol": "$L62864",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 10512 independently checked",
           "local_target_offset": 10512,
           "addend": 0
@@ -2264,7 +2264,7 @@
           "target": 6184338,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62615",
+          "symbol": "$L62614",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 0 for effect types 400; compiler-local offset 354 and canonical destination independently checked",
           "local_target_offset": 354,
           "addend": 0
@@ -2274,7 +2274,7 @@
           "target": 6184822,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62622",
+          "symbol": "$L62621",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 1 for effect types 401; compiler-local offset 838 and canonical destination independently checked",
           "local_target_offset": 838,
           "addend": 0
@@ -2284,7 +2284,7 @@
           "target": 6186213,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62635",
+          "symbol": "$L62634",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 2 for effect types 402; compiler-local offset 2229 and canonical destination independently checked",
           "local_target_offset": 2229,
           "addend": 0
@@ -2294,7 +2294,7 @@
           "target": 6187602,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62648",
+          "symbol": "$L62647",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 3 for effect types 403; compiler-local offset 3618 and canonical destination independently checked",
           "local_target_offset": 3618,
           "addend": 0
@@ -2304,7 +2304,7 @@
           "target": 6188017,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62655",
+          "symbol": "$L62654",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 4 for effect types 404; compiler-local offset 4033 and canonical destination independently checked",
           "local_target_offset": 4033,
           "addend": 0
@@ -2314,7 +2314,7 @@
           "target": 6188386,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62660",
+          "symbol": "$L62659",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 5 for effect types 405; compiler-local offset 4402 and canonical destination independently checked",
           "local_target_offset": 4402,
           "addend": 0
@@ -2324,7 +2324,7 @@
           "target": 6188573,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62664",
+          "symbol": "$L62663",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 6 for effect types 406; compiler-local offset 4589 and canonical destination independently checked",
           "local_target_offset": 4589,
           "addend": 0
@@ -2334,7 +2334,7 @@
           "target": 6188908,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62671",
+          "symbol": "$L62670",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 7 for effect types 407; compiler-local offset 4924 and canonical destination independently checked",
           "local_target_offset": 4924,
           "addend": 0
@@ -2344,7 +2344,7 @@
           "target": 6189244,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62678",
+          "symbol": "$L62677",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 8 for effect types 408; compiler-local offset 5260 and canonical destination independently checked",
           "local_target_offset": 5260,
           "addend": 0
@@ -2354,7 +2354,7 @@
           "target": 6189838,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62686",
+          "symbol": "$L62685",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 9 for effect types 409; compiler-local offset 5854 and canonical destination independently checked",
           "local_target_offset": 5854,
           "addend": 0
@@ -2364,7 +2364,7 @@
           "target": 6190401,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62691",
+          "symbol": "$L62690",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 10 for effect types 410; compiler-local offset 6417 and canonical destination independently checked",
           "local_target_offset": 6417,
           "addend": 0
@@ -2374,7 +2374,7 @@
           "target": 6190695,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62696",
+          "symbol": "$L62695",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 11 for effect types 495; compiler-local offset 6711 and canonical destination independently checked",
           "local_target_offset": 6711,
           "addend": 0
@@ -2384,7 +2384,7 @@
           "target": 6190991,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62701",
+          "symbol": "$L62700",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 12 for effect types 496; compiler-local offset 7007 and canonical destination independently checked",
           "local_target_offset": 7007,
           "addend": 0
@@ -2394,7 +2394,7 @@
           "target": 6192362,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62739",
+          "symbol": "$L62738",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 13 for effect types 497; compiler-local offset 8378 and canonical destination independently checked",
           "local_target_offset": 8378,
           "addend": 0
@@ -2404,7 +2404,7 @@
           "target": 6193286,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62756",
+          "symbol": "$L62755",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 14 for effect types 498; compiler-local offset 9302 and canonical destination independently checked",
           "local_target_offset": 9302,
           "addend": 0
@@ -2414,7 +2414,7 @@
           "target": 6194204,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62773",
+          "symbol": "$L62772",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 15 for effect types 499; compiler-local offset 10220 and canonical destination independently checked",
           "local_target_offset": 10220,
           "addend": 0
@@ -2424,7 +2424,7 @@
           "target": 6194463,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62607",
+          "symbol": "$L62606",
           "evidence": "docs/KNOWLEDGE_BASE.md#mayu-local-effect-dispatch-and-controls; original switch address entry 16 for effect types 411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494; compiler-local offset 10479 and canonical destination independently checked",
           "local_target_offset": 10479,
           "addend": 0
@@ -2453,17 +2453,17 @@
       "target_address": "0x005E5C30",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "82b358bf18dd8a9c7aaddfdf2ec9e862df553c821471b3424545102e40c6ce78",
+      "object_sha256": "8e133c8e631acec82d8c4531dd1424572565179c813356f50d2477d7418ffc45",
       "source_sha256": "6e7c2d33a9825294c6bd83118924f7c21f76ec8c1f2321b592cfc725ec0736e1",
       "dependencies": {
-        "src/Engine.h": "9a68c8d7490826712e7732f23a110e24bf2b0ee6d713d79f487ed02727025531",
+        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "29d59eeff7128402d0f08517772e2b84c6257acdae18d6627f673e8c65bb7ac2",
+      "units_manifest_sha256": "fbc475a10badf79fcc2d35716570ff9aa94d0fc8c730bb900dbfa197b91c6fd6",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "51d29853c10037aa0a2ce3b829ada68237f5e28bf45d592ec9472a198e306a07",
+      "unit_sha256": "5232b05fafd58cf5956d4172b9b112ab19e2e6e3e27d1b50187a3a93c84c02ee",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

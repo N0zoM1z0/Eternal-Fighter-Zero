@@ -58,6 +58,25 @@ file-backed bytes of `.text`, `.rdata`, `.data` and `.rsrc`. It does not make
 automatic decompilation or inferred types authoritative. Some default-analysis
 warnings mention `0x03020100`; retain and inspect those for selected owners.
 
+Original TU partition (2026-12-05). The image was linked without `/ORDER`, so
+code order is object order and each original object is one contiguous `.text`
+run; interleaved source ranges are one TU. VC7.1 places an object's plain
+`.rdata` (named arrays, `$SG` strings) in definition order, then its COMDATs
+(literals, vtables) in first-reference order; inline members are emitted after
+the object's own code. Merged TUs so far: Context, Video, Input, Audio,
+Secondary, every character's constructor-to-core range, Scene1
+(`src/SceneSelect.cpp`, with the Scene base constructor and fades inline in
+`Engine.h`), Scene6 (`src/Scene6.cpp`) and Scene3's battle core
+(`src/SceneBattle.cpp`, 0x0075DB70..0x00766480).
+
+One object has one `/GS` setting. Scene3's `PollKeyboard` and `ResetReplay`
+carry security cookies while `UpdateIntro` and `UpdateRound`, in the same
+object, do not, although both have an `EffectSpawn` local. VC7.1 treats a
+struct containing any array as a buffer, so the original `SecondaryEffectSpawn`
+had no padding arrays: its gaps are natural alignment (same offsets and 0x48
+size). The battle background pointer is `BattleBackground *` (it has no
+destructor, so `delete` calls only `operator delete`).
+
 ## Configuration file access
 
 | Original extent, exclusive end | Reconstruction | Exact code bytes | Relocations |
@@ -7702,9 +7721,9 @@ prologue at `0x0076DA10`. The proof
 boundary/table/caller claim. Origin and complete boundary are now
 reviewed in the ledgers, **not the codegen or Exact source status**.
 
-The complete natural C++ candidate, provisional local headers,
-reproducible VC7.1 comparison script and source-form findings are tracked in
-workbench/prepare-battle/. Its selected /Od /G6 /MT /Gy /GS /W3
+The complete natural C++ candidate (now `src/ScenePrepareBattle.cpp` on the
+shared headers, Exact; its isolated workbench view is retired) was first
+compared from a provisional workbench. Its selected /Od /G6 /MT /Gy /GS /W3
 compile has **4,029 owner bytes (3,893 code bytes) and 115 relocations**.
 After binding all relocations, both tables/selector are exact; code still
 differs at **87 bytes / 37 runs**, first differing byte 0x0076D744.
@@ -9250,9 +9269,8 @@ FillRectangle uses the genuine by-value rectangle, byte color, 0x84 frame and
 RET 14; its second body-local EDI save encloses the pixel loop. ConvertBackBuffer
 uses the original MakeSurfaceRect call at 0040B467, 0xBC frame and in-place
 bottom-right-first 2x expansion. All four writes of each source pixel are
-owned by the same 403-byte contribution. Natural candidates already exist
-in workbench/video-fill and workbench/video-convert-backbuffer; this origin
-review does not turn their unresolved codegen into Exact. No source, header,
+owned by the same 403-byte contribution. This origin review does not by
+itself turn the codegen into Exact. No source, header,
 unit recipe or certificate changed for the origin review.
 
 Both owners are now strict Exact with their original inline assembly; the
@@ -9354,7 +9372,7 @@ Certificate: `docs/evidence/video-draw-blended-surface-exact.json`.
 #### Video::CopySurface640: strict Exact
 
 All 763 bytes at 0x00409DB0 replay exactly from `src/Video.cpp`
-with the isolated `workbench/video-copy-surface-640/VideoView.h`. It is
+(declared in the shared `src/Engine.h`). It is
 DrawSurface with explicit destination (+8) and source (+0x1C) surfaces, a
 640x480 clip, and destination-then-source unlocks; its three `__asm` loops,
 locals and names are DrawSurface's. The saved receiver is unused.
@@ -13243,12 +13261,9 @@ mirrored X expression and original palette row E2. TH075's Graphics::DrawLine
 and TH105's RenderModeManager::draw_line submit Direct3D primitives rather
 than these DirectDraw indexed-pixel runs; no implementation is transferred.
 
-The isolated Video declaration is identical in data layout to the shared
-view and adds only one real nonvirtual method. It avoids changing the
-widely used Engine.h. No existing source caller or shared header changed;
-only `video-remapped-line` was replayed. Reconcile the declarations when
-constructing a linked product; this comparison does not demonstrate that
-product or runtime behavior.
+The method is now declared in the shared `src/Engine.h` (Video's
+translation unit is merged); every consumer replays Exact. This comparison
+does not demonstrate runtime behavior.
 
 ### CRT error message table and complete lookup
 
