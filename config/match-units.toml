@@ -26987,7 +26987,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#video-screenshot-writer; operand 0040C577; re
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
 source = "src/SceneLoading.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
+dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
 object = "build/match-units/scene-loading-ctor/SceneLoading.obj"
 symbol = "??0Scene2@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z"
 target_address = 0x0076C6F0
@@ -27011,7 +27011,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 00
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
 source = "src/SceneLoading.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
+dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
 object = "build/match-units/scene-loading-dtor/SceneLoading.obj"
 symbol = "??1Scene2@@QAE@XZ"
 target_address = 0x0076C740
@@ -27028,7 +27028,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 00
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
 source = "src/SceneLoading.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
+dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
 object = "build/match-units/scene-loading-step/SceneLoading.obj"
 symbol = "?Step@Scene2@@UAEEXZ"
 target_address = 0x0076C790
@@ -27199,7 +27199,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 00
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
 source = "src/SceneLoading.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
+dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
 object = "build/match-units/scene-loading-render/SceneLoading.obj"
 symbol = "?Slot0@Scene2@@UAEXXZ"
 target_address = 0x0076C980
@@ -27237,7 +27237,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 00
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
 source = "src/SceneLoading.cpp"
-dependencies = ["src/Engine.h", "src/Input.h"]
+dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
 object = "build/match-units/scene-loading-keyboard/SceneLoading.obj"
 symbol = "?PollKeyboard@Scene2@@UAEXXZ"
 target_address = 0x0076DA10
@@ -27245,10 +27245,10 @@ size = 11
 
 [units.scene-loading-character]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/SceneLoadingCharacter.cpp"
-dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene-loading-character/SceneLoadingCharacter.obj"
+profile = "vc71-od-static-gs"
+source = "src/SceneLoading.cpp"
+dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
+object = "build/match-units/scene-loading-character/SceneLoading.obj"
 symbol = "?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z"
 target_address = 0x0076DA20
 size = 2651
@@ -27263,7 +27263,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; complete o
 [[units.scene-loading-character.relocations]]
 offset = 35
 type = "DIR32"
-symbol = "$L62857"
+symbol = "$L63209"
 target = 0x0076E417
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DA43; complete 25-entry local table/branch destination and independent compiled offset"
 
@@ -27620,184 +27620,184 @@ evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 00
 [[units.scene-loading-character.relocations]]
 offset = 2551
 type = "DIR32"
-symbol = "$L62654"
+symbol = "$L62967"
 target = 0x0076DA47
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E417; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2555
 type = "DIR32"
-symbol = "$L62658"
+symbol = "$L62971"
 target = 0x0076DAA2
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41B; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2559
 type = "DIR32"
-symbol = "$L62662"
+symbol = "$L62975"
 target = 0x0076DAFD
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41F; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2563
 type = "DIR32"
-symbol = "$L62666"
+symbol = "$L62979"
 target = 0x0076DB58
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E423; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2567
 type = "DIR32"
-symbol = "$L62670"
+symbol = "$L62983"
 target = 0x0076DBB3
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E427; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2571
 type = "DIR32"
-symbol = "$L62674"
+symbol = "$L62987"
 target = 0x0076DC0E
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42B; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2575
 type = "DIR32"
-symbol = "$L62678"
+symbol = "$L62991"
 target = 0x0076DC72
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42F; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2579
 type = "DIR32"
-symbol = "$L62682"
+symbol = "$L62995"
 target = 0x0076DCD6
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E433; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2583
 type = "DIR32"
-symbol = "$L62686"
+symbol = "$L62999"
 target = 0x0076DD3A
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E437; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2587
 type = "DIR32"
-symbol = "$L62690"
+symbol = "$L63003"
 target = 0x0076DD9E
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43B; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2591
 type = "DIR32"
-symbol = "$L62694"
+symbol = "$L63007"
 target = 0x0076DE02
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43F; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2595
 type = "DIR32"
-symbol = "$L62698"
+symbol = "$L63011"
 target = 0x0076DE66
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E443; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2599
 type = "DIR32"
-symbol = "$L62702"
+symbol = "$L63015"
 target = 0x0076DECA
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E447; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2603
 type = "DIR32"
-symbol = "$L62706"
+symbol = "$L63019"
 target = 0x0076DF2E
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44B; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2607
 type = "DIR32"
-symbol = "$L62710"
+symbol = "$L63023"
 target = 0x0076DF92
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44F; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2611
 type = "DIR32"
-symbol = "$L62714"
+symbol = "$L63027"
 target = 0x0076DFF6
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E453; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2615
 type = "DIR32"
-symbol = "$L62718"
+symbol = "$L63031"
 target = 0x0076E05A
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E457; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2619
 type = "DIR32"
-symbol = "$L62722"
+symbol = "$L63035"
 target = 0x0076E0BE
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45B; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2623
 type = "DIR32"
-symbol = "$L62726"
+symbol = "$L63039"
 target = 0x0076E122
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45F; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2627
 type = "DIR32"
-symbol = "$L62730"
+symbol = "$L63043"
 target = 0x0076E186
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E463; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2631
 type = "DIR32"
-symbol = "$L62734"
+symbol = "$L63047"
 target = 0x0076E1EA
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E467; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2635
 type = "DIR32"
-symbol = "$L62738"
+symbol = "$L63051"
 target = 0x0076E24E
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46B; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2639
 type = "DIR32"
-symbol = "$L62742"
+symbol = "$L63055"
 target = 0x0076E2B2
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46F; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2643
 type = "DIR32"
-symbol = "$L62746"
+symbol = "$L63059"
 target = 0x0076E316
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E473; complete 25-entry local table/branch destination and independent compiled offset"
 
 [[units.scene-loading-character.relocations]]
 offset = 2647
 type = "DIR32"
-symbol = "$L62750"
+symbol = "$L63063"
 target = 0x0076E377
 evidence = "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E477; complete 25-entry local table/branch destination and independent compiled offset"
 
 [units.character-24-constructor]
 artifact_kind = "coff"
 profile = "vc71-od-static"
-source = "src/SceneLoadingCharacter.cpp"
+source = "src/Character24Frame.cpp"
 dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h"]
-object = "build/match-units/character-24-constructor/SceneLoadingCharacter.obj"
+object = "build/match-units/character-24-constructor/Character24Frame.obj"
 symbol = "??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z"
 target_address = 0x004F8300
 size = 383
@@ -410409,9 +410409,9 @@ evidence = "Original code/table operand 0061625F; reviewed owned compiler label 
 [units.scene-prepare-battle]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/ScenePrepareBattle.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-prepare-battle/ScenePrepareBattle.obj"
+source = "src/SceneLoading.cpp"
+dependencies = ["src/Character24.h", "src/CharacterViews.h", "src/Engine.h", "src/Input.h", "src/Backgrounds.h"]
+object = "build/match-units/scene-prepare-battle/SceneLoading.obj"
 symbol = "?PrepareBattle@Scene2@@QAEXXZ"
 target_address = 0x0076CA50
 size = 4029
@@ -410666,7 +410666,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict
 [[units.scene-prepare-battle.relocations]]
 offset = 2008
 type = "DIR32"
-symbol = "$L61861"
+symbol = "$L63129"
 target = 0x0076d985
 evidence = "EFZ.exe 0076D225: native switch dispatch jmp operand 0076D985; complete owned table offset independently reviewed."
 
@@ -410897,14 +410897,14 @@ evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict
 [[units.scene-prepare-battle.relocations]]
 offset = 3285
 type = "DIR32"
-symbol = "$L61851"
+symbol = "$L63121"
 target = 0x0076d9fd
 evidence = "EFZ.exe 0076D722: native switch dispatch movzx operand 0076D9FD; complete owned table offset independently reviewed."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3292
 type = "DIR32"
-symbol = "$L61862"
+symbol = "$L63130"
 target = 0x0076d9e9
 evidence = "EFZ.exe 0076D729: native switch dispatch jmp operand 0076D9E9; complete owned table offset independently reviewed."
 
@@ -411016,210 +411016,210 @@ evidence = "docs/KNOWLEDGE_BASE.md#preparebattle-original-scale-order-and-strict
 [[units.scene-prepare-battle.relocations]]
 offset = 3893
 type = "DIR32"
-symbol = "$L61754"
+symbol = "$L62884"
 target = 0x0076D22C
 evidence = "EFZ.exe 0076D985: independently read native jump-table entry 0x00 -> 0076D22C; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3897
 type = "DIR32"
-symbol = "$L61755"
+symbol = "$L62885"
 target = 0x0076D23E
 evidence = "EFZ.exe 0076D989: independently read native jump-table entry 0x01 -> 0076D23E; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3901
 type = "DIR32"
-symbol = "$L61756"
+symbol = "$L62886"
 target = 0x0076D250
 evidence = "EFZ.exe 0076D98D: independently read native jump-table entry 0x02 -> 0076D250; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3905
 type = "DIR32"
-symbol = "$L61757"
+symbol = "$L62887"
 target = 0x0076D262
 evidence = "EFZ.exe 0076D991: independently read native jump-table entry 0x03 -> 0076D262; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3909
 type = "DIR32"
-symbol = "$L61758"
+symbol = "$L62888"
 target = 0x0076D274
 evidence = "EFZ.exe 0076D995: independently read native jump-table entry 0x04 -> 0076D274; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3913
 type = "DIR32"
-symbol = "$L61759"
+symbol = "$L62889"
 target = 0x0076D286
 evidence = "EFZ.exe 0076D999: independently read native jump-table entry 0x05 -> 0076D286; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3917
 type = "DIR32"
-symbol = "$L61760"
+symbol = "$L62890"
 target = 0x0076D298
 evidence = "EFZ.exe 0076D99D: independently read native jump-table entry 0x06 -> 0076D298; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3921
 type = "DIR32"
-symbol = "$L61761"
+symbol = "$L62891"
 target = 0x0076D2AA
 evidence = "EFZ.exe 0076D9A1: independently read native jump-table entry 0x07 -> 0076D2AA; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3925
 type = "DIR32"
-symbol = "$L61762"
+symbol = "$L62892"
 target = 0x0076D2BC
 evidence = "EFZ.exe 0076D9A5: independently read native jump-table entry 0x08 -> 0076D2BC; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3929
 type = "DIR32"
-symbol = "$L61763"
+symbol = "$L62893"
 target = 0x0076D2CE
 evidence = "EFZ.exe 0076D9A9: independently read native jump-table entry 0x09 -> 0076D2CE; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3933
 type = "DIR32"
-symbol = "$L61764"
+symbol = "$L62894"
 target = 0x0076D2E0
 evidence = "EFZ.exe 0076D9AD: independently read native jump-table entry 0x0A -> 0076D2E0; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3937
 type = "DIR32"
-symbol = "$L61765"
+symbol = "$L62895"
 target = 0x0076D2F2
 evidence = "EFZ.exe 0076D9B1: independently read native jump-table entry 0x0B -> 0076D2F2; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3941
 type = "DIR32"
-symbol = "$L61766"
+symbol = "$L62896"
 target = 0x0076D304
 evidence = "EFZ.exe 0076D9B5: independently read native jump-table entry 0x0C -> 0076D304; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3945
 type = "DIR32"
-symbol = "$L61767"
+symbol = "$L62897"
 target = 0x0076D316
 evidence = "EFZ.exe 0076D9B9: independently read native jump-table entry 0x0D -> 0076D316; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3949
 type = "DIR32"
-symbol = "$L61768"
+symbol = "$L62898"
 target = 0x0076D328
 evidence = "EFZ.exe 0076D9BD: independently read native jump-table entry 0x0E -> 0076D328; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3953
 type = "DIR32"
-symbol = "$L61769"
+symbol = "$L62899"
 target = 0x0076D33A
 evidence = "EFZ.exe 0076D9C1: independently read native jump-table entry 0x0F -> 0076D33A; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3957
 type = "DIR32"
-symbol = "$L61770"
+symbol = "$L62900"
 target = 0x0076D349
 evidence = "EFZ.exe 0076D9C5: independently read native jump-table entry 0x10 -> 0076D349; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3961
 type = "DIR32"
-symbol = "$L61771"
+symbol = "$L62901"
 target = 0x0076D358
 evidence = "EFZ.exe 0076D9C9: independently read native jump-table entry 0x11 -> 0076D358; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3965
 type = "DIR32"
-symbol = "$L61772"
+symbol = "$L62902"
 target = 0x0076D367
 evidence = "EFZ.exe 0076D9CD: independently read native jump-table entry 0x12 -> 0076D367; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3969
 type = "DIR32"
-symbol = "$L61773"
+symbol = "$L62903"
 target = 0x0076D376
 evidence = "EFZ.exe 0076D9D1: independently read native jump-table entry 0x13 -> 0076D376; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3973
 type = "DIR32"
-symbol = "$L61774"
+symbol = "$L62904"
 target = 0x0076D385
 evidence = "EFZ.exe 0076D9D5: independently read native jump-table entry 0x14 -> 0076D385; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3977
 type = "DIR32"
-symbol = "$L61775"
+symbol = "$L62905"
 target = 0x0076D394
 evidence = "EFZ.exe 0076D9D9: independently read native jump-table entry 0x15 -> 0076D394; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3981
 type = "DIR32"
-symbol = "$L61699"
+symbol = "$L62829"
 target = 0x0076D3BF
 evidence = "EFZ.exe 0076D9DD: independently read native jump-table entry 0x16 -> 0076D3BF; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3985
 type = "DIR32"
-symbol = "$L61776"
+symbol = "$L62906"
 target = 0x0076D3A3
 evidence = "EFZ.exe 0076D9E1: independently read native jump-table entry 0x17 -> 0076D3A3; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3989
 type = "DIR32"
-symbol = "$L61777"
+symbol = "$L62907"
 target = 0x0076D3B2
 evidence = "EFZ.exe 0076D9E5: independently read native jump-table entry 0x18 -> 0076D3B2; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3993
 type = "DIR32"
-symbol = "$L61797"
+symbol = "$L62927"
 target = 0x0076D730
 evidence = "EFZ.exe 0076D9E9: independently read native jump-table entry 0x00 -> 0076D730; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 3997
 type = "DIR32"
-symbol = "$L61801"
+symbol = "$L62931"
 target = 0x0076D772
 evidence = "EFZ.exe 0076D9ED: independently read native jump-table entry 0x01 -> 0076D772; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 4001
 type = "DIR32"
-symbol = "$L61805"
+symbol = "$L62935"
 target = 0x0076D7B4
 evidence = "EFZ.exe 0076D9F1: independently read native jump-table entry 0x02 -> 0076D7B4; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 4005
 type = "DIR32"
-symbol = "$L61809"
+symbol = "$L62939"
 target = 0x0076D7F3
 evidence = "EFZ.exe 0076D9F5: independently read native jump-table entry 0x03 -> 0076D7F3; complete compiled local case entry agrees."
 
 [[units.scene-prepare-battle.relocations]]
 offset = 4009
 type = "DIR32"
-symbol = "$L61793"
+symbol = "$L62923"
 target = 0x0076D839
 evidence = "EFZ.exe 0076D9F9: independently read native jump-table entry 0x04 -> 0076D839; complete compiled local case entry agrees."
 

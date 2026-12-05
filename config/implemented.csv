@@ -226,8 +226,8 @@ address,name,source,symbol,status,evidence
 0x0076C790,?Step@Scene2@@UAEEXZ,src/SceneLoading.cpp,?Step@Scene2@@UAEEXZ,complete,docs/evidence/scene-loading-exact.json
 0x0076C980,?Slot0@Scene2@@UAEXXZ,src/SceneLoading.cpp,?Slot0@Scene2@@UAEXXZ,complete,docs/evidence/scene-loading-exact.json
 0x0076DA10,?PollKeyboard@Scene2@@UAEXXZ,src/SceneLoading.cpp,?PollKeyboard@Scene2@@UAEXXZ,complete,docs/evidence/scene-loading-exact.json
-0x0076DA20,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,src/SceneLoadingCharacter.cpp,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
-0x004F8300,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,src/SceneLoadingCharacter.cpp,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
+0x0076DA20,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,src/SceneLoading.cpp,?LoadCharacter@Scene2@@QAEXPAPAVSecondary@@0DD@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
+0x004F8300,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,src/Character24Frame.cpp,??0Character24@@QAE@PAPAVSecondary@@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
 0x00751370,??0Background01@@QAE@PAVVideo@@@Z,src/Backgrounds.cpp,??0Background01@@QAE@PAVVideo@@@Z,complete,docs/evidence/backgrounds-exact.json
 0x00751500,??1Background01@@QAE@XZ,src/Backgrounds.cpp,??1Background01@@QAE@XZ,complete,docs/evidence/backgrounds-exact.json
 0x007515D0,?Update@Background01@@UAEXXZ,src/Backgrounds.cpp,?Update@Background01@@UAEXXZ,complete,docs/evidence/backgrounds-exact.json
@@ -611,7 +611,7 @@ address,name,source,symbol,status,evidence
 0x00730710,Character17::Slot06,src/Character17State.cpp,?Slot06@Character17@@UAEXXZ,complete,docs/evidence/character-17-state-slot06-exact.json
 0x004136D0,Character08::Slot06,src/Character08StateUpdate.cpp,?Slot06@Character08@@UAEXXZ,complete,docs/evidence/character-08-slot06-exact.json
 0x0049D610,Character06::Slot06,src/Character06State.cpp,?Slot06@Character06@@UAEXXZ,complete,docs/evidence/character-06-slot06-exact.json
-0x0076CA50,Scene2::PrepareBattle,src/ScenePrepareBattle.cpp,?PrepareBattle@Scene2@@QAEXXZ,complete,docs/evidence/scene-prepare-battle-exact.json
+0x0076CA50,Scene2::PrepareBattle,src/SceneLoading.cpp,?PrepareBattle@Scene2@@QAEXXZ,complete,docs/evidence/scene-prepare-battle-exact.json
 0x0040B300,Video::FillRectangle,src/Video.cpp,?FillRectangle@Video@@QAEHUSurfaceRect@@E@Z,complete,docs/evidence/video-fill-rectangle-exact.json
 0x0040B440,Video::ConvertBackBuffer,src/Video.cpp,?ConvertBackBuffer@Video@@QAEHXZ,complete,docs/evidence/video-convert-back-buffer-exact.json
 0x00409A90,Video::DrawSurface,src/Video.cpp,?DrawSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EH@Z,complete,docs/evidence/video-draw-surface-exact.json

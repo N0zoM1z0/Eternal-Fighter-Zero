@@ -260,7 +260,7 @@ its probe placement lacks the 16 intervening native bytes; their ownership
 remains open. No absolute address literal in the canonical image names any
 byte of the gap; this does not prove that no code addresses it indirectly.
 The following four-byte battle keyboard latch at `007B1290` is now defined
-in `src/SceneBattleInput.cpp`. All ten absolute occurrences are the reviewed
+in `src/SceneBattle.cpp`. All ten absolute occurrences are the reviewed
 keyboard operands; both code bodies and the complete four-byte COFF BSS
 contribution compare. Local comparison: `.analysis/battle-storage`.
 The actual Video/Input/Audio `.CRT$XCU` contributions bind in
@@ -5679,7 +5679,7 @@ Readable else-if cleanup also received complete native comparisons.
 
 Canonical target: resources/EFZ.exe, SHA-256
 `3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481`.
-Six complete authored Scene3 members are accepted from src/SceneBattleLoop.cpp
+Six complete authored Scene3 members are accepted from src/SceneBattle.cpp
 under the explicit vc71-od-static profile and pinned VC7.1 RTM 13.10.3077:
 
 | Member | Entry | Bytes | Exclusive end | Instructions | Direct branches | Direct calls | Virtual calls | Relocations |
@@ -5814,7 +5814,7 @@ compressed player/effect sprite shadows around the Y210 plane. The B0 argument
 is a fixed palette color index used by the callee blend lookup, not an alpha
 value. HUD760060 owns the meter/status bars; its later implementation is exact.
 
-The private Background interface in SceneBattleLoop.cpp is the reviewed two-slot
+The private Background interface in SceneBattle.cpp is the reviewed two-slot
 source view of Context137C: update at slot 0 with no arguments, render at slot 4
 with two camera ints and a layer byte. Original object storage remains separately
 owned; no inheritance, original class name, destructor slot or concrete
@@ -5861,7 +5861,7 @@ reviewed in the function and boundary ledgers; adjacent CC alignment is excluded
 Canonical target: resources/EFZ.exe, SHA-256
 `3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481`.
 Three complete authored Scene3 display members are accepted from
-src/SceneBattleDisplay.cpp under explicit profile vc71-od-static and pinned
+src/SceneBattle.cpp under explicit profile vc71-od-static and pinned
 VC7.1 RTM 13.10.3077:
 
 | Member | Entry | Instruction bytes | Exclusive end | Instructions | Direct branches | Direct calls | Relocations |
@@ -6095,14 +6095,14 @@ character LoadResources virtual calls, control-word mirroring, intro/camera
 reset, render and fade-in retain the original sequence. Context1340/14281/14282
 replace existing unknown bytes without shifting layout. ResetReplay matched
 its first complete 734-byte compilation.
-A fresh targeted rebuild of `src/SceneBattleInput.cpp` also replayed
+A fresh targeted rebuild of `src/SceneBattle.cpp` also replayed
 `Scene3::ResetReplay` (0x7661A0) at 734/734 bytes with all 24 relocation
 bindings exact; no full cold replay was run.
 
 ### Acceptance and session closure
 
-The public sources are src/SceneBattleVisuals.cpp (vc71-od-static) and
-src/SceneBattleInput.cpp (vc71-od-static-gs). Final formatting also received full
+The public sources are src/SceneBattle.cpp (vc71-od-static) and
+src/SceneBattle.cpp (vc71-od-static-gs). Final formatting also received full
 native comparisons. Four new and 210 actual Engine/Input/SceneBattle header
 consumers compare complete strict exact from 55 serial cold artifacts. All135
 existing compiler-local destination/offset bindings were retained; the changed
@@ -6156,7 +6156,7 @@ unresolved bytes at +430. Replacing the opaque Scene2 declaration with this
 layout preserves every existing member/owner offset.
 
 Seven complete authored contributions are recovered in `src/SceneLoading.cpp`
-and `src/SceneLoadingCharacter.cpp`:
+and `src/Character24Frame.cpp` (the Character24 constructor):
 
 | Member | Entry | Instruction bytes | Local table bytes |
 | --- | --- | ---: | ---: |
@@ -6307,7 +6307,7 @@ PatternSequence destructor and optional operator delete; it is not a vector
 ## Mizuka action selection and lifetime
 
 Eight additional Character24/Mizuka virtual bodies are complete exact in
-`src/Character24Frame.cpp` and `src/Character24Frame.cpp`, adding 10,953
+`src/Character24Frame.cpp`, adding 10,953
 instruction bytes with no local tables. The existing partial view moved from
 SceneLoadingCharacter.cpp into `src/Character24.h`; fields, allocation extent
 and virtual contracts are preserved. Engine.h and CharacterViews.h are unchanged.
@@ -7721,7 +7721,7 @@ prologue at `0x0076DA10`. The proof
 boundary/table/caller claim. Origin and complete boundary are now
 reviewed in the ledgers, **not the codegen or Exact source status**.
 
-The complete natural C++ candidate (now `src/ScenePrepareBattle.cpp` on the
+The complete natural C++ candidate (now `src/SceneLoading.cpp` on the
 shared headers, Exact; its isolated workbench view is retired) was first
 compared from a provisional workbench. Its selected /Od /G6 /MT /Gy /GS /W3
 compile has **4,029 owner bytes (3,893 code bytes) and 115 relocations**.
@@ -11765,7 +11765,7 @@ private reports and disassembly are in `.analysis/crt-origin-review/tls`.
 
 ### PrepareBattle original scale order and strict selected unit
 
-Scene2::PrepareBattle at 0x0076CA50 is strict Exact. `src/ScenePrepareBattle.cpp`
+Scene2::PrepareBattle at 0x0076CA50 is strict Exact. `src/SceneLoading.cpp`
 holds only this owner and its thirteen path strings and compiles against the
 isolated `workbench/prepare-battle` Engine/Input/Backgrounds view with the
 pinned `vc71-od-static-gs` profile. The selected `scene-prepare-battle` replay

@@ -9,6 +9,9 @@ import sys,json;sys.path.insert(0,'scripts')
 from common import load_units
 json.dump({n:x['source'] for n,x in load_units().items()},open('$S/before.json','w'))"
 scripts/repo-python workbench/product-link/merge_tu.py "$@"
+# a contributor that keeps functions keeps its data too: no definition twice
+dup=$(grep -ho '^extern const [^=]*\[[^]]*\] *=' src/*.cpp | sed 's/\[.*//; s/.* //' | sort | uniq -d)
+[ -z "$dup" ] || { echo "data defined twice (move it to its users): $dup"; exit 1; }
 for f in src/*.cpp; do scripts/repo-python -c "
 from pathlib import Path; p=Path('$f'); t=p.read_text(); import re; n=re.sub(r'[ \t]+$', '', t, flags=re.M).rstrip('\n')+'\n'
 if n!=t: p.write_text(n)"; done

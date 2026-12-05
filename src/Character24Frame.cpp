@@ -1,5 +1,39 @@
-// Mizuka initialization, pose reset and local-effect ownership.
+// Loading scene character creation dispatcher.
 #include "Character24.h"
+#include <cstring>
+
+extern const char mizukaResourceName[] = "mizuka";
+
+Character24::Character24(Secondary **opponent, Context *context, Video *video,
+    Input *input, Audio *audio, char player)
+    : Secondary(opponent, context, video, input, audio, player)
+{
+    std::strcpy(resourceName, mizukaResourceName);
+    surfaceCount = 668;
+    field3138 = 0;
+    field313c = 0;
+    field3140 = 0;
+    field3144 = 0;
+    field2ad0[0] = -13;
+    field2af8[0] = -60;
+    field2ad0[1] = 14;
+    field2af8[1] = 0;
+    field3448 = 0;
+    field344c = 0;
+    field3450 = 0;
+    field3454 = 0;
+    field3458 = 0;
+    commandCount = 6;
+    commands[0] = 6;
+    commands[1] = 1;
+    commands[2] = 7;
+    commands[10] = 18;
+    for (int i = 0; i < 64; ++i) {
+        field3148[i] = 0;
+        field3248[i] = 0;
+        field3348[i] = 0;
+    }
+}
 
 void Character24::InitializeState()
 {
