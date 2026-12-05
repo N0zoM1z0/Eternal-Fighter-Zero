@@ -31,7 +31,7 @@ void Character11::Slot02()
             stage = 2;
         }
         if (((buttons & 0xd0) != 0) && (stage == 1)) break;
-        if (((buttons & 0x20) != 0) && (((stage == 0 && (meter == 3000)) && (field3150 == 1)))) {
+        if (((buttons & 0x20) != 0) && (((stage == 0 && (meter == 3000)) && (alternateStance == 1)))) {
             stage = 1;
         }
     }
@@ -58,7 +58,7 @@ void Character11::Slot02()
         if (((buttons & 0xf) == 2 - (facing == -1)) && (stage == 1)) {
             stage = 2;
         }
-        if (((((buttons & 0xf) == 2 + (facing == -1 ? 0 : -1)) && (stage == 0)) && (meter == 3000)) && (field3150 == 0)) {
+        if (((((buttons & 0xf) == 2 + (facing == -1 ? 0 : -1)) && (stage == 0)) && (meter == 3000)) && (alternateStance == 0)) {
             stage = 1;
         }
     }
@@ -148,7 +148,7 @@ void Character11::Slot02()
         if (((buttons & 0xf) == 4) && (stage == 1)) {
             stage = 2;
         }
-        if ((((buttons & 0xf) == 2 + (facing == -1 ? 0 : -1)) && (stage == 0)) && (field3150 == 0)) {
+        if ((((buttons & 0xf) == 2 + (facing == -1 ? 0 : -1)) && (stage == 0)) && (alternateStance == 0)) {
             stage = 1;
         }
     }
@@ -196,7 +196,7 @@ void Character11::Slot02()
         if (((buttons & 0xf) == 6 - (facing == -1)) && (stage == 1)) {
             stage = 2;
         }
-        if ((((buttons & 0xf) == 2 - (facing == -1)) && (stage == 0)) && (field3150 == 1)) {
+        if ((((buttons & 0xf) == 2 - (facing == -1)) && (stage == 0)) && (alternateStance == 1)) {
             stage = 1;
         }
     }

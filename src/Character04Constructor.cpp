@@ -3,9 +3,9 @@
 
 struct Character04ConstructorFields {
     unsigned char base[0x3138];
-    int field3138, field313c, field3140, field3144;
-    int field3148, field314c, field3150, field3154;
-    int field3158[64], field3258[64], field3358[64];
+    int poseStateA, poseStateB, poseStateC, assistState;
+    int assistTimer, assistReady, assistCommand, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
 };
 
 Character04::Character04(Secondary **opponent, Context *context, Video *video,
@@ -15,9 +15,9 @@ Character04::Character04(Secondary **opponent, Context *context, Video *video,
     std::strcpy(resourceName, "mai");
     surfaceCount = 0x3A0;
 #define C04 (reinterpret_cast<Character04ConstructorFields *>(this))
-    C04->field3138 = 0;
-    C04->field313c = 0;
-    C04->field3140 = 0;
+    C04->poseStateA = 0;
+    C04->poseStateB = 0;
+    C04->poseStateC = 0;
     grabAnchorOffsetX[0] = -20;
     grabAnchorOffsetY[0] = -58;
     grabAnchorOffsetX[1] = -24;
@@ -28,20 +28,20 @@ Character04::Character04(Secondary **opponent, Context *context, Video *video,
     grabAnchorOffsetY[3] = -12;
     grabAnchorOffsetX[4] = 30;
     grabAnchorOffsetY[4] = -22;
-    C04->field3144 = 0;
-    C04->field3148 = 0;
-    C04->field314c = 0;
-    C04->field3150 = 0;
-    C04->field3154 = 0;
+    C04->assistState = 0;
+    C04->assistTimer = 0;
+    C04->assistReady = 0;
+    C04->assistCommand = 0;
+    C04->freezeEffectActive = 0;
     commandCount = 3;
     commands[0] = 0;
     commands[1] = 1;
     commands[2] = 9;
     commands[3] = 2;
     for (int i = 0; i < 64; ++i) {
-        C04->field3158[i] = 0;
-        C04->field3258[i] = 0;
-        C04->field3358[i] = 0;
+        C04->localEffectA[i] = 0;
+        C04->localEffectB[i] = 0;
+        C04->localEffectC[i] = 0;
     }
 #undef C04
 }

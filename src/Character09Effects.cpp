@@ -6,9 +6,9 @@
 
 void Character09::RemoveLocalEffect(short index)
 {
-    field3154[index] = 0;
-    field3254[index] = 0;
-    field3354[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -30,11 +30,11 @@ void Character09::Slot04()
 
     if (movementRestrictionLevel < 2 && actionState > 149 && actionState < 156 &&
         animationFrame == 0 && frameTick == 0) {
-        if ((*opponentSlot)->actionState == field3150) {
-            field3138 = 1;
+        if ((*opponentSlot)->actionState == capturedOpponentState) {
+            poseStateA = 1;
             SetCharacterTint(0xb1, 10);
         } else {
-            field3138 = 0;
+            poseStateA = 0;
         }
     }
     if (recognizedCommand == 0x34 &&
@@ -285,7 +285,7 @@ void Character09::Slot04()
         if (recognizedCommand == 0x0c &&
             (icGauge >= 500.0 || icActive > 0 || positionY < 0.0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-            field314c == 0 &&
+            activeProjectileCount == 0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
               attackCollisionResult != 6) || actionState < 200) &&
             sequences[actionState].cancelThreshold <= sequences[252].cancelRank) {
@@ -298,7 +298,7 @@ void Character09::Slot04()
         }
         if ((recognizedCommand == 0x0b || recognizedCommand == 0x0c) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-            field314c == 0 &&
+            activeProjectileCount == 0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
               attackCollisionResult != 6) || actionState < 200) &&
             sequences[actionState].cancelThreshold <= sequences[251].cancelRank) {
@@ -311,7 +311,7 @@ void Character09::Slot04()
         }
         if (recognizedCommand == 0x0a &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-            field314c == 0 &&
+            activeProjectileCount == 0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
               attackCollisionResult != 6) || actionState < 200) &&
             sequences[actionState].cancelThreshold <= sequences[250].cancelRank) {
@@ -604,8 +604,8 @@ void Character09::Slot08()
     if (animationFrame == 0 && frameTick == 0 &&
         actionState > 0x95 && actionState < 0x9c &&
         (*opponentSlot)->attackCollisionResult == 2 &&
-        (*opponentSlot)->actionState == field3150) {
-        field3138 = 1;
+        (*opponentSlot)->actionState == capturedOpponentState) {
+        poseStateA = 1;
         SetCharacterTint(0xb1, 10);
     }
 }

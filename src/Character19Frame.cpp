@@ -8,11 +8,11 @@ Character19::Character19(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "kanna");
     surfaceCount = 1243;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 60;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    idlePoseThreshold = 60;
     grabAnchorOffsetX[0] = -4;
     grabAnchorOffsetY[0] = -59;
     grabAnchorOffsetX[1] = 27;
@@ -29,8 +29,8 @@ Character19::Character19(Secondary **opponent, Context *context, Video *video,
     commands[2] = 23;
     commands[3] = 16;
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

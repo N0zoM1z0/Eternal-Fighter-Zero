@@ -8,10 +8,10 @@ Character07::Character07(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "misaki");
     surfaceCount = 474;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -13;
     grabAnchorOffsetY[0] = -60;
     grabAnchorOffsetX[1] = 14;
@@ -28,18 +28,18 @@ Character07::Character07(Secondary **opponent, Context *context, Video *video,
     commands[2] = 18;
     commands[3] = 7;
     for (int i = 0; i < 64; ++i) {
-        field3148[i] = 0;
-        field3248[i] = 0;
-        field3348[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }
 
 void Character07::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -13;
     grabAnchorOffsetY[0] = -60;
     grabAnchorOffsetX[1] = 14;
@@ -51,26 +51,26 @@ void Character07::InitializeState()
     grabAnchorOffsetX[4] = 27;
     grabAnchorOffsetY[4] = -25;
     for (int i = 0; i < 64; ++i) {
-        field3148[i] = 0;
-        field3248[i] = 0;
-        field3348[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character07::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character07::RemoveLocalEffect(short slot)
 {
-    field3148[slot] = 0;
-    field3248[slot] = 0;
-    field3348[slot] = 0;
+    localEffectA[slot] = 0;
+    localEffectB[slot] = 0;
+    localEffectC[slot] = 0;
     Secondary::RemoveLocalEffect(slot);
 }
 

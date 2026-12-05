@@ -8,11 +8,11 @@ Character13::Character13(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "kaori");
     surfaceCount = 430;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    superLockFlag = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -8;
     grabAnchorOffsetY[0] = -53;
     grabAnchorOffsetX[1] = -25;
@@ -27,8 +27,8 @@ Character13::Character13(Secondary **opponent, Context *context, Video *video,
     commands[0] = 8;
     commands[10] = 13;
     for (int i = 0; i < 64; ++i) {
-        field314c[i] = 0;
-        field324c[i] = 0;
-        field334c[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

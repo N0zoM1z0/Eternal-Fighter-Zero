@@ -8,17 +8,17 @@ Character16::Character16(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "akiko");
     surfaceCount = 603;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
-    field315c = 0;
-    field3160 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    restrictionTimer = 0;
+    timeStopPulseTick = 0;
+    projectileCycleIndex = 0;
+    clockDigitOnes = 0;
+    clockDigitTens = 0;
+    clockDigitHundreds = 0;
+    clockFinishTimer = 0;
     grabAnchorOffsetX[0] = -6;
     grabAnchorOffsetY[0] = -72;
     grabAnchorOffsetX[1] = -22;
@@ -38,8 +38,8 @@ Character16::Character16(Secondary **opponent, Context *context, Video *video,
     commands[5] = 19;
     commands[6] = 17;
     for (int i = 0; i < 64; ++i) {
-        field3164[i] = 0;
-        field3264[i] = 0;
-        field3364[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

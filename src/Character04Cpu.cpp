@@ -5,8 +5,8 @@
 // Native CPU reads of the two character-specific auxiliary state words.
 struct Character04CpuFields {
     unsigned char inherited[0x3138];
-    int field3138, field313c, field3140, field3144;
-    int field3148, field314c;
+    int poseStateA, poseStateB, poseStateC, assistState;
+    int assistTimer, assistReady;
 };
 #define C04 (reinterpret_cast<Character04CpuFields *>(this))
 
@@ -346,7 +346,7 @@ void Character04::Slot05()
     }
 
     if ((actionState == 0xfe || actionState == 0xff) &&
-        C04->field3144 == 0 && C04->field314c == 1 &&
+        C04->assistState == 0 && C04->assistReady == 1 &&
         (float)(unsigned short)RandomRange(0,100) < 5.0f * cpuDifficultyLevel) {
         buttonPulse[3] = 1;
         inputX = facing;
@@ -354,7 +354,7 @@ void Character04::Slot05()
     }
 
     if (actionState == 0x60 && distance.forward < 120.0 &&
-        C04->field3144 == 0 && C04->field314c == 1 &&
+        C04->assistState == 0 && C04->assistReady == 1 &&
         (float)(unsigned short)RandomRange(0,100) < 5.0f * cpuDifficultyLevel) {
         buttonPulse[3] = 1;
         inputX = facing;
@@ -362,7 +362,7 @@ void Character04::Slot05()
     }
 
     if ((*opponentSlot)->actionState > 58 && (*opponentSlot)->actionState < 157 &&
-        C04->field314c == 0 && (float)(unsigned short)RandomRange(0,100) < 5.0f * cpuDifficultyLevel) {
+        C04->assistReady == 0 && (float)(unsigned short)RandomRange(0,100) < 5.0f * cpuDifficultyLevel) {
         buttonPulse[3] = 1;
         inputX = 0;
         inputY = 0;
@@ -412,8 +412,8 @@ void Character04::Slot05()
             recognizedCommand = 0x14;
         }
         if (((actionState == 0xfa) &&
-            (cpuBehaviorState = 0, C04->field3144 == 0))
-            && (C04->field314c == 1)) {
+            (cpuBehaviorState = 0, C04->assistState == 0))
+            && (C04->assistReady == 1)) {
             buttonPulse[3] = 1;
 
             inputX =
@@ -453,7 +453,7 @@ void Character04::Slot05()
                     return;
                 }
 
-                if (cpuDecisionRoll > 900 - (int)(C04->field3144 == 0 && C04->field314c == 0) * 200) {
+                if (cpuDecisionRoll > 900 - (int)(C04->assistState == 0 && C04->assistReady == 0) * 200) {
                     cpuBehaviorState = 4;
                     inputY = 0xff;
 
@@ -461,7 +461,7 @@ void Character04::Slot05()
                     return;
                 }
 
-                if (cpuDecisionRoll > 699 - (int)(C04->field3144 == 0 && C04->field314c == 1) * 300) {
+                if (cpuDecisionRoll > 699 - (int)(C04->assistState == 0 && C04->assistReady == 1) * 300) {
                     cpuBehaviorState = 1;
                     return;
                 }
@@ -490,7 +490,7 @@ void Character04::Slot05()
                 }
                 if (((0 < cpuDecisionRoll) &&
                     (cpuDecisionRoll < 0x82)) &&
-                    (C04->field314c == 0)) {
+                    (C04->assistReady == 0)) {
                     buttonPulse[3] = 1;
                     inputX = 0;
                     inputY = 0;
@@ -508,7 +508,7 @@ void Character04::Slot05()
                     inputY = 0;
                     return;
                 }
-                if ((cpuDecisionRoll > 0x23a - (int)(C04->field314c == 1) * 0x96) && (cpuDecisionRoll < 0x2a8))
+                if ((cpuDecisionRoll > 0x23a - (int)(C04->assistReady == 1) * 0x96) && (cpuDecisionRoll < 0x2a8))
                 {
 
                     recognizedCommand = ((unsigned short)RandomRange(0,2)) + 0x28;
@@ -520,17 +520,17 @@ void Character04::Slot05()
                 if ((((0x1cc < cpuDecisionRoll) &&
                     (cpuDecisionRoll < 0x230)) &&
                     ((*opponentSlot)->positionY == 0.0)) &&
-                    ((distance.forward < 100.0 && (C04->field314c == 0)))) {
+                    ((distance.forward < 100.0 && (C04->assistReady == 0)))) {
                     recognizedCommand = 0x1e;
                     return;
                 }
 
-                if (cpuDecisionRoll > 900 - (int)(C04->field3144 == 0 && C04->field314c == 0) * 200) {
+                if (cpuDecisionRoll > 900 - (int)(C04->assistState == 0 && C04->assistReady == 0) * 200) {
                     cpuBehaviorState = 4;
                     inputY = 0xff;
 
                     inputX = ((unsigned short)RandomRange(0,2)) + -1;
-                    if (C04->field3144 == 0 && C04->field314c == 1) {
+                    if (C04->assistState == 0 && C04->assistReady == 1) {
                         buttonPulse[3] = 1;
 
                         inputX =
@@ -539,9 +539,9 @@ void Character04::Slot05()
                     return;
                 }
 
-                if (((cpuDecisionRoll > 700 - (int)(C04->field3144 == 0 && C04->field314c == 0) * 200) &&
+                if (((cpuDecisionRoll > 700 - (int)(C04->assistState == 0 && C04->assistReady == 0) * 200) &&
                     (cpuBehaviorState = 1,
-                    C04->field3144 == 0)) && (C04->field314c == 1)
+                    C04->assistState == 0)) && (C04->assistReady == 1)
                     ) {
                     buttonPulse[3] = 1;
 
@@ -567,7 +567,7 @@ void Character04::Slot05()
                 if (((((*opponentSlot)->positionY < 0.0) &&
                     (500 < cpuDecisionRoll)) &&
                     (cpuDecisionRoll < 600)) &&
-                    (C04->field314c == 0)) {
+                    (C04->assistReady == 0)) {
                     buttonPulse[3] = 1;
                     inputX = 0;
                     inputY = 0;
@@ -603,12 +603,12 @@ void Character04::Slot05()
                     return;
                 }
 
-                if (cpuDecisionRoll > 900 - (int)(C04->field3144 == 0 && C04->field314c == 0) * 200) {
+                if (cpuDecisionRoll > 900 - (int)(C04->assistState == 0 && C04->assistReady == 0) * 200) {
                     cpuBehaviorState = 4;
                     inputY = 0xff;
 
                     inputX = ((unsigned short)RandomRange(0,2)) + -1;
-                    if (C04->field3144 == 0 && C04->field314c == 1) {
+                    if (C04->assistState == 0 && C04->assistReady == 1) {
                         buttonPulse[3] = 1;
 
                         inputX =
@@ -618,7 +618,7 @@ void Character04::Slot05()
                 }
                 if (((700 < cpuDecisionRoll) &&
                     (cpuBehaviorState = 1,
-                    C04->field3144 == 0)) && (C04->field314c == 1)
+                    C04->assistState == 0)) && (C04->assistReady == 1)
                     ) {
                     buttonPulse[3] = 1;
 
@@ -629,7 +629,7 @@ void Character04::Slot05()
             if (actionState == 0xcb) {
                 if (((200 < cpuDecisionRoll) &&
                     (cpuDecisionRoll < 500)) &&
-                    (C04->field314c == 0)) {
+                    (C04->assistReady == 0)) {
                     buttonPulse[3] = 1;
                     inputX = 0;
                     inputY = 0;
@@ -672,7 +672,7 @@ void Character04::Slot05()
                 }
                 if (((700 < cpuDecisionRoll) &&
                     (cpuBehaviorState = 1,
-                    C04->field3144 == 0)) && (C04->field314c == 1)
+                    C04->assistState == 0)) && (C04->assistReady == 1)
                     ) {
                     buttonPulse[3] = 1;
 
@@ -705,12 +705,12 @@ void Character04::Slot05()
                     return;
                 }
 
-                if (cpuDecisionRoll > 900 - (int)(C04->field3144 == 0 && C04->field314c == 0) * 100) {
+                if (cpuDecisionRoll > 900 - (int)(C04->assistState == 0 && C04->assistReady == 0) * 100) {
                     cpuBehaviorState = 4;
                     inputY = 0xff;
 
                     inputX = ((unsigned short)RandomRange(0,2)) + -1;
-                    if (C04->field3144 == 0 && C04->field314c == 1) {
+                    if (C04->assistState == 0 && C04->assistReady == 1) {
                         buttonPulse[3] = 1;
 
                         inputX =
@@ -740,7 +740,7 @@ void Character04::Slot05()
                     buttonPulse[2] = 1;
                     return;
                 }
-                if ((cpuDecisionRoll > 0x226 - (int)(C04->field314c == 1) * 0x96) && (cpuDecisionRoll < 700)) {
+                if ((cpuDecisionRoll > 0x226 - (int)(C04->assistReady == 1) * 0x96) && (cpuDecisionRoll < 700)) {
 
                     recognizedCommand = ((unsigned short)RandomRange(0,2)) + 0x28;
                     if (attackCollisionResult == 3 && icGauge > 500.0) {
@@ -749,7 +749,7 @@ void Character04::Slot05()
                     return;
                 }
 
-                if ((cpuDecisionRoll > 900 - (int)(C04->field3144 == 0 && C04->field314c == 0) * 200) &&
+                if ((cpuDecisionRoll > 900 - (int)(C04->assistState == 0 && C04->assistReady == 0) * 200) &&
                     (attackCollisionResult == 3)) {
                     cpuBehaviorState = 4;
                     inputY = 0xff;
@@ -758,9 +758,9 @@ void Character04::Slot05()
                     return;
                 }
 
-                if (cpuDecisionRoll > 900 - (int)(C04->field3144 == 0 && C04->field314c == 0) * 200) {
+                if (cpuDecisionRoll > 900 - (int)(C04->assistState == 0 && C04->assistReady == 0) * 200) {
                     cpuBehaviorState = 1;
-                    if (C04->field3144 == 0 && C04->field314c == 1) {
+                    if (C04->assistState == 0 && C04->assistReady == 1) {
                         buttonPulse[3] = 1;
 
                         inputX =
@@ -772,7 +772,7 @@ void Character04::Slot05()
             if (actionState == 0xce) {
                 if (((200 < cpuDecisionRoll) &&
                     (cpuDecisionRoll < 500)) &&
-                    (C04->field314c == 0)) {
+                    (C04->assistReady == 0)) {
                     buttonPulse[3] = 1;
                     inputX = 0;
                     inputY = 0;
@@ -789,7 +789,7 @@ void Character04::Slot05()
                     recognizedCommand = 0x34;
                     return;
                 }
-                if ((cpuDecisionRoll > 0x226 - (int)(C04->field314c == 1) * 0x96) && (cpuDecisionRoll < 700)) {
+                if ((cpuDecisionRoll > 0x226 - (int)(C04->assistReady == 1) * 0x96) && (cpuDecisionRoll < 700)) {
 
                     recognizedCommand = ((unsigned short)RandomRange(0,2)) + 0x28;
                     if (attackCollisionResult == 3 && icGauge > 500.0) {
@@ -819,7 +819,7 @@ void Character04::Slot05()
                     return;
                 }
 
-                if (cpuDecisionRoll > 699 - (int)(C04->field3144 == 0 && C04->field314c == 1) * 300) {
+                if (cpuDecisionRoll > 699 - (int)(C04->assistState == 0 && C04->assistReady == 1) * 300) {
                     cpuBehaviorState = 1;
 
                     if ((unsigned short)RandomRange(0,4) == 0) {
@@ -1057,7 +1057,7 @@ void Character04::Slot05()
             (positionY == 0.0)))) {
 
             if (((float)((unsigned short)RandomRange(0,100)) <
-                (float)(int)((int)((C04->field3144 == 1 && C04->field314c == 1) &&
+                (float)(int)((int)((C04->assistState == 1 && C04->assistReady == 1) &&
                 (((*opponentSlot)->actionState > 149 && (*opponentSlot)->actionState < 157) ||
                 ((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 59))) * 2 +
                 1 + ((*opponentSlot)->actionState == 99) * 4) *
@@ -1070,13 +1070,13 @@ void Character04::Slot05()
         if (actionState < 50 && (*opponentSlot)->actionState < 50 &&
             distance.forward > 60.0 && distance.forward < 140.0 &&
             (float)(unsigned short)RandomRange(0,100) < 2.0f * cpuDifficultyLevel &&
-            positionX > 120.0 && positionX < 520.0 && C04->field314c == 0) {
+            positionX > 120.0 && positionX < 520.0 && C04->assistReady == 0) {
             recognizedCommand = (unsigned short)(facing != '\x01')
             ;
             return;
         }
 
-        if (((unsigned short)RandomRange(0,1000)) < ((C04->field314c == 1) + 2)) {
+        if (((unsigned short)RandomRange(0,1000)) < ((C04->assistReady == 1) + 2)) {
             cpuBehaviorState = 4;
             return;
         }

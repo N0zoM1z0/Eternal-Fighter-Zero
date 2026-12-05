@@ -229,7 +229,7 @@ void Character10::Slot05()
         inputY = -1;
         inputX = (unsigned short)RandomRange(0, 2) - 1;
         if ((actionState == 4 || actionState == 5 || actionState == 6) &&
-            (positionY < -60.0 || field3148 > 6)) {
+            (positionY < -60.0 || powerLevel > 6)) {
             recognizedCommand = facing == 1;
             if (actionState == 0xa5)
                 cpuBehaviorState = 0;
@@ -320,7 +320,7 @@ void Character10::Slot05()
             return;
         }
         if (cpuDecisionRoll < 650 && cpuDecisionRoll > 600 &&
-            (*opponentSlot)->positionY == 0.0 && field3148 < 9) {
+            (*opponentSlot)->positionY == 0.0 && powerLevel < 9) {
             buttonPulse[3] = 1;
             return;
         }
@@ -393,7 +393,7 @@ void Character10::Slot05()
                 inputY = 0;
                 return;
             }
-            if (cpuDecisionRoll > 500 && cpuDecisionRoll < 550 && field3148 > 2) {
+            if (cpuDecisionRoll > 500 && cpuDecisionRoll < 550 && powerLevel > 2) {
                 buttonPulse[1] = 1;
                 inputY = 0;
                 inputX = facing;
@@ -444,7 +444,7 @@ void Character10::Slot05()
                 return;
             }
             if (cpuDecisionRoll > 400 &&
-                cpuDecisionRoll < field3148 * 10 + 450) {
+                cpuDecisionRoll < powerLevel * 10 + 450) {
                 recognizedCommand = 0x1e;
                 return;
             }
@@ -535,7 +535,7 @@ void Character10::Slot05()
                 inputY = 0;
                 return;
             }
-            if (cpuDecisionRoll > 500 && cpuDecisionRoll < 550 && field3148 > 2) {
+            if (cpuDecisionRoll > 500 && cpuDecisionRoll < 550 && powerLevel > 2) {
                 buttonPulse[1] = 1;
                 inputY = 0;
                 inputX = facing;
@@ -567,7 +567,7 @@ void Character10::Slot05()
                 return;
             }
             if (cpuDecisionRoll > 400 && cpuDecisionRoll < 800 &&
-                attackCollisionResult == 3 && field3148 < 9) {
+                attackCollisionResult == 3 && powerLevel < 9) {
                 buttonPulse[3] = 1;
                 return;
             }
@@ -680,15 +680,15 @@ void Character10::Slot05()
                     return;
                 }
                 if (distance.forward < 150.0 &&
-                    distance.forward > 70 - (field3148 > 6) * 20 &&
+                    distance.forward > 70 - (powerLevel > 6) * 20 &&
                     cpuDecisionRoll < 135 && cpuDecisionRoll < 75) {
                     buttonPulse[1] = 1;
                     inputY = 0;
                     return;
                 }
                 if (distance.forward < 150.0 &&
-                    distance.forward > 70 - (field3148 > 6) * 20 &&
-                    cpuDecisionRoll < 135 && cpuDecisionRoll < 160 && field3148 > 2) {
+                    distance.forward > 70 - (powerLevel > 6) * 20 &&
+                    cpuDecisionRoll < 135 && cpuDecisionRoll < 160 && powerLevel > 2) {
                     buttonPulse[1] = 1;
                     inputY = 0;
                     return;
@@ -705,24 +705,24 @@ void Character10::Slot05()
                     return;
                 }
                 if (distance.forward < 200.0 && distance.forward > 70.0 &&
-                    cpuDecisionRoll < field3148 * 5 + 360 && cpuDecisionRoll > 350) {
+                    cpuDecisionRoll < powerLevel * 5 + 360 && cpuDecisionRoll > 350) {
                     recognizedCommand = (unsigned short)RandomRange(0, 3) + 0x46;
                     return;
                 }
                 if (distance.forward < 200.0 && distance.forward > 70.0 &&
-                    cpuDecisionRoll < field3148 * 5 + 420 && cpuDecisionRoll > 410 &&
-                    field3148 > 3 && icGauge > 500.0) {
+                    cpuDecisionRoll < powerLevel * 5 + 420 && cpuDecisionRoll > 410 &&
+                    powerLevel > 3 && icGauge > 500.0) {
                     recognizedCommand = 0x15;
                     return;
                 }
                 if (distance.forward < 200.0 && distance.forward < 100.0 &&
-                    cpuDecisionRoll < field3148 * 2 + 480 && cpuDecisionRoll > 470 &&
+                    cpuDecisionRoll < powerLevel * 2 + 480 && cpuDecisionRoll > 470 &&
                     icGauge > 500.0 && (*opponentSlot)->actionState > 199) {
                     recognizedCommand = 0x48;
                     return;
                 }
                 if (distance.forward < 200.0 && distance.forward < 70.0 &&
-                    cpuDecisionRoll < field3148 * 2 + 510 && cpuDecisionRoll > 500 &&
+                    cpuDecisionRoll < powerLevel * 2 + 510 && cpuDecisionRoll > 500 &&
                     icGauge > 500.0 && (*opponentSlot)->actionState > 199) {
                     recognizedCommand = 0x16;
                     return;
@@ -738,7 +738,7 @@ void Character10::Slot05()
                           (*opponentSlot)->actionState < 100 &&
                           (*opponentSlot)->actionState != 96) * 300 +
                         (distance.forward > 180.0) * 20) &&
-                    field3148 < 9) {
+                    powerLevel < 9) {
                     buttonPulse[3] = 1;
                     return;
                 }

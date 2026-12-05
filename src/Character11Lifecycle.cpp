@@ -5,11 +5,11 @@ extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
 void Character11::InitializeState()
 {
-    field3138 = 0;
-    field3140 = 0.0;
-    field3148 = 0.0;
-    field3150 = 0;
-    field3154 = 0;
+    poseStateA = 0;
+    poseStateB = 0.0;
+    poseStateC = 0.0;
+    alternateStance = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -22;
     grabAnchorOffsetY[0] = -56;
     grabAnchorOffsetX[1] = 17;
@@ -21,26 +21,26 @@ void Character11::InitializeState()
     grabAnchorOffsetX[4] = 33;
     grabAnchorOffsetY[4] = -52;
     for (int i = 0; i < 64; ++i) {
-        field3158[i] = 0;
-        field3258[i] = 0;
-        field3358[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character11::ResetPose()
 {
-    field3138 = 0;
-    field3140 = 0.0;
-    field3148 = 0.0;
+    poseStateA = 0;
+    poseStateB = 0.0;
+    poseStateC = 0.0;
     Secondary::ResetPose();
 }
 
 void Character11::RemoveLocalEffect(short index)
 {
-    field3158[index] = 0;
-    field3258[index] = 0;
-    field3358[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -74,7 +74,7 @@ void Character11::Slot04()
         }
         return;
     }
-    if (field3150 == 0) {
+    if (alternateStance == 0) {
         if (movementRestrictionLevel < 2) {
             if (((((health < 0xd05) && (recognizedCommand == 0x7a)) && (meter >= 3000)) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
                 (positionY == 0.0)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) ||
@@ -437,7 +437,7 @@ void Character11::Slot04()
             }
         }
     }
-    if (field3150 == 1) {
+    if (alternateStance == 1) {
         if (movementRestrictionLevel < 2) {
             if ((((health < 0xd05) && (recognizedCommand == 0x5e)) && (meter >= 3000)) && ((((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
                 (positionY == 0.0)) && ((attackCollisionResult != 6 && (sequences[actionState].cancelThreshold <= sequences[330].cancelRank)))))) {
@@ -560,7 +560,7 @@ void Character11::Slot04()
                 actionState = 0x107;
                 if (positionY < 0.0) {
                     animationFrame = 3;
-                    field3138 = 100;
+                    poseStateA = 100;
                 }
                 return;
             }
@@ -847,7 +847,7 @@ void Character11::Slot04()
             actionState = 0x10e;
             return;
         }
-        if (field3150 == 1 && positionY < -30.0 && sequences[actionState].cancelThreshold <= sequences[17].cancelRank &&
+        if (alternateStance == 1 && positionY < -30.0 && sequences[actionState].cancelThreshold <= sequences[17].cancelRank &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && positionY < 0.0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) {
             ResetPose();
@@ -864,7 +864,7 @@ void Character11::Slot01()
         PatternFrame frame;
         {
             SurfaceRect source;
-            if (field3150 == 0) {
+            if (alternateStance == 0) {
                 frame = patterns[43].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -876,7 +876,7 @@ void Character11::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (field3150 == 1) {
+            if (alternateStance == 1) {
                 frame = patterns[44].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {

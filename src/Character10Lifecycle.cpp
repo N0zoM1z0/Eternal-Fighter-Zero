@@ -5,15 +5,15 @@ extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
 void Character10::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 3;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    powerLevel = 3;
+    trackedEffectAX = 0;
+    trackedEffectBX = 0;
+    trackedEffectAY = 0;
+    trackedEffectBY = 0;
     grabAnchorOffsetX[0] = -5;
     grabAnchorOffsetY[0] = -58;
     grabAnchorOffsetX[1] = 18;
@@ -25,26 +25,26 @@ void Character10::InitializeState()
     grabAnchorOffsetX[4] = 36;
     grabAnchorOffsetY[4] = -44;
     for (int i = 0; i < 64; ++i) {
-        field315c[i] = 0;
-        field325c[i] = 0;
-        field335c[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character10::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character10::RemoveLocalEffect(short index)
 {
-    field315c[index] = 0;
-    field325c[index] = 0;
-    field335c[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -155,7 +155,7 @@ void Character10::Slot04()
             actionState = 0x12f;
             return;
         }
-        if (field3148 > 0) {
+        if (powerLevel > 0) {
         if (recognizedCommand == 0x48 &&
             (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
@@ -198,7 +198,7 @@ void Character10::Slot04()
             ((actionState >= 200 && attackCollisionResult >= 2 &&
               attackCollisionResult != 6) || actionState < 200) &&
             (sequences[actionState].cancelThreshold <=
-                 sequences[268].cancelRank + (field3148 > 6) * 10 ||
+                 sequences[268].cancelRank + (powerLevel > 6) * 10 ||
              actionState == 0x108 || actionState == 0x109)) {
             ResetPose();
             ClearBufferedButtons();
@@ -206,7 +206,7 @@ void Character10::Slot04()
             return;
         }
         // Command-16 meter permission and three grounded follow-up tiers.
-        if (field3148 > 1) {
+        if (powerLevel > 1) {
         if (recognizedCommand == 0x16 &&
             (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
@@ -292,7 +292,7 @@ void Character10::Slot04()
     // Air dash when the opponent lies on the command's chosen side.
     if (movementRestrictionLevel < 1 && (recognizedCommand == 0 || recognizedCommand == 1)) {
         if (positionY < 0.0 &&
-            airDashCount < 1 + (field3148 > 2) + (field3148 > 7)) {
+            airDashCount < 1 + (powerLevel > 2) + (powerLevel > 7)) {
             if ((((*opponentSlot)->positionX - positionX) *
                      (double)(1 - recognizedCommand * 2) < 0.0 ||
                  (((*opponentSlot)->positionX - positionX == 0.0) &&
@@ -460,7 +460,7 @@ void Character10::Slot04()
                   actionState != 0xc9) ||
                  (sequences[actionState].cancelThreshold <= sequences[205].cancelRank &&
                   (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-                  field3148 > 0)) &&
+                  powerLevel > 0)) &&
                 ((actionState >= 200 && attackCollisionResult >= 2 &&
                   attackCollisionResult != 6) || actionState < 200)) {
                 ResetPose();
@@ -474,7 +474,7 @@ void Character10::Slot04()
             if (sequences[actionState].cancelThreshold <=
                     sequences[210].cancelRank &&
                 (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-                inputX == facing && field3148 > 1 &&
+                inputX == facing && powerLevel > 1 &&
                 ((actionState >= 200 && attackCollisionResult >= 2 &&
                   attackCollisionResult != 6) || actionState < 200)) {
                 ResetPose();
@@ -494,7 +494,7 @@ void Character10::Slot04()
                 actionState = 0xc9;
                 return;
             }
-            if ((actionState == 0xcd && field3148 > 1) ||
+            if ((actionState == 0xcd && powerLevel > 1) ||
                 (sequences[actionState].cancelThreshold <=
                     sequences[202].cancelRank &&
                  (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
@@ -538,7 +538,7 @@ void Character10::Slot04()
                   actionState != 0xca) ||
                  (sequences[actionState].cancelThreshold <= sequences[209].cancelRank &&
                   (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-                  field3148 > 4)) &&
+                  powerLevel > 4)) &&
                 ((actionState >= 200 && attackCollisionResult >= 2 &&
                   attackCollisionResult != 6) || actionState < 200)) {
                 ResetPose();
@@ -604,7 +604,7 @@ void Character10::Slot04()
          (stateGroupCBufferedInput & 0x80) != 0)) {
         if (sequences[actionState].cancelThreshold <= sequences[259].cancelRank &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-            field3148 < 9 && positionY == 0.0 &&
+            powerLevel < 9 && positionY == 0.0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
               attackCollisionResult != 6) || actionState < 200)) {
             ResetPose();
@@ -632,7 +632,7 @@ void Character10::Slot01()
             }
             videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
 
-            frame = patterns[34 + field3148].frames[0];
+            frame = patterns[34 + powerLevel].frames[0];
             source = MakeSurfaceRect(0, 0, frame.width, frame.height);
             if (player == 0) {
                 destination = MakeSurfaceRect(2 - frame.u, 191 - frame.v, frame.width, frame.height);

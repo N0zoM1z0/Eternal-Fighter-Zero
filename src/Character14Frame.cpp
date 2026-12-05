@@ -23,16 +23,16 @@ Character14::Character14(Secondary **opponent, Context *context, Video *video,
     alternateMode = 0;
     std::strcpy(resourceName, "ikumi");
     surfaceCount = 1148;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
-    field315c = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    transformCharge = 0;
+    transformStacks = 0;
+    transformTimer = 0;
+    poseStateD = 0;
+    transformTintTick = 0;
+    superOverrideLevel = 0;
     grabAnchorOffsetX[0] = -22;
     grabAnchorOffsetY[0] = -50;
     grabAnchorOffsetX[1] = -25;
@@ -48,9 +48,9 @@ Character14::Character14(Secondary **opponent, Context *context, Video *video,
     commands[1] = 13;
     commands[10] = 14;
     for (int i = 0; i < 64; ++i) {
-        field3160[i] = 0;
-        field3260[i] = 0;
-        field3360[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }
 
@@ -58,16 +58,16 @@ void Character14::InitializeState()
 {
     SetAlternateMode(0);
     alternateMode = 0;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
-    field315c = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    transformCharge = 0;
+    transformStacks = 0;
+    transformTimer = 0;
+    poseStateD = 0;
+    transformTintTick = 0;
+    superOverrideLevel = 0;
     grabAnchorOffsetX[0] = -4;
     grabAnchorOffsetY[0] = -57;
     grabAnchorOffsetX[1] = -25;
@@ -79,9 +79,9 @@ void Character14::InitializeState()
     grabAnchorOffsetX[4] = 38;
     grabAnchorOffsetY[4] = -39;
     for (int i = 0; i < 64; ++i) {
-        field3160[i] = 0;
-        field3260[i] = 0;
-        field3360[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
@@ -177,18 +177,18 @@ void Character14::LoadAlternatePatterns()
 
 void Character14::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3154 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    poseStateD = 0;
     Secondary::ResetPose();
 }
 
 void Character14::RemoveLocalEffect(short index)
 {
-    field3160[index] = 0;
-    field3260[index] = 0;
-    field3360[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -221,56 +221,56 @@ void Character14::Slot04()
         return;
     }
     if (movementRestrictionLevel < 2) {
-        if ((((((recognizedCommand == 0x5e) && (meter >= 3000)) && (health < 0xd05)) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)))) && (attackCollisionResult != 6)) && ((field3150 == 0 && (sequences[actionState].cancelThreshold <= sequences[321].cancelRank)))) {
+        if ((((((recognizedCommand == 0x5e) && (meter >= 3000)) && (health < 0xd05)) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)))) && (attackCollisionResult != 6)) && ((transformTimer == 0 && (sequences[actionState].cancelThreshold <= sequences[321].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x141;
             return;
         }
-        if (((((field3150 == 0) && (recognizedCommand == 0x70)) && (meter >= 1000)) && ((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[311].cancelRank)))) {
+        if (((((transformTimer == 0) && (recognizedCommand == 0x70)) && (meter >= 1000)) && ((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[311].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x137;
             return;
         }
-        if (((((field3150 == 0) && (recognizedCommand == 0x6f)) && (positionY == 0.0)) && ((meter >= 1000 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[310].cancelRank)))) {
+        if (((((transformTimer == 0) && (recognizedCommand == 0x6f)) && (positionY == 0.0)) && ((meter >= 1000 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[310].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x136;
             return;
         }
-        if (((((field3150 == 0) && (recognizedCommand == 0x6e)) && (positionY == 0.0)) && ((meter >= 1000 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[309].cancelRank)))) {
+        if (((((transformTimer == 0) && (recognizedCommand == 0x6e)) && (positionY == 0.0)) && ((meter >= 1000 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[309].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x135;
             return;
         }
-        if ((((0 < (int)field3150) && (recognizedCommand == 0xac)) && (meter >= 3000)) && ((((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)))) && (sequences[actionState].cancelThreshold <= sequences[320].cancelRank)))) {
+        if ((((0 < (int)transformTimer) && (recognizedCommand == 0xac)) && (meter >= 3000)) && ((((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)))) && (sequences[actionState].cancelThreshold <= sequences[320].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x140;
             return;
         }
-        if (((0 < (int)field3150) && (((recognizedCommand == 0xab || (recognizedCommand == 0xac)) && (meter >= 2000)))) && (((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[319].cancelRank)))))) {
+        if (((0 < (int)transformTimer) && (((recognizedCommand == 0xab || (recognizedCommand == 0xac)) && (meter >= 2000)))) && (((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[319].cancelRank)))))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x13f;
             return;
         }
-        if ((((0 < (int)field3150) && ((((recognizedCommand == 0xaa || (recognizedCommand == 0xab)) || (recognizedCommand == 0xac)) && ((meter >= 1000 && (positionY == 0.0)))))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[318].cancelRank)))) {
+        if ((((0 < (int)transformTimer) && ((((recognizedCommand == 0xaa || (recognizedCommand == 0xab)) || (recognizedCommand == 0xac)) && ((meter >= 1000 && (positionY == 0.0)))))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[318].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x13e;
             return;
         }
-        if ((((((recognizedCommand == 0xaa) || (recognizedCommand == 0xab) ) || (recognizedCommand == 0xac)) && ((0 < (int)field315c && (positionY == 0.0)))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[315].cancelRank)))) {
+        if ((((((recognizedCommand == 0xaa) || (recognizedCommand == 0xab) ) || (recognizedCommand == 0xac)) && ((0 < (int)superOverrideLevel && (positionY == 0.0)))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[315].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x13b;
-            if (field315c == 2) {
+            if (superOverrideLevel == 2) {
                 actionState = 0x13c;
             }
-            if (field315c == 3) {
+            if (superOverrideLevel == 3) {
                 actionState = 0x13d;
             }
             return;
@@ -321,14 +321,14 @@ void Character14::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x102;
-            if ((5 < (int)field314c) || (0 < (int)field3150)) {
+            if ((5 < (int)transformStacks) || (0 < (int)transformTimer)) {
                 actionState = 0x115;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
-            if (field314c > 2) {
+            if (transformStacks > 2) {
                 actionState = 0x111;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
             return;
@@ -337,14 +337,14 @@ void Character14::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x101;
-            if ((5 < (int)field314c) || (0 < (int)field3150)) {
+            if ((5 < (int)transformStacks) || (0 < (int)transformTimer)) {
                 actionState = 0x114;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
-            if (field314c > 2) {
+            if (transformStacks > 2) {
                 actionState = 0x110;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
             return;
@@ -359,14 +359,14 @@ void Character14::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfc;
-            if ((5 < (int)field314c) || (0 < (int)field3150)) {
+            if ((5 < (int)transformStacks) || (0 < (int)transformTimer)) {
                 actionState = 0x11c;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
-            if (field314c > 2) {
+            if (transformStacks > 2) {
                 actionState = 0x119;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
             return;
@@ -375,14 +375,14 @@ void Character14::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfb;
-            if ((5 < (int)field314c) || (0 < (int)field3150)) {
+            if ((5 < (int)transformStacks) || (0 < (int)transformTimer)) {
                 actionState = 0x11b;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
-            if (field314c > 2) {
+            if (transformStacks > 2) {
                 actionState = 0x118;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
             return;
@@ -391,14 +391,14 @@ void Character14::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfa;
-            if ((5 < (int)field314c) || (0 < (int)field3150)) {
+            if ((5 < (int)transformStacks) || (0 < (int)transformTimer)) {
                 actionState = 0x11a;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
-            if (field314c > 2) {
+            if (transformStacks > 2) {
                 actionState = 0x117;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
             return;
@@ -407,14 +407,14 @@ void Character14::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xff;
-            if ((5 < (int)field314c) || (0 < (int)field3150)) {
+            if ((5 < (int)transformStacks) || (0 < (int)transformTimer)) {
                 actionState = 0x10e;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
-            if (field314c > 2) {
+            if (transformStacks > 2) {
                 actionState = 0x10b;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
             return;
@@ -423,14 +423,14 @@ void Character14::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfe;
-            if ((5 < (int)field314c) || (0 < (int)field3150)) {
+            if ((5 < (int)transformStacks) || (0 < (int)transformTimer)) {
                 actionState = 0x10d;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
-            if (field314c > 2) {
+            if (transformStacks > 2) {
                 actionState = 0x10a;
-                if (field3150 == 0) { field314c = field314c + -1; }
+                if (transformTimer == 0) { transformStacks = transformStacks + -1; }
                 return;
             }
             return;
@@ -646,7 +646,7 @@ void Character14::Slot01()
         PatternFrame frame;
         {
             SurfaceRect source;
-            if (field3150 == 0) {
+            if (transformTimer == 0) {
                 frame = patterns[43].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -656,7 +656,7 @@ void Character14::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (field3150 > 0) {
+            if (transformTimer > 0) {
                 frame = patterns[44].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -666,30 +666,30 @@ void Character14::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (field3150 > 0) {
+            if (transformTimer > 0) {
                 frame = patterns[42].frames[0];
-                source = MakeSurfaceRect(0, 0, field3150 * frame.width / 1260, frame.height);
+                source = MakeSurfaceRect(0, 0, transformTimer * frame.width / 1260, frame.height);
                 if (player == 0) {
-                    destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, field3150 * frame.width / 1260, frame.height);
+                    destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, transformTimer * frame.width / 1260, frame.height);
                 } else {
-                    destination = MakeSurfaceRect((frame.u + 271) - field3150 * frame.width / 1260, 31 - frame.v, field3150 * frame.width / 1260, frame.height);
+                    destination = MakeSurfaceRect((frame.u + 271) - transformTimer * frame.width / 1260, 31 - frame.v, transformTimer * frame.width / 1260, frame.height);
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (field3150 == 0) {
+            if (transformTimer == 0) {
                 frame = patterns[38].frames[0];
-                source = MakeSurfaceRect(0, 0, field3148 * frame.width / 100, frame.height);
+                source = MakeSurfaceRect(0, 0, transformCharge * frame.width / 100, frame.height);
                 if (player == 0) {
-                    destination = MakeSurfaceRect((field314c * 8 + 50) - frame.u, 31 - frame.v, field3148 * frame.width / 100, frame.height);
+                    destination = MakeSurfaceRect((transformStacks * 8 + 50) - frame.u, 31 - frame.v, transformCharge * frame.width / 100, frame.height);
                 } else {
-                    destination = MakeSurfaceRect(((270 - field314c * 8) + frame.u) - field3148 * frame.width / 100, 31 - frame.v, field3148 * frame.width / 100, frame.height);
+                    destination = MakeSurfaceRect(((270 - transformStacks * 8) + frame.u) - transformCharge * frame.width / 100, 31 - frame.v, transformCharge * frame.width / 100, frame.height);
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
-                if (field314c > 0) {
-                    if (field314c > 0) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                if (transformStacks > 0) {
+                    if (transformStacks > 0) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(50 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -698,10 +698,10 @@ void Character14::Slot01()
                         }
                         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
                     }
-                    if (field314c > 1) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                    if (transformStacks > 1) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(58 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -710,10 +710,10 @@ void Character14::Slot01()
                         }
                         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
                     }
-                    if (field314c > 2) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                    if (transformStacks > 2) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(66 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -722,10 +722,10 @@ void Character14::Slot01()
                         }
                         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
                     }
-                    if (field314c > 3) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                    if (transformStacks > 3) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(74 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -734,10 +734,10 @@ void Character14::Slot01()
                         }
                         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
                     }
-                    if (field314c > 4) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                    if (transformStacks > 4) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(82 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -746,10 +746,10 @@ void Character14::Slot01()
                         }
                         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
                     }
-                    if (field314c > 5) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                    if (transformStacks > 5) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(90 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -758,10 +758,10 @@ void Character14::Slot01()
                         }
                         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
                     }
-                    if (field314c > 6) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                    if (transformStacks > 6) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(98 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -770,10 +770,10 @@ void Character14::Slot01()
                         }
                         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
                     }
-                    if (field314c > 7) {
-                        if (field314c < 9) frame = patterns[41].frames[0];
-                        if (field314c < 6) frame = patterns[40].frames[0];
-                        if (field314c < 3) frame = patterns[39].frames[0];
+                    if (transformStacks > 7) {
+                        if (transformStacks < 9) frame = patterns[41].frames[0];
+                        if (transformStacks < 6) frame = patterns[40].frames[0];
+                        if (transformStacks < 3) frame = patterns[39].frames[0];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                         if (player == 0) {
                             destination = MakeSurfaceRect(106 - frame.u, 31 - frame.v, frame.width, frame.height);
@@ -793,44 +793,44 @@ void Character14::Slot08()
     EffectSpawn effect;
     ResetLocalEffectSpawn(&effect);
 
-    if (field314c == 8 && positionY == 0.0 && actionState < 8 && actionState != 300) {
+    if (transformStacks == 8 && positionY == 0.0 && actionState < 8 && actionState != 300) {
         ResetPose();
         ResetFrame();
         actionState = 300;
     }
-    if (field314c == 10) {
-        ++field3158;
-        if (field3158 > 185) {
-            field3158 = 0;
+    if (transformStacks == 10) {
+        ++transformTintTick;
+        if (transformTintTick > 185) {
+            transformTintTick = 0;
         }
-        --field3150;
+        --transformTimer;
         superArmorFrames = 2;
         guardDisabledFrames = 2;
         StartTrail(2);
-        if (field3158 == 6) SetCharacterTint(0xd5, 9);
-        if (field3158 == 12) SetCharacterTint(0xd6, 9);
-        if (field3158 == 18) SetCharacterTint(0xea, 9);
-        if (field3158 == 24) SetCharacterTint(0xe9, 9);
-        if (field3158 == 30) SetCharacterTint(0xe8, 9);
-        if (field3158 == 36) SetCharacterTint(0xe7, 9);
-        if (field3158 == 42) SetCharacterTint(0xe6, 9);
-        if (field3158 == 48) SetCharacterTint(0xe5, 9);
-        if (field3158 == 54) SetCharacterTint(0xe4, 9);
-        if (field3158 == 60) SetCharacterTint(0xe5, 9);
-        if (field3158 == 66) SetCharacterTint(0xe6, 9);
-        if (field3158 == 72) SetCharacterTint(0xe7, 9);
-        if (field3158 == 78) SetCharacterTint(0xe8, 9);
-        if (field3158 == 84) SetCharacterTint(0xe9, 9);
-        if (field3158 == 90) SetCharacterTint(0xea, 9);
-        if (field3158 == 96) SetCharacterTint(0xd6, 9);
-        if (field3158 == 102) SetCharacterTint(0xd5, 9);
-        if (field3150 <= 0) {
-            field314c = 0;
-            field3148 = 0;
+        if (transformTintTick == 6) SetCharacterTint(0xd5, 9);
+        if (transformTintTick == 12) SetCharacterTint(0xd6, 9);
+        if (transformTintTick == 18) SetCharacterTint(0xea, 9);
+        if (transformTintTick == 24) SetCharacterTint(0xe9, 9);
+        if (transformTintTick == 30) SetCharacterTint(0xe8, 9);
+        if (transformTintTick == 36) SetCharacterTint(0xe7, 9);
+        if (transformTintTick == 42) SetCharacterTint(0xe6, 9);
+        if (transformTintTick == 48) SetCharacterTint(0xe5, 9);
+        if (transformTintTick == 54) SetCharacterTint(0xe4, 9);
+        if (transformTintTick == 60) SetCharacterTint(0xe5, 9);
+        if (transformTintTick == 66) SetCharacterTint(0xe6, 9);
+        if (transformTintTick == 72) SetCharacterTint(0xe7, 9);
+        if (transformTintTick == 78) SetCharacterTint(0xe8, 9);
+        if (transformTintTick == 84) SetCharacterTint(0xe9, 9);
+        if (transformTintTick == 90) SetCharacterTint(0xea, 9);
+        if (transformTintTick == 96) SetCharacterTint(0xd6, 9);
+        if (transformTintTick == 102) SetCharacterTint(0xd5, 9);
+        if (transformTimer <= 0) {
+            transformStacks = 0;
+            transformCharge = 0;
             SetAlternateMode(0);
         }
     }
-    if (attackCollisionResult == 3 && field3154 == 0) {
+    if (attackCollisionResult == 3 && poseStateD == 0) {
         if (actionState == 201 || actionState == 202 ||
             actionState == 205 || actionState == 208) {
             effect.type = 0x1d6;
@@ -840,7 +840,7 @@ void Character14::Slot08()
             effect.layer = 1;
             effect.direction = facing;
             EmitLocalEffect(&effect);
-            ++field3154;
+            ++poseStateD;
         }
         if (actionState == 231 || actionState == 234) {
             effect.type = 0x1de;
@@ -850,7 +850,7 @@ void Character14::Slot08()
             effect.layer = 1;
             effect.direction = facing;
             EmitLocalEffect(&effect);
-            ++field3154;
+            ++poseStateD;
         }
         if (actionState == 253 || actionState == 254 ||
             actionState == 256 || actionState == 257) {
@@ -861,7 +861,7 @@ void Character14::Slot08()
             effect.layer = 1;
             effect.direction = facing;
             EmitLocalEffect(&effect);
-            ++field3154;
+            ++poseStateD;
         }
         if (actionState == 266 || actionState == 255 || actionState == 267 ||
             actionState == 258 || actionState == 272 || actionState == 273) {
@@ -872,7 +872,7 @@ void Character14::Slot08()
             effect.layer = 1;
             effect.direction = facing;
             EmitLocalEffect(&effect);
-            ++field3154;
+            ++poseStateD;
         }
         if (actionState == 269 || actionState == 270 ||
             actionState == 276 || actionState == 277) {
@@ -883,7 +883,7 @@ void Character14::Slot08()
             effect.layer = 1;
             effect.direction = facing;
             EmitLocalEffect(&effect);
-            ++field3154;
+            ++poseStateD;
         }
     }
 }

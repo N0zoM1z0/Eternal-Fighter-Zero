@@ -4,14 +4,14 @@ extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
 void Character08::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    specialEffectActive = 0;
+    auraTimer = 0;
+    targetEffectX = 0;
+    targetEffectY = 0;
     grabAnchorOffsetX[0] = -4;
     grabAnchorOffsetY[0] = -57;
     grabAnchorOffsetX[1] = 18;
@@ -23,26 +23,26 @@ void Character08::InitializeState()
     grabAnchorOffsetX[4] = 38;
     grabAnchorOffsetY[4] = -39;
     for (int i = 0; i < 64; ++i) {
-        field3158[i] = 0;
-        field3258[i] = 0;
-        field3358[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character08::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character08::RemoveLocalEffect(short slot)
 {
-    field3158[slot] = 0;
-    field3258[slot] = 0;
-    field3358[slot] = 0;
+    localEffectA[slot] = 0;
+    localEffectB[slot] = 0;
+    localEffectC[slot] = 0;
     Secondary::RemoveLocalEffect(slot);
 }
 
@@ -300,7 +300,7 @@ void Character08::Slot04()
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0))) &&
             (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
             (actionState < 200))) &&
-            (field3148 == 0 &&
+            (specialEffectActive == 0 &&
             (sequences[actionState].cancelThreshold <=
             sequences[261].cancelRank))) {
             ResetPose();
@@ -315,7 +315,7 @@ void Character08::Slot04()
             && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
             ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
             (actionState < 200)) &&
-            (field3148 == 0 &&
+            (specialEffectActive == 0 &&
             (sequences[actionState].cancelThreshold <=
             sequences[259].cancelRank)))) {
             ResetPose();
@@ -330,7 +330,7 @@ void Character08::Slot04()
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
             ((actionState >= 200 && (attackCollisionResult >= 2 && (attackCollisionResult != 6))) ||
             (actionState < 200))) &&
-            (field3148 == 0 &&
+            (specialEffectActive == 0 &&
             (sequences[actionState].cancelThreshold <=
             sequences[259].cancelRank))) {
             ResetPose();
@@ -678,7 +678,7 @@ void Character08::Slot04()
         ((stateGroupCBufferedInput & 0x80) != 0))) &&
         (((sequences[actionState].cancelThreshold <=
         sequences[309].cancelRank &&
-        ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (field314c == 0)) &&
+        ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (auraTimer == 0)) &&
         (positionY == 0.0))) &&
         (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
         (actionState < 200))) {
@@ -696,7 +696,7 @@ void Character08::Slot01()
         PatternFrame frame;
         {
             SurfaceRect source;
-            if (field314c > 0) {
+            if (auraTimer > 0) {
                 frame = patterns[43].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -706,14 +706,14 @@ void Character08::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (field314c > 0) {
+            if (auraTimer > 0) {
                 frame = patterns[44].frames[0];
-                source = MakeSurfaceRect(0, 0, (field314c * frame.width) / 3600, frame.height);
+                source = MakeSurfaceRect(0, 0, (auraTimer * frame.width) / 3600, frame.height);
                 if (player == 0) {
-                    destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, (field314c * frame.width) / 3600, frame.height);
+                    destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, (auraTimer * frame.width) / 3600, frame.height);
                 } else {
-                    destination = MakeSurfaceRect(frame.u + 271 - (field314c * frame.width) / 3600,
-                    31 - frame.v, (field314c * frame.width) / 3600, frame.height);
+                    destination = MakeSurfaceRect(frame.u + 271 - (auraTimer * frame.width) / 3600,
+                    31 - frame.v, (auraTimer * frame.width) / 3600, frame.height);
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }

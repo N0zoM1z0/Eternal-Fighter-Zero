@@ -81,8 +81,8 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -171,8 +171,8 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -261,8 +261,8 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -379,8 +379,8 @@ void Character19::Slot06()
     case 9:
         {
             this->velocityY = this->velocityY + this->gravity;
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > 0) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > 0) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -453,9 +453,9 @@ void Character19::Slot06()
         {
             this->velocityY = this->velocityY + this->gravity;
             this->dashMomentumFlag = 0;
-            if (this->field3138 == 0) {
+            if (this->poseStateA == 0) {
                 this->velocityX = this->velocityX * 0.3;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
             }
             if (this->velocityY > 0.4) {
                 this->velocityY = 0.4;
@@ -554,8 +554,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -645,8 +645,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -736,8 +736,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -827,8 +827,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -918,8 +918,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -1009,8 +1009,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -1100,8 +1100,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 0x0e;
@@ -2162,9 +2162,9 @@ void Character19::Slot06()
         if (this->icActive != 0) {
             this->icGauge = this->icGauge - 0.8;
         }
-        if ((this->animationFrame == 0) && (this->frameTick == 0) && (this->field3138 == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0) && (this->poseStateA == 0)) {
             this->meter = this->meter + 30;
-            this->field3138 = this->field3138 + 1;
+            this->poseStateA = this->poseStateA + 1;
             this->airActionLockFrames = this->airActionLockFrames + 0x78;
             this->velocityX = 0.5;
             this->velocityY = -2.5;
@@ -2535,11 +2535,11 @@ void Character19::Slot06()
                 this->icGauge = this->icGauge - 0.8;
             }
 
-            if ((this->animationFrame == 0) && (this->frameTick == 0) && (this->field3138 == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0) && (this->poseStateA == 0)) {
                 this->pendingContextSoundSlot = 0x1e;
                 this->velocityY = -0.45;
                 this->velocityX = -0.1;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
                 this->meter = this->meter + 30;
             }
 
@@ -2562,9 +2562,9 @@ void Character19::Slot06()
             if (this->frameTick >= frameDuration) {
                 this->frameTick = 0;
                 ++this->animationFrame;
-                if ((this->animationFrame == 4) && (this->field3138 < 8)) {
+                if ((this->animationFrame == 4) && (this->poseStateA < 8)) {
                     this->animationFrame = 0;
-                    this->field3138 = this->field3138 + 1;
+                    this->poseStateA = this->poseStateA + 1;
                 }
                 if (this->animationFrame >= animationFrameCount) {
                     this->animationFrame = this->animationFrame - 2;
@@ -2587,7 +2587,7 @@ void Character19::Slot06()
     case 83:
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
-                if (this->field3144 == 0) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
@@ -2596,7 +2596,7 @@ void Character19::Slot06()
                     spawn.owner = 1;
                     spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
                 if (this->icActive != 0) {
@@ -2646,7 +2646,7 @@ void Character19::Slot06()
     case 84:
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
-                if (this->field3144 == 0) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
@@ -2655,7 +2655,7 @@ void Character19::Slot06()
                     spawn.owner = 1;
                     spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
                 if (this->icActive != 0) {
@@ -2705,7 +2705,7 @@ void Character19::Slot06()
     case 85:
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
-                if (this->field3144 == 0) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
@@ -2714,7 +2714,7 @@ void Character19::Slot06()
                     spawn.owner = 1;
                     spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
                 if (this->icActive != 0) {
@@ -2755,7 +2755,7 @@ void Character19::Slot06()
     case 86:
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
-                if (this->field3144 == 0) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
@@ -2764,10 +2764,10 @@ void Character19::Slot06()
                     spawn.owner = 1;
                     spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
-                if (this->field3138 == 0) {
+                if (this->poseStateA == 0) {
                 if (this->icActive != 0) {
                     this->icGauge = this->icGauge - 30.0;
                 }
@@ -2775,7 +2775,7 @@ void Character19::Slot06()
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
                 this->meter = this->meter + 30;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
             }
             }
 
@@ -3318,8 +3318,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 14;
@@ -3408,8 +3408,8 @@ void Character19::Slot06()
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
                     this->actionState = 14;
@@ -3611,8 +3611,8 @@ void Character19::Slot06()
     case 170:
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
-                this->field3138 = (int)(this->velocityX * 100.0);
-                this->field313c = (int)(this->velocityY * 100.0);
+                this->poseStateA = (int)(this->velocityX * 100.0);
+                this->poseStateB = (int)(this->velocityY * 100.0);
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 if (this->gravity == 0.0) {
@@ -3623,10 +3623,10 @@ void Character19::Slot06()
                 this->hitstunFrames = 60;
             }
 
-            if ((this->hitstunFrames == 0) && (this->field3140 == 0)) {
-                this->field3140 = this->field3140 + 1;
-                this->velocityX = (double)this->field3138 * 0.01;
-                this->velocityY = (double)this->field313c * 0.01;
+            if ((this->hitstunFrames == 0) && (this->poseStateC == 0)) {
+                this->poseStateC = this->poseStateC + 1;
+                this->velocityX = (double)this->poseStateA * 0.01;
+                this->velocityY = (double)this->poseStateB * 0.01;
             }
 
             if (this->hitstunFrames == 0) {
@@ -3654,8 +3654,8 @@ void Character19::Slot06()
     case 171:
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
-                this->field3138 = (int)(this->velocityX * 100.0);
-                this->field313c = (int)(this->velocityY * 100.0);
+                this->poseStateA = (int)(this->velocityX * 100.0);
+                this->poseStateB = (int)(this->velocityY * 100.0);
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 if (this->icActive == 1) {
@@ -3692,8 +3692,8 @@ void Character19::Slot06()
                 this->attackCollisionResult = 0;
                 if (this->animationFrame >= animationFrameCount) {
                     this->actionState = 9;
-                    this->velocityX = (double)this->field3138 * 0.01;
-                    this->velocityY = (double)this->field313c * 0.01;
+                    this->velocityX = (double)this->poseStateA * 0.01;
+                    this->velocityY = (double)this->poseStateB * 0.01;
                     this->gravity = 0.035;
                     this->ResetPose();
                 }
@@ -4122,10 +4122,10 @@ void Character19::Slot06()
                 this->remainingHitCount = 1;
             }
 
-            if ((this->animationFrame == 3) && (this->frameTick == 0) && (this->field3138 == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0) && (this->poseStateA == 0)) {
                 this->meter = this->meter + 25;
                 this->pendingContextSoundSlot = 0x14;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
             }
 
             ++this->frameTick;
@@ -5143,7 +5143,7 @@ void Character19::Slot06()
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->StartTrail(1);
-                if (this->field313c == 0) {
+                if (this->poseStateB == 0) {
                     this->ResetFrame();
                     if (this->icActive == 0) {
                         this->icGauge = this->icGauge - 500.0;
@@ -5158,7 +5158,7 @@ void Character19::Slot06()
                     spawn.group = 2;
                     spawn.layer = 1;
                     this->contextOwner->EmitEffect(&spawn);
-                    this->field313c = this->field313c + 1;
+                    this->poseStateB = this->poseStateB + 1;
                 }
                 this->remainingHitCount = 1;
             }
@@ -5191,15 +5191,15 @@ void Character19::Slot06()
                 ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if ((this->animationFrame == 3) && (this->field313c == 1)) {
+                if ((this->animationFrame == 3) && (this->poseStateB == 1)) {
                     this->velocityY = -3.5;
                     this->gravity = 0.015;
-                    this->field313c = this->field313c + 1;
+                    this->poseStateB = this->poseStateB + 1;
                 }
 
-                if ((this->animationFrame == 8) && (this->field3138 < 5)) {
+                if ((this->animationFrame == 8) && (this->poseStateA < 5)) {
                     this->animationFrame = 0;
-                    this->field3138 = this->field3138 + 1;
+                    this->poseStateA = this->poseStateA + 1;
                 }
 
                 if (this->animationFrame == 9) {
@@ -5494,8 +5494,8 @@ void Character19::Slot06()
             }
 
             if ((this->animationFrame > 0x0d) && (this->animationFrame < 0x11)) {
-                this->field313c = this->field313c + 1;
-                if ((double)(unsigned short)this->RandomRange(0, 100) > ((double)this->field313c * 0.08 + 60.0)) {
+                this->poseStateB = this->poseStateB + 1;
+                if ((double)(unsigned short)this->RandomRange(0, 100) > ((double)this->poseStateB * 0.08 + 60.0)) {
                     spawn.type = 0x1a1;
                     spawn.layer = 1;
                     spawn.owner = 1;
@@ -5519,9 +5519,9 @@ void Character19::Slot06()
                 ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if ((this->field3138 < 0x0d) && (this->animationFrame == 0x11)) {
+                if ((this->poseStateA < 0x0d) && (this->animationFrame == 0x11)) {
                     this->animationFrame = this->animationFrame - 3;
-                    this->field3138 = this->field3138 + 1;
+                    this->poseStateA = this->poseStateA + 1;
                     break;
                 }
                 if (this->animationFrame >= animationFrameCount) {
@@ -5546,7 +5546,7 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 this->gravity = 0.0;
-                this->field3138 = 10;
+                this->poseStateA = 10;
             }
 
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
@@ -5593,9 +5593,9 @@ void Character19::Slot06()
                 ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if ((this->animationFrame == 0x0d) && (this->field3138 > 0)) {
+                if ((this->animationFrame == 0x0d) && (this->poseStateA > 0)) {
                     this->animationFrame = this->animationFrame - 2;
-                    this->field3138 = this->field3138 - 1;
+                    this->poseStateA = this->poseStateA - 1;
                 }
                 if (this->animationFrame >= animationFrameCount) {
                     this->actionState = 0;
@@ -5869,9 +5869,9 @@ void Character19::Slot06()
                         this->attackCollisionResult = 0;
                     }
 
-                    if ((this->animationFrame == 0x0e) && (this->field3138 > 0)) {
+                    if ((this->animationFrame == 0x0e) && (this->poseStateA > 0)) {
                         this->animationFrame = this->animationFrame - 2;
-                        this->field3138 = this->field3138 - 1;
+                        this->poseStateA = this->poseStateA - 1;
                     }
 
                     if ((this->animationFrame == 0x1b) &&

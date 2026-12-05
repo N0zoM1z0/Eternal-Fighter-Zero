@@ -8,14 +8,14 @@ Character17::Character17(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "nayukiB");
     surfaceCount = 641;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    orbitAngle = 0;
+    orbitLevel = 0;
+    orbitGauge = 0;
+    orbitScale = 0;
     grabAnchorOffsetX[0] = -5;
     grabAnchorOffsetY[0] = -61;
     grabAnchorOffsetX[1] = 8;
@@ -35,8 +35,8 @@ Character17::Character17(Secondary **opponent, Context *context, Video *video,
     commands[5] = 3;
     commands[6] = 6;
     for (int i = 0; i < 64; ++i) {
-        field3158[i] = 0;
-        field3258[i] = 0;
-        field3358[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

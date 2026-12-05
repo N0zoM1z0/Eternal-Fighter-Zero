@@ -10,67 +10,67 @@ Character24::Character24(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, mizukaResourceName);
     surfaceCount = 668;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -13;
     grabAnchorOffsetY[0] = -60;
     grabAnchorOffsetX[1] = 14;
     grabAnchorOffsetY[1] = 0;
-    field3448 = 0;
-    field344c = 0;
-    field3450 = 0;
-    field3454 = 0;
-    field3458 = 0;
+    summonState = 0;
+    summonTriggerFlag = 0;
+    savedEffectDirection = 0;
+    effectChainActive = 0;
+    flightActive = 0;
     commandCount = 6;
     commands[0] = 6;
     commands[1] = 1;
     commands[2] = 7;
     commands[10] = 18;
     for (int i = 0; i < 64; ++i) {
-        field3148[i] = 0;
-        field3248[i] = 0;
-        field3348[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }
 
 void Character24::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -13;
     grabAnchorOffsetY[0] = -60;
     grabAnchorOffsetX[1] = 14;
     grabAnchorOffsetY[1] = 0;
-    field3448 = 0;
-    field344c = 0;
-    field3450 = 0;
-    field3454 = 0;
-    field3458 = 0;
+    summonState = 0;
+    summonTriggerFlag = 0;
+    savedEffectDirection = 0;
+    effectChainActive = 0;
+    flightActive = 0;
     for (int i = 0; i < 64; ++i) {
-        field3148[i] = 0;
-        field3248[i] = 0;
-        field3348[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character24::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character24::RemoveLocalEffect(short slot)
 {
-    field3148[slot] = 0;
-    field3248[slot] = 0;
-    field3348[slot] = 0;
+    localEffectA[slot] = 0;
+    localEffectB[slot] = 0;
+    localEffectC[slot] = 0;
     Secondary::RemoveLocalEffect(slot);
 }
 
@@ -91,7 +91,7 @@ void Character24::Slot04()
         stateGroupCBufferFrames = 0;
     }
     if (positionY == 0.0) {
-        field3458 = 0;
+        flightActive = 0;
     }
     if (((recognizedCommand == 0x34) && ((((icGauge >= 500.0 || ('\0' < icActive)) && (1 < (int)attackCollisionResult)) &&
         ((attackCollisionResult != 6 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))))) &&
@@ -283,7 +283,7 @@ void Character24::Slot04()
             if (((((((*opponentSlot)->positionX - positionX) * (1 - recognizedCommand * 2) < 0.0 ) ||
                 (((*opponentSlot)->positionX - positionX == 0.0 && ((int)facing == ((1 - recognizedCommand * 2) * -1))) ))
                 && (sequences[actionState].cancelThreshold <= sequences[165].cancelRank)) && ((actionState != 0xaa &&
-                (((positionY < -40.0 || (0 < (int)field3458)) && ((sequences[actionState].data[animationFrame].frameFlags &
+                (((positionY < -40.0 || (0 < (int)flightActive)) && ((sequences[actionState].data[animationFrame].frameFlags &
                 8) > 0)))))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState <
                 200)))) {
                 if (actionState != 0xa5) {
@@ -494,7 +494,7 @@ void Character24::Slot04()
     if (((((int)movementRestrictionLevel < 2) && ((((buttonPulse[3] == '\x01' || ((actionBufferedInput & 0x80) != 0)) || ((stateGroupCBufferedInput & 0x80)
         != 0)) && ((sequences[actionState].cancelThreshold <= sequences[179].cancelRank &&
         ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))))) && (((actionState >= 200 && ((attackCollisionResult >= 2
-        && (attackCollisionResult != 6)))) || (actionState < 200)))) && (field3458 <= 0)) {
+        && (attackCollisionResult != 6)))) || (actionState < 200)))) && (flightActive <= 0)) {
         ResetPose();
         ClearBufferedButtons();
         actionState = 0xb3;

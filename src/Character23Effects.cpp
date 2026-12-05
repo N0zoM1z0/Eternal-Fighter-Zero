@@ -19,8 +19,8 @@ void Character23::Slot07()
             ResetLocalEffectSpawn(&spawn);
             switch(effects[i].type) {
             case 400:
-                field314c = (int(effects[i].y));
-                field3148 = (int(effects[i].x));
+                trackedEffectY = (int(effects[i].y));
+                trackedEffectX = (int(effects[i].x));
                 effects[i].direction = facing;
                 if ((actionState == 0x100) && (animationFrame == 5)) {
                     effects[i].type = 0x199;
@@ -124,11 +124,11 @@ void Character23::Slot07()
                 }
                 break;
             case 0x193:
-                field346c = 1;
+                activeSpecialFlagA = 1;
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3258[i] == 0)) {
+                    (effects[i].tick == 0)) && (localEffectB[i] == 0)) {
                     effects[i].remainingHitCount = 1;
-                    ++field3258[i];
+                    ++localEffectB[i];
                 }
                 if (effects[i].frame == 1) {
                     if (((((*opponentSlot)->positionX <
@@ -147,14 +147,14 @@ void Character23::Slot07()
                         (animationFrame <= 1)) ||
                         ((effects[i].collisionState == 4 || (effects[i].collisionState == 5)))) {
                         RemoveLocalEffect((short)i);
-                        field346c = 0;
+                        activeSpecialFlagA = 0;
                         break;
                     }
                 }
-                if ((effects[i].collisionState == 3) && (field3158[i] == 0)) {
+                if ((effects[i].collisionState == 3) && (localEffectA[i] == 0)) {
                     (*opponentSlot)->hitstopFrames = 0x3c;
                     effects[i].hitstopFrames = 0x3c;
-                    ++field3158[i];
+                    ++localEffectA[i];
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -163,21 +163,21 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame == 2) {
                         RemoveLocalEffect((short)i);
-                        field346c = 0;
+                        activeSpecialFlagA = 0;
                         break;
                     }
                     else if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
-                        field346c = 0;
+                        activeSpecialFlagA = 0;
                     }
                 }
                 break;
             case 0x194:
-                field3470 = 1;
+                activeSpecialFlagB = 1;
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3258[i] == 0)) {
+                    (effects[i].tick == 0)) && (localEffectB[i] == 0)) {
                     effects[i].remainingHitCount = 1;
-                    ++field3258[i];
+                    ++localEffectB[i];
                 }
                 if (effects[i].frame == 1) {
                     if ((((((*opponentSlot)->positionX <
@@ -196,14 +196,14 @@ void Character23::Slot07()
                         (animationFrame <= 1)) ||
                         ((effects[i].collisionState == 4 || (effects[i].collisionState == 5)))) {
                         RemoveLocalEffect((short)i);
-                        field3470 = 0;
+                        activeSpecialFlagB = 0;
                         break;
                     }
                 }
-                if ((effects[i].collisionState == 3) && (field3158[i] == 0)) {
+                if ((effects[i].collisionState == 3) && (localEffectA[i] == 0)) {
                     (*opponentSlot)->hitstopFrames = 0x3c;
                     effects[i].hitstopFrames = 0x3c;
-                    ++field3158[i];
+                    ++localEffectA[i];
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -212,20 +212,20 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame == 2) {
                         RemoveLocalEffect((short)i);
-                        field3470 = 0;
+                        activeSpecialFlagB = 0;
                     }
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
-                        field3470 = 0;
+                        activeSpecialFlagB = 0;
                     }
                 }
                 break;
             case 0x195:
-                field3474 = 1;
+                activeSpecialFlagC = 1;
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3258[i] == 0)) {
+                    (effects[i].tick == 0)) && (localEffectB[i] == 0)) {
                     effects[i].remainingHitCount = 1;
-                    ++field3258[i];
+                    ++localEffectB[i];
                 }
                 if (effects[i].frame == 1) {
                     if (((((*opponentSlot)->positionX <
@@ -243,13 +243,13 @@ void Character23::Slot07()
                     if ((((actionState == 0xfc) && (animationFrame <= 1)) ||
                         (effects[i].collisionState == 4)) || (effects[i].collisionState == 5)) {
                         RemoveLocalEffect((short)i);
-                        field3474 = 0;
+                        activeSpecialFlagC = 0;
                     }
                 }
-                if ((effects[i].collisionState == 3) && (field3158[i] == 0)) {
+                if ((effects[i].collisionState == 3) && (localEffectA[i] == 0)) {
                     (*opponentSlot)->hitstopFrames = 0x5a;
                     effects[i].hitstopFrames = 0x5a;
-                    ++field3158[i];
+                    ++localEffectA[i];
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -258,21 +258,21 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame == 2) {
                         RemoveLocalEffect((short)i);
-                        field3474 = 0;
+                        activeSpecialFlagC = 0;
                         break;
                     }
                     else if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
-                        field3474 = 0;
+                        activeSpecialFlagC = 0;
                     }
                 }
                 break;
             case 0x196:
-                field3478 = 1;
+                activeSpecialFlagD = 1;
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3258[i] == 0)) {
+                    (effects[i].tick == 0)) && (localEffectB[i] == 0)) {
                     effects[i].remainingHitCount = 1;
-                    ++field3258[i];
+                    ++localEffectB[i];
                 }
                 if ((effects[i].frame == 0) &&
                     (0x14 < effects[i].tick)) {
@@ -293,7 +293,7 @@ void Character23::Slot07()
                         spawn.layer = 1;
                         contextOwner->EmitEffect(&spawn);
                         RemoveLocalEffect((short)i);
-                        field3478 = 0;
+                        activeSpecialFlagD = 0;
                         break;
                     }
                 }
@@ -308,25 +308,25 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame == 1) {
                         RemoveLocalEffect((short)i);
-                        field3478 = 0;
+                        activeSpecialFlagD = 0;
                     }
                     if ((effects[i].frame == 0xc) &&
-                        (field3258[i] < 3)) {
+                        (localEffectB[i] < 3)) {
                         effects[i].frame -= 2;
-                        ++field3258[i];
+                        ++localEffectB[i];
                     }
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
-                        field3478 = 0;
+                        activeSpecialFlagD = 0;
                     }
                 }
                 break;
             case 0x197:
-                field347c = 1;
+                activeSpecialFlagE = 1;
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3258[i] == 0)) {
+                    (effects[i].tick == 0)) && (localEffectB[i] == 0)) {
                     effects[i].remainingHitCount = 1;
-                    ++field3258[i];
+                    ++localEffectB[i];
                 }
                 if ((effects[i].frame == 0) &&
                     (0x14 < effects[i].tick)) {
@@ -347,7 +347,7 @@ void Character23::Slot07()
                         spawn.layer = 1;
                         contextOwner->EmitEffect(&spawn);
                         RemoveLocalEffect((short)i);
-                        field347c = 0;
+                        activeSpecialFlagE = 0;
                         break;
                     }
                 }
@@ -362,25 +362,25 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame == 1) {
                         RemoveLocalEffect((short)i);
-                        field347c = 0;
+                        activeSpecialFlagE = 0;
                     }
                     if ((effects[i].frame == 0xc) &&
-                        (field3258[i] < 3)) {
+                        (localEffectB[i] < 3)) {
                         effects[i].frame -= 2;
-                        ++field3258[i];
+                        ++localEffectB[i];
                     }
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
-                        field347c = 0;
+                        activeSpecialFlagE = 0;
                     }
                 }
                 break;
             case 0x198:
-                field3480 = 1;
+                activeSpecialFlagF = 1;
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3258[i] == 0)) {
+                    (effects[i].tick == 0)) && (localEffectB[i] == 0)) {
                     effects[i].remainingHitCount = 1;
-                    ++field3258[i];
+                    ++localEffectB[i];
                 }
                 if ((effects[i].frame == 0) &&
                     (0x14 < effects[i].tick)) {
@@ -393,7 +393,7 @@ void Character23::Slot07()
                     if (((actionState == 0xff) && (animationFrame == 0)) ||
                         ((effects[i].collisionState == 4 || (effects[i].collisionState == 5)))) {
                         RemoveLocalEffect((short)i);
-                        field3480 = 0;
+                        activeSpecialFlagF = 0;
                         break;
                     }
                 }
@@ -408,18 +408,18 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame == 1) {
                         RemoveLocalEffect((short)i);
-                        field3480 = 0;
+                        activeSpecialFlagF = 0;
                     }
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
-                        field3480 = 0;
+                        activeSpecialFlagF = 0;
                     }
                 }
                 break;
             case 0x199:
-                field3148 = (int(effects[i].x));
-                field314c = (int(effects[i].y));
-                field3150 = 1;
+                trackedEffectX = (int(effects[i].x));
+                trackedEffectY = (int(effects[i].y));
+                trackedEffectActive = 1;
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
                     effects[i].vx = 0.0;
@@ -452,14 +452,14 @@ void Character23::Slot07()
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                         effects[i].type = 400;
-                        field3150 = 0;
+                        trackedEffectActive = 0;
                     }
                 }
                 break;
             case 0x19a:
-                field3148 = (int(effects[i].x));
-                field314c = (int(effects[i].y));
-                field3150 = 1;
+                trackedEffectX = (int(effects[i].x));
+                trackedEffectY = (int(effects[i].y));
+                trackedEffectActive = 1;
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
                     effects[i].vx = 0.0;
@@ -492,14 +492,14 @@ void Character23::Slot07()
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                         effects[i].type = 400;
-                        field3150 = 0;
+                        trackedEffectActive = 0;
                     }
                 }
                 break;
             case 0x19b:
-                field3148 = (int(effects[i].x));
-                field314c = (int(effects[i].y));
-                field3150 = 1;
+                trackedEffectX = (int(effects[i].x));
+                trackedEffectY = (int(effects[i].y));
+                trackedEffectActive = 1;
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
                     effects[i].vx = 0.0;
@@ -542,14 +542,14 @@ void Character23::Slot07()
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                         effects[i].type = 400;
-                        field3150 = 0;
+                        trackedEffectActive = 0;
                     }
                 }
                 break;
             case 0x19c:
-                effects[i].x = (double)field3148;
-                effects[i].y = (double)field314c;
-                if (field314c > 0) {
+                effects[i].x = (double)trackedEffectX;
+                effects[i].y = (double)trackedEffectY;
+                if (trackedEffectY > 0) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -593,12 +593,12 @@ void Character23::Slot07()
             case 0x19e:
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
-                    field3158[i] = 0;
+                    localEffectA[i] = 0;
                 }
                 if (((0x31 < actionState) && (actionState < 0x96)) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) {
-                    field3158[i] = 1;
+                    localEffectA[i] = 1;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -606,7 +606,7 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 10) &&
-                        (field3158[i] != 1)) {
+                        (localEffectA[i] != 1)) {
                         spawn.type = 0x1c8;
                         spawn.x = effects[i].x;
                         spawn.y = effects[i].y;
@@ -621,16 +621,16 @@ void Character23::Slot07()
                 }
                 break;
             case 0x19f:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vx = 0.125;
                     effects[i].vy = -1.35;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if (((((0x31 < actionState) && (actionState < 0x96)) ||
-                    ((0x14 < field3358[i] ||
-                    ((0 < effects[i].collisionState || (0x4b0 < field3258[i])))))) ||
+                    ((0x14 < localEffectC[i] ||
+                    ((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])))))) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) ||
                     ((effects[i].x > 760.0 ||
@@ -641,27 +641,27 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        if (field345c == 0) {
-                            field345c = 3000;
+                        ++poisonLevel;
+                        if (poisonTimer == 0) {
+                            poisonTimer = 3000;
                         }
                         else {
-                            field345c = field345c + 1000;
-                            if (3000 < field345c) {
-                                field345c = 3000;
+                            poisonTimer = poisonTimer + 1000;
+                            if (3000 < poisonTimer) {
+                                poisonTimer = 3000;
                             }
                         }
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
-                if ((field3158[i] == 1) &&
+                if ((localEffectA[i] == 1) &&
                     (effects[i].vy =
                     effects[i].vy + 0.01,
                     effects[i].vy > 0.0)) {
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].ay = 0.01;
                 }
                 if (effects[i].vy > 0.5) {
@@ -670,7 +670,7 @@ void Character23::Slot07()
                 if (effects[i].vy < -0.5) {
                     effects[i].ay = 0.01;
                 }
-                if (1 < field3158[i]) {
+                if (1 < localEffectA[i]) {
                     effects[i].vy =
                     effects[i].vy +
                     effects[i].ay;
@@ -682,7 +682,7 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        ++field3358[i];
+                        ++localEffectC[i];
                     }
                 }
                 break;
@@ -716,12 +716,12 @@ void Character23::Slot07()
             case 0x1a1:
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
-                    field3158[i] = 0;
+                    localEffectA[i] = 0;
                 }
                 if (((0x31 < actionState) && (actionState < 0x96)) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) {
-                    field3158[i] = 1;
+                    localEffectA[i] = 1;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -729,7 +729,7 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 10) &&
-                        (field3158[i] != 1)) {
+                        (localEffectA[i] != 1)) {
                         spawn.type = 0x1c9;
                         spawn.x = effects[i].x;
                         spawn.y = effects[i].y;
@@ -744,16 +744,16 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1a2:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vx = 0.15;
                     effects[i].vy = -1.5;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if (((((0x31 < actionState) && (actionState < 0x96)) ||
-                    ((6 < field3358[i] ||
-                    ((0 < effects[i].collisionState || (0x4b0 < field3258[i])))))) ||
+                    ((6 < localEffectC[i] ||
+                    ((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])))))) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) ||
                     ((effects[i].x > 760.0 ||
@@ -764,28 +764,28 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        if (field345c == 0) {
-                            field345c = 3000;
+                        ++poisonLevel;
+                        if (poisonTimer == 0) {
+                            poisonTimer = 3000;
                         }
                         else {
-                            field345c = field345c + 1000;
-                            if (3000 < field345c) {
-                                field345c = 3000;
+                            poisonTimer = poisonTimer + 1000;
+                            if (3000 < poisonTimer) {
+                                poisonTimer = 3000;
                             }
                         }
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
                 else {
-                    if ((field3158[i] == 1) &&
+                    if ((localEffectA[i] == 1) &&
                         (effects[i].vy =
                         effects[i].vy + 0.01,
                         effects[i].vy > 0.0)) {
-                        ++field3158[i];
+                        ++localEffectA[i];
                         effects[i].ay = 0.01;
                     }
                     if (effects[i].vy > 0.7) {
@@ -794,7 +794,7 @@ void Character23::Slot07()
                     if (effects[i].vy < -0.5) {
                         effects[i].ay = 0.01;
                     }
-                    if (1 < field3158[i]) {
+                    if (1 < localEffectA[i]) {
                         effects[i].vy =
                         effects[i].vy +
                         effects[i].ay;
@@ -806,7 +806,7 @@ void Character23::Slot07()
                         effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
-                            ++field3358[i];
+                            ++localEffectC[i];
                         }
                     }
                 }
@@ -841,12 +841,12 @@ void Character23::Slot07()
             case 0x1a4:
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
-                    field3158[i] = 0;
+                    localEffectA[i] = 0;
                 }
                 if (((0x31 < actionState) && (actionState < 0x96)) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) {
-                    field3158[i] = 1;
+                    localEffectA[i] = 1;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -854,7 +854,7 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 10) &&
-                        (field3158[i] != 1)) {
+                        (localEffectA[i] != 1)) {
                         spawn.type = 0x1ca;
                         spawn.x = effects[i].x;
                         spawn.y = effects[i].y;
@@ -869,16 +869,16 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1a5:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vx = 0.2;
                     effects[i].vy = -1.5;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if ((((0x31 < actionState) && (actionState < 0x96)) ||
-                    (0x12 < field3358[i])) ||
-                    (((((0 < effects[i].collisionState || (0x4b0 < field3258[i])) ||
+                    (0x12 < localEffectC[i])) ||
+                    (((((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) ||
                     (effects[i].x > 760.0)) ||
@@ -889,27 +889,27 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        if (field345c == 0) {
-                            field345c = 3000;
+                        ++poisonLevel;
+                        if (poisonTimer == 0) {
+                            poisonTimer = 3000;
                         }
                         else {
-                            field345c = field345c + 1000;
-                            if (3000 < field345c) {
-                                field345c = 3000;
+                            poisonTimer = poisonTimer + 1000;
+                            if (3000 < poisonTimer) {
+                                poisonTimer = 3000;
                             }
                         }
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
-                if ((field3158[i] == 1) &&
+                if ((localEffectA[i] == 1) &&
                     (effects[i].vy =
                     effects[i].vy + 0.01,
                     effects[i].vy > 0.0)) {
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].ay = 0.01;
                 }
                 if (effects[i].vy > 0.58) {
@@ -918,7 +918,7 @@ void Character23::Slot07()
                 if (effects[i].vy < -0.5) {
                     effects[i].ay = 0.01;
                 }
-                if (1 < field3158[i]) {
+                if (1 < localEffectA[i]) {
                     effects[i].vy =
                     effects[i].vy +
                     effects[i].ay;
@@ -930,21 +930,21 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        ++field3358[i];
+                        ++localEffectC[i];
                     }
                 }
                 break;
             case 0x1a6:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vx = 0.4;
                     effects[i].vy = -1.7;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if (((((0x31 < actionState) && (actionState < 0x96)) ||
-                    (0x12 < field3358[i])) ||
-                    (((0 < effects[i].collisionState || (0x4b0 < field3258[i])) ||
+                    (0x12 < localEffectC[i])) ||
+                    (((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))))) ||
                     ((effects[i].x > 760.0 ||
@@ -955,27 +955,27 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        if (field345c == 0) {
-                            field345c = 3000;
+                        ++poisonLevel;
+                        if (poisonTimer == 0) {
+                            poisonTimer = 3000;
                         }
                         else {
-                            field345c = field345c + 1000;
-                            if (3000 < field345c) {
-                                field345c = 3000;
+                            poisonTimer = poisonTimer + 1000;
+                            if (3000 < poisonTimer) {
+                                poisonTimer = 3000;
                             }
                         }
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
-                if ((field3158[i] == 1) &&
+                if ((localEffectA[i] == 1) &&
                     (effects[i].vy =
                     effects[i].vy + 0.01,
                     effects[i].vy > 0.0)) {
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].ay = 0.01;
                 }
                 if (effects[i].vy > 0.58) {
@@ -984,7 +984,7 @@ void Character23::Slot07()
                 if (effects[i].vy < -0.5) {
                     effects[i].ay = 0.01;
                 }
-                if (1 < field3158[i]) {
+                if (1 < localEffectA[i]) {
                     effects[i].vy =
                     effects[i].vy +
                     effects[i].ay;
@@ -996,21 +996,21 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        ++field3358[i];
+                        ++localEffectC[i];
                     }
                 }
                 break;
             case 0x1a7:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vx = 0.3;
                     effects[i].vy = -1.6;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if (((((0x31 < actionState) && (actionState < 0x96)) ||
-                    (0x12 < field3358[i])) ||
-                    ((0 < effects[i].collisionState || (0x4b0 < field3258[i])))) ||
+                    (0x12 < localEffectC[i])) ||
+                    ((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])))) ||
                     (((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))) ||
                     ((effects[i].x > 760.0 ||
@@ -1021,19 +1021,19 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        field345c = 3000;
+                        ++poisonLevel;
+                        poisonTimer = 3000;
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
-                if ((field3158[i] == 1) &&
+                if ((localEffectA[i] == 1) &&
                     (effects[i].vy =
                     effects[i].vy + 0.01,
                     effects[i].vy > 0.0)) {
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].ay = 0.01;
                 }
                 if (effects[i].vy > 0.7) {
@@ -1042,7 +1042,7 @@ void Character23::Slot07()
                 if (effects[i].vy < -0.5) {
                     effects[i].ay = 0.01;
                 }
-                if (1 < field3158[i]) {
+                if (1 < localEffectA[i]) {
                     effects[i].vy =
                     effects[i].vy +
                     effects[i].ay;
@@ -1054,7 +1054,7 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        ++field3358[i];
+                        ++localEffectC[i];
                     }
                 }
                 break;
@@ -1070,18 +1070,18 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1a9:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].remainingHitCount = 1;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].vy = -1.5;
                 }
                 effects[i].vy =
                 effects[i].vy + 0.035;
                 if (effects[i].collisionState == 3) {
-                    ++field3460;
-                    field345c = 3000;
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    ++poisonLevel;
+                    poisonTimer = 3000;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     effects[i].collisionState = 0;
                 }
@@ -1126,18 +1126,18 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1aa:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].remainingHitCount = 1;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].vy = -1.5;
                 }
                 effects[i].vy =
                 effects[i].vy + 0.035;
                 if (effects[i].collisionState == 3) {
-                    field3460 = field3460 + 3;
-                    field345c = 3000;
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    poisonLevel = poisonLevel + 3;
+                    poisonTimer = 3000;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     effects[i].collisionState = 0;
                 }
@@ -1182,18 +1182,18 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1ab:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].remainingHitCount = 1;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].vy = -1.5;
                 }
                 effects[i].vy =
                 effects[i].vy + 0.035;
                 if (effects[i].collisionState == 3) {
-                    field3460 = field3460 + 5;
-                    field345c = 3000;
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    poisonLevel = poisonLevel + 5;
+                    poisonTimer = 3000;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     effects[i].collisionState = 0;
                 }
@@ -1238,8 +1238,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1ac:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 0x28)) * 0.1 + -2.0;
                     effects[i].vy =
@@ -1284,8 +1284,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1ad:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 0x28)) * 0.1 + -2.0;
                     effects[i].vy =
@@ -1330,8 +1330,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1ae:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 0x28)) * 0.1 + -2.0;
                     effects[i].vy =
@@ -1376,8 +1376,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1af:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 0x14)) * 0.1 + -1.0;
                     effects[i].vy =
@@ -1398,8 +1398,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1b0:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 0x14)) * 0.1 + -1.0;
                     effects[i].vy =
@@ -1420,8 +1420,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1b1:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 0x14)) * 0.1 + -1.0;
                     effects[i].vy =
@@ -1442,8 +1442,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1b2:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 0x14)) * 0.1 + -1.0;
                     effects[i].vy =
@@ -1509,8 +1509,8 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 8) &&
-                        (field3158[i] < 0x14)) {
-                        ++field3158[i];
+                        (localEffectA[i] < 0x14)) {
+                        ++localEffectA[i];
                         --effects[i].frame;
                     }
                     if (effects[i].frame >= frameCount) {
@@ -1523,8 +1523,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1b5:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 10)) * 0.1 + 1.0;
                     effects[i].vy =
@@ -1568,8 +1568,8 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 9) &&
-                        (field3158[i] < 0x14)) {
-                        ++field3158[i];
+                        (localEffectA[i] < 0x14)) {
+                        ++localEffectA[i];
                         --effects[i].frame;
                     }
                     if (effects[i].frame >= frameCount) {
@@ -1582,8 +1582,8 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1b7:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 10)) * 0.1 + 1.5;
                     effects[i].vy = (double)((unsigned short)RandomRange(0, 10)) * 0.1;
@@ -1632,7 +1632,7 @@ void Character23::Slot07()
                     spawn.group = 2;
                     spawn.layer = 0;
                     EmitLocalEffect(&spawn);
-                    ++field3154;
+                    ++spreadAngleStep;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -1640,20 +1640,20 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 3) &&
-                        (field3158[i] < 0xf)) {
-                        ++field3158[i];
+                        (localEffectA[i] < 0xf)) {
+                        ++localEffectA[i];
                         effects[i].frame -= 2;
                     }
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
-                        field3154 = 0;
+                        spreadAngleStep = 0;
                     }
                 }
                 break;
             case 0x1b9:
-                if (field3158[i] == 0) {
-                    ++field3158[i];
-                    effects[i].SetVelocityPolar((double)(45 - field3154 * 2),
+                if (localEffectA[i] == 0) {
+                    ++localEffectA[i];
+                    effects[i].SetVelocityPolar((double)(45 - spreadAngleStep * 2),
                         4.0);
                     effects[i].vx += (double)((unsigned short)RandomRange(0, 10)) * 0.1;
                     effects[i].vy += (double)((unsigned short)RandomRange(0, 10)) * 0.1;
@@ -1688,7 +1688,7 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1bb:
-                field3150 = 1;
+                trackedEffectActive = 1;
                 if (actionState != 0x139) {
                     effects[i].ignoreOwnerHitstun = 0;
                 }
@@ -1728,7 +1728,7 @@ void Character23::Slot07()
                     effects[i].frame = 0xf;
                     effects[i].ignoreOwnerHitstun = 0;
                 }
-                if ((0 < field3138) && (effects[i].frame == 0)) {
+                if ((0 < poseStateA) && (effects[i].frame == 0)) {
                     effects[i].frame = 1;
                     effects[i].tick = 0;
                     effects[i].remainingHitCount = 6;
@@ -1753,21 +1753,21 @@ void Character23::Slot07()
                         effects[i].collisionState = 0;
                     }
                     if ((effects[i].frame == 0x16) &&
-                        (field3158[i] < 10)) {
+                        (localEffectA[i] < 10)) {
                         effects[i].frame -= 4;
-                        ++field3158[i];
+                        ++localEffectA[i];
                     }
                     if (effects[i].frame >= frameCount) {
                         effects[i].tick = 0;
                         effects[i].frame = 0;
                         effects[i].type = 400;
-                        field3158[i] = 0;
-                        field3150 = 0;
+                        localEffectA[i] = 0;
+                        trackedEffectActive = 0;
                     }
                 }
                 break;
             case 0x1bc:
-                field3150 = 1;
+                trackedEffectActive = 1;
                 if (actionState != 0x13a) {
                     effects[i].ignoreOwnerHitstun = 0;
                 }
@@ -1818,7 +1818,7 @@ void Character23::Slot07()
                 }
                 if ((effects[i].frame == 0xe) &&
                     (effects[i].tick == 0)) {
-                    field3468 = 1;
+                    effectTriggerFlag = 1;
                 }
                 if ((effects[i].frame == 0x12) &&
                     (effects[i].tick == 0)) {
@@ -1838,14 +1838,14 @@ void Character23::Slot07()
                         effects[i].tick = 0;
                         effects[i].frame = 0;
                         effects[i].type = 400;
-                        field3158[i] = 0;
-                        field3468 = 0;
-                        field3150 = 0;
+                        localEffectA[i] = 0;
+                        effectTriggerFlag = 0;
+                        trackedEffectActive = 0;
                     }
                 }
                 break;
             case 0x1bd:
-                field3150 = 1;
+                trackedEffectActive = 1;
                 if (actionState != 0x13b) {
                     effects[i].ignoreOwnerHitstun = 0;
                 }
@@ -1924,9 +1924,9 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 9) &&
-                        (field3258[i] < 4)) {
+                        (localEffectB[i] < 4)) {
                         --effects[i].frame;
-                        ++field3258[i];
+                        ++localEffectB[i];
                     }
                     if (effects[i].frame == 0xb) {
                         effects[i].frame -= 2;
@@ -1935,10 +1935,10 @@ void Character23::Slot07()
                         effects[i].tick = 0;
                         effects[i].frame = 0;
                         effects[i].type = 400;
-                        field3158[i] = 0;
-                        field3258[i] = 0;
-                        field3468 = 0;
-                        field3150 = 0;
+                        localEffectA[i] = 0;
+                        localEffectB[i] = 0;
+                        effectTriggerFlag = 0;
+                        trackedEffectActive = 0;
                     }
                 }
                 break;
@@ -1954,7 +1954,7 @@ void Character23::Slot07()
                     effects[i].vy +
                     effects[i].ay;
                 }
-                if ((field3468 == 1) && (effects[i].frame == 0)) {
+                if ((effectTriggerFlag == 1) && (effects[i].frame == 0)) {
                     effects[i].frame = 1;
                     effects[i].tick = 0;
                     effects[i].remainingHitCount = 99;
@@ -2135,19 +2135,19 @@ void Character23::Slot07()
                 }
                 break;
             case 0x1c5:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vy = 0.15;
                     effects[i].vx = -1.0;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if ((((-75.0 <=
                     effects[i].vy +
                     effects[i].y) ||
                     (((0x31 < actionState && (actionState < 0x96)) ||
-                    (0x14 < field3358[i])))) ||
-                    (((0 < effects[i].collisionState || (0x4b0 < field3258[i])) ||
+                    (0x14 < localEffectC[i])))) ||
+                    (((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))))) ||
                     ((effects[i].x > 760.0 ||
@@ -2158,27 +2158,27 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        if (field345c == 0) {
-                            field345c = 3000;
+                        ++poisonLevel;
+                        if (poisonTimer == 0) {
+                            poisonTimer = 3000;
                         }
                         else {
-                            field345c = field345c + 1000;
-                            if (3000 < field345c) {
-                                field345c = 3000;
+                            poisonTimer = poisonTimer + 1000;
+                            if (3000 < poisonTimer) {
+                                poisonTimer = 3000;
                             }
                         }
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
-                if ((field3158[i] == 1) &&
+                if ((localEffectA[i] == 1) &&
                     (effects[i].vx =
                     effects[i].vx + 0.01,
                     effects[i].vx > 0.0)) {
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].ax = 0.01;
                 }
                 if (effects[i].vx > 0.7) {
@@ -2187,7 +2187,7 @@ void Character23::Slot07()
                 if (effects[i].vx < -0.7) {
                     effects[i].ax = 0.01;
                 }
-                if (1 < field3158[i]) {
+                if (1 < localEffectA[i]) {
                     effects[i].vx =
                     effects[i].vx +
                     effects[i].ax;
@@ -2199,21 +2199,21 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        ++field3358[i];
+                        ++localEffectC[i];
                     }
                 }
                 break;
             case 0x1c6:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vx = -0.3;
                     effects[i].vy = 0.0;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if ((((((0x31 < actionState) && (actionState < 0x96)) ||
-                    (6 < field3358[i])) ||
-                    ((0 < effects[i].collisionState || (0x4b0 < field3258[i])))) ||
+                    (6 < localEffectC[i])) ||
+                    ((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])))) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) ||
                     ((effects[i].x > 760.0 ||
@@ -2224,27 +2224,27 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        if (field345c == 0) {
-                            field345c = 3000;
+                        ++poisonLevel;
+                        if (poisonTimer == 0) {
+                            poisonTimer = 3000;
                         }
                         else {
-                            field345c = field345c + 1000;
-                            if (3000 < field345c) {
-                                field345c = 3000;
+                            poisonTimer = poisonTimer + 1000;
+                            if (3000 < poisonTimer) {
+                                poisonTimer = 3000;
                             }
                         }
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
-                if ((field3158[i] == 1) &&
+                if ((localEffectA[i] == 1) &&
                     (effects[i].vy =
                     effects[i].vy + 0.01,
                     effects[i].vy > 0.0)) {
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].ay = 0.01;
                 }
                 if (effects[i].vy > 0.7) {
@@ -2253,7 +2253,7 @@ void Character23::Slot07()
                 if (effects[i].vy < -0.7) {
                     effects[i].ay = 0.01;
                 }
-                if (1 < field3158[i]) {
+                if (1 < localEffectA[i]) {
                     effects[i].vy =
                     effects[i].vy +
                     effects[i].ay;
@@ -2265,17 +2265,17 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        ++field3358[i];
+                        ++localEffectC[i];
                     }
                 }
                 break;
             case 0x1c7:
-                if (field3158[i] == 0) {
+                if (localEffectA[i] == 0) {
                     effects[i].vy =
                     (double)((unsigned short)RandomRange(0, 0x14)) * 0.01 + 0.05;
                     effects[i].vx =
                     (double)((unsigned short)RandomRange(0, 200)) * 0.01 - 1.0;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].remainingHitCount = 1;
                     if (effects[i].vx > 0.0) {
                         effects[i].ax = -0.01;
@@ -2283,13 +2283,13 @@ void Character23::Slot07()
                         effects[i].ax = 0.01;
                     }
                 }
-                ++field3258[i];
+                ++localEffectB[i];
                 if (((((-75.0 <=
                     effects[i].vy +
                     effects[i].y) ||
                     ((0x31 < actionState && (actionState < 0x96)))) ||
-                    (0x14 < field3358[i])) ||
-                    (((0 < effects[i].collisionState || (0x4b0 < field3258[i])) ||
+                    (0x14 < localEffectC[i])) ||
+                    (((0 < effects[i].collisionState || (0x4b0 < localEffectB[i])) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))))) ||
                     ((effects[i].x > 760.0 ||
@@ -2300,19 +2300,19 @@ void Character23::Slot07()
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                     if (effects[i].collisionState == 3) {
-                        ++field3460;
-                        if (field345c == 0) {
-                            field345c = 3000;
+                        ++poisonLevel;
+                        if (poisonTimer == 0) {
+                            poisonTimer = 3000;
                         }
                         else {
-                            field345c = field345c + 1000;
-                            if (3000 < field345c) {
-                                field345c = 3000;
+                            poisonTimer = poisonTimer + 1000;
+                            if (3000 < poisonTimer) {
+                                poisonTimer = 3000;
                             }
                         }
                     }
-                    if (5 < field3460) {
-                        field3460 = 5;
+                    if (5 < poisonLevel) {
+                        poisonLevel = 5;
                     }
                     break;
                 }
@@ -2322,7 +2322,7 @@ void Character23::Slot07()
                 if (effects[i].vx < -1.0) {
                     effects[i].ax = 0.01;
                 }
-                if (0 < field3158[i]) {
+                if (0 < localEffectA[i]) {
                     effects[i].vx =
                     effects[i].vx +
                     effects[i].ax;
@@ -2334,7 +2334,7 @@ void Character23::Slot07()
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        ++field3358[i];
+                        ++localEffectC[i];
                     }
                 }
                 break;
@@ -2467,12 +2467,12 @@ void Character23::Slot07()
             case 0x1cb:
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
-                    field3158[i] = 0;
+                    localEffectA[i] = 0;
                 }
                 if (((0x31 < actionState) && (actionState < 0x96)) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) {
-                    field3158[i] = 1;
+                    localEffectA[i] = 1;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -2480,7 +2480,7 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 10) &&
-                        (field3158[i] != 1)) {
+                        (localEffectA[i] != 1)) {
                         spawn.type = 0x1c5;
                         spawn.x = effects[i].x;
                         spawn.y = effects[i].y;
@@ -2497,12 +2497,12 @@ void Character23::Slot07()
             case 0x1cc:
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
-                    field3158[i] = 0;
+                    localEffectA[i] = 0;
                 }
                 if (((0x31 < actionState) && (actionState < 0x96)) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) {
-                    field3158[i] = 1;
+                    localEffectA[i] = 1;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -2510,7 +2510,7 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 10) &&
-                        (field3158[i] != 1)) {
+                        (localEffectA[i] != 1)) {
                         spawn.type = 0x1c6;
                         spawn.x = effects[i].x;
                         spawn.y = effects[i].y;
@@ -2527,12 +2527,12 @@ void Character23::Slot07()
             case 0x1cd:
                 if ((effects[i].frame == 0) &&
                     (effects[i].tick == 0)) {
-                    field3158[i] = 0;
+                    localEffectA[i] = 0;
                 }
                 if (((0x31 < actionState) && (actionState < 0x96)) ||
                     ((0x108 < actionState &&
                     ((actionState < 0x10c && (animationFrame == 0)))))) {
-                    field3158[i] = 1;
+                    localEffectA[i] = 1;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
@@ -2540,7 +2540,7 @@ void Character23::Slot07()
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if ((effects[i].frame == 10) &&
-                        (field3158[i] != 1)) {
+                        (localEffectA[i] != 1)) {
                         spawn.type = 0x1c7;
                         spawn.x = effects[i].x;
                         spawn.y = effects[i].y;
@@ -2645,7 +2645,7 @@ void Character23::Slot07()
                     EmitLocalEffect(&spawn);
                     pendingContextSoundSlot = 0x22;
                     RemoveLocalEffect((short)i);
-                    field3144 = 0;
+                    freezeEffectActive = 0;
                     break;
                 }
                 ++effects[i].tick;
@@ -2660,10 +2660,10 @@ void Character23::Slot07()
                 break;
             case 0x1f1:
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3158[i] == 0)) {
-                    field3258[i] =
+                    (effects[i].tick == 0)) && (localEffectA[i] == 0)) {
+                    localEffectB[i] =
                     (unsigned int)(16000 < (std::rand())) * 0x28 + 0x50 + (unsigned int)(16000 < (std::rand())) * 0x14;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)(16000 < (std::rand())) * 1.2 + ((double)(16000 < (std::rand())) * 0.7) + ((double)(16000 < (std::rand())) * 1.7) + -1.8;
                     effects[i].vy =
@@ -2676,16 +2676,16 @@ void Character23::Slot07()
                     effects[i].vy =
                     -effects[i].vy;
                 }
-                if (field3258[i] < 10) {
+                if (localEffectB[i] < 10) {
                     effects[i].group = 1;
                 }
-                if (field3258[i] < 0) {
+                if (localEffectB[i] < 0) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
                 else {
                     ++effects[i].tick;
-                    --field3258[i];
+                    --localEffectB[i];
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
@@ -2698,10 +2698,10 @@ void Character23::Slot07()
                 break;
             case 0x1f2:
                 if (((effects[i].frame == 0) &&
-                    (effects[i].tick == 0)) && (field3158[i] == 0)) {
-                    field3258[i] =
+                    (effects[i].tick == 0)) && (localEffectA[i] == 0)) {
+                    localEffectB[i] =
                     (unsigned int)(16000 < (std::rand())) * 0x3c + 0x78 + (unsigned int)(16000 < (std::rand())) * 0x28;
-                    ++field3158[i];
+                    ++localEffectA[i];
                     effects[i].vx =
                     (double)(16000 < (std::rand())) + ((double)(16000 < (std::rand())) * 0.5) + (double)(16000 < (std::rand())) * 1.5 +
                     -1.5;
@@ -2715,16 +2715,16 @@ void Character23::Slot07()
                     effects[i].vy =
                     -effects[i].vy;
                 }
-                if (field3258[i] < 10) {
+                if (localEffectB[i] < 10) {
                     effects[i].group = 1;
                 }
-                if (field3258[i] < 0) {
+                if (localEffectB[i] < 0) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
                 else {
                     ++effects[i].tick;
-                    --field3258[i];
+                    --localEffectB[i];
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;

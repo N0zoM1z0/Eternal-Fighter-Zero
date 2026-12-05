@@ -1177,9 +1177,9 @@ void Character15::Slot06()
             icGauge = icGauge - 0.8;
         }
         if (((animationFrame == 0) && ((unsigned short)frameTick == 0)) &&
-            (field3138 == 0)) {
+            (poseStateA == 0)) {
             meter = meter + 0x1e;
-            ++field3138;
+            ++poseStateA;
             airActionLockFrames = airActionLockFrames + 0x78;
             velocityX = 0.5;
             velocityY = -2.5;
@@ -1499,11 +1499,11 @@ void Character15::Slot06()
             icGauge = icGauge - 0.8;
         }
         if (((animationFrame == 0) && ((unsigned short)frameTick == 0)) &&
-            (field3138 == 0)) {
+            (poseStateA == 0)) {
             pendingContextSoundSlot = 0x1e;
             velocityY = -0.45;
             velocityX = -0.1;
-            ++field3138;
+            ++poseStateA;
             meter = meter + 0x1e;
         }
         if ((animationFrame == 4) && ((unsigned short)frameTick == 0)) {
@@ -1522,9 +1522,9 @@ void Character15::Slot06()
         if ((unsigned short)frameTick >= frameDuration) {
             frameTick = 0;
             ++animationFrame;
-            if ((animationFrame == 4) && (field3138 < 8)) {
+            if ((animationFrame == 4) && (poseStateA < 8)) {
                 animationFrame = 0;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = animationFrame + -2;
@@ -1544,7 +1544,7 @@ void Character15::Slot06()
         break;
     case 83:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            if (field3144 == 0) {
+            if (freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int(positionX));
                 effect.y = (double)(int(positionY));
@@ -1553,7 +1553,7 @@ void Character15::Slot06()
                 effect.owner = 1;
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
-                field3144 = 1;
+                freezeEffectActive = 1;
             }
             if (icActive != '\0') {
                 icGauge = icGauge - 30.0;
@@ -1596,7 +1596,7 @@ void Character15::Slot06()
         break;
     case 84:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            if (field3144 == 0) {
+            if (freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int(positionX));
                 effect.y = (double)(int(positionY));
@@ -1605,7 +1605,7 @@ void Character15::Slot06()
                 effect.owner = 1;
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
-                field3144 = 1;
+                freezeEffectActive = 1;
             }
             if (icActive != '\0') {
                 icGauge = icGauge - 30.0;
@@ -1648,7 +1648,7 @@ void Character15::Slot06()
         break;
     case 85:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            if (field3144 == 0) {
+            if (freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int(positionX));
                 effect.y = (double)(int(positionY));
@@ -1657,7 +1657,7 @@ void Character15::Slot06()
                 effect.owner = 1;
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
-                field3144 = 1;
+                freezeEffectActive = 1;
             }
             if (icActive != '\0') {
                 icGauge = icGauge - 30.0;
@@ -1691,7 +1691,7 @@ void Character15::Slot06()
         break;
     case 86:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            if (field3144 == 0) {
+            if (freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int(positionX));
                 effect.y = (double)(int(positionY));
@@ -1700,9 +1700,9 @@ void Character15::Slot06()
                 effect.owner = 1;
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
-                field3144 = 1;
+                freezeEffectActive = 1;
             }
-            if (field3138 == 0) {
+            if (poseStateA == 0) {
                 if (icActive != '\0') {
                     icGauge = icGauge - 30.0;
                 }
@@ -1710,7 +1710,7 @@ void Character15::Slot06()
                 velocityX = knockbackVelocityX;
                 velocityY = knockbackVelocityY;
                 meter = meter + 0x1e;
-                ++field3138;
+                ++poseStateA;
             }
         }
         velocityY = velocityY + 0.06;
@@ -2180,7 +2180,7 @@ void Character15::Slot06()
             contextOwner->EmitEffect(&effect);
             remainingHitCount = 1;
             pendingContextSoundSlot = 0x3e;
-            ++field3138;
+            ++poseStateA;
         }
         ++frameTick;
         if ((unsigned short)frameTick >= frameDuration) {
@@ -2213,7 +2213,7 @@ void Character15::Slot06()
             remainingHitCount = 1;
             pendingContextSoundSlot = 0x3e;
             meter = meter + -1000;
-            ++field3138;
+            ++poseStateA;
         }
         velocityY = velocityY + gravity;
         if (positionY + velocityY > 0.0) {
@@ -2260,8 +2260,8 @@ void Character15::Slot06()
         }
         dashMomentumFlag = 1;
         ++frameTick;
-        ++field3138;
-        ++field313c;
+        ++poseStateA;
+        ++poseStateB;
         if ((unsigned short)frameTick >= frameDuration) {
             frameTick = 0;
             ++animationFrame;
@@ -2269,11 +2269,11 @@ void Character15::Slot06()
                 animationFrame = animationFrame + -2;
             }
         }
-        if ((inputX == facing) && (field313c >= 120)) {
+        if ((inputX == facing) && (poseStateB >= 120)) {
             actionState = 0xb2;
             ResetPose();
         }
-        if ((inputX != facing) && (field3138 >= 60)) {
+        if ((inputX != facing) && (poseStateA >= 60)) {
             actionState = 0xb2;
             ResetPose();
         }
@@ -2289,12 +2289,12 @@ void Character15::Slot06()
         }
         if (((animationFrame > 0) &&
             (0.0 <= velocityY + positionY)) &&
-            (field3138 == 0)) {
+            (poseStateA == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
             horizontalDeceleration = 0.0;
             positionY = 0.0;
-            ++field3138;
+            ++poseStateA;
             pendingContextSoundSlot = 9;
             animationFrame = 3;
             frameTick = 0;
@@ -2320,7 +2320,7 @@ void Character15::Slot06()
         break;
     case 165:
         if (((animationFrame == 0) && ((unsigned short)frameTick == 0)) &&
-            (field3138 == 0)) {
+            (poseStateA == 0)) {
             velocityX = 1.3;
             StartTrail(3);
             velocityY = 0.0;
@@ -2328,8 +2328,8 @@ void Character15::Slot06()
             pendingContextSoundSlot = 0x11;
         }
         ++frameTick;
-        ++field3138;
-        ++field313c;
+        ++poseStateA;
+        ++poseStateB;
         if ((unsigned short)frameTick >= frameDuration) {
             frameTick = 0;
             ++animationFrame;
@@ -2337,7 +2337,7 @@ void Character15::Slot06()
                 animationFrame = animationFrame + -2;
             }
         }
-        if ((inputX == facing) && (field313c >= 120)) {
+        if ((inputX == facing) && (poseStateB >= 120)) {
             actionState = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2346,7 +2346,7 @@ void Character15::Slot06()
                 velocityX = -velocityX;
             }
         }
-        if ((inputX != facing) && (field3138 >= 39)) {
+        if ((inputX != facing) && (poseStateA >= 39)) {
             actionState = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2358,7 +2358,7 @@ void Character15::Slot06()
         break;
     case 166:
         if (((animationFrame == 0) && ((unsigned short)frameTick == 0)) &&
-            (field3138 == 0)) {
+            (poseStateA == 0)) {
             velocityX = -1.3;
             velocityY = 0.0;
             gravity = 0.0;
@@ -2366,8 +2366,8 @@ void Character15::Slot06()
             pendingContextSoundSlot = 0x11;
         }
         ++frameTick;
-        ++field3138;
-        ++field313c;
+        ++poseStateA;
+        ++poseStateB;
         if ((unsigned short)frameTick >= frameDuration) {
             frameTick = 0;
             ++animationFrame;
@@ -2375,7 +2375,7 @@ void Character15::Slot06()
                 animationFrame = animationFrame + -2;
             }
         }
-        if (((int)inputX == -(int)facing) && (field313c >= 120)) {
+        if (((int)inputX == -(int)facing) && (poseStateB >= 120)) {
             actionState = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2384,7 +2384,7 @@ void Character15::Slot06()
                 velocityX = -velocityX;
             }
         }
-        if (((int)inputX != -(int)facing) && (field3138 >= 48)) {
+        if (((int)inputX != -(int)facing) && (poseStateA >= 48)) {
             actionState = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2498,8 +2498,8 @@ void Character15::Slot06()
         break;
     case 170:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            field3138 = (int(velocityX * 100.0));
-            field313c = (int(velocityY * 100.0));
+            poseStateA = (int(velocityX * 100.0));
+            poseStateB = (int(velocityY * 100.0));
             if (gravity == 0.0) {
                 gravity = 0.035;
             }
@@ -2509,10 +2509,10 @@ void Character15::Slot06()
             outgoingPushbackVelocityX = 0.0;
             hitstunFrames = 0x3c;
         }
-        if ((hitstunFrames == 0) && (field3140 == 0)) {
-            ++field3140;
-            velocityX = (double)field3138 * 0.01;
-            velocityY = (double)field313c * 0.01;
+        if ((hitstunFrames == 0) && (poseStateC == 0)) {
+            ++poseStateC;
+            velocityX = (double)poseStateA * 0.01;
+            velocityY = (double)poseStateB * 0.01;
         }
         if (hitstunFrames == 0) {
             velocityY = velocityY + gravity;
@@ -2535,8 +2535,8 @@ void Character15::Slot06()
         break;
     case 171:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            field3138 = (int(velocityX * 100.0));
-            field313c = (int(velocityY * 100.0));
+            poseStateA = (int(velocityX * 100.0));
+            poseStateB = (int(velocityY * 100.0));
             velocityX = 0.0;
             velocityY = 0.0;
             if (icActive == '\x01') {
@@ -2563,8 +2563,8 @@ void Character15::Slot06()
             attackCollisionResult = 0;
             if (animationFrame >= frameCount) {
                 actionState = 9;
-                velocityX = (double)field3138 * 0.01;
-                velocityY = (double)field313c * 0.01;
+                velocityX = (double)poseStateA * 0.01;
+                velocityY = (double)poseStateB * 0.01;
                 gravity = 0.035;
                 ResetPose();
             }
@@ -3646,7 +3646,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         ++frameTick;
@@ -3661,12 +3661,12 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if ((0 < attackCollisionResult) && (field3158 == 0)) {
+                if ((0 < attackCollisionResult) && (stanceMode == 0)) {
                     if (((unsigned short)RandomRange(0, 1000)) < 500) {
-                        field3158 = 1;
+                        stanceMode = 1;
                     }
                     else {
-                        field3158 = 2;
+                        stanceMode = 2;
                     }
                 }
                 ResetPose();
@@ -3678,7 +3678,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         ++frameTick;
@@ -3693,12 +3693,12 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if ((0 < attackCollisionResult) && (field3158 == 0)) {
+                if ((0 < attackCollisionResult) && (stanceMode == 0)) {
                     if (((unsigned short)RandomRange(0, 1000)) < 500) {
-                        field3158 = 1;
+                        stanceMode = 1;
                     }
                     else {
-                        field3158 = 2;
+                        stanceMode = 2;
                     }
                 }
                 ResetPose();
@@ -3729,7 +3729,7 @@ void Character15::Slot06()
             horizontalDeceleration = 0.0;
         }
         if (0 < attackCollisionResult) {
-            field3138 = 1;
+            poseStateA = 1;
         }
         ++frameTick;
         if ((unsigned short)frameTick >= frameDuration) {
@@ -3746,12 +3746,12 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if ((0 < field3138) && (field3158 == 0)) {
+                if ((0 < poseStateA) && (stanceMode == 0)) {
                     if (((unsigned short)RandomRange(0, 1000)) < 500) {
-                        field3158 = 1;
+                        stanceMode = 1;
                     }
                     else {
-                        field3158 = 2;
+                        stanceMode = 2;
                     }
                 }
                 ResetPose();
@@ -3790,8 +3790,8 @@ void Character15::Slot06()
                 contextOwner->EmitEffect(&effect);
                 velocityX = 3.0;
             }
-            if ((animationFrame == 7) && (field3138 < 2)) {
-                ++field3138;
+            if ((animationFrame == 7) && (poseStateA < 2)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
@@ -3882,8 +3882,8 @@ void Character15::Slot06()
                 contextOwner->EmitEffect(&effect);
                 velocityX = 3.2;
             }
-            if ((animationFrame == 7) && (field3138 < 2)) {
-                ++field3138;
+            if ((animationFrame == 7) && (poseStateA < 2)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 attackCollisionResult = 0;
                 break;
@@ -3983,9 +3983,9 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 7) && (field3138 < 4)) {
+            if ((animationFrame == 7) && (poseStateA < 4)) {
                 animationFrame = animationFrame + -2;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = 0;
@@ -4077,9 +4077,9 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 7) && (field3138 < 4)) {
+            if ((animationFrame == 7) && (poseStateA < 4)) {
                 animationFrame = animationFrame + -2;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = 0;
@@ -4171,9 +4171,9 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 7) && (field3138 < 4)) {
+            if ((animationFrame == 7) && (poseStateA < 4)) {
                 animationFrame = animationFrame + -2;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = 0;
@@ -4259,8 +4259,8 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 5) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 5) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
@@ -4355,8 +4355,8 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 6) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 6) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
@@ -4451,8 +4451,8 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 6) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 6) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
@@ -4485,20 +4485,20 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 9) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 9) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x10b;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
@@ -4525,20 +4525,20 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 9) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 9) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x10b;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
@@ -4565,20 +4565,20 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 9) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 9) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x10b;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
@@ -4613,20 +4613,20 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 10) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x10b;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
@@ -4661,32 +4661,32 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 10) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x10b;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
     case 267:
-        if (field3140 == 0) {
+        if (poseStateC == 0) {
             velocityX = velocityX * 0.5;
             if (velocityY < 0.0) {
                 velocityY = velocityY * 0.75;
             }
-            ++field3140;
+            ++poseStateC;
         }
-        if (((field313c == 0) && (animationFrame < 5)) &&
+        if (((poseStateB == 0) && (animationFrame < 5)) &&
             ((buttonPulse[0] == '\x01' ||
             (((buttonPulse[1] == '\x01' || (buttonPulse[2] == '\x01')) ||
             (buttonPulse[3] == '\x01')))))) {
@@ -4694,19 +4694,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x106;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x107;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x107;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -4715,13 +4715,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x108;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x108;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -4730,19 +4730,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x10a;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x109;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x109;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -4776,8 +4776,8 @@ void Character15::Slot06()
                 }
                 ResetPose();
                 FaceOpponent();
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -4797,7 +4797,7 @@ void Character15::Slot06()
             effect.group = 2;
             effect.owner = 1;
             EmitLocalEffect(&effect);
-            field3148 = 1;
+            specialEffectActiveA = 1;
             meter = meter + 0x19;
         }
         ++frameTick;
@@ -4826,7 +4826,7 @@ void Character15::Slot06()
             effect.group = 2;
             effect.owner = 1;
             EmitLocalEffect(&effect);
-            field3148 = 1;
+            specialEffectActiveA = 1;
             meter = meter + 0x19;
         }
         ++frameTick;
@@ -4837,8 +4837,8 @@ void Character15::Slot06()
             if (animationFrame >= frameCount) {
                 ResetPose();
                 actionState = 0;
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -4871,7 +4871,7 @@ void Character15::Slot06()
             effect.group = 2;
             effect.owner = 1;
             EmitLocalEffect(&effect);
-            field3148 = 1;
+            specialEffectActiveA = 1;
             meter = meter + 0x19;
         }
         ++frameTick;
@@ -4882,8 +4882,8 @@ void Character15::Slot06()
             if (animationFrame >= frameCount) {
                 ResetPose();
                 actionState = 0;
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -4912,7 +4912,7 @@ void Character15::Slot06()
             effect.group = 2;
             effect.owner = 1;
             EmitLocalEffect(&effect);
-            field314c = 1;
+            specialEffectActiveB = 1;
             meter = meter + 0x19;
             pendingCharacterSoundSlot = 3;
         }
@@ -4921,15 +4921,15 @@ void Character15::Slot06()
             frameTick = 0;
             ++animationFrame;
             attackCollisionResult = 3;
-            if ((animationFrame == 10) && (field3138 < 2)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 2)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
             }
             if (animationFrame >= frameCount) {
                 ResetPose();
                 actionState = 0;
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -4960,7 +4960,7 @@ void Character15::Slot06()
             effect.group = 2;
             effect.owner = 1;
             EmitLocalEffect(&effect);
-            field314c = 1;
+            specialEffectActiveB = 1;
             meter = meter + 0x19;
             pendingCharacterSoundSlot = 3;
         }
@@ -4969,15 +4969,15 @@ void Character15::Slot06()
             frameTick = 0;
             ++animationFrame;
             attackCollisionResult = 3;
-            if ((animationFrame == 10) && (field3138 < 2)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 2)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
             }
             if (animationFrame >= frameCount) {
                 ResetPose();
                 actionState = 0;
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -4987,7 +4987,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         ++frameTick;
@@ -5011,8 +5011,8 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
                 ResetPose();
             }
@@ -5023,7 +5023,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         if ((velocityX > 0.0) &&
@@ -5051,8 +5051,8 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
                 ResetPose();
             }
@@ -5082,7 +5082,7 @@ void Character15::Slot06()
             horizontalDeceleration = 0.0;
         }
         if (0 < attackCollisionResult) {
-            field3138 = 1;
+            poseStateA = 1;
         }
         if ((velocityX > 0.0) &&
             (velocityX = velocityX - 0.02500000037252903,
@@ -5120,8 +5120,8 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
                 ResetPose();
             }
@@ -5132,7 +5132,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         ++frameTick;
@@ -5161,8 +5161,8 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
                 ResetPose();
             }
@@ -5173,7 +5173,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         if ((velocityX > 0.0) &&
@@ -5215,8 +5215,8 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
                 ResetPose();
             }
@@ -5245,7 +5245,7 @@ void Character15::Slot06()
             horizontalDeceleration = 0.0;
         }
         if (0 < attackCollisionResult) {
-            field3138 = 1;
+            poseStateA = 1;
         }
         if ((velocityX > 0.0) &&
             (velocityX = velocityX - 0.02500000037252903,
@@ -5297,8 +5297,8 @@ void Character15::Slot06()
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
                 ResetPose();
             }
@@ -5309,7 +5309,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         ++frameTick;
@@ -5333,7 +5333,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = meter + 0x2d;
-            field3138 = 5;
+            poseStateA = 5;
             remainingHitCount = 1;
         }
         if ((velocityX > 0.0) &&
@@ -5381,7 +5381,7 @@ void Character15::Slot06()
             horizontalDeceleration = 0.0;
         }
         if (0 < attackCollisionResult) {
-            field3138 = 1;
+            poseStateA = 1;
         }
         if ((velocityX > 0.0) &&
             (velocityX = velocityX - 0.02500000037252903,
@@ -5408,14 +5408,14 @@ void Character15::Slot06()
         }
         break;
     case 282:
-        if (field3140 == 0) {
+        if (poseStateC == 0) {
             velocityX = velocityX * 0.5;
             if (velocityY < 0.0) {
                 velocityY = velocityY * 0.75;
             }
-            ++field3140;
+            ++poseStateC;
         }
-        if (((field313c == 0) && (animationFrame < 5)) &&
+        if (((poseStateB == 0) && (animationFrame < 5)) &&
             ((buttonPulse[0] == '\x01' ||
             (((buttonPulse[1] == '\x01' || (buttonPulse[2] == '\x01')) ||
             (buttonPulse[3] == '\x01')))))) {
@@ -5423,19 +5423,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x106;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x107;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x107;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -5444,13 +5444,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x108;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x108;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -5459,19 +5459,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x10a;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x109;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x109;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -5509,14 +5509,14 @@ void Character15::Slot06()
         }
         break;
     case 283:
-        if (field3140 == 0) {
+        if (poseStateC == 0) {
             velocityX = velocityX * 0.5;
             if (velocityY < 0.0) {
                 velocityY = velocityY * 0.75;
             }
-            ++field3140;
+            ++poseStateC;
         }
-        if (((field313c == 0) && (animationFrame < 5)) &&
+        if (((poseStateB == 0) && (animationFrame < 5)) &&
             ((buttonPulse[0] == '\x01' ||
             (((buttonPulse[1] == '\x01' || (buttonPulse[2] == '\x01')) ||
             (buttonPulse[3] == '\x01')))))) {
@@ -5524,19 +5524,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x106;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x107;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x107;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -5545,13 +5545,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x108;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x108;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -5560,19 +5560,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x10a;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x109;
-                    ++field313c;
+                    ++poseStateB;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x109;
-                    ++field313c;
+                    ++poseStateB;
                     facing = -facing;
                     return;
                 }
@@ -5624,7 +5624,7 @@ void Character15::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             remainingHitCount = 99;
-            field3150 = 0;
+            followupHitCount = 0;
             ResetFrame();
         }
         if ((velocityX > 0.0) &&
@@ -5632,10 +5632,10 @@ void Character15::Slot06()
             velocityX < 0.0)) {
             velocityX = 0.0;
         }
-        if ((attackCollisionResult == 3) && (field3150 == 0)) {
+        if ((attackCollisionResult == 3) && (followupHitCount == 0)) {
             (*opponentSlot)->hitstopFrames = 0xb4;
             hitstopFrames = 0x5a;
-            ++field3150;
+            ++followupHitCount;
         }
         if (attackCollisionResult == 3 && (*opponentSlot)->positionY < 0.0 && animationFrame < 10) {
             (*opponentSlot)->ResetPose();
@@ -5668,8 +5668,8 @@ void Character15::Slot06()
                 contextOwner->EmitEffect(&effect);
                 velocityX = 3.5;
             }
-            if ((animationFrame == 10) && (field3138 < 2)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 2)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
@@ -5677,21 +5677,21 @@ void Character15::Slot06()
                 animationFrame = 0x22;
                 break;
             }
-            if ((animationFrame == 0x14) && (field313c < 2)) {
+            if ((animationFrame == 0x14) && (poseStateB < 2)) {
                 animationFrame = 0xb;
-                ++field313c;
+                ++poseStateB;
             }
-            if ((animationFrame == 0x1f) && (field3140 < 3)) {
+            if ((animationFrame == 0x1f) && (poseStateC < 3)) {
                 animationFrame = 0x16;
-                ++field3140;
+                ++poseStateC;
                 attackCollisionResult = 0;
             }
             if ((animationFrame >= frameCount) ||
                 (animationFrame == 0x28)) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -5711,7 +5711,7 @@ void Character15::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             remainingHitCount = 99;
-            field3150 = 0;
+            followupHitCount = 0;
             ResetFrame();
         }
         if ((velocityX > 0.0) &&
@@ -5719,10 +5719,10 @@ void Character15::Slot06()
             velocityX < 0.0)) {
             velocityX = 0.0;
         }
-        if ((attackCollisionResult == 3) && (field3150 == 0)) {
+        if ((attackCollisionResult == 3) && (followupHitCount == 0)) {
             (*opponentSlot)->hitstopFrames = 0xb4;
             hitstopFrames = 0x5a;
-            ++field3150;
+            ++followupHitCount;
         }
         if (attackCollisionResult == 3 && (*opponentSlot)->positionY < 0.0 && animationFrame < 10) {
             (*opponentSlot)->ResetPose();
@@ -5765,8 +5765,8 @@ void Character15::Slot06()
                 contextOwner->EmitEffect(&effect);
                 velocityX = 4.0;
             }
-            if ((animationFrame == 10) && (field3138 < 2)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 2)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
@@ -5774,21 +5774,21 @@ void Character15::Slot06()
                 animationFrame = 0x28;
                 break;
             }
-            if ((animationFrame == 0x14) && (field313c < 3)) {
+            if ((animationFrame == 0x14) && (poseStateB < 3)) {
                 animationFrame = 0xb;
-                ++field313c;
+                ++poseStateB;
             }
-            if ((animationFrame == 0x1f) && (field3140 < 4)) {
+            if ((animationFrame == 0x1f) && (poseStateC < 4)) {
                 animationFrame = 0x16;
-                ++field3140;
+                ++poseStateC;
                 attackCollisionResult = 0;
             }
             if ((animationFrame >= frameCount) ||
                 (animationFrame == 0x28)) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -5808,7 +5808,7 @@ void Character15::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             remainingHitCount = 99;
-            field3150 = 0;
+            followupHitCount = 0;
             pendingContextSoundSlot = 0x25;
             ResetFrame();
         }
@@ -5818,10 +5818,10 @@ void Character15::Slot06()
             velocityX < 0.0)) {
             velocityX = 0.0;
         }
-        if ((attackCollisionResult == 3) && (field3150 == 0)) {
+        if ((attackCollisionResult == 3) && (followupHitCount == 0)) {
             (*opponentSlot)->hitstopFrames = 0xb4;
             hitstopFrames = 0x5a;
-            ++field3150;
+            ++followupHitCount;
             contextOwner->SetSceneTimer(0x5d);
         }
         if (attackCollisionResult == 3 && (*opponentSlot)->positionY < 0.0 && animationFrame < 10) {
@@ -5875,8 +5875,8 @@ void Character15::Slot06()
                 contextOwner->EmitEffect(&effect);
                 velocityX = 5.0;
             }
-            if ((animationFrame == 10) && (field3138 < 2)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 2)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
@@ -5884,29 +5884,29 @@ void Character15::Slot06()
                 animationFrame = 0x28;
                 break;
             }
-            if ((animationFrame == 0x14) && (field313c < 3)) {
+            if ((animationFrame == 0x14) && (poseStateB < 3)) {
                 animationFrame = 0xb;
-                ++field313c;
+                ++poseStateB;
             }
-            if ((animationFrame == 0x1f) && (field3140 < 8)) {
+            if ((animationFrame == 0x1f) && (poseStateC < 8)) {
                 animationFrame = 0x16;
-                ++field3140;
+                ++poseStateC;
                 attackCollisionResult = 0;
             }
             if ((animationFrame >= frameCount) ||
                 (animationFrame == 0x28)) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
             }
         }
         break;
     case 303:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            field3154 = 1;
-            field3150 = 0;
+            followupHitLimit = 1;
+            followupHitCount = 0;
             ResetFrame();
             hitstunFrames = 0x78;
             meter = meter + -1000;
@@ -5928,20 +5928,20 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -5949,13 +5949,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -5964,19 +5964,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6007,9 +6007,9 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0xb) && (field3138 < 4)) {
+            if ((animationFrame == 0xb) && (poseStateA < 4)) {
                 animationFrame = animationFrame + -2;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = 0;
@@ -6020,8 +6020,8 @@ void Character15::Slot06()
         break;
     case 304:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            field3154 = 2;
-            field3150 = 0;
+            followupHitLimit = 2;
+            followupHitCount = 0;
             ResetFrame();
             hitstunFrames = 0x78;
             meter = meter + -2000;
@@ -6043,20 +6043,20 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6064,13 +6064,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6079,19 +6079,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6122,9 +6122,9 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0xb) && (field3138 < 4)) {
+            if ((animationFrame == 0xb) && (poseStateA < 4)) {
                 animationFrame = animationFrame + -2;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = 0;
@@ -6136,8 +6136,8 @@ void Character15::Slot06()
     case 305:
         contextOwner->SetSceneTimer(0xf);
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            field3154 = 3;
-            field3150 = 0;
+            followupHitLimit = 3;
+            followupHitCount = 0;
             ResetFrame();
             hitstunFrames = 0x78;
             meter = meter + -3000;
@@ -6160,20 +6160,20 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6181,13 +6181,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6196,19 +6196,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6240,9 +6240,9 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0xb) && (field3138 < 4)) {
+            if ((animationFrame == 0xb) && (poseStateA < 4)) {
                 animationFrame = animationFrame + -2;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = 0;
@@ -6252,7 +6252,7 @@ void Character15::Slot06()
         }
         break;
     case 306:
-        if (field3154 == 3) {
+        if (followupHitLimit == 3) {
             contextOwner->SetSceneTimer(0xf);
         }
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
@@ -6260,27 +6260,27 @@ void Character15::Slot06()
             ResetFrame();
         }
         if ((((6 < animationFrame) && (animationFrame < 9)) &&
-            (field3150 < field3154 + 1)) &&
+            (followupHitCount < followupHitLimit + 1)) &&
             (((buttonPulse[0] == '\x01' || (buttonPulse[1] == '\x01')
             ) || ((buttonPulse[2] == '\x01' || (buttonPulse[3] == '\x01')))))) {
             if (inputY == -1) {
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6288,13 +6288,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6303,19 +6303,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6339,25 +6339,25 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 9) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 9) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x137;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
     case 307:
-        if (field3154 == 3) {
+        if (followupHitLimit == 3) {
             contextOwner->SetSceneTimer(0xf);
         }
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
@@ -6365,27 +6365,27 @@ void Character15::Slot06()
             ResetFrame();
         }
         if ((((6 < animationFrame) && (animationFrame < 9)) &&
-            (field3150 < field3154 + 1)) &&
+            (followupHitCount < followupHitLimit + 1)) &&
             (((buttonPulse[0] == '\x01' || (buttonPulse[1] == '\x01')
             ) || ((buttonPulse[2] == '\x01' || (buttonPulse[3] == '\x01')))))) {
             if (inputY == -1) {
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6393,13 +6393,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6408,19 +6408,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6444,25 +6444,25 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 9) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 9) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x137;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
     case 308:
-        if (field3154 == 3) {
+        if (followupHitLimit == 3) {
             contextOwner->SetSceneTimer(0xf);
         }
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
@@ -6470,27 +6470,27 @@ void Character15::Slot06()
             ResetFrame();
         }
         if ((((6 < animationFrame) && (animationFrame < 9)) &&
-            (field3150 < field3154 + 1)) &&
+            (followupHitCount < followupHitLimit + 1)) &&
             (((buttonPulse[0] == '\x01' || (buttonPulse[1] == '\x01')
             ) || ((buttonPulse[2] == '\x01' || (buttonPulse[3] == '\x01')))))) {
             if (inputY == -1) {
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6498,13 +6498,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6513,19 +6513,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6549,25 +6549,25 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 9) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 9) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x137;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
     case 309:
-        if (field3154 == 3) {
+        if (followupHitLimit == 3) {
             contextOwner->SetSceneTimer(0xf);
         }
         if (positionY + velocityY > 0.0) {
@@ -6583,7 +6583,7 @@ void Character15::Slot06()
             ResetFrame();
         }
         if ((((7 < animationFrame) && (animationFrame < 10)) &&
-            (field3150 < field3154 + 1)) &&
+            (followupHitCount < followupHitLimit + 1)) &&
             (((buttonPulse[0] == '\x01' ||
             (buttonPulse[1] == '\x01')) ||
             ((buttonPulse[2] == '\x01' || (buttonPulse[3] == '\x01')))))) {
@@ -6591,20 +6591,20 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6612,13 +6612,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6627,19 +6627,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6663,25 +6663,25 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 10) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x137;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
     case 310:
-        if (field3154 == 3) {
+        if (followupHitLimit == 3) {
             contextOwner->SetSceneTimer(0xf);
         }
         if (positionY + velocityY > 0.0) {
@@ -6697,7 +6697,7 @@ void Character15::Slot06()
             ResetFrame();
         }
         if ((((7 < animationFrame) && (animationFrame < 10)) &&
-            (field3150 < field3154 + 1)) &&
+            (followupHitCount < followupHitLimit + 1)) &&
             (((buttonPulse[0] == '\x01' ||
             (buttonPulse[1] == '\x01')) ||
             ((buttonPulse[2] == '\x01' || (buttonPulse[3] == '\x01')))))) {
@@ -6705,20 +6705,20 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6726,13 +6726,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6741,19 +6741,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6777,35 +6777,35 @@ void Character15::Slot06()
                 effect.group = 2;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 4) && (field3138 < 0)) {
-                ++field3138;
+            if ((animationFrame == 4) && (poseStateA < 0)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
-            if ((animationFrame == 10) && (field3138 < 4)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 4)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
                 break;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0x137;
                 animationFrame = 0;
-                ++field313c;
+                ++poseStateB;
             }
         }
         break;
     case 311:
-        if (field3154 == 3) {
+        if (followupHitLimit == 3) {
             contextOwner->SetSceneTimer(0xf);
         }
-        if (field3140 == 0) {
+        if (poseStateC == 0) {
             velocityX = velocityX * 0.5;
             if (velocityY < 0.0) {
                 velocityY = velocityY * 0.75;
             }
-            ++field3140;
+            ++poseStateC;
         }
-        if (((field3150 < field3154 + 1) && (animationFrame < 5)) &&
+        if (((followupHitCount < followupHitLimit + 1) && (animationFrame < 5)) &&
             ((buttonPulse[0] == '\x01' ||
             (((buttonPulse[1] == '\x01' || (buttonPulse[2] == '\x01')) ||
             (buttonPulse[3] == '\x01')))))) {
@@ -6813,20 +6813,20 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x132;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x133;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x133;
                     facing = -facing;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
             }
@@ -6834,13 +6834,13 @@ void Character15::Slot06()
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x134;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6849,19 +6849,19 @@ void Character15::Slot06()
                 if (inputX == '\0') {
                     ResetPose();
                     actionState = 0x136;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if (inputX == facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     return;
                 }
                 if ((int)inputX == -(int)facing) {
                     ResetPose();
                     actionState = 0x135;
-                    ++field3150;
+                    ++followupHitCount;
                     facing = -facing;
                     return;
                 }
@@ -6895,8 +6895,8 @@ void Character15::Slot06()
                 }
                 ResetPose();
                 FaceOpponent();
-                if (field3158 == 1) {
-                    field3158 = 0;
+                if (stanceMode == 1) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -6945,7 +6945,7 @@ void Character15::Slot06()
                 EmitLocalEffect(&effect);
             }
             if (animationFrame == 10) {
-                if (8 < field3138) {
+                if (8 < poseStateA) {
                     effect.type = 0x1a5;
                     effect.x = (double)((int(positionX)) + facing * 0xf);
                     effect.y = (double)((int(positionY)) + -0x94);
@@ -6957,7 +6957,7 @@ void Character15::Slot06()
                     return;
                 }
                 if (0 < buttonHeld[0]) {
-                    ++field3138;
+                    ++poseStateA;
                     animationFrame = animationFrame + -4;
                 }
             }
@@ -6966,15 +6966,15 @@ void Character15::Slot06()
             }
             if (animationFrame == 0xf) {
                 effect.type = 0x1a2;
-                if (8 < field3138) {
+                if (8 < poseStateA) {
                     effect.type = 0x1ae;
                 }
                 effect.x = (double)((int(positionX)) + facing * 0x68);
                 effect.y = (double)((int(positionY)) + -0x32);
-                if (field313c == 1) {
+                if (poseStateB == 1) {
                     effect.y = (double)((int(positionY)) + -0x3c);
                 }
-                if (field313c == 2) {
+                if (poseStateB == 2) {
                     effect.y = (double)((int(positionY)) + -0x28);
                 }
                 effect.group = 2;
@@ -6983,19 +6983,19 @@ void Character15::Slot06()
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0x10) && (field313c < 2)) {
+            if ((animationFrame == 0x10) && (poseStateB < 2)) {
                 animationFrame = animationFrame + -2;
-                ++field313c;
+                ++poseStateB;
             }
-            if ((animationFrame == 0x12) && (field313c < 6)) {
-                ++field313c;
+            if ((animationFrame == 0x12) && (poseStateB < 6)) {
+                ++poseStateB;
                 animationFrame = animationFrame + -2;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -7045,7 +7045,7 @@ void Character15::Slot06()
                 EmitLocalEffect(&effect);
             }
             if (animationFrame == 10) {
-                if (8 < field3138) {
+                if (8 < poseStateA) {
                     effect.type = 0x1a5;
                     effect.x = (double)((int(positionX)) + facing * 0xf);
                     effect.y = (double)((int(positionY)) + -0x94);
@@ -7057,7 +7057,7 @@ void Character15::Slot06()
                     return;
                 }
                 if (0 < buttonHeld[1]) {
-                    ++field3138;
+                    ++poseStateA;
                     animationFrame = animationFrame + -4;
                 }
             }
@@ -7066,15 +7066,15 @@ void Character15::Slot06()
             }
             if (animationFrame == 0xf) {
                 effect.type = 0x1a3;
-                if (8 < field3138) {
+                if (8 < poseStateA) {
                     effect.type = 0x1af;
                 }
                 effect.x = (double)((int(positionX)) + facing * 0x68);
                 effect.y = (double)((int(positionY)) + -0x32);
-                if (field313c == 1) {
+                if (poseStateB == 1) {
                     effect.y = (double)((int(positionY)) + -0x3c);
                 }
-                if (field313c == 2) {
+                if (poseStateB == 2) {
                     effect.y = (double)((int(positionY)) + -0x28);
                 }
                 effect.group = 2;
@@ -7083,19 +7083,19 @@ void Character15::Slot06()
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0x10) && (field313c < 2)) {
+            if ((animationFrame == 0x10) && (poseStateB < 2)) {
                 animationFrame = animationFrame + -2;
-                ++field313c;
+                ++poseStateB;
             }
-            if ((animationFrame == 0x12) && (field313c < 6)) {
-                ++field313c;
+            if ((animationFrame == 0x12) && (poseStateB < 6)) {
+                ++poseStateB;
                 animationFrame = animationFrame + -2;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -7149,7 +7149,7 @@ void Character15::Slot06()
                 EmitLocalEffect(&effect);
             }
             if (animationFrame == 10) {
-                if (8 < field3138) {
+                if (8 < poseStateA) {
                     effect.type = 0x1a5;
                     effect.x = (double)((int(positionX)) + facing * 0xf);
                     effect.y = (double)((int(positionY)) + -0x94);
@@ -7161,7 +7161,7 @@ void Character15::Slot06()
                     return;
                 }
                 if (0 < buttonHeld[2]) {
-                    ++field3138;
+                    ++poseStateA;
                     animationFrame = animationFrame + -4;
                 }
             }
@@ -7170,15 +7170,15 @@ void Character15::Slot06()
             }
             if (animationFrame == 0xf) {
                 effect.type = 0x1a4;
-                if (8 < field3138) {
+                if (8 < poseStateA) {
                     effect.type = 0x1b0;
                 }
                 effect.x = (double)((int(positionX)) + facing * 0x68);
                 effect.y = (double)((int(positionY)) + -0x32);
-                if (field313c == 1) {
+                if (poseStateB == 1) {
                     effect.y = (double)((int(positionY)) + -0x3c);
                 }
-                if (field313c == 2) {
+                if (poseStateB == 2) {
                     effect.y = (double)((int(positionY)) + -0x28);
                 }
                 effect.group = 2;
@@ -7187,19 +7187,19 @@ void Character15::Slot06()
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0x10) && (field313c < 2)) {
+            if ((animationFrame == 0x10) && (poseStateB < 2)) {
                 animationFrame = animationFrame + -2;
-                ++field313c;
+                ++poseStateB;
             }
-            if ((animationFrame == 0x12) && (field313c < 6)) {
-                ++field313c;
+            if ((animationFrame == 0x12) && (poseStateB < 6)) {
+                ++poseStateB;
                 animationFrame = animationFrame + -2;
             }
             if (animationFrame >= frameCount) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -7210,7 +7210,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
         }
         if (((animationFrame == 2) && ((unsigned short)frameTick == 0)) &&
-            (field3140 == 0)) {
+            (poseStateC == 0)) {
             dashMomentumFlag = 0;
             hitstunFrames = 0x78;
             meter = meter + -1000;
@@ -7224,7 +7224,7 @@ void Character15::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             ResetFrame();
-            ++field3140;
+            ++poseStateC;
         }
         if (animationFrame > 9 && positionY < 0.0) {
             velocityY = velocityY + 0.02;
@@ -7241,9 +7241,9 @@ void Character15::Slot06()
             frameTick = 0;
             ++animationFrame;
             attackCollisionResult = 3;
-            if ((animationFrame == 5) && (field3138 < 5)) {
+            if ((animationFrame == 5) && (poseStateA < 5)) {
                 animationFrame = animationFrame + -3;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame == 10) {
                 pendingCharacterSoundSlot = 9;
@@ -7272,8 +7272,8 @@ void Character15::Slot06()
             if (animationFrame >= frameCount) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -7284,7 +7284,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
         }
         if (((animationFrame == 2) && ((unsigned short)frameTick == 0)) &&
-            (field3140 == 0)) {
+            (poseStateC == 0)) {
             dashMomentumFlag = 0;
             hitstunFrames = 0x78;
             meter = meter + -2000;
@@ -7298,7 +7298,7 @@ void Character15::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             ResetFrame();
-            ++field3140;
+            ++poseStateC;
         }
         if (animationFrame > 9 && positionY < 0.0) {
             velocityY = velocityY + 0.02;
@@ -7315,9 +7315,9 @@ void Character15::Slot06()
             frameTick = 0;
             ++animationFrame;
             attackCollisionResult = 3;
-            if ((animationFrame == 5) && (field3138 < 5)) {
+            if ((animationFrame == 5) && (poseStateA < 5)) {
                 animationFrame = animationFrame + -3;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame == 10) {
                 pendingCharacterSoundSlot = 9;
@@ -7340,14 +7340,14 @@ void Character15::Slot06()
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0xe) && (field313c < 2)) {
+            if ((animationFrame == 0xe) && (poseStateB < 2)) {
                 pendingCharacterSoundSlot = 9;
-                ++field313c;
+                ++poseStateB;
                 animationFrame = animationFrame + -4;
-                if (field313c == 1) {
+                if (poseStateB == 1) {
                     effect.type = 0x1b1;
                 }
-                if (field313c == 2) {
+                if (poseStateB == 2) {
                     effect.type = 0x1a7;
                 }
                 effect.x = (double)((int(positionX)) + facing * 0x32);
@@ -7372,8 +7372,8 @@ void Character15::Slot06()
             if (animationFrame >= frameCount) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -7387,7 +7387,7 @@ void Character15::Slot06()
             dashMomentumFlag = 0;
         }
         if (((animationFrame == 2) && ((unsigned short)frameTick == 0)) &&
-            (field3140 == 0)) {
+            (poseStateC == 0)) {
             dashMomentumFlag = 0;
             hitstunFrames = 0x78;
             meter = meter + -3000;
@@ -7402,7 +7402,7 @@ void Character15::Slot06()
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 0x25;
             ResetFrame();
-            ++field3140;
+            ++poseStateC;
         }
         if (animationFrame > 9 && positionY < 0.0) {
             velocityY = velocityY + 0.02;
@@ -7419,9 +7419,9 @@ void Character15::Slot06()
             frameTick = 0;
             ++animationFrame;
             attackCollisionResult = 3;
-            if ((animationFrame == 5) && (field3138 < 5)) {
+            if ((animationFrame == 5) && (poseStateA < 5)) {
                 animationFrame = animationFrame + -3;
-                ++field3138;
+                ++poseStateA;
             }
             if (animationFrame == 10) {
                 pendingCharacterSoundSlot = 9;
@@ -7444,20 +7444,20 @@ void Character15::Slot06()
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
             }
-            if ((animationFrame == 0xe) && (field313c < 4)) {
+            if ((animationFrame == 0xe) && (poseStateB < 4)) {
                 pendingCharacterSoundSlot = 9;
-                ++field313c;
+                ++poseStateB;
                 animationFrame = animationFrame + -4;
-                if (field313c == 1) {
+                if (poseStateB == 1) {
                     effect.type = 0x1ab;
                 }
-                if (field313c == 2) {
+                if (poseStateB == 2) {
                     effect.type = 0x1b2;
                 }
-                if (field313c == 3) {
+                if (poseStateB == 3) {
                     effect.type = 0x1aa;
                 }
-                if (field313c == 4) {
+                if (poseStateB == 4) {
                     effect.type = 0x1a9;
                 }
                 effect.x = (double)((int(positionX)) + facing * 0x32);
@@ -7482,8 +7482,8 @@ void Character15::Slot06()
             if (animationFrame >= frameCount) {
                 actionState = 0;
                 ResetPose();
-                if (field3158 == 2) {
-                    field3158 = 0;
+                if (stanceMode == 2) {
+                    stanceMode = 0;
                 }
             }
         }
@@ -7522,8 +7522,8 @@ void Character15::Slot06()
         if ((animationFrame == 7) && ((unsigned short)frameTick == 0)) {
             pendingCharacterSoundSlot = 0xb;
             SetVerticalShake(5,0);
-            field3158 = 3;
-            field3168 = 0x1194;
+            stanceMode = 3;
+            modeGauge = 0x1194;
             effect.type = 0x1b3;
             effect.x = (double)((int(positionX)) + facing * 5);
             effect.y = (double)((int(positionY)) + -0x2d);
@@ -7562,8 +7562,8 @@ void Character15::Slot06()
             frameTick = 0;
             ++animationFrame;
             attackCollisionResult = 0;
-            if ((animationFrame == 10) && (field3138 < 5)) {
-                ++field3138;
+            if ((animationFrame == 10) && (poseStateA < 5)) {
+                ++poseStateA;
                 animationFrame = animationFrame + -2;
             }
             if (animationFrame >= frameCount) {

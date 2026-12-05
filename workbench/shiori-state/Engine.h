@@ -573,7 +573,7 @@ class Scene0 : public Scene {
     char unusedFlag0442;
     unsigned char unknown_0443;
     unsigned int idleTicks;
-    int field0448;
+    int unusedField0448;
 public:
     Scene0(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
     ~Scene0();
@@ -592,17 +592,17 @@ class Scene1 : public Scene {
     IUnknown *backgroundSurface, *objectSurface, *portraitSurface, *stageSurface;
     IUnknown *playerSurfaces[2];
     unsigned char playerColorKey[2], stageColorKey, portraitColorKey;
-    double field0450, field0458, field0460, field0468, field0470;
-    int field0478, playerDelta[2], field0484, field0488, field048c, field0490;
-    short field0494[2], field0498[2];
-    unsigned char field049c[2];
-    char field049e[2];
+    double backgroundScrollY, leftRibbonOffsetX, rightRibbonOffsetX, ribbonScrollY, rosterGridOffsetY;
+    int backgroundSlideAngle, playerDelta[2], unusedField0484, rosterSlideAngle, stagePanelAngle, stageScrollAngle;
+    short portraitSlideAngle[2], portraitOffsetX[2];
+    unsigned char directionHeld[2];
+    char selectPhase[2];
     char characterOrder[25], gridCharacters[24];
     unsigned char unknown_04d1[3];
     int portraitOffsets[24];
     unsigned char unknown_0534[4];
-    char field0538[2], field053a[2], field053c[2], field053e[2];
-    short field0540[2];
+    char cursorCol[2], cursorRow[2], selectedCharacter[2], selectedPalette[2];
+    short randomRollTimer[2];
     unsigned char stageUnavailable[23];
     unsigned char unknown_055b[5];
 public:

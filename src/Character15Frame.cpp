@@ -9,21 +9,21 @@ Character15::Character15(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "mishio");
     surfaceCount = 1303;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
-    field315c = 0;
-    field3160 = 0;
-    field3164 = 0;
-    field3168 = 0;
-    field316c = 0;
-    field3170 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    specialEffectActiveA = 0;
+    specialEffectActiveB = 0;
+    followupHitCount = 0;
+    followupHitLimit = 0;
+    stanceMode = 0;
+    modeAuraCooldown = 0;
+    modeTintTick = 0;
+    modeIconTick = 0;
+    modeGauge = 0;
+    unconsumedState316C = 0;
+    unconsumedState3170 = 0;
     grabAnchorOffsetX[0] = -4;
     grabAnchorOffsetY[0] = -57;
     grabAnchorOffsetX[1] = 18;
@@ -38,29 +38,29 @@ Character15::Character15(Secondary **opponent, Context *context, Video *video,
     commands[0] = 3;
     commands[10] = 15;
     for (int i = 0; i < 64; ++i) {
-        field3174[i] = 0;
-        field3274[i] = 0;
-        field3374[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }
 
 void Character15::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
-    field315c = 0;
-    field3160 = 0;
-    field3164 = 0;
-    field3168 = 0;
-    field316c = 0;
-    field3170 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    specialEffectActiveA = 0;
+    specialEffectActiveB = 0;
+    followupHitCount = 0;
+    followupHitLimit = 0;
+    stanceMode = 0;
+    modeAuraCooldown = 0;
+    modeTintTick = 0;
+    modeIconTick = 0;
+    modeGauge = 0;
+    unconsumedState316C = 0;
+    unconsumedState3170 = 0;
     grabAnchorOffsetX[0] = -4;
     grabAnchorOffsetY[0] = -57;
     grabAnchorOffsetX[1] = 18;
@@ -72,26 +72,26 @@ void Character15::InitializeState()
     grabAnchorOffsetX[4] = 38;
     grabAnchorOffsetY[4] = -39;
     for (int i = 0; i < 64; ++i) {
-        field3174[i] = 0;
-        field3274[i] = 0;
-        field3374[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character15::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character15::RemoveLocalEffect(short slot)
 {
-    field3174[slot] = 0;
-    field3274[slot] = 0;
-    field3374[slot] = 0;
+    localEffectA[slot] = 0;
+    localEffectB[slot] = 0;
+    localEffectC[slot] = 0;
     Secondary::RemoveLocalEffect(slot);
 }
 
@@ -131,7 +131,7 @@ void Character15::Slot04()
             actionState = 0x13e;
             return;
         }
-        if (((((field3158 == 2) || (field3158 == 3)) && (recognizedCommand == 0x7a && ((meter >= 3000 &&
+        if (((((stanceMode == 2) || (stanceMode == 3)) && (recognizedCommand == 0x7a && ((meter >= 3000 &&
             (positionY == 0.0)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) &&
             (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))) &&
             (sequences[actionState].cancelThreshold <= sequences[314].cancelRank)) {
@@ -140,7 +140,7 @@ void Character15::Slot04()
             actionState = 0x13a;
             return;
         }
-        if (((((field3158 == 2) || (field3158 == 3)) && ((recognizedCommand == 0x7a || (recognizedCommand == 0x79)) &&
+        if (((((stanceMode == 2) || (stanceMode == 3)) && ((recognizedCommand == 0x7a || (recognizedCommand == 0x79)) &&
             ((meter >= 2000 && (positionY == 0.0)) && ((sequences[actionState].data[animationFrame].frameFlags &
             8) > 0)))) && (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))
             && (sequences[actionState].cancelThreshold <= sequences[313].cancelRank)) {
@@ -149,7 +149,7 @@ void Character15::Slot04()
             actionState = 0x139;
             return;
         }
-        if ((((field3158 == 2) || (field3158 == 3)) && (recognizedCommand == 0x78 || (recognizedCommand == 0x79 || (recognizedCommand
+        if ((((stanceMode == 2) || (stanceMode == 3)) && (recognizedCommand == 0x78 || (recognizedCommand == 0x79 || (recognizedCommand
             == 0x7a)) )) && (((meter >= 1000 && (positionY == 0.0 &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0))) && ((actionState >= 200 && (attackCollisionResult
             >= 2 && (attackCollisionResult != 6))) || (actionState < 200))) && (sequences[actionState].cancelThreshold <=
@@ -159,7 +159,7 @@ void Character15::Slot04()
             actionState = 0x138;
             return;
         }
-        if (((((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0x70)) && (meter >= 3000 &&
+        if (((((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0x70)) && (meter >= 3000 &&
             (positionY == 0.0))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
             (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))) &&
             (sequences[actionState].cancelThreshold <= sequences[305].cancelRank)) {
@@ -168,7 +168,7 @@ void Character15::Slot04()
             actionState = 0x131;
             return;
         }
-        if ((((field3158 == 1) || (field3158 == 3)) && ((recognizedCommand == 0x70 || (recognizedCommand == 0x6f)) &&
+        if ((((stanceMode == 1) || (stanceMode == 3)) && ((recognizedCommand == 0x70 || (recognizedCommand == 0x6f)) &&
             ((meter >= 2000 && (positionY == 0.0)) && ((sequences[actionState].data[animationFrame].frameFlags &
             8) > 0)))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))
             && (sequences[actionState].cancelThreshold <= sequences[304].cancelRank))) {
@@ -177,7 +177,7 @@ void Character15::Slot04()
             actionState = 0x130;
             return;
         }
-        if (((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0x6e || (recognizedCommand == 0x6f || (recognizedCommand
+        if (((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0x6e || (recognizedCommand == 0x6f || (recognizedCommand
             == 0x70)) )) && (meter >= 1000 && (positionY == 0.0 &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && (((actionState >= 200 && (attackCollisionResult
             >= 2 && (attackCollisionResult != 6))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <=
@@ -187,7 +187,7 @@ void Character15::Slot04()
             actionState = 0x12f;
             return;
         }
-        if (((((field3158 == 2) || (field3158 == 3)) && (recognizedCommand == 0x66)) && ((meter >= 3000 &&
+        if (((((stanceMode == 2) || (stanceMode == 3)) && (recognizedCommand == 0x66)) && ((meter >= 3000 &&
             (positionY < 0.0)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0))) &&
             ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[302].cancelRank))) {
@@ -196,7 +196,7 @@ void Character15::Slot04()
             actionState = 0x13d;
             return;
         }
-        if ((((field3158 == 2) || (field3158 == 3)) && ((recognizedCommand == 0x66 || (recognizedCommand == 0x65)) &&
+        if ((((stanceMode == 2) || (stanceMode == 3)) && ((recognizedCommand == 0x66 || (recognizedCommand == 0x65)) &&
             ((meter >= 2000 && (positionY < 0.0)) && ((sequences[actionState].data[animationFrame].frameFlags & 8)
             > 0)))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[301].cancelRank))) {
@@ -205,7 +205,7 @@ void Character15::Slot04()
             actionState = 0x13c;
             return;
         }
-        if (((field3158 == 2) || (field3158 == 3)) && (((recognizedCommand == 100 || (recognizedCommand == 0x65 || (recognizedCommand
+        if (((stanceMode == 2) || (stanceMode == 3)) && (((recognizedCommand == 100 || (recognizedCommand == 0x65 || (recognizedCommand
             == 0x66)) ) && (meter >= 1000 && (positionY < 0.0 &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && (((actionState >= 200 && (attackCollisionResult
             >= 2 && (attackCollisionResult != 6))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <=
@@ -215,7 +215,7 @@ void Character15::Slot04()
             actionState = 0x13b;
             return;
         }
-        if ((((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0x66)) && (meter >= 3000 &&
+        if ((((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0x66)) && (meter >= 3000 &&
             (positionY == 0.0))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (((actionState
             >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) &&
             (sequences[actionState].cancelThreshold <= sequences[302].cancelRank)) {
@@ -224,7 +224,7 @@ void Character15::Slot04()
             actionState = 0x12e;
             return;
         }
-        if (((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0x66 || (recognizedCommand == 0x65))) &&
+        if (((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0x66 || (recognizedCommand == 0x65))) &&
             ((meter >= 2000 && (positionY == 0.0)) && ((sequences[actionState].data[animationFrame].frameFlags &
             8) > 0))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))
             && (sequences[actionState].cancelThreshold <= sequences[301].cancelRank))) {
@@ -233,7 +233,7 @@ void Character15::Slot04()
             actionState = 0x12d;
             return;
         }
-        if ((((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 100 || (recognizedCommand == 0x65 || (recognizedCommand
+        if ((((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 100 || (recognizedCommand == 0x65 || (recognizedCommand
             == 0x66) ))) && (meter >= 1000 && (positionY == 0.0 &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((actionState >= 200 && (attackCollisionResult
             >= 2 && (attackCollisionResult != 6))) || (actionState < 200))) && (sequences[actionState].cancelThreshold <=
@@ -243,7 +243,7 @@ void Character15::Slot04()
             actionState = 300;
             return;
         }
-        if (((((field3158 == 2) || (field3158 == 3)) && (field314c == 0)) && ((recognizedCommand == 0x33 && (positionY
+        if (((((stanceMode == 2) || (stanceMode == 3)) && (specialEffectActiveB == 0)) && ((recognizedCommand == 0x33 && (positionY
             == 0.0)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0))) && ((((actionState >= 200
             && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold
             <= sequences[272].cancelRank))) {
@@ -252,7 +252,7 @@ void Character15::Slot04()
             actionState = 0x110;
             return;
         }
-        if ((((((field3158 == 2) || (field3158 == 3)) && (field314c == 0)) && (recognizedCommand == 0x32 && (positionY
+        if ((((((stanceMode == 2) || (stanceMode == 3)) && (specialEffectActiveB == 0)) && (recognizedCommand == 0x32 && (positionY
             == 0.0) )) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((((actionState >= 200
             && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold
             <= sequences[271].cancelRank))) {
@@ -261,7 +261,7 @@ void Character15::Slot04()
             actionState = 0x10f;
             return;
         }
-        if ((((((field3158 == 2) || (field3158 == 3)) && (field3148 == 0)) && ((icGauge >= 500.0 || ('\0' <
+        if ((((((stanceMode == 2) || (stanceMode == 3)) && (specialEffectActiveA == 0)) && ((icGauge >= 500.0 || ('\0' <
             (char)icActive)) && (recognizedCommand == 0x2a && (positionY == 0.0) ))) && ((icGauge >= 500.0 || ('\0'
             < (char)icActive)) || (positionY == 0.0))) && ((sequences[actionState].data[animationFrame].frameFlags &
             8) > 0 && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
@@ -271,7 +271,7 @@ void Character15::Slot04()
             actionState = 0x10e;
             return;
         }
-        if (((((field3158 == 2) || (field3158 == 3)) && (field3148 == 0 && (recognizedCommand == 0x29 || (recognizedCommand ==
+        if (((((stanceMode == 2) || (stanceMode == 3)) && (specialEffectActiveA == 0 && (recognizedCommand == 0x29 || (recognizedCommand ==
             0x2a)) )) && (positionY == 0.0)) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))) &&
             (sequences[actionState].cancelThreshold <= sequences[269].cancelRank))) {
@@ -280,7 +280,7 @@ void Character15::Slot04()
             actionState = 0x10d;
             return;
         }
-        if (((((field3158 == 2) || (field3158 == 3)) && (field3148 == 0 && (recognizedCommand == 0x28 && (positionY ==
+        if (((((stanceMode == 2) || (stanceMode == 3)) && (specialEffectActiveA == 0 && (recognizedCommand == 0x28 && (positionY ==
             0.0) ))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((((actionState >= 200 &&
             (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <=
             sequences[256].cancelRank))) {
@@ -295,16 +295,16 @@ void Character15::Slot04()
             (sequences[actionState].cancelThreshold <= sequences[252].cancelRank)) {
             ResetPose();
             ClearBufferedButtons();
-            if (field3158 == 0) {
+            if (stanceMode == 0) {
                 actionState = 0xfc;
             }
-            if (field3158 == 1) {
+            if (stanceMode == 1) {
                 actionState = 0x113;
             }
-            if (field3158 == 2) {
+            if (stanceMode == 2) {
                 actionState = 0x116;
             }
-            if (field3158 == 3) {
+            if (stanceMode == 3) {
                 actionState = 0x119;
             }
             return;
@@ -314,16 +314,16 @@ void Character15::Slot04()
             6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[251].cancelRank))) {
             ResetPose();
             ClearBufferedButtons();
-            if (field3158 == 0) {
+            if (stanceMode == 0) {
                 actionState = 0xfb;
             }
-            if (field3158 == 1) {
+            if (stanceMode == 1) {
                 actionState = 0x112;
             }
-            if (field3158 == 2) {
+            if (stanceMode == 2) {
                 actionState = 0x115;
             }
-            if (field3158 == 3) {
+            if (stanceMode == 3) {
                 actionState = 0x117;
             }
             return;
@@ -333,21 +333,21 @@ void Character15::Slot04()
             (sequences[actionState].cancelThreshold <= sequences[250].cancelRank))) {
             ResetPose();
             ClearBufferedButtons();
-            if (field3158 == 0) {
+            if (stanceMode == 0) {
                 actionState = 0xfa;
             }
-            if (field3158 == 1) {
+            if (stanceMode == 1) {
                 actionState = 0x111;
             }
-            if (field3158 == 2) {
+            if (stanceMode == 2) {
                 actionState = 0x114;
             }
-            if (field3158 == 3) {
+            if (stanceMode == 3) {
                 actionState = 0x117;
             }
             return;
         }
-        if ((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0x20 &&
+        if ((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0x20 &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0))) && ((((actionState >= 200 && (attackCollisionResult
             >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <=
             sequences[258].cancelRank))) {
@@ -359,7 +359,7 @@ void Character15::Slot04()
             }
             return;
         }
-        if (((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0x1f || (recognizedCommand == 0x20))) &&
+        if (((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0x1f || (recognizedCommand == 0x20))) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((((actionState >= 200 && (attackCollisionResult
             >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <=
             sequences[257].cancelRank))) {
@@ -371,7 +371,7 @@ void Character15::Slot04()
             }
             return;
         }
-        if (((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0x1e &&
+        if (((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0x1e &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0))) && (((actionState >= 200 && (attackCollisionResult
             >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))) && (sequences[actionState].cancelThreshold <=
             sequences[257].cancelRank)) {
@@ -383,7 +383,7 @@ void Character15::Slot04()
             }
             return;
         }
-        if (((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0xc)) && (icGauge >= 500.0 || ('\0' <
+        if (((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0xc)) && (icGauge >= 500.0 || ('\0' <
             (char)icActive))) && ((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8)
             > 0)) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[255].cancelRank)))) {
@@ -392,7 +392,7 @@ void Character15::Slot04()
             actionState = 0xff;
             return;
         }
-        if (((((field3158 == 1) || (field3158 == 3)) && (recognizedCommand == 0xb || (recognizedCommand == 0xc))) &&
+        if (((((stanceMode == 1) || (stanceMode == 3)) && (recognizedCommand == 0xb || (recognizedCommand == 0xc))) &&
             ((positionY == 0.0 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((actionState
             >= 200 && (attackCollisionResult >= 2 && (attackCollisionResult != 6))) || (actionState < 200)))) &&
             (sequences[actionState].cancelThreshold <= sequences[253].cancelRank)) {
@@ -401,7 +401,7 @@ void Character15::Slot04()
             actionState = 0xfd;
             return;
         }
-        if (((((((field3158 == 1) || (field3158 == 3)) && (actionState != 0xfe)) && (recognizedCommand == 10 &&
+        if (((((((stanceMode == 1) || (stanceMode == 3)) && (actionState != 0xfe)) && (recognizedCommand == 10 &&
             (positionY == 0.0)) ) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
             (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))) &&
             (sequences[actionState].cancelThreshold <= sequences[254].cancelRank)) {
@@ -557,7 +557,7 @@ void Character15::Slot04()
             return;
         }
         if (((inputY == '\0') || ((actionBufferedInput & 4) == 0)) || ((stateGroupCBufferedInput & 4) == 0)) {
-            if ((((field3158 == 2) || (field3158 == 3)) && ((char)inputX == (char)facing &&
+            if ((((stanceMode == 2) || (stanceMode == 3)) && ((char)inputX == (char)facing &&
                 (sequences[actionState].cancelThreshold <= sequences[210].cancelRank &&
                 ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((actionState >= 200 &&
                 (attackCollisionResult >= 2 && (attackCollisionResult != 6))) || (actionState < 200))) {
@@ -640,7 +640,7 @@ void Character15::Slot04()
                 actionState = 220;
                 return;
             }
-            if ((field3158 == 1 || field3158 == 3) &&
+            if ((stanceMode == 1 || stanceMode == 3) &&
                 sequences[actionState].cancelThreshold <= sequences[211].cancelRank &&
                 (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && inputX == facing &&
                 ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) {
@@ -665,11 +665,11 @@ void Character15::Slot01()
 {
     SurfaceRect destination, source;
     PatternFrame frame;
-    ++field3164;
-    if (field3164 > 29) {
-        field3164 = 0;
+    ++modeIconTick;
+    if (modeIconTick > 29) {
+        modeIconTick = 0;
     }
-    if (field3158 == 0) {
+    if (stanceMode == 0) {
         frame = patterns[39].frames[0];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
@@ -679,8 +679,8 @@ void Character15::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3158 == 1) {
-        frame = patterns[40].frames[field3164 / 6];
+    if (stanceMode == 1) {
+        frame = patterns[40].frames[modeIconTick / 6];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
             destination = MakeSurfaceRect(11 - frame.u, 196 - frame.v, frame.width, frame.height);
@@ -689,8 +689,8 @@ void Character15::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3158 == 2) {
-        frame = patterns[41].frames[field3164 / 6];
+    if (stanceMode == 2) {
+        frame = patterns[41].frames[modeIconTick / 6];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
             destination = MakeSurfaceRect(11 - frame.u, 196 - frame.v, frame.width, frame.height);
@@ -699,8 +699,8 @@ void Character15::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3158 == 3) {
-        frame = patterns[42].frames[field3164 / 6];
+    if (stanceMode == 3) {
+        frame = patterns[42].frames[modeIconTick / 6];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
             destination = MakeSurfaceRect(11 - frame.u, 196 - frame.v, frame.width, frame.height);
@@ -709,7 +709,7 @@ void Character15::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3168 > 0) {
+    if (modeGauge > 0) {
         frame = patterns[43].frames[0];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
@@ -719,13 +719,13 @@ void Character15::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3168 > 0) {
+    if (modeGauge > 0) {
         frame = patterns[44].frames[0];
-        source = MakeSurfaceRect(0, 0, (field3168 * frame.width) / 4500, frame.height);
+        source = MakeSurfaceRect(0, 0, (modeGauge * frame.width) / 4500, frame.height);
         if (player == 0) {
-            destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, (field3168 * frame.width) / 4500, frame.height);
+            destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, (modeGauge * frame.width) / 4500, frame.height);
         } else {
-            destination = MakeSurfaceRect((frame.u + 271) - (field3168 * frame.width) / 4500, 31 - frame.v, (field3168 * frame.width) / 4500, frame.height);
+            destination = MakeSurfaceRect((frame.u + 271) - (modeGauge * frame.width) / 4500, 31 - frame.v, (modeGauge * frame.width) / 4500, frame.height);
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
@@ -735,54 +735,54 @@ void Character15::Slot08()
 {
     EffectSpawn spawn;
     ResetLocalEffectSpawn(&spawn);
-    if (field3168 > 0 && field3158 == 3) {
+    if (modeGauge > 0 && stanceMode == 3) {
         if (actionState != 318) {
-            --field3168;
+            --modeGauge;
         }
-        if (field3168 <= 0) {
-            field3158 = 0;
+        if (modeGauge <= 0) {
+            stanceMode = 0;
         }
     }
-    if (field3158 > 0) {
-        --field315c;
-        if (field3158 == 3) {
-            ++field3160;
-            if (field3160 > 144) {
-                field3160 = 0;
+    if (stanceMode > 0) {
+        --modeAuraCooldown;
+        if (stanceMode == 3) {
+            ++modeTintTick;
+            if (modeTintTick > 144) {
+                modeTintTick = 0;
             }
-            if (field3160 == 18) {
+            if (modeTintTick == 18) {
                 SetCharacterTint(209, 27);
             }
-            if (field3160 == 36) {
+            if (modeTintTick == 36) {
                 SetCharacterTint(208, 27);
             }
-            if (field3160 == 54) {
+            if (modeTintTick == 54) {
                 SetCharacterTint(207, 27);
             }
-            if (field3160 == 72) {
+            if (modeTintTick == 72) {
                 SetCharacterTint(177, 27);
             }
-            if (field3160 == 90) {
+            if (modeTintTick == 90) {
                 SetCharacterTint(207, 27);
             }
-            if (field3160 == 108) {
+            if (modeTintTick == 108) {
                 SetCharacterTint(208, 27);
             }
-            if (field3160 == 126) {
+            if (modeTintTick == 126) {
                 SetCharacterTint(209, 27);
             }
-            if (field3160 == 144) {
+            if (modeTintTick == 144) {
                 SetCharacterTint(210, 27);
             }
         }
-        if (field315c <= 0 && (actionState < 50 || actionState > 149)) {
-            if (field3158 == 1) {
+        if (modeAuraCooldown <= 0 && (actionState < 50 || actionState > 149)) {
+            if (stanceMode == 1) {
                 spawn.type = 34;
             }
-            if (field3158 == 2) {
+            if (stanceMode == 2) {
                 spawn.type = 36;
             }
-            if (field3158 == 3) {
+            if (stanceMode == 3) {
                 if ((unsigned short)RandomRange(0, 100) <= 50) {
                     spawn.type = 34;
                 } else {
@@ -794,7 +794,7 @@ void Character15::Slot08()
             spawn.group = 2;
             spawn.layer = 1;
             contextOwner->EmitEffect(&spawn);
-            field315c = 2;
+            modeAuraCooldown = 2;
         }
     }
 }

@@ -9,7 +9,7 @@ void Character06::MarkEffectCollision(short x, short y, short width, short heigh
         if (effectActive[i] != 0 &&
             fabs((double)(int)x - effects[i].x) < (double)(int)width &&
             fabs((double)(int)y - effects[i].y) < (double)(int)height) {
-            field316c[i] = 1;
+            localEffectHitFlag[i] = 1;
         }
         ++i;
         if (i >= 64) i = 0;

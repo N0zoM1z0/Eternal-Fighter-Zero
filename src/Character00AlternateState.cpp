@@ -13,9 +13,9 @@ struct Character00Layout {
     unsigned char unknown_0168[0x368];
     Character00EffectSlotView effects[64];
     unsigned char unknown_2ad0[0x668];
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c[64], field324c[64], field334c[64];
-    int field344c, field3450, field3454;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, alternateModeTimer;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
+    int summonActive, trackedEffectX, trackedEffectY;
     char alternateMode;
     unsigned char unknown_3459[3];
     PatternSequence *basePatterns;
@@ -1185,9 +1185,9 @@ void Character00::UpdateAlternateState() {
         if ((char)icActive != 0) {
             icGauge = icGauge - 0.8;
         }
-        if (((animationFrame == 0) && (frameTick == 0)) && (C00->field3138 == 0)) {
+        if (((animationFrame == 0) && (frameTick == 0)) && (C00->poseStateA == 0)) {
             meter = (short)meter + 0x1e;
-            C00->field3138 = C00->field3138 + 1;
+            C00->poseStateA = C00->poseStateA + 1;
             airActionLockFrames = (short)airActionLockFrames + 0x78;
             velocityX = 0.5;
             velocityY = -2.5;
@@ -1503,11 +1503,11 @@ void Character00::UpdateAlternateState() {
         if ((char)icActive != 0) {
             icGauge = icGauge - 0.8;
         }
-        if (((animationFrame == 0) && (frameTick == 0)) && (C00->field3138 == 0)) {
+        if (((animationFrame == 0) && (frameTick == 0)) && (C00->poseStateA == 0)) {
             pendingContextSoundSlot = 0x1e;
             velocityY = -0.45;
             velocityX = -0.1;
-            C00->field3138 = C00->field3138 + 1;
+            C00->poseStateA = C00->poseStateA + 1;
             meter = (short)meter + 0x1e;
         }
         if ((animationFrame == 4) && (frameTick == 0)) {
@@ -1526,9 +1526,9 @@ void Character00::UpdateAlternateState() {
         if (frameTick >= timing.frameDuration) {
             frameTick = 0;
             ++animationFrame;
-            if ((animationFrame == 4) && (C00->field3138 < 8)) {
+            if ((animationFrame == 4) && (C00->poseStateA < 8)) {
                 animationFrame = 0;
-                C00->field3138 = C00->field3138 + 1;
+                C00->poseStateA = C00->poseStateA + 1;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 animationFrame -= 2;
@@ -1549,7 +1549,7 @@ void Character00::UpdateAlternateState() {
 
     case 83:
         if ((animationFrame == 0) && (frameTick == 0)) {
-            if (C00->field3144 == 0) {
+            if (C00->freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
                 effect.y = (double)(int)positionY;
@@ -1558,7 +1558,7 @@ void Character00::UpdateAlternateState() {
                 effect.owner = 1;
                 effect.direction = (char)facing;
                 EmitLocalEffect(&effect);
-                C00->field3144 = 1;
+                C00->freezeEffectActive = 1;
             }
             if ((char)icActive != 0) {
                 icGauge = icGauge - 30.0;
@@ -1602,7 +1602,7 @@ void Character00::UpdateAlternateState() {
 
     case 84:
         if ((animationFrame == 0) && (frameTick == 0)) {
-            if (C00->field3144 == 0) {
+            if (C00->freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
                 effect.y = (double)(int)positionY;
@@ -1611,7 +1611,7 @@ void Character00::UpdateAlternateState() {
                 effect.owner = 1;
                 effect.direction = (char)facing;
                 EmitLocalEffect(&effect);
-                C00->field3144 = 1;
+                C00->freezeEffectActive = 1;
             }
             if ((char)icActive != 0) {
                 icGauge = icGauge - 30.0;
@@ -1655,7 +1655,7 @@ void Character00::UpdateAlternateState() {
 
     case 85:
         if ((animationFrame == 0) && (frameTick == 0)) {
-            if (C00->field3144 == 0) {
+            if (C00->freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
                 effect.y = (double)(int)positionY;
@@ -1664,7 +1664,7 @@ void Character00::UpdateAlternateState() {
                 effect.owner = 1;
                 effect.direction = (char)facing;
                 EmitLocalEffect(&effect);
-                C00->field3144 = 1;
+                C00->freezeEffectActive = 1;
             }
             if ((char)icActive != 0) {
                 icGauge = icGauge - 30.0;
@@ -1700,7 +1700,7 @@ void Character00::UpdateAlternateState() {
 
     case 86:
         if ((animationFrame == 0) && (frameTick == 0)) {
-            if (C00->field3144 == 0) {
+            if (C00->freezeEffectActive == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
                 effect.y = (double)(int)positionY;
@@ -1709,9 +1709,9 @@ void Character00::UpdateAlternateState() {
                 effect.owner = 1;
                 effect.direction = (char)facing;
                 EmitLocalEffect(&effect);
-                C00->field3144 = 1;
+                C00->freezeEffectActive = 1;
             }
-            if (C00->field3138 == 0) {
+            if (C00->poseStateA == 0) {
                 if ((char)icActive != 0) {
                     icGauge = icGauge - 30.0;
                 }
@@ -1719,7 +1719,7 @@ void Character00::UpdateAlternateState() {
                 velocityX = knockbackVelocityX;
                 velocityY = knockbackVelocityY;
                 meter = (short)meter + 0x1e;
-                C00->field3138 = C00->field3138 + 1;
+                C00->poseStateA = C00->poseStateA + 1;
             }
         }
         velocityY = velocityY + 0.06;
@@ -2199,7 +2199,7 @@ void Character00::UpdateAlternateState() {
             contextOwner->EmitEffect(&effect);
             remainingHitCount = 1;
             pendingContextSoundSlot = 0x3e;
-            C00->field3138 = C00->field3138 + 1;
+            C00->poseStateA = C00->poseStateA + 1;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -2233,7 +2233,7 @@ void Character00::UpdateAlternateState() {
             remainingHitCount = 1;
             pendingContextSoundSlot = 0x3e;
             meter -= 1000;
-            C00->field3138 = C00->field3138 + 1;
+            C00->poseStateA = C00->poseStateA + 1;
         }
         velocityY = velocityY + gravity;
         if (positionY + velocityY > 0.0) {
@@ -2280,8 +2280,8 @@ void Character00::UpdateAlternateState() {
             velocityX = 1.7;
             dashMomentumFlag = 1;
             ++frameTick;
-            C00->field3138 = C00->field3138 + 1;
-            C00->field313c = C00->field313c + 1;
+            C00->poseStateA = C00->poseStateA + 1;
+            C00->poseStateB = C00->poseStateB + 1;
             if (frameTick >= timing.frameDuration) {
                 frameTick = 0;
                 ++animationFrame;
@@ -2290,11 +2290,11 @@ void Character00::UpdateAlternateState() {
                     return;
                 }
             }
-            if ((inputX == facing) && (C00->field313c >= 120) ) {
+            if ((inputX == facing) && (C00->poseStateB >= 120) ) {
                 actionState = 0xb2;
                 ResetPose();
             }
-            if ((inputX != facing) && (C00->field3138 >= 60) ) {
+            if ((inputX != facing) && (C00->poseStateA >= 60) ) {
                 actionState = 0xb2;
                 ResetPose();
             }
@@ -2339,15 +2339,15 @@ void Character00::UpdateAlternateState() {
         return;
 
     case 165:
-        if (((animationFrame == 0) && (frameTick == 0)) && (pendingContextSoundSlot = 0x15, C00->field3138 == 0)) {
+        if (((animationFrame == 0) && (frameTick == 0)) && (pendingContextSoundSlot = 0x15, C00->poseStateA == 0)) {
             velocityX = 1.5;
             StartTrail(3);
             velocityY = 0.0;
             gravity = 0.0;
         }
         ++frameTick;
-        C00->field3138 = C00->field3138 + 1;
-        C00->field313c = C00->field313c + 1;
+        C00->poseStateA = C00->poseStateA + 1;
+        C00->poseStateB = C00->poseStateB + 1;
         if (frameTick >= timing.frameDuration) {
             frameTick = 0;
             ++animationFrame;
@@ -2355,7 +2355,7 @@ void Character00::UpdateAlternateState() {
                 animationFrame -= 2;
             }
         }
-        if ((inputX == facing) && (C00->field313c >= 120)) {
+        if ((inputX == facing) && (C00->poseStateB >= 120)) {
             actionState = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2364,7 +2364,7 @@ void Character00::UpdateAlternateState() {
                 velocityX = -velocityX;
             }
         }
-        if ((inputX != facing) && (C00->field3138 >= 48)) {
+        if ((inputX != facing) && (C00->poseStateA >= 48)) {
             actionState = 9;
             ResetPose();
             velocityX = 1.3;
@@ -2376,15 +2376,15 @@ void Character00::UpdateAlternateState() {
         return;
 
     case 166:
-        if (((animationFrame == 0) && (frameTick == 0)) && (pendingContextSoundSlot = 0x15, C00->field3138 == 0)) {
+        if (((animationFrame == 0) && (frameTick == 0)) && (pendingContextSoundSlot = 0x15, C00->poseStateA == 0)) {
             velocityX = -1.5;
             velocityY = 0.0;
             gravity = 0.0;
             StartTrail(3);
         }
         ++frameTick;
-        C00->field3138 = C00->field3138 + 1;
-        C00->field313c = C00->field313c + 1;
+        C00->poseStateA = C00->poseStateA + 1;
+        C00->poseStateB = C00->poseStateB + 1;
         if (frameTick >= timing.frameDuration) {
             frameTick = 0;
             ++animationFrame;
@@ -2392,7 +2392,7 @@ void Character00::UpdateAlternateState() {
                 animationFrame -= 2;
             }
         }
-        if (((int)inputX == -(int)facing) && (C00->field313c >= 120)) {
+        if (((int)inputX == -(int)facing) && (C00->poseStateB >= 120)) {
             actionState = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2401,7 +2401,7 @@ void Character00::UpdateAlternateState() {
                 velocityX = -velocityX;
             }
         }
-        if (((int)inputX != -(int)facing) && (C00->field3138 >= 48)) {
+        if (((int)inputX != -(int)facing) && (C00->poseStateA >= 48)) {
             actionState = 9;
             ResetPose();
             velocityX = -0.9;
@@ -2518,8 +2518,8 @@ void Character00::UpdateAlternateState() {
 
     case 170:
         if ((animationFrame == 0) && (frameTick == 0)) {
-            C00->field3138 = (int)(velocityX * 100.0);
-            C00->field313c = (int)(velocityY * 100.0);
+            C00->poseStateA = (int)(velocityX * 100.0);
+            C00->poseStateB = (int)(velocityY * 100.0);
             velocityX = 0.0;
             velocityY = 0.0;
             if (gravity == 0.0) {
@@ -2529,10 +2529,10 @@ void Character00::UpdateAlternateState() {
             outgoingPushbackVelocityX = 0.0;
             hitstunFrames = 0x3c;
         }
-        if ((hitstunFrames == 0) && (C00->field3140 == 0)) {
-            C00->field3140 = C00->field3140 + 1;
-            velocityX = (double)(int)C00->field3138 * 0.01;
-            velocityY = (double)(int)C00->field313c * 0.01;
+        if ((hitstunFrames == 0) && (C00->poseStateC == 0)) {
+            C00->poseStateC = C00->poseStateC + 1;
+            velocityX = (double)(int)C00->poseStateA * 0.01;
+            velocityY = (double)(int)C00->poseStateB * 0.01;
         }
         if (hitstunFrames == 0) {
             velocityY = velocityY + gravity;
@@ -2556,8 +2556,8 @@ void Character00::UpdateAlternateState() {
 
     case 171:
         if ((animationFrame == 0) && (frameTick == 0)) {
-            C00->field3138 = (int)(velocityX * 100.0);
-            C00->field313c = (int)(velocityY * 100.0);
+            C00->poseStateA = (int)(velocityX * 100.0);
+            C00->poseStateB = (int)(velocityY * 100.0);
             velocityX = 0.0;
             velocityY = 0.0;
             if (icActive == 1) {
@@ -2583,8 +2583,8 @@ void Character00::UpdateAlternateState() {
             attackCollisionResult = 0;
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 9;
-                velocityX = (double)(int)C00->field3138 * 0.01;
-                velocityY = (double)(int)C00->field313c * 0.01;
+                velocityX = (double)(int)C00->poseStateA * 0.01;
+                velocityY = (double)(int)C00->poseStateB * 0.01;
                 gravity = 0.035;
                 ResetPose();
             }
@@ -3875,9 +3875,9 @@ void Character00::UpdateAlternateState() {
             ++animationFrame;
             attackCollisionResult = 0;
             if (animationFrame == 0xb) {
-                if (C00->field3138 < 0) {
+                if (C00->poseStateA < 0) {
                     animationFrame -= 8;
-                    ++C00->field3138;
+                    ++C00->poseStateA;
                 }
                 else {
                     animationFrame = 0x16;
@@ -3953,9 +3953,9 @@ void Character00::UpdateAlternateState() {
             ++animationFrame;
             attackCollisionResult = 0;
             if (animationFrame == 0xb) {
-                if (C00->field3138 < 1) {
+                if (C00->poseStateA < 1) {
                     animationFrame -= 8;
-                    ++C00->field3138;
+                    ++C00->poseStateA;
                 }
                 else {
                     animationFrame = 0x16;
@@ -4031,9 +4031,9 @@ void Character00::UpdateAlternateState() {
             ++animationFrame;
             attackCollisionResult = 0;
             if (animationFrame == 0xb) {
-                if (C00->field3138 < 0) {
+                if (C00->poseStateA < 0) {
                     animationFrame -= 8;
-                    ++C00->field3138;
+                    ++C00->poseStateA;
                 }
                 else {
                     animationFrame = 0x16;
@@ -4376,58 +4376,58 @@ void Character00::UpdateAlternateState() {
         }
         if ((animationFrame == 6) && (frameTick == 0)) {
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             effect.direction = (char)facing;
             effect.layer = 1;
             effect.group = 0;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,3)) + 0x195;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = 0x19b;
-            effect.x = (double)((int)positionX + 10 + C00->field3138 * 0x50 * (int)(char)facing);
+            effect.x = (double)((int)positionX + 10 + C00->poseStateA * 0x50 * (int)(char)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             effect.type = ((unsigned short)RandomRange(0,1)) + 0x199;
-            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->field3138 * 80 * (int)facing);
+            effect.x = (double)(int)((int)facing * (40 - (unsigned short)RandomRange(0, 70)) + positionX + C00->poseStateA * 80 * (int)facing);
             effect.y = (double)(int)positionY;
             EmitLocalEffect(&effect);
             SetVerticalShake(6,0);
             pendingCharacterSoundSlot = 0;
         }
         ++frameTick;
-        if (((animationFrame == 8) && (1 < C00->field3138)) && (C00->field3138 < 0x78)) {
-            C00->field3138 = C00->field3138 + 1;
+        if (((animationFrame == 8) && (1 < C00->poseStateA)) && (C00->poseStateA < 0x78)) {
+            C00->poseStateA = C00->poseStateA + 1;
             --frameTick;
         }
         if (frameTick >= timing.frameDuration) {
@@ -4435,8 +4435,8 @@ void Character00::UpdateAlternateState() {
             ++animationFrame;
             attackCollisionResult = 0;
             if (animationFrame >= timing.animationFrameCount) {
-                if (C00->field3138 < 2) {
-                    C00->field3138 = C00->field3138 + 1;
+                if (C00->poseStateA < 2) {
+                    C00->poseStateA = C00->poseStateA + 1;
                     animationFrame = 0;
                     frameTick = 1;
                     return;
@@ -4456,7 +4456,7 @@ void Character00::UpdateAlternateState() {
             velocityY = velocityY * 0.5;
             gravity = 0.01;
             meter = (short)meter + 0x2d;
-            C00->field3138 = 4;
+            C00->poseStateA = 4;
         }
         velocityY = velocityY + gravity;
         ++frameTick;
@@ -4474,9 +4474,9 @@ void Character00::UpdateAlternateState() {
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 6;
             }
-            if ((animationFrame == 7) && (0 < C00->field3138)) {
+            if ((animationFrame == 7) && (0 < C00->poseStateA)) {
                 animationFrame -= 2;
-                C00->field3138 = C00->field3138 + -1;
+                C00->poseStateA = C00->poseStateA + -1;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 9;
@@ -4488,7 +4488,7 @@ void Character00::UpdateAlternateState() {
     case 265:
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
-            C00->field3138 = 2;
+            C00->poseStateA = 2;
         }
         if ((animationFrame == 3) && (frameTick == 0)) {
             effect.type = 0x195;
@@ -4506,8 +4506,8 @@ void Character00::UpdateAlternateState() {
             ++animationFrame;
             attackCollisionResult = 0;
             if (animationFrame == 8) {
-                if (C00->field3138 > 1) {
-                    C00->field3138 = C00->field3138 + -1;
+                if (C00->poseStateA > 1) {
+                    C00->poseStateA = C00->poseStateA + -1;
                     animationFrame = 1;
                 }
                 else {
@@ -4842,7 +4842,7 @@ void Character00::UpdateAlternateState() {
             effect.owner = 1;
             effect.layer = 1;
             EmitLocalEffect(&effect);
-            C00->field344c = 1;
+            C00->summonActive = 1;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -4894,7 +4894,7 @@ void Character00::UpdateAlternateState() {
             effect.owner = 1;
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
-            C00->field344c = 1;
+            C00->summonActive = 1;
             C00->SetAlternateMode(1);
         }
         ++frameTick;
@@ -4951,7 +4951,7 @@ void Character00::UpdateAlternateState() {
             effect.owner = 1;
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
-            C00->field344c = 1;
+            C00->summonActive = 1;
             C00->SetAlternateMode(1);
         }
         ++frameTick;

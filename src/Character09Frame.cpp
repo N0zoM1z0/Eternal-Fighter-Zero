@@ -8,13 +8,13 @@ Character09::Character09(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "sayuri");
     surfaceCount = 576;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field314c = 0;
-    field3148 = 0;
-    field3150 = 999;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    activeProjectileCount = 0;
+    specialEffectActive = 0;
+    capturedOpponentState = 999;
     grabAnchorOffsetX[0] = 0;
     grabAnchorOffsetY[0] = -64;
     grabAnchorOffsetX[1] = 19;
@@ -30,8 +30,8 @@ Character09::Character09(Secondary **opponent, Context *context, Video *video,
     commands[1] = 2;
     commands[10] = 9;
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

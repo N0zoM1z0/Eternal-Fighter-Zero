@@ -263,7 +263,7 @@ void Character24::Slot05()
         return;
     }
     // Active special-state timer owns its independent decision path.
-    if (field3458 > 0) {
+    if (flightActive > 0) {
         cpuDecisionRoll = (unsigned short)RandomRange(0, 1000);
         if ((*opponentSlot)->positionY == 0.0) {
             if (((distance.forward < 110.0) && (distance.vertical < 60.0)) &&

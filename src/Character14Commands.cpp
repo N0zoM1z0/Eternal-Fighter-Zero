@@ -99,7 +99,7 @@ void Character14::Slot02()
         }
     }
     // Third priority scan: a charged motion whose start is also allowed
-    // when Ikumi's field315c override is positive, even below 1000 meter.
+    // when Ikumi's superOverrideLevel override is positive, even below 1000 meter.
     stage = 0;
     i = inputHistoryWriteIndex + 0x5a;
     for (; i < inputHistoryWriteIndex + 0xb4; ++i) {
@@ -131,7 +131,7 @@ void Character14::Slot02()
             stage = 2;
         }
         if (((buttons & 0xf) == 4) && (stage == 0) &&
-            (meter >= 1000 || field315c > 0)) {
+            (meter >= 1000 || superOverrideLevel > 0)) {
             stage = 1;
         }
     }

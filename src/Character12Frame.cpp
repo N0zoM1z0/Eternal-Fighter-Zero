@@ -8,15 +8,15 @@ Character12::Character12(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "EXnanase");
     surfaceCount = 965;
-    field3460 = 0;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field3454 = 0;
-    field314c = 0;
-    field3150 = 0;
+    unconsumedFlag3460 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    barrierEffectActive = 0;
+    awakenedMode = 0;
+    awakenedTintTick = 0;
+    awakenedAuraCooldown = 0;
     grabAnchorOffsetX[0] = -12;
     grabAnchorOffsetY[0] = -58;
     grabAnchorOffsetX[1] = 18;
@@ -33,8 +33,8 @@ Character12::Character12(Secondary **opponent, Context *context, Video *video,
     commands[2] = 5;
     commands[10] = 0;
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

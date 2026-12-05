@@ -5,36 +5,36 @@
 
 struct Character04LifecycleFields {
     unsigned char base[0x3138];
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150, field3154;
-    int field3158[64], field3258[64], field3358[64];
+    int poseStateA, poseStateB, poseStateC, assistState, assistTimer;
+    int assistReady, assistCommand, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
 };
 
 struct Character04ActionFields {
     unsigned char inherited[0x3138];
-    int field3138, field313c, field3140, field3144, field3148;
+    int poseStateA, poseStateB, poseStateC, assistState, assistTimer;
 };
 
 extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
 struct Character04RenderFields {
     unsigned char base[0x3138];
-    int field3138, field313c, field3140, field3144, field3148;
+    int poseStateA, poseStateB, poseStateC, assistState, assistTimer;
 };
 
 struct Character04Fields {
     unsigned char base[0x3138];
-    int field3138, field313c, field3140, field3144;
-    int field3148, field314c, field3150, field3154;
+    int poseStateA, poseStateB, poseStateC, assistState;
+    int assistTimer, assistReady, assistCommand, freezeEffectActive;
 };
 
 #define C04 (reinterpret_cast<Character04LifecycleFields *>(this))
 
 void Character04::InitializeState()
 {
-    C04->field3138 = 0;
-    C04->field313c = 0;
-    C04->field3140 = 0;
+    C04->poseStateA = 0;
+    C04->poseStateB = 0;
+    C04->poseStateC = 0;
     grabAnchorOffsetX[0] = -23;
     grabAnchorOffsetY[0] = -58;
     grabAnchorOffsetX[1] = -24;
@@ -45,32 +45,32 @@ void Character04::InitializeState()
     grabAnchorOffsetY[3] = -12;
     grabAnchorOffsetX[4] = 30;
     grabAnchorOffsetY[4] = -22;
-    C04->field3144 = 0;
-    C04->field3148 = 0;
-    C04->field314c = 0;
-    C04->field3150 = 0;
-    C04->field3154 = 0;
+    C04->assistState = 0;
+    C04->assistTimer = 0;
+    C04->assistReady = 0;
+    C04->assistCommand = 0;
+    C04->freezeEffectActive = 0;
     for (int i = 0; i < 64; ++i) {
-        C04->field3158[i] = 0;
-        C04->field3258[i] = 0;
-        C04->field3358[i] = 0;
+        C04->localEffectA[i] = 0;
+        C04->localEffectB[i] = 0;
+        C04->localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character04::ResetPose()
 {
-    C04->field3138 = 0;
-    C04->field313c = 0;
-    C04->field3140 = 0;
+    C04->poseStateA = 0;
+    C04->poseStateB = 0;
+    C04->poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character04::RemoveLocalEffect(short index)
 {
-    C04->field3158[index] = 0;
-    C04->field3258[index] = 0;
-    C04->field3358[index] = 0;
+    C04->localEffectA[index] = 0;
+    C04->localEffectB[index] = 0;
+    C04->localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -110,8 +110,8 @@ void Character04::Slot04()
         return;
     }
     if (movementRestrictionLevel < 2) {
-        if ((((0 < C04->field3148) && (health < 0xd05)) && ((recognizedCommand == 0x67 && (((positionY == 0.0 &&
-            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (C04->field3144 == 4)))))) && (((((actionState
+        if ((((0 < C04->assistTimer) && (health < 0xd05)) && ((recognizedCommand == 0x67 && (((positionY == 0.0 &&
+            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (C04->assistState == 4)))))) && (((((actionState
             >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[324].cancelRank)))) {
             ResetPose();
@@ -120,7 +120,7 @@ void Character04::Slot04()
             return;
         }
         if ((((health < 0xd05) && (recognizedCommand == 0x67)) && ((meter >= 3000 && (((positionY == 0.0 &&
-            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (C04->field3144 == 0)))))) && (((((actionState
+            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (C04->assistState == 0)))))) && (((((actionState
             >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[309].cancelRank)))) {
             ResetPose();
@@ -129,38 +129,38 @@ void Character04::Slot04()
             return;
         }
         if (((((recognizedCommand == 0x70) && (meter >= 3000)) && ((positionY == 0.0 &&
-            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((C04->field3144 == 0 || (C04->field3144
+            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((C04->assistState == 0 || (C04->assistState
             == 1)))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) ||
             (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[322].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x142;
-            if (C04->field3144 == 1) {
+            if (C04->assistState == 1) {
                 actionState = 0x143;
             }
             return;
         }
         if (((((((recognizedCommand == 0x6f) || (recognizedCommand == 0x70)) && (meter >= 2000)) && ((positionY == 0.0
-            && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((C04->field3144 == 0 ||
-            (C04->field3144 == 1)))) && (sequences[actionState].cancelThreshold <= sequences[320].cancelRank)) && ((((actionState
+            && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((C04->assistState == 0 ||
+            (C04->assistState == 1)))) && (sequences[actionState].cancelThreshold <= sequences[320].cancelRank)) && ((((actionState
             >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x140;
-            if (C04->field3144 == 1) {
+            if (C04->assistState == 1) {
                 actionState = 0x141;
             }
             return;
         }
         if (((((((recognizedCommand == 0x6e) || (recognizedCommand == 0x6f)) || (recognizedCommand == 0x70)) && ((meter
             >= 1000 && (positionY == 0.0)))) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-            ((C04->field3144 == 0 || (C04->field3144 == 1)))))) && (sequences[actionState].cancelThreshold <=
+            ((C04->assistState == 0 || (C04->assistState == 1)))))) && (sequences[actionState].cancelThreshold <=
             sequences[318].cancelRank)) && ((((actionState >= 200 && (attackCollisionResult >= 2)) &&
             (attackCollisionResult != 6)) || (actionState < 200)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x13e;
-            if (C04->field3144 == 1) {
+            if (C04->assistState == 1) {
                 actionState = 0x13f;
             }
             return;
@@ -193,7 +193,7 @@ void Character04::Slot04()
             return;
         }
         if (((((recognizedCommand == 0x16) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
-            (C04->field3144 == 0)) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold <= sequences[268].cancelRank
+            (C04->assistState == 0)) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold <= sequences[268].cancelRank
             || (actionState == 0xd4)))))) && (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult
             != 6)))) || (actionState < 200)))) {
             ResetPose();
@@ -202,7 +202,7 @@ void Character04::Slot04()
             return;
         }
         if ((((((recognizedCommand == 0x15) || (recognizedCommand == 0x16) ) &&
-            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((C04->field3144 == 0 && (positionY ==
+            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((C04->assistState == 0 && (positionY ==
             0.0)))) && ((sequences[actionState].cancelThreshold <= sequences[267].cancelRank || (actionState == 0xd4)))) &&
             ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState <
             200)))) {
@@ -212,7 +212,7 @@ void Character04::Slot04()
             return;
         }
         if (((((recognizedCommand == 0x14) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
-            (C04->field3144 == 0)) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold <= sequences[266].cancelRank
+            (C04->assistState == 0)) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold <= sequences[266].cancelRank
             || (actionState == 0xd4)))))) && (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult
             != 6)))) || (actionState < 200)))) {
             ResetPose();
@@ -220,7 +220,7 @@ void Character04::Slot04()
             actionState = 0x10a;
             return;
         }
-        if (((((recognizedCommand == 0x16) && (((icGauge >= 500.0 || ('\0' < icActive)) || (C04->field3144 == 4))))
+        if (((((recognizedCommand == 0x16) && (((icGauge >= 500.0 || ('\0' < icActive)) || (C04->assistState == 4))))
             && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY < 0.0)))) &&
             (sequences[actionState].cancelThreshold <= sequences[252].cancelRank)) && ((((actionState >= 200 &&
             (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) {
@@ -247,7 +247,7 @@ void Character04::Slot04()
             return;
         }
         if (((((recognizedCommand == 0x20) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
-            ((C04->field3144 == 0 || (C04->field3144 == 4)))) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold
+            ((C04->assistState == 0 || (C04->assistState == 4)))) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold
             <= sequences[259].cancelRank || (actionState == 0xd4)))))) && (((actionState >= 200 && ((attackCollisionResult >=
             2 && (attackCollisionResult != 6)))) || (actionState < 200)))) {
             ResetPose();
@@ -256,7 +256,7 @@ void Character04::Slot04()
             return;
         }
         if (((((recognizedCommand == 0x1f) || (recognizedCommand == 0x20)) &&
-            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((C04->field3144 == 0 || (C04->field3144 ==
+            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((C04->assistState == 0 || (C04->assistState ==
             4)) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold <= sequences[258].cancelRank || (actionState ==
             0xd4)))))))) && (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) ||
             (actionState < 200)))) {
@@ -266,7 +266,7 @@ void Character04::Slot04()
             return;
         }
         if ((((((recognizedCommand == 0x1e) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
-            ((C04->field3144 == 0 || (C04->field3144 == 4)))) && (positionY == 0.0)) && ((sequences[actionState].cancelThreshold
+            ((C04->assistState == 0 || (C04->assistState == 4)))) && (positionY == 0.0)) && ((sequences[actionState].cancelThreshold
             <= sequences[257].cancelRank || (actionState == 0xd4)))) && (((actionState >= 200 && ((attackCollisionResult >= 2
             && (attackCollisionResult != 6)))) || (actionState < 200)))) {
             ResetPose();
@@ -275,7 +275,7 @@ void Character04::Slot04()
             return;
         }
         if ((((recognizedCommand == 0xc) && ((((icGauge >= 500.0 || ('\0' < icActive)) &&
-            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((C04->field3144 == 0 && (positionY ==
+            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((C04->assistState == 0 && (positionY ==
             0.0)))))) && ((sequences[actionState].cancelThreshold <= sequences[265].cancelRank || (actionState == 0xd4)))) &&
             ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState <
             200)))) {
@@ -285,7 +285,7 @@ void Character04::Slot04()
             return;
         }
         if ((((((recognizedCommand == 0xc) || (recognizedCommand == 0xb)) &&
-            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((C04->field3144 == 0 && (positionY ==
+            ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && ((C04->assistState == 0 && (positionY ==
             0.0)))) && ((sequences[actionState].cancelThreshold <= sequences[264].cancelRank || (actionState == 0xd4)))) &&
             ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState <
             200)))) {
@@ -295,7 +295,7 @@ void Character04::Slot04()
             return;
         }
         if (((((recognizedCommand == 10) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
-            (C04->field3144 == 0)) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold <= sequences[263].cancelRank
+            (C04->assistState == 0)) && ((positionY == 0.0 && ((sequences[actionState].cancelThreshold <= sequences[263].cancelRank
             || (actionState == 0xd4)))))) && (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult
             != 6)))) || (actionState < 200)))) {
             ResetPose();
@@ -303,7 +303,7 @@ void Character04::Slot04()
             actionState = 0x107;
             return;
         }
-        if ((((recognizedCommand == 0x2a) && ((((C04->field3144 == 4 || (icGauge >= 500.0)) || ('\0' < icActive)) &&
+        if ((((recognizedCommand == 0x2a) && ((((C04->assistState == 4 || (icGauge >= 500.0)) || ('\0' < icActive)) &&
             (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)))))) &&
             ((sequences[actionState].cancelThreshold <= sequences[256].cancelRank || (actionState == 0xd4)))) && ((((actionState >=
             200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) {
@@ -431,7 +431,7 @@ void Character04::Slot04()
             return;
         }
         if (((inputY == '\0') || ((actionBufferedInput & 4) == 0)) || ((stateGroupCBufferedInput & 4) == 0)) {
-            if ((((C04->field3144 == 4) && (sequences[actionState].cancelThreshold <= sequences[213].cancelRank)) &&
+            if ((((C04->assistState == 4) && (sequences[actionState].cancelThreshold <= sequences[213].cancelRank)) &&
                 (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (inputX == facing)))) && ((((actionState >=
                 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) {
                 ResetPose();
@@ -445,7 +445,7 @@ void Character04::Slot04()
                 ResetPose();
                 ClearBufferedButtons();
                 actionState = 0xd2;
-                if (C04->field3144 == 4) {
+                if (C04->assistState == 4) {
                     actionState = 0xd5;
                 }
                 return;
@@ -482,7 +482,7 @@ void Character04::Slot04()
             return;
         }
         if (((inputY == '\0') || ((actionBufferedInput & 4) == 0)) || ((stateGroupCBufferedInput & 4) == 0)) {
-            if ((((C04->field3144 == 4) && (sequences[actionState].cancelThreshold <= sequences[214].cancelRank)) &&
+            if ((((C04->assistState == 4) && (sequences[actionState].cancelThreshold <= sequences[214].cancelRank)) &&
                 (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (inputX == facing)))) && ((((actionState >=
                 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) {
                 ResetPose();
@@ -496,7 +496,7 @@ void Character04::Slot04()
                 ResetPose();
                 ClearBufferedButtons();
                 actionState = 0xd3;
-                if (C04->field3144 == 4) {
+                if (C04->assistState == 4) {
                     actionState = 0xd6;
                 }
                 return;
@@ -580,7 +580,7 @@ void Character04::Slot04()
                 actionState = 0xdc;
                 return;
             }
-            if ((((C04->field3144 == 4) && (sequences[actionState].cancelThreshold <= sequences[215].cancelRank)) &&
+            if ((((C04->assistState == 4) && (sequences[actionState].cancelThreshold <= sequences[215].cancelRank)) &&
                 (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (inputX == facing)))) && ((((actionState >=
                 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) {
                 ResetPose();
@@ -594,7 +594,7 @@ void Character04::Slot04()
                 ResetPose();
                 ClearBufferedButtons();
                 actionState = 0xd4;
-                if (C04->field3144 == 4) {
+                if (C04->assistState == 4) {
                     actionState = 0xd7;
                 }
                 return;
@@ -621,22 +621,22 @@ void Character04::Slot04()
     if (movementRestrictionLevel < 2 && inputY == 0 && buttonPulse[3] == 1) {
         if (sequences[actionState].cancelThreshold <= sequences[260].cancelRank &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-            C04->field3144 == 0 && positionY == 0.0 &&
+            C04->assistState == 0 && positionY == 0.0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x104;
             if (inputX == facing) {
-                C04->field3140 = 1;
+                C04->poseStateC = 1;
             }
             if (inputX == -facing) {
-                C04->field3140 = 2;
+                C04->poseStateC = 2;
             }
             return;
         }
         if (recognizedCommand == 99 && sequences[actionState].cancelThreshold <= sequences[269].cancelRank &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
-            C04->field3144 == 1 && positionY == 0.0 &&
+            C04->assistState == 1 && positionY == 0.0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) {
             ResetPose();
             ClearBufferedButtons();
@@ -657,7 +657,7 @@ void Character04::Slot01()
         PatternFrame frame;
         {
             SurfaceRect source;
-            if (C04->field3148 > 0 && C04->field3144 != 3) {
+            if (C04->assistTimer > 0 && C04->assistState != 3) {
                 frame = patterns[41].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -669,7 +669,7 @@ void Character04::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (C04->field3144 == 3) {
+            if (C04->assistState == 3) {
                 frame = patterns[42].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -681,29 +681,29 @@ void Character04::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (C04->field3148 > 0 && C04->field3144 != 3) {
+            if (C04->assistTimer > 0 && C04->assistState != 3) {
                 frame = patterns[43].frames[0];
                 source = MakeSurfaceRect(0, 0,
-                            C04->field3148 * frame.width / 10000, frame.height);
+                            C04->assistTimer * frame.width / 10000, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v,
-                            C04->field3148 * frame.width / 10000, frame.height);
+                            C04->assistTimer * frame.width / 10000, frame.height);
                 } else {
-                    destination = MakeSurfaceRect((frame.u + 271) - C04->field3148 * frame.width / 10000,
-                                                  31 - frame.v, C04->field3148 * frame.width / 10000, frame.height);
+                    destination = MakeSurfaceRect((frame.u + 271) - C04->assistTimer * frame.width / 10000,
+                                                  31 - frame.v, C04->assistTimer * frame.width / 10000, frame.height);
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (C04->field3144 == 3) {
+            if (C04->assistState == 3) {
                 frame = patterns[44].frames[0];
                 source = MakeSurfaceRect(0, 0,
-                            C04->field3148 * frame.width / 1200, frame.height);
+                            C04->assistTimer * frame.width / 1200, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v,
-                            C04->field3148 * frame.width / 1200, frame.height);
+                            C04->assistTimer * frame.width / 1200, frame.height);
                 } else {
-                    destination = MakeSurfaceRect((frame.u + 271) - C04->field3148 * frame.width / 1200,
-                                                  31 - frame.v, C04->field3148 * frame.width / 1200, frame.height);
+                    destination = MakeSurfaceRect((frame.u + 271) - C04->assistTimer * frame.width / 1200,
+                                                  31 - frame.v, C04->assistTimer * frame.width / 1200, frame.height);
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
@@ -717,25 +717,25 @@ void Character04::Slot08()
 {
     EffectSpawn effect;
     ResetLocalEffectSpawn(&effect);
-    if (reinterpret_cast<Character04Fields *>(this)->field3148 > 0) {
-        --reinterpret_cast<Character04Fields *>(this)->field3148;
-        if (reinterpret_cast<Character04Fields *>(this)->field3144 == 3)
-            --reinterpret_cast<Character04Fields *>(this)->field3148;
-        if (reinterpret_cast<Character04Fields *>(this)->field3150 == 1)
-            reinterpret_cast<Character04Fields *>(this)->field3148 -= 4;
-        if (reinterpret_cast<Character04Fields *>(this)->field3150 == 2)
-            ++reinterpret_cast<Character04Fields *>(this)->field3148;
-        if (reinterpret_cast<Character04Fields *>(this)->field3150 == 3)
-            --reinterpret_cast<Character04Fields *>(this)->field3148;
-        if (reinterpret_cast<Character04Fields *>(this)->field3150 == 4)
-            --reinterpret_cast<Character04Fields *>(this)->field3148;
+    if (reinterpret_cast<Character04Fields *>(this)->assistTimer > 0) {
+        --reinterpret_cast<Character04Fields *>(this)->assistTimer;
+        if (reinterpret_cast<Character04Fields *>(this)->assistState == 3)
+            --reinterpret_cast<Character04Fields *>(this)->assistTimer;
+        if (reinterpret_cast<Character04Fields *>(this)->assistCommand == 1)
+            reinterpret_cast<Character04Fields *>(this)->assistTimer -= 4;
+        if (reinterpret_cast<Character04Fields *>(this)->assistCommand == 2)
+            ++reinterpret_cast<Character04Fields *>(this)->assistTimer;
+        if (reinterpret_cast<Character04Fields *>(this)->assistCommand == 3)
+            --reinterpret_cast<Character04Fields *>(this)->assistTimer;
+        if (reinterpret_cast<Character04Fields *>(this)->assistCommand == 4)
+            --reinterpret_cast<Character04Fields *>(this)->assistTimer;
     }
-    if (reinterpret_cast<Character04Fields *>(this)->field3144 == 4) {
+    if (reinterpret_cast<Character04Fields *>(this)->assistState == 4) {
         meter = 0;
         contextOwner->SetSceneTimer(3);
     }
-    if (reinterpret_cast<Character04Fields *>(this)->field3148 <= 0) {
-        if (reinterpret_cast<Character04Fields *>(this)->field3144 == 3) {
+    if (reinterpret_cast<Character04Fields *>(this)->assistTimer <= 0) {
+        if (reinterpret_cast<Character04Fields *>(this)->assistState == 3) {
             effect.type = 1;
             effect.palette = 11;
             effect.x = (double)(int)positionX;
@@ -743,16 +743,16 @@ void Character04::Slot08()
             effect.group = 2;
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
-            reinterpret_cast<Character04Fields *>(this)->field3144 = 0;
-            reinterpret_cast<Character04Fields *>(this)->field3148 = 0;
-            reinterpret_cast<Character04Fields *>(this)->field314c = 0;
-            reinterpret_cast<Character04Fields *>(this)->field3150 = 0;
+            reinterpret_cast<Character04Fields *>(this)->assistState = 0;
+            reinterpret_cast<Character04Fields *>(this)->assistTimer = 0;
+            reinterpret_cast<Character04Fields *>(this)->assistReady = 0;
+            reinterpret_cast<Character04Fields *>(this)->assistCommand = 0;
         }
-        if (reinterpret_cast<Character04Fields *>(this)->field3144 == 4 && actionState != 324 && actionState != 325) {
-            reinterpret_cast<Character04Fields *>(this)->field3148 = 1200;
-            reinterpret_cast<Character04Fields *>(this)->field3144 = 3;
-            reinterpret_cast<Character04Fields *>(this)->field314c = 0;
-            reinterpret_cast<Character04Fields *>(this)->field3150 = 2;
+        if (reinterpret_cast<Character04Fields *>(this)->assistState == 4 && actionState != 324 && actionState != 325) {
+            reinterpret_cast<Character04Fields *>(this)->assistTimer = 1200;
+            reinterpret_cast<Character04Fields *>(this)->assistState = 3;
+            reinterpret_cast<Character04Fields *>(this)->assistReady = 0;
+            reinterpret_cast<Character04Fields *>(this)->assistCommand = 2;
         }
     }
 }

@@ -5,7 +5,7 @@
 // Nanase's 0x344C bank flag is not part of Secondary's common layout.
 struct Character00CpuChild {
     unsigned char inherited[0x344c];
-    int field344c;
+    int summonActive;
 };
 #define C00 (reinterpret_cast<Character00CpuChild *>(this))
 
@@ -74,7 +74,7 @@ void Character00::Slot05()
 
     // Native Nanase mode-0 0xFB air-intercept: descending velocity, height and random
     // windows are read from original EFZ.exe floating literal operands.
-    if ((actionState == 0xfb) && (C00->field344c == 0)) {
+    if ((actionState == 0xfb) && (C00->summonActive == 0)) {
         if ((*opponentSlot)->velocityY > 0.0 &&
             (*opponentSlot)->positionY > -280.0 &&
             (*opponentSlot)->positionY < -20.0 &&
@@ -109,14 +109,14 @@ void Character00::Slot05()
             }
             if (distance.forward < 60.0 &&
                 (float)(unsigned short)RandomRange(0, 100) < cpuDifficultyLevel * 3.0f &&
-                C00->field344c == 0) {
+                C00->summonActive == 0) {
                 buttonPulse[0] = 1;
                 inputY = 0;
                 return;
             }
             if (distance.forward < 60.0 &&
                 (float)(unsigned short)RandomRange(0, 100) < cpuDifficultyLevel * 3.0f &&
-                C00->field344c == 1) {
+                C00->summonActive == 1) {
                 buttonPulse[0] = 1;
                 inputY = 1;
                 return;
@@ -153,31 +153,31 @@ void Character00::Slot05()
                 return;
             }
             if ((float)(unsigned short)RandomRange(0, 100) < cpuDifficultyLevel * 3.0f &&
-                icGauge > 500.0 && C00->field344c == 0) {
+                icGauge > 500.0 && C00->summonActive == 0) {
                 recognizedCommand = 0x14;
                 return;
             }
             if ((float)(unsigned short)RandomRange(0, 100) <
                  cpuDifficultyLevel * 3.0f + (float)((icGauge > 500.0 ? 1 : 0) << 1) &&
-                C00->field344c == 0 && (*opponentSlot)->positionY == 0.0) {
+                C00->summonActive == 0 && (*opponentSlot)->positionY == 0.0) {
                 recognizedCommand = 0xc;
                 return;
             }
             if ((float)(unsigned short)RandomRange(0, 100) <
                  cpuDifficultyLevel * 3.0f + (float)((icGauge > 500.0 ? 1 : 0) << 1) &&
-                C00->field344c == 0) {
+                C00->summonActive == 0) {
                 recognizedCommand = 0x1f + ((unsigned short)RandomRange(0, 1) == 1);
                 return;
             }
             if ((float)(unsigned short)RandomRange(0, 100) < cpuDifficultyLevel * 3.0f &&
-                meter >= 1000 && C00->field344c == 0 &&
+                meter >= 1000 && C00->summonActive == 0 &&
                 (*opponentSlot)->positionY == 0.0) {
                 recognizedCommand = 0x6e;
                 return;
             }
             if ((float)(unsigned short)RandomRange(0, 100) < cpuDifficultyLevel * 3.0f &&
                 distance.forward < 150.0 && meter >= 1000 &&
-                C00->field344c == 1 && (*opponentSlot)->positionY == 0.0) {
+                C00->summonActive == 1 && (*opponentSlot)->positionY == 0.0) {
                 recognizedCommand = 100;
                 return;
             }
@@ -214,7 +214,7 @@ void Character00::Slot05()
         }
         if ((distance.vertical < 80.0) && (distance.forward < 100.0) &&
             (float)(unsigned short)RandomRange(0, 100) < cpuDifficultyLevel * 5.0f &&
-            C00->field344c == 0) {
+            C00->summonActive == 0) {
             buttonPulse[1] = 1;
             return;
         }
@@ -234,29 +234,29 @@ void Character00::Slot05()
         (float)(unsigned short)RandomRange(0, 100) < 15.0f * cpuDifficultyLevel &&
         cpuBehaviorState != 2 && (*opponentSlot)->hitstunFrames == 0) {
         cpuDecisionRoll = (unsigned short)RandomRange(0, 100);
-        if (cpuDecisionRoll < 3 && icGauge > 500.0 && C00->field344c == 0) {
+        if (cpuDecisionRoll < 3 && icGauge > 500.0 && C00->summonActive == 0) {
             recognizedCommand = 0x14;
             return;
         }
-        if (cpuDecisionRoll < 7 && icGauge > 500.0 && C00->field344c == 0) {
+        if (cpuDecisionRoll < 7 && icGauge > 500.0 && C00->summonActive == 0) {
             recognizedCommand = 0xc;
             return;
         }
-        if (cpuDecisionRoll < 10 && icGauge > 500.0 && C00->field344c == 0) {
+        if (cpuDecisionRoll < 10 && icGauge > 500.0 && C00->summonActive == 0) {
             recognizedCommand = 0x20;
             return;
         }
-        if (cpuDecisionRoll < 13 && icGauge > 500.0 && C00->field344c == 0) {
+        if (cpuDecisionRoll < 13 && icGauge > 500.0 && C00->summonActive == 0) {
             recognizedCommand = 0x16;
             return;
         }
         if (cpuDecisionRoll < 17 && cpuDecisionRoll > 12 && meter >= 1000 &&
-            C00->field344c == 0) {
+            C00->summonActive == 0) {
             recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x6e;
             return;
         }
         if (cpuDecisionRoll < 18 && cpuDecisionRoll > 22 && meter >= 1000 &&
-            C00->field344c == 1) {
+            C00->summonActive == 1) {
             recognizedCommand = (unsigned short)RandomRange(0, 2) + 100;
             return;
         }
@@ -492,7 +492,7 @@ void Character00::Slot05()
                     recognizedCommand = 0x34;
                     return;
                 }
-                if (cpuDecisionRoll > 0 && cpuDecisionRoll < 400 && C00->field344c == 1) {
+                if (cpuDecisionRoll > 0 && cpuDecisionRoll < 400 && C00->summonActive == 1) {
                     recognizedCommand = 0x46;
                     return;
                 }
@@ -561,7 +561,7 @@ void Character00::Slot05()
                 }
             }
             if (actionState == 0xce) {
-                if (cpuDecisionRoll > 0 && cpuDecisionRoll < 400 && C00->field344c == 1) {
+                if (cpuDecisionRoll > 0 && cpuDecisionRoll < 400 && C00->summonActive == 1) {
                     recognizedCommand = 0x46;
                     return;
                 }
@@ -633,7 +633,7 @@ void Character00::Slot05()
                     recognizedCommand = (unsigned short)RandomRange(0, 2) + 0x14;
                     return;
                 }
-                if (cpuDecisionRoll > 0 && cpuDecisionRoll < 400 && C00->field344c == 1) {
+                if (cpuDecisionRoll > 0 && cpuDecisionRoll < 400 && C00->summonActive == 1) {
                     recognizedCommand = 0x46;
                     return;
                 }
@@ -656,7 +656,7 @@ void Character00::Slot05()
             }
         }
         if ((float)(unsigned short)RandomRange(0, 100) < 25.0f * cpuDifficultyLevel) {
-            if (C00->field344c == 1) buttonPulse[3] = 1;
+            if (C00->summonActive == 1) buttonPulse[3] = 1;
             cpuDecisionRoll = (unsigned short)RandomRange(0, 1000);
             if (positionY == 0.0) {
                 if ((*opponentSlot)->positionY == 0.0 && (*opponentSlot)->actionState != 99) {
@@ -672,7 +672,7 @@ void Character00::Slot05()
                         recognizedCommand = 0x46;
                         return;
                     }
-                    if (distance.forward < (double)(100 - (C00->field344c == 1) * 30) &&
+                    if (distance.forward < (double)(100 - (C00->summonActive == 1) * 30) &&
                         cpuDecisionRoll < 20) {
                         buttonPulse[0] = 1;
                         inputY = 1;
@@ -683,13 +683,13 @@ void Character00::Slot05()
                         inputY = 0;
                         return;
                     }
-                    if (distance.forward < (double)(100 + (C00->field344c == 1) * 10) &&
+                    if (distance.forward < (double)(100 + (C00->summonActive == 1) * 10) &&
                         distance.forward > 70.0 && cpuDecisionRoll < 15) {
                         buttonPulse[1] = 1;
                         inputY = 1;
                         return;
                     }
-                    if (distance.forward < (double)(140 - (C00->field344c == 1) * 40) &&
+                    if (distance.forward < (double)(140 - (C00->summonActive == 1) * 40) &&
                         cpuDecisionRoll < 20) {
                         buttonPulse[1] = 1;
                         inputY = 0;
@@ -703,8 +703,8 @@ void Character00::Slot05()
                         cpuBehaviorState = 10;
                         return;
                     }
-                    if (distance.forward < (double)(170 - (C00->field344c == 1) * 60) &&
-                        distance.forward > (double)(120 - (C00->field344c == 1) * 40) &&
+                    if (distance.forward < (double)(170 - (C00->summonActive == 1) * 60) &&
+                        distance.forward > (double)(120 - (C00->summonActive == 1) * 40) &&
                         cpuDecisionRoll < 37) {
                         buttonPulse[2] = 1;
                         inputY = 1;
@@ -737,19 +737,19 @@ void Character00::Slot05()
                             inputX = -facing;
                             return;
                         }
-                        if (distance.forward < 120.0 && cpuDecisionRoll < 30 && C00->field344c == 0) {
+                        if (distance.forward < 120.0 && cpuDecisionRoll < 30 && C00->summonActive == 0) {
                             buttonPulse[1] = 1;
                             inputY = 1;
                             return;
                         }
                         if (distance.forward > 80.0 && distance.forward < 120.0 &&
-                            distance.vertical > 70.0 && cpuDecisionRoll < 30 && C00->field344c == 1) {
+                            distance.vertical > 70.0 && cpuDecisionRoll < 30 && C00->summonActive == 1) {
                             buttonPulse[1] = 1;
                             inputY = 1;
                             return;
                         }
                         if (distance.forward > 120.0 && distance.forward < 180.0 &&
-                            distance.vertical > 90.0 && cpuDecisionRoll < 30 && C00->field344c == 1) {
+                            distance.vertical > 90.0 && cpuDecisionRoll < 30 && C00->summonActive == 1) {
                             cpuBehaviorState = 10;
                             return;
                         }

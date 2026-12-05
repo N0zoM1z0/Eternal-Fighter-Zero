@@ -25,16 +25,16 @@ void Character19::Slot05()
   buttonPulse[2] = 0;
   buttonPulse[3] = 0;
   guardInputFrames = 0;
-  field314c = field314c + -1;
-  field3150 = field3150 + -1;
-  if (field314c < 0) {
-    field314c = 0;
+  cpuSpecialCooldownA = cpuSpecialCooldownA + -1;
+  cpuSpecialCooldownB = cpuSpecialCooldownB + -1;
+  if (cpuSpecialCooldownA < 0) {
+    cpuSpecialCooldownA = 0;
   }
   if ((0x31 < actionState) && (actionState < 0xa1)) {
-    field314c = 0xb4;
+    cpuSpecialCooldownA = 0xb4;
   }
-  if (field3150 < 0) {
-    field3150 = 0;
+  if (cpuSpecialCooldownB < 0) {
+    cpuSpecialCooldownB = 0;
   }
   if ((float)(unsigned short)RandomRange(0,1000) <
       25.0f * cpuDifficultyLevel +
@@ -1030,7 +1030,7 @@ kanna_state11_deeper:
                      ((*opponentSlot)->actionState != 99)) {
                     if (distance.forward < 80.0) {
                       if ((cpuDecisionRoll < (((0x31 < (*opponentSlot)->actionState) && ((*opponentSlot)->actionState < 0x9c)) ? 1 : 0) * 0xf + 0xf) &&
-                         (field314c == 0)) {
+                         (cpuSpecialCooldownA == 0)) {
                         buttonPulse[0] = 1;
                         inputY = 1;
                         return;
@@ -1038,7 +1038,7 @@ kanna_state11_deeper:
                     }
                     if (distance.forward < 75.0) {
                       if ((cpuDecisionRoll < (((0x31 < (*opponentSlot)->actionState) && ((*opponentSlot)->actionState < 0x9c)) ? 1 : 0) * 0xf + 0x14) &&
-                         (field314c == 0)) {
+                         (cpuSpecialCooldownA == 0)) {
                         buttonPulse[0] = 1;
                         inputY = 0;
                         return;
@@ -1046,7 +1046,7 @@ kanna_state11_deeper:
                     }
                     if ((distance.forward > 40.0) && (distance.forward < 140.0)) {
                       if (((cpuDecisionRoll < (((0x31 < (*opponentSlot)->actionState) && ((*opponentSlot)->actionState < 0x9c)) ? 1 : 0) * 0xf + 0x2d) &&
-                          (0x1e < cpuDecisionRoll)) && (field314c == 0))
+                          (0x1e < cpuDecisionRoll)) && (cpuSpecialCooldownA == 0))
                       {
                         buttonPulse[1] = 1;
                         inputY = 1;
@@ -1055,7 +1055,7 @@ kanna_state11_deeper:
                     }
                     if (((distance.forward < 140.0) && (distance.forward > 60.0)) &&
                        ((cpuDecisionRoll < 0x82 &&
-                        ((0x50 < cpuDecisionRoll && (field314c == 0)))))
+                        ((0x50 < cpuDecisionRoll && (cpuSpecialCooldownA == 0)))))
                        ) {
                       buttonPulse[1] = 1;
 
@@ -1063,19 +1063,19 @@ kanna_state11_deeper:
                       return;
                     }
                     if ((((distance.forward < 70.0) && (cpuDecisionRoll < 0x87)) &&
-                        (0x82 < cpuDecisionRoll)) && (field314c == 0)) {
+                        (0x82 < cpuDecisionRoll)) && (cpuSpecialCooldownA == 0)) {
                       cpuBehaviorState = 9;
                       return;
                     }
                     if (((distance.forward < 120.0) && (cpuDecisionRoll < 0x96)) &&
-                       ((0x91 < cpuDecisionRoll && (field314c == 0)))) {
+                       ((0x91 < cpuDecisionRoll && (cpuSpecialCooldownA == 0)))) {
                       cpuBehaviorState = 0xb;
                       return;
                     }
                     if (((distance.forward > 50.0) && (distance.forward < 180.0)) &&
                        ((distance.vertical < 50.0 &&
                         (((cpuDecisionRoll < 300 && (0xfa < cpuDecisionRoll))
-                         && (field314c == 0)))))) {
+                         && (cpuSpecialCooldownA == 0)))))) {
                       recognizedCommand = 10;
                       return;
                     }
@@ -1084,54 +1084,54 @@ kanna_state11_deeper:
                          (int)((unsigned int)(199 < (*opponentSlot)->actionState) * 0xf +
                               0x131))) &&
                        ((300 < cpuDecisionRoll &&
-                        ((field314c == 0 &&
+                        ((cpuSpecialCooldownA == 0 &&
                          (icGauge > 500.0)))))) {
                       recognizedCommand = 0xc;
                       return;
                     }
                     if ((((distance.forward > 130.0) && (cpuDecisionRoll < 0x145)) &&
-                        (0x136 < cpuDecisionRoll)) && (field314c == 0))
+                        (0x136 < cpuDecisionRoll)) && (cpuSpecialCooldownA == 0))
                     {
                       recognizedCommand = 0x46;
                       return;
                     }
                     if (((distance.forward > 130.0) && (cpuDecisionRoll < 0x14a)) &&
-                       ((0x145 < cpuDecisionRoll && (field314c == 0))))
+                       ((0x145 < cpuDecisionRoll && (cpuSpecialCooldownA == 0))))
                     {
                       recognizedCommand = 0x48;
                       return;
                     }
                     if (((distance.forward < 130.0) && (cpuDecisionRoll < 0x159)) &&
                        ((0x154 < cpuDecisionRoll &&
-                        ((field314c == 0 &&
+                        ((cpuSpecialCooldownA == 0 &&
                          (icGauge > 500.0)))))) {
                       recognizedCommand = 0x48;
                       return;
                     }
                     if ((((distance.forward > 200.0) && (distance.forward < 240.0)) &&
                         (cpuDecisionRoll < 0x172)) &&
-                       ((0x16d < cpuDecisionRoll && (field314c == 0))))
+                       ((0x16d < cpuDecisionRoll && (cpuSpecialCooldownA == 0))))
                     {
                       recognizedCommand = 0x1e;
                       return;
                     }
                     if (((distance.forward > 180.0) && (distance.forward < 320.0)) &&
                        ((cpuDecisionRoll < 0x17c &&
-                        ((0x172 < cpuDecisionRoll && (field314c == 0))))
+                        ((0x172 < cpuDecisionRoll && (cpuSpecialCooldownA == 0))))
                        )) {
                       recognizedCommand = 0x1f;
                       return;
                     }
                     if ((((distance.forward > 240.0) && (distance.forward < 320.0)) &&
                         (cpuDecisionRoll < 400)) &&
-                       ((0x17c < cpuDecisionRoll && (field314c == 0))))
+                       ((0x17c < cpuDecisionRoll && (cpuSpecialCooldownA == 0))))
                     {
                       recognizedCommand = 0x20;
                       return;
                     }
                     if (((distance.forward < 120.0) && (cpuDecisionRoll < 0x195)) &&
                        ((400 < cpuDecisionRoll &&
-                        (((field314c == 0 && (meter >= 3000))
+                        (((cpuSpecialCooldownA == 0 && (meter >= 3000))
                          && ((*opponentSlot)->roundsWon != '\0')))))) {
                       recognizedCommand = 0x5c;
                       return;
@@ -1238,7 +1238,7 @@ kanna_state11_deeper:
                     (
                     !((float)(unsigned short)RandomRange(0,5000) <
                       4.0f * cpuDifficultyLevel * cpuDifficultyLevel * cpuDifficultyLevel))) ||
-                   (field314c != 0))))))) {
+                   (cpuSpecialCooldownA != 0))))))) {
                 recognizedCommand = (unsigned short)(facing == '\x01');
                 return;
               }
@@ -1258,23 +1258,23 @@ kanna_state11_deeper:
                      ((0xd < actionState && (actionState < 0x15)))) {
                     if (distance.forward > 100.0) {
 
-                      if (((unsigned short)RandomRange(0,0x44c) < 2) && (field3150 == 0)) {
-                        field3150 = 0xb4;
+                      if (((unsigned short)RandomRange(0,0x44c) < 2) && (cpuSpecialCooldownB == 0)) {
+                        cpuSpecialCooldownB = 0xb4;
                       }
 
                       if ((((unsigned short)RandomRange(0,100) < 2) && (positionY > -180.0)) &&
-                         (field3150 == 0)) {
+                         (cpuSpecialCooldownB == 0)) {
                         inputY = 0xff;
                         inputX = (unsigned short)RandomRange(0,2) - 1;
                         return;
                       }
 
-                      if (((unsigned short)RandomRange(0,100) < 4) && (field3150 == 0)) {
+                      if (((unsigned short)RandomRange(0,100) < 4) && (cpuSpecialCooldownB == 0)) {
                         inputX = facing;
                         return;
                       }
 
-                      if (((unsigned short)RandomRange(0,100) < 2) && (field3150 == 0)) {
+                      if (((unsigned short)RandomRange(0,100) < 2) && (cpuSpecialCooldownB == 0)) {
                         inputX = facing;
                         inputY = 1;
                         return;
@@ -1294,17 +1294,17 @@ kanna_state11_deeper:
                         return;
                       }
 
-                      if (((unsigned short)RandomRange(0,500) < 2) && (field3150 == 0)) {
+                      if (((unsigned short)RandomRange(0,500) < 2) && (cpuSpecialCooldownB == 0)) {
                         inputX = -facing;
                         return;
                       }
 
-                      if (((unsigned short)RandomRange(0,100) < 2) && (field3150 == 0)) {
+                      if (((unsigned short)RandomRange(0,100) < 2) && (cpuSpecialCooldownB == 0)) {
                         inputX = facing;
                         return;
                       }
 
-                      if (((unsigned short)RandomRange(0,100) < 4) && (field3150 == 0)) {
+                      if (((unsigned short)RandomRange(0,100) < 4) && (cpuSpecialCooldownB == 0)) {
                         inputX = facing;
                         inputY = 1;
                         return;

@@ -8,11 +8,11 @@ Character11::Character11(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "mio");
     surfaceCount = 852;
-    field3138 = 0;
-    field3140 = 0.0;
-    field3148 = 0.0;
-    field3150 = 0;
-    field3154 = 0;
+    poseStateA = 0;
+    poseStateB = 0.0;
+    poseStateC = 0.0;
+    alternateStance = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -22;
     grabAnchorOffsetY[0] = -56;
     grabAnchorOffsetX[1] = 17;
@@ -29,8 +29,8 @@ Character11::Character11(Secondary **opponent, Context *context, Video *video,
     commands[2] = 1;
     commands[10] = 11;
     for (int i = 0; i < 64; ++i) {
-        field3158[i] = 0;
-        field3258[i] = 0;
-        field3358[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

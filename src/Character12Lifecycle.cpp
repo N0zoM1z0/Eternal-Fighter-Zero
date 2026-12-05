@@ -3,14 +3,14 @@
 
 void Character12::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field3454 = 0;
-    field314c = 0;
-    field3150 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    barrierEffectActive = 0;
+    awakenedMode = 0;
+    awakenedTintTick = 0;
+    awakenedAuraCooldown = 0;
     grabAnchorOffsetX[0] = -12;
     grabAnchorOffsetY[0] = -58;
     grabAnchorOffsetX[1] = 18;
@@ -22,26 +22,26 @@ void Character12::InitializeState()
     grabAnchorOffsetX[4] = 33;
     grabAnchorOffsetY[4] = -26;
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character12::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character12::RemoveLocalEffect(short index)
 {
-    field3154[index] = 0;
-    field3254[index] = 0;
-    field3354[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -385,7 +385,7 @@ void Character12::Slot08()
     EffectSpawn effect;
     ResetLocalEffectSpawn(&effect);
 
-    if (field3454 == 0 && meter == 3000 && health < 1666 &&
+    if (awakenedMode == 0 && meter == 3000 && health < 1666 &&
         health > 0 && (*opponentSlot)->health > 0 &&
         (int)(*opponentSlot)->roundsWon + 1 == (int)(char)contextOwner->roundsToWin &&
         (int)roundsWon + 1 == (int)(char)contextOwner->roundsToWin &&
@@ -395,30 +395,30 @@ void Character12::Slot08()
         actionState = 0x140;
     }
 
-    if (field3454 == 1) {
+    if (awakenedMode == 1) {
         meter = (short)(meter + 1);
         StartTrail(1);
-        --field3150;
-        ++field314c;
-        if (field314c > 144)
-            field314c = 0;
-        if (field314c == 18)
+        --awakenedAuraCooldown;
+        ++awakenedTintTick;
+        if (awakenedTintTick > 144)
+            awakenedTintTick = 0;
+        if (awakenedTintTick == 18)
             SetCharacterTint(0xd1, 27);
-        if (field314c == 36)
+        if (awakenedTintTick == 36)
             SetCharacterTint(0xd0, 27);
-        if (field314c == 54)
+        if (awakenedTintTick == 54)
             SetCharacterTint(0xcf, 27);
-        if (field314c == 72)
+        if (awakenedTintTick == 72)
             SetCharacterTint(0xb1, 27);
-        if (field314c == 90)
+        if (awakenedTintTick == 90)
             SetCharacterTint(0xcf, 27);
-        if (field314c == 108)
+        if (awakenedTintTick == 108)
             SetCharacterTint(0xd0, 27);
-        if (field314c == 126)
+        if (awakenedTintTick == 126)
             SetCharacterTint(0xd1, 27);
-        if (field314c == 144)
+        if (awakenedTintTick == 144)
             SetCharacterTint(0xd2, 27);
-        if (field3150 <= 0) {
+        if (awakenedAuraCooldown <= 0) {
             if (actionState < 50 || actionState > 149) {
                 effect.type = 0x22;
                 effect.x = (double)((int)positionX +
@@ -428,7 +428,7 @@ void Character12::Slot08()
                 effect.group = 2;
                 effect.layer = 1;
                 contextOwner->EmitEffect(&effect);
-                field3150 = 2;
+                awakenedAuraCooldown = 2;
             }
         }
     }

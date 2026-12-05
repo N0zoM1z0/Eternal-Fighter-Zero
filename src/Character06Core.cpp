@@ -3,17 +3,17 @@
 
 void Character06::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character06::RemoveLocalEffect(short index)
 {
-    field316c[index] = 0;
-    field31ac[index] = 0;
-    field32ac[index] = 0;
-    field33ac[index] = 0;
+    localEffectHitFlag[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }

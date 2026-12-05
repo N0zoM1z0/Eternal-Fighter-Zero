@@ -8,14 +8,14 @@ Input *input, Audio *audio, char player)
 {
     std::strcpy(resourceName, "shiori");
     surfaceCount = 782;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    specialEffectActive = 0;
+    auraTimer = 0;
+    targetEffectX = 0;
+    targetEffectY = 0;
     grabAnchorOffsetX[0] = -4;
     grabAnchorOffsetY[0] = -57;
     grabAnchorOffsetX[1] = 18;
@@ -35,8 +35,8 @@ Input *input, Audio *audio, char player)
     commands[3] = 13;
     commands[10] = 8;
     for (int i = 0; i < 64; ++i) {
-        field3158[i] = 0;
-        field3258[i] = 0;
-        field3358[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

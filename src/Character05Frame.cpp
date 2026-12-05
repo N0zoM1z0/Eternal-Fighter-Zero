@@ -8,10 +8,10 @@ Character05::Character05(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "mayu");
     surfaceCount = 386;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -8;
     grabAnchorOffsetY[0] = -46;
     grabAnchorOffsetX[1] = -16;
@@ -30,18 +30,18 @@ Character05::Character05(Secondary **opponent, Context *context, Video *video,
     commands[3] = 4;
     commands[10] = 5;
     for (int i = 0; i < 64; ++i) {
-        field3148[i] = 0;
-        field3248[i] = 0;
-        field3348[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }
 
 void Character05::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -8;
     grabAnchorOffsetY[0] = -46;
     grabAnchorOffsetX[1] = -16;
@@ -53,26 +53,26 @@ void Character05::InitializeState()
     grabAnchorOffsetX[4] = 28;
     grabAnchorOffsetY[4] = -35;
     for (int i = 0; i < 64; ++i) {
-        field3148[i] = 0;
-        field3248[i] = 0;
-        field3348[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character05::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character05::RemoveLocalEffect(short slot)
 {
-    field3148[slot] = 0;
-    field3248[slot] = 0;
-    field3348[slot] = 0;
+    localEffectA[slot] = 0;
+    localEffectB[slot] = 0;
+    localEffectC[slot] = 0;
     Secondary::RemoveLocalEffect(slot);
 }
 

@@ -3,11 +3,11 @@
 
 void Character19::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 60;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    idlePoseThreshold = 60;
     grabAnchorOffsetX[0] = -13;
     grabAnchorOffsetY[0] = -60;
     grabAnchorOffsetX[1] = 14;
@@ -19,26 +19,26 @@ void Character19::InitializeState()
     grabAnchorOffsetX[4] = 27;
     grabAnchorOffsetY[4] = -25;
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character19::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character19::RemoveLocalEffect(short index)
 {
-    field3154[index] = 0;
-    field3254[index] = 0;
-    field3354[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 

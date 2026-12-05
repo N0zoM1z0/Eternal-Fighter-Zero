@@ -4,17 +4,17 @@
 
 void Character02::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character02::RemoveLocalEffect(short index)
 {
-    field314c[index] = 0;
-    field324c[index] = 0;
-    field334c[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -59,7 +59,7 @@ void Character02::Slot04()
         }
         if ((recognizedCommand == 0x7a) && (meter >= 3000) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) &&
-            (positionY == 0.0) && (field3144 == 0) &&
+            (positionY == 0.0) && (specialEffectActive == 0) &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200) &&
             (sequences[actionState].cancelThreshold <= sequences[308].cancelRank)) {
             ResetPose();
@@ -70,7 +70,7 @@ void Character02::Slot04()
         if ((recognizedCommand == 0x79 || recognizedCommand == 0x7a) &&
             (meter >= 2000) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) &&
-            (positionY == 0.0) && (field3144 == 0) &&
+            (positionY == 0.0) && (specialEffectActive == 0) &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200) &&
             (sequences[actionState].cancelThreshold <= sequences[307].cancelRank)) {
             ResetPose();
@@ -81,7 +81,7 @@ void Character02::Slot04()
         if ((recognizedCommand == 0x78 || recognizedCommand == 0x79 || recognizedCommand == 0x7a) &&
             (meter >= 1000) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) &&
-            (positionY == 0.0) && (field3144 == 0) &&
+            (positionY == 0.0) && (specialEffectActive == 0) &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200) &&
             (sequences[actionState].cancelThreshold <= sequences[306].cancelRank)) {
             ResetPose();
@@ -244,7 +244,7 @@ void Character02::Slot04()
             return;
         }
         if ((recognizedCommand == 0xc) && (icGauge >= 500.0 || (char)icActive > 0) &&
-            (field3144 == 0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) &&
+            (specialEffectActive == 0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) &&
             (positionY == 0.0) && (sequences[actionState].cancelThreshold <= sequences[252].cancelRank) &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) {
             ResetPose();
@@ -254,7 +254,7 @@ void Character02::Slot04()
         }
         if ((recognizedCommand == 0xb || recognizedCommand == 0xc) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) &&
-            (field3144 == 0) && (sequences[actionState].cancelThreshold <= sequences[251].cancelRank) &&
+            (specialEffectActive == 0) && (sequences[actionState].cancelThreshold <= sequences[251].cancelRank) &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) {
             ResetPose();
             ClearBufferedButtons();
@@ -262,7 +262,7 @@ void Character02::Slot04()
             return;
         }
         if ((recognizedCommand == 10) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) &&
-            (positionY == 0.0) && (field3144 == 0) &&
+            (positionY == 0.0) && (specialEffectActive == 0) &&
             (sequences[actionState].cancelThreshold <= sequences[250].cancelRank) &&
             ((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) {
             ResetPose();

@@ -3,9 +3,9 @@
 #include <cstdlib>
 struct NanaseEffectFields {
     unsigned char inherited[0x3138];
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c[64], field324c[64], field334c[64];
-    int field344c, field3450, field3454;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, alternateModeTimer;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
+    int summonActive, trackedEffectX, trackedEffectY;
     char alternateMode;
 };
 #define C00 (reinterpret_cast<NanaseEffectFields *>(this))
@@ -27,9 +27,9 @@ void Character00::Slot07() {
             switch (effects[i].type) {
 
             case 400:
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].remainingHitCount = 1;
-                    ++C00->field314c[i];
+                    ++C00->localEffectA[i];
                 }
                 effects[i].vx = 3.0;
                 effects[i].vy = 1.8;
@@ -57,9 +57,9 @@ void Character00::Slot07() {
                 break;
 
             case 0x191:
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].remainingHitCount = 1;
-                    ++C00->field314c[i];
+                    ++C00->localEffectA[i];
                 }
                 effects[i].vx = 3.0;
                 effects[i].vy = 1.8;
@@ -93,11 +93,11 @@ void Character00::Slot07() {
                 if ((actionState > 49) && (actionState < 0x96)) {
                     effects[i].remainingHitCount = 0;
                 }
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,10) * 0.1;
                     effects[i].vy = -2.0 - (double)(unsigned short)RandomRange(0,10) * 0.1;
                     effects[i].remainingHitCount = 1;
-                    ++C00->field314c[i];
+                    ++C00->localEffectA[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (((effects[i].vy + effects[i].y > 0.0) || effects[i].collisionState > 1) && effects[i].group == 0) {
@@ -138,11 +138,11 @@ void Character00::Slot07() {
                 if ((actionState > 49) && (actionState < 0x96)) {
                     effects[i].remainingHitCount = 0;
                 }
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,5) * 0.1;
                     effects[i].vy = -2.3 - (double)(unsigned short)RandomRange(0,10) * 0.1;
                     effects[i].remainingHitCount = 1;
-                    ++C00->field314c[i];
+                    ++C00->localEffectA[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (((effects[i].vy + effects[i].y > 0.0) || effects[i].collisionState > 1) && effects[i].group == 0) {
@@ -183,11 +183,11 @@ void Character00::Slot07() {
                 if ((actionState > 49) && (actionState < 0x96)) {
                     effects[i].remainingHitCount = 0;
                 }
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,4) * 0.1;
                     effects[i].vy = -2.5 - (double)(unsigned short)RandomRange(0,10) * 0.1;
                     effects[i].remainingHitCount = 1;
-                    ++C00->field314c[i];
+                    ++C00->localEffectA[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (((effects[i].vy + effects[i].y > 0.0) || effects[i].collisionState > 1) && effects[i].group == 0) {
@@ -228,11 +228,11 @@ void Character00::Slot07() {
                 if ((actionState > 49) && (actionState < 0x96)) {
                     effects[i].remainingHitCount = 0;
                 }
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,0xd) * 0.1;
                     effects[i].vy = -1.7 - (double)(unsigned short)RandomRange(0,10) * 0.1;
                     effects[i].remainingHitCount = 1;
-                    ++C00->field314c[i];
+                    ++C00->localEffectA[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (((effects[i].vy + effects[i].y > 0.0) || effects[i].collisionState > 1) && effects[i].group == 0) {
@@ -270,19 +270,19 @@ void Character00::Slot07() {
                 break;
 
             case 0x199:
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,10) * 0.1;
                     effects[i].vy = -1.0 - (double)(unsigned short)RandomRange(0,10) * 0.05;
-                    C00->field314c[i] = 1;
+                    C00->localEffectA[i] = 1;
                 }
                 effects[i].vy = effects[i].vy + 0.035;
-                if ((0.0 < effects[i].vy + effects[i].y) && (C00->field314c[i] == 1)) {
+                if ((0.0 < effects[i].vy + effects[i].y) && (C00->localEffectA[i] == 1)) {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].y = 0.0;
                     effects[i].group = 1;
-                    C00->field314c[i] = 2;
+                    C00->localEffectA[i] = 2;
                 }
-                if (effects[i].vy + effects[i].y > 0.0 && C00->field314c[i] == 2) {
+                if (effects[i].vy + effects[i].y > 0.0 && C00->localEffectA[i] == 2) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -298,19 +298,19 @@ void Character00::Slot07() {
                 break;
 
             case 0x19a:
-                if (C00->field314c[i] == 0) {
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,0xf) * 0.1;
                     effects[i].vy = -1.0 - (double)(unsigned short)RandomRange(0,0xf) * 0.05;
-                    C00->field314c[i] = 1;
+                    C00->localEffectA[i] = 1;
                 }
                 effects[i].vy = effects[i].vy + 0.045;
-                if ((0.0 < effects[i].vy + effects[i].y) && (C00->field314c[i] == 1)) {
+                if ((0.0 < effects[i].vy + effects[i].y) && (C00->localEffectA[i] == 1)) {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].y = 0.0;
                     effects[i].group = 1;
-                    C00->field314c[i] = 2;
+                    C00->localEffectA[i] = 2;
                 }
-                if (effects[i].vy + effects[i].y > 0.0 && C00->field314c[i] == 2) {
+                if (effects[i].vy + effects[i].y > 0.0 && C00->localEffectA[i] == 2) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -350,14 +350,14 @@ void Character00::Slot07() {
                 break;
 
             case 0x1a3:
-                C00->field3450 = (int)effects[i].x;
-                C00->field3454 = (int)effects[i].y;
-                if (C00->field314c[i] == 0) {
+                C00->trackedEffectX = (int)effects[i].x;
+                C00->trackedEffectY = (int)effects[i].y;
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = 2.0;
                     effects[i].vy = 1.0;
-                    C00->field314c[i] = 1;
+                    C00->localEffectA[i] = 1;
                 }
-                if (effects[i].vy + effects[i].y > 0.0 && C00->field314c[i] == 1) {
+                if (effects[i].vy + effects[i].y > 0.0 && C00->localEffectA[i] == 1) {
                     effect.type = 0x1a6;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
@@ -365,7 +365,7 @@ void Character00::Slot07() {
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
-                    C00->field3454 = 0;
+                    C00->trackedEffectY = 0;
                     effects[i].frame = 0;
                     effects[i].tick = 0;
                     effects[i].type = 0x1a8;
@@ -391,12 +391,12 @@ void Character00::Slot07() {
                 break;
 
             case 0x1a4:
-                C00->field3450 = (int)effects[i].x;
-                C00->field3454 = (int)effects[i].y;
-                if (C00->field314c[i] == 0) {
+                C00->trackedEffectX = (int)effects[i].x;
+                C00->trackedEffectY = (int)effects[i].y;
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = 2.4;
                     effects[i].vy = 0.8;
-                    C00->field314c[i] = 1;
+                    C00->localEffectA[i] = 1;
                 }
                 if (effects[i].x > 620.0) {
                     effects[i].x = 620.0;
@@ -406,7 +406,7 @@ void Character00::Slot07() {
                     effects[i].x = 20.0;
                     effects[i].vx = 0.0;
                 }
-                if (effects[i].vy + effects[i].y > 0.0 && C00->field314c[i] == 1) {
+                if (effects[i].vy + effects[i].y > 0.0 && C00->localEffectA[i] == 1) {
                     pendingContextSoundSlot = 0x16;
                     effect.type = 0x1a9;
                     effect.x = (double)(int)effects[i].x;
@@ -429,7 +429,7 @@ void Character00::Slot07() {
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
-                    C00->field3454 = 0;
+                    C00->trackedEffectY = 0;
                     SetVerticalShake(10,0);
                     effects[i].frame = 0;
                     effects[i].tick = 0;
@@ -456,12 +456,12 @@ void Character00::Slot07() {
                 break;
 
             case 0x1ac:
-                C00->field3450 = (int)effects[i].x;
-                C00->field3454 = (int)effects[i].y;
-                if (C00->field314c[i] == 0) {
+                C00->trackedEffectX = (int)effects[i].x;
+                C00->trackedEffectY = (int)effects[i].y;
+                if (C00->localEffectA[i] == 0) {
                     effects[i].vx = 2.4;
                     effects[i].vy = 0.4;
-                    C00->field314c[i] = 1;
+                    C00->localEffectA[i] = 1;
                 }
                 if (effects[i].x > 620.0) {
                     effects[i].x = 620.0;
@@ -471,7 +471,7 @@ void Character00::Slot07() {
                     effects[i].x = 20.0;
                     effects[i].vx = 0.0;
                 }
-                if (effects[i].vy + effects[i].y > 0.0 && C00->field314c[i] == 1) {
+                if (effects[i].vy + effects[i].y > 0.0 && C00->localEffectA[i] == 1) {
                     pendingContextSoundSlot = 0x16;
                     effect.type = 0x1aa;
                     effect.x = (double)(int)effects[i].x;
@@ -508,7 +508,7 @@ void Character00::Slot07() {
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
-                    C00->field3454 = 0;
+                    C00->trackedEffectY = 0;
                     SetVerticalShake(10,0);
                     effects[i].frame = 0;
                     effects[i].tick = 0;
@@ -535,9 +535,9 @@ void Character00::Slot07() {
                 break;
 
             case 0x1a7:
-                effects[i].x = (double)C00->field3450;
-                effects[i].y = (double)C00->field3454;
-                if (C00->field3454 == 0) {
+                effects[i].x = (double)C00->trackedEffectX;
+                effects[i].y = (double)C00->trackedEffectY;
+                if (C00->trackedEffectY == 0) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -558,7 +558,7 @@ void Character00::Slot07() {
                 break;
 
             case 0x1ab:
-                if (C00->field314c[i] <= 0) {
+                if (C00->localEffectA[i] <= 0) {
                     effect.type = 0x22;
                     effect.x = (double)(int)((int)(effects[i].x) + (0x14 - (unsigned short)RandomRange(0,0x28)) *
                     (int)facing);
@@ -566,9 +566,9 @@ void Character00::Slot07() {
                     effect.group = 2;
                     effect.layer = 1;
                     contextOwner->EmitEffect(&effect);
-                    C00->field314c[i] = 2;
+                    C00->localEffectA[i] = 2;
                 }
-                C00->field314c[i] = C00->field314c[i] + -1;
+                C00->localEffectA[i] = C00->localEffectA[i] + -1;
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
@@ -630,9 +630,9 @@ void Character00::Slot07() {
                     ++effects[i].frame;
                     effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
-                        if (C00->field314c[i] < 3) {
+                        if (C00->localEffectA[i] < 3) {
                             effects[i].frame = 0;
-                            ++C00->field314c[i];
+                            ++C00->localEffectA[i];
                             break;
                         }
                         else {
@@ -645,11 +645,11 @@ void Character00::Slot07() {
             case 0x1af:
                 superArmorFrames = 2;
                 guardDisabledFrames = 2;
-                C00->field3148 = C00->field3148 + -1;
+                C00->alternateModeTimer = C00->alternateModeTimer + -1;
                 StartTrail(1);
                 defenseScale = 0.5;
-                if (C00->field3148 <= 0) {
-                    C00->field3148 = 0;
+                if (C00->alternateModeTimer <= 0) {
+                    C00->alternateModeTimer = 0;
                     RemoveLocalEffect((short)i);
                     superArmorFrames = 0;
                     guardDisabledFrames = 0;
@@ -657,7 +657,7 @@ void Character00::Slot07() {
                     break;
                 }
                 else {
-                    if (C00->field314c[i] <= 0) {
+                    if (C00->localEffectA[i] <= 0) {
                         effect.type = 0x22;
                         effect.x = (double)(int)((int)(positionX) + (0x14 - (unsigned short)RandomRange(0,0x28)) *
                         (int)facing);
@@ -665,9 +665,9 @@ void Character00::Slot07() {
                         effect.group = 2;
                         effect.layer = 1;
                         contextOwner->EmitEffect(&effect);
-                        C00->field314c[i] = 2;
+                        C00->localEffectA[i] = 2;
                     }
-                    C00->field314c[i] = C00->field314c[i] + -1;
+                    C00->localEffectA[i] = C00->localEffectA[i] + -1;
                     ++effects[i].tick;
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
@@ -771,7 +771,7 @@ void Character00::Slot07() {
                     EmitLocalEffect(&effect);
                     pendingContextSoundSlot = 0x22;
                     RemoveLocalEffect((short)i);
-                    C00->field3144 = 0;
+                    C00->freezeEffectActive = 0;
                     break;
                 }
                 ++effects[i].tick;
@@ -786,9 +786,9 @@ void Character00::Slot07() {
                 break;
 
             case 0x1f1:
-                if (((effects[i].frame == 0) && (effects[i].tick == 0)) && (C00->field314c[i] == 0)) {
-                    C00->field324c[i] = (rand() > 16000) * 40 + 80 + (rand() > 16000) * 20;
-                    ++C00->field314c[i];
+                if (((effects[i].frame == 0) && (effects[i].tick == 0)) && (C00->localEffectA[i] == 0)) {
+                    C00->localEffectB[i] = (rand() > 16000) * 40 + 80 + (rand() > 16000) * 20;
+                    ++C00->localEffectA[i];
                     effects[i].vx = (double)(rand() > 16000) * 1.2 + (double)(rand() > 16000) * 0.7 + (double)(rand() >
                     16000) * 1.7 + -1.8;
                     effects[i].vy = -1.2 - ((double)(rand() > 16000) * 0.6 + (double)(rand() > 16000) * 0.9 +
@@ -798,16 +798,16 @@ void Character00::Slot07() {
                 if ((effects[i].y > 0.0) && (effects[i].vy > 0.0)) {
                     effects[i].vy = -effects[i].vy;
                 }
-                if (C00->field324c[i] < 10) {
+                if (C00->localEffectB[i] < 10) {
                     effects[i].group = 1;
                 }
-                if (C00->field324c[i] < 0) {
+                if (C00->localEffectB[i] < 0) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
                 else {
                     ++effects[i].tick;
-                    C00->field324c[i] = C00->field324c[i] + -1;
+                    C00->localEffectB[i] = C00->localEffectB[i] + -1;
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
@@ -820,9 +820,9 @@ void Character00::Slot07() {
                 break;
 
             case 0x1f2:
-                if (((effects[i].frame == 0) && (effects[i].tick == 0)) && (C00->field314c[i] == 0)) {
-                    C00->field324c[i] = (rand() > 16000) * 60 + 120 + (rand() > 16000) * 40;
-                    ++C00->field314c[i];
+                if (((effects[i].frame == 0) && (effects[i].tick == 0)) && (C00->localEffectA[i] == 0)) {
+                    C00->localEffectB[i] = (rand() > 16000) * 60 + 120 + (rand() > 16000) * 40;
+                    ++C00->localEffectA[i];
                     effects[i].vx = (double)(rand() > 16000) + (double)(rand() > 16000) * 0.5 + (double)(rand() > 16000)
                     * 1.5 + -1.5;
                     effects[i].vy = -1.0 - ((double)(rand() > 16000) * 0.5 + (double)(rand() > 16000) * 0.8 +
@@ -832,16 +832,16 @@ void Character00::Slot07() {
                 if ((effects[i].y > 0.0) && (effects[i].vy > 0.0)) {
                     effects[i].vy = -effects[i].vy;
                 }
-                if (C00->field324c[i] < 10) {
+                if (C00->localEffectB[i] < 10) {
                     effects[i].group = 1;
                 }
-                if (C00->field324c[i] < 0) {
+                if (C00->localEffectB[i] < 0) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
                 else {
                     ++effects[i].tick;
-                    C00->field324c[i] = C00->field324c[i] + -1;
+                    C00->localEffectB[i] = C00->localEffectB[i] + -1;
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;

@@ -8,21 +8,21 @@ Character20::Character20(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "kano");
     surfaceCount = 1076;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
-    field315c = 0;
-    field3160 = 0;
-    field3164 = 0;
-    field3168 = 0;
-    field316c = 0;
-    field3170 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    unconsumedState3148 = 0;
+    unconsumedState314C = 0;
+    specialGauge = 0;
+    passiveMeterTick = 0;
+    idleMeterTimer = 0;
+    pendingDropCount = 0;
+    pendingDropTimer = 0;
+    pendingDropDirection = 0;
+    activeEffectCountA = 0;
+    activeEffectCountB = 0;
+    activeEffectCountC = 0;
     grabAnchorOffsetX[0] = -13;
     grabAnchorOffsetY[0] = -56;
     grabAnchorOffsetX[1] = 19;
@@ -38,8 +38,8 @@ Character20::Character20(Secondary **opponent, Context *context, Video *video,
     commands[1] = 24;
     commands[10] = 20;
     for (int i = 0; i < 64; ++i) {
-        field3174[i] = 0;
-        field3274[i] = 0;
-        field3374[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

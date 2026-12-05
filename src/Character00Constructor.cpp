@@ -16,9 +16,9 @@ struct Character00Layout {
     unsigned char unknown_0168[0x368];
     Character00EffectSlotView effects[64];
     unsigned char unknown_2ad0[0x668];
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c[64], field324c[64], field334c[64];
-    int field344c, field3450, field3454;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, alternateModeTimer;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
+    int summonActive, trackedEffectX, trackedEffectY;
     char alternateMode;
     unsigned char unknown_3459[3];
     PatternSequence *basePatterns;
@@ -45,15 +45,15 @@ struct Character00ResourceView {
 
 struct Character00LifecycleFields {
     unsigned char inherited[0x3138];
-    int field3138, field313c, field3140, field3144, field3148;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, alternateModeTimer;
     int localEffectA[64], localEffectB[64], localEffectC[64];
 };
 
 struct NanaseActionChild {
     unsigned char inherited[0x3138];
-    int field3138, field313c, field3140, field3144, field3148;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, alternateModeTimer;
     int effectA[64], effectB[64], effectC[64];
-    int field344c;
+    int summonActive;
 };
 
 #include "PatternReader.h"
@@ -61,7 +61,7 @@ struct NanaseActionChild {
 extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 struct Character00RenderFields {
     unsigned char inherited[0x3138];
-    int field3138, field313c, field3140, field3144, field3148;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, alternateModeTimer;
 };
 
 Character00::Character00(Secondary **opponent, Context *context, Video *video,
@@ -74,14 +74,14 @@ Character00::Character00(Secondary **opponent, Context *context, Video *video,
     C00->basePatterns = new PatternSequence[0x1F9];
     C00->baseSequences = new SecondarySequence[0x1F9];
     C00->alternateMode = 0;
-    C00->field3138 = 0;
-    C00->field313c = 0;
-    C00->field3140 = 0;
-    C00->field3144 = 0;
-    C00->field3148 = 0;
-    C00->field344c = 0;
-    C00->field3450 = 0;
-    C00->field3454 = 0;
+    C00->poseStateA = 0;
+    C00->poseStateB = 0;
+    C00->poseStateC = 0;
+    C00->freezeEffectActive = 0;
+    C00->alternateModeTimer = 0;
+    C00->summonActive = 0;
+    C00->trackedEffectX = 0;
+    C00->trackedEffectY = 0;
     C00->SetAlternateMode(0);
     grabAnchorOffsetX[0] = -12;
     grabAnchorOffsetY[0] = -58;
@@ -100,9 +100,9 @@ Character00::Character00(Secondary **opponent, Context *context, Video *video,
     commands[3] = 0xC;
     commands[10] = 0;
     for (int i = 0; i < 64; ++i) {
-        C00->field314c[i] = 0;
-        C00->field324c[i] = 0;
-        C00->field334c[i] = 0;
+        C00->localEffectA[i] = 0;
+        C00->localEffectB[i] = 0;
+        C00->localEffectC[i] = 0;
     }
 #undef C00
 }
@@ -111,14 +111,14 @@ Character00::Character00(Secondary **opponent, Context *context, Video *video,
 
 void Character00::InitializeState()
 {
-    C00->field3138 = 0;
-    C00->field313c = 0;
-    C00->field3140 = 0;
-    C00->field3144 = 0;
-    C00->field3148 = 0;
-    C00->field344c = 0;
-    C00->field3450 = 0;
-    C00->field3454 = 0;
+    C00->poseStateA = 0;
+    C00->poseStateB = 0;
+    C00->poseStateC = 0;
+    C00->freezeEffectActive = 0;
+    C00->alternateModeTimer = 0;
+    C00->summonActive = 0;
+    C00->trackedEffectX = 0;
+    C00->trackedEffectY = 0;
     C00->SetAlternateMode(0);
     grabAnchorOffsetX[0] = -12;
     grabAnchorOffsetY[0] = -58;
@@ -131,9 +131,9 @@ void Character00::InitializeState()
     grabAnchorOffsetX[4] = 33;
     grabAnchorOffsetY[4] = -26;
     for (int i = 0; i < 64; ++i) {
-        C00->field314c[i] = 0;
-        C00->field324c[i] = 0;
-        C00->field334c[i] = 0;
+        C00->localEffectA[i] = 0;
+        C00->localEffectB[i] = 0;
+        C00->localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
@@ -167,9 +167,9 @@ void Character00::LoadResources()
 
 void Character00::ResetPose()
 {
-    C00->field3138 = 0;
-    C00->field313c = 0;
-    C00->field3140 = 0;
+    C00->poseStateA = 0;
+    C00->poseStateB = 0;
+    C00->poseStateC = 0;
     Secondary::ResetPose();
 }
 
@@ -214,78 +214,78 @@ void Character00::Slot04()
         return;
     }
     if (movementRestrictionLevel < 2) {
-        if ((recognizedCommand == 0x99) && (health < 0xd05) && (meter >= 3000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[307].cancelRank)) {
+        if ((recognizedCommand == 0x99) && (health < 0xd05) && (meter >= 3000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[307].cancelRank)) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x133;
             return;
         }
-        if ((recognizedCommand == 0x98) && (meter >= 3000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && ((sequences[actionState].cancelThreshold <= sequences[310].cancelRank || ((actionState > 0xfc && actionState < 0x100) && attackCollisionResult == 3)))) {
+        if ((recognizedCommand == 0x98) && (meter >= 3000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && ((sequences[actionState].cancelThreshold <= sequences[310].cancelRank || ((actionState > 0xfc && actionState < 0x100) && attackCollisionResult == 3)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x136;
             return;
         }
-        if (((recognizedCommand == 0x97 || recognizedCommand == 0x98)) && (meter >= 2000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && ((sequences[actionState].cancelThreshold <= sequences[309].cancelRank || ((actionState > 0xfc && actionState < 0x100) && attackCollisionResult == 3)))) {
+        if (((recognizedCommand == 0x97 || recognizedCommand == 0x98)) && (meter >= 2000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && ((sequences[actionState].cancelThreshold <= sequences[309].cancelRank || ((actionState > 0xfc && actionState < 0x100) && attackCollisionResult == 3)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x135;
             return;
         }
-        if (((recognizedCommand == 0x96 || recognizedCommand == 0x97 || recognizedCommand == 0x98)) && (meter >= 1000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && ((sequences[actionState].cancelThreshold <= sequences[308].cancelRank || ((actionState > 0xfc && actionState < 0x100) && attackCollisionResult == 3)))) {
+        if (((recognizedCommand == 0x96 || recognizedCommand == 0x97 || recognizedCommand == 0x98)) && (meter >= 1000) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && ((sequences[actionState].cancelThreshold <= sequences[308].cancelRank || ((actionState > 0xfc && actionState < 0x100) && attackCollisionResult == 3)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x134;
             return;
         }
-        if ((recognizedCommand == 0x66) && (meter >= 3000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 1) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[305].cancelRank)) {
+        if ((recognizedCommand == 0x66) && (meter >= 3000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 1) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[305].cancelRank)) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x131;
             return;
         }
-        if (((recognizedCommand == 0x65 || recognizedCommand == 0x66)) && (meter >= 2000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 1) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[304].cancelRank)) {
+        if (((recognizedCommand == 0x65 || recognizedCommand == 0x66)) && (meter >= 2000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 1) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[304].cancelRank)) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x130;
             return;
         }
-        if (((recognizedCommand == 100 || recognizedCommand == 0x65 || recognizedCommand == 0x66)) && (meter >= 1000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 1) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[303].cancelRank)) {
+        if (((recognizedCommand == 100 || recognizedCommand == 0x65 || recognizedCommand == 0x66)) && (meter >= 1000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 1) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[303].cancelRank)) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x12f;
             return;
         }
-        if ((recognizedCommand == 0x70) && (meter >= 3000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[302].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if ((recognizedCommand == 0x70) && (meter >= 3000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[302].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x12e;
             return;
         }
-        if (((recognizedCommand == 0x6f || recognizedCommand == 0x70)) && (meter >= 2000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[301].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if (((recognizedCommand == 0x6f || recognizedCommand == 0x70)) && (meter >= 2000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[301].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x12d;
             return;
         }
-        if (((recognizedCommand == 0x6e || recognizedCommand == 0x6f || recognizedCommand == 0x70)) && (meter >= 1000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[300].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if (((recognizedCommand == 0x6e || recognizedCommand == 0x6f || recognizedCommand == 0x70)) && (meter >= 1000) && (positionY == 0.0) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[300].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 300;
             return;
         }
-        if ((recognizedCommand == 0x16) && ((icGauge >= 500.0 || ('\0' < (char)icActive))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[258].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if ((recognizedCommand == 0x16) && ((icGauge >= 500.0 || ('\0' < (char)icActive))) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[258].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x102;
             if (positionY < 0.0) {
             animationFrame = 9;
-            C00->field3140 = 1;
+            C00->poseStateC = 1;
             attackCollisionResult = 3;
             }
             return;
         }
-        if (((recognizedCommand == 0x15 || recognizedCommand == 0x16)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[257].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if (((recognizedCommand == 0x15 || recognizedCommand == 0x16)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[257].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x101;
@@ -295,7 +295,7 @@ void Character00::Slot04()
             }
             return;
         }
-        if ((recognizedCommand == 0x14) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[256].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if ((recognizedCommand == 0x14) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[256].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x100;
@@ -305,19 +305,19 @@ void Character00::Slot04()
             }
             return;
         }
-        if ((recognizedCommand == 0x20) && (icGauge >= 500.0 || ('\0' < (char)icActive)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[261].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if ((recognizedCommand == 0x20) && (icGauge >= 500.0 || ('\0' < (char)icActive)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[261].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x105;
             return;
         }
-        if (((recognizedCommand == 0x1f || recognizedCommand == 0x20)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[260].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if (((recognizedCommand == 0x1f || recognizedCommand == 0x20)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[260].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x104;
             return;
         }
-        if ((recognizedCommand == 0x1e) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[259].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if ((recognizedCommand == 0x1e) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[259].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x103;
@@ -327,7 +327,7 @@ void Character00::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfa;
-            if (C00->field344c == 0) {
+            if (C00->summonActive == 0) {
                 actionState = 0x108;
             }
             return;
@@ -336,7 +336,7 @@ void Character00::Slot04()
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfa;
-            if (C00->field344c == 0) {
+            if (C00->summonActive == 0) {
                 actionState = 0x107;
             }
             return;
@@ -347,19 +347,19 @@ void Character00::Slot04()
             actionState = 0xfa;
             return;
         }
-        if ((recognizedCommand == 0xc) && (icGauge >= 500.0 || ('\0' < (char)icActive)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[255].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if ((recognizedCommand == 0xc) && (icGauge >= 500.0 || ('\0' < (char)icActive)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[255].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xff;
             return;
         }
-        if (((recognizedCommand == 0xb || recognizedCommand == 0xc)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[254].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if (((recognizedCommand == 0xb || recognizedCommand == 0xc)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[254].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfe;
             return;
         }
-        if ((recognizedCommand == 10) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->field344c == 0) && (sequences[actionState].cancelThreshold <= sequences[253].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
+        if ((recognizedCommand == 10) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0) && (positionY == 0.0) && (C00->summonActive == 0) && (sequences[actionState].cancelThreshold <= sequences[253].cancelRank) && (((actionState >= 200 && attackCollisionResult >= 2 && attackCollisionResult != 6) || actionState < 200))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0xfd;
@@ -648,7 +648,7 @@ void Character00::Slot01()
         PatternFrame frame;
         {
             SurfaceRect source;
-            if (C00->field3148 > 0) {
+            if (C00->alternateModeTimer > 0) {
                 frame = patterns[43].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -660,16 +660,16 @@ void Character00::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (C00->field3148 > 0) {
+            if (C00->alternateModeTimer > 0) {
                 frame = patterns[44].frames[0];
                 source = MakeSurfaceRect(0, 0,
-                        C00->field3148 * frame.width / 3000, frame.height);
+                        C00->alternateModeTimer * frame.width / 3000, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v,
-                            C00->field3148 * frame.width / 3000, frame.height);
+                            C00->alternateModeTimer * frame.width / 3000, frame.height);
                 } else {
-                    destination = MakeSurfaceRect((frame.u + 271) - C00->field3148 * frame.width / 3000,
-                                                  31 - frame.v, C00->field3148 * frame.width / 3000, frame.height);
+                    destination = MakeSurfaceRect((frame.u + 271) - C00->alternateModeTimer * frame.width / 3000,
+                                                  31 - frame.v, C00->alternateModeTimer * frame.width / 3000, frame.height);
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }

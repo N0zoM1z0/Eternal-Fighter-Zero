@@ -9,25 +9,25 @@ Character23::Character23(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "misuzu");
     surfaceCount = 872;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3460 = 0;
-    field3154 = 0;
-    field3150 = 0;
-    field3458 = 0;
-    field345c = 0;
-    field3464 = 0;
-    field3468 = 0;
-    field346c = 0;
-    field3470 = 0;
-    field3474 = 0;
-    field3478 = 0;
-    field347c = 0;
-    field3480 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    trackedEffectX = 0;
+    trackedEffectY = 0;
+    poisonLevel = 0;
+    spreadAngleStep = 0;
+    trackedEffectActive = 0;
+    poisonDamageTick = 0;
+    poisonTimer = 0;
+    chargeStock = 0;
+    effectTriggerFlag = 0;
+    activeSpecialFlagA = 0;
+    activeSpecialFlagB = 0;
+    activeSpecialFlagC = 0;
+    activeSpecialFlagD = 0;
+    activeSpecialFlagE = 0;
+    activeSpecialFlagF = 0;
     grabAnchorOffsetX[0] = -2;
     grabAnchorOffsetY[0] = -62;
     grabAnchorOffsetX[1] = 1;
@@ -47,33 +47,33 @@ Character23::Character23(Secondary **opponent, Context *context, Video *video,
     commands[5] = 6;
     commands[10] = 23;
     for (int i = 0; i < 64; ++i) {
-        field3158[i] = 0;
-        field3258[i] = 0;
-        field3358[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }
 
 void Character23::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3460 = 0;
-    field3458 = 0;
-    field345c = 0;
-    field3154 = 0;
-    field3150 = 0;
-    field3464 = 0;
-    field3468 = 0;
-    field346c = 0;
-    field3470 = 0;
-    field3474 = 0;
-    field3478 = 0;
-    field347c = 0;
-    field3480 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    trackedEffectX = 0;
+    trackedEffectY = 0;
+    poisonLevel = 0;
+    poisonDamageTick = 0;
+    poisonTimer = 0;
+    spreadAngleStep = 0;
+    trackedEffectActive = 0;
+    chargeStock = 0;
+    effectTriggerFlag = 0;
+    activeSpecialFlagA = 0;
+    activeSpecialFlagB = 0;
+    activeSpecialFlagC = 0;
+    activeSpecialFlagD = 0;
+    activeSpecialFlagE = 0;
+    activeSpecialFlagF = 0;
     grabAnchorOffsetX[0] = -13;
     grabAnchorOffsetY[0] = -60;
     grabAnchorOffsetX[1] = 14;
@@ -85,9 +85,9 @@ void Character23::InitializeState()
     grabAnchorOffsetX[4] = 27;
     grabAnchorOffsetY[4] = -25;
     for (int i = 0; i < 64; ++i) {
-        field3158[i] = 0;
-        field3258[i] = 0;
-        field3358[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
     EffectSpawn spawn;
@@ -105,17 +105,17 @@ void Character23::InitializeState()
 
 void Character23::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character23::RemoveLocalEffect(short slot)
 {
-    field3158[slot] = 0;
-    field3258[slot] = 0;
-    field3358[slot] = 0;
+    localEffectA[slot] = 0;
+    localEffectB[slot] = 0;
+    localEffectC[slot] = 0;
     Secondary::RemoveLocalEffect(slot);
 }
 
@@ -245,46 +245,46 @@ return;
             actionState = 0x133;
             return;
         }
-        if (((((field3150 == 0) && (recognizedCommand == 0x48)) && (((icGauge >= 500.0 || (('\0' < (char)icActive
-            || (0 < field3464)))) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY
+        if (((((trackedEffectActive == 0) && (recognizedCommand == 0x48)) && (((icGauge >= 500.0 || (('\0' < (char)icActive
+            || (0 < chargeStock)))) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY
             == 0.0)))))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState <
-            200)))) && ((sequences[actionState].cancelThreshold <= sequences[258].cancelRank && (((((double)(field3148
-            + -0x32) < positionX && (positionX < (double)(field3148 + 0x32))) && ((char)facing == '\x01')) ||
-            (((positionX < (double)(field3148 + 0x32) && ((double)(field3148 + -0x32) < positionX)) &&
+            200)))) && ((sequences[actionState].cancelThreshold <= sequences[258].cancelRank && (((((double)(trackedEffectX
+            + -0x32) < positionX && (positionX < (double)(trackedEffectX + 0x32))) && ((char)facing == '\x01')) ||
+            (((positionX < (double)(trackedEffectX + 0x32) && ((double)(trackedEffectX + -0x32) < positionX)) &&
             ((char)facing == -1)))))))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x102;
-            if (field3464 > 0) {
+            if (chargeStock > 0) {
 actionState = 0x13b;
 }
 return;
         }
-        if (((field3150 == 0) && ((((recognizedCommand == 0x47 || (recognizedCommand == 0x48)) &&
+        if (((trackedEffectActive == 0) && ((((recognizedCommand == 0x47 || (recognizedCommand == 0x48)) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (positionY == 0.0)))) &&
             (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
-            ((sequences[actionState].cancelThreshold <= sequences[257].cancelRank && (((((double)(field3148 + -0x32) <
-            positionX && (positionX < (double)(field3148 + 0x32))) && ((char)facing == '\x01')) ||
-            (((positionX < (double)(field3148 + 0x32) && ((double)(field3148 + -0x32) < positionX)) &&
+            ((sequences[actionState].cancelThreshold <= sequences[257].cancelRank && (((((double)(trackedEffectX + -0x32) <
+            positionX && (positionX < (double)(trackedEffectX + 0x32))) && ((char)facing == '\x01')) ||
+            (((positionX < (double)(trackedEffectX + 0x32) && ((double)(trackedEffectX + -0x32) < positionX)) &&
             ((char)facing == -1)))))))))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x101;
-            if (field3464 > 0) {
+            if (chargeStock > 0) {
 actionState = 0x13a;
 }
 return;
         }
-        if ((((field3150 == 0) && (recognizedCommand == 0x46)) && (((sequences[actionState].data[animationFrame].frameFlags &
+        if ((((trackedEffectActive == 0) && (recognizedCommand == 0x46)) && (((sequences[actionState].data[animationFrame].frameFlags &
             8) > 0 && (positionY == 0.0)))) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6))
             || (actionState < 200)) && ((sequences[actionState].cancelThreshold <= sequences[256].cancelRank &&
-            (((((double)(field3148 + -0x32) < positionX && (positionX < (double)(field3148 + 0x32))) &&
-            ((char)facing == '\x01')) || (((positionX < (double)(field3148 + 0x32) && ((double)(field3148 +
+            (((((double)(trackedEffectX + -0x32) < positionX && (positionX < (double)(trackedEffectX + 0x32))) &&
+            ((char)facing == '\x01')) || (((positionX < (double)(trackedEffectX + 0x32) && ((double)(trackedEffectX +
             -0x32) < positionX)) && ((char)facing == -1)))))))))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x100;
-            if (field3464 > 0) {
+            if (chargeStock > 0) {
 actionState = 0x139;
 }
 return;
@@ -323,7 +323,7 @@ actionState = 0x106;
 }
 return;
         }
-        if ((((field3474 == 0) && (recognizedCommand == 0x20)) && ((icGauge >= 500.0 || ('\0' < (char)icActive))))
+        if ((((activeSpecialFlagC == 0) && (recognizedCommand == 0x20)) && ((icGauge >= 500.0 || ('\0' < (char)icActive))))
             && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (((((actionState >= 200 &&
             (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && ((sequences[actionState].cancelThreshold
             <= sequences[252].cancelRank && (positionY == 0.0)))))))) {
@@ -358,7 +358,7 @@ return;
             actionState = 0x109;
             return;
         }
-        if ((((field3470 == 0) && (((recognizedCommand == 0x1f || (recognizedCommand == 0x20)) &&
+        if ((((activeSpecialFlagB == 0) && (((recognizedCommand == 0x1f || (recognizedCommand == 0x20)) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 &&
             (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) && ((sequences[actionState].cancelThreshold
             <= sequences[251].cancelRank && (positionY == 0.0)))) {
@@ -367,7 +367,7 @@ return;
             actionState = 0xfb;
             return;
         }
-        if ((((field346c == 0) && (recognizedCommand == 0x1e)) && ((sequences[actionState].data[animationFrame].frameFlags &
+        if ((((activeSpecialFlagA == 0) && (recognizedCommand == 0x1e)) && ((sequences[actionState].data[animationFrame].frameFlags &
             8) > 0)) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))
             && ((sequences[actionState].cancelThreshold <= sequences[250].cancelRank && (positionY == 0.0)))))) {
             ResetPose();
@@ -375,7 +375,7 @@ return;
             actionState = 0xfa;
             return;
         }
-        if ((((field3480 == 0) && (recognizedCommand == 0xc)) && ((icGauge >= 500.0 || ('\0' < (char)icActive))))
+        if ((((activeSpecialFlagF == 0) && (recognizedCommand == 0xc)) && ((icGauge >= 500.0 || ('\0' < (char)icActive))))
             && (((((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)) &&
             (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)))) &&
             (sequences[actionState].cancelThreshold <= sequences[255].cancelRank)))) {
@@ -384,7 +384,7 @@ return;
             actionState = 0xff;
             return;
         }
-        if (((field347c == 0) && ((((recognizedCommand == 0xb || (recognizedCommand == 0xc)) &&
+        if (((activeSpecialFlagE == 0) && ((((recognizedCommand == 0xb || (recognizedCommand == 0xc)) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (positionY == 0.0)))) &&
             (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[254].cancelRank)))) {
@@ -393,7 +393,7 @@ return;
             actionState = 0xfe;
             return;
         }
-        if (((((field3478 == 0) && (recognizedCommand == 10)) && (((sequences[actionState].data[animationFrame].frameFlags &
+        if (((((activeSpecialFlagD == 0) && (recognizedCommand == 10)) && (((sequences[actionState].data[animationFrame].frameFlags &
             8) > 0 && (positionY == 0.0)))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6))
             || (actionState < 200)))) && (sequences[actionState].cancelThreshold <= sequences[253].cancelRank)) {
             ResetPose();
@@ -621,7 +621,7 @@ void Character23::Slot01()
 {
     SurfaceRect destination, source;
     PatternFrame frame;
-    if (field3464 > 0) {
+    if (chargeStock > 0) {
         frame = patterns[42].frames[0];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
@@ -631,7 +631,7 @@ void Character23::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3464 > 1) {
+    if (chargeStock > 1) {
         frame = patterns[42].frames[0];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
@@ -641,7 +641,7 @@ void Character23::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3464 > 2) {
+    if (chargeStock > 2) {
         frame = patterns[42].frames[0];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
@@ -651,7 +651,7 @@ void Character23::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3460 > 0) {
+    if (poisonLevel > 0) {
         frame = patterns[43].frames[0];
         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
         if (player == 0) {
@@ -661,15 +661,15 @@ void Character23::Slot01()
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
-    if (field3460 > 0) {
+    if (poisonLevel > 0) {
         frame = patterns[44].frames[0];
-        source = MakeSurfaceRect(0, 0, (field345c * frame.width) / 3000, frame.height);
+        source = MakeSurfaceRect(0, 0, (poisonTimer * frame.width) / 3000, frame.height);
         if (player == 0) {
-            destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, (field345c * frame.width) / 3000,
+            destination = MakeSurfaceRect(49 - frame.u, 31 - frame.v, (poisonTimer * frame.width) / 3000,
                 frame.height);
         } else {
-            destination = MakeSurfaceRect((frame.u + 271) - (field345c * frame.width) / 3000, 31 - frame.v,
-                (field345c * frame.width) / 3000, frame.height);
+            destination = MakeSurfaceRect((frame.u + 271) - (poisonTimer * frame.width) / 3000, 31 - frame.v,
+                (poisonTimer * frame.width) / 3000, frame.height);
         }
         videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
     }
@@ -677,27 +677,27 @@ void Character23::Slot01()
 
 void Character23::Slot08()
 {
-    if (field345c > 0) {
-        --field345c;
+    if (poisonTimer > 0) {
+        --poisonTimer;
     }
-    if (field3460 > 0) {
+    if (poisonLevel > 0) {
         (*opponentSlot)->SetCharacterTint(203, 3);
-        ++field3458;
-        if (field3458 > 45 - field3460 * 7) {
+        ++poisonDamageTick;
+        if (poisonDamageTick > 45 - poisonLevel * 7) {
             (*opponentSlot)->health = (*opponentSlot)->health - 10;
             if ((*opponentSlot)->health <= 0) {
                 (*opponentSlot)->health = 1;
             }
-            field3458 = 0;
+            poisonDamageTick = 0;
         }
         if (actionState > 49 && actionState < 150) {
-            field3460 = 0;
-            field345c = 0;
+            poisonLevel = 0;
+            poisonTimer = 0;
         }
     }
-    if ((field345c <= 0 && field3460 > 0) || (*opponentSlot)->health <= 0) {
-        field3460 = 0;
-        field345c = 0;
+    if ((poisonTimer <= 0 && poisonLevel > 0) || (*opponentSlot)->health <= 0) {
+        poisonLevel = 0;
+        poisonTimer = 0;
     }
 }
 

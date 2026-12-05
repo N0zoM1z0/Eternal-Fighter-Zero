@@ -20,7 +20,7 @@ void Character21::Slot07()
 
             switch (effects[effectIndex].type) {
             case 400:
-                field3154[effectIndex] = 0;
+                localEffectA[effectIndex] = 0;
                 effects[effectIndex].remainingHitCount = 0;
                 if (effects[effectIndex].x > (*opponentSlot)->positionX) {
                     effects[effectIndex].direction = -1;
@@ -30,16 +30,16 @@ void Character21::Slot07()
                 }
                 effects[effectIndex].vx = 0.0;
                 effects[effectIndex].vy = 0.0;
-                field3148 = 0;
+                assistState = 0;
                 if ((actionState == 0xfa) && (animationFrame == 0)) {
-                    field3148 = 1;
+                    assistState = 1;
                     effects[effectIndex].type = 0x191;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
                 else if ((actionState == 0xfb) || (actionState == 0xfc)) {
-                    field3148 = 2;
+                    assistState = 2;
                     effects[effectIndex].type = 0x192;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -47,7 +47,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0xfd) && (animationFrame == 2)) ||
                     ((actionState == 0x109 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x194;
                     effects[effectIndex].frame = 7;
                     effects[effectIndex].tick = 0;
@@ -55,7 +55,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0xfe) && (animationFrame == 2)) ||
                     ((actionState == 0x10a && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x195;
                     effects[effectIndex].frame = 7;
                     effects[effectIndex].tick = 0;
@@ -63,7 +63,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0xff) && (animationFrame == 2)) ||
                     ((actionState == 0x10b && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x196;
                     effects[effectIndex].frame = 7;
                     effects[effectIndex].tick = 0;
@@ -71,7 +71,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x100) && (animationFrame == 2)) ||
                     ((actionState == 0x10d && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x197;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -79,7 +79,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x101) && (animationFrame == 2)) ||
                     ((actionState == 0x10e && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x198;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -87,7 +87,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x102) && (animationFrame == 2)) ||
                     ((actionState == 0x10f && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x199;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -95,7 +95,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x103) && (animationFrame == 2)) ||
                     ((actionState == 0x110 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19a;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -103,7 +103,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x104) && (animationFrame == 2)) ||
                     ((actionState == 0x111 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19b;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -111,28 +111,28 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x105) && (animationFrame == 2)) ||
                     ((actionState == 0x112 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19c;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
                 else if ((actionState == 0x113) && (animationFrame == 2)) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1d2;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
                 else if ((actionState == 0x114) && (animationFrame == 2)) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1d3;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
                 else if ((actionState == 0x115) && (animationFrame == 2)) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1d4;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -140,7 +140,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 300) && (animationFrame == 2)) ||
                     ((actionState == 0x132 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c6;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -148,7 +148,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x12d) && (animationFrame == 2)) ||
                     ((actionState == 0x133 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c7;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -156,7 +156,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x12e) && (animationFrame == 2)) ||
                     ((actionState == 0x134 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c8;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -164,7 +164,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x12f) && (animationFrame == 2)) ||
                     ((actionState == 0x135 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a0;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -172,7 +172,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x130) && (animationFrame == 2)) ||
                     ((actionState == 0x136 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a2;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -180,7 +180,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x131) && (animationFrame == 2)) ||
                     ((actionState == 0x137 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a4;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -188,14 +188,14 @@ void Character21::Slot07()
                 }
                 else if ((((actionState == 0x138) || (actionState == 0x139)) ||
                     (actionState == 0x13a)) && (animationFrame == 2)) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1b5;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
                 else if ((actionState == 0x13b) && (animationFrame == 3)) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1be;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -203,7 +203,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x13c) && (animationFrame == 2)) ||
                     ((actionState == 0x13f && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c6;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -211,7 +211,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x13d) && (animationFrame == 2)) ||
                     ((actionState == 0x140 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c7;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -219,14 +219,14 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x13e) && (animationFrame == 2)) ||
                     ((actionState == 0x141 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c8;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
                 else if (actionState == 0x7b) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].y = 0.0;
                     effects[effectIndex].vx = 0.0;
                     effects[effectIndex].vy = 0.0;
@@ -241,7 +241,7 @@ void Character21::Slot07()
                         positionX - effects[effectIndex].x) ||
                         (positionX - effects[effectIndex].x <
                         -300.0)) {
-                        field3148 = 2;
+                        assistState = 2;
                         effects[effectIndex].type = 0x1b4;
                         effects[effectIndex].frame = 0;
                         effects[effectIndex].tick = 0;
@@ -264,7 +264,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x191: {
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     effects[effectIndex].vy = 0.0;
                     effects[effectIndex].vx = 0.0;
                     effects[effectIndex].remainingHitCount = 0;
@@ -276,12 +276,12 @@ void Character21::Slot07()
                     }
                     effects[effectIndex].vx = 0.0;
                     effects[effectIndex].vy = 0.0;
-                    field3148 = 1;
+                    assistState = 1;
                     // The common idle-frame advancement is also entered when the
                     // active character state stops matching the temporary attack.
                     if (effects[effectIndex].frame >= 8 &&
                         effects[effectIndex].frame < 17) {
-                        field3148 = 3;
+                        assistState = 3;
                         if ((actionState == 0xfa) && (animationFrame == 0)) {
                             effects[effectIndex].tick = 0;
                             effects[effectIndex].frame = 0x11;
@@ -289,7 +289,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0xfd) && (animationFrame == 2)) ||
                             ((actionState == 0x109 && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1a6;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -297,7 +297,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0xfe) && (animationFrame == 2)) ||
                             ((actionState == 0x10a && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1a7;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -305,7 +305,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0xff) && (animationFrame == 2)) ||
                             ((actionState == 0x10b && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1a8;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -313,7 +313,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x100) && (animationFrame == 2)) ||
                             ((actionState == 0x10d && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x197;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -321,7 +321,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x101) && (animationFrame == 2)) ||
                             ((actionState == 0x10e && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x198;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -329,7 +329,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x102) && (animationFrame == 2)) ||
                             ((actionState == 0x10f && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x199;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -337,7 +337,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x103) && (animationFrame == 2)) ||
                             ((actionState == 0x110 && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1aa;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -345,7 +345,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x104) && (animationFrame == 2)) ||
                             ((actionState == 0x111 && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1ab;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
@@ -353,28 +353,28 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x105) && (animationFrame == 2)) ||
                             ((actionState == 0x112 && (animationFrame == 3)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1ac;
                             effects[effectIndex].frame = 8;
                             effects[effectIndex].tick = 0;
                             break;
                         }
                         else if ((actionState == 0x113) && (animationFrame == 2)) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1d2;
                             effects[effectIndex].frame = 9;
                             effects[effectIndex].tick = 0;
                             break;
                         }
                         else if ((actionState == 0x114) && (animationFrame == 2)) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1d3;
                             effects[effectIndex].frame = 9;
                             effects[effectIndex].tick = 0;
                             break;
                         }
                         else if ((actionState == 0x115) && (animationFrame == 2)) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1d4;
                             effects[effectIndex].frame = 9;
                             effects[effectIndex].tick = 0;
@@ -382,7 +382,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 300) && (animationFrame == 2)) ||
                             ((actionState == 0x132 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1c6;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -390,7 +390,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x12d) && (animationFrame == 2)) ||
                             ((actionState == 0x133 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1c7;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -398,7 +398,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x12e) && (animationFrame == 2)) ||
                             ((actionState == 0x134 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1c8;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -406,7 +406,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x12f) && (animationFrame == 2)) ||
                             ((actionState == 0x135 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1a1;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -414,7 +414,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x130) && (animationFrame == 2)) ||
                             ((actionState == 0x136 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1a3;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -422,7 +422,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x131) && (animationFrame == 2)) ||
                             ((actionState == 0x137 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1a5;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -430,14 +430,14 @@ void Character21::Slot07()
                         }
                         else if ((((actionState == 0x138) || (actionState == 0x139)) ||
                             (actionState == 0x13a)) && (animationFrame == 2)) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1b5;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
                             break;
                         }
                         else if ((actionState == 0x13b) && (animationFrame == 3)) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1be;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -445,7 +445,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x13c) && (animationFrame == 2)) ||
                             ((actionState == 0x13f && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1c9;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -453,7 +453,7 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x13d) && (animationFrame == 2)) ||
                             ((actionState == 0x140 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1ca;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
@@ -461,14 +461,14 @@ void Character21::Slot07()
                         }
                         else if (((actionState == 0x13e) && (animationFrame == 2)) ||
                             ((actionState == 0x141 && (animationFrame == 1)))) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].type = 0x1cb;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
                             break;
                         }
                         else if (actionState == 0x7b) {
-                            field3148 = 4;
+                            assistState = 4;
                             effects[effectIndex].y = 0.0;
                             effects[effectIndex].vx = 0.0;
                             effects[effectIndex].vy = 0.0;
@@ -480,7 +480,7 @@ void Character21::Slot07()
                         }
                     }
                     if ((actionState == 0xfb) || (actionState == 0xfc)) {
-                        field3148 = 1;
+                        assistState = 1;
                         effects[effectIndex].type = 0x192;
                         effects[effectIndex].frame = 0;
                         effects[effectIndex].tick = 0;
@@ -498,14 +498,14 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].frame = 0;
                                 effects[effectIndex].type = 400;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
                     }
                     break;
                 }
             case 0x192:
-                field3148 = 2;
+                assistState = 2;
                 effects[effectIndex].remainingHitCount = 0;
                 if (effects[effectIndex].frame < 0xb) {
                     effects[effectIndex].vx = 1.5;
@@ -536,11 +536,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x194;
                     effects[effectIndex].frame = 7;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0xfe) && (animationFrame == 2)) ||
@@ -551,11 +551,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x195;
                     effects[effectIndex].frame = 7;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0xff) && (animationFrame == 2)) ||
@@ -566,11 +566,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x196;
                     effects[effectIndex].frame = 7;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x100) && (animationFrame == 2)) ||
@@ -581,11 +581,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x197;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x101) && (animationFrame == 2)) ||
@@ -596,11 +596,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x198;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x102) && (animationFrame == 2)) ||
@@ -611,11 +611,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x199;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x103) && (animationFrame == 2)) ||
@@ -626,11 +626,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19a;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x104) && (animationFrame == 2)) ||
@@ -641,11 +641,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19b;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x105) && (animationFrame == 2)) ||
@@ -656,11 +656,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19c;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if ((actionState == 0x113) && (animationFrame == 2)) {
@@ -670,11 +670,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1d2;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if ((actionState == 0x114) && (animationFrame == 2)) {
@@ -684,11 +684,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1d3;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if ((actionState == 0x115) && (animationFrame == 2)) {
@@ -698,11 +698,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1d4;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 300) && (animationFrame == 2)) ||
@@ -713,11 +713,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c6;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x12d) && (animationFrame == 2)) ||
@@ -728,11 +728,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c7;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x12e) && (animationFrame == 2)) ||
@@ -743,11 +743,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c8;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x12f) && (animationFrame == 2)) ||
@@ -758,11 +758,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a0;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x130) && (animationFrame == 2)) ||
@@ -773,11 +773,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a2;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x131) && (animationFrame == 2)) ||
@@ -788,11 +788,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a4;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if ((((actionState == 0x138) || (actionState == 0x139)) ||
@@ -803,11 +803,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1b5;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if ((actionState == 0x13b) && (animationFrame == 3)) {
@@ -817,11 +817,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1be;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x13c) && (animationFrame == 2)) ||
@@ -832,11 +832,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c6;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x13d) && (animationFrame == 2)) ||
@@ -847,11 +847,11 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c7;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (((actionState == 0x13e) && (animationFrame == 2)) ||
@@ -862,15 +862,15 @@ void Character21::Slot07()
                     else {
                         effects[effectIndex].direction = 1;
                     }
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c8;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else if (actionState == 0x7b) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].y = 0.0;
                     effects[effectIndex].vx = 0.0;
                     effects[effectIndex].vy = 0.0;
@@ -880,8 +880,8 @@ void Character21::Slot07()
                     effects[effectIndex].tick = 0;
                     break;
                 }
-                else if (field3154[effectIndex] == 0) {
-                    field3154[effectIndex] = 1;
+                else if (localEffectA[effectIndex] == 0) {
+                    localEffectA[effectIndex] = 1;
                     if (actionState == 0xfb) {
                         effects[effectIndex].direction = 1;
                     }
@@ -891,7 +891,7 @@ void Character21::Slot07()
                     break;
                 }
                 else if (actionState == 0xfa) {
-                    field3148 = 1;
+                    assistState = 1;
                     effects[effectIndex].type = 0x191;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -904,27 +904,27 @@ void Character21::Slot07()
                         ++effects[effectIndex].frame;
                         effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 0xb) &&
-                            (field3154[effectIndex] < 0)) {
+                            (localEffectA[effectIndex] < 0)) {
                             effects[effectIndex].frame = 0;
-                            field3154[effectIndex] = field3154[effectIndex] + 1;
+                            localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
                             effects[effectIndex].type = 400;
-                            field3154[effectIndex] = 0;
+                            localEffectA[effectIndex] = 0;
                         }
                     }
                 }
                 break;
             case 0x193:
-                field3148 = 4;
+                assistState = 4;
                 effects[effectIndex].ignoreOwnerHitstun = 0;
-                field3154[effectIndex] = 0;
-                field3254[effectIndex] = 0;
-                field3354[effectIndex] = 0;
+                localEffectA[effectIndex] = 0;
+                localEffectB[effectIndex] = 0;
+                localEffectC[effectIndex] = 0;
                 if (actionState == 0x7b) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].y = 0.0;
                     effects[effectIndex].vx = 0.0;
                     effects[effectIndex].vy = 0.0;
@@ -983,13 +983,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x194:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1048,7 +1048,7 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
 
@@ -1056,7 +1056,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x195:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1115,7 +1115,7 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
 
@@ -1123,7 +1123,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x196:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1182,7 +1182,7 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
 
@@ -1190,7 +1190,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x197:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1279,13 +1279,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x198:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1374,13 +1374,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x199:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1484,13 +1484,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x19a:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1505,16 +1505,16 @@ void Character21::Slot07()
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
-                        field3154[effectIndex] = 0;
-                        field3254[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
+                        localEffectB[effectIndex] = 0;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
                         effects[effectIndex].remainingHitCount = 4;
-                        field3154[effectIndex] = field3154[effectIndex] + 1;
+                        localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) {
@@ -1554,13 +1554,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x19b:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1575,16 +1575,16 @@ void Character21::Slot07()
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
-                        field3154[effectIndex] = 0;
-                        field3254[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
+                        localEffectB[effectIndex] = 0;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -2.8;
                         effects[effectIndex].ay = 0.055;
                         effects[effectIndex].remainingHitCount = 6;
-                        field3154[effectIndex] = field3154[effectIndex] + 1;
+                        localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) {
@@ -1624,13 +1624,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x19c:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1645,16 +1645,16 @@ void Character21::Slot07()
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
-                        field3154[effectIndex] = 0;
-                        field3254[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
+                        localEffectB[effectIndex] = 0;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
                         effects[effectIndex].remainingHitCount = 0xc;
-                        field3154[effectIndex] = field3154[effectIndex] + 1;
+                        localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) {
@@ -1694,13 +1694,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x19d:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x10) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
@@ -1747,26 +1747,26 @@ void Character21::Slot07()
                             effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
                                 effects[effectIndex].remainingHitCount = 99;
-                                field3254[effectIndex] = 0;
-                                field3154[effectIndex] = 0;
+                                localEffectB[effectIndex] = 0;
+                                localEffectA[effectIndex] = 0;
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + 4;
                                 break;
                             }
                             else {
                                 if ((effects[effectIndex].frame == 0xe) &&
-                                    (field3254[effectIndex] < 2)) {
+                                    (localEffectB[effectIndex] < 2)) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame == 0xf) {
                                     effects[effectIndex].vx = 0.5;
                                     effects[effectIndex].vy = -2.2;
                                 }
                                 if ((effects[effectIndex].frame == 0x10) &&
-                                    (field3154[effectIndex] < 2)) {
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    (localEffectA[effectIndex] < 2)) {
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                     --effects[effectIndex].frame;
                                 }
                                 if (effects[effectIndex].frame == 0x14) {
@@ -1776,7 +1776,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -1784,7 +1784,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x19e:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x14) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
@@ -1831,26 +1831,26 @@ void Character21::Slot07()
                             effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
                                 effects[effectIndex].remainingHitCount = 99;
-                                field3254[effectIndex] = 0;
-                                field3154[effectIndex] = 0;
+                                localEffectB[effectIndex] = 0;
+                                localEffectA[effectIndex] = 0;
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + 4;
                                 break;
                             }
                             else {
                                 if ((effects[effectIndex].frame == 0xe) &&
-                                    (field3254[effectIndex] < 3)) {
+                                    (localEffectB[effectIndex] < 3)) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame == 0xf) {
                                     effects[effectIndex].vx = 0.5;
                                     effects[effectIndex].vy = -2.6;
                                 }
                                 if ((effects[effectIndex].frame == 0x10) &&
-                                    (field3154[effectIndex] < 3)) {
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    (localEffectA[effectIndex] < 3)) {
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                     --effects[effectIndex].frame;
                                 }
                                 if (effects[effectIndex].frame == 0x17) {
@@ -1860,7 +1860,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -1868,7 +1868,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x19f:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x17) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                     contextOwner->SetSceneTimer(15);
@@ -1916,26 +1916,26 @@ void Character21::Slot07()
                             effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
                                 effects[effectIndex].remainingHitCount = 99;
-                                field3254[effectIndex] = 0;
-                                field3154[effectIndex] = 0;
+                                localEffectB[effectIndex] = 0;
+                                localEffectA[effectIndex] = 0;
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + 4;
                                 break;
                             }
                             else {
                                 if ((effects[effectIndex].frame == 0xe) &&
-                                    (field3254[effectIndex] < 3)) {
+                                    (localEffectB[effectIndex] < 3)) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame == 0xf) {
                                     effects[effectIndex].vx = 0.5;
                                     effects[effectIndex].vy = -2.6;
                                 }
                                 if ((effects[effectIndex].frame == 0x10) &&
-                                    (field3154[effectIndex] < 4)) {
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    (localEffectA[effectIndex] < 4)) {
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                     --effects[effectIndex].frame;
                                 }
                                 if (effects[effectIndex].frame == 0x1a) {
@@ -1945,7 +1945,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -1953,7 +1953,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1a0:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -1965,7 +1965,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        field3154[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
                     }
                     if ((effects[effectIndex].frame == 4) &&
                         (effects[effectIndex].tick == 0)) {
@@ -1979,10 +1979,10 @@ void Character21::Slot07()
                         effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 5) &&
-                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (localEffectA[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x2d;
                         effects[effectIndex].hitstopFrames = 0x2d;
-                        field3154[effectIndex] = 1;
+                        localEffectA[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -2000,18 +2000,18 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x1a1:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else {
@@ -2038,7 +2038,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        field3154[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
                     }
                     if ((effects[effectIndex].frame == 10) &&
                         (effects[effectIndex].tick == 0)) {
@@ -2052,10 +2052,10 @@ void Character21::Slot07()
                         effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (localEffectA[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x5a;
                         effects[effectIndex].hitstopFrames = 0x5a;
-                        field3154[effectIndex] = 1;
+                        localEffectA[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -2071,23 +2071,23 @@ void Character21::Slot07()
                         ++effects[effectIndex].frame;
                         effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 6) &&
-                            (field3254[effectIndex] < 2)) {
+                            (localEffectB[effectIndex] < 2)) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
-                            field3254[effectIndex] = field3254[effectIndex] + 1;
+                            localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
-                            field3154[effectIndex] = 0;
-                            field3254[effectIndex] = 0;
+                            assistState = 0;
+                            localEffectA[effectIndex] = 0;
+                            localEffectB[effectIndex] = 0;
                         }
                     }
                 }
                 break;
             case 0x1a2:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x10) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
@@ -2102,7 +2102,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        field3154[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
                     }
                     if ((effects[effectIndex].frame == 4) &&
                         (effects[effectIndex].tick == 0)) {
@@ -2116,10 +2116,10 @@ void Character21::Slot07()
                         effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 5) &&
-                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (localEffectA[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x4b;
                         effects[effectIndex].hitstopFrames = 0x4b;
-                        field3154[effectIndex] = 1;
+                        localEffectA[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -2137,18 +2137,18 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x1a3:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else {
@@ -2175,7 +2175,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        field3154[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
                     }
                     if ((effects[effectIndex].frame == 10) &&
                         (effects[effectIndex].tick == 0)) {
@@ -2189,10 +2189,10 @@ void Character21::Slot07()
                         effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (localEffectA[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x96;
                         effects[effectIndex].hitstopFrames = 0x96;
-                        field3154[effectIndex] = 1;
+                        localEffectA[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -2208,23 +2208,23 @@ void Character21::Slot07()
                         ++effects[effectIndex].frame;
                         effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 6) &&
-                            (field3254[effectIndex] < 4)) {
+                            (localEffectB[effectIndex] < 4)) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
-                            field3254[effectIndex] = field3254[effectIndex] + 1;
+                            localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
-                            field3154[effectIndex] = 0;
-                            field3254[effectIndex] = 0;
+                            assistState = 0;
+                            localEffectA[effectIndex] = 0;
+                            localEffectB[effectIndex] = 0;
                         }
                     }
                 }
                 break;
             case 0x1a4:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x10) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
@@ -2240,7 +2240,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        field3154[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
                     }
                     if ((effects[effectIndex].frame == 4) &&
                         (effects[effectIndex].tick == 0)) {
@@ -2254,10 +2254,10 @@ void Character21::Slot07()
                         effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 5) &&
-                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (localEffectA[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 100;
                         effects[effectIndex].hitstopFrames = 100;
-                        field3154[effectIndex] = 1;
+                        localEffectA[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -2275,18 +2275,18 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x1a5:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3154[effectIndex] = 0;
+                    localEffectA[effectIndex] = 0;
                     break;
                 }
                 else {
@@ -2313,7 +2313,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        field3154[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
                     }
                     if ((effects[effectIndex].frame == 10) &&
                         (effects[effectIndex].tick == 0)) {
@@ -2327,10 +2327,10 @@ void Character21::Slot07()
                         effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (localEffectA[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 200;
                         effects[effectIndex].hitstopFrames = 200;
-                        field3154[effectIndex] = 1;
+                        localEffectA[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -2346,23 +2346,23 @@ void Character21::Slot07()
                         ++effects[effectIndex].frame;
                         effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 6) &&
-                            (field3254[effectIndex] < 6)) {
+                            (localEffectB[effectIndex] < 6)) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
-                            field3254[effectIndex] = field3254[effectIndex] + 1;
+                            localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
-                            field3154[effectIndex] = 0;
-                            field3254[effectIndex] = 0;
+                            assistState = 0;
+                            localEffectA[effectIndex] = 0;
+                            localEffectB[effectIndex] = 0;
                         }
                     }
                 }
                 break;
             case 0x1a6:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -2414,14 +2414,14 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
                     }
                 }
                 break;
             case 0x1a7:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -2473,14 +2473,14 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
                     }
                 }
                 break;
             case 0x1a8:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -2532,21 +2532,21 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
                     }
                 }
                 break;
             case 0x1a9:
-                field3148 = 4;
+                assistState = 4;
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
                     effects[effectIndex].vx =
                         -effects[effectIndex].vx * 0.5;
                     effects[effectIndex].vy = -2.5;
                     effects[effectIndex].ay = 0.025;
-                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                 }
                 if (((effects[effectIndex].y < 0.0) &&
                     (effects[effectIndex].frame < 8)) &&
@@ -2582,13 +2582,13 @@ void Character21::Slot07()
                     if (effects[effectIndex].frame >= frameCount) {
                         effects[effectIndex].type = 400;
                         effects[effectIndex].frame = 0;
-                        field3148 = 0;
-                        field3154[effectIndex] = 0;
+                        assistState = 0;
+                        localEffectA[effectIndex] = 0;
                     }
                 }
                 break;
             case 0x1aa:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -2603,8 +2603,8 @@ void Character21::Slot07()
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
-                        field3154[effectIndex] = 0;
-                        field3254[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
+                        localEffectB[effectIndex] = 0;
                     }
                     if (effects[effectIndex].y < 0.0) {
                         if (effects[effectIndex].x < positionX) {
@@ -2617,12 +2617,12 @@ void Character21::Slot07()
                         }
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
                         effects[effectIndex].remainingHitCount = 4;
-                        field3154[effectIndex] = field3154[effectIndex] + 1;
+                        localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) {
@@ -2663,13 +2663,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x1ab:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -2684,8 +2684,8 @@ void Character21::Slot07()
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
-                        field3154[effectIndex] = 0;
-                        field3254[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
+                        localEffectB[effectIndex] = 0;
                     }
                     if (effects[effectIndex].y < 0.0) {
                         if (effects[effectIndex].x < positionX) {
@@ -2698,12 +2698,12 @@ void Character21::Slot07()
                         }
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -2.8;
                         effects[effectIndex].ay = 0.055;
                         effects[effectIndex].remainingHitCount = 6;
-                        field3154[effectIndex] = field3154[effectIndex] + 1;
+                        localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) {
@@ -2744,13 +2744,13 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x1ac:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -2765,8 +2765,8 @@ void Character21::Slot07()
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
-                        field3154[effectIndex] = 0;
-                        field3254[effectIndex] = 0;
+                        localEffectA[effectIndex] = 0;
+                        localEffectB[effectIndex] = 0;
                     }
                     if (effects[effectIndex].y < 0.0) {
                         if (effects[effectIndex].x < positionX) {
@@ -2779,12 +2779,12 @@ void Character21::Slot07()
                         }
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
                         effects[effectIndex].remainingHitCount = 0xc;
-                        field3154[effectIndex] = field3154[effectIndex] + 1;
+                        localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) {
@@ -2825,16 +2825,16 @@ void Character21::Slot07()
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
-                            field3148 = 0;
+                            assistState = 0;
                         }
                     }
                 }
                 break;
             case 0x1ad:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 1;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx = 1.7;
                 }
                 if ((effects[effectIndex].vx > 0.8) &&
@@ -2843,16 +2843,16 @@ void Character21::Slot07()
                     effects[effectIndex].vx < 0.8)) {
                     effects[effectIndex].vx = 0.8;
                 }
-                if (((0 < effects[effectIndex].collisionState) && (field3154[effectIndex] == 0)) &&
+                if (((0 < effects[effectIndex].collisionState) && (localEffectA[effectIndex] == 0)) &&
                     ((char)effects[effectIndex].group == '\0')) {
                     effects[effectIndex].group = 1;
-                    field3154[effectIndex] = 0x1e;
+                    localEffectA[effectIndex] = 0x1e;
                 }
                 if (((char)effects[effectIndex].group == '\x01') &&
-                    (--field3154[effectIndex] < 0
+                    (--localEffectA[effectIndex] < 0
                     )) {
                     RemoveLocalEffect((short)effectIndex);
-                    field314c = 0;
+                    specialEffectState = 0;
                     break;
                 }
                 else {
@@ -2863,11 +2863,11 @@ void Character21::Slot07()
                         effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
-                            if (field3354[effectIndex] > 0) {
+                            if (localEffectC[effectIndex] > 0) {
                                 RemoveLocalEffect((short)effectIndex);
-                                field314c = 0;
+                                specialEffectState = 0;
                             } else {
-                                field3354[effectIndex] = field3354[effectIndex] + 1;
+                                localEffectC[effectIndex] = localEffectC[effectIndex] + 1;
                             }
                         }
                     }
@@ -2875,9 +2875,9 @@ void Character21::Slot07()
                 break;
             case 0x1ae:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 1;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx = 2.1;
                 }
                 if ((effects[effectIndex].vx > 0.8) &&
@@ -2886,16 +2886,16 @@ void Character21::Slot07()
                     effects[effectIndex].vx < 0.8)) {
                     effects[effectIndex].vx = 0.8;
                 }
-                if (((0 < effects[effectIndex].collisionState) && (field3154[effectIndex] == 0)) &&
+                if (((0 < effects[effectIndex].collisionState) && (localEffectA[effectIndex] == 0)) &&
                     ((char)effects[effectIndex].group == '\0')) {
                     effects[effectIndex].group = 1;
-                    field3154[effectIndex] = 0x1e;
+                    localEffectA[effectIndex] = 0x1e;
                 }
                 if (((char)effects[effectIndex].group == '\x01') &&
-                    (--field3154[effectIndex] < 0
+                    (--localEffectA[effectIndex] < 0
                     )) {
                     RemoveLocalEffect((short)effectIndex);
-                    field314c = 0;
+                    specialEffectState = 0;
                     break;
                 }
                 else {
@@ -2906,22 +2906,22 @@ void Character21::Slot07()
                         effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
-                            if (field3354[effectIndex] > 1) {
+                            if (localEffectC[effectIndex] > 1) {
                                 RemoveLocalEffect((short)effectIndex);
-                                field314c = 0;
+                                specialEffectState = 0;
                             } else {
-                                field3354[effectIndex] = field3354[effectIndex] + 1;
+                                localEffectC[effectIndex] = localEffectC[effectIndex] + 1;
                             }
                         }
                     }
                 }
                 break;
             case 0x1af:
-                field3150 = (int)(effects[effectIndex].x);
+                trackedEffectX = (int)(effects[effectIndex].x);
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 2;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx = 2.0;
                 }
                 if ((effects[effectIndex].vx > 0.8) &&
@@ -2930,17 +2930,17 @@ void Character21::Slot07()
                     effects[effectIndex].vx < 0.6)) {
                     effects[effectIndex].vx = 0.6;
                 }
-                if ((((short)effects[effectIndex].remainingHitCount == 0) && (field3154[effectIndex] == 0)) &&
+                if ((((short)effects[effectIndex].remainingHitCount == 0) && (localEffectA[effectIndex] == 0)) &&
                     ((char)effects[effectIndex].group == '\0')) {
-                    field314c = 2;
+                    specialEffectState = 2;
                     effects[effectIndex].group = 1;
-                    field3154[effectIndex] = 0x1e;
+                    localEffectA[effectIndex] = 0x1e;
                 }
                 if (((char)effects[effectIndex].group == '\x01') &&
-                    (--field3154[effectIndex] < 0
+                    (--localEffectA[effectIndex] < 0
                     )) {
                     RemoveLocalEffect((short)effectIndex);
-                    field314c = 0;
+                    specialEffectState = 0;
                     break;
                 }
                 else {
@@ -2954,19 +2954,19 @@ void Character21::Slot07()
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
-                            if (field3354[effectIndex] > 2) {
+                            if (localEffectC[effectIndex] > 2) {
                                 RemoveLocalEffect((short)effectIndex);
-                                field314c = 0;
+                                specialEffectState = 0;
                             } else {
-                                field3354[effectIndex] = field3354[effectIndex] + 1;
+                                localEffectC[effectIndex] = localEffectC[effectIndex] + 1;
                             }
                         }
                     }
                 }
                 break;
             case 0x1b0:
-                effects[effectIndex].x = (double)field3150;
-                if (((field314c == 2) || (field314c == 0)) &&
+                effects[effectIndex].x = (double)trackedEffectX;
+                if (((specialEffectState == 2) || (specialEffectState == 0)) &&
                     (effects[effectIndex].frame < 0x18)) {
                     effects[effectIndex].frame = 0x18;
                     effects[effectIndex].tick = 0;
@@ -2988,7 +2988,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1b4:
-                field3148 = 2;
+                assistState = 2;
                 effects[effectIndex].remainingHitCount = 0;
                 if (effects[effectIndex].frame < 10) {
                     effects[effectIndex].vx = 1.5;
@@ -3016,7 +3016,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0xfd) && (animationFrame == 2)) ||
                     ((actionState == 0x109 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x194;
                     effects[effectIndex].frame = 8;
                     effects[effectIndex].tick = 0;
@@ -3024,7 +3024,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0xfe) && (animationFrame == 2)) ||
                     ((actionState == 0x10a && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x195;
                     effects[effectIndex].frame = 8;
                     effects[effectIndex].tick = 0;
@@ -3032,7 +3032,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0xff) && (animationFrame == 2)) ||
                     ((actionState == 0x10b && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x196;
                     effects[effectIndex].frame = 8;
                     effects[effectIndex].tick = 0;
@@ -3040,7 +3040,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x100) && (animationFrame == 2)) ||
                     ((actionState == 0x10d && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x197;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3048,7 +3048,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x101) && (animationFrame == 2)) ||
                     ((actionState == 0x10e && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x198;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3056,7 +3056,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x102) && (animationFrame == 2)) ||
                     ((actionState == 0x10f && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x199;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3064,7 +3064,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x103) && (animationFrame == 2)) ||
                     ((actionState == 0x110 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19a;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3072,7 +3072,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x104) && (animationFrame == 2)) ||
                     ((actionState == 0x111 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19b;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3080,7 +3080,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x105) && (animationFrame == 2)) ||
                     ((actionState == 0x112 && (animationFrame == 3)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x19c;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3088,7 +3088,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 300) && (animationFrame == 2)) ||
                     ((actionState == 0x132 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c6;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3096,7 +3096,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x12d) && (animationFrame == 2)) ||
                     ((actionState == 0x133 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c7;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3104,7 +3104,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x12e) && (animationFrame == 2)) ||
                     ((actionState == 0x134 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c8;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3112,7 +3112,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x12f) && (animationFrame == 2)) ||
                     ((actionState == 0x135 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a0;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3120,7 +3120,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x130) && (animationFrame == 2)) ||
                     ((actionState == 0x136 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a2;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3128,7 +3128,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x131) && (animationFrame == 2)) ||
                     ((actionState == 0x137 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1a4;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3136,14 +3136,14 @@ void Character21::Slot07()
                 }
                 else if ((((actionState == 0x138) || (actionState == 0x139)) ||
                     (actionState == 0x13a)) && (animationFrame == 2)) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1b5;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
                 else if ((actionState == 0x13b) && (animationFrame == 3)) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1be;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3151,7 +3151,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x13c) && (animationFrame == 2)) ||
                     ((actionState == 0x13f && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c6;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3159,7 +3159,7 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x13d) && (animationFrame == 2)) ||
                     ((actionState == 0x140 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c7;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3167,14 +3167,14 @@ void Character21::Slot07()
                 }
                 else if (((actionState == 0x13e) && (animationFrame == 2)) ||
                     ((actionState == 0x141 && (animationFrame == 1)))) {
-                    field3148 = 4;
+                    assistState = 4;
                     effects[effectIndex].type = 0x1c8;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
                     break;
                 }
-                else if (field3154[effectIndex] == 0) {
-                    field3154[effectIndex] = 1;
+                else if (localEffectA[effectIndex] == 0) {
+                    localEffectA[effectIndex] = 1;
                     if (actionState == 0xfb) {
                         effects[effectIndex].direction = 1;
                     }
@@ -3184,7 +3184,7 @@ void Character21::Slot07()
                     break;
                 }
                 else if (actionState == 0xfa) {
-                    field3148 = 1;
+                    assistState = 1;
                     effects[effectIndex].type = 0x191;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3209,13 +3209,13 @@ void Character21::Slot07()
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
                             effects[effectIndex].type = 400;
-                            field3154[effectIndex] = 0;
+                            localEffectA[effectIndex] = 0;
                         }
                     }
                 }
                 break;
             case 0x1b5:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -3243,7 +3243,7 @@ void Character21::Slot07()
                     }
                     if (((3 < effects[effectIndex].frame) &&
                         (effects[effectIndex].frame < 8)) &&
-                        (--field3354[effectIndex] <= 0)) {
+                        (--localEffectC[effectIndex] <= 0)) {
                         spawn.type = 0x1bb;
                         spawn.x = (double)((int)effects[effectIndex].x + (char)effects[effectIndex].direction * 0x17);
                         spawn.y = (double)((int)effects[effectIndex].y + -0x21);
@@ -3251,7 +3251,7 @@ void Character21::Slot07()
                         spawn.direction = (unsigned char)effects[effectIndex].direction;
                         spawn.layer = 1;
                         EmitLocalEffect(&spawn);
-                        field3354[effectIndex] = 0x15;
+                        localEffectC[effectIndex] = 0x15;
                     }
                     ++effects[effectIndex].tick;
                     if (effects[effectIndex].tick >= frameDuration) {
@@ -3259,19 +3259,19 @@ void Character21::Slot07()
                         ++effects[effectIndex].frame;
                         effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 8) &&
-                            (field3254[effectIndex] <
+                            (localEffectB[effectIndex] <
                             (int)((unsigned int)(actionState == 0x139) * 3 + 5 +
                             (unsigned int)(actionState == 0x13a) * 6))) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
-                            field3254[effectIndex] = field3254[effectIndex] + 1;
+                            localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
-                            field3148 = 0;
-                            field3254[effectIndex] = 0;
+                            assistState = 0;
+                            localEffectB[effectIndex] = 0;
                             effects[effectIndex].ignoreOwnerHitstun = 0;
                         }
                     }
@@ -3279,9 +3279,9 @@ void Character21::Slot07()
                 break;
             case 0x1b8:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 1;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 1.2;
                     effects[effectIndex].vy =
@@ -3312,9 +3312,9 @@ void Character21::Slot07()
                 break;
             case 0x1b9:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 1;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 1.6;
                     effects[effectIndex].vy =
@@ -3345,9 +3345,9 @@ void Character21::Slot07()
                 break;
             case 0x1ba:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 1;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 2.0;
                     effects[effectIndex].vy =
@@ -3378,9 +3378,9 @@ void Character21::Slot07()
                 break;
             case 0x1bb:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 1;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 0.5;
                     effects[effectIndex].vy =
@@ -3410,12 +3410,12 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1be:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
-                    field3254[effectIndex] = 0;
+                    localEffectB[effectIndex] = 0;
                     break;
                 }
                 else {
@@ -3439,7 +3439,7 @@ void Character21::Slot07()
                     }
                     if (((9 < effects[effectIndex].frame) &&
                         (effects[effectIndex].frame < 0x16)) &&
-                        (--field3354[effectIndex] <= 0)) {
+                        (--localEffectC[effectIndex] <= 0)) {
                         spawn.type = 0x1bf;
                         spawn.owner = 1;
                         spawn.x = ((positionX - (double)(unsigned short)RandomRange(0,0x1e0)) + 240.0) -
@@ -3449,7 +3449,7 @@ void Character21::Slot07()
                         spawn.direction = (unsigned char)effects[effectIndex].direction;
                         spawn.layer = 1;
                         EmitLocalEffect(&spawn);
-                        field3354[effectIndex] = 0x12;
+                        localEffectC[effectIndex] = 0x12;
                     }
                     ++effects[effectIndex].tick;
                     if (effects[effectIndex].tick >= frameDuration) {
@@ -3457,17 +3457,17 @@ void Character21::Slot07()
                         ++effects[effectIndex].frame;
                         effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 0x16) &&
-                            (field3254[effectIndex] < 0x11)) {
+                            (localEffectB[effectIndex] < 0x11)) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -6;
-                            field3254[effectIndex] = field3254[effectIndex] + 1;
+                            localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
-                            field3148 = 0;
-                            field3254[effectIndex] = 0;
+                            assistState = 0;
+                            localEffectB[effectIndex] = 0;
                             effects[effectIndex].ignoreOwnerHitstun = 0;
                         }
                     }
@@ -3475,25 +3475,25 @@ void Character21::Slot07()
                 break;
             case 0x1bf:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
+                    (effects[effectIndex].tick == 0)) && (localEffectB[effectIndex] == 0)) {
                     effects[effectIndex].remainingHitCount = 1;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                     effects[effectIndex].vx = 1.5;
                     effects[effectIndex].vy = 3.0;
                 }
-                field3354[effectIndex] = field3354[effectIndex] + -1;
-                if (field3354[effectIndex] <= 0) {
-                    spawn.type = field3254[effectIndex] + 0x1c0;
+                localEffectC[effectIndex] = localEffectC[effectIndex] + -1;
+                if (localEffectC[effectIndex] <= 0) {
+                    spawn.type = localEffectB[effectIndex] + 0x1c0;
                     spawn.x = effects[effectIndex].x;
                     spawn.y = effects[effectIndex].y;
                     spawn.group = 2;
                     spawn.direction = (unsigned char)effects[effectIndex].direction;
                     spawn.layer = 0;
                     EmitLocalEffect(&spawn);
-                    field3354[effectIndex] = 6;
-                    field3254[effectIndex] = field3254[effectIndex] + 1;
-                    if (4 < field3254[effectIndex]) {
-                        field3254[effectIndex] = 0;
+                    localEffectC[effectIndex] = 6;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
+                    if (4 < localEffectB[effectIndex]) {
+                        localEffectB[effectIndex] = 0;
                     }
                 }
                 if (effects[effectIndex].y > 200.0) {
@@ -3602,7 +3602,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1c6:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -3673,13 +3673,13 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame == 8) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
-                                    field3154[effectIndex] = 0;
+                                    assistState = 0;
+                                    localEffectA[effectIndex] = 0;
                                 }
                             }
                         }
@@ -3687,7 +3687,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1c7:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -3758,13 +3758,13 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame == 8) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
-                                    field3154[effectIndex] = 0;
+                                    assistState = 0;
+                                    localEffectA[effectIndex] = 0;
                                 }
                             }
                         }
@@ -3772,7 +3772,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1c8:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -3844,13 +3844,13 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame == 8) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
-                                    field3154[effectIndex] = 0;
+                                    assistState = 0;
+                                    localEffectA[effectIndex] = 0;
                                 }
                             }
                         }
@@ -3858,7 +3858,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1c9:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -3920,7 +3920,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -3928,7 +3928,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1ca:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -3990,7 +3990,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -3998,7 +3998,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1cb:
-                field3148 = 4;
+                assistState = 4;
                 contextOwner->SetSceneTimer(15);
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
@@ -4061,7 +4061,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -4069,7 +4069,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1cc:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x10) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
@@ -4116,26 +4116,26 @@ void Character21::Slot07()
                             effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
                                 effects[effectIndex].remainingHitCount = 99;
-                                field3254[effectIndex] = 0;
-                                field3154[effectIndex] = 0;
+                                localEffectB[effectIndex] = 0;
+                                localEffectA[effectIndex] = 0;
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + 4;
                                 break;
                             }
                             else {
                                 if ((effects[effectIndex].frame == 0xe) &&
-                                    (field3254[effectIndex] < 2)) {
+                                    (localEffectB[effectIndex] < 2)) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame == 0xf) {
                                     effects[effectIndex].vx = 0.5;
                                     effects[effectIndex].vy = -2.2;
                                 }
                                 if ((effects[effectIndex].frame == 0x10) &&
-                                    (field3154[effectIndex] < 2)) {
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    (localEffectA[effectIndex] < 2)) {
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                     --effects[effectIndex].frame;
                                 }
                                 if (effects[effectIndex].frame == 0x14) {
@@ -4145,7 +4145,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -4153,7 +4153,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1cd:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x14) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
@@ -4200,26 +4200,26 @@ void Character21::Slot07()
                             effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
                                 effects[effectIndex].remainingHitCount = 99;
-                                field3254[effectIndex] = 0;
-                                field3154[effectIndex] = 0;
+                                localEffectB[effectIndex] = 0;
+                                localEffectA[effectIndex] = 0;
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + 4;
                                 break;
                             }
                             else {
                                 if ((effects[effectIndex].frame == 0xe) &&
-                                    (field3254[effectIndex] < 3)) {
+                                    (localEffectB[effectIndex] < 3)) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame == 0xf) {
                                     effects[effectIndex].vx = 0.5;
                                     effects[effectIndex].vy = -2.6;
                                 }
                                 if ((effects[effectIndex].frame == 0x10) &&
-                                    (field3154[effectIndex] < 3)) {
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    (localEffectA[effectIndex] < 3)) {
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                     --effects[effectIndex].frame;
                                 }
                                 if (effects[effectIndex].frame == 0x17) {
@@ -4229,7 +4229,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -4237,7 +4237,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1ce:
-                field3148 = 4;
+                assistState = 4;
                 if (effects[effectIndex].frame < 0x17) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                     contextOwner->SetSceneTimer(15);
@@ -4285,26 +4285,26 @@ void Character21::Slot07()
                             effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
                                 effects[effectIndex].remainingHitCount = 99;
-                                field3254[effectIndex] = 0;
-                                field3154[effectIndex] = 0;
+                                localEffectB[effectIndex] = 0;
+                                localEffectA[effectIndex] = 0;
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + 4;
                                 break;
                             }
                             else {
                                 if ((effects[effectIndex].frame == 0xe) &&
-                                    (field3254[effectIndex] < 3)) {
+                                    (localEffectB[effectIndex] < 3)) {
                                     effects[effectIndex].frame =
                                         effects[effectIndex].frame + -4;
-                                    field3254[effectIndex] = field3254[effectIndex] + 1;
+                                    localEffectB[effectIndex] = localEffectB[effectIndex] + 1;
                                 }
                                 if (effects[effectIndex].frame == 0xf) {
                                     effects[effectIndex].vx = 0.5;
                                     effects[effectIndex].vy = -2.6;
                                 }
                                 if ((effects[effectIndex].frame == 0x10) &&
-                                    (field3154[effectIndex] < 4)) {
-                                    field3154[effectIndex] = field3154[effectIndex] + 1;
+                                    (localEffectA[effectIndex] < 4)) {
+                                    localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                                     --effects[effectIndex].frame;
                                 }
                                 if (effects[effectIndex].frame == 0x1a) {
@@ -4314,7 +4314,7 @@ void Character21::Slot07()
                                 if (effects[effectIndex].frame >= frameCount) {
                                     effects[effectIndex].type = 400;
                                     effects[effectIndex].frame = 0;
-                                    field3148 = 0;
+                                    assistState = 0;
                                 }
                             }
                         }
@@ -4358,7 +4358,7 @@ void Character21::Slot07()
                 }
                 break;
             case 0x1d2:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -4409,14 +4409,14 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
                     }
                 }
                 break;
             case 0x1d3:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -4467,14 +4467,14 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
                     }
                 }
                 break;
             case 0x1d4:
-                field3148 = 4;
+                assistState = 4;
                 if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
@@ -4519,9 +4519,9 @@ void Character21::Slot07()
                                 effects[effectIndex].vy = -2.0;
                             }
                             if ((effects[effectIndex].frame == 0xc) &&
-                                (field3154[effectIndex] < 3)) {
+                                (localEffectA[effectIndex] < 3)) {
                                 --effects[effectIndex].frame;
-                                field3154[effectIndex] = field3154[effectIndex] + 1;
+                                localEffectA[effectIndex] = localEffectA[effectIndex] + 1;
                             }
                             if (effects[effectIndex].frame == 0x16) {
                                 effects[effectIndex].frame =
@@ -4530,18 +4530,18 @@ void Character21::Slot07()
                             if (effects[effectIndex].frame >= frameCount) {
                                 effects[effectIndex].type = 400;
                                 effects[effectIndex].frame = 0;
-                                field3148 = 0;
+                                assistState = 0;
                             }
                         }
                     }
                 }
                 break;
             case 0x1d5:
-                field3148 = 4;
+                assistState = 4;
                 effects[effectIndex].ignoreOwnerHitstun = 0;
-                field3154[effectIndex] = 0;
-                field3254[effectIndex] = 0;
-                field3354[effectIndex] = 0;
+                localEffectA[effectIndex] = 0;
+                localEffectB[effectIndex] = 0;
+                localEffectC[effectIndex] = 0;
                 if ((effects[effectIndex].frame == 0xb) &&
                     (effects[effectIndex].tick == 0)) {
                     effects[effectIndex].x =
@@ -4563,7 +4563,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].frame >= frameCount) {
                         effects[effectIndex].type = 400;
                         effects[effectIndex].frame = 0;
-                        field3148 = 0;
+                        assistState = 0;
                     }
                 }
                 break;
@@ -4660,7 +4660,7 @@ void Character21::Slot07()
                     EmitLocalEffect(&spawn);
                     pendingContextSoundSlot = 0x22;
                     RemoveLocalEffect((short)effectIndex);
-                    field3144 = 0;
+                    freezeEffectActive = 0;
                     break;
                 }
                 else {
@@ -4677,9 +4677,9 @@ void Character21::Slot07()
                 break;
             case 0x1f1:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
-                    field3254[effectIndex] = 80 + (std::rand() > 16000) * 40 + (std::rand() > 16000) * 20;
-                    ++field3154[effectIndex];
+                    (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
+                    localEffectB[effectIndex] = 80 + (std::rand() > 16000) * 40 + (std::rand() > 16000) * 20;
+                    ++localEffectA[effectIndex];
                     effects[effectIndex].vx = (std::rand() > 16000) * 1.2 + (std::rand() > 16000) * 0.7 + (std::rand() > 16000) * 1.7 + -1.8;
                     effects[effectIndex].vy = -1.2 - ((std::rand() > 16000) * 0.6 + (std::rand() > 16000) * 0.9 + (std::rand() > 16000) * 1.4);
                 }
@@ -4690,16 +4690,16 @@ void Character21::Slot07()
                     effects[effectIndex].vy =
                         -effects[effectIndex].vy;
                 }
-                if (field3254[effectIndex] < 10) {
+                if (localEffectB[effectIndex] < 10) {
                     effects[effectIndex].group = 1;
                 }
-                if (field3254[effectIndex] < 0) {
+                if (localEffectB[effectIndex] < 0) {
                     RemoveLocalEffect((short)effectIndex);
                     break;
                 }
                 else {
                     ++effects[effectIndex].tick;
-                    field3254[effectIndex] = field3254[effectIndex] + -1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + -1;
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
@@ -4712,9 +4712,9 @@ void Character21::Slot07()
                 break;
             case 0x1f2:
                 if (((effects[effectIndex].frame == 0) &&
-                    (effects[effectIndex].tick == 0)) && (field3154[effectIndex] == 0)) {
-                    field3254[effectIndex] = 120 + (std::rand() > 16000) * 60 + (std::rand() > 16000) * 40;
-                    ++field3154[effectIndex];
+                    (effects[effectIndex].tick == 0)) && (localEffectA[effectIndex] == 0)) {
+                    localEffectB[effectIndex] = 120 + (std::rand() > 16000) * 60 + (std::rand() > 16000) * 40;
+                    ++localEffectA[effectIndex];
                     effects[effectIndex].vx = (std::rand() > 16000) + (std::rand() > 16000) * 0.5 + (std::rand() > 16000) * 1.5 + -1.5;
                     effects[effectIndex].vy = -1.0 - ((std::rand() > 16000) * 0.5 + (std::rand() > 16000) * 0.8 + (std::rand() > 16000) * 1.2);
                 }
@@ -4725,16 +4725,16 @@ void Character21::Slot07()
                     effects[effectIndex].vy =
                         -effects[effectIndex].vy;
                 }
-                if (field3254[effectIndex] < 10) {
+                if (localEffectB[effectIndex] < 10) {
                     effects[effectIndex].group = 1;
                 }
-                if (field3254[effectIndex] < 0) {
+                if (localEffectB[effectIndex] < 0) {
                     RemoveLocalEffect((short)effectIndex);
                     break;
                 }
                 else {
                     ++effects[effectIndex].tick;
-                    field3254[effectIndex] = field3254[effectIndex] + -1;
+                    localEffectB[effectIndex] = localEffectB[effectIndex] + -1;
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;

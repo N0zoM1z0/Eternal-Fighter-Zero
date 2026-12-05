@@ -8,13 +8,13 @@ Character21::Character21(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "minagi");
     surfaceCount = 692;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    assistState = 0;
+    specialEffectState = 0;
+    trackedEffectX = 0;
     grabAnchorOffsetX[0] = -8;
     grabAnchorOffsetY[0] = -66;
     grabAnchorOffsetX[1] = -19;
@@ -35,8 +35,8 @@ Character21::Character21(Secondary **opponent, Context *context, Video *video,
     commands[6] = 23;
     commands[10] = 7;
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

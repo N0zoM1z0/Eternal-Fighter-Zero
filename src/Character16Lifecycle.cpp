@@ -13,17 +13,17 @@ extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
 
 void Character16::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field3154 = 0;
-    field3158 = 0;
-    field315c = 0;
-    field3160 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    restrictionTimer = 0;
+    timeStopPulseTick = 0;
+    projectileCycleIndex = 0;
+    clockDigitOnes = 0;
+    clockDigitTens = 0;
+    clockDigitHundreds = 0;
+    clockFinishTimer = 0;
     grabAnchorOffsetX[0] = -6;
     grabAnchorOffsetY[0] = -72;
     grabAnchorOffsetX[1] = -22;
@@ -35,26 +35,26 @@ void Character16::InitializeState()
     grabAnchorOffsetX[4] = 27;
     grabAnchorOffsetY[4] = -41;
     for (int i = 0; i < 64; ++i) {
-        field3164[i] = 0;
-        field3264[i] = 0;
-        field3364[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character16::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character16::RemoveLocalEffect(short index)
 {
-    field3164[index] = 0;
-    field3264[index] = 0;
-    field3364[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -657,7 +657,7 @@ void Character16::Slot01()
         PatternFrame frame;
         {
             SurfaceRect source;
-            if (field3148 > 0) {
+            if (restrictionTimer > 0) {
                 frame = patterns[43].frames[0];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
@@ -669,21 +669,21 @@ void Character16::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (field3148 > 0) {
+            if (restrictionTimer > 0) {
                 frame = patterns[44].frames[0];
-                source = MakeSurfaceRect(0, 0, field3148 * frame.width / 1000, frame.height);
+                source = MakeSurfaceRect(0, 0, restrictionTimer * frame.width / 1000, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(0x31 - frame.u, 0x1f - frame.v,
-                                                  field3148 * frame.width / 1000, frame.height);
+                                                  restrictionTimer * frame.width / 1000, frame.height);
                 } else {
-                    destination = MakeSurfaceRect((frame.u + 0x10f) - field3148 * frame.width / 1000,
-                                                  0x1f - frame.v, field3148 * frame.width / 1000, frame.height);
+                    destination = MakeSurfaceRect((frame.u + 0x10f) - restrictionTimer * frame.width / 1000,
+                                                  0x1f - frame.v, restrictionTimer * frame.width / 1000, frame.height);
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
             if (statusEffectLevel > 0) {
-                frame = patterns[40].frames[field3154];
-                if (field3160 > 0) frame = patterns[40].frames[10];
+                frame = patterns[40].frames[clockDigitOnes];
+                if (clockFinishTimer > 0) frame = patterns[40].frames[10];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(0x5c - frame.u, 0xc5 - frame.v,
@@ -694,8 +694,8 @@ void Character16::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
 
-                frame = patterns[40].frames[field3158];
-                if (field3160 > 0) frame = patterns[40].frames[10];
+                frame = patterns[40].frames[clockDigitTens];
+                if (clockFinishTimer > 0) frame = patterns[40].frames[10];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(0x4a - frame.u, 0xc5 - frame.v,
@@ -706,8 +706,8 @@ void Character16::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
 
-                frame = patterns[40].frames[field315c];
-                if (field3160 > 0) frame = patterns[40].frames[10];
+                frame = patterns[40].frames[clockDigitHundreds];
+                if (clockFinishTimer > 0) frame = patterns[40].frames[10];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(0x38 - frame.u, 0xc5 - frame.v,
@@ -719,7 +719,7 @@ void Character16::Slot01()
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
 
                 frame = patterns[41].frames[0];
-                if (field3160 > 0) frame = patterns[41].frames[1];
+                if (clockFinishTimer > 0) frame = patterns[41].frames[1];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                 if (player == 0) {
                     destination = MakeSurfaceRect(0x24 - frame.u, 0xb0 - frame.v,
@@ -730,14 +730,14 @@ void Character16::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
 
-                if (field3160 > 0) {
+                if (clockFinishTimer > 0) {
                     frame = patterns[42].frames[0];
                     source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                     if (player == 0) {
-                        destination = MakeSurfaceRect(0x1f + (int)(field3160 * 0.1) - frame.u,
+                        destination = MakeSurfaceRect(0x1f + (int)(clockFinishTimer * 0.1) - frame.u,
                                                       0xb9 - frame.v, frame.width, frame.height);
                     } else {
-                        destination = MakeSurfaceRect(0xda - (int)(field3160 * 0.1) - frame.u,
+                        destination = MakeSurfaceRect(0xda - (int)(clockFinishTimer * 0.1) - frame.u,
                                                       0xb9 - frame.v, frame.width, frame.height);
                     }
                     videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
@@ -749,49 +749,49 @@ void Character16::Slot01()
 
 void Character16::Slot08()
 {
-    if ((health <= 0 || (*opponentSlot)->health <= 0) && field3148 > 0) {
-        field3148 = 0;
+    if ((health <= 0 || (*opponentSlot)->health <= 0) && restrictionTimer > 0) {
+        restrictionTimer = 0;
         (*opponentSlot)->movementRestrictionLevel = 0;
     }
     if ((health <= 0 || (*opponentSlot)->health <= 0) && statusEffectLevel > 0) {
         if (actionState != 319)
             contextOwner->FadeMusic(0,10000);
         statusEffectLevel = 0;
-        field3160 = 0;
-        field315c = 0;
-        field3158 = 0;
-        field3154 = 0;
+        clockFinishTimer = 0;
+        clockDigitHundreds = 0;
+        clockDigitTens = 0;
+        clockDigitOnes = 0;
     }
-    if (field3148 > 0) {
+    if (restrictionTimer > 0) {
         (*opponentSlot)->SetCharacterTint(0xcb,3);
-        --field3148;
-        if (field3148 <= 0)
+        --restrictionTimer;
+        if (restrictionTimer <= 0)
             (*opponentSlot)->movementRestrictionLevel = 0;
     }
     if (statusEffectLevel > 0) {
-        field3154 += 4 - statusEffectLevel;
-        if (field3160 == 0) {
-            if (field3154 > 9) {
-                field3154 -= 10;
-                ++field3158;
+        clockDigitOnes += 4 - statusEffectLevel;
+        if (clockFinishTimer == 0) {
+            if (clockDigitOnes > 9) {
+                clockDigitOnes -= 10;
+                ++clockDigitTens;
             }
-            if (field3158 > 9) {
-                field3158 -= 10;
-                ++field315c;
+            if (clockDigitTens > 9) {
+                clockDigitTens -= 10;
+                ++clockDigitHundreds;
             }
-            if (field315c > 9) {
-                field315c -= 10;
-                ++field3160;
+            if (clockDigitHundreds > 9) {
+                clockDigitHundreds -= 10;
+                ++clockFinishTimer;
             }
             contextOwner->SetSceneTimer(3);
-            if (field314c == 2 || field314c == 4 || field314c == 6 ||
-                field314c == 8 || field314c == 10 || field314c == 12 ||
-                field314c == 14 || field314c == 16 || field314c == 18 ||
-                field314c == 20 || field314c == 22 || field314c == 24 ||
-                field314c == 26 || field314c == 28 || field314c == 30 ||
-                field314c == 32 || field314c == 34 || field314c == 36) {
-                if (field314c >= 36) {
-                    field314c = 0;
+            if (timeStopPulseTick == 2 || timeStopPulseTick == 4 || timeStopPulseTick == 6 ||
+                timeStopPulseTick == 8 || timeStopPulseTick == 10 || timeStopPulseTick == 12 ||
+                timeStopPulseTick == 14 || timeStopPulseTick == 16 || timeStopPulseTick == 18 ||
+                timeStopPulseTick == 20 || timeStopPulseTick == 22 || timeStopPulseTick == 24 ||
+                timeStopPulseTick == 26 || timeStopPulseTick == 28 || timeStopPulseTick == 30 ||
+                timeStopPulseTick == 32 || timeStopPulseTick == 34 || timeStopPulseTick == 36) {
+                if (timeStopPulseTick >= 36) {
+                    timeStopPulseTick = 0;
                     if ((*opponentSlot)->statusEffectLevel == 0 ||
                         (*opponentSlot)->statusEffectLevel == 4 ||
                         ((*opponentSlot)->statusEffectLevel != 0 && player == 0))
@@ -801,22 +801,22 @@ void Character16::Slot08()
                     (*opponentSlot)->statusEffectLevel == 4)
                     hitstunFrames = 1;
             }
-            ++field314c;
+            ++timeStopPulseTick;
         }
-        if (field3160 > 0) {
-            if (field3160 == 1) {
+        if (clockFinishTimer > 0) {
+            if (clockFinishTimer == 1) {
                 statusEffectLevel = 4;
                 if ((*opponentSlot)->statusEffectLevel == 0 ||
                     (*opponentSlot)->statusEffectLevel == 4)
                     contextOwner->FadeMusic(0,10000);
                 pendingCharacterSoundSlot = 18;
             }
-            ++field3160;
-            if (field3160 > 180) {
-                field3160 = 0;
-                field315c = 0;
-                field3158 = 0;
-                field3154 = 0;
+            ++clockFinishTimer;
+            if (clockFinishTimer > 180) {
+                clockFinishTimer = 0;
+                clockDigitHundreds = 0;
+                clockDigitTens = 0;
+                clockDigitOnes = 0;
                 statusEffectLevel = 0;
             }
         }
@@ -825,10 +825,10 @@ void Character16::Slot08()
                 (*opponentSlot)->statusEffectLevel == 4)
                 contextOwner->FadeMusic(0,10000);
             statusEffectLevel = 0;
-            field3160 = 0;
-            field315c = 0;
-            field3158 = 0;
-            field3154 = 0;
+            clockFinishTimer = 0;
+            clockDigitHundreds = 0;
+            clockDigitTens = 0;
+            clockDigitOnes = 0;
         }
     }
 }

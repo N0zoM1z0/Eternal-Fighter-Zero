@@ -4,7 +4,7 @@
 // One extra child word at 0x314C shifts the three effect arrays by +4 bytes.
 struct Character01LifecycleFields {
     unsigned char inherited[0x3138];
-    int field3138, field313c, field3140, field3144, field3148, field314c;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, unconsumedEffectFlag3148, projectileSpeed;
     int localEffectA[64], localEffectB[64], localEffectC[64];
 };
 
@@ -12,9 +12,9 @@ struct Character01LifecycleFields {
 
 void Character01::ResetPose()
 {
-    C01->field3138 = 0;
-    C01->field313c = 0;
-    C01->field3140 = 0;
+    C01->poseStateA = 0;
+    C01->poseStateB = 0;
+    C01->poseStateC = 0;
     Secondary::ResetPose();
 }
 

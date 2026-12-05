@@ -3,11 +3,11 @@
 
 void Character13::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    superLockFlag = 0;
+    freezeEffectActive = 0;
     grabAnchorOffsetX[0] = -8;
     grabAnchorOffsetY[0] = -53;
     grabAnchorOffsetX[1] = -25;
@@ -19,26 +19,26 @@ void Character13::InitializeState()
     grabAnchorOffsetX[4] = 31;
     grabAnchorOffsetY[4] = -29;
     for (int i = 0; i < 64; ++i) {
-        field314c[i] = 0;
-        field324c[i] = 0;
-        field334c[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }
 
 void Character13::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character13::RemoveLocalEffect(short index)
 {
-    field314c[index] = 0;
-    field324c[index] = 0;
-    field334c[index] = 0;
+    localEffectA[index] = 0;
+    localEffectB[index] = 0;
+    localEffectC[index] = 0;
     Secondary::RemoveLocalEffect(index);
 }
 
@@ -77,19 +77,19 @@ void Character13::Slot04()
             actionState = 0x13b;
             return;
         }
-        if ((((recognizedCommand == 0x7a) && (meter >= 3000)) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && ((positionY == 0.0 && (field3144 == 0)))))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[314].cancelRank)))) {
+        if ((((recognizedCommand == 0x7a) && (meter >= 3000)) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && ((positionY == 0.0 && (superLockFlag == 0)))))) && ((((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[314].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x13a;
             return;
         }
-        if (((((recognizedCommand == 0x79) || (recognizedCommand == 0x7a)) && (meter >= 2000)) && ((((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)) && (field3144 == 0)))) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[313].cancelRank)))) {
+        if (((((recognizedCommand == 0x79) || (recognizedCommand == 0x7a)) && (meter >= 2000)) && ((((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)) && (superLockFlag == 0)))) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[313].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x139;
             return;
         }
-        if ((((((recognizedCommand == 0x78) || (recognizedCommand == 0x79) ) || (recognizedCommand == 0x7a)) && ((meter >= 1000 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((positionY == 0.0 && (field3144 == 0)))) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[312].cancelRank)))) {
+        if ((((((recognizedCommand == 0x78) || (recognizedCommand == 0x79) ) || (recognizedCommand == 0x7a)) && ((meter >= 1000 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((positionY == 0.0 && (superLockFlag == 0)))) && (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <= sequences[312].cancelRank)))) {
             ResetPose();
             ClearBufferedButtons();
             actionState = 0x138;
