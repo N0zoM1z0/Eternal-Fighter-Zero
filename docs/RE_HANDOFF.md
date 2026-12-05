@@ -17,8 +17,11 @@ relink. Game-object `.rdata` now matches up to the dxguid block; that block
 needs the original DirectX 9.0-era `dxguid.lib` (see the product-link README),
 an input not available locally. `.data`/`.bss` match except pointers caused
 by that block and one unknown 16-byte `.bss` item in the Input object (see
-the README). Next: the remaining `.text` operand differences, then runtime
-comparison.
+the README). Every remaining `.text` difference (1,494 bytes) is a data
+operand shifted by exactly one of those two causes; `.rsrc` and the file size
+are identical. Closing the image needs the original DirectX 9.0-era
+`dxguid.lib` and evidence for the Input `.bss` item; runtime comparison is
+the next phase.
 
 ## Working rules and entry points
 
