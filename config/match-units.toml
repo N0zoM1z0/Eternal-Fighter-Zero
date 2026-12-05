@@ -24681,9 +24681,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-main-loop-rendering-and-round-control;
 [units.scene-battle-clip-frame]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SceneBattle.cpp"
+source = "src/SceneBattleRender.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-battle-clip-frame/SceneBattle.obj"
+object = "build/match-units/scene-battle-clip-frame/SceneBattleRender.obj"
 symbol = "?ClipFrame@Scene3@@QAEXXZ"
 target_address = 0x007631f0
 size = 431
@@ -24747,9 +24747,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-main-loop-rendering-and-round-control;
 [units.scene-battle-render-background]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SceneBattle.cpp"
+source = "src/SceneBattleRender.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-battle-render-background/SceneBattle.obj"
+object = "build/match-units/scene-battle-render-background/SceneBattleRender.obj"
 symbol = "?RenderBackground@Scene3@@QAEXXZ"
 target_address = 0x0075dd50
 size = 1249
@@ -24855,9 +24855,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-main-loop-rendering-and-round-control;
 [units.scene-battle-render-health-bars]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SceneBattle.cpp"
+source = "src/SceneBattleRender.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-battle-render-health-bars/SceneBattle.obj"
+object = "build/match-units/scene-battle-render-health-bars/SceneBattleRender.obj"
 symbol = "?RenderHealthBars@Scene3@@QAEXXZ"
 target_address = 0x0075e240
 size = 7707
@@ -25369,9 +25369,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-health-hud-and-combo-display; operand 
 [units.scene-battle-render-hud]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SceneBattle.cpp"
+source = "src/SceneBattleRender.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-battle-render-hud/SceneBattle.obj"
+object = "build/match-units/scene-battle-render-hud/SceneBattleRender.obj"
 symbol = "?RenderHud@Scene3@@QAEXXZ"
 target_address = 0x00760060
 size = 9032
@@ -26184,9 +26184,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-health-hud-and-combo-display; operand 
 [units.scene-battle-render-combo]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SceneBattle.cpp"
+source = "src/SceneBattleRender.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-battle-render-combo/SceneBattle.obj"
+object = "build/match-units/scene-battle-render-combo/SceneBattleRender.obj"
 symbol = "?RenderCombo@Scene3@@QAEXPAVSecondary@@@Z"
 target_address = 0x007623b0
 size = 2205
@@ -26418,9 +26418,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-health-hud-and-combo-display; operand 
 [units.scene-battle-draw-number]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SceneBattle.cpp"
+source = "src/SceneBattleRender.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-battle-draw-number/SceneBattle.obj"
+object = "build/match-units/scene-battle-draw-number/SceneBattleRender.obj"
 symbol = "?DrawNumber@Scene3@@QAEXHHIEEH@Z"
 target_address = 0x0075db70
 size = 466
@@ -26442,9 +26442,9 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [units.scene-battle-render-shadows]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/SceneBattle.cpp"
+source = "src/SceneBattleRender.cpp"
 dependencies = ["src/Engine.h", "src/Input.h", "src/SceneBattle.h", "src/Backgrounds.h"]
-object = "build/match-units/scene-battle-render-shadows/SceneBattle.obj"
+object = "build/match-units/scene-battle-render-shadows/SceneBattleRender.obj"
 symbol = "?RenderShadows@Scene3@@QAEXXZ"
 target_address = 0x00762c50
 size = 1440
@@ -26689,7 +26689,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [[units.scene-battle-reset-replay.relocations]]
 offset = 106
 type = "DIR32"
-symbol = "$SG62464"
+symbol = "$SG62048"
 target = 0x007895c4
 evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 0076620A; compiler COFF literal payload and original NUL-terminated target bytes independently checked: 7265706c61795c6461746100"
 
@@ -26717,7 +26717,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [[units.scene-battle-reset-replay.relocations]]
 offset = 170
 type = "DIR32"
-symbol = "$SG62465"
+symbol = "$SG62049"
 target = 0x007895d0
 evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 0076624A; compiler COFF literal payload and original NUL-terminated target bytes independently checked: 2d00"
 
@@ -26745,7 +26745,7 @@ evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-con
 [[units.scene-battle-reset-replay.relocations]]
 offset = 234
 type = "DIR32"
-symbol = "$SG62466"
+symbol = "$SG62050"
 target = 0x007895d4
 evidence = "docs/KNOWLEDGE_BASE.md#battle-number-shadows-and-keyboard-replay-control; operand 0076628A; compiler COFF literal payload and original NUL-terminated target bytes independently checked: 2e72657000"
 

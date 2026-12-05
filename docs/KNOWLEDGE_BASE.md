@@ -66,8 +66,15 @@ run; interleaved source ranges are one TU. VC7.1 places an object's plain
 the object's own code. Merged TUs so far: Context, Video, Input, Audio,
 Secondary, every character's constructor-to-core range, Scene1
 (`src/SceneSelect.cpp`, with the Scene base constructor and fades inline in
-`Engine.h`), Scene6 (`src/Scene6.cpp`) and Scene3's battle core
-(`src/SceneBattle.cpp`, 0x0075DB70..0x00766480).
+`Engine.h`), Scene6 (`src/Scene6.cpp`), Scene2 (`src/SceneLoading.cpp`), Scene8, Scene9
+and Scene3 as two objects. Within one VC7.1 object the plain `.rdata`
+section is created first (before any literal COMDAT), yet the original places
+Scene3's new literals 9999.0 and 360.0f before the `replay\data`, `-` and
+`.rep` strings of `ResetReplay` and then the Scene3 vtable. So the render
+helpers 0x0075DB70..0x007633A0 (`src/SceneBattleRender.cpp`) are one object
+and the constructor-to-`ResetReplay` core (`src/SceneBattle.cpp`) the next;
+with that split the first `.rdata` difference moves to the dxguid block
+(0x007899BC). Interleaving of earlier file assignments is only a hint.
 
 One object has one `/GS` setting. Scene3's `PollKeyboard` and `ResetReplay`
 carry security cookies while `UpdateIntro` and `UpdateRound`, in the same
