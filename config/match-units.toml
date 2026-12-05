@@ -156874,9 +156874,9 @@ evidence = "original PE 0x0075A3BC Scene6 native destructor vtable store, full f
 [units.scene8-destructor]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene8Destructor.cpp"
+source = "src/Scene8.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene8-destructor/Scene8Destructor.obj"
+object = "build/match-units/scene8-destructor/Scene8.obj"
 symbol = "??1Scene8@@QAE@XZ"
 target_address = 0x0076efe0
 size = 118
@@ -156891,9 +156891,9 @@ evidence = "Native PE 0x0076EFEC vtable store; vtable slots 0x0076F780/0x0076F06
 [units.scene8-keyboard]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene8Keyboard.cpp"
+source = "src/Scene8.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene8-keyboard/Scene8Keyboard.obj"
+object = "build/match-units/scene8-keyboard/Scene8.obj"
 symbol = "?PollKeyboard@Scene8@@UAEXXZ"
 target_address = 0x00770d80
 size = 171
@@ -156915,10 +156915,10 @@ evidence = "original PE 0x00770E23 guard cookie validator from 171-byte native b
 
 [units.scene8-fade-replay-out]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene8PaletteFade.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene8.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene8-fade-replay-out/Scene8PaletteFade.obj"
+object = "build/match-units/scene8-fade-replay-out/Scene8.obj"
 symbol = "?FadeReplayPaletteOut@Scene8@@QAEXXZ"
 target_address = 0x00771170
 size = 185
@@ -156961,10 +156961,10 @@ evidence = "original Scene8 185-byte PE operand at 0x0077120D; WinMM or Video du
 
 [units.scene8-fade-replay-in]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene8PaletteFade.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene8.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene8-fade-replay-in/Scene8PaletteFade.obj"
+object = "build/match-units/scene8-fade-replay-in/Scene8.obj"
 symbol = "?FadeReplayPaletteIn@Scene8@@QAEXXZ"
 target_address = 0x00771230
 size = 185
@@ -157007,9 +157007,9 @@ evidence = "original Scene8 185-byte PE operand at 0x007712CD; WinMM or Video du
 [units.scene9-destructor]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene9Destructor.cpp"
+source = "src/Scene9.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene9-destructor/Scene9Destructor.obj"
+object = "build/match-units/scene9-destructor/Scene9.obj"
 symbol = "??1Scene9@@QAE@XZ"
 target_address = 0x00771400
 size = 216
@@ -157022,10 +157022,10 @@ target = 0x00789874
 evidence = "original 0x0077140C vtable store; three virtual entry original PE targets 0x00772800 0x007714E0 0x00775750"
 [units.scene9-constructor]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene9Constructor.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene9.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene9-constructor/Scene9Constructor.obj"
+object = "build/match-units/scene9-constructor/Scene9.obj"
 symbol = "??0Scene9@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z"
 target_address = 0x007712f0
 size = 259
@@ -157102,10 +157102,10 @@ evidence = "Original PE 0x007713B4 Scene9 resource constructor operand"
 
 [units.scene9-result-number]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene9Number.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene9.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene9-result-number/Scene9Number.obj"
+object = "build/match-units/scene9-result-number/Scene9.obj"
 symbol = "?DrawResultNumber@Scene9@@QAEXHHI@Z"
 target_address = 0x00774a10
 size = 233
@@ -157120,9 +157120,9 @@ evidence = "original PE 0x00774ACD Video::DrawSurface native 233-byte results nu
 [units.scene9-keyboard]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene9Keyboard.cpp"
+source = "src/Scene9.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene9-keyboard/Scene9Keyboard.obj"
+object = "build/match-units/scene9-keyboard/Scene9.obj"
 symbol = "?PollKeyboard@Scene9@@UAEXXZ"
 target_address = 0x00775750
 size = 187
@@ -157438,9 +157438,9 @@ evidence = "Original PE 0x00775D40 Scene10 staff-roll render operand ?Present@Vi
 [units.scene9-prepare-results]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene9PrepareResults.cpp"
+source = "src/Scene9.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene9-prepare-results/Scene9PrepareResults.obj"
+object = "build/match-units/scene9-prepare-results/Scene9.obj"
 symbol = "?PrepareResults@Scene9@@QAEXXZ"
 target_address = 0x00774b00
 size = 3151
@@ -157847,9 +157847,9 @@ evidence = "Canonical PE 0x00775747 operand targeting @__security_check_cookie@4
 [units.scene9-step]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene9Step.cpp"
+source = "src/Scene9.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene9-step/Scene9Step.obj"
+object = "build/match-units/scene9-step/Scene9.obj"
 symbol = "?Step@Scene9@@UAEEXZ"
 target_address = 0x007714e0
 size = 4896
@@ -158205,10 +158205,10 @@ evidence = "Canonical EFZ PE at 0x00776957, title fade FadeTitlePaletteIn operan
 
 [units.scene9-render]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene9Render.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene9.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene9-render/Scene9Render.obj"
+object = "build/match-units/scene9-render/Scene9.obj"
 symbol = "?Slot0@Scene9@@UAEXXZ"
 target_address = 0x00772800
 size = 8712
@@ -158916,9 +158916,9 @@ evidence = "Canonical EFZ PE 0x00774A00 original operand: ?Present@Video@@QAEHXZ
 [units.scene8-prepare-replay-list]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene8PrepareReplayList.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/Scene8ReplayPaths.cpp"]
-object = "build/match-units/scene8-prepare-replay-list/Scene8PrepareReplayList.obj"
+source = "src/Scene8.cpp"
+dependencies = ["src/Engine.h", "src/Input.h"]
+object = "build/match-units/scene8-prepare-replay-list/Scene8.obj"
 symbol = "?PrepareReplayList@Scene8@@QAEXXZ"
 target_address = 0x00770e30
 size = 820
@@ -159128,10 +159128,10 @@ evidence = "EFZ original PE operand at 0x0077115C targeting @__security_check_co
 
 [units.scene8-step]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene8Step.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene8.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene8-step/Scene8Step.obj"
+object = "build/match-units/scene8-step/Scene8.obj"
 symbol = "?Step@Scene8@@UAEEXZ"
 target_address = 0x0076f060
 size = 1820
@@ -159188,9 +159188,9 @@ evidence = "Canonical EFZ PE 0x0076F121 REL32 operand original target 0x00406590
 [[units.scene8-step.relocations]]
 offset = 254
 type = "DIR32"
-symbol = "$L61594"
+symbol = "$L62595"
 target = 0x0076f768
-evidence = "Canonical EFZ PE 0x0076F15E DIR32 operand original target 0x0076F768; independently checked COFF symbol $L61509"
+evidence = "Canonical EFZ PE 0x0076F15E DIR32 operand original target 0x0076F768; independently checked COFF symbol $L61509@scene8-step"
 
 [[units.scene8-step.relocations]]
 offset = 302
@@ -159321,44 +159321,44 @@ evidence = "Canonical EFZ PE 0x0076F681 REL32 operand original target 0x00406860
 [[units.scene8-step.relocations]]
 offset = 1800
 type = "DIR32"
-symbol = "$L61522"
+symbol = "$L62223"
 target = 0x0076f162
-evidence = "Canonical EFZ PE 0x0076F768 DIR32 operand original target 0x0076F162; independently checked COFF symbol $L61440"
+evidence = "Canonical EFZ PE 0x0076F768 DIR32 operand original target 0x0076F162; independently checked COFF symbol $L61440@scene8-step"
 
 [[units.scene8-step.relocations]]
 offset = 1804
 type = "DIR32"
-symbol = "$L61536"
+symbol = "$L62237"
 target = 0x0076f2e5
-evidence = "Canonical EFZ PE 0x0076F76C DIR32 operand original target 0x0076F2E5; independently checked COFF symbol $L61454"
+evidence = "Canonical EFZ PE 0x0076F76C DIR32 operand original target 0x0076F2E5; independently checked COFF symbol $L61454@scene8-step"
 
 [[units.scene8-step.relocations]]
 offset = 1808
 type = "DIR32"
-symbol = "$L61540"
+symbol = "$L62241"
 target = 0x0076f35f
-evidence = "Canonical EFZ PE 0x0076F770 DIR32 operand original target 0x0076F35F; independently checked COFF symbol $L61458"
+evidence = "Canonical EFZ PE 0x0076F770 DIR32 operand original target 0x0076F35F; independently checked COFF symbol $L61458@scene8-step"
 
 [[units.scene8-step.relocations]]
 offset = 1812
 type = "DIR32"
-symbol = "$L61556"
+symbol = "$L62257"
 target = 0x0076f566
-evidence = "Canonical EFZ PE 0x0076F774 DIR32 operand original target 0x0076F566; independently checked COFF symbol $L61474"
+evidence = "Canonical EFZ PE 0x0076F774 DIR32 operand original target 0x0076F566; independently checked COFF symbol $L61474@scene8-step"
 
 [[units.scene8-step.relocations]]
 offset = 1816
 type = "DIR32"
-symbol = "$L61560"
+symbol = "$L62261"
 target = 0x0076f5e0
-evidence = "Canonical EFZ PE 0x0076F778 DIR32 operand original target 0x0076F5E0; independently checked COFF symbol $L61478"
+evidence = "Canonical EFZ PE 0x0076F778 DIR32 operand original target 0x0076F5E0; independently checked COFF symbol $L61478@scene8-step"
 
 [units.scene8-constructor]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene8Constructor.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene8.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene8-constructor/Scene8Constructor.obj"
+object = "build/match-units/scene8-constructor/Scene8.obj"
 symbol = "??0Scene8@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z"
 target_address = 0x0076e480
 size = 2905
@@ -159645,10 +159645,10 @@ evidence = "EFZ canonical PE owner operand at 0x0076EF75; independently original
 
 [units.scene8-render]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene8Render.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene8.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene8-render/Scene8Render.obj"
+object = "build/match-units/scene8-render/Scene8.obj"
 symbol = "?Slot0@Scene8@@UAEXXZ"
 target_address = 0x0076f780
 size = 5619

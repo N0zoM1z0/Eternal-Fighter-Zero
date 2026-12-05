@@ -32,7 +32,7 @@ for name in sys.argv[2:]:
     cert["reports"] = reps
     if "boundary_review" in cert and len(reps) == 1:
         cert["boundary_review"]["sha256"] = r["target_extent_sha256"]
-    for key in ("source", "resource_data_source"):
+    for key in ("source", "resource_data_source", "resource_strings"):
         if isinstance(cert.get(key), str) and not (ROOT / cert[key]).exists():
             cert[key] = u["source"]
     cert.setdefault("authority", "complete native codegen; every owner byte and every original-bound relocation compared without masks")

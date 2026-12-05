@@ -1047,7 +1047,7 @@ replay Exact. No renderer candidate is linked in the new probe.
 
 All 23 complete code contributions compare at both placements (5,600 bytes,
 96 fields), along with the named Win32/WinMM imports and initial cookie. The
-seven definitions in `src/Scene8ReplayPaths.cpp` reproduce 102 bytes at
+seven definitions in `src/Scene8.cpp` reproduce 102 bytes at
 `00789774`; the linked WordFile diagnostics contribute another 115 verified
 bytes. Binding the initial DAT path to its equal-text restored path fails.
 Local comparison: `.analysis/replay-browser-link`. The host was not run and

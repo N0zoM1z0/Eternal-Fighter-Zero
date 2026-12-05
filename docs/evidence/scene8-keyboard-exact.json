@@ -3,7 +3,7 @@
   "authority": "complete original PE byte identity with the native two GS relocations",
   "method": "selected 171-byte VC7.1 /Od /G6 /MT /Gy /W3 /GS function only; original native PE 0x00770D80",
   "owner": "Scene8 replay/menu DirectInput keyboard handler",
-  "source": "src/Scene8Keyboard.cpp",
+  "source": "src/Scene8.cpp",
   "native_extent": {
     "address": "0x00770D80",
     "exclusive_end": "0x00770E2B",
@@ -49,16 +49,16 @@
       "target_address": "0x00770D80",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "c7334e6015c271e8ce6bcf5b59eff2e9c16732e1f54c8fb46cf1ba0221b9dd90",
-      "source_sha256": "c7fea6b74031975d326769960a65749411acb3ffc6dc9f5d5a4dfecd03fbfaba",
+      "object_sha256": "261a22d7b0f636e1f3f35718ee48ea0383431256272640b74eba19a377c5e2d2",
+      "source_sha256": "5a83a338f673de773ac3dd0c6caa45b03de926acd952604e2ae84502004e80a1",
       "dependencies": {
         "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "fbc475a10badf79fcc2d35716570ff9aa94d0fc8c730bb900dbfa197b91c6fd6",
+      "units_manifest_sha256": "f122a30e9d4f6b36da73257aa6a400ea669e6fe251f8a37d97f8d73685af4250",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "97c3cc59070b7697b32a3df898300dee30ce5be3ce44e467491dd9672025537f",
+      "unit_sha256": "7a6b727598f705c4b32c9cd0426093238f7eb697875d990330867f5ddea40082",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     }
