@@ -227,7 +227,7 @@ public:
     unsigned char unknown_008f[0x5];
     char resourceName[16];
     int cpuControlled;
-    float field00a8;
+    float cpuDifficultyLevel;
     char roundsWon;
     unsigned char unknown_00ad[0x3];
     double velocityXCorrection;
@@ -250,8 +250,8 @@ public:
     // The primary health display interpolates toward live health every frame.
     int animatedHealth;
     unsigned char unknown_0114[0x4];
-    double field0118;
-    char field0120;
+    double icGauge;
+    char icActive;
     unsigned char unknown_0121[3];
     short airActionLockFrames;
     unsigned char unknown_0126[2];
@@ -276,7 +276,7 @@ public:
     unsigned char airDashCount;
     unsigned char airActionCount;
     unsigned char unknown_015b[0x1];
-    int field015c;
+    int movementRestrictionLevel;
     int field0160;
     SecondarySequence * sequences;
     int attackCollisionResult;
@@ -338,7 +338,7 @@ public:
     char commandCount;
     char commands[20];
     unsigned char unknown_3109[7];
-    int field3110, field3114;
+    int cpuDecisionRoll, cpuBehaviorState;
     CharacterStatistics statistics;
     Secondary(Secondary **, Context *, Video *, Input *, Audio *, char);
     ~Secondary();
@@ -383,6 +383,16 @@ public:
     int FacePosition(double x);
     void UpdateLocomotionState();
 };
+typedef char SecondaryCoreLayout[(
+    sizeof(Secondary) == 0x3138 &&
+    offsetof(Secondary, cpuDifficultyLevel) == 0x00a8 &&
+    offsetof(Secondary, roundsWon) == 0x00ac &&
+    offsetof(Secondary, icGauge) == 0x0118 &&
+    offsetof(Secondary, icActive) == 0x0120 &&
+    offsetof(Secondary, movementRestrictionLevel) == 0x015c &&
+    offsetof(Secondary, cpuDecisionRoll) == 0x3110 &&
+    offsetof(Secondary, cpuBehaviorState) == 0x3114
+) ? 1 : -1];
 // Word-oriented file state; the remaining Context fields are separate members.
 class WordFile {
     friend class Scene3;

@@ -243,11 +243,11 @@ void Scene2::PrepareBattle()
             (*secondarySlotA)->LoadResources();
             (*secondarySlotB)->LoadResources();
             if (contextOwner->gameMode == 2) {
-                (*secondarySlotA)->field00a8 = (float)contextOwner->flag1358 / 1.5f;
-                (*secondarySlotB)->field00a8 = (float)contextOwner->flag1358 / 1.5f;
+                (*secondarySlotA)->cpuDifficultyLevel = (float)contextOwner->flag1358 / 1.5f;
+                (*secondarySlotB)->cpuDifficultyLevel = (float)contextOwner->flag1358 / 1.5f;
             } else {
-                (*secondarySlotA)->field00a8 = (float)(char)contextOwner->cpuDifficultySetting;
-                (*secondarySlotB)->field00a8 = (float)(char)contextOwner->cpuDifficultySetting;
+                (*secondarySlotA)->cpuDifficultyLevel = (float)(char)contextOwner->cpuDifficultySetting;
+                (*secondarySlotB)->cpuDifficultyLevel = (float)(char)contextOwner->cpuDifficultySetting;
             }
             contextOwner->ResetState();
             videoOwner->BuildBlendTables(contextOwner->characterPalette);

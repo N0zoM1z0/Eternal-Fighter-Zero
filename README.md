@@ -21,7 +21,8 @@ are not EFZ evidence.
 
 Every authored function is reconstructed and the whole-product link
 rebuilds the executable with byte-identical code, data and resources (only
-per-build values and the Rich header differ). See [progress](docs/PROGRESS.md)
+per-build values and the Rich header differ). See [progress](docs/PROGRESS.md),
+[source map](docs/SOURCE_MAP.md), [semantic index](docs/SEMANTIC_INDEX.md),
 and the [current handoff](docs/RE_HANDOFF.md).
 
 ## Exact target

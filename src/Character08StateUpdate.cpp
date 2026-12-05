@@ -355,8 +355,8 @@ void Character08::Slot06()
       }
       break;
     case 50:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -364,8 +364,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.1;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 10.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 10.0;
         }
       }
       field0038 = 0.0;
@@ -396,8 +396,8 @@ void Character08::Slot06()
       }
       break;
     case 51:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -405,8 +405,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.5;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 20.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 20.0;
         }
       }
       field0038 = 0.0;
@@ -437,8 +437,8 @@ void Character08::Slot06()
       }
       break;
     case 52:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -446,8 +446,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.8;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
       }
       field0038 = 0.0;
@@ -478,8 +478,8 @@ void Character08::Slot06()
       }
       break;
     case 53:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -487,8 +487,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.1;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 10.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 10.0;
         }
       }
       field0038 = 0.0;
@@ -519,8 +519,8 @@ void Character08::Slot06()
       }
       break;
     case 54:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -528,8 +528,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.5;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 20.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 20.0;
         }
       }
       field0038 = 0.0;
@@ -560,16 +560,16 @@ void Character08::Slot06()
       }
       break;
     case 55:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x14;
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.8;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
       }
       field0038 = 0.0;
@@ -600,8 +600,8 @@ void Character08::Slot06()
       }
       break;
     case 56:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -609,8 +609,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.1;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 10.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 10.0;
         }
       }
       field0038 = 0.0;
@@ -638,8 +638,8 @@ void Character08::Slot06()
       }
       break;
     case 57:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -647,8 +647,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.5;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 20.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 20.0;
         }
       }
       field0038 = 0.0;
@@ -676,8 +676,8 @@ void Character08::Slot06()
       }
       break;
     case 58:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
@@ -685,8 +685,8 @@ void Character08::Slot06()
         field0030 =
              (2.0 - (*opponentSlot)->field0178 / 10000.0) *
              -1.8;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
       }
       field0038 = 0.0;
@@ -714,8 +714,8 @@ void Character08::Slot06()
       }
       break;
     case 59:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
@@ -761,8 +761,8 @@ void Character08::Slot06()
       }
       break;
     case 60:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
@@ -808,8 +808,8 @@ void Character08::Slot06()
       }
       break;
     case 61:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
@@ -855,8 +855,8 @@ void Character08::Slot06()
       }
       break;
     case 62:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
@@ -897,8 +897,8 @@ void Character08::Slot06()
       }
       break;
     case 63:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
@@ -938,8 +938,8 @@ void Character08::Slot06()
       }
       break;
     case 64:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if (animationFrame > 0 && CollisionSide() != 0) {
         actionState = 0x46;
@@ -993,8 +993,8 @@ void Character08::Slot06()
 
       break;
     case 65:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if (animationFrame > 0 && CollisionSide() != 0) {
         actionState = 0x46;
@@ -1048,8 +1048,8 @@ void Character08::Slot06()
 
       break;
     case 66:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if (animationFrame > 0 && CollisionSide() != 0) {
         actionState = 0x46;
@@ -1098,8 +1098,8 @@ void Character08::Slot06()
 
       break;
     case 67:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if (animationFrame > 0 && CollisionSide() != 0) {
         actionState = 0x46;
@@ -1147,8 +1147,8 @@ void Character08::Slot06()
 
       break;
     case 68:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 1.5;
+      if (icActive != '\0') {
+        icGauge = icGauge - 1.5;
       }
       field0148 = field0148 + 3;
       field0030 = field00c0;
@@ -1183,8 +1183,8 @@ void Character08::Slot06()
 
       break;
     case 69:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 1.5;
+      if (icActive != '\0') {
+        icGauge = icGauge - 1.5;
       }
       field0148 = field0148 + 3;
       field0030 = field00c0;
@@ -1211,8 +1211,8 @@ void Character08::Slot06()
       }
       break;
     case 70:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if (((animationFrame == 0) && (frameTick == 0)) &&
          (field3138 == 0)) {
@@ -1254,8 +1254,8 @@ void Character08::Slot06()
       }
       break;
     case 71:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
@@ -1295,8 +1295,8 @@ void Character08::Slot06()
       }
       break;
     case 72:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       field0158 = 0;
       field0030 = 0.0;
@@ -1323,8 +1323,8 @@ void Character08::Slot06()
       }
       break;
     case 73:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       field0158 = 0;
       field0030 = 0.0;
@@ -1351,8 +1351,8 @@ void Character08::Slot06()
       }
       break;
     case 74:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       field0158 = 0;
       field0030 = 0.0;
@@ -1376,14 +1376,14 @@ void Character08::Slot06()
       }
       break;
     case 75:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
         field0030 = 2.2;
       }
@@ -1417,14 +1417,14 @@ void Character08::Slot06()
       }
       break;
     case 76:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
         field0030 = 2.2;
       }
@@ -1458,14 +1458,14 @@ void Character08::Slot06()
       }
       break;
     case 77:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.6;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.6;
       }
       field0158 = 0;
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0148 = field0148 + 0x1e;
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
         field0030 = 2.2;
       }
@@ -1496,8 +1496,8 @@ void Character08::Slot06()
       }
       break;
     case 81:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
         effect.type = 499;
@@ -1539,8 +1539,8 @@ void Character08::Slot06()
       }
       break;
     case 82:
-      if (field0120 != '\0') {
-        field0118 = field0118 - 0.8;
+      if (icActive != '\0') {
+        icGauge = icGauge - 0.8;
       }
       if (((animationFrame == 0) && (frameTick == 0)) &&
          (field3138 == 0)) {
@@ -1601,8 +1601,8 @@ void Character08::Slot06()
           EmitLocalEffect(&effect);
           field3144 = 1;
         }
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
         field02c9 = 0x21;
         field0038 = -1.5;
@@ -1656,8 +1656,8 @@ void Character08::Slot06()
           EmitLocalEffect(&effect);
           field3144 = 1;
         }
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
         field02c9 = 0x21;
         field0038 = -1.5;
@@ -1711,8 +1711,8 @@ void Character08::Slot06()
           EmitLocalEffect(&effect);
           field3144 = 1;
         }
-        if (field0120 != '\0') {
-          field0118 = field0118 - 30.0;
+        if (icActive != '\0') {
+          icGauge = icGauge - 30.0;
         }
         field02c9 = 0x21;
         field0030 = field00c0;
@@ -1757,8 +1757,8 @@ void Character08::Slot06()
           field3144 = 1;
         }
         if (field3138 == 0) {
-          if (field0120 != '\0') {
-            field0118 = field0118 - 30.0;
+          if (icActive != '\0') {
+            icGauge = icGauge - 30.0;
           }
           field02c9 = 0x21;
           field0030 = field00c0;
@@ -2463,11 +2463,11 @@ void Character08::Slot06()
         field0158 = 0;
         field0030 = 0.0;
         field0038 = 0.0;
-        if (field0120 == '\x01') {
+        if (icActive == '\x01') {
           field0178 =
-               field0118 * 5.0 + field0178;
+               icGauge * 5.0 + field0178;
         }
-        field0118 = 0.0;
+        icGauge = 0.0;
         field014c = 0x5a;
         SetTint(0xb0,3);
       }
@@ -2606,11 +2606,11 @@ void Character08::Slot06()
         field313c = (int(field0038 * 100.0));
         field0030 = 0.0;
         field0038 = 0.0;
-        if (field0120 == '\x01') {
+        if (icActive == '\x01') {
           field0178 =
-               field0118 * 5.0 + field0178;
+               icGauge * 5.0 + field0178;
         }
-        field0118 = 0.0;
+        icGauge = 0.0;
         field014c = 0x5a;
         SetTint(0xb0,3);
       }
@@ -2720,7 +2720,7 @@ void Character08::Slot06()
 
       }
       if ((((inputY == -1) && (animationFrame > 0)) &&
-          (field015c < 3)) && (field0168 >= 2)) {
+          (movementRestrictionLevel < 3)) && (field0168 >= 2)) {
         actionState = 4;
         if (inputX == facing) {
           actionState = 5;
@@ -2768,7 +2768,7 @@ void Character08::Slot06()
 
       }
       if ((((inputY == -1) && (animationFrame > 0)) &&
-          (field015c < 3)) && (field0168 == 3)) {
+          (movementRestrictionLevel < 3)) && (field0168 == 3)) {
         actionState = 4;
         if (inputX == facing) {
           actionState = 5;
@@ -2840,7 +2840,7 @@ void Character08::Slot06()
         field0038 = 0.0;
       }
       if (((inputY == -1) && (animationFrame > 0)) &&
-         ((field015c < 3 && (field0168 == 3)))) {
+         ((movementRestrictionLevel < 3 && (field0168 == 3)))) {
         actionState = 4;
         if (inputX == facing) {
           actionState = 5;
@@ -2927,7 +2927,7 @@ void Character08::Slot06()
 
       }
       if ((((inputY == -1) && (animationFrame > 0)) &&
-          (field015c < 3)) && (field0168 >= 2)) {
+          (movementRestrictionLevel < 3)) && (field0168 >= 2)) {
         actionState = 4;
         if (inputX == facing) {
           actionState = 5;
@@ -2978,7 +2978,7 @@ void Character08::Slot06()
 
       }
       if ((((inputY == -1) && (animationFrame > 0)) &&
-          (field015c < 3)) && (field0168 >= 2)) {
+          (movementRestrictionLevel < 3)) && (field0168 >= 2)) {
         actionState = 4;
         if (inputX == facing) {
           actionState = 5;
@@ -3053,7 +3053,7 @@ void Character08::Slot06()
     case 207:
       field0038 = field0038 + field0048;
       if ((((inputY == -1) && (animationFrame > 0)) &&
-          (field015c < 3)) && ((field0168 >= 2 && (field015a == '\0')))
+          (movementRestrictionLevel < 3)) && ((field0168 >= 2 && (field015a == '\0')))
          ) {
         ++field015a;
         actionState = 0xe;
@@ -3100,7 +3100,7 @@ void Character08::Slot06()
     case 208:
       field0038 = field0038 + field0048;
       if ((((inputY == -1) && (animationFrame > 0)) &&
-          (field015c < 3)) && ((field0168 >= 2 && (field015a == '\0')))
+          (movementRestrictionLevel < 3)) && ((field0168 >= 2 && (field015a == '\0')))
          ) {
         ++field015a;
         actionState = 0xe;
@@ -3151,7 +3151,7 @@ void Character08::Slot06()
     case 209:
       field0038 = field0038 + field0048;
       if (((inputY == -1) && (animationFrame > 0)) &&
-         ((field015c < 3 && ((field0168 >= 2 && (field015a == '\0')))))
+         ((movementRestrictionLevel < 3 && ((field0168 >= 2 && (field015a == '\0')))))
          ) {
         ++field015a;
         actionState = 0xe;
@@ -3308,7 +3308,7 @@ void Character08::Slot06()
       StartTrail(3);
       field0158 = 0;
       if ((((inputY == -1) && (animationFrame > 0)) &&
-          (field015c < 3)) && (field0168 == 3)) {
+          (movementRestrictionLevel < 3)) && (field0168 == 3)) {
         actionState = 4;
         if (inputX == facing) {
           actionState = 5;
@@ -3616,11 +3616,11 @@ void Character08::Slot06()
         field0030 = 0.0;
       }
       if ((animationFrame == 0) && (frameTick == 0)) {
-        if (field0120 == '\0') {
-          field0118 = field0118 - 500.0;
+        if (icActive == '\0') {
+          icGauge = icGauge - 500.0;
         }
         else {
-          field0118 = field0118 - 250.0;
+          icGauge = icGauge - 250.0;
         }
         effect.type = 0x21;
         effect.palette = 0xb;
@@ -3757,11 +3757,11 @@ void Character08::Slot06()
         field0038 = 0.0;
         field0040 = 0.0;
         field016c = 0x12;
-        if (field0120 == '\0') {
-          field0118 = field0118 - 500.0;
+        if (icActive == '\0') {
+          icGauge = icGauge - 500.0;
         }
         else {
-          field0118 = field0118 - 250.0;
+          icGauge = icGauge - 250.0;
         }
         effect.type = 0x21;
         effect.palette = 0xb;
@@ -3906,11 +3906,11 @@ void Character08::Slot06()
       break;
     case 258:
       if ((animationFrame == 0) && (frameTick == 0)) {
-        if (field0120 == '\0') {
-          field0118 = field0118 - 500.0;
+        if (icActive == '\0') {
+          icGauge = icGauge - 500.0;
         }
         else {
-          field0118 = field0118 - 250.0;
+          icGauge = icGauge - 250.0;
         }
         effect.type = 0x21;
         effect.palette = 0xb;
@@ -4034,11 +4034,11 @@ void Character08::Slot06()
       if ((animationFrame == 0) && (frameTick == 0)) {
         field0158 = 0;
         ResetFrame();
-        if (field0120 == '\0') {
-          field0118 = field0118 - 500.0;
+        if (icActive == '\0') {
+          icGauge = icGauge - 500.0;
         }
         else {
-          field0118 = field0118 - 250.0;
+          icGauge = icGauge - 250.0;
         }
         effect.type = 0x21;
         effect.palette = 0xb;
@@ -4144,11 +4144,11 @@ void Character08::Slot06()
       break;
     case 264:
       if ((animationFrame == 0) && (frameTick == 0)) {
-        if (field0120 == '\0') {
-          field0118 = field0118 - 500.0;
+        if (icActive == '\0') {
+          icGauge = icGauge - 500.0;
         }
         else {
-          field0118 = field0118 - 250.0;
+          icGauge = icGauge - 250.0;
         }
         effect.type = 0x21;
         effect.palette = 0xb;
@@ -4395,11 +4395,11 @@ void Character08::Slot06()
         field0048 = 0.01;
         field0148 = field0148 + 0x2d;
         field3138 = 0;
-        if (field0120 == '\0') {
-          field0118 = field0118 - 500.0;
+        if (icActive == '\0') {
+          icGauge = icGauge - 500.0;
         }
         else {
-          field0118 = field0118 - 250.0;
+          icGauge = icGauge - 250.0;
         }
         effect.type = 0x21;
         effect.palette = 0xb;

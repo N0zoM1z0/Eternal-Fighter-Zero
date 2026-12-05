@@ -76,7 +76,7 @@ void Character21::Slot04()
     stateGroupCBufferFrames = 0;
   }
   if (((recognizedCommand == 0x34) &&
-      (((field0118 >= 500.0 || ('\0' < field0120)) &&
+      (((icGauge >= 500.0 || ('\0' < icActive)) &&
        (1 < (int)attackCollisionResult)))) &&
      (((attackCollisionResult != 6 &&
        ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
@@ -90,7 +90,7 @@ void Character21::Slot04()
     }
     return;
   }
-  if ((int)field015c < 2) {
+  if ((int)movementRestrictionLevel < 2) {
     if (((((int)health < 0xd05) && (field3148 != 4)) &&
         ((recognizedCommand == 0x5c &&
          (((meter >= 3000 &&
@@ -241,7 +241,7 @@ void Character21::Slot04()
       return;
     }
     if (((recognizedCommand == 0x52) &&
-        ((((field0118 >= 500.0 || ('\0' < field0120)) &&
+        ((((icGauge >= 500.0 || ('\0' < icActive)) &&
           ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
          (positionY == 0.0)))) &&
        (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
@@ -278,7 +278,7 @@ void Character21::Slot04()
       return;
     }
     if ((((field3148 != 4) && (recognizedCommand == 0x20)) &&
-        ((field0118 >= 500.0 || ('\0' < field0120)))) &&
+        ((icGauge >= 500.0 || ('\0' < icActive)))) &&
        (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
         (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
           (actionState < 200)) &&
@@ -323,7 +323,7 @@ void Character21::Slot04()
     }
     if ((((field3148 != 4) && (positionY == 0.0)) &&
         ((recognizedCommand == 0x16 &&
-         (((field0118 >= 500.0 || ('\0' < field0120)) &&
+         (((icGauge >= 500.0 || ('\0' < icActive)) &&
           ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))))) &&
        (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
          (actionState < 200)) &&
@@ -359,7 +359,7 @@ void Character21::Slot04()
       return;
     }
     if (((field3148 != 4) && (recognizedCommand == 0x48)) &&
-       ((((field0118 >= 500.0 || ('\0' < field0120)) &&
+       ((((icGauge >= 500.0 || ('\0' < icActive)) &&
          ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
         (((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
           (actionState < 200)) &&
@@ -403,7 +403,7 @@ void Character21::Slot04()
       return;
     }
     if (((field3148 != 4) && (recognizedCommand == 0xc)) &&
-       ((((field0118 >= 500.0 || ('\0' < field0120)) &&
+       ((((icGauge >= 500.0 || ('\0' < icActive)) &&
          (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
           ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6))
            || (actionState < 200)))))) &&
@@ -447,7 +447,7 @@ void Character21::Slot04()
       return;
     }
   }
-  if (((int)field015c < 1) &&
+  if (((int)movementRestrictionLevel < 1) &&
      ((recognizedCommand == 0 || (recognizedCommand == 1)))) {
     if ((positionY < 0.0) && (airDashCount < 1)) {
       if ((((((((*opponentSlot)->positionX - positionX) * (double)(1 - recognizedCommand * 2) <
@@ -528,7 +528,7 @@ void Character21::Slot04()
       }
     }
   }
-  if (((((((int)field015c < 3) && (recognizedCommand == 6)) &&
+  if (((((((int)movementRestrictionLevel < 3) && (recognizedCommand == 6)) &&
         ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
        ((positionY < 0.0 && (airActionCount < 1))))
       && (sequences[actionState].cancelThreshold <=
@@ -738,7 +738,7 @@ void Character21::Slot04()
       }
     }
   }
-  if (((((int)field015c < 2) &&
+  if (((((int)movementRestrictionLevel < 2) &&
        (((buttonPulse[3] == '\x01' || ((actionBufferedInput & 0x80) != 0)) ||
         ((stateGroupCBufferedInput & 0x80) != 0)))) &&
       (((sequences[actionState].cancelThreshold <=

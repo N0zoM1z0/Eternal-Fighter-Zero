@@ -90,7 +90,7 @@ void Character07::Slot04()
     if (stateGroupCBufferedInput == '\0') {
         stateGroupCBufferFrames = 0;
     }
-    if ((recognizedCommand == 0x34) && ((((field0118 >= 500.0 || ('\0' < (char)field0120)) && (1 < attackCollisionResult)) &&
+    if ((recognizedCommand == 0x34) && ((((icGauge >= 500.0 || ('\0' < (char)icActive)) && (1 < attackCollisionResult)) &&
         (attackCollisionResult != 6 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0))) &&
         (sequences[actionState].cancelThreshold <= sequences[167].cancelRank))) {
         ResetPose();
@@ -101,7 +101,7 @@ void Character07::Slot04()
         }
         return;
     }
-    if (field015c < 2) {
+    if (movementRestrictionLevel < 2) {
         if ((((health < 0xd05) && (recognizedCommand == 0x5c)) && (meter >= 3000 &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)))) && (((actionState
             >= 200 && (attackCollisionResult >= 2 && (attackCollisionResult != 6))) || (actionState < 200)) &&
@@ -208,7 +208,7 @@ void Character07::Slot04()
             actionState = 0x105;
             return;
         }
-        if ((((recognizedCommand == 0x16) && (field0118 >= 500.0 || ('\0' < (char)field0120))) &&
+        if ((((recognizedCommand == 0x16) && (icGauge >= 500.0 || ('\0' < (char)icActive))) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (positionY == 0.0 && ((((actionState
             >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[258].cancelRank)))) {
@@ -233,7 +233,7 @@ void Character07::Slot04()
             actionState = 0x101;
             return;
         }
-        if (((((recognizedCommand == 0x20) && (field0118 >= 500.0 || ('\0' < (char)field0120))) &&
+        if (((((recognizedCommand == 0x20) && (icGauge >= 500.0 || ('\0' < (char)icActive))) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((actionState >= 200 && (attackCollisionResult
             >= 2)) && (attackCollisionResult != 6)) || (actionState < 200))) && (sequences[actionState].cancelThreshold <=
             sequences[252].cancelRank)) {
@@ -264,7 +264,7 @@ void Character07::Slot04()
             }
             return;
         }
-        if (((recognizedCommand == 0xc) && (((field0118 >= 500.0 || ('\0' < (char)field0120)) &&
+        if (((recognizedCommand == 0xc) && (((icGauge >= 500.0 || ('\0' < (char)icActive)) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (positionY == 0.0))) &&
             ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) &&
             (sequences[actionState].cancelThreshold <= sequences[256].cancelRank))) {
@@ -290,7 +290,7 @@ void Character07::Slot04()
             return;
         }
     }
-    if ((field015c < 1) && (recognizedCommand == 0 || (recognizedCommand == 1))) {
+    if ((movementRestrictionLevel < 1) && (recognizedCommand == 0 || (recognizedCommand == 1))) {
         if ((positionY < 0.0) && (airDashCount < 1)) {
             if (((((((*opponentSlot)->positionX - positionX) * (1 - recognizedCommand * 2) < 0.0 ) || (0.0 ==
                 (*opponentSlot)->positionX - positionX && ((int)(char)facing == ((1 - recognizedCommand * 2) * -1))))
@@ -353,7 +353,7 @@ void Character07::Slot04()
             }
         }
     }
-    if ((((((field015c < 3) && (recognizedCommand == 6)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) >
+    if ((((((movementRestrictionLevel < 3) && (recognizedCommand == 6)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) >
         0)) && (positionY < 0.0 && (airActionCount < 1))) && (sequences[actionState].cancelThreshold <=
         sequences[14].cancelRank)) && (((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
         (actionState < 200))) {

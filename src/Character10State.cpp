@@ -366,14 +366,14 @@ void Character10::Slot06()
         return;
 
     case 50: // Reviewed Nayuki state at 0x004525DD
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -403,14 +403,14 @@ void Character10::Slot06()
         return;
 
     case 51: // Reviewed Nayuki state at 0x004527C4
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -440,14 +440,14 @@ void Character10::Slot06()
         return;
 
     case 52: // Reviewed Nayuki state at 0x004529AB
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -477,14 +477,14 @@ void Character10::Slot06()
         return;
 
     case 53: // Reviewed Nayuki state at 0x00452B92
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -512,14 +512,14 @@ void Character10::Slot06()
         return;
 
     case 54: // Reviewed Nayuki state at 0x00452D79
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -547,14 +547,14 @@ void Character10::Slot06()
         return;
 
     case 55: // Reviewed Nayuki state at 0x00452F60
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -582,14 +582,14 @@ void Character10::Slot06()
         return;
 
     case 56: // Reviewed Nayuki state at 0x00453147
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -617,14 +617,14 @@ void Character10::Slot06()
         return;
 
     case 57: // Reviewed Nayuki state at 0x00453316
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -652,14 +652,14 @@ void Character10::Slot06()
         return;
 
     case 58: // Reviewed Nayuki state at 0x004534E5
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -687,8 +687,8 @@ void Character10::Slot06()
         return;
 
     case 59: // Reviewed Nayuki state at 0x004536B4
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -731,8 +731,8 @@ void Character10::Slot06()
         return;
 
     case 60: // Reviewed Nayuki state at 0x004538B3
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -775,8 +775,8 @@ void Character10::Slot06()
         return;
 
     case 61: // Reviewed Nayuki state at 0x00453AB2
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -819,8 +819,8 @@ void Character10::Slot06()
         return;
 
     case 62: // Reviewed Nayuki state at 0x00453CB1
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -858,8 +858,8 @@ void Character10::Slot06()
         return;
 
     case 63: // Reviewed Nayuki state at 0x00453E68
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -897,8 +897,8 @@ void Character10::Slot06()
         return;
 
     case 64: // Reviewed Nayuki state at 0x00454013
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -946,8 +946,8 @@ void Character10::Slot06()
         return;
 
     case 65: // Reviewed Nayuki state at 0x00454244
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -995,8 +995,8 @@ void Character10::Slot06()
         return;
 
     case 66: // Reviewed Nayuki state at 0x00454475
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -1039,8 +1039,8 @@ void Character10::Slot06()
         return;
 
     case 67: // Reviewed Nayuki state at 0x0045465E
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -1083,8 +1083,8 @@ void Character10::Slot06()
         return;
 
     case 68: // Reviewed Nayuki state at 0x0045483B
-        if (field0120 != 0) {
-            field0118 -= 1.5;
+        if (icActive != 0) {
+            icGauge -= 1.5;
         }
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
@@ -1115,8 +1115,8 @@ void Character10::Slot06()
         return;
 
     case 69: // Reviewed Nayuki state at 0x00454977
-        if (field0120 != 0) {
-            field0118 -= 1.5;
+        if (icActive != 0) {
+            icGauge -= 1.5;
         }
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
@@ -1142,8 +1142,8 @@ void Character10::Slot06()
         return;
 
     case 70: // Reviewed Nayuki state at 0x00454A8C
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             meter = (short)(meter + 30);
@@ -1183,8 +1183,8 @@ void Character10::Slot06()
         return;
 
     case 71: // Reviewed Nayuki state at 0x00454C6C
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -1222,8 +1222,8 @@ void Character10::Slot06()
         return;
 
     case 72: // Reviewed Nayuki state at 0x00454E17
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         velocityX = 0.0;
         velocityY = 0.0;
@@ -1248,8 +1248,8 @@ void Character10::Slot06()
         return;
 
     case 73: // Reviewed Nayuki state at 0x00454F62
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         velocityX = 0.0;
         velocityY = 0.0;
@@ -1274,8 +1274,8 @@ void Character10::Slot06()
         return;
 
     case 74: // Reviewed Nayuki state at 0x004550AD
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         velocityX = 0.0;
         velocityY = 0.0;
@@ -1297,13 +1297,13 @@ void Character10::Slot06()
         return;
 
     case 75: // Reviewed Nayuki state at 0x004551E0
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1336,13 +1336,13 @@ void Character10::Slot06()
         return;
 
     case 76: // Reviewed Nayuki state at 0x004553D3
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1375,13 +1375,13 @@ void Character10::Slot06()
         return;
 
     case 77: // Reviewed Nayuki state at 0x004555C6
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1411,8 +1411,8 @@ void Character10::Slot06()
         return;
 
     case 81: // Reviewed Nayuki state at 0x004557A1
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             effect.type = 499;
@@ -1452,8 +1452,8 @@ void Character10::Slot06()
         return;
 
     case 82: // Reviewed Nayuki state at 0x00455986
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             pendingContextSoundSlot = 30;
@@ -1511,8 +1511,8 @@ void Character10::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityY = -1.5;
@@ -1564,8 +1564,8 @@ void Character10::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityY = -1.5;
@@ -1617,8 +1617,8 @@ void Character10::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityX = knockbackVelocityX;
@@ -1663,8 +1663,8 @@ void Character10::Slot06()
             }
             // Unlike state 85, this launch is suppressed after its first use.
             if (field3138 == 0) {
-                if (field0120 != 0) {
-                    field0118 -= 30.0;
+                if (icActive != 0) {
+                    icGauge -= 30.0;
                 }
                 pendingContextSoundSlot = 33;
                 velocityX = knockbackVelocityX;
@@ -2326,10 +2326,10 @@ void Character10::Slot06()
         if (animationFrame == 0 && frameTick == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale += field0118 * 5.0;
+            if (icActive == 1) {
+                comboDamageScale += icGauge * 5.0;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 90;
             SetTint(0xb0, 3);
         }
@@ -2467,10 +2467,10 @@ void Character10::Slot06()
             field313c = (int)(velocityY * 100.0);
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale += field0118 * 5.0;
+            if (icActive == 1) {
+                comboDamageScale += icGauge * 5.0;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 90;
             SetTint(0xb0, 3);
         }
@@ -2613,7 +2613,7 @@ void Character10::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2657,7 +2657,7 @@ void Character10::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2766,7 +2766,7 @@ void Character10::Slot06()
             remainingHitCount = 0;
         }
         if (inputY == -1 && animationFrame > 0 && field3148 > 4 &&
-            positionY == 0.0 && field015c < 3 &&
+            positionY == 0.0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && field3148 > 6) {
             actionState = 4;
             if (inputX == facing)
@@ -2823,7 +2823,7 @@ void Character10::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2874,7 +2874,7 @@ void Character10::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2925,7 +2925,7 @@ void Character10::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing)
@@ -2961,7 +2961,7 @@ void Character10::Slot06()
 
     case 207: // Reviewed Nayuki state at 0x00459B29
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -3002,7 +3002,7 @@ void Character10::Slot06()
 
     case 208: // Reviewed Nayuki 0x00459CFF: scaled multi-hit count for aerial attack
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -3043,7 +3043,7 @@ void Character10::Slot06()
 
     case 209: // Reviewed Nayuki 0x00459EE4: accelerated aerial timing and landing
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -3118,7 +3118,7 @@ void Character10::Slot06()
         return;
 
     case 211: // Reviewed Nayuki 0x0045A265: grounded cancel and frame-3 activation
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing)
@@ -3607,10 +3607,10 @@ void Character10::Slot06()
 
     case 252: // Reviewed original Nayuki 0x0045BA8C: resource-costly area effect plus tiered hit
         if (animationFrame == 0 && frameTick == 0) {
-            if (field0120 == 0)
-                field0118 -= 500.0;
+            if (icActive == 0)
+                icGauge -= 500.0;
             else
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             effect.type = 33;
             effect.palette = 11;
             effect.x = (double)(int)positionX;
@@ -3926,10 +3926,10 @@ void Character10::Slot06()
 
     case 262: // Reviewed Nayuki 0x0045C90C: resource-costly looping aerial special
         if (animationFrame == 0 && frameTick == 0) {
-            if (field0120 == 0)
-                field0118 -= 500.0;
+            if (icActive == 0)
+                icGauge -= 500.0;
             else
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             effect.type = 33;
             effect.palette = 11;
             effect.x = (double)(int)positionX;
@@ -4145,10 +4145,10 @@ void Character10::Slot06()
 
     case 266: // Reviewed Nayuki 0x0045D484: resource-consuming tiered attack with in-flight one-hit clamp
         if (animationFrame == 0 && frameTick == 0) {
-            if (field0120 == 0)
-                field0118 -= 500.0;
+            if (icActive == 0)
+                icGauge -= 500.0;
             else
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             effect.type = 33;
             effect.palette = 11;
             effect.x = (double)(int)positionX;
@@ -4201,10 +4201,10 @@ void Character10::Slot06()
 
     case 267: // Reviewed Nayuki 0x0045D7A7: resource-consuming frame-loop attack with 99 hits
         if (animationFrame == 0 && frameTick == 0) {
-            if (field0120 == 0)
-                field0118 -= 500.0;
+            if (icActive == 0)
+                icGauge -= 500.0;
             else
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             effect.type = 33;
             effect.palette = 11;
             effect.x = (double)(int)positionX;

@@ -304,12 +304,12 @@ void Character16::Slot06()
     case 40: // Native state at 0x00713081
         if (((animationFrame == 0) && (frameTick == 0)) && (field3138 == 0)) {
             ++field3138;
-            field0118 = field0118 - 100.0;
+            icGauge = icGauge - 100.0;
             if (velocityY > 0.0) {
                 velocityY = velocityY * 0.5;
             }
         }
-        field0118 = field0118 - 1.0;
+        icGauge = icGauge - 1.0;
         if ((animationFrame == 2) && (frameTick == 0)) {
             pendingContextSoundSlot = 0x11;
         }
@@ -383,14 +383,14 @@ void Character16::Slot06()
         return;
 
     case 50: // Native state at 0x00713419
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 10;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 = field0118 - 10.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 10.0;
             }
         }
         velocityY = 0.0;
@@ -420,14 +420,14 @@ void Character16::Slot06()
         return;
 
     case 51: // Native state at 0x00713600
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 15;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 = field0118 - 20.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 20.0;
             }
         }
         velocityY = 0.0;
@@ -457,14 +457,14 @@ void Character16::Slot06()
         return;
 
     case 52: // Native state at 0x007137E7
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 20;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
         }
         velocityY = 0.0;
@@ -494,14 +494,14 @@ void Character16::Slot06()
         return;
 
     case 53: // Native state at 0x007139CE
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 10;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 = field0118 - 10.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 10.0;
             }
         }
         velocityY = 0.0;
@@ -531,14 +531,14 @@ void Character16::Slot06()
         return;
 
     case 54: // Native state at 0x00713BB5
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 15;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 = field0118 - 20.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 20.0;
             }
         }
         velocityY = 0.0;
@@ -568,14 +568,14 @@ void Character16::Slot06()
         return;
 
     case 55: // Native state at 0x00713D9C
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 20;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
         }
         velocityY = 0.0;
@@ -605,14 +605,14 @@ void Character16::Slot06()
         return;
 
     case 56: // Native state at 0x00713F83
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 10;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 = field0118 - 10.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 10.0;
             }
         }
         velocityY = 0.0;
@@ -639,14 +639,14 @@ void Character16::Slot06()
         return;
 
     case 57: // Native state at 0x00714152
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 15;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 = field0118 - 20.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 20.0;
             }
         }
         velocityY = 0.0;
@@ -673,14 +673,14 @@ void Character16::Slot06()
         return;
 
     case 58: // Native state at 0x0071432A
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 20;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
         }
         velocityY = 0.0;
@@ -707,8 +707,8 @@ void Character16::Slot06()
         return;
 
     case 59: // Native state at 0x00714502
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -753,8 +753,8 @@ void Character16::Slot06()
         return;
 
     case 60: // Native state at 0x00714701
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -799,8 +799,8 @@ void Character16::Slot06()
         return;
 
     case 61: // Native state at 0x00714900
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -845,8 +845,8 @@ void Character16::Slot06()
         return;
 
     case 62: // Native state at 0x00714AFF
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -884,8 +884,8 @@ void Character16::Slot06()
         return;
 
     case 63: // Native state at 0x00714CB6
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -923,8 +923,8 @@ void Character16::Slot06()
         return;
 
     case 64: // Native state at 0x00714E61
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -974,8 +974,8 @@ void Character16::Slot06()
         return;
 
     case 65: // Native state at 0x00715092
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -1025,8 +1025,8 @@ void Character16::Slot06()
         return;
 
     case 66: // Native state at 0x007152C3
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -1069,8 +1069,8 @@ void Character16::Slot06()
         return;
 
     case 67: // Native state at 0x007154AC
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -1113,8 +1113,8 @@ void Character16::Slot06()
         return;
 
     case 68: // Native state at 0x00715689
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 1.5;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 1.5;
         }
         meter = (short)meter + 3;
         velocityX = knockbackVelocityX;
@@ -1145,8 +1145,8 @@ void Character16::Slot06()
         return;
 
     case 69: // Native state at 0x007157C5
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 1.5;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 1.5;
         }
         meter = (short)meter + 3;
         velocityX = knockbackVelocityX;
@@ -1172,8 +1172,8 @@ void Character16::Slot06()
         return;
 
     case 70: // Native state at 0x007158DA
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (((animationFrame == 0) && (frameTick == 0)) && (field3138 == 0)) {
             meter = (short)meter + 0x1e;
@@ -1212,8 +1212,8 @@ void Character16::Slot06()
         return;
 
     case 71: // Native state at 0x00715AC0
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
@@ -1251,8 +1251,8 @@ void Character16::Slot06()
         return;
 
     case 72: // Native state at 0x00715C6B
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         velocityX = 0.0;
         velocityY = 0.0;
@@ -1277,8 +1277,8 @@ void Character16::Slot06()
         return;
 
     case 73: // Native state at 0x00715DB6
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         velocityX = 0.0;
         velocityY = 0.0;
@@ -1303,8 +1303,8 @@ void Character16::Slot06()
         return;
 
     case 74: // Native state at 0x00715F01
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         velocityX = 0.0;
         velocityY = 0.0;
@@ -1326,13 +1326,13 @@ void Character16::Slot06()
         return;
 
     case 75: // Native state at 0x00716034
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             velocityX = 2.2;
         }
@@ -1365,13 +1365,13 @@ void Character16::Slot06()
         return;
 
     case 76: // Native state at 0x00716227
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             velocityX = 2.2;
         }
@@ -1404,13 +1404,13 @@ void Character16::Slot06()
         return;
 
     case 77: // Native state at 0x0071641A
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             velocityX = 2.2;
         }
@@ -1440,8 +1440,8 @@ void Character16::Slot06()
         return;
 
     case 81: // Native state at 0x007165F5
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             effect.type = 499;
@@ -1481,8 +1481,8 @@ void Character16::Slot06()
         return;
 
     case 82: // Native state at 0x007167DA
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (((animationFrame == 0) && (frameTick == 0)) && (field3138 == 0)) {
             pendingContextSoundSlot = 0x1e;
@@ -1540,8 +1540,8 @@ void Character16::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             pendingContextSoundSlot = 0x21;
             velocityY = -1.5;
@@ -1593,8 +1593,8 @@ void Character16::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             pendingContextSoundSlot = 0x21;
             velocityY = -1.5;
@@ -1646,8 +1646,8 @@ void Character16::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             pendingContextSoundSlot = 0x21;
             velocityX = knockbackVelocityX;
@@ -1691,8 +1691,8 @@ void Character16::Slot06()
                 field3144 = 1;
             }
             if (field3138 == 0) {
-                if ((char)field0120 != 0) {
-                    field0118 = field0118 - 30.0;
+                if ((char)icActive != 0) {
+                    icGauge = icGauge - 30.0;
                 }
                 pendingContextSoundSlot = 0x21;
                 velocityX = knockbackVelocityX;
@@ -2394,10 +2394,10 @@ void Character16::Slot06()
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale = field0118 * 5.0 + comboDamageScale;
+            if (icActive == 1) {
+                comboDamageScale = icGauge * 5.0 + comboDamageScale;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 0x5a;
             SetTint(0xb0,3);
         }
@@ -2535,10 +2535,10 @@ void Character16::Slot06()
             field313c = (int)(velocityY * 100.0);
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale = field0118 * 5.0 + comboDamageScale;
+            if (icActive == 1) {
+                comboDamageScale = icGauge * 5.0 + comboDamageScale;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 0x5a;
             SetTint(0xb0,3);
         }
@@ -2602,7 +2602,7 @@ void Character16::Slot06()
     case 200: // Native state at 0x0071968B
         velocityX = 0.0;
         velocityY = 0.0;
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult >= 2)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2637,7 +2637,7 @@ void Character16::Slot06()
         return;
 
     case 201: // Native state at 0x00719804
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult >= 2)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2676,7 +2676,7 @@ void Character16::Slot06()
         return;
 
     case 202: // Native state at 0x00719993
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult == 3)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2715,7 +2715,7 @@ void Character16::Slot06()
         return;
 
     case 203: // Native state at 0x00719B22
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult >= 2)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2756,7 +2756,7 @@ void Character16::Slot06()
     case 204: // Native state at 0x00719CB1
         velocityX = 0.0;
         velocityY = 0.0;
-        if (((inputY == -1) && (animationFrame > 0)) && (((int)field015c < 3 && (attackCollisionResult >= 2)))) {
+        if (((inputY == -1) && (animationFrame > 0)) && (((int)movementRestrictionLevel < 3 && (attackCollisionResult >= 2)))) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2796,7 +2796,7 @@ void Character16::Slot06()
     case 205: // Native state at 0x00719E42
         velocityX = 0.0;
         velocityY = 0.0;
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult == 3)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2868,7 +2868,7 @@ void Character16::Slot06()
 
     case 207: // Native state at 0x0071A106
         velocityY = velocityY + gravity;
-        if (((inputY == -1) && (animationFrame > 0)) && (((int)field015c < 3 && ((attackCollisionResult >= 2 && (airActionCount == 0)))))) {
+        if (((inputY == -1) && (animationFrame > 0)) && (((int)movementRestrictionLevel < 3 && ((attackCollisionResult >= 2 && (airActionCount == 0)))))) {
             actionState = 0xe;
             ++airActionCount;
             if (inputX == facing) {
@@ -2910,7 +2910,7 @@ void Character16::Slot06()
 
     case 208: // Native state at 0x0071A2DD
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             ++airActionCount;
             actionState = 0xe;
             if (inputX == facing) {
@@ -2971,7 +2971,7 @@ void Character16::Slot06()
 
     case 209: // Native state at 0x0071A55C
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             ++airActionCount;
             actionState = 0xe;
             if (inputX == facing) {
@@ -3586,11 +3586,11 @@ void Character16::Slot06()
             if (positionY == 0.0) {
                 ResetFrame();
             }
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             effect.type = 0x21;
             effect.palette = 0xb;
@@ -3931,11 +3931,11 @@ void Character16::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             StartTrail(3);
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
         }
         if ((((animationFrame == 9) || (animationFrame == 10)) && (attackCollisionResult == 3)) && (recognizedCommand == 0x16)) {
@@ -4173,11 +4173,11 @@ void Character16::Slot06()
             contextOwner->EmitEffect(&effect);
             StartTrail(3);
             velocityX = 0.0;
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             velocityX = 0.0;
             velocityY = 0.0;
@@ -4477,11 +4477,11 @@ void Character16::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
             StartTrail(3);
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
         }
         if ((animationFrame == 3) && (frameTick == 0)) {
@@ -4911,7 +4911,7 @@ void Character16::Slot06()
                 effect.owner = 1;
                 effect.layer = 1;
                 contextOwner->EmitEffect(&effect);
-                (*opponentSlot)->field015c = 1;
+                (*opponentSlot)->movementRestrictionLevel = 1;
                 field3148 = 1000;
             }
             attackCollisionResult = 0;
@@ -4992,7 +4992,7 @@ void Character16::Slot06()
                 effect.owner = 1;
                 effect.layer = 1;
                 contextOwner->EmitEffect(&effect);
-                (*opponentSlot)->field015c = 2;
+                (*opponentSlot)->movementRestrictionLevel = 2;
                 field3148 = 1000;
             }
             attackCollisionResult = 0;
@@ -5080,7 +5080,7 @@ void Character16::Slot06()
                 effect.owner = 1;
                 effect.layer = 1;
                 contextOwner->EmitEffect(&effect);
-                (*opponentSlot)->field015c = 3;
+                (*opponentSlot)->movementRestrictionLevel = 3;
                 field3148 = 1000;
             }
             attackCollisionResult = 0;

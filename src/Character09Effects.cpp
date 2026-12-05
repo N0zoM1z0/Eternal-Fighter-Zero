@@ -28,7 +28,7 @@ void Character09::Slot04()
     if (stateGroupCBufferedInput == '\0')
         stateGroupCBufferFrames = 0;
 
-    if (field015c < 2 && actionState > 149 && actionState < 156 &&
+    if (movementRestrictionLevel < 2 && actionState > 149 && actionState < 156 &&
         animationFrame == 0 && frameTick == 0) {
         if ((*opponentSlot)->actionState == field3150) {
             field3138 = 1;
@@ -38,7 +38,7 @@ void Character09::Slot04()
         }
     }
     if (recognizedCommand == 0x34 &&
-        (field0118 >= 500.0 || field0120 > 0) &&
+        (icGauge >= 500.0 || icActive > 0) &&
         attackCollisionResult > 1 && attackCollisionResult != 6 &&
         (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
         sequences[actionState].cancelThreshold <= sequences[167].cancelRank) {
@@ -49,7 +49,7 @@ void Character09::Slot04()
             actionState = 0xab;
         return;
     }
-    if (field015c < 2) {
+    if (movementRestrictionLevel < 2) {
         if (health < 0xd05 && recognizedCommand == 0x62 && meter >= 3000 &&
             positionY == 0.0 &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
@@ -164,7 +164,7 @@ void Character09::Slot04()
             return;
         }
         if (recognizedCommand == 0x2a &&
-            (field0118 >= 500.0 || field0120 > 0) &&
+            (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             positionY < 0.0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
@@ -200,7 +200,7 @@ void Character09::Slot04()
         }
         // Command-16 meter permission and three grounded follow-up tiers.
         if (recognizedCommand == 0x16 &&
-            (field0118 >= 500.0 || field0120 > 0) &&
+            (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             positionY == 0.0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
@@ -247,7 +247,7 @@ void Character09::Slot04()
             return;
         }
         if (recognizedCommand == 0x48 &&
-            (field0118 >= 500.0 || field0120 > 0) &&
+            (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             positionY == 0.0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
@@ -283,7 +283,7 @@ void Character09::Slot04()
         // Action 0x0C permits meter, alternate meter, or already-airborne
         // execution; the lower tiers have independent EX-mode suppression.
         if (recognizedCommand == 0x0c &&
-            (field0118 >= 500.0 || field0120 > 0 || positionY < 0.0) &&
+            (icGauge >= 500.0 || icActive > 0 || positionY < 0.0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             field314c == 0 &&
             ((actionState >= 200 && attackCollisionResult >= 2 &&
@@ -324,7 +324,7 @@ void Character09::Slot04()
         }
     }
     // Air dash when the opponent lies on the command's chosen side.
-    if (field015c < 1 && (recognizedCommand == 0 || recognizedCommand == 1)) {
+    if (movementRestrictionLevel < 1 && (recognizedCommand == 0 || recognizedCommand == 1)) {
         if (positionY < 0.0 && airDashCount < 1) {
             if ((((*opponentSlot)->positionX - positionX) *
                      (double)(1 - recognizedCommand * 2) < 0.0 ||
@@ -402,7 +402,7 @@ void Character09::Slot04()
     }
     // Aerial command 6: one action-count slot selects neutral/forward/back
     // from the buffered horizontal input, after the original frame guard.
-    if (field015c < 3 && recognizedCommand == 6 &&
+    if (movementRestrictionLevel < 3 && recognizedCommand == 6 &&
         (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
         positionY < 0.0 && airActionCount < 1 &&
         sequences[actionState].cancelThreshold <= sequences[14].cancelRank &&

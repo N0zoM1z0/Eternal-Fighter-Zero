@@ -367,15 +367,15 @@ void Character14::Slot06() {
         return;
 
     case 50:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 10;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 = field0118 - 10.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 10.0;
             }
         }
         velocityY = 0.0;
@@ -405,15 +405,15 @@ void Character14::Slot06() {
         return;
 
     case 51:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 15;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 = field0118 - 20.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 20.0;
             }
         }
         velocityY = 0.0;
@@ -443,15 +443,15 @@ void Character14::Slot06() {
         return;
 
     case 52:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 20;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
         }
         velocityY = 0.0;
@@ -481,15 +481,15 @@ void Character14::Slot06() {
         return;
 
     case 53:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 10;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 = field0118 - 10.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 10.0;
             }
         }
         velocityY = 0.0;
@@ -519,15 +519,15 @@ void Character14::Slot06() {
         return;
 
     case 54:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 15;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 = field0118 - 20.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 20.0;
             }
         }
         velocityY = 0.0;
@@ -557,14 +557,14 @@ void Character14::Slot06() {
         return;
 
     case 55:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 20;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
         }
         velocityY = 0.0;
@@ -594,15 +594,15 @@ void Character14::Slot06() {
         return;
 
     case 56:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 10;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 = field0118 - 10.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 10.0;
             }
         }
         velocityY = 0.0;
@@ -629,15 +629,15 @@ void Character14::Slot06() {
         return;
 
     case 57:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 15;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 = field0118 - 20.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 20.0;
             }
         }
         velocityY = 0.0;
@@ -664,15 +664,15 @@ void Character14::Slot06() {
         return;
 
     case 58:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 20;
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if (icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
         }
         velocityY = 0.0;
@@ -699,8 +699,8 @@ void Character14::Slot06() {
         return;
 
     case 59:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -745,8 +745,8 @@ void Character14::Slot06() {
         return;
 
     case 60:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -791,8 +791,8 @@ void Character14::Slot06() {
         return;
 
     case 61:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -837,8 +837,8 @@ void Character14::Slot06() {
         return;
 
     case 62:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -877,8 +877,8 @@ void Character14::Slot06() {
         return;
 
     case 63:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter += 30;
@@ -917,8 +917,8 @@ void Character14::Slot06() {
         return;
 
     case 64:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -968,8 +968,8 @@ void Character14::Slot06() {
         return;
 
     case 65:
-        if (field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if (icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -1019,8 +1019,8 @@ void Character14::Slot06() {
         return;
 
     case 66:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -1064,8 +1064,8 @@ void Character14::Slot06() {
         return;
 
     case 67:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 0x46;
@@ -1109,8 +1109,8 @@ void Character14::Slot06() {
         return;
 
     case 68:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 1.5;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 1.5;
         }
         meter = (short)meter + 3;
         velocityX = knockbackVelocityX;
@@ -1142,8 +1142,8 @@ void Character14::Slot06() {
         return;
 
     case 69:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 1.5;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 1.5;
         }
         meter = (short)meter + 3;
         velocityX = knockbackVelocityX;
@@ -1170,8 +1170,8 @@ void Character14::Slot06() {
         return;
 
     case 70:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (((animationFrame == 0) && (frameTick == 0)) && (field3138 == 0)) {
             meter = (short)meter + 0x1e;
@@ -1211,8 +1211,8 @@ void Character14::Slot06() {
         return;
 
     case 71:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
@@ -1251,8 +1251,8 @@ void Character14::Slot06() {
         return;
 
     case 72:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1278,8 +1278,8 @@ void Character14::Slot06() {
         return;
 
     case 73:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1305,8 +1305,8 @@ void Character14::Slot06() {
         return;
 
     case 74:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1329,14 +1329,14 @@ void Character14::Slot06() {
         return;
 
     case 75:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             velocityX = 2.2;
         }
@@ -1369,14 +1369,14 @@ void Character14::Slot06() {
         return;
 
     case 76:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             velocityX = 2.2;
         }
@@ -1409,14 +1409,14 @@ void Character14::Slot06() {
         return;
 
     case 77:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.6;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.6;
         }
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             meter = (short)meter + 0x1e;
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             velocityX = 2.2;
         }
@@ -1446,8 +1446,8 @@ void Character14::Slot06() {
         return;
 
     case 81:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if ((animationFrame == 0) && (frameTick == 0)) {
             effect.type = 499;
@@ -1488,8 +1488,8 @@ void Character14::Slot06() {
         return;
 
     case 82:
-        if ((char)field0120 != 0) {
-            field0118 = field0118 - 0.8;
+        if ((char)icActive != 0) {
+            icGauge = icGauge - 0.8;
         }
         if (((animationFrame == 0) && (frameTick == 0)) && (field3138 == 0)) {
             pendingContextSoundSlot = 0x1e;
@@ -1548,8 +1548,8 @@ void Character14::Slot06() {
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             pendingContextSoundSlot = 0x21;
             velocityY = -1.5;
@@ -1601,8 +1601,8 @@ void Character14::Slot06() {
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             pendingContextSoundSlot = 0x21;
             velocityY = -1.5;
@@ -1654,8 +1654,8 @@ void Character14::Slot06() {
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if ((char)field0120 != 0) {
-                field0118 = field0118 - 30.0;
+            if ((char)icActive != 0) {
+                icGauge = icGauge - 30.0;
             }
             pendingContextSoundSlot = 0x21;
             velocityX = knockbackVelocityX;
@@ -1700,8 +1700,8 @@ void Character14::Slot06() {
                 field3144 = 1;
             }
             if (field3138 == 0) {
-                if ((char)field0120 != 0) {
-                    field0118 = field0118 - 30.0;
+                if ((char)icActive != 0) {
+                    icGauge = icGauge - 30.0;
                 }
                 pendingContextSoundSlot = 0x21;
                 velocityX = knockbackVelocityX;
@@ -2344,10 +2344,10 @@ void Character14::Slot06() {
             dashMomentumFlag = 0;
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale = field0118 * 5.0 + comboDamageScale;
+            if (icActive == 1) {
+                comboDamageScale = icGauge * 5.0 + comboDamageScale;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 0x5a;
             SetTint(0xb0,3);
         }
@@ -2487,10 +2487,10 @@ void Character14::Slot06() {
             field313c = (int)(velocityY * 100.0);
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale = field0118 * 5.0 + comboDamageScale;
+            if (icActive == 1) {
+                comboDamageScale = icGauge * 5.0 + comboDamageScale;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 0x5a;
             SetTint(0xb0,3);
         }
@@ -2599,7 +2599,7 @@ void Character14::Slot06() {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult >= 2)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2645,7 +2645,7 @@ void Character14::Slot06() {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult == 3)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2683,7 +2683,7 @@ void Character14::Slot06() {
         return;
 
     case 202:
-        if (((inputY == -1) && (animationFrame > 0)) && (((int)field015c < 3 && (attackCollisionResult == 3)))) {
+        if (((inputY == -1) && (animationFrame > 0)) && (((int)movementRestrictionLevel < 3 && (attackCollisionResult == 3)))) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2729,7 +2729,7 @@ void Character14::Slot06() {
         return;
 
     case 203:
-        if (((inputY == -1) && (animationFrame > 0)) && (((int)field015c < 3 && (attackCollisionResult == 3)))) {
+        if (((inputY == -1) && (animationFrame > 0)) && (((int)movementRestrictionLevel < 3 && (attackCollisionResult == 3)))) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2805,7 +2805,7 @@ void Character14::Slot06() {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult >= 2)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2854,7 +2854,7 @@ void Character14::Slot06() {
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && (attackCollisionResult >= 2)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && (attackCollisionResult >= 2)) {
             actionState = 4;
             if (inputX == facing) {
                 actionState = 5;
@@ -2937,7 +2937,7 @@ void Character14::Slot06() {
 
     case 207:
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             ++airActionCount;
             actionState = 0xe;
             if (inputX == facing) {
@@ -2979,7 +2979,7 @@ void Character14::Slot06() {
 
     case 208:
         velocityY = velocityY + gravity;
-        if (((inputY == -1) && (animationFrame > 0)) && (((int)field015c < 3 && ((attackCollisionResult >= 2 && (airActionCount == 0)))))) {
+        if (((inputY == -1) && (animationFrame > 0)) && (((int)movementRestrictionLevel < 3 && ((attackCollisionResult >= 2 && (airActionCount == 0)))))) {
             ++airActionCount;
             actionState = 0xe;
             if (inputX == facing) {
@@ -3026,7 +3026,7 @@ void Character14::Slot06() {
 
     case 209:
         velocityY = velocityY + gravity;
-        if ((((inputY == -1) && (animationFrame > 0)) && ((int)field015c < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
+        if ((((inputY == -1) && (animationFrame > 0)) && ((int)movementRestrictionLevel < 3)) && ((attackCollisionResult >= 2 && (airActionCount == 0)))) {
             ++airActionCount;
             actionState = 0xe;
             if (inputX == facing) {
@@ -3178,7 +3178,7 @@ void Character14::Slot06() {
     case 231:
         StartTrail(3);
         dashMomentumFlag = 0;
-        if ((((inputY == -1) && (animationFrame > 0)) && (field015c < 3)) && (attackCollisionResult == 3)) {
+        if ((((inputY == -1) && (animationFrame > 0)) && (movementRestrictionLevel < 3)) && (attackCollisionResult == 3)) {
             actionState = 4;
             if ((char)inputX == (char)facing) {
                 actionState = 5;
@@ -3303,7 +3303,7 @@ void Character14::Slot06() {
         return;
 
     case 235:
-        if ((((inputY == -1) && (animationFrame > 0)) && (attackCollisionResult == 3)) && ((airActionCount == 0 && (field015c < 3)))) {
+        if ((((inputY == -1) && (animationFrame > 0)) && (attackCollisionResult == 3)) && ((airActionCount == 0 && (movementRestrictionLevel < 3)))) {
             ++airActionCount;
             actionState = 0xe;
             if ((char)inputX == (char)facing) {
@@ -3668,11 +3668,11 @@ void Character14::Slot06() {
             velocityY = 0.0;
             velocityX = 2.5;
             remainingHitCount = 1;
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             effect.type = 0x21;
             effect.palette = 0xb;
@@ -3826,11 +3826,11 @@ void Character14::Slot06() {
             dashMomentumFlag = 0;
             ResetFrame();
             remainingHitCount = 1;
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             effect.type = 0x21;
             effect.palette = 0xb;
@@ -4058,11 +4058,11 @@ void Character14::Slot06() {
             velocityY = 0.0;
             velocityX = 2.5;
             remainingHitCount = 1;
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             effect.type = 0x21;
             effect.palette = 0xb;
@@ -4169,11 +4169,11 @@ void Character14::Slot06() {
             velocityY = 0.0;
             velocityX = 2.5;
             remainingHitCount = 1;
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             effect.type = 0x21;
             effect.palette = 0xb;
@@ -4277,11 +4277,11 @@ void Character14::Slot06() {
             dashMomentumFlag = 0;
             ResetFrame();
             remainingHitCount = 1;
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             effect.type = 0x21;
             effect.palette = 0xb;
@@ -4399,11 +4399,11 @@ void Character14::Slot06() {
             dashMomentumFlag = 0;
             ResetFrame();
             remainingHitCount = 1;
-            if ((char)field0120 == 0) {
-                field0118 = field0118 - 500.0;
+            if ((char)icActive == 0) {
+                icGauge = icGauge - 500.0;
             }
             else {
-                field0118 = field0118 - 250.0;
+                icGauge = icGauge - 250.0;
             }
             effect.type = 0x21;
             effect.palette = 0xb;

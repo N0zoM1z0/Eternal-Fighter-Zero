@@ -582,7 +582,7 @@ void Character16::Slot07()
                     }
                     if (((effects[i].x - (*opponentSlot)->positionX < 50.0) && (effects[i].x - (*opponentSlot)->positionX > -50.0)) && ((*opponentSlot)->positionY > -50.0)) {
                         if (field3364[i] <= 0) {
-                            (*opponentSlot)->field0118 = (*opponentSlot)->field0118 - 1.0;
+                            (*opponentSlot)->icGauge = (*opponentSlot)->icGauge - 1.0;
                             field3364[i] = 1;
                         }
                         else {
@@ -664,7 +664,7 @@ void Character16::Slot07()
                     }
                     if (((effects[i].x - (*opponentSlot)->positionX < 50.0) && (effects[i].x - (*opponentSlot)->positionX > -50.0)) && ((*opponentSlot)->positionY > -50.0)) {
                         if (field3364[i] <= 0) {
-                            (*opponentSlot)->field0118 = (*opponentSlot)->field0118 - 1.0;
+                            (*opponentSlot)->icGauge = (*opponentSlot)->icGauge - 1.0;
                             field3364[i] = 1;
                         }
                         else {

@@ -71,3 +71,35 @@ Append-only record of semantic and readability batches on the
   `Scene9`, `SceneBattle`, `SceneBattleRender`, `SceneSelect`, `Secondary`) +
   `link_product.py` + `compare_image.py -v` -> 0 differing bytes in `.text`,
   `.data`, `.rsrc`.
+
+### Batch 3: `Secondary` fighter core state & full-cohort verification — 2026-12-05
+
+- Scope: `src/Engine.h`, `workbench/shiori-state/Engine.h`, and 78 consuming
+  `src/*.cpp` files (12,001 replacements).
+- Observed & corroborated:
+  - `Secondary::field3110` (`int`, `+0x3110`, 3,995 occ) -> `cpuDecisionRoll`:
+    set from `RandomRange(0, 100)` across all 24 `CharacterXXCpu.cpp` files
+    and tested against probability bands to select CPU actions.
+  - `Secondary::field3114` (`int`, `+0x3114`, 1,997 occ) -> `cpuBehaviorState`:
+    CPU stance/aggression state (`0` neutral, `2` guarding, `3` rush) across
+    all 24 `CharacterXXCpu.cpp` files.
+  - `Secondary::field0118` (`double`, `+0x0118`, 3,296 occ) -> `icGauge` and
+    `Secondary::field0120` (`char`, `+0x0120`, 1,542 occ) -> `icActive`:
+    `0.0..1000.0` IC charge gauge updated in `Secondary::UpdateTimers`,
+    rendered by `SceneBattleRender`, scaled into `DamageFactor()`, set by
+    Practice `F4`, and spent in fighter states.
+  - `Secondary::field00a8` (`float`, `+0x00a8`, 764 occ) -> `cpuDifficultyLevel`:
+    initialized in `SceneLoading` from `cpuDifficultySetting` (or Arcade stage
+    counter `/ 1.5f`), consumed by `Secondary::GuardInput` and all 24 CPU
+    decision routines.
+  - `Secondary::field015c` (`int`, `+0x015c`, 408 occ) -> `movementRestrictionLevel`:
+    set to `1`/`2`/`3` on the opponent by Akiko (`Character16State.cpp`) and
+    cleared by `Character16Lifecycle.cpp`; gates dashes (`< 1`), specials
+    (`< 2`), and jumps/air-actions (`< 3`) across fighters.
+- Layout assertions added: `SecondaryCoreLayout` (`sizeof(Secondary) == 0x3138`
+  and `offsetof` for all 7 core fields).
+- Debt impact: `89,773` -> `15,995` occurrences (`339` -> `315` distinct;
+  `-82.2%` cumulative across Batches 1–3).
+- Verification: full 191-TU rebuild (`build_objects.py`) + `make_order.py` +
+  `link_product.py` + `placement.py` + `compare_image.py -v` +
+  `link_reordered.py` + `check_pi.py` + `scripts/ci.py`.

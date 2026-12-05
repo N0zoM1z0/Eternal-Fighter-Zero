@@ -22,8 +22,8 @@ void Character06::Slot04()
         stateGroupCBufferFrames = 0;
     }
     if ((recognizedCommand == 0x34) &&
-        (((field0118 >= 500.0 && attackCollisionResult > 1 && attackCollisionResult != 6) ||
-          (field0120 > 0 && attackCollisionResult > 1)) &&
+        (((icGauge >= 500.0 && attackCollisionResult > 1 && attackCollisionResult != 6) ||
+          (icActive > 0 && attackCollisionResult > 1)) &&
          ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) &&
         field3150 == 0 &&
         sequences[actionState].cancelThreshold <= sequences[167].cancelRank) {
@@ -35,7 +35,7 @@ void Character06::Slot04()
         }
         return;
     }
-    if (field015c < 2) {
+    if (movementRestrictionLevel < 2) {
         if (health < 0xd05 && recognizedCommand == 0x5b &&
             meter >= 3000 &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
@@ -157,7 +157,7 @@ void Character06::Slot04()
             return;
         }
         if (recognizedCommand == 0x2a &&
-            (field0118 >= 500.0 || field0120 > 0) &&
+            (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             positionY == 0.0 && field3148 == 0 &&
             sequences[actionState].cancelThreshold <= sequences[272].cancelRank &&
@@ -191,7 +191,7 @@ void Character06::Slot04()
             return;
         }
         if (recognizedCommand == 0x16 &&
-            (field0118 >= 500.0 || field0120 > 0) &&
+            (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             field3148 == 0 &&
             sequences[actionState].cancelThreshold <= sequences[252].cancelRank &&
@@ -300,7 +300,7 @@ void Character06::Slot04()
             return;
         }
         if (recognizedCommand == 0x0c && field3148 == 0 &&
-            (field0118 >= 500.0 || field0120 > 0) &&
+            (icGauge >= 500.0 || icActive > 0) &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             positionY == 0.0 &&
             sequences[actionState].cancelThreshold <= sequences[269].cancelRank &&
@@ -351,7 +351,7 @@ void Character06::Slot04()
             return;
         }
     }
-    if (field015c < 3) {
+    if (movementRestrictionLevel < 3) {
         if (recognizedCommand == 0x06 &&
             (sequences[actionState].data[animationFrame].frameFlags & 8) > 0 &&
             positionY < 0.0 && airActionCount < 1 &&
@@ -371,7 +371,7 @@ void Character06::Slot04()
             return;
         }
     }
-    if ((field015c < 1) && ((recognizedCommand == 0 || (recognizedCommand == 1)))) {
+    if ((movementRestrictionLevel < 1) && ((recognizedCommand == 0 || (recognizedCommand == 1)))) {
         if ((positionY < 0.0) && (airDashCount < 1)) {
             if (((((((*opponentSlot)->positionX - positionX) * (1 - recognizedCommand * 2) < 0.0) || (((*opponentSlot)->positionX - positionX == 0.0 && ((int)(char)facing == ((1 - recognizedCommand * 2) * -1))))) && (sequences[actionState].cancelThreshold <= sequences[165].cancelRank)) && (((actionState != 0xaa && (positionY < -40.0)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)))) {
                 if (actionState != 0xa5) {

@@ -21,23 +21,23 @@ void Character02::Slot05()
     buttonPulse[3] = 0;
     guardInputFrames = 0;
     if ((float)(unsigned short)RandomRange(0, 1000) <
-        25.0f * field00a8 + (positionY < 0.0 ? 1 : 0) * 30 * field00a8 +
-        (float)((field3114 == 3) * 400) + (float)((actionState == 0xaa ? 1 : 0) * 300))
+        25.0f * cpuDifficultyLevel + (positionY < 0.0 ? 1 : 0) * 30 * cpuDifficultyLevel +
+        (float)((cpuBehaviorState == 3) * 400) + (float)((actionState == 0xaa ? 1 : 0) * 300))
     {
         guardInputFrames = 0x3c;
     }
     if ((double)(unsigned short)RandomRange(0, 2000) <
-        ((double)(throwInvulnerabilityFrames > 0) * 4.0 + 1.0) * 8.0 * field00a8 *
+        ((double)(throwInvulnerabilityFrames > 0) * 4.0 + 1.0) * 8.0 * cpuDifficultyLevel *
         ((actionState > 149 && actionState < 157 ? 1 : 0) * 2 + 1)) {
         guardInputFrames = 0x3c;
     }
-    if (((float)(unsigned short)RandomRange(0, 1000) < 40.0f * field00a8) && (199 < actionState)) {
+    if (((float)(unsigned short)RandomRange(0, 1000) < 40.0f * cpuDifficultyLevel) && (199 < actionState)) {
         guardInputFrames = 0x3c;
     }
-    if ((attackWasGuarded == 1) && (field3114 == 2)) {
+    if ((attackWasGuarded == 1) && (cpuBehaviorState == 2)) {
         guardInputFrames = 0x1e;
         if (actionState < 200) {
-            field3114 = 0;
+            cpuBehaviorState = 0;
         }
         return;
     }
@@ -46,9 +46,9 @@ void Character02::Slot05()
     distance.vertical = fabs(positionY - (*opponentSlot)->positionY);
     if (!( ((actionState < 0x32) || (0x96 < actionState)) ||
         ((unsigned short)frameTick != 0) )) {
-        if ((float)(unsigned short)RandomRange(0, 100) < 8.0f * field00a8) {
-            field3114 = 3;
-        } else { field3114 = 0; }
+        if ((float)(unsigned short)RandomRange(0, 100) < 8.0f * cpuDifficultyLevel) {
+            cpuBehaviorState = 3;
+        } else { cpuBehaviorState = 0; }
         inputX = 1 - ((unsigned short)RandomRange(0, 100) < 50) * 2;
         buttonPulse[3] = (double)(unsigned short)RandomRange(0, 0xf0) < distance.vertical;
         buttonPulse[3] = (double)(unsigned short)RandomRange(0, 0x140) < distance.forward;
@@ -73,14 +73,14 @@ void Character02::Slot05()
             ((*opponentSlot)->remainingHitCount == 0)))) {
             if ((distance.forward < 35.0) &&
                 (
-                (float)((unsigned short)RandomRange(0,100)) < field00a8 * 3.0f)) {
+                (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 3.0f)) {
                 buttonPulse[0] = 1;
                 inputY = 0;
                 return;
             }
             if ((distance.forward < 50.0) &&
                 (
-                (float)((unsigned short)RandomRange(0,100)) < field00a8 * 2.0f)) {
+                (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 2.0f)) {
                 buttonPulse[0] = 1;
                 inputY = 1;
                 return;
@@ -93,7 +93,7 @@ void Character02::Slot05()
             ((*opponentSlot)->positionY == 0.0)) &&
             (((*opponentSlot)->remainingHitCount == 0 &&
             ((distance.forward > 60.0 && (distance.forward < 80.0)))))))) &&
-            ( (float)((unsigned short)RandomRange(0,100)) < field00a8 * 1.0f
+            ( (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 1.0f
             )) {
             buttonPulse[1] = 1;
             inputY = 0;
@@ -104,44 +104,44 @@ void Character02::Slot05()
     if ((actionState == 0xa8) || (actionState == 0xa9)) {
         if (distance.forward < 90.0) {
 
-            if (((float)((unsigned short)RandomRange(0,100)) < field00a8 * 3.0f) &&
-                (field0118 > 500.0)) {
+            if (((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 3.0f) &&
+                (icGauge > 500.0)) {
                 recognizedCommand = 0x14;
                 return;
             }
 
-            if (((float)((unsigned short)RandomRange(0,100)) < field00a8 * 2.0f) &&
-                (field0118 > 500.0)) {
+            if (((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 2.0f) &&
+                (icGauge > 500.0)) {
                 recognizedCommand = 0x16;
                 return;
             }
 
-            if ((float)((unsigned short)RandomRange(0,100)) < field00a8 * 2.0f) {
+            if ((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 2.0f) {
                 recognizedCommand = 0xb;
                 return;
             }
             if ((distance.forward < 40.0) &&
                 (
-                (float)((unsigned short)RandomRange(0,100)) < field00a8 * 2.0f)) {
+                (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 2.0f)) {
                 buttonPulse[0] = 1;
                 inputY = 0;
                 return;
             }
             if ((distance.forward < 60.0) &&
                 (
-                (float)((unsigned short)RandomRange(0,100)) < field00a8 * 1.0f)) {
+                (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 1.0f)) {
                 buttonPulse[0] = 1;
                 inputY = 1;
                 return;
             }
 
-            if (((float)((unsigned short)RandomRange(0,100)) < field00a8 * 1.0f) &&
+            if (((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 1.0f) &&
                 (meter == 2000)) {
                 recognizedCommand = 0x79;
                 return;
             }
 
-            if ((((float)((unsigned short)RandomRange(0,100)) < field00a8 * 1.0f) &&
+            if ((((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 1.0f) &&
                 (distance.forward < 30.0)) && (meter == 3000)) {
                 recognizedCommand = 0x5a;
                 return;
@@ -149,43 +149,43 @@ void Character02::Slot05()
         }
         if ((distance.forward < 130.0) && (distance.forward > 90.0)) {
 
-            if (((float)((unsigned short)RandomRange(0,100)) < field00a8 * 2.0f) &&
-                (field0118 > 500.0)) {
+            if (((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 2.0f) &&
+                (icGauge > 500.0)) {
                 recognizedCommand = 0xc;
                 return;
             }
 
-            if (((float)((unsigned short)RandomRange(0,100)) < field00a8 * 1.0f) &&
-                (field0118 > 500.0)) {
+            if (((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 1.0f) &&
+                (icGauge > 500.0)) {
                 recognizedCommand = 0x16;
                 return;
             }
             if ((distance.forward < 110.0) &&
                 (
-                (float)((unsigned short)RandomRange(0,100)) < field00a8 * 1.0f)) {
+                (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 1.0f)) {
                 buttonPulse[0] = 2;
                 inputY = 0;
                 return;
             }
 
-            if ((float)((unsigned short)RandomRange(0,100)) < field00a8 * 2.0f) {
+            if ((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 2.0f) {
                 recognizedCommand = 0x2a;
                 return;
             }
 
-            if ((float)((unsigned short)RandomRange(0,100)) < field00a8 * 3.0f) {
+            if ((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 3.0f) {
                 recognizedCommand = 0xb;
                 return;
             }
         }
         if (distance.forward > 130.0) {
 
-            if ((float)((unsigned short)RandomRange(0,100)) < field00a8 * 1.0f) {
+            if ((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 1.0f) {
                 recognizedCommand = 0x2a;
                 return;
             }
 
-            if ((float)((unsigned short)RandomRange(0,100)) < field00a8 * 3.0f) {
+            if ((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 3.0f) {
                 recognizedCommand = 0xb;
                 return;
             }
@@ -194,8 +194,8 @@ void Character02::Slot05()
     if (((actionState == 0xaa) && (animationFrame == 1)) &&
         (frameTick == 0)) {
 
-        if ((float)((unsigned short)RandomRange(0,100)) < field00a8 * 5.0f) {
-            field3114 = 3;
+        if ((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 5.0f) {
+            cpuBehaviorState = 3;
             return;
         }
         if (((positionY - (*opponentSlot)->positionY <
@@ -203,7 +203,7 @@ void Character02::Slot05()
             (positionY - (*opponentSlot)->positionY > -40.0)) &&
             ((distance.forward < 80.0 &&
             (
-            (float)((unsigned short)RandomRange(0,100)) < field00a8 * 5.0f)))) {
+            (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 5.0f)))) {
             buttonPulse[0] = 1;
             return;
         }
@@ -212,14 +212,14 @@ void Character02::Slot05()
             50.0)) &&
             ((distance.forward < 80.0 &&
             (
-            (float)((unsigned short)RandomRange(0,100)) < field00a8 * 5.0f)))) {
+            (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 5.0f)))) {
             buttonPulse[1] = 1;
             return;
         }
         if ((((positionY - (*opponentSlot)->positionY > -30.0) &&
             (positionY - (*opponentSlot)->positionY <
             90.0)) && (distance.forward < 120.0)) &&
-            ( (float)((unsigned short)RandomRange(0,100)) < field00a8 * 5.0f
+            ( (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 5.0f
             )) {
             buttonPulse[2] = 1;
             inputY = 0;
@@ -227,7 +227,7 @@ void Character02::Slot05()
             return;
         }
 
-        if ((float)((unsigned short)RandomRange(0,100)) < field00a8 * 2.0f) {
+        if ((float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 2.0f) {
             recognizedCommand = 0x2a;
             return;
         }
@@ -236,36 +236,36 @@ void Character02::Slot05()
         ((*opponentSlot)->actionState == 0xa9)) ||
         ((*opponentSlot)->actionState == 0xaa)) &&
         ((positionY == 0.0 &&
-        ( (float)((unsigned short)RandomRange(0,100)) < 15.0f * field00a8
-        )))) && ((field3114 != 2 &&
+        ( (float)((unsigned short)RandomRange(0,100)) < 15.0f * cpuDifficultyLevel
+        )))) && ((cpuBehaviorState != 2 &&
         ((*opponentSlot)->hitstunFrames == 0)))) {
 
-        field3110 = (unsigned short)RandomRange(0,100);
-        if ((field3110 < 2) && (field0118 > 500.0)) {
+        cpuDecisionRoll = (unsigned short)RandomRange(0,100);
+        if ((cpuDecisionRoll < 2) && (icGauge > 500.0)) {
             recognizedCommand = 0x16;
             return;
         }
-        if (((field3110 < 5) && (2 < field3110)) &&
-            (field0118 > 500.0)) {
+        if (((cpuDecisionRoll < 5) && (2 < cpuDecisionRoll)) &&
+            (icGauge > 500.0)) {
             recognizedCommand = 0x14;
             return;
         }
-        if ((field3110 < 8) && (5 < field3110)) {
+        if ((cpuDecisionRoll < 8) && (5 < cpuDecisionRoll)) {
             recognizedCommand = 10;
             return;
         }
-        if (((field3110 < 0xc) && (8 < field3110)) &&
+        if (((cpuDecisionRoll < 0xc) && (8 < cpuDecisionRoll)) &&
             (distance.forward < 50.0)) {
             recognizedCommand = 0x2a;
             return;
         }
-        if ((((field3110 < 0x12) && (0x14 < field3110)) &&
+        if ((((cpuDecisionRoll < 0x12) && (0x14 < cpuDecisionRoll)) &&
             (distance.forward < 30.0)) && (meter == 3000)) {
             recognizedCommand = 0x5a;
             return;
         }
-        if (0x41 < field3110) {
-            field3114 = 2;
+        if (0x41 < cpuDecisionRoll) {
+            cpuBehaviorState = 2;
             return;
         }
     }
@@ -273,22 +273,22 @@ void Character02::Slot05()
         ((*opponentSlot)->actionState == 0xa9)) ||
         ((*opponentSlot)->actionState == 0xaa)) &&
         ((positionY < 0.0 &&
-        ( (float)((unsigned short)RandomRange(0,100)) < 15.0f * field00a8
-        )))) && ((field3114 != 2 &&
+        ( (float)((unsigned short)RandomRange(0,100)) < 15.0f * cpuDifficultyLevel
+        )))) && ((cpuBehaviorState != 2 &&
         ((*opponentSlot)->hitstunFrames == 0)))) {
 
-        field3110 = (unsigned short)RandomRange(0,100);
-        if (field3110 < 2) {
+        cpuDecisionRoll = (unsigned short)RandomRange(0,100);
+        if (cpuDecisionRoll < 2) {
             recognizedCommand = 0x2a;
             return;
         }
-        if (0x41 < field3110) {
-            field3114 = 2;
+        if (0x41 < cpuDecisionRoll) {
+            cpuBehaviorState = 2;
             return;
         }
     }
-    if ((field0118 > 500.0 || field0120 > 0) &&
-        (float)(unsigned short)RandomRange(0,100) < 8.0f * field00a8 &&
+    if ((icGauge > 500.0 || icActive > 0) &&
+        (float)(unsigned short)RandomRange(0,100) < 8.0f * cpuDifficultyLevel &&
         (*opponentSlot)->actionState > 149 && (*opponentSlot)->actionState < 157 &&
         (actionState == 0xfd || actionState == 0xfe || actionState == 0xff ||
         (actionState == 0x109 && positionY < -110.0) ||
@@ -298,7 +298,7 @@ void Character02::Slot05()
     }
 
     if (((0xff < actionState) && (actionState < 0x106)) &&
-        ( (float)(unsigned short)RandomRange(0,100) > 10.0f * field00a8
+        ( (float)(unsigned short)RandomRange(0,100) > 10.0f * cpuDifficultyLevel
         )) {
         if (distance.forward < distance.vertical * 0.5) {
             buttonPulse[2] = 1;
@@ -320,19 +320,19 @@ void Character02::Slot05()
             return;
         }
     }
-    if (((0 < field3114) && (0x31 < actionState)) &&
+    if (((0 < cpuBehaviorState) && (0x31 < actionState)) &&
         (actionState < 0x9e)) {
-        field3114 = 0;
+        cpuBehaviorState = 0;
     }
-    if ((field3114 == 1) && (actionState < 200)) {
-        field3114 = 0;
+    if ((cpuBehaviorState == 1) && (actionState < 200)) {
+        cpuBehaviorState = 0;
     }
-    if ((field3114 == 2) && (attackWasGuarded != 1)) {
-        field3114 = 0;
+    if ((cpuBehaviorState == 2) && (attackWasGuarded != 1)) {
+        cpuBehaviorState = 0;
         return;
     }
     {
-        if (field3114 == 4) {
+        if (cpuBehaviorState == 4) {
             inputY = 0xff;
 
             inputX = ((unsigned short)RandomRange(0,2)) + -1;
@@ -340,161 +340,161 @@ void Character02::Slot05()
                 (actionState == 6)) {
                 recognizedCommand = (unsigned short)(facing == '\x01');
                 if (actionState == 0xa5) {
-                    field3114 = 0;
+                    cpuBehaviorState = 0;
                 }
                 inputY = 0;
                 inputX = 0;
                 return;
             }
         }
-        if ((field3114 == 5) && (actionState < 0x32)) {
+        if ((cpuBehaviorState == 5) && (actionState < 0x32)) {
             recognizedCommand = (unsigned short)(facing == '\x01');
             if (actionState == 0xa3) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
-        else if ((field3114 == 6) && (actionState < 0x32)) {
+        else if ((cpuBehaviorState == 6) && (actionState < 0x32)) {
             recognizedCommand = (unsigned short)(facing == '\x01');
             if (actionState == 0xa3) {
-                field3114 = 7;
+                cpuBehaviorState = 7;
             }
         }
-        else if ((field3114 == 7) && (actionState == 0xa3)) {
+        else if ((cpuBehaviorState == 7) && (actionState == 0xa3)) {
             buttonPulse[0] = 1;
             if (actionState == 0xe6) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
-        else if ((field3114 == 8) && (actionState < 0x32)) {
+        else if ((cpuBehaviorState == 8) && (actionState < 0x32)) {
             recognizedCommand = (unsigned short)(facing == '\x01');
             if (actionState == 0xa3) {
-                field3114 = 9;
+                cpuBehaviorState = 9;
             }
         }
-        else if ((field3114 == 9) && (actionState == 0xa3)) {
+        else if ((cpuBehaviorState == 9) && (actionState == 0xa3)) {
             buttonPulse[1] = 1;
             if (actionState == 0xe7) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
-        else if ((field3114 == 10) && (actionState < 0x32)) {
+        else if ((cpuBehaviorState == 10) && (actionState < 0x32)) {
             recognizedCommand = (unsigned short)(facing == '\x01');
             if (actionState == 0xa3) {
-                field3114 = 0xb;
+                cpuBehaviorState = 0xb;
             }
         }
-        else if ((field3114 == 0xb) && (actionState == 0xa3)) {
+        else if ((cpuBehaviorState == 0xb) && (actionState == 0xa3)) {
             buttonPulse[2] = 1;
             if (actionState == 0xe8) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
-        else if ((field3114 == 0xc) && (actionState < 0x32)) {
+        else if ((cpuBehaviorState == 0xc) && (actionState < 0x32)) {
             recognizedCommand = (unsigned short)(facing == '\x01');
             if (actionState == 0xa3) {
-                field3114 = 0xd;
+                cpuBehaviorState = 0xd;
             }
         }
-        else if ((field3114 == 0xd) && (actionState == 0xa3)) {
+        else if ((cpuBehaviorState == 0xd) && (actionState == 0xa3)) {
             buttonPulse[0] = 1;
             inputY = 1;
             if (actionState == 0xe6) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
-        else if ((field3114 == 0xe) && (actionState < 0x32)) {
+        else if ((cpuBehaviorState == 0xe) && (actionState < 0x32)) {
             recognizedCommand = (unsigned short)(facing == '\x01');
             if (actionState == 0xa3) {
-                field3114 = 0xf;
+                cpuBehaviorState = 0xf;
             }
         }
-        else if ((field3114 == 0xf) && (actionState == 0xa3)) {
+        else if ((cpuBehaviorState == 0xf) && (actionState == 0xa3)) {
             buttonPulse[1] = 1;
             inputY = 1;
             if (actionState == 0xe7) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
-        else if ((field3114 == 0x10) && (actionState < 0x32)) {
+        else if ((cpuBehaviorState == 0x10) && (actionState < 0x32)) {
             recognizedCommand = (unsigned short)(facing == '\x01');
             if (actionState == 0xa3) {
-                field3114 = 0x11;
+                cpuBehaviorState = 0x11;
             }
         }
-        else if ((field3114 == 0x11) && (actionState == 0xa3)) {
+        else if ((cpuBehaviorState == 0x11) && (actionState == 0xa3)) {
             buttonPulse[2] = 1;
             inputY = 1;
             if (actionState == 0xe8) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
-        else if ((field3114 == 0x14) && (actionState < 0x32)) {
+        else if ((cpuBehaviorState == 0x14) && (actionState < 0x32)) {
             buttonPulse[0] = 1;
             inputY = 1;
             if (actionState == 0xcc) {
-                field3114 = 0;
+                cpuBehaviorState = 0;
             }
         }
         else {
             if ((((1 < attackCollisionResult) && (hitstopFrames == 0)) &&
                 (
-                (float)((unsigned short)RandomRange(0,100)) < field00a8 * 25.0f)) &&
-                ((field3114 != 1 && (field3114 != 2)))) {
+                (float)((unsigned short)RandomRange(0,100)) < cpuDifficultyLevel * 25.0f)) &&
+                ((cpuBehaviorState != 1 && (cpuBehaviorState != 2)))) {
 
-                field3110 = (unsigned short)RandomRange(0,1000);
+                cpuDecisionRoll = (unsigned short)RandomRange(0,1000);
                 if (actionState == 200) {
                     if (((*opponentSlot)->positionY < 0.0) &&
-                        (field3110 < 300)) {
+                        (cpuDecisionRoll < 300)) {
                         buttonPulse[1] = 1;
                         inputY = 0;
                         return;
                     }
-                    if (((distance.forward < 60.0) && (0 < field3110)) &&
-                        (field3110 < 300)) {
+                    if (((distance.forward < 60.0) && (0 < cpuDecisionRoll)) &&
+                        (cpuDecisionRoll < 300)) {
                         buttonPulse[0] = 1;
                         inputY = 1;
                         return;
                     }
-                    if (((distance.forward < 80.0) && (0 < field3110)) &&
-                        (field3110 < 400)) {
+                    if (((distance.forward < 80.0) && (0 < cpuDecisionRoll)) &&
+                        (cpuDecisionRoll < 400)) {
                         buttonPulse[1] = 1;
                         inputY = 1;
                         return;
                     }
-                    if (((distance.forward < 70.0) && (400 < field3110)) &&
-                        (field3110 < 700)) {
+                    if (((distance.forward < 70.0) && (400 < cpuDecisionRoll)) &&
+                        (cpuDecisionRoll < 700)) {
                         buttonPulse[1] = 1;
                         inputY = 0;
                         return;
                     }
-                    if (0x3ca < field3110) {
-                        field3114 = 4;
+                    if (0x3ca < cpuDecisionRoll) {
+                        cpuBehaviorState = 4;
                         inputY = 0xff;
 
                         inputX = ((unsigned short)RandomRange(0,2)) + -1;
                         return;
                     }
-                    if (600 < field3110) {
-                        field3114 = 1;
+                    if (600 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 6;
+                            cpuBehaviorState = 6;
                         }
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 8;
+                            cpuBehaviorState = 8;
                         }
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 8;
+                            cpuBehaviorState = 8;
                         }
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 0xc;
+                            cpuBehaviorState = 0xc;
                         }
                         if (distance.forward < 50.0) {
                             if ((unsigned short)RandomRange(0,2) == 0) {
-                                field3114 = 0x14;
+                                cpuBehaviorState = 0x14;
                             }
                         }
                         return;
@@ -502,13 +502,13 @@ void Character02::Slot05()
                 }
                 if (actionState == 0xc9) {
                     if ((((*opponentSlot)->positionY < 0.0) &&
-                        (field3110 < 300)) && (attackCollisionResult == 3)) {
+                        (cpuDecisionRoll < 300)) && (attackCollisionResult == 3)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,2)) + 0x14;
                         return;
                     }
                     if ((((*opponentSlot)->positionY < 0.0) &&
-                        (300 < field3110)) && (field3110 < 0x226)) {
+                        (300 < cpuDecisionRoll)) && (cpuDecisionRoll < 0x226)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
 
@@ -518,23 +518,23 @@ void Character02::Slot05()
                         return;
                     }
                     if ((((*opponentSlot)->positionY < 0.0) &&
-                        (600 < field3110)) && (field3110 < 0x2ee)) {
+                        (600 < cpuDecisionRoll)) && (cpuDecisionRoll < 0x2ee)) {
                         inputX = facing;
                         inputY = 0xff;
                         return;
                     }
-                    if (field3110 < 100) {
+                    if (cpuDecisionRoll < 100) {
                         buttonPulse[2] = 1;
                         inputY = 1;
                         return;
                     }
-                    if (((100 < field3110) && (field3110 < 0x15e))
+                    if (((100 < cpuDecisionRoll) && (cpuDecisionRoll < 0x15e))
                         && (distance.forward < 110.0)) {
                         buttonPulse[1] = 1;
                         inputY = 0;
                         return;
                     }
-                    if ((0x15e < field3110) && (field3110 < 600)) {
+                    if ((0x15e < cpuDecisionRoll) && (cpuDecisionRoll < 600)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
 
@@ -544,39 +544,39 @@ void Character02::Slot05()
                         return;
                     }
                     if ((((*opponentSlot)->positionY < 0.0) &&
-                        (600 < field3110)) &&
-                        ((field3110 < 0x2ee && (distance.forward < 100.0)))) {
+                        (600 < cpuDecisionRoll)) &&
+                        ((cpuDecisionRoll < 0x2ee && (distance.forward < 100.0)))) {
                         buttonPulse[2] = 1;
                         return;
                     }
-                    if (0x3b6 < field3110) {
-                        field3114 = 4;
+                    if (0x3b6 < cpuDecisionRoll) {
+                        cpuBehaviorState = 4;
                         inputY = 0xff;
 
                         inputX = ((unsigned short)RandomRange(0,2)) + -1;
                         return;
                     }
-                    if (0x2ee < field3110) {
-                        field3114 = 1;
+                    if (0x2ee < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 6;
+                            cpuBehaviorState = 6;
                         }
 
                         if (((unsigned short)RandomRange(0,4)) == 0) {
-                            field3114 = 8;
+                            cpuBehaviorState = 8;
                         }
 
                         if (((unsigned short)RandomRange(0,4)) == 0) {
-                            field3114 = 10;
+                            cpuBehaviorState = 10;
                         }
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 0xc;
+                            cpuBehaviorState = 0xc;
                         }
                         if (distance.forward < 50.0) {
                             if ((unsigned short)RandomRange(0,2) == 0) {
-                                field3114 = 0x14;
+                                cpuBehaviorState = 0x14;
                             }
                         }
                         return;
@@ -584,12 +584,12 @@ void Character02::Slot05()
                 }
                 if (actionState == 0xca) {
                     if ((((*opponentSlot)->positionY < 0.0) &&
-                        (0 < field3110)) && (field3110 < 300)) {
+                        (0 < cpuDecisionRoll)) && (cpuDecisionRoll < 300)) {
                         recognizedCommand = 0xb;
                         return;
                     }
                     if ((((*opponentSlot)->positionY < 0.0) &&
-                        (300 < field3110)) && (field3110 < 500)) {
+                        (300 < cpuDecisionRoll)) && (cpuDecisionRoll < 500)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
 
@@ -598,34 +598,34 @@ void Character02::Slot05()
                             recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x1e;
                         }
                     }
-                    if ((500 < field3110) && (field3110 < 600)) {
+                    if ((500 < cpuDecisionRoll) && (cpuDecisionRoll < 600)) {
                         buttonPulse[2] = 1;
                         inputY = 1;
                         return;
                     }
-                    if (600 < field3110) {
-                        field3114 = 1;
+                    if (600 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
 
                         if (((unsigned short)RandomRange(0,2)) == 0) {
-                            field3114 = 0xc;
+                            cpuBehaviorState = 0xc;
                         }
 
                         if (((unsigned short)RandomRange(0,2)) == 0) {
-                            field3114 = 0xe;
+                            cpuBehaviorState = 0xe;
                         }
 
                         if ((unsigned short)RandomRange(0,3) == 0) {
-                            field3114 = 0x10;
+                            cpuBehaviorState = 0x10;
                         }
                         return;
                     }
                 }
                 if (actionState == 0xcb) {
-                    if ((0 < field3110) && (field3110 < 300)) {
+                    if ((0 < cpuDecisionRoll) && (cpuDecisionRoll < 300)) {
                         recognizedCommand = 0xb;
                         return;
                     }
-                    if ((0x15e < field3110) && (field3110 < 600)) {
+                    if ((0x15e < cpuDecisionRoll) && (cpuDecisionRoll < 600)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
 
@@ -634,19 +634,19 @@ void Character02::Slot05()
                         }
                         return;
                     }
-                    if (900 < field3110) {
-                        field3114 = 1;
+                    if (900 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
                         return;
                     }
                 }
                 if (actionState == 0xcc) {
                     if (((*opponentSlot)->positionY < 0.0) &&
-                        (field3110 < 300)) {
+                        (cpuDecisionRoll < 300)) {
                         buttonPulse[1] = 1;
                         inputY = 0;
                         return;
                     }
-                    if ((600 < field3110) && (field3110 < 0x28a)) {
+                    if ((600 < cpuDecisionRoll) && (cpuDecisionRoll < 0x28a)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
 
@@ -655,71 +655,71 @@ void Character02::Slot05()
                         }
                         return;
                     }
-                    if (((distance.forward < 70.0) && (0 < field3110)) &&
-                        (field3110 < 200)) {
+                    if (((distance.forward < 70.0) && (0 < cpuDecisionRoll)) &&
+                        (cpuDecisionRoll < 200)) {
                         buttonPulse[1] = 1;
                         inputY = 0;
                         return;
                     }
-                    if (((distance.forward < 80.0) && (200 < field3110)) &&
-                        (field3110 < 600)) {
+                    if (((distance.forward < 80.0) && (200 < cpuDecisionRoll)) &&
+                        (cpuDecisionRoll < 600)) {
                         buttonPulse[1] = 1;
                         inputY = 1;
                         return;
                     }
-                    if (0x3ca < field3110) {
-                        field3114 = 4;
+                    if (0x3ca < cpuDecisionRoll) {
+                        cpuBehaviorState = 4;
                         inputY = 0xff;
 
                         inputX = ((unsigned short)RandomRange(0,2)) + -1;
                         return;
                     }
-                    if (700 < field3110) {
-                        field3114 = 1;
+                    if (700 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
 
                         if (((unsigned short)RandomRange(0,2)) == 0) {
-                            field3114 = 6;
+                            cpuBehaviorState = 6;
                         }
 
                         if (((unsigned short)RandomRange(0,4)) == 0) {
-                            field3114 = 8;
+                            cpuBehaviorState = 8;
                         }
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 0xc;
+                            cpuBehaviorState = 0xc;
                         }
                         if (distance.forward < 50.0) {
                             if ((unsigned short)RandomRange(0,2) == 0) {
-                                field3114 = 0x14;
+                                cpuBehaviorState = 0x14;
                             }
                         }
                         return;
                     }
                 }
                 if (actionState == 0xcd) {
-                    if (field3110 < 100) {
+                    if (cpuDecisionRoll < 100) {
                         buttonPulse[2] = 1;
                         inputY = 1;
                         return;
                     }
-                    if (((100 < field3110) && (field3110 < 0xfa)) &&
+                    if (((100 < cpuDecisionRoll) && (cpuDecisionRoll < 0xfa)) &&
                         (distance.forward < 110.0)) {
                         buttonPulse[1] = 1;
                         inputY = 0;
                         return;
                     }
                     if (((((*opponentSlot)->positionY < 0.0) &&
-                        (0xfa < field3110)) && (field3110 < 0x1c2))
+                        (0xfa < cpuDecisionRoll)) && (cpuDecisionRoll < 0x1c2))
                         && (distance.forward < 100.0)) {
                         buttonPulse[2] = 1;
                         return;
                     }
-                    if ((0x1c2 < field3110) && (field3110 < 0x226))
+                    if ((0x1c2 < cpuDecisionRoll) && (cpuDecisionRoll < 0x226))
                     {
                         recognizedCommand = 0xb;
                         return;
                     }
-                    if ((0x226 < field3110) && (field3110 < 0x28a))
+                    if ((0x226 < cpuDecisionRoll) && (cpuDecisionRoll < 0x28a))
                     {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
@@ -729,20 +729,20 @@ void Character02::Slot05()
                         }
                         return;
                     }
-                    if (0x3b6 < field3110) {
-                        field3114 = 4;
+                    if (0x3b6 < cpuDecisionRoll) {
+                        cpuBehaviorState = 4;
                         inputY = 0xff;
 
                         inputX = ((unsigned short)RandomRange(0,2)) + -1;
                         return;
                     }
-                    if (800 < field3110) {
-                        field3114 = 1;
+                    if (800 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
                         return;
                     }
                 }
                 if (actionState == 0xce) {
-                    if ((0 < field3110) && (field3110 < 400)) {
+                    if ((0 < cpuDecisionRoll) && (cpuDecisionRoll < 400)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
 
@@ -751,82 +751,82 @@ void Character02::Slot05()
                         }
                         return;
                     }
-                    if ((400 < field3110) && (field3110 < 600)) {
+                    if ((400 < cpuDecisionRoll) && (cpuDecisionRoll < 600)) {
                         recognizedCommand = 0xb;
                         return;
                     }
-                    if (((800 < field3110) && (field3110 < 0x352))
+                    if (((800 < cpuDecisionRoll) && (cpuDecisionRoll < 0x352))
                         && (meter >= 1000)) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x6e;
                         return;
                     }
-                    if (900 < field3110) {
-                        field3114 = 1;
+                    if (900 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
                         return;
                     }
                 }
                 if (actionState == 0xcf) {
                     if (((*opponentSlot)->positionY < 0.0) &&
-                        (field3110 < 300)) {
+                        (cpuDecisionRoll < 300)) {
                         buttonPulse[1] = 1;
                         return;
                     }
-                    if ((distance.forward < 60.0) && (field3110 < 400)) {
+                    if ((distance.forward < 60.0) && (cpuDecisionRoll < 400)) {
                         buttonPulse[0] = 1;
                         return;
                     }
-                    if (((distance.forward < 125.0) && (399 < field3110)) &&
-                        (field3110 < 700)) {
+                    if (((distance.forward < 125.0) && (399 < cpuDecisionRoll)) &&
+                        (cpuDecisionRoll < 700)) {
                         buttonPulse[2] = 1;
                         inputY = 0;
                         return;
                     }
-                    if (699 < field3110) {
-                        field3114 = 1;
+                    if (699 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
 
                         if ((unsigned short)RandomRange(0,4) == 0) {
-                            field3114 = 3;
+                            cpuBehaviorState = 3;
                         }
                         return;
                     }
                 }
                 if (actionState == 0xd0) {
-                    if ((0x50 < field3110) && (field3110 < 300)) {
+                    if ((0x50 < cpuDecisionRoll) && (cpuDecisionRoll < 300)) {
                         buttonPulse[2] = 1;
 
                         inputX = facing * ((unsigned short)RandomRange(0,2) == 0);
                         return;
                     }
-                    if (0x3b6 < field3110) {
+                    if (0x3b6 < cpuDecisionRoll) {
 
                         inputX = ((unsigned short)RandomRange(0,2)) + -1;
                         return;
                     }
-                    if (0x289 < field3110) {
-                        field3114 = 3;
+                    if (0x289 < cpuDecisionRoll) {
+                        cpuBehaviorState = 3;
                         return;
                     }
                 }
                 if (actionState == 0xd1) {
-                    if (field3110 < 200) {
+                    if (cpuDecisionRoll < 200) {
                         recognizedCommand = 0x2a;
                         return;
                     }
-                    if (0x3b6 < field3110) {
+                    if (0x3b6 < cpuDecisionRoll) {
 
                         inputX = ((unsigned short)RandomRange(0,2)) + -1;
                         return;
                     }
-                    if (0x289 < field3110) {
-                        field3114 = 3;
+                    if (0x289 < cpuDecisionRoll) {
+                        cpuBehaviorState = 3;
                         return;
                     }
                 }
                 if (((actionState == 0xe7) || (actionState == 0xe6)) ||
                     ((actionState == 0xe8 ||
                     ((actionState == 0xe9 || (actionState == 0xea)))))) {
-                    if (field3110 < 0x1c2) {
+                    if (cpuDecisionRoll < 0x1c2) {
 
                         recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x28;
 
@@ -835,95 +835,95 @@ void Character02::Slot05()
                         }
                         return;
                     }
-                    if ((0x1c2 < field3110) && (field3110 < 0x28a))
+                    if ((0x1c2 < cpuDecisionRoll) && (cpuDecisionRoll < 0x28a))
                     {
                         recognizedCommand = 0xb;
                         return;
                     }
-                    if (699 < field3110) {
-                        field3114 = 1;
+                    if (699 < cpuDecisionRoll) {
+                        cpuBehaviorState = 1;
 
                         if (((unsigned short)RandomRange(0,2)) == 0) {
-                            field3114 = 6;
+                            cpuBehaviorState = 6;
                         }
 
                         if (((unsigned short)RandomRange(0,4)) == 0) {
-                            field3114 = 8;
+                            cpuBehaviorState = 8;
                         }
 
                         if (((unsigned short)RandomRange(0,3)) == 0) {
-                            field3114 = 10;
+                            cpuBehaviorState = 10;
                         }
 
                         if (((unsigned short)RandomRange(0,4)) == 0) {
-                            field3114 = 0xc;
+                            cpuBehaviorState = 0xc;
                         }
 
                         if (((unsigned short)RandomRange(0,4)) == 0) {
-                            field3114 = 0xe;
+                            cpuBehaviorState = 0xe;
                         }
                         if (distance.forward < 50.0) {
                             if ((unsigned short)RandomRange(0,2) == 0) {
-                                field3114 = 0x14;
+                                cpuBehaviorState = 0x14;
                             }
                         }
                         return;
                     }
                 }
-                if (((actionState == 0x109) && (600 < field3110)) &&
+                if (((actionState == 0x109) && (600 < cpuDecisionRoll)) &&
                     (positionY == 0.0)) {
-                    field3114 = 1;
+                    cpuBehaviorState = 1;
                     if (distance.forward < 50.0) {
-                        field3114 = 0x14;
+                        cpuBehaviorState = 0x14;
                     }
                     return;
                 }
-                if (((actionState == 0xeb) && (600 < field3110)) &&
+                if (((actionState == 0xeb) && (600 < cpuDecisionRoll)) &&
                     (positionY == 0.0)) {
-                    field3114 = 1;
+                    cpuBehaviorState = 1;
                     if (distance.forward < 50.0) {
-                        field3114 = 0x14;
+                        cpuBehaviorState = 0x14;
                     }
                     return;
                 }
-                if ((actionState == 0xfb) && (699 < field3110)) {
+                if ((actionState == 0xfb) && (699 < cpuDecisionRoll)) {
 
                     if (((unsigned short)RandomRange(0,2)) == 0) {
-                        field3114 = 6;
+                        cpuBehaviorState = 6;
                     }
 
                     if (((unsigned short)RandomRange(0,4)) == 0) {
-                        field3114 = 8;
+                        cpuBehaviorState = 8;
                     }
 
                     if (((unsigned short)RandomRange(0,3)) == 0) {
-                        field3114 = 10;
+                        cpuBehaviorState = 10;
                     }
 
                     if (((unsigned short)RandomRange(0,4)) == 0) {
-                        field3114 = 0xc;
+                        cpuBehaviorState = 0xc;
                     }
 
                     if (((unsigned short)RandomRange(0,4)) == 0) {
-                        field3114 = 0xe;
+                        cpuBehaviorState = 0xe;
                     }
 
                     if ((unsigned short)RandomRange(0,3) == 0) {
-                        field3114 = 0x10;
+                        cpuBehaviorState = 0x10;
                     }
                     return;
                 }
             }
 
-            if ((float)((unsigned short)RandomRange(0,100)) < 25.0f * field00a8) {
+            if ((float)((unsigned short)RandomRange(0,100)) < 25.0f * cpuDifficultyLevel) {
 
-                field3110 = (unsigned short)RandomRange(0,1000);
+                cpuDecisionRoll = (unsigned short)RandomRange(0,1000);
                 if (positionY == 0.0) {
                     if (((*opponentSlot)->positionY == 0.0) &&
                         ((*opponentSlot)->actionState != 99)) {
                         if ((distance.forward < 40.0) &&
                             (((*opponentSlot)->positionY == 0.0 &&
-                            (field3110 < 5)))) {
+                            (cpuDecisionRoll < 5)))) {
                             buttonPulse[2] = 1;
                             inputX = -facing;
                             inputY = 0;
@@ -931,22 +931,22 @@ void Character02::Slot05()
                         }
                         if (distance.forward < 40.0) {
 
-                            if (field3110 < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x19 + 0x41) {
+                            if (cpuDecisionRoll < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x19 + 0x41) {
                                 buttonPulse[0] = 1;
                                 inputY = 0;
                                 return;
                             }
                         }
-                        if ((distance.forward < 55.0) && (0x5a < field3110)) {
+                        if ((distance.forward < 55.0) && (0x5a < cpuDecisionRoll)) {
 
-                            if (field3110 < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x19 + 0x8c) {
+                            if (cpuDecisionRoll < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x19 + 0x8c) {
                                 buttonPulse[0] = 1;
                                 inputY = 1;
                                 return;
                             }
                         }
                         if ((((distance.forward > 80.0) && (distance.forward < 100.0)) &&
-                            (field3110 < 0xa0)) && (0x8c < field3110))
+                            (cpuDecisionRoll < 0xa0)) && (0x8c < cpuDecisionRoll))
                         {
                             buttonPulse[1] = 1;
                             inputY = 1;
@@ -955,115 +955,115 @@ void Character02::Slot05()
 
                         if (((double)(0x46 - (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x46) < distance.forward) && (distance.forward < 100.0)) {
 
-                            if ((field3110 < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x28 + 200) &&
-                                (0xa0 < field3110)) {
-                                field3114 = 8;
+                            if ((cpuDecisionRoll < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x28 + 200) &&
+                                (0xa0 < cpuDecisionRoll)) {
+                                cpuBehaviorState = 8;
                                 return;
                             }
                         }
 
                         if (((double)(0x46 - (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x46) < distance.forward) && (distance.forward < 100.0)) {
 
-                            if ((field3110 < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x28 + 0x118) &&
-                                (0xf0 < field3110)) {
-                                field3114 = 0xc;
+                            if ((cpuDecisionRoll < (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x28 + 0x118) &&
+                                (0xf0 < cpuDecisionRoll)) {
+                                cpuBehaviorState = 0xc;
                                 return;
                             }
                         }
                         if ((((distance.forward < 120.0) && (distance.forward > 60.0)) &&
-                            (field3110 < 0x168)) &&
-                            (0x140 < field3110)) {
+                            (cpuDecisionRoll < 0x168)) &&
+                            (0x140 < cpuDecisionRoll)) {
                             buttonPulse[1] = 1;
                             inputY = 0;
                             return;
                         }
                         if (((distance.forward < 120.0) && (distance.forward > 80.0)) &&
-                            ((field3110 < 0x17c && (0x168 < field3110))
+                            ((cpuDecisionRoll < 0x17c && (0x168 < cpuDecisionRoll))
                             )) {
                             buttonPulse[1] = 1;
                             inputY = 0;
                             return;
                         }
                         if (((distance.forward > 100.0) && (distance.forward < 150.0)) &&
-                            ((field3110 < 0x1ae && (0x17c < field3110))
+                            ((cpuDecisionRoll < 0x1ae && (0x17c < cpuDecisionRoll))
                             )) {
-                            field3114 = 0xe;
+                            cpuBehaviorState = 0xe;
                             return;
                         }
 
                         if (((((double)(0x5a - (int)((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 156) * 0x5a) < distance.forward) && (distance.forward < 130.0)) &&
-                            (field3110 < 0x1d6)) &&
-                            (0x1ae < field3110)) {
-                            field3114 = 10;
+                            (cpuDecisionRoll < 0x1d6)) &&
+                            (0x1ae < cpuDecisionRoll)) {
+                            cpuBehaviorState = 10;
                             return;
                         }
                         if (((distance.forward > 90.0) && (distance.forward < 150.0)) &&
-                            ((field3110 < 0x212 && (0x1d6 < field3110))
+                            ((cpuDecisionRoll < 0x212 && (0x1d6 < cpuDecisionRoll))
                             )) {
-                            field3114 = 10;
+                            cpuBehaviorState = 10;
                             return;
                         }
-                        if (((distance.forward > 180.0) && (field3110 < 0x230)) &&
-                            (0x226 < field3110)) {
+                        if (((distance.forward > 180.0) && (cpuDecisionRoll < 0x230)) &&
+                            (0x226 < cpuDecisionRoll)) {
                             recognizedCommand = 10;
                             return;
                         }
-                        if (((distance.forward < 100.0) && (field3110 < 0x23a)) &&
-                            (0x230 < field3110)) {
+                        if (((distance.forward < 100.0) && (cpuDecisionRoll < 0x23a)) &&
+                            (0x230 < cpuDecisionRoll)) {
 
                             recognizedCommand = ((unsigned short)RandomRange(0,3)) + 0x65;
                             return;
                         }
-                        if (((distance.forward > 100.0) && (field3110 < 0x24e)) &&
-                            (0x23a < field3110)) {
+                        if (((distance.forward > 100.0) && (cpuDecisionRoll < 0x24e)) &&
+                            (0x23a < cpuDecisionRoll)) {
                             recognizedCommand = 10;
                             return;
                         }
-                        if (((distance.forward > 100.0) && (field3110 < 0x262)) &&
-                            (0x24e < field3110)) {
+                        if (((distance.forward > 100.0) && (cpuDecisionRoll < 0x262)) &&
+                            (0x24e < cpuDecisionRoll)) {
                             recognizedCommand = 0xb;
                             return;
                         }
-                        if ((((field3110 < 0x2ee) && (700 < field3110)
+                        if ((((cpuDecisionRoll < 0x2ee) && (700 < cpuDecisionRoll)
                             ) && (0x31 < (*opponentSlot)->actionState)) &&
                             (((*opponentSlot)->actionState < 0x9c &&
                             (distance.forward > 100.0)))) {
-                            field3114 = 5;
+                            cpuBehaviorState = 5;
                             return;
                         }
                     }
                     if ((*opponentSlot)->positionY < 0.0) {
                         if ((((*opponentSlot)->velocityY < 0.0) &&
                             (distance.forward < 80.0)) &&
-                            ((distance.vertical < 120.0 && (field3110 < 10)))) {
+                            ((distance.vertical < 120.0 && (cpuDecisionRoll < 10)))) {
                             inputY = 0xff;
                             inputX = -facing;
                             return;
                         }
                         if ((*opponentSlot)->velocityY > 0.0) {
                             if ((((distance.forward < 80.0) && (distance.vertical < 90.0)) &&
-                                (field3110 < 6)) &&
-                                ((field0118 > 500.0 ||
-                                ('\0' < field0120)))) {
+                                (cpuDecisionRoll < 6)) &&
+                                ((icGauge > 500.0 ||
+                                ('\0' < icActive)))) {
                                 recognizedCommand = 0x16;
                                 return;
                             }
                             if ((distance.forward < 80.0) && (distance.vertical < 90.0)) {
 
-                                if (field3110 < (int)((field0118 > 500.0) ||
-                                    ('\0' < field0120)) * 8 + 10) {
+                                if (cpuDecisionRoll < (int)((icGauge > 500.0) ||
+                                    ('\0' < icActive)) * 8 + 10) {
                                     recognizedCommand = 0x14;
                                     return;
                                 }
                             }
-                            if ((((distance.forward < 60.0) && (field3110 < 0x136)) &&
-                                (300 < field3110)) &&
+                            if ((((distance.forward < 60.0) && (cpuDecisionRoll < 0x136)) &&
+                                (300 < cpuDecisionRoll)) &&
                                 ((distance.vertical > 100.0 && (meter == 3000)))) {
                                 recognizedCommand = 0x66;
                                 return;
                             }
-                            if (((distance.forward < 60.0) && (field3110 < 0x140)) &&
-                                ((0x136 < field3110 &&
+                            if (((distance.forward < 60.0) && (cpuDecisionRoll < 0x140)) &&
+                                ((0x136 < cpuDecisionRoll &&
                                 ((distance.vertical > 200.0 && (meter >= 1000)))))) {
 
                                 recognizedCommand = ((unsigned short)RandomRange(0,2)) + 100;
@@ -1073,25 +1073,25 @@ void Character02::Slot05()
                     }
                 }
                 if ((positionY < 0.0) &&
-                    (field3114 != 3)) {
+                    (cpuBehaviorState != 3)) {
                     if ((*opponentSlot)->positionY == 0.0) {
                         if (((distance.forward < 80.0) && (distance.vertical < 100.0)) &&
-                            (field3110 < 100)) {
+                            (cpuDecisionRoll < 100)) {
                             buttonPulse[0] = 1;
                             return;
                         }
                         if ((((distance.forward < 80.0) && (distance.vertical > 90.0)) &&
                             ((distance.vertical < 80.0 &&
                             (((*opponentSlot)->positionY <
-                            positionY && (100 < field3110)))))) &&
-                            (field3110 < 0xb4)) {
+                            positionY && (100 < cpuDecisionRoll)))))) &&
+                            (cpuDecisionRoll < 0xb4)) {
                             buttonPulse[1] = 1;
                             return;
                         }
                         if (((((distance.forward > 80.0) && (distance.forward < 110.0)) &&
                             (distance.vertical > 100.0)) &&
-                            ((distance.vertical < 130.0 && (0xb4 < field3110)))) &&
-                            (field3110 < 0xf0)) {
+                            ((distance.vertical < 130.0 && (0xb4 < cpuDecisionRoll)))) &&
+                            (cpuDecisionRoll < 0xf0)) {
                             buttonPulse[2] = 1;
                             return;
                         }
@@ -1100,13 +1100,13 @@ void Character02::Slot05()
                         if (((distance.forward < 80.0) && (distance.vertical < 100.0)) &&
                             ((positionY <
                             (*opponentSlot)->positionY &&
-                            (field3110 < 0x14)))) {
+                            (cpuDecisionRoll < 0x14)))) {
                             buttonPulse[0] = 1;
                             return;
                         }
                         if ((((distance.forward > 20.0) && (distance.forward < 90.0)) &&
                             (distance.vertical > 90.0)) &&
-                            ((0x14 < field3110 && (field3110 < 0x28))))
+                            ((0x14 < cpuDecisionRoll && (cpuDecisionRoll < 0x28))))
                         {
                             buttonPulse[1] = 1;
                             return;
@@ -1116,16 +1116,16 @@ void Character02::Slot05()
                             (((distance.vertical < 100.0 &&
                             (positionY <
                             (*opponentSlot)->positionY)) &&
-                            (0x28 < field3110)))))) &&
-                            (field3110 < 0x32)) {
+                            (0x28 < cpuDecisionRoll)))))) &&
+                            (cpuDecisionRoll < 0x32)) {
                             buttonPulse[2] = 1;
                             return;
                         }
                         if (((distance.forward > 90.0) && (distance.forward < 130.0)) &&
                             ((((distance.vertical > 40.0 &&
                             ((distance.vertical < 120.0 &&
-                            (positionY > (*opponentSlot)->positionY)))) && (0x32 < field3110))
-                            && (field3110 < 0x41)))) {
+                            (positionY > (*opponentSlot)->positionY)))) && (0x32 < cpuDecisionRoll))
+                            && (cpuDecisionRoll < 0x41)))) {
                             buttonPulse[2] = 1;
                             inputX = facing;
                             return;
@@ -1136,19 +1136,19 @@ void Character02::Slot05()
             if (actionState < 50 &&
                 (((*opponentSlot)->actionState > 149 && (*opponentSlot)->actionState < 156) ||
                 ((*opponentSlot)->actionState > 49 && (*opponentSlot)->actionState < 59)) &&
-                positionY == 0.0 && (float)(unsigned short)RandomRange(0, 100) < 5.0f * field00a8 &&
+                positionY == 0.0 && (float)(unsigned short)RandomRange(0, 100) < 5.0f * cpuDifficultyLevel &&
                 distance.forward > 120.0) {
                 recognizedCommand = (unsigned short)(facing == 1);
                 return;
             }
             if ((unsigned short)RandomRange(0, 1000) < 2 && distance.forward > 90.0) {
-                field3114 = 4;
+                cpuBehaviorState = 4;
                 return;
             }
             if ((unsigned short)RandomRange(0, 100) < 4) {
-                if ((float)(unsigned short)RandomRange(0, 100) < 8.0f * field00a8) {
-                    field3114 = 3;
-                } else { field3114 = 0; }
+                if ((float)(unsigned short)RandomRange(0, 100) < 8.0f * cpuDifficultyLevel) {
+                    cpuBehaviorState = 3;
+                } else { cpuBehaviorState = 0; }
                 if (((distance.forward > 180.0) && (positionY == 0.0))
                     && ( (unsigned short)RandomRange(0, 100) < 2)) {
                     inputX = 0;

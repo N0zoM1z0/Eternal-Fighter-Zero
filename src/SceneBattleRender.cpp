@@ -290,36 +290,36 @@ void Scene3::RenderHud()
             work.destination = MakeSurfaceRect(0xb4, 0xe0, work.width, 4);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[0]->field0120 == '\0') {
-            if (secondary[0]->field0118 < 500.0) {
-                work.width = (int)(60.0 * secondary[0]->field0118 * 2 / 1000.0);
+        if (secondary[0]->icActive == '\0') {
+            if (secondary[0]->icGauge < 500.0) {
+                work.width = (int)(60.0 * secondary[0]->icGauge * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c - work.width, 0x66, work.width, 2);
             } else {
                 work.source = MakeSurfaceRect(0, 0x66, 0x3c, 2);
                 work.destination = MakeSurfaceRect(0x4f, 0xe8, 0x3c, 2);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-                work.width = (int)((secondary[0]->field0118 - 500.0) * 60.0 * 2 / 1000.0);
+                work.width = (int)((secondary[0]->icGauge - 500.0) * 60.0 * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c - work.width, 100, work.width, 2);
             }
         } else {
-            work.width = (int)(60.0 * secondary[0]->field0118 / 1000.0);
+            work.width = (int)(60.0 * secondary[0]->icGauge / 1000.0);
             work.source = MakeSurfaceRect(0x3c - work.width, ((secondary[0]->field30f0 % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
         }
         work.destination = MakeSurfaceRect(0x8b - work.width, 0xe8, work.width, 2);
         videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-        if (secondary[1]->field0120 == '\0') {
-            if (secondary[1]->field0118 < 500.0) {
-                work.width = (int)(60.0 * secondary[1]->field0118 * 2 / 1000.0);
+        if (secondary[1]->icActive == '\0') {
+            if (secondary[1]->icGauge < 500.0) {
+                work.width = (int)(60.0 * secondary[1]->icGauge * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c, 0x66, work.width, 2);
             } else {
                 work.source = MakeSurfaceRect(0x3c, 0x66, 0x3c, 2);
                 work.destination = MakeSurfaceRect(0xb5, 0xe8, 0x3c, 2);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-                work.width = (int)((secondary[1]->field0118 - 500.0) * 60.0 * 2 / 1000.0);
+                work.width = (int)((secondary[1]->icGauge - 500.0) * 60.0 * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c, 100, work.width, 2);
             }
         } else {
-            work.width = (int)(60.0 * secondary[1]->field0118 / 1000.0);
+            work.width = (int)(60.0 * secondary[1]->icGauge / 1000.0);
             work.source = MakeSurfaceRect(0x3c, ((secondary[1]->field30f0 % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
         }
         work.destination = MakeSurfaceRect(0xb5, 0xe8, work.width, 2);

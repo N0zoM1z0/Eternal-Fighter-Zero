@@ -363,15 +363,15 @@ void Character03::Slot06()
         return;
 
     case 50: // Original block 0x005E9378: grounded recoil level 1
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -401,15 +401,15 @@ void Character03::Slot06()
         return;
 
     case 51: // Original block 0x005E9569: grounded recoil level 2
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -439,15 +439,15 @@ void Character03::Slot06()
         return;
 
     case 52: // Original block 0x005E975A: grounded recoil level 3
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -477,15 +477,15 @@ void Character03::Slot06()
         return;
 
     case 53: // Original block 0x005e994b: grounded recoil continuation 1
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -513,15 +513,15 @@ void Character03::Slot06()
         return;
 
     case 54: // Original block 0x005e9b3c: grounded recoil continuation 2
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -549,15 +549,15 @@ void Character03::Slot06()
         return;
 
     case 55: // Original block 0x005e9d2d: grounded recoil continuation 3
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -585,15 +585,15 @@ void Character03::Slot06()
         return;
 
     case 56: // Original block 0x005E9F1E: recoil returning directly to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -621,15 +621,15 @@ void Character03::Slot06()
         return;
 
     case 57: // Original block 0x5ea0f7: stronger recoil returning to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -657,15 +657,15 @@ void Character03::Slot06()
         return;
 
     case 58: // Original block 0x5ea2d0: stronger recoil returning to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -693,8 +693,8 @@ void Character03::Slot06()
         return;
 
     case 59: // Original block 0x005EA4A9: airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -737,8 +737,8 @@ void Character03::Slot06()
         return;
 
     case 60: // Original block 0x5ea6a8: stronger airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -781,8 +781,8 @@ void Character03::Slot06()
         return;
 
     case 61: // Original block 0x5ea8a7: stronger airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -825,8 +825,8 @@ void Character03::Slot06()
         return;
 
     case 62: // Original block 0x005EAAA6: unclamped airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -864,8 +864,8 @@ void Character03::Slot06()
         return;
 
     case 63: // Original block 0x005EAC5D: direct-velocity aerial hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -903,8 +903,8 @@ void Character03::Slot06()
         return;
 
     case 64: // Original block 0x005EAE08: wall-aware airborne reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -952,8 +952,8 @@ void Character03::Slot06()
         return;
 
     case 65: // Original block 0x005EB039: stronger wall-aware airborne reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -1001,8 +1001,8 @@ void Character03::Slot06()
         return;
 
     case 66: // Original block 0x005EB26A: unclamped wall-aware airborne reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -1045,8 +1045,8 @@ void Character03::Slot06()
         return;
 
     case 67: // Original block 0x005EB453: direct-speed wall-contact reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -1089,8 +1089,8 @@ void Character03::Slot06()
         return;
 
     case 68: // Original block 0x005EB630: collision-cancelled airborne recovery
-        if (field0120 != 0) {
-            field0118 -= 1.5;
+        if (icActive != 0) {
+            icGauge -= 1.5;
         }
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
@@ -1121,8 +1121,8 @@ void Character03::Slot06()
         return;
 
     case 69: // Original block 0x005EB76C: airborne recovery without wall cancel
-        if (field0120 != 0) {
-            field0118 -= 1.5;
+        if (icActive != 0) {
+            icGauge -= 1.5;
         }
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
@@ -1148,8 +1148,8 @@ void Character03::Slot06()
         return;
 
     case 70: // Original block 0x005EB881: wall recovery with global effect
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             meter = (short)(meter + 30);
@@ -1189,8 +1189,8 @@ void Character03::Slot06()
         return;
 
     case 71: // Original block 0x005EBA61: high-gravity direct-speed air reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -1228,8 +1228,8 @@ void Character03::Slot06()
         return;
 
     case 72: // Original block 0x005EBC0C: grounded recoil with stage pushback
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1255,8 +1255,8 @@ void Character03::Slot06()
         return;
 
     case 73: // Original block 0x005EBD61: separate grounded recoil continuation
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1282,8 +1282,8 @@ void Character03::Slot06()
         return;
 
     case 74: // Original block 0x005EBEB6: grounded recoil to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1306,14 +1306,14 @@ void Character03::Slot06()
         return;
 
     case 75: // Original block 0x005EBFF3: forward grounded recoil
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1346,14 +1346,14 @@ void Character03::Slot06()
         return;
 
     case 76: // Original block 0x005EC1F0: independent duplicate of recoil 75
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1386,14 +1386,14 @@ void Character03::Slot06()
         return;
 
     case 77: // Original block 0x005EC3ED: recoil ends in crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1423,8 +1423,8 @@ void Character03::Slot06()
         return;
 
     case 81: // Original block 0x005EC5D2: airborne recoil and local hit effect
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             effect.type = 499;
@@ -1464,8 +1464,8 @@ void Character03::Slot06()
         return;
 
     case 82: // Original block 0x005EC7B7: repeated airborne lift and knockback
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             pendingContextSoundSlot = 30;
@@ -1523,8 +1523,8 @@ void Character03::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityY = -1.5;
@@ -1576,8 +1576,8 @@ void Character03::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityY = -1.5;
@@ -1629,8 +1629,8 @@ void Character03::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityX = knockbackVelocityX;
@@ -1675,8 +1675,8 @@ void Character03::Slot06()
             }
             // Unlike state 85, this launch is suppressed after its first use.
             if (field3138 == 0) {
-                if (field0120 != 0) {
-                    field0118 -= 30.0;
+                if (icActive != 0) {
+                    icGauge -= 30.0;
                 }
                 pendingContextSoundSlot = 33;
                 velocityX = knockbackVelocityX;
@@ -2381,10 +2381,10 @@ void Character03::Slot06()
             dashMomentumFlag = 0;
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale += field0118 * 5.0;
+            if (icActive == 1) {
+                comboDamageScale += icGauge * 5.0;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 90;
             SetTint(0xb0, 3);
         }
@@ -2524,10 +2524,10 @@ void Character03::Slot06()
             field313c = (int)(velocityY * 100.0);
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale += field0118 * 5.0;
+            if (icActive == 1) {
+                comboDamageScale += icGauge * 5.0;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 90;
             SetTint(0xb0, 3);
         }
@@ -2633,7 +2633,7 @@ void Character03::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2677,7 +2677,7 @@ void Character03::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2819,7 +2819,7 @@ void Character03::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2866,7 +2866,7 @@ void Character03::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2954,7 +2954,7 @@ void Character03::Slot06()
 
     case 207: // Original block 0x005F0669: aerial attack with jump cancel
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -2995,7 +2995,7 @@ void Character03::Slot06()
 
     case 208: // Original block 0x005F0840: aerial attack with jump cancel
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -3036,7 +3036,7 @@ void Character03::Slot06()
 
     case 209: // Original block 0x005F0A17: repeated aerial local attack
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -3130,7 +3130,7 @@ void Character03::Slot06()
 
     case 211: // Original block 0x005F0E5C: airborne pose-5 local hit effect
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -3732,10 +3732,10 @@ void Character03::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = (short)(meter + 45);
-            if (field0120 == 0) {
-                field0118 -= 500.0;
+            if (icActive == 0) {
+                icGauge -= 500.0;
             } else {
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             }
             effect.type = 33;
             effect.palette = 11;
@@ -3845,10 +3845,10 @@ void Character03::Slot06()
             dashMomentumFlag = 0;
             ResetFrame();
             meter = (short)(meter + 45);
-            if (field0120 == 0) {
-                field0118 -= 500.0;
+            if (icActive == 0) {
+                icGauge -= 500.0;
             } else {
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             }
             effect.type = 33;
             effect.palette = 11;
@@ -3988,10 +3988,10 @@ void Character03::Slot06()
         if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
-            if (field0120 == 0) {
-                field0118 -= 500.0;
+            if (icActive == 0) {
+                icGauge -= 500.0;
             } else {
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             }
             effect.type = 33;
             effect.palette = 11;
@@ -4151,10 +4151,10 @@ void Character03::Slot06()
         if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
-            if (field0120 == 0) {
-                field0118 -= 500.0;
+            if (icActive == 0) {
+                icGauge -= 500.0;
             } else {
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             }
             effect.type = 33;
             effect.palette = 11;

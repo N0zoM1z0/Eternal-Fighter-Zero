@@ -353,15 +353,15 @@ void Character20::Slot06()
         return;
 
     case 50: // Native-checked Kano recoil level 1 0x005E9378: grounded recoil level 1
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -391,15 +391,15 @@ void Character20::Slot06()
         return;
 
     case 51: // Native-checked Kano level 2 recoil 0x005E9569: grounded recoil level 2
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -429,15 +429,15 @@ void Character20::Slot06()
         return;
 
     case 52: // Native-checked Kano level 3 recoil 0x005E975A: grounded recoil level 3
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -467,15 +467,15 @@ void Character20::Slot06()
         return;
 
     case 53: // Native-checked Kano level 4 recoil 0x005e994b: grounded recoil continuation 1
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -503,15 +503,15 @@ void Character20::Slot06()
         return;
 
     case 54: // Native-checked Kano level 5 recoil 0x005e9b3c: grounded recoil continuation 2
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -539,14 +539,14 @@ void Character20::Slot06()
         return;
 
     case 55: // Native-checked Kano recoil and edge pushback 0x005e9d2d: grounded recoil continuation 3
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -574,15 +574,15 @@ void Character20::Slot06()
         return;
 
     case 56: // Native-checked Kano level recoil 0x005E9F1E: recoil returning directly to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
-            if (field0120 != 0) {
-                field0118 -= 10.0;
+            if (icActive != 0) {
+                icGauge -= 10.0;
             }
         }
         velocityY = 0.0;
@@ -610,15 +610,15 @@ void Character20::Slot06()
         return;
 
     case 57: // Native-checked Kano level recoil 0x5ea0f7: stronger recoil returning to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
-            if (field0120 != 0) {
-                field0118 -= 20.0;
+            if (icActive != 0) {
+                icGauge -= 20.0;
             }
         }
         velocityY = 0.0;
@@ -646,15 +646,15 @@ void Character20::Slot06()
         return;
 
     case 58: // Native-checked Kano level recoil 0x5ea2d0: stronger recoil returning to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
         }
         velocityY = 0.0;
@@ -682,8 +682,8 @@ void Character20::Slot06()
         return;
 
     case 59: // Native-checked Kano recoil 0x005EA4A9: airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -726,8 +726,8 @@ void Character20::Slot06()
         return;
 
     case 60: // Native-checked Kano recoil 0x5ea6a8: stronger airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -770,8 +770,8 @@ void Character20::Slot06()
         return;
 
     case 61: // Native-checked Kano recoil 0x5ea8a7: stronger airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -814,8 +814,8 @@ void Character20::Slot06()
         return;
 
     case 62: // Native-reviewed Kano: aerial knockback 0x005EAAA6: unclamped airborne hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -853,8 +853,8 @@ void Character20::Slot06()
         return;
 
     case 63: // Native-reviewed Kano: aerial knockback 0x005EAC5D: direct-velocity aerial hit reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -892,8 +892,8 @@ void Character20::Slot06()
         return;
 
     case 64: // Native-reviewed Kano: aerial knockback 0x005EAE08: wall-aware airborne reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -941,8 +941,8 @@ void Character20::Slot06()
         return;
 
     case 65: // Native-reviewed Kano: aerial knockback 0x005EB039: stronger wall-aware airborne reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -990,8 +990,8 @@ void Character20::Slot06()
         return;
 
     case 66: // Native-reviewed Kano: aerial knockback 0x005EB26A: unclamped wall-aware airborne reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -1034,8 +1034,8 @@ void Character20::Slot06()
         return;
 
     case 67: // Native-reviewed Kano: aerial knockback 0x005EB453: direct-speed wall-contact reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame > 0 && CollisionSide() != 0) {
             actionState = 70;
@@ -1078,8 +1078,8 @@ void Character20::Slot06()
         return;
 
     case 68: // Native-reviewed Kano airborne recoil 0x005EB630: collision-cancelled airborne recovery
-        if (field0120 != 0) {
-            field0118 -= 1.5;
+        if (icActive != 0) {
+            icGauge -= 1.5;
         }
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
@@ -1110,8 +1110,8 @@ void Character20::Slot06()
         return;
 
     case 69: // Native-reviewed Kano airborne recoil 0x005EB76C: airborne recovery without wall cancel
-        if (field0120 != 0) {
-            field0118 -= 1.5;
+        if (icActive != 0) {
+            icGauge -= 1.5;
         }
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
@@ -1137,8 +1137,8 @@ void Character20::Slot06()
         return;
 
     case 70: // Native-reviewed Kano original wall/ground recovery 0x005EB881: wall recovery with global effect
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             meter = (short)(meter + 30);
@@ -1178,8 +1178,8 @@ void Character20::Slot06()
         return;
 
     case 71: // Native-reviewed Kano original wall/ground recovery 0x005EBA61: high-gravity direct-speed air reaction
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
@@ -1217,8 +1217,8 @@ void Character20::Slot06()
         return;
 
     case 72: // Native-reviewed Kano original wall/ground recovery 0x005EBC0C: grounded recoil with stage pushback
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1244,8 +1244,8 @@ void Character20::Slot06()
         return;
 
     case 73: // Native-reviewed Kano original wall/ground recovery 0x005EBD61: separate grounded recoil continuation
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1271,8 +1271,8 @@ void Character20::Slot06()
         return;
 
     case 74: // Native-reviewed Kano original wall/ground recovery 0x005EBEB6: grounded recoil to crouch
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         dashMomentumFlag = 0;
         velocityX = 0.0;
@@ -1295,14 +1295,14 @@ void Character20::Slot06()
         return;
 
     case 75: // Native-reviewed Kano: recoil and meter recovery 0x005EBFF3: forward grounded recoil
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1335,14 +1335,14 @@ void Character20::Slot06()
         return;
 
     case 76: // Native-reviewed Kano: recoil and meter recovery 0x005EC1F0: independent duplicate of recoil 75
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1375,14 +1375,14 @@ void Character20::Slot06()
         return;
 
     case 77: // Native-reviewed Kano: recoil and meter recovery 0x005EC3ED: recoil ends in crouch
-        if (field0120 != 0) {
-            field0118 -= 0.6;
+        if (icActive != 0) {
+            icGauge -= 0.6;
         }
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             velocityX = 2.2;
         }
@@ -1412,8 +1412,8 @@ void Character20::Slot06()
         return;
 
     case 81: // Native-reviewed Kano: special hit reaction 0x005EC5D2: airborne recoil and local hit effect
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0) {
             effect.type = 499;
@@ -1453,8 +1453,8 @@ void Character20::Slot06()
         return;
 
     case 82: // Native-reviewed Kano: special hit reaction 0x005EC7B7: repeated airborne lift and knockback
-        if (field0120 != 0) {
-            field0118 -= 0.8;
+        if (icActive != 0) {
+            icGauge -= 0.8;
         }
         if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             pendingContextSoundSlot = 30;
@@ -1512,8 +1512,8 @@ void Character20::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityY = -1.5;
@@ -1565,8 +1565,8 @@ void Character20::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityY = -1.5;
@@ -1618,8 +1618,8 @@ void Character20::Slot06()
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
-            if (field0120 != 0) {
-                field0118 -= 30.0;
+            if (icActive != 0) {
+                icGauge -= 30.0;
             }
             pendingContextSoundSlot = 33;
             velocityX = knockbackVelocityX;
@@ -1664,8 +1664,8 @@ void Character20::Slot06()
             }
             // Unlike state 85, this launch is suppressed after its first use.
             if (field3138 == 0) {
-                if (field0120 != 0) {
-                    field0118 -= 30.0;
+                if (icActive != 0) {
+                    icGauge -= 30.0;
                 }
                 pendingContextSoundSlot = 33;
                 velocityX = knockbackVelocityX;
@@ -2347,10 +2347,10 @@ void Character20::Slot06()
             dashMomentumFlag = 0;
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale += field0118 * 5.0;
+            if (icActive == 1) {
+                comboDamageScale += icGauge * 5.0;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 90;
             SetTint(0xb0, 3);
         }
@@ -2490,10 +2490,10 @@ void Character20::Slot06()
             field313c = (int)(velocityY * 100.0);
             velocityX = 0.0;
             velocityY = 0.0;
-            if (field0120 == 1) {
-                comboDamageScale += field0118 * 5.0;
+            if (icActive == 1) {
+                comboDamageScale += icGauge * 5.0;
             }
-            field0118 = 0.0;
+            icGauge = 0.0;
             hitstunFrames = 90;
             SetTint(0xb0, 3);
         }
@@ -2601,7 +2601,7 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2644,7 +2644,7 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult > 0 && attackCollisionResult != 6) {
             actionState = 4;
             if (inputX == facing) {
@@ -2717,7 +2717,7 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult == 3) {
             actionState = 4;
             if (inputX == facing) {
@@ -2760,7 +2760,7 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2806,7 +2806,7 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2) {
             actionState = 4;
             if (inputX == facing) {
@@ -2873,7 +2873,7 @@ void Character20::Slot06()
 
     case 207: // Native-reviewed Kano 0x0064A730 natural aerial jump cancel 0x005F0669: aerial attack with jump cancel
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -2913,7 +2913,7 @@ void Character20::Slot06()
 
     case 208: // Native-reviewed Kano 0x0064A8EF natural aerial jump cancel 0x005F0840: aerial attack with jump cancel
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -2955,7 +2955,7 @@ void Character20::Slot06()
 
     case 209: // Native-reviewed Kano 0x0064AADB: repeatable airborne multi-hit combo
         velocityY += gravity;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
             actionState = 14;
@@ -3321,7 +3321,7 @@ void Character20::Slot06()
     case 231: // Native-reviewed Kano original 0x0064BB60: jumping dash cancel and guarded hit
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult == 3) {
             actionState = 4;
             if (inputX == facing)
@@ -3359,7 +3359,7 @@ void Character20::Slot06()
     case 232: // Native-reviewed Kano original 0x0064BD15: jumping dash cancel and guarded hit
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && movementRestrictionLevel < 3 &&
             attackCollisionResult == 3) {
             actionState = 4;
             if (inputX == facing)
@@ -3630,10 +3630,10 @@ void Character20::Slot06()
             attackCollisionResult = 0;
             if (animationFrame == 3) {
                 remainingHitCount = 1;
-                if (field0120 == 0)
-                    field0118 -= 500.0;
+                if (icActive == 0)
+                    icGauge -= 500.0;
                 else
-                    field0118 -= 250.0;
+                    icGauge -= 250.0;
                 field3150 = 10000;
                 effect.type = 0x198;
                 effect.x = (double)(int)positionX;
@@ -3693,7 +3693,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 15 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -3761,7 +3761,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 15 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -3830,7 +3830,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 15 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -3883,7 +3883,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 16 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -3954,7 +3954,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 16 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -4050,7 +4050,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 16 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -4168,7 +4168,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 11 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -4237,7 +4237,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 11 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -4307,7 +4307,7 @@ void Character20::Slot06()
             return;
         }
         if (animationFrame > 11 && recognizedCommand == 13 &&
-            (field0118 >= 500.0 || field0120 > 0)) {
+            (icGauge >= 500.0 || icActive > 0)) {
             ResetPose();
             ResetFrame();
             actionState = 251;
@@ -4672,10 +4672,10 @@ void Character20::Slot06()
             gravity = 0.01;
             meter = (short)(meter + 45);
             field3138 = 3;
-            if (field0120 == 0)
-                field0118 -= 500.0;
+            if (icActive == 0)
+                icGauge -= 500.0;
             else
-                field0118 -= 250.0;
+                icGauge -= 250.0;
             effect.type = 0x21;
             effect.palette = 11;
             effect.x = (double)(int)positionX;

@@ -751,7 +751,7 @@ void Character16::Slot08()
 {
     if ((health <= 0 || (*opponentSlot)->health <= 0) && field3148 > 0) {
         field3148 = 0;
-        (*opponentSlot)->field015c = 0;
+        (*opponentSlot)->movementRestrictionLevel = 0;
     }
     if ((health <= 0 || (*opponentSlot)->health <= 0) && field0160 > 0) {
         if (actionState != 319)
@@ -766,7 +766,7 @@ void Character16::Slot08()
         (*opponentSlot)->SetCharacterTint(0xcb,3);
         --field3148;
         if (field3148 <= 0)
-            (*opponentSlot)->field015c = 0;
+            (*opponentSlot)->movementRestrictionLevel = 0;
     }
     if (field0160 > 0) {
         field3154 += 4 - field0160;

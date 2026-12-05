@@ -75,7 +75,7 @@ void Secondary::UpdateLocomotionState()
     }
     if (positionY >= 0.0 && actionState != 4 && actionState != 5 && actionState != 6
     && actionState != 10 && actionState != 11 && actionState != 12) {
-        if (field015c < 3 && inputY == -1) {
+        if (movementRestrictionLevel < 3 && inputY == -1) {
             FaceOpponent();
             if (recognizedCommand >= 3 && recognizedCommand <= 5) {
                 if (recognizedCommand == 3) {
@@ -206,8 +206,8 @@ void Secondary::InitializeState()
     damageTrailHealth = 9999;
     animatedHealth = 9999;
     meter = 0;
-    field0118 = 0.0;
-    field0120 = 0;
+    icGauge = 0.0;
+    icActive = 0;
     hitstunFrames = 0;
     airDashCount = 0;
     dashMomentumFlag = 0;
@@ -220,7 +220,7 @@ void Secondary::InitializeState()
     hitInvulnerabilityFrames = 0;
     field013e = 0;
     koDelayFrames = 0;
-    field015c = 0;
+    movementRestrictionLevel = 0;
     field0160 = 0;
     attackCollisionResult = 0;
     hitstopFrames = 0;
@@ -300,11 +300,11 @@ void Secondary::DispatchState()
                 health = field30ee;
                 if (field30ec > 0) {
                     if (field30ec < 1000) {
-                        field0118 = field30ec;
-                        field0120 = 0;
+                        icGauge = field30ec;
+                        icActive = 0;
                     } else {
-                        field0118 = 2000 - field30ec;
-                        field0120 = 1;
+                        icGauge = 2000 - field30ec;
+                        icActive = 1;
                     }
                 }
             }
@@ -385,14 +385,14 @@ void Secondary::UpdateTimers()
         else field013e = 0;
         if (koDelayFrames > 0) --koDelayFrames;
         else koDelayFrames = 0;
-        field0118 = double((IsStateGroupA() + 1) * (IsStateGroupB() == 0 && field0120 == 0)
-        * ((field0118 < 500.0) * 2 + 1)) / 10.0 + field0118;
-        if (field0118 >= 1000.0 && field0120 == 0) {
-            field0120 = 1;
-            field0118 = 1000.0;
-        } else if (field0118 <= 0.0) {
-            field0120 = 0;
-            field0118 = 0.0;
+        icGauge = double((IsStateGroupA() + 1) * (IsStateGroupB() == 0 && icActive == 0)
+        * ((icGauge < 500.0) * 2 + 1)) / 10.0 + icGauge;
+        if (icGauge >= 1000.0 && icActive == 0) {
+            icActive = 1;
+            icGauge = 1000.0;
+        } else if (icGauge <= 0.0) {
+            icActive = 0;
+            icGauge = 0.0;
         }
         i = effectRead;
         while (i != effectWrite) {
@@ -420,8 +420,8 @@ void Secondary::UpdateTimers()
     ClampState:
     if (meter < 0) meter = 0;
     else if (meter > 3000) meter = 3000;
-    if (field0118 < 0.0) field0118 = 0.0;
-    else if (field0118 > 1000.0) field0118 = 1000.0;
+    if (icGauge < 0.0) icGauge = 0.0;
+    else if (icGauge > 1000.0) icGauge = 1000.0;
     --field30f0;
     if (field30f0 <= 0) field30f0 = 12600;
     if (comboDisplayTimer > 0 && comboHitCount == 0) --comboDisplayTimer;
@@ -452,7 +452,7 @@ int Secondary::GuardInput(const SecondaryFrame *attack)
         if (contextOwner->gameMode == 1) {
             if (contextOwner->counter1348 == 0) return 0;
         } else {
-            if (float(std::rand()) > field00a8 * 10000.0f) return 0;
+            if (float(std::rand()) > cpuDifficultyLevel * 10000.0f) return 0;
             if ((attack->attackFlags & 1) == 0) inputY = 1;
             else if ((attack->attackFlags & 2) == 0) inputY = 0;
         }
@@ -491,10 +491,10 @@ int Secondary::IsStateGroupC()
 
 double Secondary::DamageFactor()
 {
-    if (contextOwner->gameMode == 2) return field0118 / 10000.0 + 1.0;
-    else if ((char)contextOwner->damageScaleSetting == 1) return (field0118 / 10000.0 + 1.0) / 2.0;
-    else if ((char)contextOwner->damageScaleSetting == 2) return field0118 / 10000.0 + 1.0;
-    else return (field0118 / 10000.0 + 1.0) * 2.0;
+    if (contextOwner->gameMode == 2) return icGauge / 10000.0 + 1.0;
+    else if ((char)contextOwner->damageScaleSetting == 1) return (icGauge / 10000.0 + 1.0) / 2.0;
+    else if ((char)contextOwner->damageScaleSetting == 2) return icGauge / 10000.0 + 1.0;
+    else return (icGauge / 10000.0 + 1.0) * 2.0;
 }
 
 double Secondary::HealthFactor()

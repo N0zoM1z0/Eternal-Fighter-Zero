@@ -212,7 +212,7 @@ public:
     unsigned char unknown_008f[0x5];
     char resourceName[16];
     int cpuControlled;
-    float field00a8;
+    float cpuDifficultyLevel;
     char roundsWon;
     unsigned char unknown_00ad[0x3];
     double field00b0;
@@ -230,8 +230,8 @@ public:
     int field010c;
     int field0110;
     unsigned char unknown_0114[0x4];
-    double field0118;
-    char field0120;
+    double icGauge;
+    char icActive;
     unsigned char unknown_0121[3];
     short field0124;
     unsigned char unknown_0126[2];
@@ -255,7 +255,7 @@ public:
     char field0159;
     unsigned char field015a;
     unsigned char unknown_015b[0x1];
-    int field015c;
+    int movementRestrictionLevel;
     int field0160;
     SecondarySequence * sequences;
     int field0168;

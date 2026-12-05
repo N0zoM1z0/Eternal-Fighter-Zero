@@ -1,10 +1,13 @@
 # EFZ receiving-agent handoff
 
 Start with [AGENTS.md](../AGENTS.md) (working rules, commit prefix, limits),
-[generated progress](PROGRESS.md), then this file. Durable findings and
-failed hypotheses live in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md); the
-whole-product link is described in
-[workbench/product-link/README.md](../workbench/product-link/README.md).
+[generated progress](PROGRESS.md), [source map](SOURCE_MAP.md),
+[semantic index](SEMANTIC_INDEX.md), then this file. Durable findings and
+failed hypotheses live in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md); semantic
+readability rules and completed batches live in
+[SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md) and
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md); the whole-product link is
+described in [workbench/product-link/README.md](../workbench/product-link/README.md).
 Older KB sections describe the state at the time they were written; where they
 call linking, data placement or runtime "open", this file supersedes them.
 

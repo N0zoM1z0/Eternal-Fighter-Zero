@@ -135,7 +135,7 @@ void Character23::Slot04()
     if (stateGroupCBufferedInput == '\0') {
         stateGroupCBufferFrames = 0;
     }
-    if ((recognizedCommand == 0x34) && (((((field0118 >= 500.0 || ('\0' < (char)field0120)) && (1 < attackCollisionResult)) &&
+    if ((recognizedCommand == 0x34) && (((((icGauge >= 500.0 || ('\0' < (char)icActive)) && (1 < attackCollisionResult)) &&
         ((attackCollisionResult != 6 && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))) &&
         (sequences[actionState].cancelThreshold <= sequences[167].cancelRank)))) {
         ResetPose();
@@ -146,7 +146,7 @@ actionState = 0xab;
 }
 return;
     }
-    if (field015c < 2) {
+    if (movementRestrictionLevel < 2) {
         if ((((health < 0xd05) && (recognizedCommand == 0x5d)) && ((meter >= 3000 && (((positionY == 0.0 &&
             (attackCollisionResult != 6)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)))))) &&
             (sequences[actionState].cancelThreshold <= sequences[316].cancelRank)) {
@@ -245,7 +245,7 @@ return;
             actionState = 0x133;
             return;
         }
-        if (((((field3150 == 0) && (recognizedCommand == 0x48)) && (((field0118 >= 500.0 || (('\0' < (char)field0120
+        if (((((field3150 == 0) && (recognizedCommand == 0x48)) && (((icGauge >= 500.0 || (('\0' < (char)icActive
             || (0 < field3464)))) && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY
             == 0.0)))))) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState <
             200)))) && ((sequences[actionState].cancelThreshold <= sequences[258].cancelRank && (((((double)(field3148
@@ -289,7 +289,7 @@ actionState = 0x139;
 }
 return;
         }
-        if ((((recognizedCommand == 0x16) && ((field0118 >= 500.0 || ('\0' < (char)field0120)))) &&
+        if ((((recognizedCommand == 0x16) && ((icGauge >= 500.0 || ('\0' < (char)icActive)))) &&
             ((sequences[actionState].data[animationFrame].frameFlags & 8) > 0)) && (((((actionState >= 200 && (attackCollisionResult
             >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && (sequences[actionState].cancelThreshold <=
             sequences[261].cancelRank)))) {
@@ -323,7 +323,7 @@ actionState = 0x106;
 }
 return;
         }
-        if ((((field3474 == 0) && (recognizedCommand == 0x20)) && ((field0118 >= 500.0 || ('\0' < (char)field0120))))
+        if ((((field3474 == 0) && (recognizedCommand == 0x20)) && ((icGauge >= 500.0 || ('\0' < (char)icActive))))
             && (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (((((actionState >= 200 &&
             (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && ((sequences[actionState].cancelThreshold
             <= sequences[252].cancelRank && (positionY == 0.0)))))))) {
@@ -332,7 +332,7 @@ return;
             actionState = 0xfc;
             return;
         }
-        if (((recognizedCommand == 0x3e) && ((field0118 >= 500.0 || ('\0' < (char)field0120)))) &&
+        if (((recognizedCommand == 0x3e) && ((icGauge >= 500.0 || ('\0' < (char)icActive)))) &&
             (((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (((((actionState >= 200 && (attackCollisionResult
             >= 2)) && (attackCollisionResult != 6)) || (actionState < 200)) && ((sequences[actionState].cancelThreshold <=
             sequences[267].cancelRank && (positionY == 0.0)))))))) {
@@ -375,7 +375,7 @@ return;
             actionState = 0xfa;
             return;
         }
-        if ((((field3480 == 0) && (recognizedCommand == 0xc)) && ((field0118 >= 500.0 || ('\0' < (char)field0120))))
+        if ((((field3480 == 0) && (recognizedCommand == 0xc)) && ((icGauge >= 500.0 || ('\0' < (char)icActive))))
             && (((((sequences[actionState].data[animationFrame].frameFlags & 8) > 0 && (positionY == 0.0)) &&
             (((actionState >= 200 && ((attackCollisionResult >= 2 && (attackCollisionResult != 6)))) || (actionState < 200)))) &&
             (sequences[actionState].cancelThreshold <= sequences[255].cancelRank)))) {
@@ -402,7 +402,7 @@ return;
             return;
         }
     }
-    if ((field015c < 1) && ((recognizedCommand == 0 || (recognizedCommand == 1)))) {
+    if ((movementRestrictionLevel < 1) && ((recognizedCommand == 0 || (recognizedCommand == 1)))) {
         if ((positionY < 0.0) && (airDashCount < 1)) {
             if (((((((*opponentSlot)->positionX - positionX) * (double)(1 - recognizedCommand * 2) < 0.0 ) || ((0.0 ==
                 (*opponentSlot)->positionX - positionX && ((int)(char)facing == ((1 - recognizedCommand * 2) * -1)))))
@@ -465,7 +465,7 @@ return;
             }
         }
     }
-    if ((((((field015c < 3) && (recognizedCommand == 6)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) >
+    if ((((((movementRestrictionLevel < 3) && (recognizedCommand == 6)) && ((sequences[actionState].data[animationFrame].frameFlags & 8) >
         0)) && ((positionY < 0.0 && (airActionCount < 1)))) && (sequences[actionState].cancelThreshold <=
         sequences[14].cancelRank)) && ((((actionState >= 200 && (attackCollisionResult >= 2)) && (attackCollisionResult != 6)) ||
         (actionState < 200)))) {
