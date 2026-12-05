@@ -62,6 +62,7 @@ def whitespace():
 def main():
     checks = dict(
         syntax=syntax, declarations=declarations, ledgers=ledgers,
+        i18n=lambda: command(sys.executable, "scripts/generate-i18n.py", "--check"),
         progress=lambda: command(sys.executable, "scripts/progress.py", "--check"),
         whitespace=whitespace,
         oracle=lambda: command(sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"),

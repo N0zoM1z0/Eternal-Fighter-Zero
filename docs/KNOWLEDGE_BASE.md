@@ -95,9 +95,17 @@ Edition compiler, which has no optimizer); the four 0x60 C++ rows are LIBCMT's
 handler, delete, new and initsect, and the 112 C / 31 MASM rows are LIBCMT too.
 A `/GL` experiment yields 0x64 (LTCG), so the original is not LTCG. VC7.1 at
 `/Od` keeps duplicate string literals within one TU (no pooling), so
-duplicate strings say nothing about TU boundaries. The genuine Standard
-compiler files were recovered earlier (see "Kanna same-source genuine Standard
-compiler control"); the product has not yet been built with them.
+duplicate strings say nothing about TU boundaries. By operator decision
+(2026-12-05), the pinned compiler in `config/tools.lock.toml` now uses the
+genuine Standard Edition `cl.exe`, `c1.dll`, `c1xx.dll` and `c2.dll`
+(`VCSSTDD1.iso:PROGRAMF/MICROSOF/VC7/BIN`, installed in durable
+`.tools/msvc710-std-efz-verified/`). All 618 accepted units replay as strict
+zero-difference Exact under the Standard toolchain (`validate-tracking.py
+--check-proofs` passes), and the rebuilt executable keeps `.text`, `.data` and
+`.rsrc` byte-identical, restores `e_lfanew = 0x100` (with only `TimeDateStamp`
+differing in `0x100..0x400`), and matches all 12 Rich header rows in order and
+`(prod_id, build)` — leaving only the `(0x62, 3077)` object count (`191` vs
+`152`).
 
 One object has one `/GS` setting. Scene3's `PollKeyboard` and `ResetReplay`
 carry security cookies while `UpdateIntro` and `UpdateRound`, in the same

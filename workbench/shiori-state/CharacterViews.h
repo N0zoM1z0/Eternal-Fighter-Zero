@@ -140,9 +140,9 @@ public:
     virtual void InitializeState();
 };
 class Character08 : public Secondary {
-    int field3138, field313c, field3140, field3144;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive;
     unsigned char unknown_3148[4];
-    int field314c;
+    int auraTimer;
     unsigned char unknown_3150[0x3458 - 0x3150];
 public:
     Character08(Secondary **, Context *, Video *, Input *, Audio *, char);

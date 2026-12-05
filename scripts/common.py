@@ -27,9 +27,20 @@ def tree_digest(path: Path) -> str:
     return digest.hexdigest()
 
 
+_TOML_CACHE: dict[Path, tuple[tuple[int, int, int], dict]] = {}
+
+
 def load_toml(path: Path) -> dict:
-    with path.open("rb") as stream:
-        return tomllib.load(stream)
+    resolved = path.resolve()
+    stat = resolved.stat()
+    stamp = (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+    cached = _TOML_CACHE.get(resolved)
+    if cached is not None and cached[0] == stamp:
+        return cached[1]
+    with resolved.open("rb") as stream:
+        parsed = tomllib.load(stream)
+    _TOML_CACHE[resolved] = (stamp, parsed)
+    return parsed
 
 
 def record_digest(record: dict) -> str:

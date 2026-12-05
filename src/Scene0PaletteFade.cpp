@@ -12,7 +12,7 @@ void Scene0::FadeTitlePaletteOut()
     } clock;
     clock.lastTick = timeGetTime();
     clock.alternatingDelay = 0;
-    field0448 = 1;
+    paletteFading = 1;
     for (int frame = 20; frame >= 0; --frame) {
         Slot0();
         videoOwner->DarkenPalette(palette, 1, 0xc1, frame * 3 + 40);
@@ -22,7 +22,7 @@ void Scene0::FadeTitlePaletteOut()
         clock.lastTick = timeGetTime();
         clock.alternatingDelay = (clock.alternatingDelay == 0);
     }
-    field0448 = 0;
+    paletteFading = 0;
 }
 
 void Scene0::FadeTitlePaletteIn()
@@ -33,7 +33,7 @@ void Scene0::FadeTitlePaletteIn()
     } clock;
     clock.lastTick = timeGetTime();
     clock.alternatingDelay = 0;
-    field0448 = 1;
+    paletteFading = 1;
     for (int frame = 0; frame <= 20; ++frame) {
         Slot0();
         videoOwner->DarkenPalette(palette, 1, 0xc1, frame * 3 + 40);
@@ -43,5 +43,5 @@ void Scene0::FadeTitlePaletteIn()
         clock.lastTick = timeGetTime();
         clock.alternatingDelay = (clock.alternatingDelay == 0);
     }
-    field0448 = 0;
+    paletteFading = 0;
 }

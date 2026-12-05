@@ -16,20 +16,20 @@ void Character19::Slot06()
     unsigned short animationFrameCount;
     {
     EffectSpawn spawn;
-    frameDuration = this->patterns[this->field0008].frames[this->field000a].duration;
-    animationFrameCount = this->patterns[this->field0008].count;
+    frameDuration = this->patterns[this->actionState].frames[this->animationFrame].duration;
+    animationFrameCount = this->patterns[this->actionState].count;
     this->ResetLocalEffectSpawn(&spawn);
-    switch (this->field0008) {
+    switch (this->actionState) {
     default:
         this->dashMomentumFlag = 0;
         this->velocityX = 0.0;
         this->velocityY = 0.0;
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field000a = 0;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->animationFrame = 0;
             }
         }
         break;
@@ -38,12 +38,12 @@ void Character19::Slot06()
         this->dashMomentumFlag = 0;
         this->velocityX = 0.8;
         this->velocityY = 0.0;
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field000a = 0;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->animationFrame = 0;
             }
         }
         break;
@@ -51,12 +51,12 @@ void Character19::Slot06()
         this->dashMomentumFlag = 0;
         this->velocityX = -0.8;
         this->velocityY = 0.0;
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field000a = 0;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->animationFrame = 0;
             }
         }
         break;
@@ -65,32 +65,32 @@ void Character19::Slot06()
         this->velocityY = 0.0;
         this->dashMomentumFlag = 0;
         this->FaceOpponent();
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field000a = 0;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->animationFrame = 0;
             }
         }
         break;
     case 4:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->FaceOpponent();
                 this->velocityX = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -98,15 +98,15 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -116,16 +116,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -134,31 +134,31 @@ void Character19::Slot06()
                 }
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -2.5;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 4) {
+            if (this->animationFrame > 4) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0x0a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0x0a;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -166,21 +166,21 @@ void Character19::Slot06()
 
     case 5:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->FaceOpponent();
                 this->velocityX = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -188,16 +188,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -205,16 +205,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -223,32 +223,32 @@ void Character19::Slot06()
                 }
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -2.5;
                 this->velocityX = 1.5;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 6) {
+            if (this->animationFrame > 6) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0x0a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0x0a;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -256,21 +256,21 @@ void Character19::Slot06()
 
     case 6:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->FaceOpponent();
                 this->velocityX = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
                 if ((this->inputY == -1) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -278,16 +278,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -295,16 +295,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -313,32 +313,32 @@ void Character19::Slot06()
                 }
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -2.5;
                 this->velocityX = -1.5;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 6) {
+            if (this->animationFrame > 6) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0x0a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0x0a;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -349,12 +349,12 @@ void Character19::Slot06()
         this->velocityY = 0.0;
         this->dashMomentumFlag = 0;
         this->FaceOpponent();
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 0;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 0;
                 this->ResetPose();
             }
         }
@@ -365,12 +365,12 @@ void Character19::Slot06()
         this->velocityY = 0.0;
         this->dashMomentumFlag = 0;
         this->FaceOpponent();
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 3;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 3;
                 this->ResetPose();
             }
         }
@@ -379,16 +379,16 @@ void Character19::Slot06()
     case 9:
         {
             this->velocityY = this->velocityY + this->gravity;
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > 0) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > 0) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -396,16 +396,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -413,16 +413,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -431,19 +431,19 @@ void Character19::Slot06()
                 }
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = 0;
                 }
             }
 
             if (this->positionY + this->velocityY >= 0.0) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -453,38 +453,38 @@ void Character19::Slot06()
         {
             this->velocityY = this->velocityY + this->gravity;
             this->dashMomentumFlag = 0;
-            if (this->field3138 == 0) {
+            if (this->poseStateA == 0) {
                 this->velocityX = this->velocityX * 0.3;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
             }
             if (this->velocityY > 0.4) {
                 this->velocityY = 0.4;
             }
 
-            if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                 ++this->airActionCount;
-                this->field0008 = 0x0e;
+                this->actionState = 0x0e;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 0x0f;
+                    this->actionState = 0x0f;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 0x10;
+                    this->actionState = 0x10;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 break;
             } {
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -492,16 +492,16 @@ void Character19::Slot06()
                     }
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -509,19 +509,19 @@ void Character19::Slot06()
                     }
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field000a = 0;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->animationFrame = 0;
                     }
                 }
 
                 if (this->positionY + this->velocityY >= 0.0) {
                     this->positionY = 0.0;
                     this->pendingContextSoundSlot = 9;
-                    this->field0008 = 0x0d;
+                    this->actionState = 0x0d;
                     this->ResetPose();
                 }
             }
@@ -533,14 +533,14 @@ void Character19::Slot06()
         this->velocityY = 0.0;
         this->dashMomentumFlag = 0;
         this->FaceOpponent();
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 7;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 7;
                 if (this->inputY == 1) {
-                    this->field0008 = 3;
+                    this->actionState = 3;
                 }
                 this->ResetPose();
             }
@@ -549,21 +549,21 @@ void Character19::Slot06()
 
     case 14:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -571,16 +571,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -588,16 +588,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -607,32 +607,32 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -3.5;
                 this->velocityX = 0.0;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 2) {
+            if (this->animationFrame > 2) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -640,21 +640,21 @@ void Character19::Slot06()
 
     case 15:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -662,16 +662,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -679,16 +679,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -698,32 +698,32 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -2.5;
                 this->velocityX = 1.5;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 2) {
+            if (this->animationFrame > 2) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -731,21 +731,21 @@ void Character19::Slot06()
 
     case 16:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -753,16 +753,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -770,16 +770,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -789,32 +789,32 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -2.5;
                 this->velocityX = -1.5;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 1) {
+            if (this->animationFrame > 1) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -822,21 +822,21 @@ void Character19::Slot06()
 
     case 17:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -844,16 +844,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -861,16 +861,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -880,32 +880,32 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -0.5;
                 this->velocityX = 2.0;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 2) {
+            if (this->animationFrame > 2) {
                 this->velocityY = this->velocityY + 0.01;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -913,21 +913,21 @@ void Character19::Slot06()
 
     case 18:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -935,16 +935,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -952,16 +952,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -971,32 +971,32 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -0.5;
                 this->velocityX = 1.5;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 2) {
+            if (this->animationFrame > 2) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -1004,21 +1004,21 @@ void Character19::Slot06()
 
     case 19:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -1026,16 +1026,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -1043,16 +1043,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -1062,32 +1062,32 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -0.5;
                 this->velocityX = -2.0;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 1) {
+            if (this->animationFrame > 1) {
                 this->velocityY = this->velocityY + 0.01;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -1095,21 +1095,21 @@ void Character19::Slot06()
 
     case 20:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 0x0e;
+                    this->actionState = 0x0e;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x0f;
+                        this->actionState = 0x0f;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x10;
+                        this->actionState = 0x10;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -1117,16 +1117,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 0x12;
+                            this->actionState = 0x12;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 0x14;
+                            this->actionState = 0x14;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -1134,16 +1134,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 0x11;
+                        this->actionState = 0x11;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 0x13;
+                        this->actionState = 0x13;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -1153,78 +1153,78 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -0.5;
                 this->velocityX = -1.5;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 1) {
+            if (this->animationFrame > 1) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if ((this->positionY + this->velocityY >= 0.0) && (this->field000a > 3)) {
+            if ((this->positionY + this->velocityY >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
         break;
 
     case 47:
-        if ((this->field000a == 0) && (this->field000c == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0)) {
             this->velocityX = 0.0;
             this->gravity = 0.035;
         }
         this->velocityY = this->velocityY + this->gravity;
-        if (((this->positionY + this->velocityY) > 0.0) && (this->field000a < 2)) {
-            this->field000c = 0;
-            this->field000a = 2;
+        if (((this->positionY + this->velocityY) > 0.0) && (this->animationFrame < 2)) {
+            this->frameTick = 0;
+            this->animationFrame = 2;
             this->pendingContextSoundSlot = 7;
             this->positionY = 0.0;
             this->velocityY = 0.0;
             this->gravity = 0.0;
             this->velocityX = 0.0;
         }
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a == 2) {
-                this->field000a = this->field000a - 2;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame == 2) {
+                this->animationFrame = this->animationFrame - 2;
             }
-            if (this->field000a >= animationFrameCount) {
-                --this->field000a;
+            if (this->animationFrame >= animationFrameCount) {
+                --this->animationFrame;
             }
         }
         break;
 
     case 50:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 10;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.1;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 10.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 10.0;
                 }
             }
 
@@ -1242,14 +1242,14 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->ResetPose();
                 }
@@ -1259,17 +1259,17 @@ void Character19::Slot06()
 
     case 51:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 15;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.5;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 20.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 20.0;
                 }
             }
 
@@ -1287,14 +1287,14 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->ResetPose();
                 }
@@ -1304,17 +1304,17 @@ void Character19::Slot06()
 
     case 52:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 20;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.8;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 30.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 30.0;
                 }
             }
 
@@ -1332,14 +1332,14 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->ResetPose();
                 }
@@ -1349,17 +1349,17 @@ void Character19::Slot06()
 
     case 53:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 10;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.1;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 10.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 10.0;
                 }
             }
 
@@ -1377,14 +1377,14 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->ResetPose();
                 }
@@ -1394,17 +1394,17 @@ void Character19::Slot06()
 
     case 54:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 15;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.5;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 20.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 20.0;
                 }
             }
 
@@ -1422,14 +1422,14 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->ResetPose();
                 }
@@ -1439,17 +1439,17 @@ void Character19::Slot06()
 
     case 55:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 20;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.8;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 30.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 30.0;
                 }
             }
 
@@ -1467,14 +1467,14 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->ResetPose();
                 }
@@ -1484,17 +1484,17 @@ void Character19::Slot06()
 
     case 56:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 10;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.1;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 10.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 10.0;
                 }
             }
 
@@ -1512,12 +1512,12 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 3;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 3;
                     this->ResetPose();
                 }
             }
@@ -1526,17 +1526,17 @@ void Character19::Slot06()
 
     case 57:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 15;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.5;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 20.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 20.0;
                 }
             }
 
@@ -1554,12 +1554,12 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 3;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 3;
                     this->ResetPose();
                 }
             }
@@ -1568,17 +1568,17 @@ void Character19::Slot06()
 
     case 58:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.6;
             }
             this->dashMomentumFlag = 0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 20;
                 this->velocityX = (2.0 - (*this->opponentSlot)->comboDamageScale / 10000.0) *
                             -1.8;
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 30.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 30.0;
                 }
             }
 
@@ -1596,12 +1596,12 @@ void Character19::Slot06()
                 this->outgoingPushbackVelocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 3;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 3;
                     this->ResetPose();
                 }
             }
@@ -1610,13 +1610,13 @@ void Character19::Slot06()
 
     case 59:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
 
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
@@ -1629,32 +1629,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -1663,13 +1663,13 @@ void Character19::Slot06()
 
     case 60:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
 
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
@@ -1682,32 +1682,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -1716,13 +1716,13 @@ void Character19::Slot06()
 
     case 61:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
 
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
@@ -1735,32 +1735,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -1769,13 +1769,13 @@ void Character19::Slot06()
 
     case 62:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
 
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
@@ -1784,32 +1784,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -1818,13 +1818,13 @@ void Character19::Slot06()
 
     case 63:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
 
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
@@ -1833,32 +1833,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -1867,18 +1867,18 @@ void Character19::Slot06()
 
     case 64:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
-            if ((this->field000a > 0) &&
+            if ((this->animationFrame > 0) &&
                 this->CollisionSide()) {
-                this->field0008 = 0x46;
+                this->actionState = 0x46;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
@@ -1891,32 +1891,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -1925,18 +1925,18 @@ void Character19::Slot06()
 
     case 65:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
-            if ((this->field000a > 0) &&
+            if ((this->animationFrame > 0) &&
                 this->CollisionSide()) {
-                this->field0008 = 0x46;
+                this->actionState = 0x46;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
@@ -1949,32 +1949,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -1983,18 +1983,18 @@ void Character19::Slot06()
 
     case 66:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
-            if ((this->field000a > 0) &&
+            if ((this->animationFrame > 0) &&
                 this->CollisionSide()) {
-                this->field0008 = 0x46;
+                this->actionState = 0x46;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->velocityY * 0.75 + this->knockbackVelocityY;
@@ -2003,32 +2003,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -2037,18 +2037,18 @@ void Character19::Slot06()
 
     case 67:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
-            if ((this->field000a > 0) &&
+            if ((this->animationFrame > 0) &&
                 this->CollisionSide()) {
-                this->field0008 = 0x46;
+                this->actionState = 0x46;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
@@ -2057,32 +2057,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -2091,34 +2091,34 @@ void Character19::Slot06()
 
     case 68:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 1.5;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 1.5;
                 }
 
                 this->meter = this->meter + 3;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
-                ++this->field000c;
+                ++this->frameTick;
                 if (this->CollisionSide()) {
-                    this->field0008 = 0x46;
+                    this->actionState = 0x46;
                     this->ResetPose();
                     break;
                 } {
-            if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field000a = this->field000a - 2;
+            if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->animationFrame = this->animationFrame - 2;
                     }
                 }
 
                 if ((this->positionY + this->velocityY) >= 0.0) {
                     this->positionY = 0.0;
                     if (this->knockdownOnLanding != 0) {
-                        this->field0008 = 0x61;
+                        this->actionState = 0x61;
                         this->ResetPose();
                     } else {
-                        this->field0008 = 0x62;
+                        this->actionState = 0x62;
                         this->ResetPose();
                     }
                 }
@@ -2129,29 +2129,29 @@ void Character19::Slot06()
 
     case 69:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 1.5;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 1.5;
                 }
 
                 this->meter = this->meter + 3;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
-                ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field000a = this->field000a - 2;
+                ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->animationFrame = this->animationFrame - 2;
                     }
                 }
 
                 if ((this->positionY + this->velocityY) >= 0.0) {
                     this->positionY = 0.0;
                     if (this->knockdownOnLanding != 0) {
-                        this->field0008 = 0x61;
+                        this->actionState = 0x61;
                         this->ResetPose();
                     } else {
-                        this->field0008 = 0x62;
+                        this->actionState = 0x62;
                         this->ResetPose();
                     }
                 }
@@ -2159,12 +2159,12 @@ void Character19::Slot06()
         break;
 
     case 70:
-        if (this->field0120 != 0) {
-            this->field0118 = this->field0118 - 0.8;
+        if (this->icActive != 0) {
+            this->icGauge = this->icGauge - 0.8;
         }
-        if ((this->field000a == 0) && (this->field000c == 0) && (this->field3138 == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0) && (this->poseStateA == 0)) {
             this->meter = this->meter + 30;
-            this->field3138 = this->field3138 + 1;
+            this->poseStateA = this->poseStateA + 1;
             this->airActionLockFrames = this->airActionLockFrames + 0x78;
             this->velocityX = 0.5;
             this->velocityY = -2.5;
@@ -2178,21 +2178,21 @@ void Character19::Slot06()
             this->contextOwner->EmitEffect(&spawn);
         }
         this->velocityY = this->velocityY + this->gravity;
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a >= animationFrameCount) {
-                this->field000a = 0;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame >= animationFrameCount) {
+                this->animationFrame = 0;
             }
         }
-        if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+        if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
             this->positionY = 0.0;
             if (this->knockdownOnLanding != 0) {
-                this->field0008 = 0x61;
+                this->actionState = 0x61;
                 this->ResetPose();
             } else {
-                this->field0008 = 0x62;
+                this->actionState = 0x62;
                 this->ResetPose();
             }
         }
@@ -2200,13 +2200,13 @@ void Character19::Slot06()
 
     case 71:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
 
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
@@ -2215,32 +2215,32 @@ void Character19::Slot06()
             }
 
             if (this->velocityY <= 0.0) {
-                this->field000a = 1;
-                this->field000c = 0;
+                this->animationFrame = 1;
+                this->frameTick = 0;
             }
 
-            if ((this->velocityY >= 0.0) && (this->field000a <= 1)) {
-                this->field000a = 2;
-                this->field000c = 0;
+            if ((this->velocityY >= 0.0) && (this->animationFrame <= 1)) {
+                this->animationFrame = 2;
+                this->frameTick = 0;
             }
 
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -2249,8 +2249,8 @@ void Character19::Slot06()
 
     case 72:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 0.8;
                 }
 
                 this->dashMomentumFlag = 0;
@@ -2265,14 +2265,14 @@ void Character19::Slot06()
                     this->outgoingPushbackVelocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 7;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 7;
                         if (this->inputY == 1) {
-                            this->field0008 = 3;
+                            this->actionState = 3;
                         }
                         this->ResetPose();
                     }
@@ -2282,8 +2282,8 @@ void Character19::Slot06()
 
     case 73:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 0.8;
                 }
 
                 this->dashMomentumFlag = 0;
@@ -2298,14 +2298,14 @@ void Character19::Slot06()
                     this->outgoingPushbackVelocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 7;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 7;
                         if (this->inputY == 1) {
-                            this->field0008 = 3;
+                            this->actionState = 3;
                         }
                         this->ResetPose();
                     }
@@ -2315,8 +2315,8 @@ void Character19::Slot06()
 
     case 74:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 0.8;
                 }
 
                 this->dashMomentumFlag = 0;
@@ -2331,12 +2331,12 @@ void Character19::Slot06()
                     this->outgoingPushbackVelocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 3;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 3;
                         this->ResetPose();
                     }
                 }
@@ -2345,15 +2345,15 @@ void Character19::Slot06()
 
     case 75:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 0.6;
                 }
 
                 this->dashMomentumFlag = 0;
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->meter = this->meter + 30;
-                    if (this->field0120 != 0) {
-                        this->field0118 = this->field0118 - 30.0;
+                    if (this->icActive != 0) {
+                        this->icGauge = this->icGauge - 30.0;
                     }
                     this->velocityX = 2.2;
                 }
@@ -2375,14 +2375,14 @@ void Character19::Slot06()
                     this->outgoingPushbackVelocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 7;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 7;
                         if (this->inputY == 1) {
-                            this->field0008 = 3;
+                            this->actionState = 3;
                         }
                         this->ResetPose();
                     }
@@ -2392,15 +2392,15 @@ void Character19::Slot06()
 
     case 76:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 0.6;
                 }
 
                 this->dashMomentumFlag = 0;
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->meter = this->meter + 30;
-                    if (this->field0120 != 0) {
-                        this->field0118 = this->field0118 - 30.0;
+                    if (this->icActive != 0) {
+                        this->icGauge = this->icGauge - 30.0;
                     }
                     this->velocityX = 2.2;
                 }
@@ -2422,14 +2422,14 @@ void Character19::Slot06()
                     this->outgoingPushbackVelocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 7;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 7;
                         if (this->inputY == 1) {
-                            this->field0008 = 3;
+                            this->actionState = 3;
                         }
                         this->ResetPose();
                     }
@@ -2439,15 +2439,15 @@ void Character19::Slot06()
 
     case 77:
         {
-            if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 0.6;
+            if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 0.6;
                 }
 
                 this->dashMomentumFlag = 0;
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->meter = this->meter + 30;
-                    if (this->field0120 != 0) {
-                        this->field0118 = this->field0118 - 30.0;
+                    if (this->icActive != 0) {
+                        this->icGauge = this->icGauge - 30.0;
                     }
                     this->velocityX = 2.2;
                 }
@@ -2469,12 +2469,12 @@ void Character19::Slot06()
                     this->outgoingPushbackVelocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 3;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 3;
                         this->ResetPose();
                     }
                 }
@@ -2483,15 +2483,15 @@ void Character19::Slot06()
 
     case 81:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 spawn.type = 499;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 spawn.layer = 1;
                 this->EmitLocalEffect(&spawn);
 
@@ -2507,22 +2507,22 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    --this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    --this->animationFrame;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a == 1)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame == 1)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -2531,53 +2531,53 @@ void Character19::Slot06()
 
     case 82:
         {
-            if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 0.8;
+            if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 0.8;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0) && (this->field3138 == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0) && (this->poseStateA == 0)) {
                 this->pendingContextSoundSlot = 0x1e;
                 this->velocityY = -0.45;
                 this->velocityX = -0.1;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
                 this->meter = this->meter + 30;
             }
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
                 this->gravity = 0.032;
             }
 
-            if ((this->velocityY > 0.0) && (this->field000a == 4)) {
-                this->field000a = 5;
-                this->field000c = 0;
+            if ((this->velocityY > 0.0) && (this->animationFrame == 4)) {
+                this->animationFrame = 5;
+                this->frameTick = 0;
             }
 
-            if (this->field000a > 3) {
+            if (this->animationFrame > 3) {
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if ((this->field000a == 4) && (this->field3138 < 8)) {
-                    this->field000a = 0;
-                    this->field3138 = this->field3138 + 1;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if ((this->animationFrame == 4) && (this->poseStateA < 8)) {
+                    this->animationFrame = 0;
+                    this->poseStateA = this->poseStateA + 1;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 4)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 4)) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -2586,21 +2586,21 @@ void Character19::Slot06()
 
     case 83:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
-                if (this->field3144 == 0) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
                     spawn.group = 0;
                     spawn.layer = 0;
                     spawn.owner = 1;
-                    spawn.flag0018 = (unsigned char)this->facing;
+                    spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 30.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 30.0;
                 }
                 this->pendingContextSoundSlot = 0x21;
                 this->velocityY = -1.5;
@@ -2609,32 +2609,32 @@ void Character19::Slot06()
             }
 
             this->velocityY = this->velocityY + 0.04;
-            if ((this->field000a == 0) && ((this->velocityY + this->positionY) > 0.0)) {
+            if ((this->animationFrame == 0) && ((this->velocityY + this->positionY) > 0.0)) {
                 this->positionY = 0.0;
                 this->velocityY = 0.0;
-                this->field000c = 0;
-                this->field000a = 1;
+                this->frameTick = 0;
+                this->animationFrame = 1;
                 break;
             } {
-                if (this->field000a == 1) {
+                if (this->animationFrame == 1) {
                     this->velocityX = this->velocityX + 0.01;
                 }
-                if ((this->field000a == 2) && (this->field000c == 0)) {
+                if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                     this->velocityX = -2.0;
                 }
-                if (this->field000a > 1) {
+                if (this->animationFrame > 1) {
                     this->velocityX = this->velocityX + 0.06;
                 }
                 if (this->velocityX > 0.0) {
                     this->velocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                         this->FaceOpponent();
                     }
@@ -2645,21 +2645,21 @@ void Character19::Slot06()
 
     case 84:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
-                if (this->field3144 == 0) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
                     spawn.group = 0;
                     spawn.layer = 0;
                     spawn.owner = 1;
-                    spawn.flag0018 = (unsigned char)this->facing;
+                    spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 30.0;
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 30.0;
                 }
                 this->pendingContextSoundSlot = 0x21;
                 this->velocityY = -1.5;
@@ -2668,32 +2668,32 @@ void Character19::Slot06()
             }
 
             this->velocityY = this->velocityY + 0.04;
-            if ((this->field000a == 0) && ((this->velocityY + this->positionY) > 0.0)) {
+            if ((this->animationFrame == 0) && ((this->velocityY + this->positionY) > 0.0)) {
                 this->positionY = 0.0;
                 this->velocityY = 0.0;
-                this->field000c = 0;
-                this->field000a = 1;
+                this->frameTick = 0;
+                this->animationFrame = 1;
                 break;
             } {
-                if (this->field000a == 1) {
+                if (this->animationFrame == 1) {
                     this->velocityX = this->velocityX + 0.01;
                 }
-                if ((this->field000a == 2) && (this->field000c == 0)) {
+                if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                     this->velocityX = -2.0;
                 }
-                if (this->field000a > 1) {
+                if (this->animationFrame > 1) {
                     this->velocityX = this->velocityX + 0.06;
                 }
                 if (this->velocityX > 0.0) {
                     this->velocityX = 0.0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                         this->FaceOpponent();
                     }
@@ -2704,21 +2704,21 @@ void Character19::Slot06()
 
     case 85:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
-                if (this->field3144 == 0) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
                     spawn.group = 0;
                     spawn.layer = 0;
                     spawn.owner = 1;
-                    spawn.flag0018 = (unsigned char)this->facing;
+                    spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
-                if (this->field0120 != 0) {
-                this->field0118 = this->field0118 - 30.0;
+                if (this->icActive != 0) {
+                this->icGauge = this->icGauge - 30.0;
             }
             this->pendingContextSoundSlot = 0x21;
             this->velocityX = this->knockbackVelocityX;
@@ -2728,12 +2728,12 @@ void Character19::Slot06()
             }
 
             this->velocityY = this->velocityY + 0.04;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
             this->ResetPose();
             this->FaceOpponent();
                 }
@@ -2742,10 +2742,10 @@ void Character19::Slot06()
             if ((this->positionY + this->velocityY) >= 0.0) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -2754,48 +2754,48 @@ void Character19::Slot06()
 
     case 86:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
-                if (this->field3144 == 0) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
+                if (this->freezeEffectActive == 0) {
                     spawn.type = 0x1f0;
                     spawn.x = (double)(int)this->positionX;
                     spawn.y = (double)(int)this->positionY;
                     spawn.group = 0;
                     spawn.layer = 0;
                     spawn.owner = 1;
-                    spawn.flag0018 = (unsigned char)this->facing;
+                    spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
-                    this->field3144 = 1;
+                    this->freezeEffectActive = 1;
                 }
 
-                if (this->field3138 == 0) {
-                if (this->field0120 != 0) {
-                    this->field0118 = this->field0118 - 30.0;
+                if (this->poseStateA == 0) {
+                if (this->icActive != 0) {
+                    this->icGauge = this->icGauge - 30.0;
                 }
                 this->pendingContextSoundSlot = 0x21;
                 this->velocityX = this->knockbackVelocityX;
                 this->velocityY = this->knockbackVelocityY;
                 this->meter = this->meter + 30;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
             }
             }
 
             this->velocityY = this->velocityY + 0.06;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = 0;
                 }
             }
 
             if ((this->positionY + this->velocityY) >= 0.0) {
                 this->positionY = 0.0;
                 if (this->knockdownOnLanding != 0) {
-                    this->field0008 = 0x61;
+                    this->actionState = 0x61;
                     this->ResetPose();
                 } else {
-                    this->field0008 = 0x62;
+                    this->actionState = 0x62;
                     this->ResetPose();
                 }
             }
@@ -2804,23 +2804,23 @@ void Character19::Slot06()
 
     case 87:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     spawn.type = 0x1ef;
                     spawn.x = 60.0;
                     spawn.y = 40.0;
                     spawn.payload = 1;
-                    spawn.flag0018 = 1;
+                    spawn.direction = 1;
                     spawn.group = 0;
                     spawn.layer = 0;
                     this->EmitLocalEffect(&spawn);
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                     }
                 }
@@ -2829,17 +2829,17 @@ void Character19::Slot06()
 
     case 96:
         {
-            ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a == animationFrameCount - 1) {
+            ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame == animationFrameCount - 1) {
                         this->FaceOpponent();
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 7;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 7;
                         if (this->inputY == 1) {
-                            this->field0008 = 3;
+                            this->actionState = 3;
                         }
                         this->ResetPose();
                     }
@@ -2851,7 +2851,7 @@ void Character19::Slot06()
         {
             this->velocityX = 0.0;
                 this->velocityY = 0.0;
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->SetVerticalShake(3, 0);
                     spawn.type = 3;
                     spawn.x = (double)(int)this->positionX;
@@ -2862,12 +2862,12 @@ void Character19::Slot06()
                     this->pendingContextSoundSlot = 7;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 99;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 99;
                         this->ResetPose();
                     }
                 }
@@ -2878,7 +2878,7 @@ void Character19::Slot06()
         {
             this->velocityX = 0.0;
                 this->velocityY = 0.0;
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->SetVerticalShake(3, 0);
                     spawn.type = 3;
                     spawn.x = (double)(int)this->positionX;
@@ -2889,12 +2889,12 @@ void Character19::Slot06()
                     this->pendingContextSoundSlot = 7;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 99;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 99;
                         this->ResetPose();
                     }
                 }
@@ -2903,21 +2903,21 @@ void Character19::Slot06()
 
     case 99:
         {
-            if ((this->health > 0) && (this->field000c > 60) && (this->field000a == 0)) {
-                    this->field0008 = 0x60;
+            if ((this->health > 0) && (this->frameTick > 60) && (this->animationFrame == 0)) {
+                    this->actionState = 0x60;
                     this->ResetPose();
                     this->dashMomentumFlag = 0;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a == animationFrameCount) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame == animationFrameCount) {
                         this->FaceOpponent();
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0x60;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0x60;
                         this->ResetPose();
                     }
                 }
@@ -2925,7 +2925,7 @@ void Character19::Slot06()
         break;
 
     case 150:
-        if ((this->field000a == 0) && (this->field000c == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0)) {
             this->dashMomentumFlag = 0;
             this->meter = this->meter + 10;
             this->velocityX = -1.5;
@@ -2942,17 +2942,17 @@ void Character19::Slot06()
         } else {
             this->outgoingPushbackVelocityX = 0.0;
         }
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a == animationFrameCount) {
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame == animationFrameCount) {
                 this->FaceOpponent();
             }
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 0;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 0;
                 if (this->inputY == 1) {
-                    this->field0008 = 3;
+                    this->actionState = 3;
                 }
                 this->ResetPose();
             }
@@ -2960,7 +2960,7 @@ void Character19::Slot06()
         break;
 
     case 151:
-        if ((this->field000a == 0) && (this->field000c == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0)) {
             this->dashMomentumFlag = 0;
             this->meter = this->meter + 15;
             this->velocityX = -1.8;
@@ -2977,17 +2977,17 @@ void Character19::Slot06()
         } else {
             this->outgoingPushbackVelocityX = 0.0;
         }
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a == animationFrameCount) {
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame == animationFrameCount) {
                 this->FaceOpponent();
             }
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 0;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 0;
                 if (this->inputY == 1) {
-                    this->field0008 = 3;
+                    this->actionState = 3;
                 }
                 this->ResetPose();
             }
@@ -2995,7 +2995,7 @@ void Character19::Slot06()
         break;
 
     case 152:
-        if ((this->field000a == 0) && (this->field000c == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0)) {
             this->dashMomentumFlag = 0;
             this->meter = this->meter + 20;
             this->velocityX = -2.3;
@@ -3012,17 +3012,17 @@ void Character19::Slot06()
         } else {
             this->outgoingPushbackVelocityX = 0.0;
         }
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a == animationFrameCount) {
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame == animationFrameCount) {
                 this->FaceOpponent();
             }
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 0;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 0;
                 if (this->inputY == 1) {
-                    this->field0008 = 3;
+                    this->actionState = 3;
                 }
                 this->ResetPose();
             }
@@ -3030,7 +3030,7 @@ void Character19::Slot06()
         break;
 
     case 153:
-        if ((this->field000a == 0) && (this->field000c == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0)) {
             this->dashMomentumFlag = 0;
             this->meter = this->meter + 10;
             this->velocityX = -1.5;
@@ -3047,22 +3047,22 @@ void Character19::Slot06()
         } else {
             this->outgoingPushbackVelocityX = 0.0;
         }
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a == animationFrameCount) {
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame == animationFrameCount) {
                 this->FaceOpponent();
             }
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 3;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 3;
                 this->ResetPose();
             }
         }
         break;
 
     case 154:
-        if ((this->field000a == 0) && (this->field000c == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0)) {
             this->dashMomentumFlag = 0;
             this->meter = this->meter + 15;
             this->velocityX = -1.8;
@@ -3079,22 +3079,22 @@ void Character19::Slot06()
         } else {
             this->outgoingPushbackVelocityX = 0.0;
         }
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a == animationFrameCount) {
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame == animationFrameCount) {
                 this->FaceOpponent();
             }
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 3;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 3;
                 this->ResetPose();
             }
         }
         break;
 
     case 155:
-        if ((this->field000a == 0) && (this->field000c == 0)) {
+        if ((this->animationFrame == 0) && (this->frameTick == 0)) {
             this->dashMomentumFlag = 0;
             this->meter = this->meter + 20;
             this->velocityX = -2.3;
@@ -3111,15 +3111,15 @@ void Character19::Slot06()
         } else {
             this->outgoingPushbackVelocityX = 0.0;
         }
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
-            if (this->field000a == animationFrameCount) {
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
+            if (this->animationFrame == animationFrameCount) {
                 this->FaceOpponent();
             }
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 3;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 3;
                 this->ResetPose();
             }
         }
@@ -3127,19 +3127,19 @@ void Character19::Slot06()
 
     case 156:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityY = -2.6;
                 this->meter = this->meter + 15;
                 this->gravity = 0.06;
             }
             this->velocityX = -1.2;
             this->velocityY = this->velocityY + this->gravity;
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->ResetPose();
                 }
             }
@@ -3147,7 +3147,7 @@ void Character19::Slot06()
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -3158,7 +3158,7 @@ void Character19::Slot06()
             this->velocityX = 1.0;
             this->gravity = 0.045;
             this->dashMomentumFlag = 0;
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityY = -2.3;
                 spawn.type = 8;
                 spawn.x = (double)(int)this->positionX;
@@ -3169,12 +3169,12 @@ void Character19::Slot06()
             } else {
                 this->velocityY = this->velocityY + this->gravity;
             }
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->ResetPose();
                 }
             }
@@ -3182,7 +3182,7 @@ void Character19::Slot06()
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -3193,7 +3193,7 @@ void Character19::Slot06()
             this->velocityX = -1.0;
             this->gravity = 0.045;
             this->dashMomentumFlag = 0;
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityY = -2.3;
                 spawn.type = 8;
                 spawn.x = (double)(int)this->positionX;
@@ -3204,12 +3204,12 @@ void Character19::Slot06()
             } else {
                 this->velocityY = this->velocityY + this->gravity;
             }
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->ResetPose();
                 }
             }
@@ -3217,7 +3217,7 @@ void Character19::Slot06()
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -3225,12 +3225,12 @@ void Character19::Slot06()
 
     case 163:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->StartTrail(3);
                 this->ResetFrame();
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->velocityX = 2.0;
                 this->velocityY = -1.0;
                 this->gravity = 0.02;
@@ -3242,28 +3242,28 @@ void Character19::Slot06()
                 if ((this->positionY + this->velocityY) > 0.0) {
                     this->positionY = 0.0;
                     this->velocityY = 0.0;
-                    this->field000c = 0;
-                    this->field000a = 7;
+                    this->frameTick = 0;
+                    this->animationFrame = 7;
                     break;
                 }
             }
 
-            if (this->field000a > 6) {
+            if (this->animationFrame > 6) {
                 this->velocityX = this->velocityX - 0.04;
                 if (this->velocityX < 0.0) {
                     this->velocityX = 0.0;
                 }
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a == 7) {
-                    this->field000a = this->field000a - 2;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame == 7) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                     break;
                 }
@@ -3273,12 +3273,12 @@ void Character19::Slot06()
 
     case 164:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->StartTrail(3);
                 this->ResetFrame();
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->velocityX = -2.0;
                 this->velocityY = -1.0;
                 this->gravity = 0.035;
@@ -3291,20 +3291,20 @@ void Character19::Slot06()
                     this->positionY = 0.0;
                     this->ResetPose();
                     this->ResetFrame();
-                    this->field0008 = 13;
+                    this->actionState = 13;
                     break;
                 }
             }
 
 
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
 
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 1;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 1;
                     break;
                 }
             }
@@ -3313,21 +3313,21 @@ void Character19::Slot06()
 
     case 165:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 14;
+                    this->actionState = 14;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 15;
+                        this->actionState = 15;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 16;
+                        this->actionState = 16;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -3335,16 +3335,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 18;
+                            this->actionState = 18;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 20;
+                            this->actionState = 20;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -3352,16 +3352,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 17;
+                        this->actionState = 17;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 19;
+                        this->actionState = 19;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -3370,32 +3370,32 @@ void Character19::Slot06()
                 }
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -0.5;
                 this->velocityX = 2.0;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 2) {
+            if (this->animationFrame > 2) {
                 this->velocityY = this->velocityY + 0.01;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 3)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -3403,21 +3403,21 @@ void Character19::Slot06()
 
     case 166:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            this->field3140 = this->field3140 + 1;
-            if (this->field3140 > this->field3148) {
-                if ((this->inputY == -1) && (this->field015c < 3) && (this->airActionCount < 2)) {
+            this->poseStateC = this->poseStateC + 1;
+            if (this->poseStateC > this->idlePoseThreshold) {
+                if ((this->inputY == -1) && (this->movementRestrictionLevel < 3) && (this->airActionCount < 2)) {
                     ++this->airActionCount;
-                    this->field0008 = 14;
+                    this->actionState = 14;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 15;
+                        this->actionState = 15;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 16;
+                        this->actionState = 16;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
@@ -3425,16 +3425,16 @@ void Character19::Slot06()
                 }
 
                 if (this->inputY == 1) {
-                    this->field0008 = 9;
+                    this->actionState = 9;
                     this->ResetPose();
                     if ((this->airActionCount < 2) && (this->inputX != 0) &&
-                        (this->field015c < 3)) {
+                        (this->movementRestrictionLevel < 3)) {
                         ++this->airActionCount;
                         if (this->inputX == this->facing) {
-                            this->field0008 = 18;
+                            this->actionState = 18;
                         }
                         if (this->inputX == -this->facing) {
-                            this->field0008 = 20;
+                            this->actionState = 20;
                         }
                         this->attackCollisionResult = 0;
                         this->ResetPose();
@@ -3442,16 +3442,16 @@ void Character19::Slot06()
                     return;
                 }
 
-                if ((this->airActionCount < 2) && (this->field015c < 3)) {
+                if ((this->airActionCount < 2) && (this->movementRestrictionLevel < 3)) {
                     if (this->inputX == this->facing) {
-                        this->field0008 = 17;
+                        this->actionState = 17;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
                         return;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 19;
+                        this->actionState = 19;
                         ++this->airActionCount;
                         this->ResetPose();
                         this->attackCollisionResult = 0;
@@ -3460,32 +3460,32 @@ void Character19::Slot06()
                 }
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->gravity = 0.045;
                 this->velocityY = -0.5;
                 this->velocityX = -2.0;
                 this->pendingCharacterSoundSlot = 0;
             }
 
-            if (this->field000a > 1) {
+            if (this->animationFrame > 1) {
                 this->velocityY = this->velocityY + 0.01;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 10;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 10;
                     this->ResetPose();
                 }
             }
 
-            if (((this->positionY + this->velocityY) >= 0.0) && (this->field000a > 3)) {
+            if (((this->positionY + this->velocityY) >= 0.0) && (this->animationFrame > 3)) {
                 this->positionY = 0.0;
                 this->pendingContextSoundSlot = 9;
                 this->FaceOpponent();
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 this->ResetPose();
             }
         }
@@ -3493,19 +3493,19 @@ void Character19::Slot06()
 
     case 167:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->dashMomentumFlag = 0;
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
-                if (this->field0120 == 1) {
-                    this->comboDamageScale = this->comboDamageScale + (this->field0118 * 5.0);
+                if (this->icActive == 1) {
+                    this->comboDamageScale = this->comboDamageScale + (this->icGauge * 5.0);
                 }
-                this->field0118 = 0.0;
+                this->icGauge = 0.0;
                 this->hitstunFrames = 90;
                 this->SetTint(0xb0, 3);
             }
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 this->pendingContextSoundSlot = 0x12;
                 spawn.type = 1;
                 spawn.x = (double)(int)this->positionX;
@@ -3515,7 +3515,7 @@ void Character19::Slot06()
                 this->contextOwner->EmitEffect(&spawn);
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 spawn.type = 4;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
@@ -3524,13 +3524,13 @@ void Character19::Slot06()
                 this->contextOwner->EmitEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->FaceOpponent();
                     this->ResetPose();
                 }
@@ -3540,7 +3540,7 @@ void Character19::Slot06()
 
     case 168:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->dashMomentumFlag = 0;
                     this->velocityX = 0.0;
                     this->velocityY = 0.0;
@@ -3558,15 +3558,15 @@ void Character19::Slot06()
                     this->contextOwner->EmitEffect(&spawn);
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a == animationFrameCount) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame == animationFrameCount) {
                         this->FaceOpponent();
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                     }
                 }
@@ -3575,7 +3575,7 @@ void Character19::Slot06()
 
     case 169:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->dashMomentumFlag = 0;
                     this->velocityX = 0.0;
                     this->velocityY = 0.0;
@@ -3593,15 +3593,15 @@ void Character19::Slot06()
                     this->contextOwner->EmitEffect(&spawn);
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a == animationFrameCount) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame == animationFrameCount) {
                         this->FaceOpponent();
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 3;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 3;
                         this->ResetPose();
                     }
                 }
@@ -3610,9 +3610,9 @@ void Character19::Slot06()
 
     case 170:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
-                this->field3138 = (int)(this->velocityX * 100.0);
-                this->field313c = (int)(this->velocityY * 100.0);
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
+                this->poseStateA = (int)(this->velocityX * 100.0);
+                this->poseStateB = (int)(this->velocityY * 100.0);
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 if (this->gravity == 0.0) {
@@ -3623,10 +3623,10 @@ void Character19::Slot06()
                 this->hitstunFrames = 60;
             }
 
-            if ((this->hitstunFrames == 0) && (this->field3140 == 0)) {
-                this->field3140 = this->field3140 + 1;
-                this->velocityX = (double)this->field3138 * 0.01;
-                this->velocityY = (double)this->field313c * 0.01;
+            if ((this->hitstunFrames == 0) && (this->poseStateC == 0)) {
+                this->poseStateC = this->poseStateC + 1;
+                this->velocityX = (double)this->poseStateA * 0.01;
+                this->velocityY = (double)this->poseStateB * 0.01;
             }
 
             if (this->hitstunFrames == 0) {
@@ -3636,15 +3636,15 @@ void Character19::Slot06()
             if ((this->velocityY + this->positionY) > 0.0) {
                 this->ResetFrame();
                 this->positionY = 0.0;
-                this->field0008 = 0xa9;
+                this->actionState = 0xa9;
                 break;
             }
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->ResetPose();
                 }
             }
@@ -3653,20 +3653,20 @@ void Character19::Slot06()
 
     case 171:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
-                this->field3138 = (int)(this->velocityX * 100.0);
-                this->field313c = (int)(this->velocityY * 100.0);
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
+                this->poseStateA = (int)(this->velocityX * 100.0);
+                this->poseStateB = (int)(this->velocityY * 100.0);
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
-                if (this->field0120 == 1) {
-                    this->comboDamageScale = this->comboDamageScale + (this->field0118 * 5.0);
+                if (this->icActive == 1) {
+                    this->comboDamageScale = this->comboDamageScale + (this->icGauge * 5.0);
                 }
-                this->field0118 = 0.0;
+                this->icGauge = 0.0;
                 this->hitstunFrames = 90;
                 this->SetTint(0xb0, 3);
             }
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 this->pendingContextSoundSlot = 0x12;
                 spawn.type = 1;
                 spawn.x = (double)(int)this->positionX;
@@ -3676,7 +3676,7 @@ void Character19::Slot06()
                 this->contextOwner->EmitEffect(&spawn);
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 spawn.type = 4;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
@@ -3685,15 +3685,15 @@ void Character19::Slot06()
                 this->contextOwner->EmitEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
-                    this->velocityX = (double)this->field3138 * 0.01;
-                    this->velocityY = (double)this->field313c * 0.01;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
+                    this->velocityX = (double)this->poseStateA * 0.01;
+                    this->velocityY = (double)this->poseStateB * 0.01;
                     this->gravity = 0.035;
                     this->ResetPose();
                 }
@@ -3710,24 +3710,24 @@ void Character19::Slot06()
                     this->dashMomentumFlag = 0;
                 }
 
-                if ((this->inputY == -1) && (this->field000a > 0) && (this->field015c < 3)) {
-                    this->field0008 = 4;
+                if ((this->inputY == -1) && (this->animationFrame > 0) && (this->movementRestrictionLevel < 3)) {
+                    this->actionState = 4;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 5;
+                        this->actionState = 5;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 6;
+                        this->actionState = 6;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
                     break;
                 } else {
-                    ++this->field000c;
-                    if (this->field000c >= frameDuration) {
-                        this->field000c = 0;
-                        ++this->field000a;
-                        if (this->field000a >= animationFrameCount) {
-                            this->field0008 = 0;
+                    ++this->frameTick;
+                    if (this->frameTick >= frameDuration) {
+                        this->frameTick = 0;
+                        ++this->animationFrame;
+                        if (this->animationFrame >= animationFrameCount) {
+                            this->actionState = 0;
                             this->ResetPose();
                             break;
                         }
@@ -3752,21 +3752,21 @@ void Character19::Slot06()
 
 
 
-            if ((this->inputY == -1) && (this->field000a > 0) &&
-                (this->field015c < 3) && (this->attackCollisionResult >= 2)) {
-                this->field0008 = 4;
+            if ((this->inputY == -1) && (this->animationFrame > 0) &&
+                (this->movementRestrictionLevel < 3) && (this->attackCollisionResult >= 2)) {
+                this->actionState = 4;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 5;
+                    this->actionState = 5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 6;
+                    this->actionState = 6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->meter = this->meter + 5;
                 this->pendingContextSoundSlot = (char)21;
                 this->remainingHitCount = 1;
@@ -3774,15 +3774,15 @@ void Character19::Slot06()
 
 
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
 
                     this->FaceOpponent();
                     this->ResetPose();
@@ -3807,32 +3807,32 @@ void Character19::Slot06()
 
 
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 spawn.type = 0x1a4;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
-            if ((this->inputY == -1) && (this->field000a > 0) &&
-                (this->field015c < 3) && (this->attackCollisionResult >= 2)) {
-                this->field0008 = 4;
+            if ((this->inputY == -1) && (this->animationFrame > 0) &&
+                (this->movementRestrictionLevel < 3) && (this->attackCollisionResult >= 2)) {
+                this->actionState = 4;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 5;
+                    this->actionState = 5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 6;
+                    this->actionState = 6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->meter = this->meter + 15;
                 this->pendingContextSoundSlot = (char)20;
                 this->remainingHitCount = 1;
@@ -3840,15 +3840,15 @@ void Character19::Slot06()
 
 
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
 
                     this->FaceOpponent();
                     this->ResetPose();
@@ -3875,7 +3875,7 @@ void Character19::Slot06()
 
 
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 this->meter = this->meter + 15;
                 this->pendingContextSoundSlot = (char)20;
                 this->remainingHitCount = 1;
@@ -3883,26 +3883,26 @@ void Character19::Slot06()
 
 
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 spawn.type = 0x1a5;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->FaceOpponent();
                     this->ResetPose();
                 }
@@ -3926,21 +3926,21 @@ void Character19::Slot06()
 
 
 
-            if ((this->inputY == -1) && (this->field000a > 0) &&
-                (this->field015c < 3) && (this->attackCollisionResult == 3)) {
-                this->field0008 = 4;
+            if ((this->inputY == -1) && (this->animationFrame > 0) &&
+                (this->movementRestrictionLevel < 3) && (this->attackCollisionResult == 3)) {
+                this->actionState = 4;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 5;
+                    this->actionState = 5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 6;
+                    this->actionState = 6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 this->meter = this->meter + 35;
                 this->pendingContextSoundSlot = (char)35;
                 this->remainingHitCount = 1;
@@ -3948,26 +3948,26 @@ void Character19::Slot06()
 
 
 
-            if ((this->field000a == 6) && (this->field000c == 0)) {
+            if ((this->animationFrame == 6) && (this->frameTick == 0)) {
                 spawn.type = 0x1a8;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
 
                     this->FaceOpponent();
                     this->ResetPose();
@@ -3992,21 +3992,21 @@ void Character19::Slot06()
 
 
 
-            if ((this->inputY == -1) && (this->field000a > 0) &&
-                (this->field015c < 3) && (this->attackCollisionResult >= 2)) {
-                this->field0008 = 4;
+            if ((this->inputY == -1) && (this->animationFrame > 0) &&
+                (this->movementRestrictionLevel < 3) && (this->attackCollisionResult >= 2)) {
+                this->actionState = 4;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 5;
+                    this->actionState = 5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 6;
+                    this->actionState = 6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 this->meter = this->meter + 5;
                 this->pendingContextSoundSlot = (char)21;
                 this->remainingHitCount = 1;
@@ -4014,17 +4014,17 @@ void Character19::Slot06()
 
 
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->FaceOpponent();
                     this->ResetPose();
@@ -4049,21 +4049,21 @@ void Character19::Slot06()
 
 
 
-            if ((this->inputY == -1) && (this->field000a > 0) &&
-                (this->field015c < 3) && (this->attackCollisionResult >= 2)) {
-                this->field0008 = 4;
+            if ((this->inputY == -1) && (this->animationFrame > 0) &&
+                (this->movementRestrictionLevel < 3) && (this->attackCollisionResult >= 2)) {
+                this->actionState = 4;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 5;
+                    this->actionState = 5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 6;
+                    this->actionState = 6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->meter = this->meter + 13;
                 this->pendingContextSoundSlot = (char)20;
                 this->remainingHitCount = 1;
@@ -4071,28 +4071,28 @@ void Character19::Slot06()
 
 
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 spawn.type = 0x1a6;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->FaceOpponent();
                     this->ResetPose();
@@ -4103,12 +4103,12 @@ void Character19::Slot06()
 
     case 206:
         {
-            if (((unsigned char)this->dashMomentumFlag == 0) && (this->field000a == 0) && (this->field000c == 0)) {
+            if (((unsigned char)this->dashMomentumFlag == 0) && (this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
             }
 
-            if ((this->velocityX > 0.0) && ((unsigned char)this->dashMomentumFlag == 1) && (this->field000a < 3)) {
+            if ((this->velocityX > 0.0) && ((unsigned char)this->dashMomentumFlag == 1) && (this->animationFrame < 3)) {
                 this->velocityX = this->velocityX - 0.03;
             } else {
                 this->dashMomentumFlag = 0;
@@ -4118,25 +4118,25 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 this->remainingHitCount = 1;
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0) && (this->field3138 == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0) && (this->poseStateA == 0)) {
                 this->meter = this->meter + 25;
                 this->pendingContextSoundSlot = 0x14;
-                this->field3138 = this->field3138 + 1;
+                this->poseStateA = this->poseStateA + 1;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->FaceOpponent();
                     this->ResetPose();
@@ -4149,37 +4149,37 @@ void Character19::Slot06()
         {
             this->velocityY = this->velocityY + this->gravity;
 
-            if ((this->inputY == -1) && (this->field000a > 0) && (this->field015c < 3) &&
+            if ((this->inputY == -1) && (this->animationFrame > 0) && (this->movementRestrictionLevel < 3) &&
                 (this->attackCollisionResult >= 2) && (this->airActionCount < 2)) {
                 ++this->airActionCount;
-                this->field0008 = 14;
+                this->actionState = 14;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 15;
+                    this->actionState = 15;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 16;
+                    this->actionState = 16;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->inputY == 0) && (this->inputX != 0) && (this->field000a > 0) &&
+            if ((this->inputY == 0) && (this->inputX != 0) && (this->animationFrame > 0) &&
                 (this->attackCollisionResult >= 2) && (this->airActionCount < 2) &&
-                (this->field015c < 3)) {
+                (this->movementRestrictionLevel < 3)) {
                 ++this->airActionCount;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 0xa5;
+                    this->actionState = 0xa5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 0xa6;
+                    this->actionState = 0xa6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->meter = this->meter + 5;
                 this->pendingContextSoundSlot = (char)0x15;
                 this->remainingHitCount = 1;
@@ -4189,20 +4189,20 @@ void Character19::Slot06()
 
             if ((this->positionY + this->velocityY) >= 0.0) {
                 this->positionY = 0.0;
-                this->field0008 = 13;
+                this->actionState = 13;
                 this->ResetPose();
                 return;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->ResetPose();
                 }
             }
@@ -4213,37 +4213,37 @@ void Character19::Slot06()
         {
             this->velocityY = this->velocityY + this->gravity;
 
-            if ((this->inputY == -1) && (this->field000a > 0) && (this->field015c < 3) &&
+            if ((this->inputY == -1) && (this->animationFrame > 0) && (this->movementRestrictionLevel < 3) &&
                 (this->attackCollisionResult >= 2) && (this->airActionCount < 2)) {
                 ++this->airActionCount;
-                this->field0008 = 14;
+                this->actionState = 14;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 15;
+                    this->actionState = 15;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 16;
+                    this->actionState = 16;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->inputY == 0) && (this->inputX != 0) && (this->field000a > 0) &&
-                (this->field015c < 3) && (this->attackCollisionResult >= 2) &&
+            if ((this->inputY == 0) && (this->inputX != 0) && (this->animationFrame > 0) &&
+                (this->movementRestrictionLevel < 3) && (this->attackCollisionResult >= 2) &&
                 (this->airActionCount < 2)) {
                 ++this->airActionCount;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 0xa5;
+                    this->actionState = 0xa5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 0xa6;
+                    this->actionState = 0xa6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->meter = this->meter + 13;
                 this->pendingContextSoundSlot = (char)0x14;
                 this->remainingHitCount = 1;
@@ -4251,33 +4251,33 @@ void Character19::Slot06()
 
 
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 spawn.type = 0x1a7;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
             if ((this->positionY + this->velocityY) >= 0.0) {
                 this->positionY = 0.0;
-                this->field0008 = 13;
+                this->actionState = 13;
                 this->ResetPose();
                 return;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 4) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 4) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->ResetPose();
                 }
             }
@@ -4288,37 +4288,37 @@ void Character19::Slot06()
         {
             this->velocityY = this->velocityY + this->gravity;
 
-            if ((this->inputY == -1) && (this->field000a > 0) && (this->field015c < 3) &&
+            if ((this->inputY == -1) && (this->animationFrame > 0) && (this->movementRestrictionLevel < 3) &&
                 (this->attackCollisionResult >= 2) && (this->airActionCount < 2)) {
                 ++this->airActionCount;
-                this->field0008 = 14;
+                this->actionState = 14;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 15;
+                    this->actionState = 15;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 16;
+                    this->actionState = 16;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->inputY == 0) && (this->inputX != 0) && (this->field000a > 0) &&
-                (this->field015c < 3) && (this->attackCollisionResult >= 2) &&
+            if ((this->inputY == 0) && (this->inputX != 0) && (this->animationFrame > 0) &&
+                (this->movementRestrictionLevel < 3) && (this->attackCollisionResult >= 2) &&
                 (this->airActionCount < 2)) {
                 ++this->airActionCount;
                 if (this->inputX == this->facing) {
-                    this->field0008 = 0xa5;
+                    this->actionState = 0xa5;
                 }
                 if (this->inputX == -this->facing) {
-                    this->field0008 = 0xa6;
+                    this->actionState = 0xa6;
                 }
                 this->attackCollisionResult = 0;
                 this->ResetPose();
                 return;
             }
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->pendingContextSoundSlot = (char)0x14;
                 this->remainingHitCount = 1;
@@ -4326,33 +4326,33 @@ void Character19::Slot06()
 
 
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 spawn.type = 0x1a9;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
             if ((this->positionY + this->velocityY) >= 0.0) {
                 this->positionY = 0.0;
-                this->field0008 = 13;
+                this->actionState = 13;
                 this->ResetPose();
                 return;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->ResetPose();
                 }
             }
@@ -4361,49 +4361,49 @@ void Character19::Slot06()
 
     case 210:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->velocityX = 0.0;
                     this->velocityY = 0.0;
                 }
 
-                if ((this->field000a == 1) && (this->field000c == 0)) {
+                if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                     this->velocityX = 1.4;
                     this->velocityY = -1.5;
                     this->gravity = 0.08;
                 }
 
-                if ((this->field000a == 2) && (this->field000c == 0)) {
+                if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                     this->meter = this->meter + 15;
                     this->pendingContextSoundSlot = 0x14;
                     this->remainingHitCount = 1;
                 }
 
-                if ((this->field000a == 5) && (this->field000c == 0)) {
+                if ((this->animationFrame == 5) && (this->frameTick == 0)) {
                     this->velocityX = 0.0;
                     this->velocityY = 0.0;
                     this->gravity = 0.0;
                 }
 
-                if (this->field000a > 0) {
+                if (this->animationFrame > 0) {
                     this->velocityY = this->velocityY + this->gravity;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
                     this->attackCollisionResult = 0;
 
-                    if (this->field000a == 5) {
+                    if (this->animationFrame == 5) {
                         if ((this->positionY + this->velocityY) < 0.0) {
-                            --this->field000a;
+                            --this->animationFrame;
                         } else {
                             this->positionY = 0.0;
                         }
                     }
 
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->FaceOpponent();
                         this->ResetPose();
                     }
@@ -4413,36 +4413,36 @@ void Character19::Slot06()
 
     case 211:
         {
-            if ((this->inputY == -1) && (this->field000a > 0) && (this->field015c < 3) && (this->attackCollisionResult >= 2)) {
-            this->field0008 = 4;
+            if ((this->inputY == -1) && (this->animationFrame > 0) && (this->movementRestrictionLevel < 3) && (this->attackCollisionResult >= 2)) {
+            this->actionState = 4;
                     if (this->inputX == this->facing) {
-                        this->field0008 = 5;
+                        this->actionState = 5;
                     }
                     if (this->inputX == -this->facing) {
-                        this->field0008 = 6;
+                        this->actionState = 6;
                     }
                     this->attackCollisionResult = 0;
                     this->ResetPose();
                     break;
             } {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->velocityX = 0.0;
                     this->velocityY = 0.0;
                 }
 
-                if ((this->field000a == 3) && (this->field000c == 0)) {
+                if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                     this->meter = this->meter + 30;
                     this->pendingContextSoundSlot = 0x14;
                     this->remainingHitCount = 1;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
                     this->attackCollisionResult = 0;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->FaceOpponent();
                         this->ResetPose();
                     }
@@ -4455,7 +4455,7 @@ void Character19::Slot06()
         {
             this->velocityY = this->velocityY + this->gravity;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->meter = this->meter + 30;
                 this->pendingContextSoundSlot = 0x14;
                 this->remainingHitCount = 1;
@@ -4464,7 +4464,7 @@ void Character19::Slot06()
             }
 
             if (this->attackCollisionResult > 1) {
-                this->field0008 = 0xd5;
+                this->actionState = 0xd5;
                 this->ResetPose();
                 this->ResetFrame();
                 return;
@@ -4483,18 +4483,18 @@ void Character19::Slot06()
                 spawn.palette = 7;
                 this->contextOwner->EmitEffect(&spawn);
 
-                this->field0008 = 0xd6;
+                this->actionState = 0xd6;
                 this->ResetPose();
                 return;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
         }
@@ -4505,18 +4505,18 @@ void Character19::Slot06()
             this->gravity = 0.042;
                 this->velocityY = this->velocityY + this->gravity;
 
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->velocityX = -1.0;
                     this->velocityY = -2.4;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
                     this->attackCollisionResult = 0;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 9;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 9;
                         this->ResetPose();
                     }
                 }
@@ -4528,7 +4528,7 @@ void Character19::Slot06()
             this->velocityX = 0.0;
                 this->velocityY = 0.0;
 
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->SetVerticalShake(3, 0);
 
                     spawn.type = 3;
@@ -4540,15 +4540,15 @@ void Character19::Slot06()
                     this->contextOwner->EmitEffect(&spawn);
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
                     this->attackCollisionResult = 0;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 7;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 7;
                         if (this->inputY == 1) {
-                            this->field0008 = 3;
+                            this->actionState = 3;
                         }
                         this->FaceOpponent();
                         this->ResetPose();
@@ -4562,21 +4562,21 @@ void Character19::Slot06()
             this->velocityX = 0.0;
             this->velocityY = 0.0;
 
-            if ((this->field000a == 1) && (this->field000c == 0) &&
+            if ((this->animationFrame == 1) && (this->frameTick == 0) &&
                 ((*this->opponentSlot)->positionY == 0.0)) {
                 this->remainingHitCount = 1;
             } else {
                 this->remainingHitCount = 0;
             }
 
-            if ((this->field000a == 1) && (this->attackCollisionResult == 3)) {
+            if ((this->animationFrame == 1) && (this->attackCollisionResult == 3)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 this->ResetPose();
                 this->ResetFrame();
                 (*this->opponentSlot)->ResetFrame();
                 (*this->opponentSlot)->ResetPose();
-                this->field0008 = 0xdd;
+                this->actionState = 0xdd;
                 (*this->opponentSlot)->airActionDisabled = 1;
 
                 spawn.type = 0;
@@ -4588,15 +4588,15 @@ void Character19::Slot06()
                 return;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     if (this->inputY == 1) {
-                        this->field0008 = 3;
+                        this->actionState = 3;
                     }
                     this->FaceOpponent();
                     this->ResetPose();
@@ -4608,47 +4608,47 @@ void Character19::Slot06()
     case 221:
         {
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 ApplyDamage(0x4e2, 750.0);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if (this->field000a == 1) {
-                    (*this->opponentSlot)->field0008 = 0x67;
+                if (this->animationFrame == 1) {
+                    (*this->opponentSlot)->actionState = 0x67;
                     (*this->opponentSlot)->ResetFrame();
                     (*this->opponentSlot)->ResetPose();
                     (*this->opponentSlot)->positionY = -86.0;
                     (*this->opponentSlot)->positionX = this->positionX + (double)((int)this->facing * 0x29);
                 }
 
-                if (this->field000a == 2) {
+                if (this->animationFrame == 2) {
                     (*this->opponentSlot)->positionY = -97.0;
                     (*this->opponentSlot)->positionX = this->positionX + (double)((int)this->facing * 0x24);
                 }
 
-                if (this->field000a == 3) {
+                if (this->animationFrame == 3) {
                     (*this->opponentSlot)->positionY = -97.0;
                     (*this->opponentSlot)->positionX = this->positionX + (double)((int)this->facing * 0x22);
                     (*this->opponentSlot)->facing = -this->facing;
                 }
 
-                if (this->field000a == 4) {
+                if (this->animationFrame == 4) {
                     (*this->opponentSlot)->positionY = 0.0;
                     (*this->opponentSlot)->positionX = this->positionX + (double)((int)this->facing * 0x24);
                     (*this->opponentSlot)->facing = -this->facing;
                     this->SetVerticalShake(3, 0);
-                    (*this->opponentSlot)->field0008 = 0x61;
+                    (*this->opponentSlot)->actionState = 0x61;
                     (*this->opponentSlot)->ResetFrame();
                     (*this->opponentSlot)->ResetPose();
                 }
 
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->FaceOpponent();
                     this->ResetPose();
                 }
@@ -4666,26 +4666,26 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 2.0;
                 this->velocityY = 0.0;
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->meter = this->meter + 5;
                 this->pendingContextSoundSlot = (char)0x15;
                 this->remainingHitCount = 1;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                 }
             }
@@ -4702,26 +4702,26 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityY = 0.0;
                 this->velocityX = 2.0;
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->meter = this->meter + 10;
                 this->pendingContextSoundSlot = (char)0x14;
                 this->remainingHitCount = 1;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                 }
             }
@@ -4733,7 +4733,7 @@ void Character19::Slot06()
             this->StartTrail(3);
             this->dashMomentumFlag = 0;
 
-            if (this->field000a < 3) {
+            if (this->animationFrame < 3) {
                 if ((unsigned char)this->dashMomentumFlag == 0) {
                     this->velocityX = 0.0;
                 }
@@ -4747,7 +4747,7 @@ void Character19::Slot06()
                 }
             }
 
-            if ((this->field000a == 3) && (this->field000c == 0)) {
+            if ((this->animationFrame == 3) && (this->frameTick == 0)) {
                 this->pendingContextSoundSlot = 0x14;
                 this->velocityX = 3.0;
                 this->remainingHitCount = 1;
@@ -4760,15 +4760,15 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                 }
             }
@@ -4784,26 +4784,26 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 2.0;
                 this->velocityY = 0.0;
             }
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 this->meter = this->meter + 5;
                 this->pendingContextSoundSlot = (char)0x15;
                 this->remainingHitCount = 1;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 5) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 5) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 3;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 3;
                     this->ResetPose();
                 }
             }
@@ -4819,26 +4819,26 @@ void Character19::Slot06()
                 this->velocityX = 0.0;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityY = 0.0;
                 this->velocityX = 2.0;
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 this->meter = this->meter + 10;
                 this->pendingContextSoundSlot = (char)0x14;
                 this->remainingHitCount = 1;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 3) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 3) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 3;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 3;
                     this->ResetPose();
                 }
             }
@@ -4850,7 +4850,7 @@ void Character19::Slot06()
             this->StartTrail(3);
                 this->dashMomentumFlag = 0;
 
-                if (this->field000a < 3) {
+                if (this->animationFrame < 3) {
                     if ((unsigned char)this->dashMomentumFlag == 0) {
                         this->velocityX = 0.0;
                     }
@@ -4863,36 +4863,36 @@ void Character19::Slot06()
                     }
                 }
 
-                if ((this->field000a > 2) && (this->field000a < 0xf)) {
+                if ((this->animationFrame > 2) && (this->animationFrame < 0xf)) {
                     this->velocityY = this->velocityY + this->gravity;
                     if ((this->velocityY + this->positionY) > 0.0) {
-                        this->field000c = 0;
+                        this->frameTick = 0;
                         this->ResetFrame();
                         this->positionY = 0.0;
-                        this->field000a = 0xf;
+                        this->animationFrame = 0xf;
                     }
                 }
 
-                if ((this->field000a == 7) && (this->field000c == 0)) {
+                if ((this->animationFrame == 7) && (this->frameTick == 0)) {
                     this->pendingContextSoundSlot = 0x14;
                     this->remainingHitCount = 1;
                     this->meter = this->meter + 35;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a < 3) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame < 3) {
                         this->attackCollisionResult = 0;
                     }
-                    if (this->field000a == 3) {
+                    if (this->animationFrame == 3) {
                         this->velocityX = 1.5;
                         this->velocityY = -1.5;
                         this->gravity = 0.032;
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                     }
                 }
@@ -4901,9 +4901,9 @@ void Character19::Slot06()
 
     case 249:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
-                    this->field00dc = 4;
-                    this->field00de = 0xec;
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
+                    this->unconsumedState00DC = 4;
+                    this->unconsumedState00DE = 0xec;
                     this->velocityX = 0.0;
                     this->remainingHitCount = 1;
                     this->guardInputFrames = 0;
@@ -4918,13 +4918,13 @@ void Character19::Slot06()
                     this->contextOwner->EmitEffect(&spawn);
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
                     this->attackCollisionResult = 0;
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->FaceOpponent();
                         this->ResetPose();
                     }
@@ -4934,11 +4934,11 @@ void Character19::Slot06()
 
     case 250:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->ResetFrame();
             }
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 spawn.type = 0x1f;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
@@ -4952,26 +4952,26 @@ void Character19::Slot06()
                 this->pendingCharacterSoundSlot = 1;
             }
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 spawn.type = 0x194;
                 spawn.x = (double)((int)this->positionX - (int)this->facing * 0x50);
                 spawn.y = (double)((int)this->positionY - 0x28);
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 5) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 5) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                 }
             }
@@ -4980,13 +4980,13 @@ void Character19::Slot06()
 
     case 251:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->ResetFrame();
                 this->StartTrail(3);
-                if (this->field0120 == 0) {
-                    this->field0118 = this->field0118 - 500.0;
+                if (this->icActive == 0) {
+                    this->icGauge = this->icGauge - 500.0;
                 } else {
-                    this->field0118 = this->field0118 - 250.0;
+                    this->icGauge = this->icGauge - 250.0;
                 }
 
                 spawn.type = 0x21;
@@ -5003,11 +5003,11 @@ void Character19::Slot06()
                 this->horizontalDeceleration = 0.0;
                 this->remainingHitCount = 1;
                 if (this->positionY < 0.0) {
-                    this->field000a = 6;
+                    this->animationFrame = 6;
                 }
             }
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 spawn.type = 0x1f;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
@@ -5022,26 +5022,26 @@ void Character19::Slot06()
 
             }
 
-            if ((this->field000a == 2) && (this->field000c == 0)) {
+            if ((this->animationFrame == 2) && (this->frameTick == 0)) {
                 spawn.type = 0x1ab;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a < 5) {
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame < 5) {
                     this->attackCollisionResult = 0;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                 }
             }
@@ -5050,7 +5050,7 @@ void Character19::Slot06()
 
     case 253:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->velocityX = this->velocityX * 0.3;
                     this->velocityY = this->velocityY * 0.3;
                 }
@@ -5060,32 +5060,32 @@ void Character19::Slot06()
                     this->velocityY = 0.3;
                 }
 
-                if ((this->field000a == 4) && (this->field000c == 0)) {
+                if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                     this->remainingHitCount = 1;
                     this->meter = this->meter + 45;
                     this->pendingCharacterSoundSlot = 1;
                 }
 
-                if ((this->field000a == 4) && (this->field000c == 0)) {
+                if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                     spawn.type = 0x194;
                     spawn.x = (double)((int)this->positionX - (int)this->facing * 0x50);
                     spawn.y = (double)((int)this->positionY - 0x28);
                     spawn.group = 2;
                     spawn.layer = 1;
                     spawn.owner = 1;
-                    spawn.flag0018 = (unsigned char)this->facing;
+                    spawn.direction = (unsigned char)this->facing;
                     this->EmitLocalEffect(&spawn);
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a < 5) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame < 5) {
                         this->attackCollisionResult = 0;
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 9;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 9;
                         this->ResetPose();
                     }
                 }
@@ -5094,7 +5094,7 @@ void Character19::Slot06()
 
     case 256:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->ResetFrame();
                 this->remainingHitCount = 2;
             }
@@ -5105,20 +5105,20 @@ void Character19::Slot06()
                     this->positionY = 0.0;
                     this->ResetPose();
                     this->ResetFrame();
-                    this->field0008 = 0x103;
+                    this->actionState = 0x103;
                     return;
                 }
-            } else if ((this->field000a == 0) && (this->field000c != 0)) {
+            } else if ((this->animationFrame == 0) && (this->frameTick != 0)) {
                 // Remain grounded through the later ticks of the first frame.
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if (this->field000a == 3) {
+                if (this->animationFrame == 3) {
                     this->velocityY = -2.5;
                     this->gravity = 0.045;
 
@@ -5126,14 +5126,14 @@ void Character19::Slot06()
                     spawn.x = this->positionX;
                     spawn.y = this->positionY;
                     spawn.owner = 1;
-                    spawn.flag0018 = (unsigned char)this->facing;
+                    spawn.direction = (unsigned char)this->facing;
                     spawn.group = 2;
                     spawn.layer = 1;
                     this->EmitLocalEffect(&spawn);
                 }
 
-                if (this->field000a >= animationFrameCount) {
-                    this->field000a = this->field000a - 2;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->animationFrame = this->animationFrame - 2;
                 }
             }
         }
@@ -5141,14 +5141,14 @@ void Character19::Slot06()
 
     case 257:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->StartTrail(1);
-                if (this->field313c == 0) {
+                if (this->poseStateB == 0) {
                     this->ResetFrame();
-                    if (this->field0120 == 0) {
-                        this->field0118 = this->field0118 - 500.0;
+                    if (this->icActive == 0) {
+                        this->icGauge = this->icGauge - 500.0;
                     } else {
-                        this->field0118 = this->field0118 - 250.0;
+                        this->icGauge = this->icGauge - 250.0;
                     }
 
                     spawn.type = 0x21;
@@ -5158,17 +5158,17 @@ void Character19::Slot06()
                     spawn.group = 2;
                     spawn.layer = 1;
                     this->contextOwner->EmitEffect(&spawn);
-                    this->field313c = this->field313c + 1;
+                    this->poseStateB = this->poseStateB + 1;
                 }
                 this->remainingHitCount = 1;
             }
 
-            if ((this->field000a == 1) && (this->field000c == 0)) {
+            if ((this->animationFrame == 1) && (this->frameTick == 0)) {
                 spawn.type = 0x1b9;
                 spawn.x = this->positionX;
                 spawn.y = this->positionY;
                 spawn.owner = 1;
-                spawn.flag0018 = (unsigned char)this->facing;
+                spawn.direction = (unsigned char)this->facing;
                 spawn.group = 2;
                 spawn.layer = 1;
                 this->EmitLocalEffect(&spawn);
@@ -5180,48 +5180,48 @@ void Character19::Slot06()
                     this->positionY = 0.0;
                     this->ResetPose();
                     this->ResetFrame();
-                    this->field0008 = 0x103;
+                    this->actionState = 0x103;
                     return;
                 }
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if ((this->field000a == 3) && (this->field313c == 1)) {
+                if ((this->animationFrame == 3) && (this->poseStateB == 1)) {
                     this->velocityY = -3.5;
                     this->gravity = 0.015;
-                    this->field313c = this->field313c + 1;
+                    this->poseStateB = this->poseStateB + 1;
                 }
 
-                if ((this->field000a == 8) && (this->field3138 < 5)) {
-                    this->field000a = 0;
-                    this->field3138 = this->field3138 + 1;
+                if ((this->animationFrame == 8) && (this->poseStateA < 5)) {
+                    this->animationFrame = 0;
+                    this->poseStateA = this->poseStateA + 1;
                 }
 
-                if (this->field000a == 9) {
+                if (this->animationFrame == 9) {
                     this->remainingHitCount = 1;
                 }
 
-                if (this->field000a >= animationFrameCount) {
+                if (this->animationFrame >= animationFrameCount) {
                     this->ResetPose();
-                    this->field0008 = 9;
+                    this->actionState = 9;
                 }
             }
         }
         break;
 
     case 259:
-        ++this->field000c;
-        if (this->field000c >= frameDuration) {
-            this->field000c = 0;
-            ++this->field000a;
+        ++this->frameTick;
+        if (this->frameTick >= frameDuration) {
+            this->frameTick = 0;
+            ++this->animationFrame;
             this->attackCollisionResult = 0;
-            if (this->field000a >= animationFrameCount) {
-                this->field0008 = 3;
+            if (this->animationFrame >= animationFrameCount) {
+                this->actionState = 3;
                 this->FaceOpponent();
                 this->ResetPose();
             }
@@ -5230,11 +5230,11 @@ void Character19::Slot06()
 
     case 263:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->ResetFrame();
                 }
 
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
 
                     spawn.type = 0x190;
 
@@ -5243,8 +5243,8 @@ void Character19::Slot06()
                     spawn.group = 0;
                     spawn.layer = 1;
                     spawn.facing = (this->facing != 1);
-                    spawn.flag0018 = (unsigned char)this->facing;
-                    spawn.field0028 = 1;
+                    spawn.direction = (unsigned char)this->facing;
+                    spawn.castShadow = 1;
                     spawn.owner = 1;
                     this->EmitLocalEffect(&spawn);
 
@@ -5252,15 +5252,15 @@ void Character19::Slot06()
                     this->pendingCharacterSoundSlot = 2;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a > 9) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame > 9) {
                         this->attackCollisionResult = 0;
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                     }
                 }
@@ -5269,11 +5269,11 @@ void Character19::Slot06()
 
     case 264:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->ResetFrame();
                 }
 
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
 
                     spawn.type = 0x191;
 
@@ -5282,8 +5282,8 @@ void Character19::Slot06()
                     spawn.group = 0;
                     spawn.layer = 1;
                     spawn.facing = (this->facing != 1);
-                    spawn.flag0018 = (unsigned char)this->facing;
-                    spawn.field0028 = 1;
+                    spawn.direction = (unsigned char)this->facing;
+                    spawn.castShadow = 1;
                     spawn.owner = 1;
                     this->EmitLocalEffect(&spawn);
 
@@ -5291,15 +5291,15 @@ void Character19::Slot06()
                     this->pendingCharacterSoundSlot = 2;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a > 9) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame > 9) {
                         this->attackCollisionResult = 0;
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                     }
                 }
@@ -5308,11 +5308,11 @@ void Character19::Slot06()
 
     case 265:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                     this->ResetFrame();
                 }
 
-                if ((this->field000a == 0) && (this->field000c == 0)) {
+                if ((this->animationFrame == 0) && (this->frameTick == 0)) {
 
                     spawn.type = 0x192;
 
@@ -5321,8 +5321,8 @@ void Character19::Slot06()
                     spawn.group = 0;
                     spawn.layer = 1;
                     spawn.facing = (this->facing != 1);
-                    spawn.flag0018 = (unsigned char)this->facing;
-                    spawn.field0028 = 1;
+                    spawn.direction = (unsigned char)this->facing;
+                    spawn.castShadow = 1;
                     spawn.owner = 1;
                     this->EmitLocalEffect(&spawn);
 
@@ -5330,15 +5330,15 @@ void Character19::Slot06()
                     this->pendingCharacterSoundSlot = 2;
                 }
 
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
-                    if (this->field000a > 9) {
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
+                    if (this->animationFrame > 9) {
                         this->attackCollisionResult = 0;
                     }
-                    if (this->field000a >= animationFrameCount) {
-                        this->field0008 = 0;
+                    if (this->animationFrame >= animationFrameCount) {
+                        this->actionState = 0;
                         this->ResetPose();
                     }
                 }
@@ -5347,32 +5347,32 @@ void Character19::Slot06()
 
     case 266:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->ResetFrame();
             }
 
-            if ((this->field000a == 7) && (this->field000c == 0)) {
+            if ((this->animationFrame == 7) && (this->frameTick == 0)) {
                 spawn.type = 0x195;
                 spawn.x = (double)((int)this->positionX + (int)this->facing * 0x23);
                 spawn.y = (double)((int)this->positionY - 0x3f);
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.facing = (this->facing != 1);
-                spawn.flag0018 = (unsigned char)this->facing;
-                spawn.field0028 = 0;
+                spawn.direction = (unsigned char)this->facing;
+                spawn.castShadow = 0;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
             }
 
-            if ((this->field000a == 8) && (this->field000c == 0)) {
+            if ((this->animationFrame == 8) && (this->frameTick == 0)) {
                 spawn.type = 0x196;
                 spawn.x = (double)((int)this->positionX + (int)this->facing * 0x50);
                 spawn.y = (double)((int)this->positionY - 0x3f);
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.facing = (this->facing != 1);
-                spawn.flag0018 = (unsigned char)this->facing;
-                spawn.field0028 = 0;
+                spawn.direction = (unsigned char)this->facing;
+                spawn.castShadow = 0;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
 
@@ -5380,12 +5380,12 @@ void Character19::Slot06()
                 this->pendingCharacterSoundSlot = 2;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                 }
             }
@@ -5394,14 +5394,14 @@ void Character19::Slot06()
 
     case 267:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->ResetFrame();
                 this->StartTrail(3);
 
-                if (this->field0120 == 0) {
-                    this->field0118 = this->field0118 - 500.0;
+                if (this->icActive == 0) {
+                    this->icGauge = this->icGauge - 500.0;
                 } else {
-                    this->field0118 = this->field0118 - 250.0;
+                    this->icGauge = this->icGauge - 250.0;
                 }
 
                 spawn.type = 0x21;
@@ -5413,7 +5413,7 @@ void Character19::Slot06()
                 this->contextOwner->EmitEffect(&spawn);
             }
 
-            if ((this->field000a == 7) && (this->field000c == 0)) {
+            if ((this->animationFrame == 7) && (this->frameTick == 0)) {
                 spawn.type = 0x1ad;
                 spawn.x = (double)((int)this->positionX + (int)this->facing * 0x23);
                 spawn.y = (double)((int)this->positionY - 0x3f);
@@ -5421,22 +5421,22 @@ void Character19::Slot06()
                 spawn.layer = 1;
                 spawn.owner = 1;
                 spawn.facing = (this->facing != 1);
-                spawn.flag0018 = (unsigned char)this->facing;
-                spawn.field0028 = 0;
+                spawn.direction = (unsigned char)this->facing;
+                spawn.castShadow = 0;
                 this->EmitLocalEffect(&spawn);
             }
 
-            if ((this->field000a == 8) && (this->field000c == 0)) {
+            if ((this->animationFrame == 8) && (this->frameTick == 0)) {
                 this->meter = this->meter + 45;
                 this->pendingCharacterSoundSlot = 2;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->ResetPose();
                 }
             }
@@ -5445,13 +5445,13 @@ void Character19::Slot06()
 
     case 300:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 this->gravity = 0.0;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->hitstunFrames = 0xc6;
                 this->meter = this->meter - 3000;
                 this->SetTint(0xb0, 3);
@@ -5468,34 +5468,34 @@ void Character19::Slot06()
                 this->pendingContextSoundSlot = 0x25;
             }
 
-            if (this->field000a > 2) {
+            if (this->animationFrame > 2) {
                 this->contextOwner->SetSceneTimer(0x0f);
             }
 
-            if ((this->field000a == 7) && (this->field000c == 0)) {
+            if ((this->animationFrame == 7) && (this->frameTick == 0)) {
                 spawn.type = 0x19f;
                 spawn.x = this->positionX - (double)((char)this->facing * 0x23);
                 spawn.y = this->positionY - 67.0;
-                spawn.flag0018 = this->facing;
+                spawn.direction = this->facing;
                 spawn.group = 2;
                 spawn.layer = 0;
                 spawn.palette = 0xff;
-                spawn.field0030 = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
             }
 
-            if (this->field000a > 3) {
+            if (this->animationFrame > 3) {
                 this->SetHorizontalShake(0x32, 3);
             }
 
-            if ((this->field000a == 0x0d) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0x0d) && (this->frameTick == 0)) {
                 this->pendingCharacterSoundSlot = 5;
             }
 
-            if ((this->field000a > 0x0d) && (this->field000a < 0x11)) {
-                this->field313c = this->field313c + 1;
-                if ((double)(unsigned short)this->RandomRange(0, 100) > ((double)this->field313c * 0.08 + 60.0)) {
+            if ((this->animationFrame > 0x0d) && (this->animationFrame < 0x11)) {
+                this->poseStateB = this->poseStateB + 1;
+                if ((double)(unsigned short)this->RandomRange(0, 100) > ((double)this->poseStateB * 0.08 + 60.0)) {
                     spawn.type = 0x1a1;
                     spawn.layer = 1;
                     spawn.owner = 1;
@@ -5507,29 +5507,29 @@ void Character19::Slot06()
 
                     spawn.x = this->positionX - (double)((char)this->facing * 300);
                     spawn.y = (double)(int)((unsigned short)this->RandomRange(0, 0x140) - 0x140);
-                    spawn.flag0018 = this->facing;
+                    spawn.direction = this->facing;
                     spawn.group = 2;
                     this->EmitLocalEffect(&spawn);
                 }
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if ((this->field3138 < 0x0d) && (this->field000a == 0x11)) {
-                    this->field000a = this->field000a - 3;
-                    this->field3138 = this->field3138 + 1;
+                if ((this->poseStateA < 0x0d) && (this->animationFrame == 0x11)) {
+                    this->animationFrame = this->animationFrame - 3;
+                    this->poseStateA = this->poseStateA + 1;
                     break;
                 }
-                if (this->field000a >= animationFrameCount) {
+                if (this->animationFrame >= animationFrameCount) {
                     this->FaceOpponent();
                     this->ResetPose();
-                    this->field0008 = 0;
+                    this->actionState = 0;
                     if (this->positionY < 0.0) {
-                        this->field0008 = 9;
+                        this->actionState = 9;
                         this->gravity = 0.035;
                     }
                 }
@@ -5542,14 +5542,14 @@ void Character19::Slot06()
             this->velocityX = 0.0;
             this->velocityY = 0.0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 this->gravity = 0.0;
-                this->field3138 = 10;
+                this->poseStateA = 10;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->hitstunFrames = 0x78;
                 this->meter = this->meter - 3000;
                 this->SetTint(0xb0, 3);
@@ -5565,40 +5565,40 @@ void Character19::Slot06()
                 this->remainingHitCount = 99;
             }
 
-            if ((this->field000a > 6) && (this->field000a < 0x0c)) {
+            if ((this->animationFrame > 6) && (this->animationFrame < 0x0c)) {
                 this->SetHorizontalShake(0x32, 3);
             }
 
-            if ((this->field000a == 8) && (this->field000c == 0)) {
+            if ((this->animationFrame == 8) && (this->frameTick == 0)) {
                 this->SetVerticalShake(3, 0x14);
 
                 spawn.type = 0x1a2;
                 spawn.x = (this->positionX + 0.0) - 30.0;
                 spawn.y = this->positionY;
-                spawn.flag0018 = this->facing;
+                spawn.direction = this->facing;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
 
                 spawn.x = (this->positionX - (double)((char)this->facing * 0x28)) - 30.0;
-                spawn.flag0018 = (char)-this->facing;
+                spawn.direction = (char)-this->facing;
                 this->EmitLocalEffect(&spawn);
                 this->pendingContextSoundSlot = 0x12;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
 
-                if ((this->field000a == 0x0d) && (this->field3138 > 0)) {
-                    this->field000a = this->field000a - 2;
-                    this->field3138 = this->field3138 - 1;
+                if ((this->animationFrame == 0x0d) && (this->poseStateA > 0)) {
+                    this->animationFrame = this->animationFrame - 2;
+                    this->poseStateA = this->poseStateA - 1;
                 }
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->FaceOpponent();
                     this->ResetPose();
                 }
@@ -5611,13 +5611,13 @@ void Character19::Slot06()
             this->velocityX = 0.0;
             this->velocityY = 0.0;
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 this->gravity = 0.035;
             }
 
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->hitstunFrames = 0x78;
                 this->meter = this->meter - 3000;
                 this->SetTint(0xb0, 0x21);
@@ -5632,28 +5632,28 @@ void Character19::Slot06()
                 this->contextOwner->EmitEffect(&spawn);
             }
 
-            if ((this->field000a > 6) && (this->field000a < 0x0c)) {
+            if ((this->animationFrame > 6) && (this->animationFrame < 0x0c)) {
                 this->SetHorizontalShake(0x32, 3);
             }
 
-            if ((this->field000a == 8) && (this->field000c == 0)) {
+            if ((this->animationFrame == 8) && (this->frameTick == 0)) {
                 spawn.type = 0x1aa;
                 spawn.x = this->positionX;
                 spawn.y = this->positionY;
-                spawn.flag0018 = this->facing;
+                spawn.direction = this->facing;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 9;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 9;
                     this->FaceOpponent();
                     this->ResetPose();
                 }
@@ -5663,11 +5663,11 @@ void Character19::Slot06()
 
     case 309:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->ResetFrame();
             }
 
-            if ((this->field000a == 4) && (this->field000c == 0)) {
+            if ((this->animationFrame == 4) && (this->frameTick == 0)) {
                 this->hitstunFrames = 0x78;
                 this->meter = this->meter - 3000;
                 this->SetTint(0xb0, 3);
@@ -5686,46 +5686,46 @@ void Character19::Slot06()
                 this->remainingHitCount = 99;
             }
 
-            if ((this->field000a == 5) && (this->field000c == 0)) {
+            if ((this->animationFrame == 5) && (this->frameTick == 0)) {
                 spawn.type = 0x1b2;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
-                spawn.flag0018 = this->facing;
+                spawn.direction = this->facing;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
             }
 
-            if ((this->field000a == 0x10) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0x10) && (this->frameTick == 0)) {
                 spawn.type = 0x1b3;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = this->facing;
+                spawn.direction = this->facing;
                 this->EmitLocalEffect(&spawn);
             }
 
-            if (((this->field000a == 8) || (this->field000a == 0x12)) &&
+            if (((this->animationFrame == 8) || (this->animationFrame == 0x12)) &&
                 (this->attackCollisionResult == 3)) {
                 (*this->opponentSlot)->hitstopFrames = 0x10e;
             }
 
-            if ((this->field000a == 0x20) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0x20) && (this->frameTick == 0)) {
                 spawn.type = 0x1b0;
                 spawn.x = (double)(int)this->positionX;
                 spawn.y = (double)(int)this->positionY;
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = this->facing;
+                spawn.direction = this->facing;
                 this->EmitLocalEffect(&spawn);
                 (*this->opponentSlot)->koDelayFrames = 30000;
             }
 
-            if ((this->field000a == 0x2c) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0x2c) && (this->frameTick == 0)) {
                 this->hitstunFrames = 0x23a;
                 this->SetTint(0xb0, 3000);
 
@@ -5741,10 +5741,10 @@ void Character19::Slot06()
                 this->remainingHitCount = 99;
                 (*this->opponentSlot)->positionX = this->positionX;
                 this->pendingCharacterSoundSlot = 10;
-                this->contextOwner->state1420e = 30000;
+                this->contextOwner->superFreezeFrames = 30000;
             }
 
-            if ((this->field000a == 0x33) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0x33) && (this->frameTick == 0)) {
                 this->velocityY = -7.5;
                 this->gravity = 0.035;
 
@@ -5755,8 +5755,8 @@ void Character19::Slot06()
                 spawn.layer = 0;
                 spawn.owner = 1;
                 spawn.payload = 1;
-                spawn.flag0018 = 1;
-                spawn.field0030 = 1;
+                spawn.direction = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
 
                 spawn.type = 0x1b5;
@@ -5766,8 +5766,8 @@ void Character19::Slot06()
                 spawn.layer = 0;
                 spawn.owner = 1;
                 spawn.payload = 1;
-                spawn.flag0018 = 1;
-                spawn.field0030 = 1;
+                spawn.direction = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
 
                 spawn.type = 0x1b6;
@@ -5777,15 +5777,15 @@ void Character19::Slot06()
                 spawn.layer = 1;
                 spawn.owner = 1;
                 spawn.payload = 1;
-                spawn.flag0018 = 1;
-                spawn.field0030 = 1;
+                spawn.direction = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
                 this->pendingCharacterSoundSlot = 11;
             }
 
-            if ((this->field000a == 0x35) && (this->attackCollisionResult == 3)) {
-                this->field000c = 0;
-                this->field000a = 0x36;
+            if ((this->animationFrame == 0x35) && (this->attackCollisionResult == 3)) {
+                this->frameTick = 0;
+                this->animationFrame = 0x36;
                 (*this->opponentSlot)->hitstopFrames = 3000;
                 this->velocityY = -0.05;
                 this->gravity = 0.0;
@@ -5798,13 +5798,13 @@ void Character19::Slot06()
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = 1;
-                spawn.field0030 = 1;
+                spawn.direction = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
-                (*this->opponentSlot)->contextOwner->state1420e = 0;
+                (*this->opponentSlot)->contextOwner->superFreezeFrames = 0;
             }
 
-            if ((this->field000a == 0x37) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0x37) && (this->frameTick == 0)) {
                 this->velocityY = -7.0;
                 this->gravity = 0.03;
 
@@ -5814,8 +5814,8 @@ void Character19::Slot06()
                 spawn.group = 2;
                 spawn.layer = 1;
                 spawn.owner = 1;
-                spawn.flag0018 = 1;
-                spawn.field0030 = 1;
+                spawn.direction = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
 
                 spawn.x = this->positionX + 40.0;
@@ -5832,15 +5832,15 @@ void Character19::Slot06()
                 this->EmitLocalEffect(&spawn);
             }
 
-            if ((this->field000a == 0x37) && (this->attackCollisionResult == 3)) {
+            if ((this->animationFrame == 0x37) && (this->attackCollisionResult == 3)) {
                 (*this->opponentSlot)->koDelayFrames = 0;
             }
 
-            if ((this->field000a > 0) && (this->field000a < 0x37)) {
+            if ((this->animationFrame > 0) && (this->animationFrame < 0x37)) {
                 this->SetHorizontalShake(0x32, 3);
             }
 
-            if ((this->field000a > 0x25) && (this->field000a < 0x37)) {
+            if ((this->animationFrame > 0x25) && (this->animationFrame < 0x37)) {
                 this->SetHorizontalOffset(0x32, 3);
             }
 
@@ -5848,67 +5848,67 @@ void Character19::Slot06()
                 this->velocityY = this->velocityY + this->gravity;
             }
 
-            if ((this->field000a == 0x35) && (this->velocityY > 1.0)) {
+            if ((this->animationFrame == 0x35) && (this->velocityY > 1.0)) {
                 this->velocityY = 1.0;
             }
 
-            if ((this->field000a > 0x37) && ((this->positionY + this->velocityY) > 0.0)) {
+            if ((this->animationFrame > 0x37) && ((this->positionY + this->velocityY) > 0.0)) {
                 this->ResetFrame();
                 this->ResetPose();
                 this->positionY = 0.0;
-                this->field0008 = 0x0d;
+                this->actionState = 0x0d;
                 break;
             } {
-                ++this->field000c;
-                if (this->field000c >= frameDuration) {
-                    this->field000c = 0;
-                    ++this->field000a;
+                ++this->frameTick;
+                if (this->frameTick >= frameDuration) {
+                    this->frameTick = 0;
+                    ++this->animationFrame;
 
-                    if ((this->field000a < 0x12) || (this->field000a == 0x23) ||
-                        (this->field000a > 0x32)) {
+                    if ((this->animationFrame < 0x12) || (this->animationFrame == 0x23) ||
+                        (this->animationFrame > 0x32)) {
                         this->attackCollisionResult = 0;
                     }
 
-                    if ((this->field000a == 0x0e) && (this->field3138 > 0)) {
-                        this->field000a = this->field000a - 2;
-                        this->field3138 = this->field3138 - 1;
+                    if ((this->animationFrame == 0x0e) && (this->poseStateA > 0)) {
+                        this->animationFrame = this->animationFrame - 2;
+                        this->poseStateA = this->poseStateA - 1;
                     }
 
-                    if ((this->field000a == 0x1b) &&
+                    if ((this->animationFrame == 0x1b) &&
                         ((this->attackCollisionResult != 3) ||
                          ((*this->opponentSlot)->health <= 0))) {
                         this->ResetPose();
                         this->FaceOpponent();
-                        this->field0008 = 0;
+                        this->actionState = 0;
                         break;
                     } {
-                        if ((this->field000a == 0x24) && (this->attackCollisionResult != 3)) {
+                        if ((this->animationFrame == 0x24) && (this->attackCollisionResult != 3)) {
                             this->ResetPose();
-                            this->field0008 = 0x136;
+                            this->actionState = 0x136;
                         }
 
-                        if (this->field000a == 0x2b) {
+                        if (this->animationFrame == 0x2b) {
                             spawn.type = 0x1b1;
                             spawn.x = (double)(int)this->positionX;
                             spawn.y = (double)(int)this->positionY;
                             spawn.group = 2;
                             spawn.layer = 1;
                             spawn.owner = 1;
-                            spawn.flag0018 = this->facing;
-                            spawn.field0030 = 1;
+                            spawn.direction = this->facing;
+                            spawn.ignoreOwnerHitstun = 1;
                             this->EmitLocalEffect(&spawn);
                         }
 
-                        if (this->field000a == 0x35) {
+                        if (this->animationFrame == 0x35) {
                             this->pendingCharacterSoundSlot = 9;
                         }
 
-                        if (this->field000a == 0x36) {
-                            --this->field000a;
+                        if (this->animationFrame == 0x36) {
+                            --this->animationFrame;
                         }
 
-                        if (this->field000a >= animationFrameCount) {
-                            this->field000a = this->field000a - 2;
+                        if (this->animationFrame >= animationFrameCount) {
+                            this->animationFrame = this->animationFrame - 2;
                         }
                     }
                 }
@@ -5919,19 +5919,19 @@ void Character19::Slot06()
 
     case 310:
         {
-            if ((this->field000a == 0) && (this->field000c == 0)) {
+            if ((this->animationFrame == 0) && (this->frameTick == 0)) {
                 this->velocityX = 0.0;
                 this->velocityY = 0.0;
                 this->gravity = 0.0;
             }
 
-            ++this->field000c;
-            if (this->field000c >= frameDuration) {
-                this->field000c = 0;
-                ++this->field000a;
+            ++this->frameTick;
+            if (this->frameTick >= frameDuration) {
+                this->frameTick = 0;
+                ++this->animationFrame;
                 this->attackCollisionResult = 0;
-                if (this->field000a >= animationFrameCount) {
-                    this->field0008 = 0;
+                if (this->animationFrame >= animationFrameCount) {
+                    this->actionState = 0;
                     this->FaceOpponent();
                     this->ResetPose();
                 }

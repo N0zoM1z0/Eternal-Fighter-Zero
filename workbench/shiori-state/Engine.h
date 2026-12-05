@@ -9,7 +9,7 @@
 struct SurfaceRect { int left, top, right, bottom; };
 class Video {
     HWND window;
-    unsigned char flag0004;
+    unsigned char doubleResolution;
     PALETTEENTRY paletteEntries[256];
     unsigned char meanBlend[256][256];
     unsigned char sumBlend[256][256];
@@ -79,23 +79,23 @@ class Context;
 class PatternSequence;
 struct SecondaryEffectSpawn;
 struct SecondaryFrame {
-    SurfaceRect boxes0000[5], boxes0050[4], box0090;
-    short field00a0;
+    SurfaceRect hurtBoxes[5], attackBoxes[4], bodyBox;
+    short damage;
     unsigned char unknown_00a2[2];
-    float field00a4;
-    short field00a8;
-    unsigned short field00aa;
-    short field00ac, field00ae;
-    unsigned short field00b0;
-    short field00b2, field00b4, field00b6;
-    float field00b8, field00bc;
-    char field00c0, field00c1;
-    short field00c2, field00c4;
+    float comboDamageScale;
+    short guardDamage;
+    unsigned short attackFlags;
+    short airHitState, groundHitState;
+    unsigned short frameFlags;
+    short airActionLockFrames, hitMeterGain, guardMeterGain;
+    float outgoingPushbackVelocityX, outgoingPushbackVelocityY;
+    char hitEffectType, hitEffectPalette;
+    short attackerHitstopFrames, defenderHitstopFrames;
     unsigned char unknown_00c6[2];
 };
 class SecondarySequence {
 public:
-    short field0000, field0002;
+    short cancelRank, cancelThreshold;
     SecondaryFrame *data;
     SecondarySequence();
     ~SecondarySequence();
@@ -124,20 +124,20 @@ struct SecondaryEffectSlot {
     PatternSequence *patterns;
     unsigned char unknown_000c[0xc];
     double x, y, vx, vy, ax, ay;
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;
     unsigned char layer;
     unsigned char unknown_0052[2];
-    int payload, field0058;
+    int payload, castShadow;
     SurfaceRect bounds;
     unsigned char palette;
     unsigned char unknown_006d[3];
-    double field0070, field0078;
-    int field0080;
-    short field0084, field0086;
-    int field0088, field008c;
+    double unusedVelocityX, unusedVelocityY;
+    int collisionState;
+    short remainingHitCount, hitstopFrames;
+    int ignoreOwnerHitstun, visibleDuringFreeze;
     unsigned char unknown_0090[8];
 };
 struct SecondaryEffectSpawn {
@@ -145,16 +145,16 @@ struct SecondaryEffectSpawn {
     unsigned short type;
     unsigned char unknown_0006[2];
     double x, y;
-    char flag0018;
+    char direction;
     unsigned char unknown_0019[3];
     int facing;
     char group;
     unsigned char layer;
     unsigned char unknown_0022[2];
-    int payload, field0028;
+    int payload, castShadow;
     unsigned char palette;
     unsigned char unknown_002d[3];
-    int field0030;
+    int ignoreOwnerHitstun;
     SurfaceRect bounds;
 };
 class CharacterStatistics {
@@ -166,23 +166,23 @@ public:
 // Shared nonpolymorphic pose base; field names use Secondary-relative offsets.
 class SecondaryPose {
 public:
-    unsigned short field0008;
-    unsigned short field000a;
-    unsigned short field000c;
+    unsigned short actionState;
+    unsigned short animationFrame;
+    unsigned short frameTick;
     unsigned char unknown_000e[0x2];
     PatternSequence * patterns;
     IUnknown ** surfaces;
     unsigned short surfaceCount;
     unsigned char colorKey;
     unsigned char unknown_001b[5];
-    double field0020;
-    double field0028;
-    double field0030, field0038, field0040, field0048;
+    double positionX;
+    double positionY;
+    double velocityX, velocityY, horizontalDeceleration, gravity;
     char facing;
     unsigned char unknown_0051[0x7];
-    char field0058;
+    char blendMode;
     unsigned char unknown_0059[0x7];
-    int field0060;
+    int castShadow;
     unsigned char unknown_0064[0x14];
 };
 class Secondary : public SecondaryPose {
@@ -212,74 +212,74 @@ public:
     unsigned char unknown_008f[0x5];
     char resourceName[16];
     int cpuControlled;
-    float field00a8;
-    char field00ac;
+    float cpuDifficultyLevel;
+    char roundsWon;
     unsigned char unknown_00ad[0x3];
-    double field00b0;
-    double field00b8;
-    double field00c0, field00c8;
-    int field00d0;
+    double velocityXCorrection;
+    double outgoingPushbackVelocityX;
+    double knockbackVelocityX, knockbackVelocityY;
+    int outgoingPushbackActive;
     unsigned char unknown_00d4[0x20];
-    short field00f4;
+    short comboDisplayHitCount;
     unsigned char unknown_00f6[0x2];
-    double field00f8;
-    unsigned int field0100;
-    short field0104;
+    double comboDamageScaleDisplay;
+    unsigned int comboDamage;
+    short comboDisplayTimer;
     unsigned char unknown_0106[0x2];
-    int field0108;
-    int field010c;
-    int field0110;
+    int health;
+    int damageTrailHealth;
+    int animatedHealth;
     unsigned char unknown_0114[0x4];
-    double field0118;
-    char field0120;
+    double icGauge;
+    char icActive;
     unsigned char unknown_0121[3];
-    short field0124;
+    short airActionLockFrames;
     unsigned char unknown_0126[2];
-    int field0128, field012c;
-    char field0130;
+    int airActionDisabled, knockdownOnLanding;
+    char throwInvulnerabilityFrames;
     unsigned char unknown_0131[3];
-    float field0134;
-    short field0138;
-    short field013a;
-    short field013c;
-    short field013e;
-    short field0140;
+    float airActionGauge;
+    short superArmorFrames;
+    short guardDisabledFrames;
+    short hitInvulnerabilityFrames;
+    short invisibleFrames;
+    short koDelayFrames;
     unsigned char unknown_0142[0x6];
-    short field0148;
-    short field014a;
-    short field014c;
-    short field014e;
-    int field0150;
+    short meter;
+    short hitstopFrames;
+    short hitstunFrames;
+    short guardInputFrames;
+    int guardInputLatched;
     unsigned char unknown_0154[0x4];
-    unsigned char field0158;
-    char field0159;
-    unsigned char field015a;
+    unsigned char dashMomentumFlag;
+    char airDashCount;
+    unsigned char airActionCount;
     unsigned char unknown_015b[0x1];
-    int field015c;
-    int field0160;
+    int movementRestrictionLevel;
+    int statusEffectLevel;
     SecondarySequence * sequences;
-    int field0168;
-    short field016c;
+    int attackCollisionResult;
+    short remainingHitCount;
     unsigned char unknown_016e[2];
-    int field0170;
-    short field0174;
+    int attackWasGuarded;
+    short comboHitCount;
     unsigned char unknown_0176[0x2];
-    double field0178;
-    double field0180;
+    double comboDamageScale;
+    double defenseScale;
     char inputX, inputY, buttonPulse[4];
     unsigned char unknown_018e[2];
     int buttonHeld[4];
     unsigned char unknown_01a0[8];
-    char field01a8;
-    char field01a9;
-    char field01aa;
+    char actionBufferedInput;
+    char stateGroupCBufferedInput;
+    char stateGroupCBufferFrames;
     unsigned char history[180];
     unsigned char unknown_025f[0x1];
-    short field0260;
-    short field0262;
+    short inputHistoryWriteIndex;
+    short recognizedCommand;
     unsigned short soundSlots[50];
-    char field02c8;
-    char field02c9;
+    char pendingCharacterSoundSlot;
+    char pendingContextSoundSlot;
     short effectWrite;
     short effectRead;
     unsigned char unknown_02ce[0x2];
@@ -288,23 +288,23 @@ public:
     SecondaryEffectSlot effects[64];
     unsigned char unknown_2ad0[0xf0];
     SecondaryTrail trail;
-    char tint30b8;
+    char tintColor;
     unsigned char unknown_30b9[3];
-    int field30bc;
+    int tintFrames;
     unsigned char unknown_30c0[0x4];
-    int field30c4;
-    unsigned int field30c8;
-    unsigned int field30cc;
-    unsigned int field30d0;
-    unsigned int field30d4;
-    unsigned int field30d8;
-    int field30dc;
-    unsigned int field30e0;
-    unsigned int field30e4;
-    int field30e8;
-    short field30ec;
-    short field30ee;
-    int field30f0;
+    int screenFlashFrames;
+    unsigned int scoreLow;
+    unsigned int scoreHigh;
+    unsigned int scoreMultiplier;
+    unsigned int maxComboHits;
+    unsigned int maxComboDamage;
+    int accumulatedWinHealth;
+    unsigned int scoreDecayStep;
+    unsigned int scoreDecayTimer;
+    int resourcesLoaded;
+    short practiceIcTarget;
+    short practiceHealthTarget;
+    int hudAnimationTick;
     unsigned char unknown_30f4[0x1];
     char commands[20];
     unsigned char unknown_3109[0xf];
@@ -382,7 +382,7 @@ struct EffectSlot {
     unsigned char unknown_0006[0x12];
     double x, y, vx, vy;
     unsigned char unknown_0038[0x10];
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;
@@ -411,7 +411,7 @@ public:
     int targetVolume, currentVolume;
     short volumeStep;
 public:
-    char flag0f32;
+    char stageId;
 private:
     unsigned char unknown_0f33;
 public:
@@ -431,66 +431,66 @@ public:
     unsigned char selectedPlayer;
     unsigned char cpuPlayer[2];
 public:
-    unsigned char flag1345;
+    unsigned char unusedFlag1345;
 public:
-    unsigned char flag1346;
+    unsigned char practiceDummyStance;
 private:
     unsigned char unknown_1347;
 public:
-    int counter1348;
+    int practiceDummyGuard;
 private:
     unsigned char unknown_134c;
 public:
     char effectSelector;
 public:
-    unsigned char selection134e;
+    unsigned char roundsToWin;
 public:
-    unsigned char setting134f;
-    char effectFlag1350;
+    unsigned char matchRoundsSetting;
+    char roundIntroPhase;
 private:
     unsigned char unknown_1351[3];
 public:
-    int counter1354;
+    int roundOverState;
 public:
-    char flag1358;
+    char arcadeStageNumber;
 private:
     unsigned char unknown_1359[3];
 public:
-    int field135c, field1360;
+    int defeatedCharactersMask, visitedStagesMask;
 public:
-    char mode1364;
+    char gameMode;
 public:
-    unsigned char setting1365;
-    char setting1366;
+    unsigned char cpuDifficultySetting;
+    char effectQualitySetting;
 private:
     unsigned char unknown_1367;
 public:
     int framePhase;
-    int setting136c;
-    unsigned char setting1370;
+    int frameRateSetting;
+    unsigned char damageScaleSetting;
 private:
     unsigned char unknown_1371[3];
 public:
     int configured;
 public:
-    char playerFlag1378[2];
+    char arcadeContinueState[2];
 private:
     unsigned char unknown_137a[2];
 public:
     unsigned char *blob;
-    short field1380, field1382;
+    short effectWrite, effectRead;
     int effectActive[640], effectOwner[640];
     char effectFlags[640];
     EffectSlot effects[640];
     PatternSequence *patterns;
 public:
-    short state1420c, state1420e;
-    double state14210;
-    int state14218, state1421c, state14220;
+    short hudHideFrames, superFreezeFrames;
+    double cameraShakeMagnitude;
+    int cameraShakeHoldFrames, cameraShakeOffsetX, cameraShakeOffsetY;
 private:
     unsigned char unknown_14224[4];
 public:
-    double state14228, state14230;
+    double cameraShakePhaseX, cameraShakePhaseY;
 private:
     unsigned char unknown_14238[0x28];
 public:
@@ -500,11 +500,11 @@ public:
 private:
     unsigned char unknown_1426d[3];
 public:
-    int fadeAttack, fadeRelease, state14278, state1427c;
+    int fadeAttack, fadeRelease, blackoutFrames, playbackSpeedPending;
 private:
     unsigned char unknown_14280[3];
 public:
-    char flag14283;
+    char replayMode;
 private:
 public:
     WordFile replayFile;
@@ -555,7 +555,7 @@ protected:
     Input *inputOwner;
     Audio *audioOwner;
     char phase;
-    char flag002d;
+    char exitRequested;
     unsigned char palette[1024];
     unsigned char colorKey;
 public:
@@ -570,10 +570,10 @@ class Scene0 : public Scene {
     unsigned char unknown_043d;
     short animationTick;
     unsigned char directionHeld[2];
-    char flag0442;
+    char unusedFlag0442;
     unsigned char unknown_0443;
     unsigned int idleTicks;
-    int field0448;
+    int paletteFading;
 public:
     Scene0(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
     ~Scene0();
@@ -592,17 +592,17 @@ class Scene1 : public Scene {
     IUnknown *backgroundSurface, *objectSurface, *portraitSurface, *stageSurface;
     IUnknown *playerSurfaces[2];
     unsigned char playerColorKey[2], stageColorKey, portraitColorKey;
-    double field0450, field0458, field0460, field0468, field0470;
-    int field0478, playerDelta[2], field0484, field0488, field048c, field0490;
-    short field0494[2], field0498[2];
-    unsigned char field049c[2];
-    char field049e[2];
+    double backgroundScrollY, leftRibbonOffsetX, rightRibbonOffsetX, ribbonScrollY, rosterGridOffsetY;
+    int backgroundSlideAngle, playerDelta[2], unusedField0484, rosterSlideAngle, stagePanelAngle, stageScrollAngle;
+    short portraitSlideAngle[2], portraitOffsetX[2];
+    unsigned char directionHeld[2];
+    char selectPhase[2];
     char characterOrder[25], gridCharacters[24];
     unsigned char unknown_04d1[3];
     int portraitOffsets[24];
     unsigned char unknown_0534[4];
-    char field0538[2], field053a[2], field053c[2], field053e[2];
-    short field0540[2];
+    char cursorCol[2], cursorRow[2], selectedCharacter[2], selectedPalette[2];
+    short randomRollTimer[2];
     unsigned char stageUnavailable[23];
     unsigned char unknown_055b[5];
 public:

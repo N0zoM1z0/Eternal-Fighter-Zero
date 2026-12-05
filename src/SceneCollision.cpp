@@ -9,20 +9,20 @@ void Scene3::DispatchCollisions()
         int i, firstResult;
         BattleCollisionSnapshot second;
     } pass;
-    pass.first.frame = secondary[0]->sequences[secondary[0]->field0008].data[secondary[0]->field000a];
-    pass.first.sprite = secondary[0]->patterns[secondary[0]->field0008].frames[secondary[0]->field000a];
+    pass.first.frame = secondary[0]->sequences[secondary[0]->actionState].data[secondary[0]->animationFrame];
+    pass.first.sprite = secondary[0]->patterns[secondary[0]->actionState].frames[secondary[0]->animationFrame];
     pass.first.x = secondary[0]->positionX;
     pass.first.y = secondary[0]->positionY;
     pass.first.facing = secondary[0]->facing;
-    pass.second.frame = secondary[1]->sequences[secondary[1]->field0008].data[secondary[1]->field000a];
-    pass.second.sprite = secondary[1]->patterns[secondary[1]->field0008].frames[secondary[1]->field000a];
+    pass.second.frame = secondary[1]->sequences[secondary[1]->actionState].data[secondary[1]->animationFrame];
+    pass.second.sprite = secondary[1]->patterns[secondary[1]->actionState].frames[secondary[1]->animationFrame];
     pass.second.x = secondary[1]->positionX;
     pass.second.y = secondary[1]->positionY;
     pass.second.facing = secondary[1]->facing;
     pass.firstResult = TestBodyInteraction(secondary[0], secondary[1], &pass.first, &pass.second);
     pass.secondResult = TestBodyInteraction(secondary[1], secondary[0], &pass.second, &pass.first);
-    secondary[0]->field0144 = 0;
-    secondary[1]->field0144 = 0;
+    secondary[0]->unconsumedHitFlag0144 = 0;
+    secondary[1]->unconsumedHitFlag0144 = 0;
     pass.i = secondary[0]->effectRead;
     while (pass.i != secondary[0]->effectWrite) {
         pass.j = secondary[1]->effectRead;

@@ -257,6 +257,18 @@ class ExactOracleTests(unittest.TestCase):
                 path.with_suffix(".build.json").write_text(json.dumps(receipt))
                 verify_receipt("u", unit, path)
 
+    def test_load_toml_cache_hits_and_invalidates_on_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "sample.toml"
+            path.write_text('value = "first"\n')
+            first = common.load_toml(path)
+            self.assertEqual(first["value"], "first")
+            self.assertIs(common.load_toml(path), first)
+            path.write_text('value = "second-longer"\n')
+            second = common.load_toml(path)
+            self.assertEqual(second["value"], "second-longer")
+            self.assertIsNot(second, first)
+
 
 if __name__ == "__main__":
     unittest.main()

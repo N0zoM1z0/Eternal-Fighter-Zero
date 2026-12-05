@@ -354,7 +354,7 @@
           "target": 7788933,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63129",
+          "symbol": "$L63387",
           "evidence": "EFZ.exe 0076D225: native switch dispatch jmp operand 0076D985; complete owned table offset independently reviewed.",
           "local_target_offset": 3893,
           "addend": 0
@@ -652,7 +652,7 @@
           "target": 7789053,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63121",
+          "symbol": "$L63379",
           "evidence": "EFZ.exe 0076D722: native switch dispatch movzx operand 0076D9FD; complete owned table offset independently reviewed.",
           "local_target_offset": 4013,
           "addend": 0
@@ -662,7 +662,7 @@
           "target": 7789033,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63130",
+          "symbol": "$L63388",
           "evidence": "EFZ.exe 0076D729: native switch dispatch jmp operand 0076D9E9; complete owned table offset independently reviewed.",
           "local_target_offset": 3993,
           "addend": 0
@@ -807,7 +807,7 @@
           "target": 7787052,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62884",
+          "symbol": "$L63142",
           "evidence": "EFZ.exe 0076D985: independently read native jump-table entry 0x00 -> 0076D22C; complete compiled local case entry agrees.",
           "local_target_offset": 2012,
           "addend": 0
@@ -817,7 +817,7 @@
           "target": 7787070,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62885",
+          "symbol": "$L63143",
           "evidence": "EFZ.exe 0076D989: independently read native jump-table entry 0x01 -> 0076D23E; complete compiled local case entry agrees.",
           "local_target_offset": 2030,
           "addend": 0
@@ -827,7 +827,7 @@
           "target": 7787088,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62886",
+          "symbol": "$L63144",
           "evidence": "EFZ.exe 0076D98D: independently read native jump-table entry 0x02 -> 0076D250; complete compiled local case entry agrees.",
           "local_target_offset": 2048,
           "addend": 0
@@ -837,7 +837,7 @@
           "target": 7787106,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62887",
+          "symbol": "$L63145",
           "evidence": "EFZ.exe 0076D991: independently read native jump-table entry 0x03 -> 0076D262; complete compiled local case entry agrees.",
           "local_target_offset": 2066,
           "addend": 0
@@ -847,7 +847,7 @@
           "target": 7787124,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62888",
+          "symbol": "$L63146",
           "evidence": "EFZ.exe 0076D995: independently read native jump-table entry 0x04 -> 0076D274; complete compiled local case entry agrees.",
           "local_target_offset": 2084,
           "addend": 0
@@ -857,7 +857,7 @@
           "target": 7787142,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62889",
+          "symbol": "$L63147",
           "evidence": "EFZ.exe 0076D999: independently read native jump-table entry 0x05 -> 0076D286; complete compiled local case entry agrees.",
           "local_target_offset": 2102,
           "addend": 0
@@ -867,7 +867,7 @@
           "target": 7787160,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62890",
+          "symbol": "$L63148",
           "evidence": "EFZ.exe 0076D99D: independently read native jump-table entry 0x06 -> 0076D298; complete compiled local case entry agrees.",
           "local_target_offset": 2120,
           "addend": 0
@@ -877,7 +877,7 @@
           "target": 7787178,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62891",
+          "symbol": "$L63149",
           "evidence": "EFZ.exe 0076D9A1: independently read native jump-table entry 0x07 -> 0076D2AA; complete compiled local case entry agrees.",
           "local_target_offset": 2138,
           "addend": 0
@@ -887,7 +887,7 @@
           "target": 7787196,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62892",
+          "symbol": "$L63150",
           "evidence": "EFZ.exe 0076D9A5: independently read native jump-table entry 0x08 -> 0076D2BC; complete compiled local case entry agrees.",
           "local_target_offset": 2156,
           "addend": 0
@@ -897,7 +897,7 @@
           "target": 7787214,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62893",
+          "symbol": "$L63151",
           "evidence": "EFZ.exe 0076D9A9: independently read native jump-table entry 0x09 -> 0076D2CE; complete compiled local case entry agrees.",
           "local_target_offset": 2174,
           "addend": 0
@@ -907,7 +907,7 @@
           "target": 7787232,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62894",
+          "symbol": "$L63152",
           "evidence": "EFZ.exe 0076D9AD: independently read native jump-table entry 0x0A -> 0076D2E0; complete compiled local case entry agrees.",
           "local_target_offset": 2192,
           "addend": 0
@@ -917,7 +917,7 @@
           "target": 7787250,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62895",
+          "symbol": "$L63153",
           "evidence": "EFZ.exe 0076D9B1: independently read native jump-table entry 0x0B -> 0076D2F2; complete compiled local case entry agrees.",
           "local_target_offset": 2210,
           "addend": 0
@@ -927,7 +927,7 @@
           "target": 7787268,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62896",
+          "symbol": "$L63154",
           "evidence": "EFZ.exe 0076D9B5: independently read native jump-table entry 0x0C -> 0076D304; complete compiled local case entry agrees.",
           "local_target_offset": 2228,
           "addend": 0
@@ -937,7 +937,7 @@
           "target": 7787286,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62897",
+          "symbol": "$L63155",
           "evidence": "EFZ.exe 0076D9B9: independently read native jump-table entry 0x0D -> 0076D316; complete compiled local case entry agrees.",
           "local_target_offset": 2246,
           "addend": 0
@@ -947,7 +947,7 @@
           "target": 7787304,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62898",
+          "symbol": "$L63156",
           "evidence": "EFZ.exe 0076D9BD: independently read native jump-table entry 0x0E -> 0076D328; complete compiled local case entry agrees.",
           "local_target_offset": 2264,
           "addend": 0
@@ -957,7 +957,7 @@
           "target": 7787322,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62899",
+          "symbol": "$L63157",
           "evidence": "EFZ.exe 0076D9C1: independently read native jump-table entry 0x0F -> 0076D33A; complete compiled local case entry agrees.",
           "local_target_offset": 2282,
           "addend": 0
@@ -967,7 +967,7 @@
           "target": 7787337,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62900",
+          "symbol": "$L63158",
           "evidence": "EFZ.exe 0076D9C5: independently read native jump-table entry 0x10 -> 0076D349; complete compiled local case entry agrees.",
           "local_target_offset": 2297,
           "addend": 0
@@ -977,7 +977,7 @@
           "target": 7787352,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62901",
+          "symbol": "$L63159",
           "evidence": "EFZ.exe 0076D9C9: independently read native jump-table entry 0x11 -> 0076D358; complete compiled local case entry agrees.",
           "local_target_offset": 2312,
           "addend": 0
@@ -987,7 +987,7 @@
           "target": 7787367,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62902",
+          "symbol": "$L63160",
           "evidence": "EFZ.exe 0076D9CD: independently read native jump-table entry 0x12 -> 0076D367; complete compiled local case entry agrees.",
           "local_target_offset": 2327,
           "addend": 0
@@ -997,7 +997,7 @@
           "target": 7787382,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62903",
+          "symbol": "$L63161",
           "evidence": "EFZ.exe 0076D9D1: independently read native jump-table entry 0x13 -> 0076D376; complete compiled local case entry agrees.",
           "local_target_offset": 2342,
           "addend": 0
@@ -1007,7 +1007,7 @@
           "target": 7787397,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62904",
+          "symbol": "$L63162",
           "evidence": "EFZ.exe 0076D9D5: independently read native jump-table entry 0x14 -> 0076D385; complete compiled local case entry agrees.",
           "local_target_offset": 2357,
           "addend": 0
@@ -1017,7 +1017,7 @@
           "target": 7787412,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62905",
+          "symbol": "$L63163",
           "evidence": "EFZ.exe 0076D9D9: independently read native jump-table entry 0x15 -> 0076D394; complete compiled local case entry agrees.",
           "local_target_offset": 2372,
           "addend": 0
@@ -1027,7 +1027,7 @@
           "target": 7787455,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62829",
+          "symbol": "$L63087",
           "evidence": "EFZ.exe 0076D9DD: independently read native jump-table entry 0x16 -> 0076D3BF; complete compiled local case entry agrees.",
           "local_target_offset": 2415,
           "addend": 0
@@ -1037,7 +1037,7 @@
           "target": 7787427,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62906",
+          "symbol": "$L63164",
           "evidence": "EFZ.exe 0076D9E1: independently read native jump-table entry 0x17 -> 0076D3A3; complete compiled local case entry agrees.",
           "local_target_offset": 2387,
           "addend": 0
@@ -1047,7 +1047,7 @@
           "target": 7787442,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62907",
+          "symbol": "$L63165",
           "evidence": "EFZ.exe 0076D9E5: independently read native jump-table entry 0x18 -> 0076D3B2; complete compiled local case entry agrees.",
           "local_target_offset": 2402,
           "addend": 0
@@ -1057,7 +1057,7 @@
           "target": 7788336,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62927",
+          "symbol": "$L63185",
           "evidence": "EFZ.exe 0076D9E9: independently read native jump-table entry 0x00 -> 0076D730; complete compiled local case entry agrees.",
           "local_target_offset": 3296,
           "addend": 0
@@ -1067,7 +1067,7 @@
           "target": 7788402,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62931",
+          "symbol": "$L63189",
           "evidence": "EFZ.exe 0076D9ED: independently read native jump-table entry 0x01 -> 0076D772; complete compiled local case entry agrees.",
           "local_target_offset": 3362,
           "addend": 0
@@ -1077,7 +1077,7 @@
           "target": 7788468,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62935",
+          "symbol": "$L63193",
           "evidence": "EFZ.exe 0076D9F1: independently read native jump-table entry 0x02 -> 0076D7B4; complete compiled local case entry agrees.",
           "local_target_offset": 3428,
           "addend": 0
@@ -1087,7 +1087,7 @@
           "target": 7788531,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62939",
+          "symbol": "$L63197",
           "evidence": "EFZ.exe 0076D9F5: independently read native jump-table entry 0x03 -> 0076D7F3; complete compiled local case entry agrees.",
           "local_target_offset": 3491,
           "addend": 0
@@ -1097,7 +1097,7 @@
           "target": 7788601,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62923",
+          "symbol": "$L63181",
           "evidence": "EFZ.exe 0076D9F9: independently read native jump-table entry 0x04 -> 0076D839; complete compiled local case entry agrees.",
           "local_target_offset": 3561,
           "addend": 0
@@ -1132,19 +1132,19 @@
       "target_address": "0x0076CA50",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "74614bd3129a4ffb03cf8fdaa950c35ab3548a8ee00f421a65c77ce4d15d8901",
-      "source_sha256": "d8cc1b8c63412c73d366d77dbc7e069ad05e7b62dcc66a0568b9f24ed2894c85",
+      "object_sha256": "2df9440b3d519ffc77ee79c627581780e6f876b1d9b40aa7d5e25b67f908cee5",
+      "source_sha256": "124650bc5ceffe0917cc9308bb3649aeb976ec0cfa3a64fea22c91990f5f456c",
       "dependencies": {
-        "src/Character24.h": "3367078b7e7dc3fe1426a794cbe045db91a7e9bbdfc97f6b182c369f7dd30866",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25",
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Character24.h": "20a0b9e66c8aab4275b54f15dc9c5a80648963482617a62aabeb205a9559b3c1",
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/Backgrounds.h": "5e96c5bc7d20a4e6e4918fb7b91bb33bc1b021f5c95ff84d586101f5a612e57d"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "29397cb9f40c576d216972dd283b394f00e7d9fe65582c49ca20844587490efa",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "5af89b2cd4e7ab226e06eb1b2a9d28b4e94d0f585b065f72e093e8d8a3200886",
+      "unit_sha256": "b9ea19ba69d77216eeebdb9db30ab461fb8c2f1a04d3d6aa869d38f84e2f41f7",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     }

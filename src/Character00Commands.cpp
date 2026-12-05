@@ -3,7 +3,7 @@
 #include "CharacterViews.h"
 struct Character00CommandFields {
     unsigned char inherited[0x344c];
-    int field344c;
+    int summonActive;
 };
 #define C00 (reinterpret_cast<Character00CommandFields *>(this))
 void Character00::Slot02()
@@ -87,7 +87,7 @@ void Character00::Slot02()
         if (((buttons & 0xf) == 6 - (facing == -1)) && (stage == 1)) {
             stage = 2;
         }
-        if (((buttons & 0xf) == 4) && (stage == 0) && (meter >= 1000) && (C00->field344c == 0)) {
+        if (((buttons & 0xf) == 4) && (stage == 0) && (meter >= 1000) && (C00->summonActive == 0)) {
             stage = 1;
         }
     }
@@ -120,7 +120,7 @@ void Character00::Slot02()
         if (((buttons & 0xf) == 6 + (facing == -1 ? 0 : -1)) && (stage == 1)) {
             stage = 2;
         }
-        if (((buttons & 0xf) == 4) && (stage == 0) && (meter >= 1000) && (C00->field344c == 1)) {
+        if (((buttons & 0xf) == 4) && (stage == 0) && (meter >= 1000) && (C00->summonActive == 1)) {
             stage = 1;
         }
     }
@@ -274,7 +274,7 @@ void Character00::Slot02()
         if (((buttons & 0xf) == 4) && (stage == 1)) {
             stage = 2;
         }
-        if (((buttons & 0xf) == 0) && (stage == 0) && (field0008 == 0x60)) {
+        if (((buttons & 0xf) == 0) && (stage == 0) && (actionState == 0x60)) {
             stage = 1;
         }
     }

@@ -3,37 +3,37 @@
 
 void Character09::ResetPose()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
     Secondary::ResetPose();
 }
 
 void Character09::InitializeState()
 {
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field314c = 0;
-    field3148 = 0;
-    field3150 = 999;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    activeProjectileCount = 0;
+    specialEffectActive = 0;
+    capturedOpponentState = 999;
 
-    field2ad0[0] = 0;
-    field2af8[0] = -64;
-    field2ad0[1] = 19;
-    field2af8[1] = 0;
-    field2ad0[2] = -24;
-    field2af8[2] = -13;
-    field2ad0[3] = 12;
-    field2af8[3] = -16;
-    field2ad0[4] = 21;
-    field2af8[4] = -47;
+    grabAnchorOffsetX[0] = 0;
+    grabAnchorOffsetY[0] = -64;
+    grabAnchorOffsetX[1] = 19;
+    grabAnchorOffsetY[1] = 0;
+    grabAnchorOffsetX[2] = -24;
+    grabAnchorOffsetY[2] = -13;
+    grabAnchorOffsetX[3] = 12;
+    grabAnchorOffsetY[3] = -16;
+    grabAnchorOffsetX[4] = 21;
+    grabAnchorOffsetY[4] = -47;
 
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
     Secondary::InitializeState();
 }

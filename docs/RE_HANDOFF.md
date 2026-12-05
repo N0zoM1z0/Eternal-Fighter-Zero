@@ -1,10 +1,13 @@
 # EFZ receiving-agent handoff
 
 Start with [AGENTS.md](../AGENTS.md) (working rules, commit prefix, limits),
-[generated progress](PROGRESS.md), then this file. Durable findings and
-failed hypotheses live in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md); the
-whole-product link is described in
-[workbench/product-link/README.md](../workbench/product-link/README.md).
+[generated progress](PROGRESS.md), [source map](SOURCE_MAP.md),
+[semantic index](SEMANTIC_INDEX.md), then this file. Durable findings and
+failed hypotheses live in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md); semantic
+readability rules and completed batches live in
+[SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md) and
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md); the whole-product link is
+described in [workbench/product-link/README.md](../workbench/product-link/README.md).
 Older KB sections describe the state at the time they were written; where they
 call linking, data placement or runtime "open", this file supersedes them.
 
@@ -22,38 +25,77 @@ call linking, data placement or runtime "open", this file supersedes them.
   `resources/EFZ.exe`. `.rdata` differs only in the debug-directory timestamp
   and CodeView GUID; the headers differ only in `TimeDateStamp` and the Rich
   header. Every authored and CRT function is at its original address.
-- **Rich header.** The original game objects are 152 C++ objects with comp.id
-  0x62 build 3077 (`Utc1310_CPP_Std`, Visual C++ .NET 2003 **Standard
-  Edition**, which has no optimizer, hence `/Od` everywhere). We build 191
-  objects with the pinned Professional compiler (0x60). The genuine Standard
-  `cl.exe`, `c1xx.dll` and `c2.dll` (13.10.3077, `@comp.id` 00620C05) were
-  recovered from the archived 2003 Standard media and are kept, with their
-  origin and hashes, in ignored `.analysis/kanna-join/standard-backend/` (KB
-  "Kanna same-source genuine Standard compiler control"; on Kanna they produce
-  the same code as the pinned compiler). The product has not been built with
-  them yet. The object count still needs 39 TU merges that the image does not
-  determine (KB "Original TU partition": the `.rdata` order, `/GS` settings
-  and inline-function placement allow as few as 38 objects).
-- **Runtime.** Without game assets, both EXEs produce identical relay traces
-  through startup, DirectInput setup and the same crash in `Context::Load`
-  on the missing `system\effect\effect.pat`. Method and results are in the
-  product-link README.
+- **Rich header.** The pinned toolchain now uses the genuine Visual C++ .NET
+  2003 **Standard Edition** compiler (`cl.exe`, `c1.dll`, `c1xx.dll`, `c2.dll`,
+  13.10.3077, `@comp.id` `00610C05`/`00620C05`, from `VCSSTDD1.iso`, installed
+  in durable `.tools/msvc710-std-efz-verified/`, operator decision 2026-12-05)
+  with the pinned RTM linker, CRT and SDK. All 618 accepted units were replayed
+  and refreshed (`validate-tracking.py --check-proofs` passes), and the rebuilt
+  product keeps `.text`, `.data` and `.rsrc` byte-identical, restores `e_lfanew`
+  to `0x100`, leaves only `TimeDateStamp` differing in `0x100..0x400`, and
+  matches all 12 Rich header rows in order and `(prod_id, build)`. Only the
+  `(0x62, 3077)` object count still differs (`191` vs `152`), needing 39 TU
+  merges that the image does not determine (KB "Original TU partition": the
+  `.rdata` order, `/GS` settings and inline-function placement allow as few as
+  38 objects).
+- **Runtime.** Both EXEs were compared headlessly under isolated Wine/Xvfb
+  without assets (identical startup, DirectInput setup and null-pointer crash
+  in `Context::Load` on missing `system\effect\effect.pat`) and with the
+  supplied `_reference/game-assets` across title, Config and Replay menus,
+  Practice character/stage select and live battle, and deterministic playback
+  of a recorded 7,420-byte 2P combat replay (`replay\data1-1.rep`). All static
+  screens are pixel-identical (`0` differing pixels), every unique API call
+  site matches across every scenario (115 / 126 / 131 / 137 sites), every
+  opened file matches in order except the random `system\nl\nl*.dat` loading
+  splash, and both EXEs exit cleanly (`exit_code = 232`). Method and results
+  are in the product-link README.
+
+- **Position independence (Windows i386).** Verified and documented in
+  [POSITION_INDEPENDENCE.md](POSITION_INDEPENDENCE.md): static and COFF audits
+  find 0 hardcoded virtual addresses, 0 integer-to-pointer literal casts, 0
+  unexpected absolute symbols across all 191 objects (62,731 `DIR32`/`REL32`
+  relocations), position-independent `src/Video.cpp` `__asm` blocks, bounded
+  `memset`/`memcpy` calls, and 20 cleanly owned game globals. Linking the same
+  191 objects in reversed order without `/ORDER` or manual CRT ordering, with
+  `/FIXED:NO` and `/BASE:0x00500000` (`link_reordered.py`, `check_pi.py`),
+  emits 45,031 `.reloc` entries, displaces 621/621 authored functions in VA
+  and RVA and 20/20 globals in VA (19/20 in RVA), and passes headless menu and
+  cross-executable replay playback comparisons against `resources/EFZ.exe`
+  (`0` differing pixels on all static screens, identical opened files modulo
+  random loading splash, clean `exit_code = 232`).
+
+- **Semantic & readability cleanup (`semantic/readability`).** Completed
+  TH08-aligned semantic reconstruction across all 204 source and isolated-view
+  files (`docs/SEMANTIC_RECONSTRUCTION.md`, `docs/SEMANTIC_INDEX.md`,
+  `docs/SEMANTIC_HISTORY.md`, `docs/SOURCE_MAP.md`,
+  `scripts/report-semantic-debt.py`). Reduced provisional identifiers from
+  `89,773` (`339` distinct) to `205` genuine unreferenced opaque `unknown_XXXX`
+  storage/padding declarations — **`0` actionable code/field provisional
+  identifiers remain**. Added protocol enums (`GameMode`, `ReplayMode`,
+  `SceneId`, `CharacterId`, `AttackFlag`, `FrameFlag`) and compile-time
+  `sizeof`/`offsetof` guards across `SecondaryPose`, `SecondarySequence`,
+  `SecondaryEffectSlot`, `Secondary`, `Context`, `Scene3`, and all 24 fighter
+  subclasses (`Character00`..`Character24`), while preserving 100% byte-identical
+  VC7.1 Standard Edition codegen, all 618 exact proofs, and Windows i386 PI.
+  All 43 Win32/DirectX/replay Shift-JIS diagnostic literals live in
+  `config/i18n.csv` -> `src/I18n.h` (verified by `scripts/ci.py`), and
+  standalone links (`link_reordered.py` and `link_product.py --placeholder-icon`)
+  use project-owned `resources/placeholder.ico` via `scripts/prepare-icon.py`
+  with zero build-time dependency on `resources/EFZ.exe`.
 
 ## Next actions
 
-1. Runtime comparison with the supplied assets: copy `_reference/game-assets`
-   next to `EFZ.exe` in a run directory and compare the original and rebuilt
-   EXEs (title, menus, a battle, replays) with the trace method from the
-   product-link README. Use a separate probe prefix under `.analysis/`, one
-   CPU, nice 10 and bounded runs; delete large traces afterwards.
-2. Rich header: building the product with the Standard tools changes the
-   pinned toolchain, so get an operator decision first. Move the files to a
-   durable tool location (they are in a disposable directory), build every TU
-   with them, and check that all units stay Exact and the sections stay
-   identical. The object count (152) still needs TU merges backed by new
-   evidence; `merge.sh` does a merge with affected-unit replay (see the
-   product-link README).
-3. Portability starts after the runtime baseline is established.
+1. **Portability.** With exact codegen (618/618), byte-identical sections in
+   `EFZ-rebuilt.exe`, the genuine Standard Edition compiler pinned, a passing
+   headless runtime baseline with game assets, and verified Windows i386
+   position independence, the reconstruction is ready for modern-compiler and
+   cross-platform portability planning and implementation once scoped by the
+   operator.
+2. **Rich header object count (optional).** The Standard Edition compiler is
+   pinned and reproduces all 12 Rich `(prod_id, build)` rows in order
+   (`e_lfanew = 0x100`). Only the `(0x62, 3077)` count (`191 -> 152`) remains
+   open and needs TU merges backed by new evidence; `merge.sh` does a merge
+   with affected-unit replay (see the product-link README).
 
 ## Working rules and entry points
 

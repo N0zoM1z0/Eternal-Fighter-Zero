@@ -66,7 +66,7 @@
           "target": 7705591,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64098",
+          "symbol": "$L64354",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 3399,
           "addend": 0
@@ -715,7 +715,7 @@
           "target": 7702265,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63582",
+          "symbol": "$L63838",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 73,
           "addend": 0
@@ -725,7 +725,7 @@
           "target": 7702377,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63586",
+          "symbol": "$L63842",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 185,
           "addend": 0
@@ -735,7 +735,7 @@
           "target": 7702489,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63590",
+          "symbol": "$L63846",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 297,
           "addend": 0
@@ -745,7 +745,7 @@
           "target": 7702601,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63594",
+          "symbol": "$L63850",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 409,
           "addend": 0
@@ -755,7 +755,7 @@
           "target": 7702713,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63598",
+          "symbol": "$L63854",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 521,
           "addend": 0
@@ -765,7 +765,7 @@
           "target": 7702825,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63602",
+          "symbol": "$L63858",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 633,
           "addend": 0
@@ -775,7 +775,7 @@
           "target": 7702937,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63606",
+          "symbol": "$L63862",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 745,
           "addend": 0
@@ -785,7 +785,7 @@
           "target": 7703049,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63610",
+          "symbol": "$L63866",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 857,
           "addend": 0
@@ -795,7 +795,7 @@
           "target": 7703161,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63614",
+          "symbol": "$L63870",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 969,
           "addend": 0
@@ -805,7 +805,7 @@
           "target": 7703273,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63618",
+          "symbol": "$L63874",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1081,
           "addend": 0
@@ -815,7 +815,7 @@
           "target": 7703385,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63622",
+          "symbol": "$L63878",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1193,
           "addend": 0
@@ -825,7 +825,7 @@
           "target": 7703497,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63626",
+          "symbol": "$L63882",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1305,
           "addend": 0
@@ -835,7 +835,7 @@
           "target": 7703609,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63630",
+          "symbol": "$L63886",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1417,
           "addend": 0
@@ -845,7 +845,7 @@
           "target": 7703721,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63634",
+          "symbol": "$L63890",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1529,
           "addend": 0
@@ -855,7 +855,7 @@
           "target": 7703833,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63638",
+          "symbol": "$L63894",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1641,
           "addend": 0
@@ -865,7 +865,7 @@
           "target": 7703945,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63642",
+          "symbol": "$L63898",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1753,
           "addend": 0
@@ -875,7 +875,7 @@
           "target": 7704057,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63646",
+          "symbol": "$L63902",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1865,
           "addend": 0
@@ -885,7 +885,7 @@
           "target": 7704169,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63650",
+          "symbol": "$L63906",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 1977,
           "addend": 0
@@ -895,7 +895,7 @@
           "target": 7704281,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63654",
+          "symbol": "$L63910",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2089,
           "addend": 0
@@ -905,7 +905,7 @@
           "target": 7704393,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63658",
+          "symbol": "$L63914",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2201,
           "addend": 0
@@ -915,7 +915,7 @@
           "target": 7704505,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63662",
+          "symbol": "$L63918",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2313,
           "addend": 0
@@ -925,7 +925,7 @@
           "target": 7704617,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63666",
+          "symbol": "$L63922",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2425,
           "addend": 0
@@ -935,7 +935,7 @@
           "target": 7704738,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63670",
+          "symbol": "$L63926",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2546,
           "addend": 0
@@ -945,7 +945,7 @@
           "target": 7704856,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63674",
+          "symbol": "$L63930",
           "evidence": "docs/KNOWLEDGE_BASE.md#character-creation-dispatch; independently reviewed original 24-case table operand and complete branch destinations; explicit original function-relative offset binding",
           "local_target_offset": 2664,
           "addend": 0
@@ -968,17 +968,17 @@
       "target_address": "0x007586B0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "bb3fd8191569961d74f29f524104c03dec508523823c3b834f84da70830adf49",
-      "source_sha256": "b09d5dc848ac1141b9cfe2c4e9093130adbb72e0310c80ab69fffe5be0511414",
+      "object_sha256": "8b2d58df98d2dbd3fa87d4af6e1280a6ceaada76330537072dc14bb3abee7ecb",
+      "source_sha256": "fc75ed497a209a43c46bcaada24364d43028f5553dfc150597d8fd42be64e524",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "fbc475a10badf79fcc2d35716570ff9aa94d0fc8c730bb900dbfa197b91c6fd6",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "0d3d6dc04537dba8be6e045d9c045f4b22234d3005a78c85997107d1af267a8e",
+      "unit_sha256": "22b471dc12b6d496cb2d77789fd3a25e1e37cfd55b1c5e6ed2915af8d1af5382",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -994,7 +994,7 @@
           "target": 7791639,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63209",
+          "symbol": "$L63467",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076DA43; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2551,
           "addend": 0
@@ -1454,7 +1454,7 @@
           "target": 7789127,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62967",
+          "symbol": "$L63225",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E417; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 39,
           "addend": 0
@@ -1464,7 +1464,7 @@
           "target": 7789218,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62971",
+          "symbol": "$L63229",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 130,
           "addend": 0
@@ -1474,7 +1474,7 @@
           "target": 7789309,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62975",
+          "symbol": "$L63233",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E41F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 221,
           "addend": 0
@@ -1484,7 +1484,7 @@
           "target": 7789400,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62979",
+          "symbol": "$L63237",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E423; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 312,
           "addend": 0
@@ -1494,7 +1494,7 @@
           "target": 7789491,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62983",
+          "symbol": "$L63241",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E427; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 403,
           "addend": 0
@@ -1504,7 +1504,7 @@
           "target": 7789582,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62987",
+          "symbol": "$L63245",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 494,
           "addend": 0
@@ -1514,7 +1514,7 @@
           "target": 7789682,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62991",
+          "symbol": "$L63249",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E42F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 594,
           "addend": 0
@@ -1524,7 +1524,7 @@
           "target": 7789782,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62995",
+          "symbol": "$L63253",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E433; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 694,
           "addend": 0
@@ -1534,7 +1534,7 @@
           "target": 7789882,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62999",
+          "symbol": "$L63257",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E437; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 794,
           "addend": 0
@@ -1544,7 +1544,7 @@
           "target": 7789982,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63003",
+          "symbol": "$L63261",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 894,
           "addend": 0
@@ -1554,7 +1554,7 @@
           "target": 7790082,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63007",
+          "symbol": "$L63265",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E43F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 994,
           "addend": 0
@@ -1564,7 +1564,7 @@
           "target": 7790182,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63011",
+          "symbol": "$L63269",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E443; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1094,
           "addend": 0
@@ -1574,7 +1574,7 @@
           "target": 7790282,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63015",
+          "symbol": "$L63273",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E447; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1194,
           "addend": 0
@@ -1584,7 +1584,7 @@
           "target": 7790382,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63019",
+          "symbol": "$L63277",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1294,
           "addend": 0
@@ -1594,7 +1594,7 @@
           "target": 7790482,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63023",
+          "symbol": "$L63281",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E44F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1394,
           "addend": 0
@@ -1604,7 +1604,7 @@
           "target": 7790582,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63027",
+          "symbol": "$L63285",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E453; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1494,
           "addend": 0
@@ -1614,7 +1614,7 @@
           "target": 7790682,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63031",
+          "symbol": "$L63289",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E457; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1594,
           "addend": 0
@@ -1624,7 +1624,7 @@
           "target": 7790782,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63035",
+          "symbol": "$L63293",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1694,
           "addend": 0
@@ -1634,7 +1634,7 @@
           "target": 7790882,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63039",
+          "symbol": "$L63297",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E45F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1794,
           "addend": 0
@@ -1644,7 +1644,7 @@
           "target": 7790982,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63043",
+          "symbol": "$L63301",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E463; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1894,
           "addend": 0
@@ -1654,7 +1654,7 @@
           "target": 7791082,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63047",
+          "symbol": "$L63305",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E467; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 1994,
           "addend": 0
@@ -1664,7 +1664,7 @@
           "target": 7791182,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63051",
+          "symbol": "$L63309",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46B; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2094,
           "addend": 0
@@ -1674,7 +1674,7 @@
           "target": 7791282,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63055",
+          "symbol": "$L63313",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E46F; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2194,
           "addend": 0
@@ -1684,7 +1684,7 @@
           "target": 7791382,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63059",
+          "symbol": "$L63317",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E473; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2294,
           "addend": 0
@@ -1694,7 +1694,7 @@
           "target": 7791479,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63063",
+          "symbol": "$L63321",
           "evidence": "docs/KNOWLEDGE_BASE.md#loading-scene-and-mizuka-creation; operand 0076E477; complete 25-entry local table/branch destination and independent compiled offset",
           "local_target_offset": 2391,
           "addend": 0
@@ -1717,19 +1717,19 @@
       "target_address": "0x0076DA20",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "74614bd3129a4ffb03cf8fdaa950c35ab3548a8ee00f421a65c77ce4d15d8901",
-      "source_sha256": "d8cc1b8c63412c73d366d77dbc7e069ad05e7b62dcc66a0568b9f24ed2894c85",
+      "object_sha256": "2df9440b3d519ffc77ee79c627581780e6f876b1d9b40aa7d5e25b67f908cee5",
+      "source_sha256": "124650bc5ceffe0917cc9308bb3649aeb976ec0cfa3a64fea22c91990f5f456c",
       "dependencies": {
-        "src/Character24.h": "3367078b7e7dc3fe1426a794cbe045db91a7e9bbdfc97f6b182c369f7dd30866",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25",
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Character24.h": "20a0b9e66c8aab4275b54f15dc9c5a80648963482617a62aabeb205a9559b3c1",
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
         "src/Backgrounds.h": "5e96c5bc7d20a4e6e4918fb7b91bb33bc1b021f5c95ff84d586101f5a612e57d"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "29397cb9f40c576d216972dd283b394f00e7d9fe65582c49ca20844587490efa",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "3ef8f615b0260d0c951e181c50126b41496efda932a98c313a9b130c361f12f0",
+      "unit_sha256": "27cac9284665bd3cc58f1c78e718d9ac48749dc4d89f5375457f79137f4d6e71",
       "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -1763,7 +1763,7 @@
           "target": 7900840,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62605",
+          "symbol": "$SG62861",
           "evidence": "resources/EFZ.exe @ 0x00703A04: original resource-name argument; exact akane NUL bytes verified at 0x788EA8",
           "addend": 0
         },
@@ -1784,17 +1784,17 @@
       "target_address": "0x007039D0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "bbe211bcbab7ec44cf6c2d766cd81eacdfa33561e76f994d202ef797eb8b2fe4",
-      "source_sha256": "d1f0665b1eb9779bf649d97cf480702386c38109f76fa0e213db95b695302df5",
+      "object_sha256": "d51d53e4c5eb751dba70c956372a4eafb8185692d6287ebf2c16bef76f7fa42c",
+      "source_sha256": "f870ef684ee6ae9576e482cc6012476075db8cebbbcc356854fc5997ad66d596",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "fbc475a10badf79fcc2d35716570ff9aa94d0fc8c730bb900dbfa197b91c6fd6",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "69c27517064760e7c5a2f3e8e367519a35ed9a6a679b73ada7f1deb57d8e85d7",
+      "unit_sha256": "04fca7c3d95f6cefeaa3f07854478ca47ba7687412e0e715934ab3ce2435f046",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -1828,7 +1828,7 @@
           "target": 7900024,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62624",
+          "symbol": "$SG62880",
           "evidence": "resources/EFZ.exe @ 0x006163E2: original resource-name argument; exact mai NUL bytes verified at 0x788B78",
           "addend": 0
         },
@@ -1849,17 +1849,17 @@
       "target_address": "0x006163B0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "008a12242751d581f281ea799d2ac446feed6badaea9f4089d32191943f4e4cd",
-      "source_sha256": "77ad36090fba72502c39a8c1d1b3b68164bf735e52518e3b4e4b0a24f613d0f4",
+      "object_sha256": "547c87af96cdf356d9b9eba283af16c81984497494d9b20c677bdbeda40b1c3e",
+      "source_sha256": "759ac38ded885542d69eea65e4d5bafc58f0db68a2b8013dd01d0c1d805bd625",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "fbc475a10badf79fcc2d35716570ff9aa94d0fc8c730bb900dbfa197b91c6fd6",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "1e95bc69af2968b0346e454a30afb0b3a5053a8c2ab748447bc6a06a0e22b9ef",
+      "unit_sha256": "84f6d5dbc456081e9591490240223cbeeaeefb8ea4e6d441b669fec9f42e8966",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     },
@@ -1914,16 +1914,16 @@
       "target_address": "0x004F8300",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "06719c954e5a4b7d4cc8d081a181f3769ef48a003e5c620766da26c1f73863af",
-      "source_sha256": "850e892a4e19ab2623fe17c1d3cb38dc7d408017c14f6011b0c36e34222b416d",
+      "object_sha256": "2244d4b266cceec970aa59f3ca736a2f67646d0efe84f2a5666ce409726fcbe7",
+      "source_sha256": "734c3453967fe80d82105ae3619bafe98fcd7fe22332d7e561ee44b5df97bd68",
       "dependencies": {
-        "src/Character24.h": "3367078b7e7dc3fe1426a794cbe045db91a7e9bbdfc97f6b182c369f7dd30866",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25",
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Character24.h": "20a0b9e66c8aab4275b54f15dc9c5a80648963482617a62aabeb205a9559b3c1",
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "8b08de423ddb9ee935350e34449de5199c932f755dfb867f0fbac0fe6296916d",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "6f8ccfb3aa93f228c6cf47053c430493994366ddad4acfc550a5ddfd7aa5e1f1",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

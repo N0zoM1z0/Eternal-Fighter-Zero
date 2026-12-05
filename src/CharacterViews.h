@@ -45,8 +45,8 @@ public:
     virtual void InitializeState();
 };
 class Character02 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c[64], field324c[64], field334c[64];
+    int poseStateA, poseStateB, poseStateC, specialEffectActive, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_344c[4];
 public:
     Character02(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -65,14 +65,14 @@ public:
 };
 typedef char Character02ExtentMustMatchNativeAllocation[(sizeof(Character02) == 0x3450) ? 1 : -1];
 class Character03 : public Secondary {
-    int field3138;
-    int field313c;
-    int field3140;
-    int field3144;
-    int field3148;
-    int field314c[64];
-    int field324c[64];
-    int field334c[64];
+    int poseStateA;
+    int poseStateB;
+    int poseStateC;
+    int freezeEffectActive;
+    int specialEffectActive;
+    int localEffectA[64];
+    int localEffectB[64];
+    int localEffectC[64];
     unsigned char unknown_344c[4];
 public:
     Character03(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -108,13 +108,13 @@ public:
 };
 class Character05 : public Secondary {
 public:
-    int field3138;
-    int field313c;
-    int field3140;
-    int field3144;
-    int field3148[64];
-    int field3248[64];
-    int field3348[64];
+    int poseStateA;
+    int poseStateB;
+    int poseStateC;
+    int freezeEffectActive;
+    int localEffectA[64];
+    int localEffectB[64];
+    int localEffectC[64];
     Character05(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
     virtual void Slot01();
@@ -130,11 +130,11 @@ public:
     virtual void InitializeState();
 };
 class Character06 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150, field3154, field3158, field315c;
-    int field3160, field3164, field3168;
-    unsigned char field316c[64];
-    int field31ac[64], field32ac[64], field33ac[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, specialEffectActive;
+    int persistTrapActive, modeGauge, effectCommand, effectDurationBonus, actionCooldown;
+    int unconsumedActionCounter3160, effectCycleIndex, bouncingEffectActive;
+    unsigned char localEffectHitFlag[64];
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_34ac[4];
 public:
     Character06(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -152,8 +152,8 @@ public:
     virtual void InitializeState();
 };
 class Character07 : public Secondary {
-    int field3138, field313c, field3140, field3144;
-    int field3148[64], field3248[64], field3348[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
 public:
     Character07(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -170,8 +170,8 @@ public:
     virtual void InitializeState();
 };
 class Character08 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148, field314c, field3150, field3154;
-    int field3158[64], field3258[64], field3358[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, specialEffectActive, auraTimer, targetEffectX, targetEffectY;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
 public:
     Character08(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -188,8 +188,8 @@ public:
     virtual void InitializeState();
 };
 class Character09 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148, field314c, field3150;
-    int field3154[64], field3254[64], field3354[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, specialEffectActive, activeProjectileCount, capturedOpponentState;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_3454[4];
 public:
     Character09(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -207,9 +207,9 @@ public:
     virtual void InitializeState();
 };
 class Character10 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150, field3154, field3158;
-    int field315c[64], field325c[64], field335c[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, powerLevel;
+    int trackedEffectAX, trackedEffectBX, trackedEffectAY, trackedEffectBY;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_345c[4];
 public:
     Character10(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -227,11 +227,11 @@ public:
     virtual void InitializeState();
 };
 class Character11 : public Secondary {
-    int field3138;
+    int poseStateA;
     unsigned char unknown_313c[4];
-    double field3140, field3148;
-    int field3150, field3154;
-    int field3158[64], field3258[64], field3358[64];
+    double poseStateB, poseStateC;
+    int alternateStance, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
 public:
     Character11(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -248,11 +248,11 @@ public:
     virtual void InitializeState();
 };
 class Character12 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148, field314c, field3150;
-    int field3154[64], field3254[64], field3354[64];
-    int field3454;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, barrierEffectActive, awakenedTintTick, awakenedAuraCooldown;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
+    int awakenedMode;
     unsigned char unknown_3458[8];
-    unsigned char field3460;
+    unsigned char unconsumedFlag3460;
     unsigned char unknown_3461[7];
 public:
     Character12(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -271,8 +271,8 @@ public:
     void NoOpAt006D2410(int);
 };
 class Character13 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c[64], field324c[64], field334c[64];
+    int poseStateA, poseStateB, poseStateC, superLockFlag, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_344c[4];
 public:
     Character13(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -290,9 +290,9 @@ public:
     virtual void InitializeState();
 };
 class Character14 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150, field3154, field3158, field315c;
-    int field3160[64], field3260[64], field3360[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, transformCharge;
+    int transformStacks, transformTimer, poseStateD, transformTintTick, superOverrideLevel;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char alternateMode;
     unsigned char unknown_3461[3];
     PatternSequence *alternatePatterns;
@@ -322,10 +322,10 @@ public:
     virtual void InitializeState();
 };
 class Character15 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148, field314c;
-    int field3150, field3154, field3158, field315c, field3160, field3164;
-    int field3168, field316c, field3170;
-    int field3174[64], field3274[64], field3374[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, specialEffectActiveA, specialEffectActiveB;
+    int followupHitCount, followupHitLimit, stanceMode, modeAuraCooldown, modeTintTick, modeIconTick;
+    int modeGauge, unconsumedState316C, unconsumedState3170;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
 public:
     Character15(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -342,9 +342,9 @@ public:
     virtual void InitializeState();
 };
 class Character16 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150, field3154, field3158, field315c, field3160;
-    int field3164[64], field3264[64], field3364[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, restrictionTimer;
+    int timeStopPulseTick, projectileCycleIndex, clockDigitOnes, clockDigitTens, clockDigitHundreds, clockFinishTimer;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_3464[4];
 public:
     Character16(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -362,9 +362,9 @@ public:
     virtual void InitializeState();
 };
 class Character17 : public Secondary {
-    int field3138, field313c, field3140, field3144;
-    int field3148, field314c, field3150, field3154;
-    int field3158[64], field3258[64], field3358[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive;
+    int orbitAngle, orbitLevel, orbitGauge, orbitScale;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
 public:
     Character17(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -381,9 +381,9 @@ public:
     virtual void InitializeState();
 };
 class Character18 : public Secondary {
-    int field3138, field313c, field3140, field3144;
-    int field3148[64], field3248[64], field3348[64];
-    int field3448, field344c, field3450, field3454, field3458, field345c;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
+    int summonState, summonTriggerFlag, savedEffectDirection, unconsumedEffectChainFlag, flightActive, flightDrainTick;
 public:
     Character18(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -400,9 +400,9 @@ public:
     virtual void InitializeState();
 };
 class Character19 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150;
-    int field3154[64], field3254[64], field3354[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, idlePoseThreshold;
+    int cpuSpecialCooldownA, cpuSpecialCooldownB;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_3454[4];
 public:
     Character19(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -421,10 +421,10 @@ public:
     void UpdateLocomotionState();
 };
 class Character20 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150, field3154, field3158, field315c;
-    int field3160, field3164, field3168, field316c, field3170;
-    int field3174[64], field3274[64], field3374[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, unconsumedState3148;
+    int unconsumedState314C, specialGauge, passiveMeterTick, idleMeterTimer, pendingDropCount;
+    int pendingDropTimer, pendingDropDirection, activeEffectCountA, activeEffectCountB, activeEffectCountC;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_3474[4];
 public:
     Character20(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -442,9 +442,9 @@ public:
     virtual void InitializeState();
 };
 class Character21 : public Secondary {
-    int field3138, field313c, field3140, field3144;
-    int field3148, field314c, field3150;
-    int field3154[64], field3254[64], field3354[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive;
+    int assistState, specialEffectState, trackedEffectX;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_3454[4];
 public:
     Character21(Secondary **, Context *, Video *, Input *, Audio *, char);
@@ -462,10 +462,10 @@ public:
     virtual void InitializeState();
 };
 class Character23 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148, field314c, field3150, field3154;
-    int field3158[64], field3258[64], field3358[64];
-    int field3458, field345c, field3460, field3464, field3468, field346c;
-    int field3470, field3474, field3478, field347c, field3480;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, trackedEffectX, trackedEffectY, trackedEffectActive, spreadAngleStep;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
+    int poisonDamageTick, poisonTimer, poisonLevel, chargeStock, effectTriggerFlag, activeSpecialFlagA;
+    int activeSpecialFlagB, activeSpecialFlagC, activeSpecialFlagD, activeSpecialFlagE, activeSpecialFlagF;
 public:
     Character23(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -480,5 +480,28 @@ public:
     virtual void EmitLocalEffect(SecondaryEffectSpawn *);
     virtual void RemoveLocalEffect(short);
     virtual void InitializeState();
+};
+struct CharacterViewsLayout {
+    char character01Size[(sizeof(Character01) == 0x3450) ? 1 : -1];
+    char character03Size[(sizeof(Character03) == 0x3450) ? 1 : -1];
+    char character04Size[(sizeof(Character04) == 0x3458) ? 1 : -1];
+    char character05Size[(sizeof(Character05) == 0x3448) ? 1 : -1];
+    char character06Size[(sizeof(Character06) == 0x34b0) ? 1 : -1];
+    char character07Size[(sizeof(Character07) == 0x3448) ? 1 : -1];
+    char character08Size[(sizeof(Character08) == 0x3458) ? 1 : -1];
+    char character09Size[(sizeof(Character09) == 0x3458) ? 1 : -1];
+    char character10Size[(sizeof(Character10) == 0x3460) ? 1 : -1];
+    char character11Size[(sizeof(Character11) == 0x3458) ? 1 : -1];
+    char character12Size[(sizeof(Character12) == 0x3468) ? 1 : -1];
+    char character13Size[(sizeof(Character13) == 0x3450) ? 1 : -1];
+    char character14Size[(sizeof(Character14) == 0x3478) ? 1 : -1];
+    char character15Size[(sizeof(Character15) == 0x3478) ? 1 : -1];
+    char character16Size[(sizeof(Character16) == 0x3468) ? 1 : -1];
+    char character17Size[(sizeof(Character17) == 0x3458) ? 1 : -1];
+    char character18Size[(sizeof(Character18) == 0x3460) ? 1 : -1];
+    char character19Size[(sizeof(Character19) == 0x3458) ? 1 : -1];
+    char character20Size[(sizeof(Character20) == 0x3478) ? 1 : -1];
+    char character21Size[(sizeof(Character21) == 0x3458) ? 1 : -1];
+    char character23Size[(sizeof(Character23) == 0x3488) ? 1 : -1];
 };
 #endif

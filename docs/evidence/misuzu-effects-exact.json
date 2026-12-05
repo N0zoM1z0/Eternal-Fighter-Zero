@@ -5117,7 +5117,7 @@
           "target": 5442395,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63585",
+          "symbol": "$L63841",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 54411 independently checked",
           "local_target_offset": 54411,
           "addend": 0
@@ -5127,7 +5127,7 @@
           "target": 5442123,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63743",
+          "symbol": "$L63999",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 54139 independently checked",
           "local_target_offset": 54139,
           "addend": 0
@@ -10447,7 +10447,7 @@
           "target": 5388338,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62614",
+          "symbol": "$L62870",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 0 for effect types 400; compiler-local offset 354 and canonical destination independently checked",
           "local_target_offset": 354,
           "addend": 0
@@ -10457,7 +10457,7 @@
           "target": 5389882,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62638",
+          "symbol": "$L62894",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 1 for effect types 401; compiler-local offset 1898 and canonical destination independently checked",
           "local_target_offset": 1898,
           "addend": 0
@@ -10467,7 +10467,7 @@
           "target": 5390096,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62642",
+          "symbol": "$L62898",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 2 for effect types 402; compiler-local offset 2112 and canonical destination independently checked",
           "local_target_offset": 2112,
           "addend": 0
@@ -10477,7 +10477,7 @@
           "target": 5390310,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62646",
+          "symbol": "$L62902",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 3 for effect types 403; compiler-local offset 2326 and canonical destination independently checked",
           "local_target_offset": 2326,
           "addend": 0
@@ -10487,7 +10487,7 @@
           "target": 5391274,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62663",
+          "symbol": "$L62919",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 4 for effect types 404; compiler-local offset 3290 and canonical destination independently checked",
           "local_target_offset": 3290,
           "addend": 0
@@ -10497,7 +10497,7 @@
           "target": 5392233,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62679",
+          "symbol": "$L62935",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 5 for effect types 405; compiler-local offset 4249 and canonical destination independently checked",
           "local_target_offset": 4249,
           "addend": 0
@@ -10507,7 +10507,7 @@
           "target": 5393177,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62694",
+          "symbol": "$L62950",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 6 for effect types 406; compiler-local offset 5193 and canonical destination independently checked",
           "local_target_offset": 5193,
           "addend": 0
@@ -10517,7 +10517,7 @@
           "target": 5394194,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62713",
+          "symbol": "$L62969",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 7 for effect types 407; compiler-local offset 6210 and canonical destination independently checked",
           "local_target_offset": 6210,
           "addend": 0
@@ -10527,7 +10527,7 @@
           "target": 5395211,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62731",
+          "symbol": "$L62987",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 8 for effect types 408; compiler-local offset 7227 and canonical destination independently checked",
           "local_target_offset": 7227,
           "addend": 0
@@ -10537,7 +10537,7 @@
           "target": 5395970,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62746",
+          "symbol": "$L63002",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 9 for effect types 409; compiler-local offset 7986 and canonical destination independently checked",
           "local_target_offset": 7986,
           "addend": 0
@@ -10547,7 +10547,7 @@
           "target": 5396738,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62754",
+          "symbol": "$L63010",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 10 for effect types 410; compiler-local offset 8754 and canonical destination independently checked",
           "local_target_offset": 8754,
           "addend": 0
@@ -10557,7 +10557,7 @@
           "target": 5397506,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62762",
+          "symbol": "$L63018",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 11 for effect types 411; compiler-local offset 9522 and canonical destination independently checked",
           "local_target_offset": 9522,
           "addend": 0
@@ -10567,7 +10567,7 @@
           "target": 5398459,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62774",
+          "symbol": "$L63030",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 12 for effect types 412; compiler-local offset 10475 and canonical destination independently checked",
           "local_target_offset": 10475,
           "addend": 0
@@ -10577,7 +10577,7 @@
           "target": 5398768,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62781",
+          "symbol": "$L63037",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 13 for effect types 413; compiler-local offset 10784 and canonical destination independently checked",
           "local_target_offset": 10784,
           "addend": 0
@@ -10587,7 +10587,7 @@
           "target": 5399257,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62790",
+          "symbol": "$L63046",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 14 for effect types 414; compiler-local offset 11273 and canonical destination independently checked",
           "local_target_offset": 11273,
           "addend": 0
@@ -10597,7 +10597,7 @@
           "target": 5399743,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62800",
+          "symbol": "$L63056",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 15 for effect types 415; compiler-local offset 11759 and canonical destination independently checked",
           "local_target_offset": 11759,
           "addend": 0
@@ -10607,7 +10607,7 @@
           "target": 5400942,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62819",
+          "symbol": "$L63075",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 16 for effect types 416; compiler-local offset 12958 and canonical destination independently checked",
           "local_target_offset": 12958,
           "addend": 0
@@ -10617,7 +10617,7 @@
           "target": 5401430,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62828",
+          "symbol": "$L63084",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 17 for effect types 417; compiler-local offset 13446 and canonical destination independently checked",
           "local_target_offset": 13446,
           "addend": 0
@@ -10627,7 +10627,7 @@
           "target": 5401916,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62838",
+          "symbol": "$L63094",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 18 for effect types 418; compiler-local offset 13932 and canonical destination independently checked",
           "local_target_offset": 13932,
           "addend": 0
@@ -10637,7 +10637,7 @@
           "target": 5403115,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62858",
+          "symbol": "$L63114",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 19 for effect types 419; compiler-local offset 15131 and canonical destination independently checked",
           "local_target_offset": 15131,
           "addend": 0
@@ -10647,7 +10647,7 @@
           "target": 5403603,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62867",
+          "symbol": "$L63123",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 20 for effect types 420; compiler-local offset 15619 and canonical destination independently checked",
           "local_target_offset": 15619,
           "addend": 0
@@ -10657,7 +10657,7 @@
           "target": 5404089,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62877",
+          "symbol": "$L63133",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 21 for effect types 421; compiler-local offset 16105 and canonical destination independently checked",
           "local_target_offset": 16105,
           "addend": 0
@@ -10667,7 +10667,7 @@
           "target": 5405288,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62896",
+          "symbol": "$L63152",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 22 for effect types 422; compiler-local offset 17304 and canonical destination independently checked",
           "local_target_offset": 17304,
           "addend": 0
@@ -10677,7 +10677,7 @@
           "target": 5406488,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62915",
+          "symbol": "$L63171",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 23 for effect types 423; compiler-local offset 18504 and canonical destination independently checked",
           "local_target_offset": 18504,
           "addend": 0
@@ -10687,7 +10687,7 @@
           "target": 5407626,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62932",
+          "symbol": "$L63188",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 24 for effect types 424; compiler-local offset 19642 and canonical destination independently checked",
           "local_target_offset": 19642,
           "addend": 0
@@ -10697,7 +10697,7 @@
           "target": 5407840,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62936",
+          "symbol": "$L63192",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 25 for effect types 425; compiler-local offset 19856 and canonical destination independently checked",
           "local_target_offset": 19856,
           "addend": 0
@@ -10707,7 +10707,7 @@
           "target": 5409410,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62975",
+          "symbol": "$L63231",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 26 for effect types 426; compiler-local offset 21426 and canonical destination independently checked",
           "local_target_offset": 21426,
           "addend": 0
@@ -10717,7 +10717,7 @@
           "target": 5410979,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63014",
+          "symbol": "$L63270",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 27 for effect types 427; compiler-local offset 22995 and canonical destination independently checked",
           "local_target_offset": 22995,
           "addend": 0
@@ -10727,7 +10727,7 @@
           "target": 5412549,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63053",
+          "symbol": "$L63309",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 28 for effect types 428; compiler-local offset 24565 and canonical destination independently checked",
           "local_target_offset": 24565,
           "addend": 0
@@ -10737,7 +10737,7 @@
           "target": 5413807,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63085",
+          "symbol": "$L63341",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 29 for effect types 429; compiler-local offset 25823 and canonical destination independently checked",
           "local_target_offset": 25823,
           "addend": 0
@@ -10747,7 +10747,7 @@
           "target": 5415066,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63117",
+          "symbol": "$L63373",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 30 for effect types 430; compiler-local offset 27082 and canonical destination independently checked",
           "local_target_offset": 27082,
           "addend": 0
@@ -10757,7 +10757,7 @@
           "target": 5416324,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63149",
+          "symbol": "$L63405",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 31 for effect types 431; compiler-local offset 28340 and canonical destination independently checked",
           "local_target_offset": 28340,
           "addend": 0
@@ -10767,7 +10767,7 @@
           "target": 5416785,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63158",
+          "symbol": "$L63414",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 32 for effect types 432; compiler-local offset 28801 and canonical destination independently checked",
           "local_target_offset": 28801,
           "addend": 0
@@ -10777,7 +10777,7 @@
           "target": 5417246,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63167",
+          "symbol": "$L63423",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 33 for effect types 433; compiler-local offset 29262 and canonical destination independently checked",
           "local_target_offset": 29262,
           "addend": 0
@@ -10787,7 +10787,7 @@
           "target": 5417707,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63176",
+          "symbol": "$L63432",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 34 for effect types 434; compiler-local offset 29723 and canonical destination independently checked",
           "local_target_offset": 29723,
           "addend": 0
@@ -10797,7 +10797,7 @@
           "target": 5418168,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63185",
+          "symbol": "$L63441",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 35 for effect types 435; compiler-local offset 30184 and canonical destination independently checked",
           "local_target_offset": 30184,
           "addend": 0
@@ -10807,7 +10807,7 @@
           "target": 5418519,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63191",
+          "symbol": "$L63447",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 36 for effect types 436; compiler-local offset 30535 and canonical destination independently checked",
           "local_target_offset": 30535,
           "addend": 0
@@ -10817,7 +10817,7 @@
           "target": 5419259,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63199",
+          "symbol": "$L63455",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 37 for effect types 437; compiler-local offset 31275 and canonical destination independently checked",
           "local_target_offset": 31275,
           "addend": 0
@@ -10827,7 +10827,7 @@
           "target": 5419700,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63209",
+          "symbol": "$L63465",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 38 for effect types 438; compiler-local offset 31716 and canonical destination independently checked",
           "local_target_offset": 31716,
           "addend": 0
@@ -10837,7 +10837,7 @@
           "target": 5420440,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63217",
+          "symbol": "$L63473",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 39 for effect types 439; compiler-local offset 32456 and canonical destination independently checked",
           "local_target_offset": 32456,
           "addend": 0
@@ -10847,7 +10847,7 @@
           "target": 5420879,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63226",
+          "symbol": "$L63482",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 40 for effect types 440; compiler-local offset 32895 and canonical destination independently checked",
           "local_target_offset": 32895,
           "addend": 0
@@ -10857,7 +10857,7 @@
           "target": 5421832,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63239",
+          "symbol": "$L63495",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 41 for effect types 441; compiler-local offset 33848 and canonical destination independently checked",
           "local_target_offset": 33848,
           "addend": 0
@@ -10867,7 +10867,7 @@
           "target": 5422476,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63250",
+          "symbol": "$L63506",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 42 for effect types 442; compiler-local offset 34492 and canonical destination independently checked",
           "local_target_offset": 34492,
           "addend": 0
@@ -10877,7 +10877,7 @@
           "target": 5422690,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63254",
+          "symbol": "$L63510",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 43 for effect types 443; compiler-local offset 34706 and canonical destination independently checked",
           "local_target_offset": 34706,
           "addend": 0
@@ -10887,7 +10887,7 @@
           "target": 5424106,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63268",
+          "symbol": "$L63524",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 44 for effect types 444; compiler-local offset 36122 and canonical destination independently checked",
           "local_target_offset": 36122,
           "addend": 0
@@ -10897,7 +10897,7 @@
           "target": 5425447,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63283",
+          "symbol": "$L63539",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 45 for effect types 445; compiler-local offset 37463 and canonical destination independently checked",
           "local_target_offset": 37463,
           "addend": 0
@@ -10907,7 +10907,7 @@
           "target": 5427246,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63300",
+          "symbol": "$L63556",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 46 for effect types 446; compiler-local offset 39262 and canonical destination independently checked",
           "local_target_offset": 39262,
           "addend": 0
@@ -10917,7 +10917,7 @@
           "target": 5428053,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63312",
+          "symbol": "$L63568",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 47 for effect types 447; compiler-local offset 40069 and canonical destination independently checked",
           "local_target_offset": 40069,
           "addend": 0
@@ -10927,7 +10927,7 @@
           "target": 5428267,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63316",
+          "symbol": "$L63572",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 48 for effect types 448; compiler-local offset 40283 and canonical destination independently checked",
           "local_target_offset": 40283,
           "addend": 0
@@ -10937,7 +10937,7 @@
           "target": 5428598,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63321",
+          "symbol": "$L63577",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 49 for effect types 449; compiler-local offset 40614 and canonical destination independently checked",
           "local_target_offset": 40614,
           "addend": 0
@@ -10947,7 +10947,7 @@
           "target": 5429646,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63345",
+          "symbol": "$L63601",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 50 for effect types 450; compiler-local offset 41662 and canonical destination independently checked",
           "local_target_offset": 41662,
           "addend": 0
@@ -10957,7 +10957,7 @@
           "target": 5429966,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63349",
+          "symbol": "$L63605",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 51 for effect types 451; compiler-local offset 41982 and canonical destination independently checked",
           "local_target_offset": 41982,
           "addend": 0
@@ -10967,7 +10967,7 @@
           "target": 5430408,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63357",
+          "symbol": "$L63613",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 52 for effect types 452; compiler-local offset 42424 and canonical destination independently checked",
           "local_target_offset": 42424,
           "addend": 0
@@ -10977,7 +10977,7 @@
           "target": 5430700,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63362",
+          "symbol": "$L63618",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 53 for effect types 453; compiler-local offset 42716 and canonical destination independently checked",
           "local_target_offset": 42716,
           "addend": 0
@@ -10987,7 +10987,7 @@
           "target": 5431954,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63381",
+          "symbol": "$L63637",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 54 for effect types 454; compiler-local offset 43970 and canonical destination independently checked",
           "local_target_offset": 43970,
           "addend": 0
@@ -10997,7 +10997,7 @@
           "target": 5433154,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63400",
+          "symbol": "$L63656",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 55 for effect types 455; compiler-local offset 45170 and canonical destination independently checked",
           "local_target_offset": 45170,
           "addend": 0
@@ -11007,7 +11007,7 @@
           "target": 5434416,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63424",
+          "symbol": "$L63680",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 56 for effect types 456; compiler-local offset 46432 and canonical destination independently checked",
           "local_target_offset": 46432,
           "addend": 0
@@ -11017,7 +11017,7 @@
           "target": 5435228,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63436",
+          "symbol": "$L63692",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 57 for effect types 457; compiler-local offset 47244 and canonical destination independently checked",
           "local_target_offset": 47244,
           "addend": 0
@@ -11027,7 +11027,7 @@
           "target": 5436007,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63448",
+          "symbol": "$L63704",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 58 for effect types 458; compiler-local offset 48023 and canonical destination independently checked",
           "local_target_offset": 48023,
           "addend": 0
@@ -11037,7 +11037,7 @@
           "target": 5436819,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63460",
+          "symbol": "$L63716",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 59 for effect types 459; compiler-local offset 48835 and canonical destination independently checked",
           "local_target_offset": 48835,
           "addend": 0
@@ -11047,7 +11047,7 @@
           "target": 5437305,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63470",
+          "symbol": "$L63726",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 60 for effect types 460; compiler-local offset 49321 and canonical destination independently checked",
           "local_target_offset": 49321,
           "addend": 0
@@ -11057,7 +11057,7 @@
           "target": 5437791,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63480",
+          "symbol": "$L63736",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 61 for effect types 461; compiler-local offset 49807 and canonical destination independently checked",
           "local_target_offset": 49807,
           "addend": 0
@@ -11067,7 +11067,7 @@
           "target": 5438292,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63490",
+          "symbol": "$L63746",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 62 for effect types 495; compiler-local offset 50308 and canonical destination independently checked",
           "local_target_offset": 50308,
           "addend": 0
@@ -11077,7 +11077,7 @@
           "target": 5438588,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63495",
+          "symbol": "$L63751",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 63 for effect types 496; compiler-local offset 50604 and canonical destination independently checked",
           "local_target_offset": 50604,
           "addend": 0
@@ -11087,7 +11087,7 @@
           "target": 5439989,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63533",
+          "symbol": "$L63789",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 64 for effect types 497; compiler-local offset 52005 and canonical destination independently checked",
           "local_target_offset": 52005,
           "addend": 0
@@ -11097,7 +11097,7 @@
           "target": 5440913,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63550",
+          "symbol": "$L63806",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 65 for effect types 498; compiler-local offset 52929 and canonical destination independently checked",
           "local_target_offset": 52929,
           "addend": 0
@@ -11107,7 +11107,7 @@
           "target": 5441831,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63567",
+          "symbol": "$L63823",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 66 for effect types 499; compiler-local offset 53847 and canonical destination independently checked",
           "local_target_offset": 53847,
           "addend": 0
@@ -11117,7 +11117,7 @@
           "target": 5442090,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62606",
+          "symbol": "$L62862",
           "evidence": "docs/KNOWLEDGE_BASE.md#misuzu-local-effect-dispatch-and-controls; original switch address entry 67 for effect types 462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494; compiler-local offset 54106 and canonical destination independently checked",
           "local_target_offset": 54106,
           "addend": 0
@@ -11146,17 +11146,17 @@
       "target_address": "0x005236D0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "82deb634078a22e5612cb28861877ea2a56cc2cdf8b0daca3ce7b6f7a147cc13",
-      "source_sha256": "b2e57f3ec29f7b3ab809d3d1f7ef13bcff3f4e4dc5bd2f6421561569238b9ce2",
+      "object_sha256": "81db8a894b53ac20c9f536b85b561f9c659c717d1f3b481cf286989711c5dbca",
+      "source_sha256": "0f7d551abad829113d3fdbe8edf60a5c73ffa4ca4b8b1f87a667f35d6b75f2dd",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "fbc475a10badf79fcc2d35716570ff9aa94d0fc8c730bb900dbfa197b91c6fd6",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "151539da6c65f621f88b41bffc5aedd17b574245fa125ed56a6e9049363de994",
+      "unit_sha256": "793bedecf767f294e8896b44fce83830531f50507ef7297647210db9564800ed",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

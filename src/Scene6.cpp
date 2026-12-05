@@ -82,14 +82,14 @@ Scene6::Scene6(HWND handle, Secondary **first, Secondary **second, Context *cont
     }
     colorKey = videoOwner->SurfaceProperty(menuOverlaySurface);
     numberColorKey = videoOwner->SurfaceProperty(numberSurface);
-    unknown_0448 = 0;
+    menuSelection = 0;
     previewSelection = 0;
-    unknown_044a[0] = 0;
-    unknown_044a[1] = 0;
-    unknown_044a[2] = 0;
+    directionHeld[0] = 0;
+    directionHeld[1] = 0;
+    directionHeld[2] = 0;
     numberBackdropPhase = 0;
     phase = 1;
-    flag002d = 0;
+    exitRequested = 0;
     settingsAnimationTime = 0.0;
     settingsPulseOffset = 0;
     settingsSlideOffset = 0;
@@ -147,9 +147,9 @@ unsigned char Scene6::Step()
 {
     PollKeyboard();
     if (phase == 1) {
-        unknown_0448 = 0;
+        menuSelection = 0;
         previewSelection = 0;
-        unknown_044a[0] = 0;
+        directionHeld[0] = 0;
         phase = 0;
         numberBackdropPhase = 0;
         if (true) {
@@ -161,75 +161,75 @@ unsigned char Scene6::Step()
         else contextOwner->LoadMusic(7);
         FadeIn(palette, 1);
     }
-    if (flag002d == 1) {
+    if (exitRequested == 1) {
         FadeOut(palette, 1, 0, 100);
         contextOwner->ReleaseMusic();
         phase = 1;
-        flag002d = 0;
+        exitRequested = 0;
         numberBackdropPhase = 0;
         return 0;
     }
     if (numberBackdropPhase == 0) {
         contextOwner->PollInput();
         for (int player = 0; player < 2; ++player) {
-            if (contextOwner->directionY[player] != 0 && unknown_044a[1 + player] == 0) {
-                unknown_0448 += contextOwner->directionY[player];
-                if ((char)unknown_0448 > 7) unknown_0448 = 0;
-                if ((char)unknown_0448 < 0) unknown_0448 = 7;
+            if (contextOwner->directionY[player] != 0 && directionHeld[1 + player] == 0) {
+                menuSelection += contextOwner->directionY[player];
+                if ((char)menuSelection > 7) menuSelection = 0;
+                if ((char)menuSelection < 0) menuSelection = 7;
                 contextOwner->PlayEffectSound(8);
-                unknown_044a[1 + player] = 1;
+                directionHeld[1 + player] = 1;
             }
             if (contextOwner->directionX[player] == 0 && contextOwner->directionY[player] == 0)
-                unknown_044a[1 + player] = 0;
-            switch ((char)unknown_0448) {
+                directionHeld[1 + player] = 0;
+            switch ((char)menuSelection) {
             case 0:
-                if (contextOwner->directionX[player] != 0 && unknown_044a[1 + player] == 0) {
-                    contextOwner->setting136c += contextOwner->directionX[player];
-                    if (contextOwner->setting136c > 1) contextOwner->setting136c = 0;
-                    if (contextOwner->setting136c < 0) contextOwner->setting136c = 1;
-                    WriteConfigByte(0x22, contextOwner->setting136c + 1);
+                if (contextOwner->directionX[player] != 0 && directionHeld[1 + player] == 0) {
+                    contextOwner->frameRateSetting += contextOwner->directionX[player];
+                    if (contextOwner->frameRateSetting > 1) contextOwner->frameRateSetting = 0;
+                    if (contextOwner->frameRateSetting < 0) contextOwner->frameRateSetting = 1;
+                    WriteConfigByte(0x22, contextOwner->frameRateSetting + 1);
                     contextOwner->PlayEffectSound(8);
-                    unknown_044a[1 + player] = 1;
+                    directionHeld[1 + player] = 1;
                 }
                 break;
             case 1:
-                if (contextOwner->directionX[player] != 0 && unknown_044a[1 + player] == 0) {
-                    contextOwner->setting1370 += contextOwner->directionX[player];
-                    if ((char)contextOwner->setting1370 > 3) contextOwner->setting1370 = 1;
-                    if ((char)contextOwner->setting1370 < 1) contextOwner->setting1370 = 3;
-                    WriteConfigByte(0x24, contextOwner->setting1370);
+                if (contextOwner->directionX[player] != 0 && directionHeld[1 + player] == 0) {
+                    contextOwner->damageScaleSetting += contextOwner->directionX[player];
+                    if ((char)contextOwner->damageScaleSetting > 3) contextOwner->damageScaleSetting = 1;
+                    if ((char)contextOwner->damageScaleSetting < 1) contextOwner->damageScaleSetting = 3;
+                    WriteConfigByte(0x24, contextOwner->damageScaleSetting);
                     contextOwner->PlayEffectSound(8);
-                    unknown_044a[1 + player] = 1;
+                    directionHeld[1 + player] = 1;
                 }
                 break;
             case 2:
-                if (contextOwner->directionX[player] != 0 && unknown_044a[1 + player] == 0) {
-                    contextOwner->setting1366 += contextOwner->directionX[player];
-                    if (contextOwner->setting1366 > 1) contextOwner->setting1366 = 0;
-                    if (contextOwner->setting1366 < 0) contextOwner->setting1366 = 1;
-                    WriteConfigByte(0x23, contextOwner->setting1366 + 1);
+                if (contextOwner->directionX[player] != 0 && directionHeld[1 + player] == 0) {
+                    contextOwner->effectQualitySetting += contextOwner->directionX[player];
+                    if (contextOwner->effectQualitySetting > 1) contextOwner->effectQualitySetting = 0;
+                    if (contextOwner->effectQualitySetting < 0) contextOwner->effectQualitySetting = 1;
+                    WriteConfigByte(0x23, contextOwner->effectQualitySetting + 1);
                     contextOwner->PlayEffectSound(8);
-                    unknown_044a[1 + player] = 1;
+                    directionHeld[1 + player] = 1;
                 }
                 break;
             case 3:
-                if (contextOwner->directionX[player] != 0 && unknown_044a[1 + player] == 0) {
-                    contextOwner->setting1365 += contextOwner->directionX[player];
-                    if ((char)contextOwner->setting1365 > 4) contextOwner->setting1365 = 1;
-                    if ((char)contextOwner->setting1365 < 1) contextOwner->setting1365 = 4;
-                    WriteConfigByte(0x21, contextOwner->setting1365);
+                if (contextOwner->directionX[player] != 0 && directionHeld[1 + player] == 0) {
+                    contextOwner->cpuDifficultySetting += contextOwner->directionX[player];
+                    if ((char)contextOwner->cpuDifficultySetting > 4) contextOwner->cpuDifficultySetting = 1;
+                    if ((char)contextOwner->cpuDifficultySetting < 1) contextOwner->cpuDifficultySetting = 4;
+                    WriteConfigByte(0x21, contextOwner->cpuDifficultySetting);
                     contextOwner->PlayEffectSound(8);
-                    unknown_044a[1 + player] = 1;
+                    directionHeld[1 + player] = 1;
                 }
                 break;
             case 4:
-                if (contextOwner->directionX[player] != 0 && unknown_044a[1 + player] == 0) {
-                    contextOwner->setting134f += contextOwner->directionX[player];
-                    if ((char)contextOwner->setting134f > 3) contextOwner->setting134f = 1;
-                    if ((char)contextOwner->setting134f < 1) contextOwner->setting134f = 3;
-                    WriteConfigByte(0x26, contextOwner->setting134f);
+                if (contextOwner->directionX[player] != 0 && directionHeld[1 + player] == 0) {
+                    contextOwner->matchRoundsSetting += contextOwner->directionX[player];
+                    if ((char)contextOwner->matchRoundsSetting > 3) contextOwner->matchRoundsSetting = 1;
+                    if ((char)contextOwner->matchRoundsSetting < 1) contextOwner->matchRoundsSetting = 3;
+                    WriteConfigByte(0x26, contextOwner->matchRoundsSetting);
                     contextOwner->PlayEffectSound(8);
-                    unknown_044a[1 + player] = 1;
+                    directionHeld[1 + player] = 1;
                 }
                 break;
             case 5:
@@ -254,15 +254,15 @@ unsigned char Scene6::Step()
                 }
                 break;
             case 7:
-                if (contextOwner->buttonA[player] == 1) flag002d = 1;
+                if (contextOwner->buttonA[player] == 1) exitRequested = 1;
                 break;
             }
-            if (contextOwner->buttonB[player] == 1) flag002d = 1;
+            if (contextOwner->buttonB[player] == 1) exitRequested = 1;
         }
     } else if (numberBackdropPhase == 1) {
         contextOwner->PollInput();
         for (int player = 0; player < 2; ++player) {
-            if (contextOwner->directionX[player] != 0 && unknown_044a[1 + player] == 0) {
+            if (contextOwner->directionX[player] != 0 && directionHeld[1 + player] == 0) {
                 contextOwner->PlayEffectSound(8);
                 previewSelection += contextOwner->directionX[player];
                 if (contextOwner->characterDataMode == 0) {
@@ -280,10 +280,10 @@ unsigned char Scene6::Step()
                 if (previewSelection > 22) previewSelection = 0;
                 if (previewSelection < 0) previewSelection = 22;
                 AnimateSettingsPreview();
-                unknown_044a[1 + player] = 1;
+                directionHeld[1 + player] = 1;
             }
             if (contextOwner->directionX[player] == 0 && contextOwner->directionY[player] == 0)
-                unknown_044a[1 + player] = 0;
+                directionHeld[1 + player] = 0;
             if (contextOwner->buttonA[player] != 0 || contextOwner->buttonB[player] != 0) {
                 if (contextOwner->buttonA[player] != 0) contextOwner->PlayEffectSound(6);
                 AnimateSettingsSlide(0);
@@ -340,7 +340,7 @@ void Scene6::Slot0()
         DRAW_FIRST(menuBackgroundSurface, 0xff, (0, 0, 320, 240), (0, 0, 320, 240));
         DRAW(menuOverlaySurface, colorKey, (0, 0, 320, 40), (0, 0 - settingsSlideOffset, 320, 40));
         DRAW(menuOverlaySurface, colorKey, (0, 40, 320, 200), (0, settingsSlideOffset + 40, 320, 200));
-        switch (unknown_0448) {
+        switch (menuSelection) {
         case 0:
             DRAW(menuOverlaySurface, colorKey, (0, 261, 112, 14),
                  (0, settingsSlideOffset + 95, 112, 14));
@@ -374,55 +374,55 @@ void Scene6::Slot0()
                  (0, settingsSlideOffset + 221, 320, 14));
             break;
         }
-        if (contextOwner->setting136c == 0) {
+        if (contextOwner->frameRateSetting == 0) {
             DRAW(menuOverlaySurface, colorKey, (0x70, 0x105, 80, 14),
                  (0x70, settingsSlideOffset + 0x5f, 80, 14));
-        } else if (contextOwner->setting136c == 1) {
+        } else if (contextOwner->frameRateSetting == 1) {
             DRAW(menuOverlaySurface, colorKey, (0xc0, 0x105, 80, 14),
                  (0xc0, settingsSlideOffset + 0x5f, 80, 14));
         }
-        if (contextOwner->setting1370 == 1) {
+        if (contextOwner->damageScaleSetting == 1) {
             DRAW(menuOverlaySurface, colorKey, (0x70, 0x117, 64, 14),
                  (0x70, settingsSlideOffset + 0x71, 64, 14));
-        } else if (contextOwner->setting1370 == 2) {
+        } else if (contextOwner->damageScaleSetting == 2) {
             DRAW(menuOverlaySurface, colorKey, (0xb0, 0x117, 64, 14),
                  (0xb0, settingsSlideOffset + 0x71, 64, 14));
-        } else if (contextOwner->setting1370 == 3) {
+        } else if (contextOwner->damageScaleSetting == 3) {
             DRAW(menuOverlaySurface, colorKey, (0xf0, 0x117, 64, 14),
                  (0xf0, settingsSlideOffset + 0x71, 64, 14));
         }
-        if (contextOwner->setting1366 == 0) {
+        if (contextOwner->effectQualitySetting == 0) {
             DRAW(menuOverlaySurface, colorKey, (0x70, 0x129, 48, 14),
                  (0x70, settingsSlideOffset + 0x83, 48, 14));
-        } else if (contextOwner->setting1366 == 1) {
+        } else if (contextOwner->effectQualitySetting == 1) {
             DRAW(menuOverlaySurface, colorKey, (0xa0, 0x129, 48, 14),
                  (0xa0, settingsSlideOffset + 0x83, 48, 14));
         }
-        if (contextOwner->setting1365 == 1) {
+        if (contextOwner->cpuDifficultySetting == 1) {
             DRAW(menuOverlaySurface, colorKey, (128, 315, 24, 14),
                  (128, settingsSlideOffset + 149, 24, 14));
         }
-        else if (contextOwner->setting1365 == 2) {
+        else if (contextOwner->cpuDifficultySetting == 2) {
             DRAW(menuOverlaySurface, colorKey, (152, 315, 24, 14),
                  (152, settingsSlideOffset + 149, 24, 14));
         }
-        else if (contextOwner->setting1365 == 3) {
+        else if (contextOwner->cpuDifficultySetting == 3) {
             DRAW(menuOverlaySurface, colorKey, (176, 315, 24, 14),
                  (176, settingsSlideOffset + 149, 24, 14));
         }
-        else if (contextOwner->setting1365 == 4) {
+        else if (contextOwner->cpuDifficultySetting == 4) {
             DRAW(menuOverlaySurface, colorKey, (200, 315, 24, 14),
                  (200, settingsSlideOffset + 149, 24, 14));
         }
-        if (contextOwner->setting134f == 1) {
+        if (contextOwner->matchRoundsSetting == 1) {
             DRAW(menuOverlaySurface, colorKey, (128, 333, 24, 14),
                  (128, settingsSlideOffset + 167, 24, 14));
         }
-        else if (contextOwner->setting134f == 2) {
+        else if (contextOwner->matchRoundsSetting == 2) {
             DRAW(menuOverlaySurface, colorKey, (152, 333, 24, 14),
                  (152, settingsSlideOffset + 167, 24, 14));
         }
-        else if (contextOwner->setting134f == 3) {
+        else if (contextOwner->matchRoundsSetting == 3) {
             DRAW(menuOverlaySurface, colorKey, (176, 333, 24, 14),
                  (176, settingsSlideOffset + 167, 24, 14));
         }
@@ -487,7 +487,7 @@ void Scene6::PollKeyboard()
                 inputOwner->keyboard->Acquire();
         }
         if (state[1] & 0x80)
-            flag002d = 1;
+            exitRequested = 1;
     }
 }
 

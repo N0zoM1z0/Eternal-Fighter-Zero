@@ -73,7 +73,7 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 first->attackCollisionResult = 2;
                                 first->attackCollisionResult = 6;
                                 second->attackCollisionResult = 6;
-                            } else if ((((second->attackWasGuarded != 0) && (second->guardInputFrames >= 0x1e)) && ((second->field013a == 0) && ((second->GuardInput(&work.firstFrame) != 0) && ((work.firstFrame.attackFlags & 0x80) == 0))))) {
+                            } else if ((((second->attackWasGuarded != 0) && (second->guardInputFrames >= 0x1e)) && ((second->guardDisabledFrames == 0) && ((second->GuardInput(&work.firstFrame) != 0) && ((work.firstFrame.attackFlags & 0x80) == 0))))) {
                                 first->attackCollisionResult = 2;
                                 first->meter += work.firstFrame.guardMeterGain;
                                 --first->remainingHitCount;
@@ -91,9 +91,9 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 second->ResetPose();
                                 second->FaceOpponent();
                                 if (second->positionY == 0.0) {
-                                    second->field0008 = 0xa8 + (second->inputY == 1);
+                                    second->actionState = 0xa8 + (second->inputY == 1);
                                 } else {
-                                    second->field0008 = 0xaa;
+                                    second->actionState = 0xaa;
                                 }
                                 first->ClearInputHistory();
                                 second->ClearInputHistory();
@@ -117,12 +117,12 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 contextOwner->EmitEffect(&effect);
                                 second->ResetPose();
                                 second->FaceOpponent();
-                                second->field0008 = 0xaa;
+                                second->actionState = 0xaa;
                                 first->ClearInputHistory();
                                 second->ClearInputHistory();
                                 second->hitstunFrames = 0x3c;
                                 first->attackWasGuarded = 1;
-                            } else if ((((second->CanGuard(&work.firstFrame,&work.secondFrame) != 0) && (second->guardInputFrames >= 0x1e)) && ((second->positionY == 0.0) && ((second->field0008 != 0xa8) && (second->field0008 != 0xa9))))) {
+                            } else if ((((second->CanGuard(&work.firstFrame,&work.secondFrame) != 0) && (second->guardInputFrames >= 0x1e)) && ((second->positionY == 0.0) && ((second->actionState != 0xa8) && (second->actionState != 0xa9))))) {
                                 first->attackCollisionResult = 2;
                                 first->meter += work.firstFrame.guardMeterGain;
                                 --first->remainingHitCount;
@@ -139,7 +139,7 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 contextOwner->EmitEffect(&effect);
                                 second->ResetPose();
                                 second->FaceOpponent();
-                                second->field0008 =
+                                second->actionState =
                                 0xa8 + (second->inputY == 1);
                                 first->ClearInputHistory();
                                 second->ClearInputHistory();
@@ -222,12 +222,12 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 effect.group = 2;
                                 effect.layer = 1;
                                 effect.payload = 0;
-                                second->field0008 =
+                                second->actionState =
                                 ((work.firstFrame.attackFlags & 0x10) / 16) + 0x96 +
                                 ((work.firstFrame.attackFlags & 0x20) / 32) * 2 + (((second->inputY == '\x01') ||
                                     (((work.firstFrame.attackFlags & work.secondFrame.frameFlags & 5) == 0 && (second->cpuControlled != 0)))) ? 1 : 0) * 3;
                                 if (second->positionY < 0.0) {
-                                    second->field0008 = 0x9c;
+                                    second->actionState = 0x9c;
                                 }
                                 second->ResetPose();
                                 second->FaceOpponent();
@@ -250,29 +250,29 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                         second->airActionGauge = 360.0f;
                                     }
                                 }
-                                second->field0154 = 0;
+                                second->lastHitWasEffect = 0;
                                 effect.type = 2;
                                 effect.palette = 3;
                                 contextOwner->EmitEffect(&effect);
                             } else {
-                                if (((work.secondFrame.frameFlags & 4) == 0 && second->field0138 == 0) ||
-                                    (((work.secondFrame.frameFlags & 4) > 0 || second->field0138 > 0) && (work.firstFrame.attackFlags & 0x100) > 0) ||
+                                if (((work.secondFrame.frameFlags & 4) == 0 && second->superArmorFrames == 0) ||
+                                    (((work.secondFrame.frameFlags & 4) > 0 || second->superArmorFrames > 0) && (work.firstFrame.attackFlags & 0x100) > 0) ||
                                     (work.firstFrame.attackFlags & 0x40) > 0) {
                                     if (second->positionY >= 0.0) {
                                         if (work.firstFrame.groundHitState > 0) {
-                                            second->field0008 = work.firstFrame.groundHitState;
+                                            second->actionState = work.firstFrame.groundHitState;
                                         } else if ((work.secondFrame.frameFlags & 3) == 3) {
-                                            second->field0008 = 59;
+                                            second->actionState = 59;
                                         } else if ((work.secondFrame.frameFlags & 1) != 0) {
-                                            second->field0008 = ((work.firstFrame.attackFlags & 8) > 0) * 3 + 50
+                                            second->actionState = ((work.firstFrame.attackFlags & 8) > 0) * 3 + 50
                                             + ((work.firstFrame.attackFlags & 0x10) > 0) + ((work.firstFrame.attackFlags & 0x20) > 0) * 2;
                                         } else if ((work.secondFrame.frameFlags & 2) != 0) {
-                                            second->field0008 = ((work.firstFrame.attackFlags & 0x10) > 0) + 56
+                                            second->actionState = ((work.firstFrame.attackFlags & 0x10) > 0) + 56
                                             + ((work.firstFrame.attackFlags & 0x20) > 0) * 2;
                                         }
                                     } else {
-                                        if (work.firstFrame.airHitState > 0) second->field0008 = work.firstFrame.airHitState;
-                                        else second->field0008 = 59;
+                                        if (work.firstFrame.airHitState > 0) second->actionState = work.firstFrame.airHitState;
+                                        else second->actionState = 59;
                                     }
                                     first->attackCollisionResult = 3;
                                     second->ResetPose();
@@ -297,7 +297,7 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 if (first->comboHitCount == 0) {
                                     second->damageTrailHealth = second->health;
                                 }
-                                first->field0144 = (((work.firstFrame.attackFlags & 0x2000) > 0) && ((work.secondFrame.frameFlags & 0x2000) > 0)) ? 1 : 0;
+                                first->unconsumedHitFlag0144 = (((work.firstFrame.attackFlags & 0x2000) > 0) && ((work.secondFrame.frameFlags & 0x2000) > 0)) ? 1 : 0;
                                 second->health -= (int)(work.firstFrame.damage * first->DamageFactor() * second->HealthFactor() * first->ComboFactor());
                                 second->airActionLockFrames = (short)(work.firstFrame.airActionLockFrames * (first->comboDamageScale / 10000.0 * 0.8));
                                 second->airActionDisabled = (unsigned int)((work.firstFrame.attackFlags & 0x400) > 0);
@@ -333,7 +333,7 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 effect.palette = work.firstFrame.hitEffectPalette;
                                 contextOwner->EmitEffect(&effect);
                                 if ((second->health <= 0) && (second->koDelayFrames == 0)) {
-                                    second->field0008 = work.firstFrame.airHitState;
+                                    second->actionState = work.firstFrame.airHitState;
                                     second->ResetPose();
                                     second->FaceOpponent();
                                 }

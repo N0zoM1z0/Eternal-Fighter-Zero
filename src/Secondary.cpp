@@ -73,52 +73,52 @@ void Secondary::UpdateLocomotionState()
         airDashCount = 0;
         airActionCount = 0;
     }
-    if (positionY >= 0.0 && field0008 != 4 && field0008 != 5 && field0008 != 6
-    && field0008 != 10 && field0008 != 11 && field0008 != 12) {
-        if (field015c < 3 && inputY == -1) {
+    if (positionY >= 0.0 && actionState != 4 && actionState != 5 && actionState != 6
+    && actionState != 10 && actionState != 11 && actionState != 12) {
+        if (movementRestrictionLevel < 3 && inputY == -1) {
             FaceOpponent();
             if (recognizedCommand >= 3 && recognizedCommand <= 5) {
                 if (recognizedCommand == 3) {
-                    if (field0008 != 10) ResetPose();
-                    field0008 = 10;
+                    if (actionState != 10) ResetPose();
+                    actionState = 10;
                     return;
                 }
                 if (recognizedCommand == 4) {
-                    if (field0008 != 11) ResetPose();
-                    field0008 = 11;
+                    if (actionState != 11) ResetPose();
+                    actionState = 11;
                     return;
                 }
                 if (recognizedCommand == 5) {
-                    if (field0008 != 12) ResetPose();
-                    field0008 = 12;
+                    if (actionState != 12) ResetPose();
+                    actionState = 12;
                     return;
                 }
             } else {
                 if (inputX == 0) {
-                    if (field0008 != 4) ResetPose();
-                    field0008 = 4;
+                    if (actionState != 4) ResetPose();
+                    actionState = 4;
                     return;
                 }
                 if (inputX == facing) {
-                    if (field0008 != 5) ResetPose();
-                    field0008 = 5;
+                    if (actionState != 5) ResetPose();
+                    actionState = 5;
                     return;
                 }
                 if (inputX == -facing) {
-                    if (field0008 != 6) ResetPose();
-                    field0008 = 6;
+                    if (actionState != 6) ResetPose();
+                    actionState = 6;
                     return;
                 }
             }
         }
         if (inputY == 1) {
-            if (field0008 != 8 && field0008 != 3) {
-                field0008 = 8;
+            if (actionState != 8 && actionState != 3) {
+                actionState = 8;
                 ResetPose();
                 FaceOpponent();
                 return;
-            } else if (field0008 != 8) {
-                field0008 = 3;
+            } else if (actionState != 8) {
+                actionState = 3;
                 FaceOpponent();
                 return;
             }
@@ -126,23 +126,23 @@ void Secondary::UpdateLocomotionState()
         } else if (inputX != 0) {
             FaceOpponent();
             if (inputX == facing) {
-                if (field0008 != 1) ResetPose();
-                field0008 = 1;
+                if (actionState != 1) ResetPose();
+                actionState = 1;
                 return;
             } else {
-                if (field0008 != 2) ResetPose();
-                field0008 = 2;
+                if (actionState != 2) ResetPose();
+                actionState = 2;
                 return;
             }
-        } else if (field0008 == 3 || field0008 == 8) {
-            field0008 = 7;
+        } else if (actionState == 3 || actionState == 8) {
+            actionState = 7;
             FaceOpponent();
             ResetPose();
-        } else if (field0008 == 7 || field0008 == 13) {
+        } else if (actionState == 7 || actionState == 13) {
             FaceOpponent();
         } else {
-            if (field0008 != 0) ResetPose();
-            field0008 = 0;
+            if (actionState != 0) ResetPose();
+            actionState = 0;
             FaceOpponent();
         }
     }
@@ -164,12 +164,12 @@ Secondary::Secondary(Secondary **opponent, Context *context, Video *video, Input
     surfaces = 0;
     patterns = new PatternSequence[505];
     sequences = new SecondarySequence[505];
-    field30c8 = 0;
-    field30cc = 0;
-    field30d0 = 0;
-    field30d4 = 0;
-    field30d8 = 0;
-    field30e8 = 0;
+    scoreLow = 0;
+    scoreHigh = 0;
+    scoreMultiplier = 0;
+    maxComboHits = 0;
+    maxComboDamage = 0;
+    resourcesLoaded = 0;
 }
 
 Secondary::~Secondary()
@@ -197,31 +197,31 @@ void Secondary::InitializeState()
     ResetFrame();
     velocityXCorrection = 0.0;
     outgoingPushbackActive = 0;
-    field0008 = 0;
-    field000a = 0;
-    field000c = 0;
-    field30bc = 0;
-    field30c4 = 0;
+    actionState = 0;
+    animationFrame = 0;
+    frameTick = 0;
+    tintFrames = 0;
+    screenFlashFrames = 0;
     health = 9999;
     damageTrailHealth = 9999;
     animatedHealth = 9999;
     meter = 0;
-    field0118 = 0.0;
-    field0120 = 0;
+    icGauge = 0.0;
+    icActive = 0;
     hitstunFrames = 0;
     airDashCount = 0;
     dashMomentumFlag = 0;
     airActionCount = 0;
     guardInputFrames = 0;
     guardInputLatched = 0;
-    field00ac = 0;
-    field0138 = 0;
-    field013a = 0;
+    roundsWon = 0;
+    superArmorFrames = 0;
+    guardDisabledFrames = 0;
     hitInvulnerabilityFrames = 0;
-    field013e = 0;
+    invisibleFrames = 0;
     koDelayFrames = 0;
-    field015c = 0;
-    field0160 = 0;
+    movementRestrictionLevel = 0;
+    statusEffectLevel = 0;
     attackCollisionResult = 0;
     hitstopFrames = 0;
     airActionGauge = 0;
@@ -231,7 +231,7 @@ void Secondary::InitializeState()
     comboDamageScale = 10000.0;
     comboDamageScaleDisplay = 10000.0;
     attackWasGuarded = 0;
-    field0180 = 1.0;
+    defenseScale = 1.0;
     actionBufferedInput = 0;
     stateGroupCBufferedInput = 0;
     recognizedCommand = 99;
@@ -245,19 +245,19 @@ void Secondary::InitializeState()
     trail.position = 0;
     trail.pending = 0;
     trail.held = 0;
-    field30f0 = 0;
-    field30ec = 0;
-    field0058 = 0;
-    field0060 = 1;
-    field30dc = 0;
-    field30d4 = 0;
-    field30d8 = 0;
+    hudAnimationTick = 0;
+    practiceIcTarget = 0;
+    blendMode = 0;
+    castShadow = 1;
+    accumulatedWinHealth = 0;
+    maxComboHits = 0;
+    maxComboDamage = 0;
 }
 
 void Secondary::ResetPose()
 {
-    field000a = 0;
-    field000c = 0;
+    animationFrame = 0;
+    frameTick = 0;
     outgoingPushbackVelocityX = 0.0;
     attackCollisionResult = 0;
     attackWasGuarded = 0;
@@ -284,33 +284,33 @@ void Secondary::ResetFrame()
 void Secondary::DispatchState()
 {
     if (hitstopFrames == 0 && (*opponentSlot)->hitstunFrames == 0) {
-        if (field0008 < 50 || field0008 > 150 || field0008 == 96) {
+        if (actionState < 50 || actionState > 150 || actionState == 96) {
             airActionLockFrames = 0;
             knockdownOnLanding = 0;
             (*opponentSlot)->comboHitCount = 0;
             if ((*opponentSlot)->comboDamageScale > 10000.0) (*opponentSlot)->comboDamageScale -= 20.0;
             else (*opponentSlot)->comboDamageScale = 10000.0;
         }
-        if (field0008 < 50) {
+        if (actionState < 50) {
             Slot03();
             outgoingPushbackVelocityX = 0.0;
             (*opponentSlot)->outgoingPushbackVelocityX = 0.0;
-            if (field30ec != 0 && (*opponentSlot)->field0008 < 50) {
+            if (practiceIcTarget != 0 && (*opponentSlot)->actionState < 50) {
                 meter = 3000;
-                health = field30ee;
-                if (field30ec > 0) {
-                    if (field30ec < 1000) {
-                        field0118 = field30ec;
-                        field0120 = 0;
+                health = practiceHealthTarget;
+                if (practiceIcTarget > 0) {
+                    if (practiceIcTarget < 1000) {
+                        icGauge = practiceIcTarget;
+                        icActive = 0;
                     } else {
-                        field0118 = 2000 - field30ec;
-                        field0120 = 1;
+                        icGauge = 2000 - practiceIcTarget;
+                        icActive = 1;
                     }
                 }
             }
         }
-        if (field0008 >= 50 && field0008 < 150 && airActionGauge <= 0.0f
-        && (sequences[field0008].data[field000a].attackFlags & 0x400) == 0) CheckAirAction();
+        if (actionState >= 50 && actionState < 150 && airActionGauge <= 0.0f
+        && (sequences[actionState].data[animationFrame].attackFlags & 0x400) == 0) CheckAirAction();
         Slot04();
     }
 }
@@ -321,11 +321,11 @@ void Secondary::CheckAirAction()
     else if (positionY < 0.0 && airActionDisabled == 0
     && (buttonPulse[0] != 0 || buttonPulse[1] != 0 || buttonPulse[2] != 0 || buttonPulse[3] != 0)) {
         if (inputX == facing) {
-            if (field0008 != 157) ResetPose();
-            field0008 = 157;
+            if (actionState != 157) ResetPose();
+            actionState = 157;
         } else if (inputX == -facing) {
-            if (field0008 != 158) ResetPose();
-            field0008 = 158;
+            if (actionState != 158) ResetPose();
+            actionState = 158;
         }
     }
 }
@@ -350,9 +350,9 @@ void Secondary::UpdateMovement()
         if (positionY > 0.0) positionY = 0.0;
     }
     while (i != effectWrite) {
-        if (effectActive[i] != 0 && (hitstunFrames <= 0 || effects[i].field0088 != 0)
-        && effects[i].field0086 == 0 && (*opponentSlot)->hitstunFrames == 0) {
-            effects[i].x += (effects[i].vx + 0.0 * effects[i].field0070) * effects[i].flag0048;
+        if (effectActive[i] != 0 && (hitstunFrames <= 0 || effects[i].ignoreOwnerHitstun != 0)
+        && effects[i].hitstopFrames == 0 && (*opponentSlot)->hitstunFrames == 0) {
+            effects[i].x += (effects[i].vx + 0.0 * effects[i].unusedVelocityX) * effects[i].direction;
             effects[i].y = effects[i].y + effects[i].vy;
         }
         ++i;
@@ -374,56 +374,56 @@ void Secondary::UpdateTimers()
         }
         if (throwInvulnerabilityFrames > 0) --throwInvulnerabilityFrames;
         else throwInvulnerabilityFrames = 0;
-        if ((sequences[field0008].data[field000a].frameFlags & 0x40) > 0) throwInvulnerabilityFrames = 27;
-        if (field0138 > 0) --field0138;
-        else field0138 = 0;
-        if (field013a > 0) --field013a;
-        else field013a = 0;
+        if ((sequences[actionState].data[animationFrame].frameFlags & 0x40) > 0) throwInvulnerabilityFrames = 27;
+        if (superArmorFrames > 0) --superArmorFrames;
+        else superArmorFrames = 0;
+        if (guardDisabledFrames > 0) --guardDisabledFrames;
+        else guardDisabledFrames = 0;
         if (hitInvulnerabilityFrames > 0) --hitInvulnerabilityFrames;
         else hitInvulnerabilityFrames = 0;
-        if (field013e > 0) --field013e;
-        else field013e = 0;
+        if (invisibleFrames > 0) --invisibleFrames;
+        else invisibleFrames = 0;
         if (koDelayFrames > 0) --koDelayFrames;
         else koDelayFrames = 0;
-        field0118 = double((IsStateGroupA() + 1) * (IsStateGroupB() == 0 && field0120 == 0)
-        * ((field0118 < 500.0) * 2 + 1)) / 10.0 + field0118;
-        if (field0118 >= 1000.0 && field0120 == 0) {
-            field0120 = 1;
-            field0118 = 1000.0;
-        } else if (field0118 <= 0.0) {
-            field0120 = 0;
-            field0118 = 0.0;
+        icGauge = double((IsStateGroupA() + 1) * (IsStateGroupB() == 0 && icActive == 0)
+        * ((icGauge < 500.0) * 2 + 1)) / 10.0 + icGauge;
+        if (icGauge >= 1000.0 && icActive == 0) {
+            icActive = 1;
+            icGauge = 1000.0;
+        } else if (icGauge <= 0.0) {
+            icActive = 0;
+            icGauge = 0.0;
         }
         i = effectRead;
         while (i != effectWrite) {
             if (effectActive[i] != 0) {
-                if (effects[i].field0086 > 0) --effects[i].field0086;
-                else effects[i].field0086 = 0;
+                if (effects[i].hitstopFrames > 0) --effects[i].hitstopFrames;
+                else effects[i].hitstopFrames = 0;
             }
             ++i;
             if (i >= 64) i = 0;
         }
         if ((*opponentSlot)->IsStateGroupB() != 0) {
-            field30e4 = 900;
-            field30e0 = 12;
+            scoreDecayTimer = 900;
+            scoreDecayStep = 12;
         }
-        if (((*opponentSlot)->field0008 < 50 || (*opponentSlot)->field0008 >= 200)
-        && contextOwner->effectFlag1350 == 0 && contextOwner->counter1354 == 0) {
-            if (field30e4 > 0) --field30e4;
+        if (((*opponentSlot)->actionState < 50 || (*opponentSlot)->actionState >= 200)
+        && contextOwner->roundIntroPhase == 0 && contextOwner->roundOverState == 0) {
+            if (scoreDecayTimer > 0) --scoreDecayTimer;
             else {
-                if (field30e0 > 1) --field30e0;
-                if (field30d0 > 0) --field30d0;
-                field30e4 = field30e0 * 5 * 3;
+                if (scoreDecayStep > 1) --scoreDecayStep;
+                if (scoreMultiplier > 0) --scoreMultiplier;
+                scoreDecayTimer = scoreDecayStep * 5 * 3;
             }
         }
     }
     ClampState:
     if (meter < 0) meter = 0;
     else if (meter > 3000) meter = 3000;
-    if (field0118 < 0.0) field0118 = 0.0;
-    else if (field0118 > 1000.0) field0118 = 1000.0;
-    --field30f0;
-    if (field30f0 <= 0) field30f0 = 12600;
+    if (icGauge < 0.0) icGauge = 0.0;
+    else if (icGauge > 1000.0) icGauge = 1000.0;
+    --hudAnimationTick;
+    if (hudAnimationTick <= 0) hudAnimationTick = 12600;
     if (comboDisplayTimer > 0 && comboHitCount == 0) --comboDisplayTimer;
 }
 
@@ -438,7 +438,7 @@ char Secondary::CollisionSide()
 
 int Secondary::CanGuard(const SecondaryFrame *attack, const SecondaryFrame *defense)
 {
-    if (field013a > 0) return 0;
+    if (guardDisabledFrames > 0) return 0;
     if ((attack->attackFlags & 0x80) > 0) return 0;
     if ((defense->frameFlags & 0x10) == 0) return 0;
     if ((attack->attackFlags & 4) == 0 && positionY < 0.0 && guardInputFrames < 30) return 0;
@@ -449,10 +449,10 @@ int Secondary::CanGuard(const SecondaryFrame *attack, const SecondaryFrame *defe
 int Secondary::GuardInput(const SecondaryFrame *attack)
 {
     if (cpuControlled != 0) {
-        if (contextOwner->mode1364 == 1) {
-            if (contextOwner->counter1348 == 0) return 0;
+        if (contextOwner->gameMode == 1) {
+            if (contextOwner->practiceDummyGuard == 0) return 0;
         } else {
-            if (float(std::rand()) > field00a8 * 10000.0f) return 0;
+            if (float(std::rand()) > cpuDifficultyLevel * 10000.0f) return 0;
             if ((attack->attackFlags & 1) == 0) inputY = 1;
             else if ((attack->attackFlags & 2) == 0) inputY = 0;
         }
@@ -474,32 +474,32 @@ int Secondary::AirActionReady()
 
 int Secondary::IsStateGroupA()
 {
-    return ((field0008 < 150 || field0008 > 156) && (field0008 < 168 || field0008 > 171)) ? 0 : 1;
+    return ((actionState < 150 || actionState > 156) && (actionState < 168 || actionState > 171)) ? 0 : 1;
 }
 
 int Secondary::IsStateGroupB()
 {
-    return (field0008 >= 50 && field0008 < 150 && (*opponentSlot)->field0008 != 97
-    && (*opponentSlot)->field0008 != 98 && (*opponentSlot)->field0008 != 99
-    && (*opponentSlot)->field0008 != 96) ? 1 : 0;
+    return (actionState >= 50 && actionState < 150 && (*opponentSlot)->actionState != 97
+    && (*opponentSlot)->actionState != 98 && (*opponentSlot)->actionState != 99
+    && (*opponentSlot)->actionState != 96) ? 1 : 0;
 }
 
 int Secondary::IsStateGroupC()
 {
-    return (field0008 == 163 || field0008 == 164 || field0008 == 165 || field0008 == 166) ? 1 : 0;
+    return (actionState == 163 || actionState == 164 || actionState == 165 || actionState == 166) ? 1 : 0;
 }
 
 double Secondary::DamageFactor()
 {
-    if (contextOwner->mode1364 == 2) return field0118 / 10000.0 + 1.0;
-    else if ((char)contextOwner->setting1370 == 1) return (field0118 / 10000.0 + 1.0) / 2.0;
-    else if ((char)contextOwner->setting1370 == 2) return field0118 / 10000.0 + 1.0;
-    else return (field0118 / 10000.0 + 1.0) * 2.0;
+    if (contextOwner->gameMode == 2) return icGauge / 10000.0 + 1.0;
+    else if ((char)contextOwner->damageScaleSetting == 1) return (icGauge / 10000.0 + 1.0) / 2.0;
+    else if ((char)contextOwner->damageScaleSetting == 2) return icGauge / 10000.0 + 1.0;
+    else return (icGauge / 10000.0 + 1.0) * 2.0;
 }
 
 double Secondary::HealthFactor()
 {
-    return (health * 0.5 / 10000.0 + 0.5) * field0180;
+    return (health * 0.5 / 10000.0 + 0.5) * defenseScale;
 }
 
 double Secondary::ComboFactor()
@@ -519,26 +519,26 @@ void Secondary::ApplyDamage(int damage, double scaling)
     comboDisplayHitCount = comboHitCount;
     comboDisplayTimer = 180;
     comboDamage = (*opponentSlot)->damageTrailHealth - (*opponentSlot)->health;
-    if (comboHitCount > field30d4) field30d4 = comboHitCount;
-    if (comboDamage > field30d8) field30d8 = comboDamage;
-    ++field30d0;
-    AddScore((damage / 100) * field30d0 * field30d4 * comboHitCount);
+    if (comboHitCount > maxComboHits) maxComboHits = comboHitCount;
+    if (comboDamage > maxComboDamage) maxComboDamage = comboDamage;
+    ++scoreMultiplier;
+    AddScore((damage / 100) * scoreMultiplier * maxComboHits * comboHitCount);
 }
 
 void Secondary::AwardComboScore(const SecondaryFrame *attack)
 {
-    if (comboHitCount > field30d4) field30d4 = comboHitCount;
-    if (comboDamage > field30d8) field30d8 = comboDamage;
-    ++field30d0;
-    AddScore((attack->damage / 100) * field30d0 * field30d4 * comboHitCount);
+    if (comboHitCount > maxComboHits) maxComboHits = comboHitCount;
+    if (comboDamage > maxComboDamage) maxComboDamage = comboDamage;
+    ++scoreMultiplier;
+    AddScore((attack->damage / 100) * scoreMultiplier * maxComboHits * comboHitCount);
 }
 
 void Secondary::AddScore(unsigned int amount)
 {
-    field30c8 += amount;
-    while (field30c8 >= 100000000) {
-        field30c8 -= 100000000;
-        ++field30cc;
+    scoreLow += amount;
+    while (scoreLow >= 100000000) {
+        scoreLow -= 100000000;
+        ++scoreHigh;
     }
 }
 
@@ -547,8 +547,8 @@ short Secondary::RandomRange(short low, short high)
     short result;
     {
         unsigned short value = std::rand();
-        if (contextOwner->flag14283 == 1) value = contextOwner->replayFile.ReadWord();
-        else if (contextOwner->flag14283 == 2) contextOwner->replayFile.WriteWord(value);
+        if (contextOwner->replayMode == 1) value = contextOwner->replayFile.ReadWord();
+        else if (contextOwner->replayMode == 2) contextOwner->replayFile.WriteWord(value);
         result = low + (high - low) * value / 32768;
     }
     return result;
@@ -571,50 +571,50 @@ void Secondary::StartTrail(unsigned char spacing)
 
 void Secondary::SetVerticalShake(int magnitude, int hold)
 {
-    contextOwner->state14210 = magnitude;
-    contextOwner->state14218 = hold;
+    contextOwner->cameraShakeMagnitude = magnitude;
+    contextOwner->cameraShakeHoldFrames = hold;
 }
 
 void Secondary::SetHorizontalOffset(int magnitude, int hold)
 {
-    contextOwner->state14238 = (1 - player * 2) * magnitude;
-    contextOwner->state14240 = hold;
+    contextOwner->cameraOverrideX = (1 - player * 2) * magnitude;
+    contextOwner->cameraOverrideXFrames = hold;
 }
 
 void Secondary::SetHorizontalShake(int magnitude, int hold)
 {
-    contextOwner->state1423c = (1 - player * 2) * magnitude;
-    contextOwner->state14244 = hold;
+    contextOwner->cameraOverrideY = (1 - player * 2) * magnitude;
+    contextOwner->cameraOverrideYFrames = hold;
 }
 
 void Secondary::SetCharacterTint(unsigned char value, int duration)
 {
-    tint30b8 = value;
-    field30bc = duration;
-    if (contextOwner->setting136c == 0) {
-        field30bc = field30bc / 2;
+    tintColor = value;
+    tintFrames = duration;
+    if (contextOwner->frameRateSetting == 0) {
+        tintFrames = tintFrames / 2;
     }
 }
 
 void Secondary::SetTint(unsigned char value, int duration)
 {
-    field30c0 = value;
-    field30c4 = duration;
-    if (contextOwner->setting136c == 0) {
-        field30c4 = field30c4 / 2;
+    screenFlashColor = value;
+    screenFlashFrames = duration;
+    if (contextOwner->frameRateSetting == 0) {
+        screenFlashFrames = screenFlashFrames / 2;
     }
-    contextOwner->field0f33 = player;
+    contextOwner->screenFlashOwner = player;
 }
 
 void Secondary::LoadResources()
 {
     char path[32];
     char digits[8];
-    if (field30e8 == 0) {
+    if (resourcesLoaded == 0) {
         LoadImages();
         LoadPatterns();
         LoadSounds();
-        field30e8 = 1;
+        resourcesLoaded = 1;
     } else {
         if (true) {
             if (contextOwner->alternateStyle[player] != 0) {
@@ -660,11 +660,11 @@ void Secondary::LoadResources()
     }
     InitializeState();
     if (cpuControlled == 0) {
-        if ((contextOwner->mode1364 == 0 || contextOwner->mode1364 == 2) && contextOwner->flag1358 == 1) {
+        if ((contextOwner->gameMode == 0 || contextOwner->gameMode == 2) && contextOwner->arcadeStageNumber == 1) {
             statistics.Read(resourceName);
             ++statistics.values[0];
             statistics.Write(resourceName);
-        } else if (contextOwner->mode1364 == 1 || contextOwner->mode1364 == 3 || contextOwner->mode1364 == 4) {
+        } else if (contextOwner->gameMode == 1 || contextOwner->gameMode == 3 || contextOwner->gameMode == 4) {
             statistics.Read(resourceName);
             ++statistics.values[0];
             statistics.Write(resourceName);
@@ -791,8 +791,8 @@ void Secondary::LoadPatterns()
                                 int k;
                                 for (i = 0; i < count; ++i) {
                                     id = reader.ReadInt();
-                                    sequences[id].field0000 = reader.ReadInt();
-                                    sequences[id].field0002 = reader.ReadInt();
+                                    sequences[id].cancelRank = reader.ReadInt();
+                                    sequences[id].cancelThreshold = reader.ReadInt();
                                     patterns[id].count = reader.ReadInt();
                                     frames = patterns[id].count;
                                     sequences[id].Allocate(frames);
@@ -861,19 +861,19 @@ void Secondary::UpdateInput()
 {
     unsigned char state;
     if (cpuControlled != 0) {
-        if (contextOwner->mode1364 == 1) {
+        if (contextOwner->gameMode == 1) {
             buttonPulse[0] = 0;
             buttonPulse[1] = 0;
             buttonPulse[2] = 0;
             buttonPulse[3] = 0;
             inputX = 0;
-            if ((char)contextOwner->flag1346 == 1) inputY = -1;
-            else if ((char)contextOwner->flag1346 == 2) inputY = 1;
+            if ((char)contextOwner->practiceDummyStance == 1) inputY = -1;
+            else if ((char)contextOwner->practiceDummyStance == 2) inputY = 1;
             else inputY = 0;
             return;
         }
         Slot05();
-        if (contextOwner->effectFlag1350 != 0 || contextOwner->counter1354 != 0) {
+        if (contextOwner->roundIntroPhase != 0 || contextOwner->roundOverState != 0) {
             buttonPulse[0] = 0;
             buttonPulse[1] = 0;
             buttonPulse[2] = 0;
@@ -882,8 +882,8 @@ void Secondary::UpdateInput()
         }
     } else {
         state = inputOwner->ReadState(player);
-        if (contextOwner->flag14283 == 1) state = contextOwner->replayFile.ReadWord();
-        else if (contextOwner->flag14283 == 2) contextOwner->replayFile.WriteWord(state);
+        if (contextOwner->replayMode == 1) state = contextOwner->replayFile.ReadWord();
+        else if (contextOwner->replayMode == 2) contextOwner->replayFile.WriteWord(state);
         inputX = 0;
         inputY = 0;
         buttonPulse[0] = 0;
@@ -907,7 +907,7 @@ void Secondary::UpdateInput()
         else buttonHeld[2] = 0;
         if ((state & 128) > 0) { buttonPulse[3] = buttonHeld[3] == 0; buttonHeld[3] = 1; }
         else buttonHeld[3] = 0;
-        if (contextOwner->effectFlag1350 != 0 || contextOwner->counter1354 != 0) {
+        if (contextOwner->roundIntroPhase != 0 || contextOwner->roundOverState != 0) {
             buttonPulse[0] = 0;
             buttonPulse[1] = 0;
             buttonPulse[2] = 0;
@@ -918,8 +918,8 @@ void Secondary::UpdateInput()
         + (inputY == 1) * 4 + (inputY == -1) * 8
         + buttonPulse[0] * 16 + buttonPulse[1] * 32 + buttonPulse[2] * 64 + buttonPulse[3] * 128;
         if (history[inputHistoryWriteIndex] >= 16) {
-            if (field0008 >= 200) actionBufferedInput = history[inputHistoryWriteIndex];
-            if (field0008 >= 163 && field0008 <= 166) {
+            if (actionState >= 200) actionBufferedInput = history[inputHistoryWriteIndex];
+            if (actionState >= 163 && actionState <= 166) {
                 stateGroupCBufferedInput = history[inputHistoryWriteIndex];
                 stateGroupCBufferFrames = 15;
             }
@@ -966,7 +966,7 @@ void Secondary::Render(int offsetX, int offsetY)
                             index += trail.stride;
                         }
                     }
-                    frame = patterns[field0008].frames[field000a];
+                    frame = patterns[actionState].frames[animationFrame];
                     source.left = 0;
                     source.top = 0;
                     source.right = frame.width;
@@ -977,15 +977,15 @@ void Secondary::Render(int offsetX, int offsetY)
                     destination.right = frame.width + destination.left;
                     destination.bottom = frame.height + destination.top;
                     if (destination.top < 240) {
-                        if (field30bc == 0) {
-                            if (field0058 == 3) videoOwner->DrawCharacterSpecial(destination, surfaces[frame.texture], source, colorKey, facing == -1);
-                            else if (field0058 > 0) videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1, field0058 - 1);
+                        if (tintFrames == 0) {
+                            if (blendMode == 3) videoOwner->DrawCharacterSpecial(destination, surfaces[frame.texture], source, colorKey, facing == -1);
+                            else if (blendMode > 0) videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1, blendMode - 1);
                             else videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1);
                         } else {
-                            videoOwner->DrawCharacterTint(destination, surfaces[frame.texture], source, colorKey, facing == -1, tint30b8);
-                            --field30bc;
+                            videoOwner->DrawCharacterTint(destination, surfaces[frame.texture], source, colorKey, facing == -1, tintColor);
+                            --tintFrames;
                         }
-                    } else if (field013e == 0) {
+                    } else if (invisibleFrames == 0) {
                         frame = patterns[49].frames[0];
                         source.left = 0;
                         source.top = 0;
@@ -1019,8 +1019,8 @@ void SecondaryTrail::Capture(const SecondaryPose *pose)
     x[position] = pose->positionX;
     y[position] = pose->positionY;
     facing[position] = pose->facing;
-    type[position] = pose->field0008;
-    frame[position] = pose->field000a;
+    type[position] = pose->actionState;
+    frame[position] = pose->animationFrame;
     ++position;
     if (position >= 60) position = 0;
 }
@@ -1032,8 +1032,8 @@ void SecondaryTrail::Begin(const SecondaryPose *pose, unsigned char spacing)
             x[i] = pose->positionX;
             y[i] = pose->positionY;
             facing[i] = pose->facing;
-            type[i] = pose->field0008;
-            frame[i] = pose->field000a;
+            type[i] = pose->actionState;
+            frame[i] = pose->animationFrame;
         }
     }
     pending = spacing;
@@ -1058,21 +1058,21 @@ void Secondary::EmitLocalEffect(SecondaryEffectSpawn *spawn)
     effects[effectWrite].vy = 0.0;
     effects[effectWrite].ax = 0.0;
     effects[effectWrite].ay = 0.0;
-    effects[effectWrite].flag0048 = spawn->flag0018;
+    effects[effectWrite].direction = spawn->direction;
     effects[effectWrite].facing = spawn->facing;
     effects[effectWrite].group = spawn->group;
     effects[effectWrite].palette = spawn->palette;
     effects[effectWrite].payload = spawn->payload;
     effects[effectWrite].layer = spawn->layer;
-    effects[effectWrite].field0058 = spawn->field0028;
-    effects[effectWrite].field0088 = spawn->field0030;
-    effects[effectWrite].field008c = 0;
+    effects[effectWrite].castShadow = spawn->castShadow;
+    effects[effectWrite].ignoreOwnerHitstun = spawn->ignoreOwnerHitstun;
+    effects[effectWrite].visibleDuringFreeze = 0;
     effects[effectWrite].bounds = spawn->bounds;
-    effects[effectWrite].field0080 = 0;
-    effects[effectWrite].field0084 = 0;
-    effects[effectWrite].field0086 = 0;
-    effects[effectWrite].field0070 = 0.0;
-    effects[effectWrite].field0078 = 0.0;
+    effects[effectWrite].collisionState = 0;
+    effects[effectWrite].remainingHitCount = 0;
+    effects[effectWrite].hitstopFrames = 0;
+    effects[effectWrite].unusedVelocityX = 0.0;
+    effects[effectWrite].unusedVelocityY = 0.0;
     AdvanceEffectWrite();
 }
 
@@ -1120,8 +1120,8 @@ void Secondary::ResetLocalEffectSpawn(SecondaryEffectSpawn *spawn)
     spawn->group = 0;
     spawn->palette = 255;
     spawn->payload = 0;
-    spawn->field0028 = 0;
-    spawn->field0030 = 0;
+    spawn->castShadow = 0;
+    spawn->ignoreOwnerHitstun = 0;
     spawn->bounds.top = 0;
     spawn->bounds.bottom = 0;
     spawn->bounds.left = 0;
@@ -1141,10 +1141,10 @@ void Secondary::RenderLocalEffects(int offsetX, int offsetY, unsigned char layer
                     i = effectRead;
                     while (i != effectWrite) {
                         if (effectActive[i] != 0 && layer == effects[i].layer
-                        && (effects[i].field008c != 0 || contextOwner->state1420e == 0)) {
+                        && (effects[i].visibleDuringFreeze != 0 || contextOwner->superFreezeFrames == 0)) {
                             frame = &patterns[effects[i].type].frames[effects[i].frame];
                             source = MakeSurfaceRect(0, 0, frame->width, frame->height);
-                            if (effects[i].flag0048 == -1) {
+                            if (effects[i].direction == -1) {
                                 destination.left = int(effects[i].x) + (effects[i].payload == 0) * offsetX
                                 - (frame->width - frame->u);
                                 destination.top = (offsetY + 210) * (effects[i].payload == 0)
@@ -1178,13 +1178,13 @@ void Secondary::RenderLocalEffects(int offsetX, int offsetY, unsigned char layer
                             }
                             if (effects[i].group == 3) {
                                 videoOwner->DrawCharacterSpecial(destination, surfaces[frame->texture], source,
-                                colorKey, effects[i].flag0048 == -1);
+                                colorKey, effects[i].direction == -1);
                             } else if (effects[i].group > 0) {
                                 videoOwner->DrawBlendedSurface(destination, surfaces[frame->texture], source,
-                                colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
+                                colorKey, effects[i].direction == -1, effects[i].group - 1);
                             } else {
                                 videoOwner->DrawSurface(destination, surfaces[frame->texture], source,
-                                colorKey, effects[i].flag0048 == -1);
+                                colorKey, effects[i].direction == -1);
                             }
                         }
                         ++i;

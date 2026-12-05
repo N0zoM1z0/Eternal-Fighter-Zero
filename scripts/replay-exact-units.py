@@ -21,10 +21,12 @@ try:
         units = load_units()
         keys = {name: builder.translation_unit_key(units[name]) for name in args.unit}
         del units
+    builder.verify_toolchain()
     compiled = {}
     for name in args.unit:
         key = keys.get(name, (name,))
-        builder.build_unit(name, shared_from=compiled.get(key) if args.share_tu else None)
+        builder.build_unit(name, shared_from=compiled.get(key) if args.share_tu else None,
+                           verify_tools=False)
         compiled.setdefault(key, name)
         report = compare_unit(name)
         output = ROOT / ".analysis/exact" / (name + ".json")

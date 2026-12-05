@@ -27,12 +27,12 @@ Scene0::Scene0(HWND handle, Secondary **first, Secondary **second, Context *cont
     colorKey = videoOwner->SurfaceProperty(objectSurface);
     selection = 0;
     animationTick = 0;
-    flag0442 = 0;
+    unusedFlag0442 = 0;
     directionHeld[0] = 0;
     directionHeld[1] = 0;
     phase = 1;
-    flag002d = 0;
-    field0448 = 0;
+    exitRequested = 0;
+    paletteFading = 0;
     idleTicks = 0;
 }
 
@@ -45,7 +45,7 @@ Scene0::~Scene0()
 unsigned char Scene0::Step()
 {
     if (phase == 1) {
-        flag0442 = 0;
+        unusedFlag0442 = 0;
         phase = 0;
         videoOwner->ApplyPalette(palette);
     } else if (phase == 2) {
@@ -59,7 +59,7 @@ unsigned char Scene0::Step()
     // Preserve the original build's enabled inactivity guard.
     if (idleTicks > 1800 && true) {
         idleTicks = 0;
-        contextOwner->mode1364 = 6;
+        contextOwner->gameMode = 6;
         FadeOut(palette, 1, 0, 0);
         phase = 2;
         return 2;
@@ -86,8 +86,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[1] = i == 0;
                 contextOwner->selectedPlayer = i;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 0;
-                contextOwner->selection134e = 2;
+                contextOwner->gameMode = 0;
+                contextOwner->roundsToWin = 2;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -95,8 +95,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[0] = i == 1;
                 contextOwner->cpuPlayer[1] = i == 0;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 3;
-                contextOwner->selection134e = contextOwner->setting134f;
+                contextOwner->gameMode = 3;
+                contextOwner->roundsToWin = contextOwner->matchRoundsSetting;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -104,8 +104,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[0] = 0;
                 contextOwner->cpuPlayer[1] = 0;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 4;
-                contextOwner->selection134e = contextOwner->setting134f;
+                contextOwner->gameMode = 4;
+                contextOwner->roundsToWin = contextOwner->matchRoundsSetting;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -114,8 +114,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[1] = i == 0;
                 contextOwner->selectedPlayer = i;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 1;
-                contextOwner->selection134e = 2;
+                contextOwner->gameMode = 1;
+                contextOwner->roundsToWin = 2;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -123,8 +123,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[0] = 0;
                 contextOwner->cpuPlayer[1] = 0;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 5;
-                contextOwner->selection134e = 2;
+                contextOwner->gameMode = 5;
+                contextOwner->roundsToWin = 2;
                 FadeOut(palette, 1, 0, 0);
                 phase = 3;
                 return 8;

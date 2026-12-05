@@ -2,6 +2,7 @@
 #ifndef EFZ_ENGINE_H
 #define EFZ_ENGINE_H
 #include <windows.h>
+#include <stddef.h>
 #include <unknwn.h>
 #include <ddraw.h>
 #include <dsound.h>
@@ -9,7 +10,7 @@
 struct SurfaceRect { int left, top, right, bottom; };
 class Video {
     HWND window;
-    unsigned char flag0004;
+    unsigned char doubleResolution;
     PALETTEENTRY paletteEntries[256];
     unsigned char meanBlend[256][256];
     unsigned char sumBlend[256][256];
@@ -104,7 +105,7 @@ struct SecondaryFrame {
 };
 class SecondarySequence {
 public:
-    short field0000, field0002;
+    short cancelRank, cancelThreshold;
     SecondaryFrame *data;
     SecondarySequence();
     ~SecondarySequence();
@@ -133,20 +134,20 @@ struct SecondaryEffectSlot {
     PatternSequence *patterns;
     unsigned char unknown_000c[0xc];
     double x, y, vx, vy, ax, ay;
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;
     unsigned char layer;
     unsigned char unknown_0052[2];
-    int payload, field0058;
+    int payload, castShadow;
     SurfaceRect bounds;
     unsigned char palette;
     unsigned char unknown_006d[3];
-    double field0070, field0078;
-    int field0080;
-    short field0084, field0086;
-    int field0088, field008c;
+    double unusedVelocityX, unusedVelocityY;
+    int collisionState;
+    short remainingHitCount, hitstopFrames;
+    int ignoreOwnerHitstun, visibleDuringFreeze;
     unsigned char unknown_0090[8];
     void SetVelocityPolar(double, double);
 };
@@ -156,16 +157,27 @@ struct SecondaryEffectSpawn {
     int owner;
     unsigned short type;
     double x, y;
-    char flag0018;
+    char direction;
     int facing;
     char group;
     unsigned char layer;
-    int payload, field0028;
+    int payload, castShadow;
     unsigned char palette;
-    int field0030;
+    int ignoreOwnerHitstun;
     SurfaceRect bounds;
 };
 typedef char SecondaryEffectSpawnLayout[(sizeof(SecondaryEffectSpawn) == 0x48) ? 1 : -1];
+typedef char SecondarySequenceLayout[(sizeof(SecondarySequence) == 0x8) ? 1 : -1];
+typedef char SecondaryEffectSlotLayout[(
+    sizeof(SecondaryEffectSlot) == 0x98 &&
+    offsetof(SecondaryEffectSlot, direction) == 0x48 &&
+    offsetof(SecondaryEffectSlot, castShadow) == 0x58 &&
+    offsetof(SecondaryEffectSlot, collisionState) == 0x80 &&
+    offsetof(SecondaryEffectSlot, remainingHitCount) == 0x84 &&
+    offsetof(SecondaryEffectSlot, hitstopFrames) == 0x86 &&
+    offsetof(SecondaryEffectSlot, ignoreOwnerHitstun) == 0x88 &&
+    offsetof(SecondaryEffectSlot, visibleDuringFreeze) == 0x8c
+) ? 1 : -1];
 class CharacterStatistics {
 public:
     int values[8];
@@ -175,9 +187,9 @@ public:
 // Shared nonpolymorphic pose base; field names use Secondary-relative offsets.
 class SecondaryPose {
 public:
-    unsigned short field0008;
-    unsigned short field000a;
-    unsigned short field000c; // target reads this frame counter with MOVZX
+    unsigned short actionState;
+    unsigned short animationFrame;
+    unsigned short frameTick; // target reads this frame counter with MOVZX
 
     unsigned char unknown_000e[0x2];
     PatternSequence * patterns;
@@ -190,12 +202,20 @@ public:
     double velocityX, velocityY, horizontalDeceleration, gravity;
     char facing;
     unsigned char unknown_0051[0x7];
-    char field0058;
+    char blendMode;
     unsigned char unknown_0059[0x7];
     double VectorAngle(double, double);
-    int field0060;
+    int castShadow;
     unsigned char unknown_0064[0x14];
 };
+typedef char SecondaryPoseLayout[(
+    sizeof(SecondaryPose) == 0x70 &&
+    offsetof(SecondaryPose, actionState) == 0x00 &&
+    offsetof(SecondaryPose, animationFrame) == 0x02 &&
+    offsetof(SecondaryPose, frameTick) == 0x04 &&
+    offsetof(SecondaryPose, blendMode) == 0x50 &&
+    offsetof(SecondaryPose, castShadow) == 0x58
+) ? 1 : -1];
 class Secondary : public SecondaryPose {
 public:
     virtual void ResetPose();
@@ -223,17 +243,20 @@ public:
     unsigned char unknown_008f[0x5];
     char resourceName[16];
     int cpuControlled;
-    float field00a8;
-    char field00ac;
+    float cpuDifficultyLevel;
+    char roundsWon;
     unsigned char unknown_00ad[0x3];
     double velocityXCorrection;
     double outgoingPushbackVelocityX;
     double knockbackVelocityX, knockbackVelocityY;
     int outgoingPushbackActive;
     unsigned char unknown_00d4[8];
-    short field00dc;
-    unsigned char field00de;
-    unsigned char unknown_00df[0x15];
+    short unconsumedState00DC;
+    unsigned char unconsumedState00DE;
+    unsigned char unknown_00df[0x9];
+    double unconsumedState00E8;
+    unsigned char unknown_00f0[0x2];
+    short unconsumedState00F2;
     short comboDisplayHitCount;
     unsigned char unknown_00f6[0x2];
     double comboDamageScaleDisplay;
@@ -246,8 +269,8 @@ public:
     // The primary health display interpolates toward live health every frame.
     int animatedHealth;
     unsigned char unknown_0114[0x4];
-    double field0118;
-    char field0120;
+    double icGauge;
+    char icActive;
     unsigned char unknown_0121[3];
     short airActionLockFrames;
     unsigned char unknown_0126[2];
@@ -255,25 +278,25 @@ public:
     char throwInvulnerabilityFrames;
     unsigned char unknown_0131[3];
     float airActionGauge;
-    short field0138;
-    short field013a;
+    short superArmorFrames;
+    short guardDisabledFrames;
     short hitInvulnerabilityFrames;
-    short field013e;
+    short invisibleFrames;
     short koDelayFrames;
     unsigned char unknown_0142[2];
-    int field0144;
+    int unconsumedHitFlag0144;
     short meter;
     short hitstopFrames;
     short hitstunFrames;
     short guardInputFrames;
     int guardInputLatched;
-    int field0154;
+    int lastHitWasEffect;
     char dashMomentumFlag;
     unsigned char airDashCount;
     unsigned char airActionCount;
     unsigned char unknown_015b[0x1];
-    int field015c;
-    int field0160;
+    int movementRestrictionLevel;
+    int statusEffectLevel;
     SecondarySequence * sequences;
     int attackCollisionResult;
     short remainingHitCount;
@@ -282,7 +305,7 @@ public:
     short comboHitCount;
     unsigned char unknown_0176[0x2];
     double comboDamageScale;
-    double field0180;
+    double defenseScale;
     char inputX, inputY, buttonPulse[4];
     unsigned char unknown_018e[2];
     int buttonHeld[4];
@@ -308,33 +331,33 @@ public:
     int effectOwner[64];
     int effectActive[64];
     SecondaryEffectSlot effects[64];
-    short field2ad0[5];
+    short grabAnchorOffsetX[5];
     unsigned char unknown_2ada[0x1e];
-    short field2af8[5];
+    short grabAnchorOffsetY[5];
     unsigned char unknown_2b02[0xbe];
     SecondaryTrail trail;
-    char tint30b8;
+    char tintColor;
     unsigned char unknown_30b9[3];
-    int field30bc;
-    unsigned char field30c0;
+    int tintFrames;
+    unsigned char screenFlashColor;
     unsigned char unknown_30c1[3];
-    int field30c4;
-    unsigned int field30c8;
-    unsigned int field30cc;
-    unsigned int field30d0;
-    unsigned int field30d4;
-    unsigned int field30d8;
-    int field30dc;
-    unsigned int field30e0;
-    unsigned int field30e4;
-    int field30e8;
-    short field30ec;
-    short field30ee;
-    int field30f0;
+    int screenFlashFrames;
+    unsigned int scoreLow;
+    unsigned int scoreHigh;
+    unsigned int scoreMultiplier;
+    unsigned int maxComboHits;
+    unsigned int maxComboDamage;
+    int accumulatedWinHealth;
+    unsigned int scoreDecayStep;
+    unsigned int scoreDecayTimer;
+    int resourcesLoaded;
+    short practiceIcTarget;
+    short practiceHealthTarget;
+    int hudAnimationTick;
     char commandCount;
     char commands[20];
     unsigned char unknown_3109[7];
-    int field3110, field3114;
+    int cpuDecisionRoll, cpuBehaviorState;
     CharacterStatistics statistics;
     Secondary(Secondary **, Context *, Video *, Input *, Audio *, char);
     ~Secondary();
@@ -379,6 +402,31 @@ public:
     int FacePosition(double x);
     void UpdateLocomotionState();
 };
+typedef char SecondaryCoreLayout[(
+    sizeof(Secondary) == 0x3138 &&
+    offsetof(Secondary, cpuDifficultyLevel) == 0x00a8 &&
+    offsetof(Secondary, roundsWon) == 0x00ac &&
+    offsetof(Secondary, unconsumedState00E8) == 0x00e8 &&
+    offsetof(Secondary, unconsumedState00F2) == 0x00f2 &&
+    offsetof(Secondary, icGauge) == 0x0118 &&
+    offsetof(Secondary, icActive) == 0x0120 &&
+    offsetof(Secondary, superArmorFrames) == 0x0138 &&
+    offsetof(Secondary, guardDisabledFrames) == 0x013a &&
+    offsetof(Secondary, invisibleFrames) == 0x013e &&
+    offsetof(Secondary, movementRestrictionLevel) == 0x015c &&
+    offsetof(Secondary, defenseScale) == 0x0180 &&
+    offsetof(Secondary, grabAnchorOffsetX) == 0x2ad0 &&
+    offsetof(Secondary, grabAnchorOffsetY) == 0x2af8 &&
+    offsetof(Secondary, tintColor) == 0x30b8 &&
+    offsetof(Secondary, screenFlashColor) == 0x30c0 &&
+    offsetof(Secondary, scoreLow) == 0x30c8 &&
+    offsetof(Secondary, scoreHigh) == 0x30cc &&
+    offsetof(Secondary, scoreMultiplier) == 0x30d0 &&
+    offsetof(Secondary, resourcesLoaded) == 0x30e8 &&
+    offsetof(Secondary, hudAnimationTick) == 0x30f0 &&
+    offsetof(Secondary, cpuDecisionRoll) == 0x3110 &&
+    offsetof(Secondary, cpuBehaviorState) == 0x3114
+) ? 1 : -1];
 // Word-oriented file state; the remaining Context fields are separate members.
 class WordFile {
     friend class Scene3;
@@ -415,7 +463,7 @@ struct EffectSlot {
     unsigned char unknown_0006[0x12];
     double x, y, vx, vy;
     unsigned char unknown_0038[0x10];
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;
@@ -425,6 +473,92 @@ struct EffectSlot {
     unsigned char unknown_0058[0x14];
     unsigned char palette;
     unsigned char unknown_006d[3];
+};
+enum GameMode {
+    GAME_MODE_ARCADE = 0,
+    GAME_MODE_PRACTICE = 1,
+    GAME_MODE_ARCADE_ALT = 2,
+    GAME_MODE_VS_CPU = 3,
+    GAME_MODE_VS_HUMAN = 4,
+    GAME_MODE_REPLAY = 5,
+    GAME_MODE_DEMO = 6
+};
+enum ReplayMode {
+    REPLAY_MODE_OFF = 0,
+    REPLAY_MODE_PLAYBACK = 1,
+    REPLAY_MODE_RECORD = 2
+};
+// Scene array slot indices constructed in Startup.cpp (`scenes[0..8]`).
+enum SceneId {
+    SCENE_TITLE = 0,
+    SCENE_SELECT = 1,
+    SCENE_LOADING = 2,
+    SCENE_BATTLE = 3,
+    SCENE_RESULTS = 5,
+    SCENE_CONFIG = 6,
+    SCENE_STAFF = 7,
+    SCENE_REPLAY = 8
+};
+// Playable roster IDs dispatched in Scene1::LoadCharacter / Scene2::LoadCharacter.
+// Note: IDs 2 (Character04 Mai) and 4 (Character02 Akane) are swapped relative to
+// class numbers; ID 22 shares Character10 (Nayuki).
+enum CharacterId {
+    CHAR_NANASE = 0,
+    CHAR_AYU = 1,
+    CHAR_MAI = 2,
+    CHAR_MAKOTO = 3,
+    CHAR_AKANE = 4,
+    CHAR_MAYU = 5,
+    CHAR_NAGAMORI = 6,
+    CHAR_MISAKI = 7,
+    CHAR_SHIORI = 8,
+    CHAR_SAYURI = 9,
+    CHAR_NAYUKI = 10,
+    CHAR_MIO = 11,
+    CHAR_EX_NANASE = 12,
+    CHAR_KAORI = 13,
+    CHAR_IKUMI = 14,
+    CHAR_MISHIO = 15,
+    CHAR_AKIKO = 16,
+    CHAR_NAYUKI_ASLEEP = 17,
+    CHAR_MIZUKA_UNKNOWN = 18,
+    CHAR_KANNA = 19,
+    CHAR_KANO = 20,
+    CHAR_MINAGI = 21,
+    CHAR_NAYUKI_ALT = 22,
+    CHAR_MISUZU = 23,
+    CHAR_MIZUKA = 24
+};
+// Bitmasks tested on SecondaryFrame::attackFlags in SceneBodyHit / SceneEffectCollision.
+enum AttackFlag {
+    ATTACK_FLAG_GUARD_HIGH = 0x0001,
+    ATTACK_FLAG_GUARD_LOW = 0x0002,
+    ATTACK_FLAG_GUARD_AIR = 0x0004,
+    ATTACK_FLAG_HIT_LOW_REEL = 0x0008,
+    ATTACK_FLAG_STRENGTH_BIT0 = 0x0010,
+    ATTACK_FLAG_STRENGTH_BIT1 = 0x0020,
+    ATTACK_FLAG_THROW = 0x0040,
+    ATTACK_FLAG_NO_JUST_GUARD = 0x0080,
+    ATTACK_FLAG_PIERCE_SPECIAL = 0x0100,
+    ATTACK_FLAG_DISABLE_AIR_TECH = 0x0400,
+    ATTACK_FLAG_KNOCKDOWN = 0x0800,
+    ATTACK_FLAG_COUNTER_MARK = 0x2000
+};
+// Bitmasks tested on SecondaryFrame::frameFlags in Secondary / SceneBodyHit / Character*.
+enum FrameFlag {
+    FRAME_FLAG_STANDING = 0x0001,
+    FRAME_FLAG_CROUCHING = 0x0002,
+    FRAME_FLAG_AIRBORNE = 0x0003,
+    FRAME_FLAG_SUPER_ARMOR = 0x0004,
+    FRAME_FLAG_CANCELABLE = 0x0008,
+    FRAME_FLAG_RESET_COMBO = 0x0010,
+    FRAME_FLAG_INVULNERABLE = 0x0020,
+    FRAME_FLAG_THROW_INVULN = 0x0040,
+    FRAME_FLAG_GUARD_POINT = 0x0200,
+    FRAME_FLAG_COUNTER_PROJECTILE = 0x0400,
+    FRAME_FLAG_COUNTER_LOW = 0x0800,
+    FRAME_FLAG_COUNTER_HIGH = 0x1000,
+    FRAME_FLAG_COUNTER_VULN = 0x2000
 };
 class Context {
 public:
@@ -444,10 +578,10 @@ public:
     int targetVolume, currentVolume;
     short volumeStep;
 public:
-    char flag0f32;
+    char stageId;
 private:
 public:
-    char field0f33;
+    char screenFlashOwner;
 private:
 public:
     unsigned char colorKey;
@@ -459,83 +593,83 @@ private:
 public:
     int alternateStyle[2];
 public:
-    char flag1340;
+    char replayHasPracticeHeader;
 public:
     char characterDataMode;
 public:
     unsigned char selectedPlayer;
     unsigned char cpuPlayer[2];
 public:
-    unsigned char flag1345;
+    unsigned char unusedFlag1345;
 public:
-    unsigned char flag1346;
+    unsigned char practiceDummyStance;
 private:
     unsigned char unknown_1347;
 public:
-    int counter1348;
+    int practiceDummyGuard;
 public:
-    char winner134c;
+    char matchWinner;
 public:
     char effectSelector;
 public:
-    unsigned char selection134e;
+    unsigned char roundsToWin;
 public:
-    char setting134f;
-    char effectFlag1350;
+    char matchRoundsSetting;
+    char roundIntroPhase;
 private:
     unsigned char unknown_1351;
 public:
-    short state1352;
+    short roundIntroTimer;
 public:
-    int counter1354;
+    int roundOverState;
 public:
-    char flag1358;
+    char arcadeStageNumber;
 private:
     unsigned char unknown_1359[3];
 public:
-    int field135c, field1360;
+    int defeatedCharactersMask, visitedStagesMask;
 public:
-    char mode1364;
+    char gameMode;
 public:
-    char setting1365;
-    char setting1366;
+    char cpuDifficultySetting;
+    char effectQualitySetting;
 private:
     unsigned char unknown_1367;
 public:
     int framePhase;
-    int setting136c;
-    char setting1370;
+    int frameRateSetting;
+    char damageScaleSetting;
 private:
     unsigned char unknown_1371[3];
 public:
     int configured;
 public:
-    char playerFlag1378[2];
+    char arcadeContinueState[2];
 private:
     unsigned char unknown_137a[2];
 public:
     BattleBackground *blob;
-    short field1380, field1382;
+    short effectWrite, effectRead;
     int effectActive[640], effectOwner[640];
     char effectFlags[640];
     EffectSlot effects[640];
     PatternSequence *patterns;
 public:
-    short state1420c, state1420e;
-    double state14210;
-    int state14218, state1421c, state14220;
+    short hudHideFrames, superFreezeFrames;
+    double cameraShakeMagnitude;
+    int cameraShakeHoldFrames, cameraShakeOffsetX, cameraShakeOffsetY;
 private:
     unsigned char unknown_14224[4];
 public:
-    double state14228, state14230;
+    double cameraShakePhaseX, cameraShakePhaseY;
 public:
-    int state14238;
+    int cameraOverrideX;
 public:
-    int state1423c;
+    int cameraOverrideY;
 public:
-    int state14240;
+    int cameraOverrideXFrames;
 public:
-    int state14244;
+    int cameraOverrideYFrames;
 public:
     SurfaceRect cameraBounds;
     double backgroundScale;
@@ -546,14 +680,14 @@ public:
 private:
     unsigned char unknown_1426d[3];
 public:
-    int fadeAttack, fadeRelease, state14278, state1427c;
+    int fadeAttack, fadeRelease, blackoutFrames, playbackSpeedPending;
 private:
 public:
-    char state14280;
+    char requestedPlaybackSpeed;
 public:
-    char field14281, field14282;
+    char replaySlotColumn, replaySlotRow;
 public:
-    char flag14283;
+    char replayMode;
 private:
 public:
     WordFile replayFile;
@@ -591,6 +725,30 @@ public:
     void UpdateCameraShake();
     void UpdatePaletteFade();
 };
+typedef char ContextSettingsLayout[(
+    offsetof(Context, stageId) == 0x0f32 &&
+    offsetof(Context, screenFlashOwner) == 0x0f33 &&
+    offsetof(Context, matchWinner) == 0x134c &&
+    offsetof(Context, roundsToWin) == 0x134e &&
+    offsetof(Context, matchRoundsSetting) == 0x134f &&
+    offsetof(Context, roundIntroPhase) == 0x1350 &&
+    offsetof(Context, roundOverState) == 0x1354 &&
+    offsetof(Context, arcadeStageNumber) == 0x1358 &&
+    offsetof(Context, gameMode) == 0x1364 &&
+    offsetof(Context, cpuDifficultySetting) == 0x1365 &&
+    offsetof(Context, effectQualitySetting) == 0x1366 &&
+    offsetof(Context, frameRateSetting) == 0x136c &&
+    offsetof(Context, damageScaleSetting) == 0x1370 &&
+    offsetof(Context, effectWrite) == 0x1380 &&
+    offsetof(Context, effectRead) == 0x1382 &&
+    offsetof(Context, hudHideFrames) == 0x1420c &&
+    offsetof(Context, superFreezeFrames) == 0x1420e &&
+    offsetof(Context, cameraShakeMagnitude) == 0x14210 &&
+    offsetof(Context, blackoutFrames) == 0x14278 &&
+    offsetof(Context, replaySlotColumn) == 0x14281 &&
+    offsetof(Context, replaySlotRow) == 0x14282 &&
+    offsetof(Context, replayMode) == 0x14283
+) ? 1 : -1];
 class Scene {
 public:
     virtual void Slot0() = 0;
@@ -606,7 +764,7 @@ protected:
     Input *inputOwner;
     Audio *audioOwner;
     char phase;
-    char flag002d;
+    char exitRequested;
     unsigned char palette[1024];
     unsigned char colorKey;
 public:
@@ -621,10 +779,10 @@ class Scene0 : public Scene {
     unsigned char unknown_043d;
     short animationTick;
     unsigned char directionHeld[2];
-    char flag0442;
+    char unusedFlag0442;
     unsigned char unknown_0443;
     unsigned int idleTicks;
-    int field0448;
+    int paletteFading;
 public:
     Scene0(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
     ~Scene0();
@@ -645,17 +803,17 @@ class Scene1 : public Scene {
     IUnknown *backgroundSurface, *objectSurface, *portraitSurface, *stageSurface;
     IUnknown *playerSurfaces[2];
     unsigned char playerColorKey[2], stageColorKey, portraitColorKey;
-    double field0450, field0458, field0460, field0468, field0470;
-    int field0478, playerDelta[2], field0484, field0488, field048c, field0490;
-    short field0494[2], field0498[2];
-    unsigned char field049c[2];
-    char field049e[2];
+    double backgroundScrollY, leftRibbonOffsetX, rightRibbonOffsetX, ribbonScrollY, rosterGridOffsetY;
+    int backgroundSlideAngle, playerDelta[2], unusedField0484, rosterSlideAngle, stagePanelAngle, stageScrollAngle;
+    short portraitSlideAngle[2], portraitOffsetX[2];
+    unsigned char directionHeld[2];
+    char selectPhase[2];
     char characterOrder[25], gridCharacters[24];
     unsigned char unknown_04d1[3];
     int portraitOffsets[24];
     unsigned char unknown_0534[4];
-    char field0538[2], field053a[2], field053c[2], field053e[2];
-    short field0540[2];
+    char cursorCol[2], cursorRow[2], selectedCharacter[2], selectedPalette[2];
+    short randomRollTimer[2];
     unsigned char stageUnavailable[23];
     unsigned char unknown_055b[5];
 public:
@@ -691,9 +849,10 @@ class Scene6 : public Scene {
     IUnknown *previewSurface; // native offset 0x43C
     IUnknown *numberSurface;  // native offset 0x440
     IUnknown *numberBackdrop; // native offset 0x444
-    char unknown_0448;
+    char menuSelection;       // native offset 0x448
     char previewSelection;    // native offset 0x449
-    unsigned char unknown_044a[0x44d - 0x44a];
+    // [0] unused flag at +0x44A, [1..2] per-player direction-held flags at +0x44B..+0x44C.
+    unsigned char directionHeld[0x44d - 0x44a];
     char numberBackdropPhase; // native offset 0x44D
     unsigned char unknown_044e[0x450 - 0x44e];
     CharacterStatistics previewStatistics; // native offset 0x450
@@ -822,7 +981,7 @@ inline Scene::Scene(HWND handle, Secondary **first, Secondary **second, Context 
     inputOwner = input;
     audioOwner = audio;
     phase = -1;
-    flag002d = 0;
+    exitRequested = 0;
 }
 
 inline void Scene::FadeOut(unsigned char *colors, unsigned char mode, int volume, int step)

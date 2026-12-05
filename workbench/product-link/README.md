@@ -10,27 +10,28 @@ scripts/repo-python workbench/product-link/link_product.py    # pinned LINK, CRT
 scripts/repo-python workbench/product-link/placement.py       # accepted symbols at original addresses?
 scripts/repo-python workbench/product-link/compare_image.py -v
 scripts/repo-python workbench/product-link/data_map.py        # optional: original<->rebuilt data addresses
+scripts/repo-python workbench/product-link/link_reordered.py  # PI check: reversed objects, /FIXED:NO, /BASE:0x500000
+scripts/repo-python workbench/product-link/check_pi.py        # verify VA/RVA displacement and .reloc table
 ```
 
 ## Result (2026-12-05)
 
-`build/product/EFZ-rebuilt.exe` has the original file size and section layout;
-`.text`, `.data` and `.rsrc` are byte-identical, and `.rdata` differs only in
-the debug directory timestamp and the CodeView GUID (20 bytes, per-build
-values). In the headers only the PE `TimeDateStamp` and the Rich header
-differ (so `e_lfanew` is 0x108, not 0x100). All 618 authored and 421
+`build/product/EFZ-rebuilt.exe` has the original file size, `e_lfanew` (`0x100`)
+and section layout; `.text`, `.data` and `.rsrc` are byte-identical, and
+`.rdata` differs only in the debug directory timestamp and the CodeView GUID
+(20 bytes, per-build values). In the headers only the PE `TimeDateStamp`
+(`0x108..0x10b`) and the Rich header differ. All 618 authored and 421
 CRT-region functions sit at their original addresses; imports, IAT order,
 `.data` and `.bss` match.
 
-The Rich header is not reproduced with the pinned toolchain: the original
-game objects are 152 C++ objects with comp.id 0x62 build 3077
-(`Utc1310_CPP_Std`, the Visual C++ .NET 2003 Standard Edition compiler), we
-build 191 objects with the Professional compiler (0x60), and the image does
-not determine which 39 merges produce the original 152 objects (KB
-"Original TU partition"). Every library row (LIBCMT, DX2004/Summer 2004
-libraries) matches. The genuine Standard compiler files are kept in
-`.analysis/kanna-join/standard-backend/` (KB "Kanna same-source genuine
-Standard compiler control"); the product has not been built with them.
+The pinned toolchain now uses the genuine Visual C++ .NET 2003 Standard Edition
+compiler (`cl.exe`, `c1.dll`, `c1xx.dll`, `c2.dll`, 13.10.3077, `@comp.id`
+`00620C05`, in `.tools/msvc710-std-efz-verified/`). All 12 Rich header rows now
+match the original in order and `(prod_id, build)` — including every LIBCMT and
+DX2004/Summer 2004 library row and the game's `(0x62, 3077)` row — differing
+only in the game object count (`191` vs `152`), because the image does not
+determine which 39 TU merges produce the original 152 objects (KB "Original TU
+partition").
 
 ## How the link is set up
 
@@ -121,7 +122,53 @@ These runs used an empty working directory, without the game assets:
   thread's calls are equal up to the first timer-dependent wait; after that,
   only the iteration count differs.
 
-Next: repeat the comparison with the supplied game assets
-(`_reference/game-assets`, copied next to `EFZ.exe` in the run directory) to
-cover the title screen, menus and scenes. The README title image was
-captured this way with the original EXE.
+With the supplied game assets (`_reference/game-assets`, copied next to
+`EFZ.exe` in an isolated run directory under `.analysis/`, with `KEY.ini`
+active profile byte `0x9c` set to `0` for P2 keyboard arrows + `Z/X/C/V` and
+`1` for 2P replay recording; `ntdll.*` and `kernelbase.*` added to
+`RelayExclude` to keep traces bounded; all runs headless in private Xvfb
+`640x480x16 -nolisten tcp`, one CPU, nice 10; probe prefix and traces deleted
+afterwards):
+
+- **Title screen and clean exit.** Both EXEs complete `Context::Load`, render
+  the title screen pixel-identically (`0` differing pixels out of 307,200),
+  open the same 106 files in the same order, execute the same 115 unique API
+  call sites (with 60,375 consecutive identical relay Call/Ret events up to the
+  idle title loop) and matching SEH counts (6 vs 6), and exit cleanly on
+  `Escape` (`exit_code = 232`).
+- **Menus (Title -> Config -> Title -> Replay browser -> Title -> Exit).** All
+  6 captured screens (Title, cursor on Config, Config menu, Config navigation,
+  return to Title, and Replay browser) are pixel-identical (`0` differing
+  pixels). Both EXEs open the same 193 files in order (including all 81
+  `replay\data*.rep` slot probes), execute the same 126 unique call sites, log
+  6 SEH events each, and exit cleanly via the Title `EXIT` menu
+  (`exit_code = 232`).
+- **Character select, stage select and battle (Practice mode).** Portrait-locked
+  character select (Mizuka Nagamori vs Akane Satomura) and stage select are
+  pixel-identical (`0` differing pixels). Both EXEs load and render the live
+  battle scene, open 233 files (232 identical; the only difference is the
+  `srand(timeGetTime())`-selected `system\nl\nl*.dat` loading illustration),
+  and execute the same 131 unique API call sites.
+- **Replay recording and deterministic playback.** A 7,420-byte 2P combat
+  replay (`replay\data1-1.rep`, featuring Mizuka landing a 3-hit 1,118-damage
+  combo on Akane) was recorded and played back in both EXEs. In full-speed
+  playback, both EXEs show pixel-identical populated Replay Browser (`DATA 1`),
+  submenu and post-playback return screens (`0` differing pixels), play the
+  entire replay through live combat to exhaustion, and exit cleanly
+  (`exit_code = 232`, 55.53 s vs 55.52 s). In relay-traced playback, both EXEs
+  open 388 files (386 identical; differing only in the 2 opens of the random
+  `system\nl\nl*.dat` splash), execute the same 137 unique API call sites, and
+  exit cleanly (`exit_code = 232`, 42.05 s vs 41.96 s).
+
+## Target-free standalone build & play (2026-12-05)
+
+`link_reordered.py` (default) and `link_product.py --placeholder-icon` (or when
+`resources/EFZ.exe` is absent) build the PE resource section directly from the
+project-owned `resources/placeholder.ico` via `scripts/prepare-icon.py`, and
+both link scripts accept `EFZ_DDRAW_LIB` / `EFZ_DXGUID_LIB` overrides for
+isolated checkouts. Verified by exporting a clean `git archive` without
+`resources/EFZ.exe`, cold-compiling all 191 TUs and linking
+`EFZ-reordered.exe`, and running it headlessly in a separate directory
+containing only game assets (title, character select, `NOW LOADING`, 60 FPS
+live Practice combat with a 3-hit / 509-damage combo, and clean `EXIT` with
+`exit_code = 232`).

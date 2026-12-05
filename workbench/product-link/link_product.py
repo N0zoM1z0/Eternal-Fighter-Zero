@@ -5,22 +5,36 @@ and the pinned CRT/SDK libraries into build/product/EFZ-rebuilt.exe with a
 map (/SUBSYSTEM:WINDOWS, fixed base 0x400000, file alignment 0x1000, /DEBUG,
 /SAFESEH). Reports unresolved and duplicate symbols from the log. See README.
 """
+import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
+
+_parser = argparse.ArgumentParser(description=__doc__)
+_parser.add_argument("--placeholder-icon", action="store_true",
+                     help="use project-owned resources/placeholder.ico instead of extracting from resources/EFZ.exe")
+_args = _parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from native_build import TOOL_ROOT, run_tool, winpath  # noqa: E402
 
-DDRAW = (ROOT / "../../th08/archive/external/references-external-20260731/20260730/"
-         "hourglass-win32/src/external/lib/ddraw.lib").resolve()
+DDRAW = Path(os.environ.get(
+    "EFZ_DDRAW_LIB",
+    str(ROOT / "../../th08/archive/external/references-external-20260731/20260730/"
+        "hourglass-win32/src/external/lib/ddraw.lib"),
+)).resolve()
 # dxguid.lib of the DirectX SDK Summer 2004 (archive.org item dxsdk_sum2004,
 # dxsdk_sum2004.exe md5 dc2645e3a811268ca2b11fcae3ef241b, nested dxsdk.exe
 # Lib/dxguid.lib): its dxguid.obj holds the original's 550 GUIDs in order and
 # carries the original's 13.10.4035 C++ comp.id (Rich header).
-DXGUID = (ROOT / "../../external/dxsdk-2004/sum2004/dxguid.lib").resolve()
+DXGUID = Path(os.environ.get(
+    "EFZ_DXGUID_LIB",
+    str(ROOT / "../../external/dxsdk-2004/sum2004/dxguid.lib"),
+)).resolve()
 import hashlib as _hashlib  # noqa: E402
 if _hashlib.sha256(DXGUID.read_bytes()).hexdigest() != "42a1585a635968c65ab9d03b8bcd3e61e72bcf821bed1c1a0a34456480522d47":
     raise SystemExit("unexpected dxguid.lib")
@@ -50,10 +64,18 @@ early_imports = [s for s in (ROOT / "workbench/pe-imports/import-order.txt").rea
 assert len(early_imports) == 41
 import_roots = []
 res = out / "EFZ.res"
-sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
-from verify_icon import extract_icon, read_resources  # noqa: E402
-from common import verify_target  # noqa: E402
-(out / "efz.ico").write_bytes(extract_icon(read_resources(verify_target())[2]))
+use_placeholder = _args.placeholder_icon or not (ROOT / "resources/EFZ.exe").exists()
+if use_placeholder:
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts/prepare-icon.py"),
+         str(ROOT / "resources/placeholder.ico"), str(out / "efz.ico")],
+        cwd=ROOT, check=True,
+    )
+else:
+    sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
+    from verify_icon import extract_icon, read_resources  # noqa: E402
+    from common import verify_target  # noqa: E402
+    (out / "efz.ico").write_bytes(extract_icon(read_resources(verify_target())[2]))
 run_tool("rc.exe", ["/i" + winpath(out), "/fo" + winpath(res), winpath(ROOT / "src/EFZ.rc")], logs / "rc.log", timeout=60)
 sdk = TOOL_ROOT / "Vc7/PlatformSDK/Lib"
 # DirectX 2004 SDK archive (reviewed hint-8 ddraw.lib); its dinput.lib and

@@ -11,14 +11,14 @@ struct BattleCollisionSnapshot {
 };
 class Scene3 : public Scene {
     unsigned char unknown_0430[4];
-    int field0434, field0438, field043c;
-    int field0440, field0444, field0448, field044c;
-    int field0450, field0454, field0458, field045c, field0460;
+    int fpsFrameCounter, fpsLastSampleTime, fpsDisplayValue;
+    int cameraTargetBiasX, cameraTargetBiasY, cameraBiasX, cameraBiasY;
+    int cameraBiasStepY, cameraBaseX, cameraBaseY, cameraRenderX, cameraRenderY;
     SurfaceRect numberStyles[17];
-    short field0574, field0576;
-    unsigned char field0578, unknown_0579[7];
-    double field0580;
-    int field0588, field058c, field0590;
+    short practiceIcTarget, practiceHealthTarget;
+    unsigned char playbackStepsPerFrame, unknown_0579[7];
+    double roundExitFadeTick;
+    int battlePaused, screenshotCaptureActive, screenshotFrameIndex;
     unsigned char unknown_0594[4];
 public:
     Scene3(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
@@ -53,4 +53,5 @@ public:
     void ResolveBodyHit(Secondary *, Secondary *, BattleCollisionSnapshot *, BattleCollisionSnapshot *);
 
 };
+typedef char Scene3Layout[(sizeof(Scene3) == 0x598) ? 1 : -1];
 #endif

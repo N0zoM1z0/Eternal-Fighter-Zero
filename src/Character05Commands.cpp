@@ -235,7 +235,7 @@ void Character05::Slot02()
         if (((buttons & 0xf) == 4) && (stage == '\x01')) {
             stage = '\x02';
         }
-        if ((((buttons & 0xf) == 0) && (stage == '\0')) && (field0008 == 0x60)) {
+        if ((((buttons & 0xf) == 0) && (stage == '\0')) && (actionState == 0x60)) {
             stage = '\x01';
         }
     }

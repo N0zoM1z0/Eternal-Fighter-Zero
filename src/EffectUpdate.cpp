@@ -14,7 +14,7 @@ void Context::UpdateEffect(short slot)
     spawn.palette = 255;
     switch (effects[slot].type) {
         case 0x0: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 3; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -63,7 +63,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0x2: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 8; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -132,7 +132,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0xb: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 5; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -148,7 +148,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0xc: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 8; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -164,7 +164,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0xd: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 8; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -191,7 +191,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0xe: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 16; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -207,7 +207,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0xf: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 8; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -223,7 +223,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0x10: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 8; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;
@@ -359,7 +359,7 @@ void Context::UpdateEffect(short slot)
                     spawn.type = 18;
                     spawn.palette = 255;
                     EmitEffect(&spawn);
-                    effectFlag1350 = 0;
+                    roundIntroPhase = 0;
                 }
             }
             return;
@@ -547,7 +547,7 @@ void Context::UpdateEffect(short slot)
             break;
         }
         case 0x34: {
-            if (effects[slot].frame == 0 && effects[slot].tick == 0 && setting1366 != 0) {
+            if (effects[slot].frame == 0 && effects[slot].tick == 0 && effectQualitySetting != 0) {
                 for (i = 0; i < 16; ++i) {
                     spawn.x = (int)effects[slot].x;
                     spawn.y = (int)effects[slot].y;

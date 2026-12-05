@@ -2,10 +2,15 @@
 
 `src/EFZ.rc` declares the complete EFZ resource inventory: Japanese (`0x0411`)
 icon group 101 and its single icon member. The original artwork is an input,
-not rebuilt code or checked-in binary data. Its 32×32, 8-bit DIB, palette,
-pixels and mask are recovered from the verified `resources/EFZ.exe` and wrapped
-in a one-image ICO in the ignored build directory. `rc.exe` produces the
-resource records from that ICO and the declaration.
+not rebuilt code or checked-in binary data. For exact `.rsrc` verification, its
+32×32, 8-bit DIB, palette, pixels and mask are recovered from the verified
+`resources/EFZ.exe` and wrapped in a one-image ICO in the ignored build
+directory. For standalone builds without `resources/EFZ.exe` (such as
+`workbench/product-link/link_reordered.py` or `link_product.py
+--placeholder-icon`), `scripts/prepare-icon.py` supplies the project-owned
+`resources/placeholder.ico` in the exact same 32×32 8-bit single-image ICO
+container shape. `rc.exe` produces the resource records from that ICO and the
+declaration.
 
 ```bash
 scripts/repo-python workbench/pe-resources/verify_icon.py

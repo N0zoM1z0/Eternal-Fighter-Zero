@@ -1,18 +1,16 @@
 // Original DirectInput device setup, state translation and binding file reads.
 #include "Input.h"
+#include "I18n.h"
 Input *enumeratingInput = 0;
 // The original Input object defines 16 bytes of storage (alignment at most 4)
 // here that no instruction or data references; name and type are provisional
 // (operator decision, 2026-12-05).
 unsigned char unknown_007B127C[16] = {0};
 
-// CP932: "Failed to initialize DirectInput."
-
 unsigned char enumeratedJoysticks = 0;
 
-extern const char inputErrorTitle[] = "ERROR";
-extern const char inputErrorMessage[] =
-    "DirectInput\x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94\x73";
+extern const char inputErrorTitle[] = EFZ_STR_INPUT_TITLE_ERROR;
+extern const char inputErrorMessage[] = EFZ_STR_INPUT_ERR_INIT;
 extern const char inputDefaultPath[] = "key.ini";
 extern const char inputProfilePath[] = "key.ini";
 

@@ -33,7 +33,7 @@
           "target": 7897880,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$SG62766",
+          "symbol": "$SG63022",
           "evidence": "resources/EFZ.exe @ 0x0048A752: original resource-name argument; exact nanase NUL bytes verified at 0x788318",
           "addend": 0
         },
@@ -117,18 +117,18 @@
       "target_address": "0x0048A720",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "93f1026c6cce9a617bf7f9de41463bce64766c7ac0e9fefa16a417ba4a51a7ac",
-      "source_sha256": "da400362681e84ac52e21b429a56ddfbf7b24cf1b93979398cecbaa120f3fed1",
+      "object_sha256": "20c53ad75fbd3c967f51d1a10542d46fb64546b159655b1a0b766528953fdf63",
+      "source_sha256": "8721bfebccf34a0bff143729d3c90e47c42abf656e9c61b37be5a676b5da3b44",
       "dependencies": {
-        "src/Engine.h": "893376cd8e4a920866aa80eacff7897e9225e3d2a52db343c2e4db646d9e2c96",
+        "src/Engine.h": "9bce65a06dd0f2285b1da9fa8519571c4828578e07492f9bde969afb15632f1d",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25",
+        "src/CharacterViews.h": "051c949701d95b1fdc4c3724809c39e5099cadfb12d078265484a9378f00b565",
         "src/PatternReader.h": "51675fe8ccee73017802ecccb44e84cb355228a3e713eb1d691320fe567fd342"
       },
-      "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "fbc475a10badf79fcc2d35716570ff9aa94d0fc8c730bb900dbfa197b91c6fd6",
+      "toolchain_lock_sha256": "8d9ff6f706ff68124881cb4cd8f37535b2e9d650fe94b2f80501ec172cdb9952",
+      "units_manifest_sha256": "f96b8c7fac03f705ab4a8a76683edf63f62790142fb98bcb133b00be7bfaa154",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "d5e406845ef348dfdf41076d64cc0bdd46988da23ba556fc0f07d8e8951bee71",
+      "unit_sha256": "798a3718ca35653fcccc0b7c8c93aa78ddf4e3b5491c713e1b4c1e2b5824568c",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

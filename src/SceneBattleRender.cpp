@@ -45,8 +45,8 @@ void Scene3::RenderBackground()
         SurfaceRect source;
         int x, y, horizontal;
     } work;
-    work.x = (int)(-field045c * contextOwner->backgroundScale + (160.0 - 160.0 * contextOwner->backgroundScale));
-    work.y = (int)((240 - field0460) * contextOwner->backgroundScale + (120.0 - 120.0 * contextOwner->backgroundScale));
+    work.x = (int)(-cameraRenderX * contextOwner->backgroundScale + (160.0 - 160.0 * contextOwner->backgroundScale));
+    work.y = (int)((240 - cameraRenderY) * contextOwner->backgroundScale + (120.0 - 120.0 * contextOwner->backgroundScale));
     work.horizontal = 0;
     work.vertical = 0;
     if (work.x > 320) {
@@ -65,25 +65,25 @@ void Scene3::RenderBackground()
     }
     work.destination = MakeSurfaceRect(work.x, work.y, 320, 240);
     work.source = MakeSurfaceRect(work.horizontal, work.vertical, 320, 240);
-    if (secondary[0]->field30c4 > 0 && secondary[1]->field30c4 > 0) {
-        if (contextOwner->field0f33 == 0) videoOwner->FillRectangle(work.source, secondary[0]->field30c0);
-        else videoOwner->FillRectangle(work.source, secondary[1]->field30c0);
+    if (secondary[0]->screenFlashFrames > 0 && secondary[1]->screenFlashFrames > 0) {
+        if (contextOwner->screenFlashOwner == 0) videoOwner->FillRectangle(work.source, secondary[0]->screenFlashColor);
+        else videoOwner->FillRectangle(work.source, secondary[1]->screenFlashColor);
         if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) {
-            --secondary[0]->field30c4;
-            --secondary[1]->field30c4;
+            --secondary[0]->screenFlashFrames;
+            --secondary[1]->screenFlashFrames;
         }
-    } else if (secondary[0]->field30c4 > 0) {
-        videoOwner->FillRectangle(work.source, secondary[0]->field30c0);
-        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[0]->field30c4;
-    } else if (secondary[1]->field30c4 > 0) {
-        videoOwner->FillRectangle(work.source, secondary[1]->field30c0);
-        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[1]->field30c4;
-    } else if (contextOwner->state14278 > 0) {
+    } else if (secondary[0]->screenFlashFrames > 0) {
+        videoOwner->FillRectangle(work.source, secondary[0]->screenFlashColor);
+        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[0]->screenFlashFrames;
+    } else if (secondary[1]->screenFlashFrames > 0) {
+        videoOwner->FillRectangle(work.source, secondary[1]->screenFlashColor);
+        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[1]->screenFlashFrames;
+    } else if (contextOwner->blackoutFrames > 0) {
         videoOwner->DrawSurface(work.source, contextOwner->extraB, work.destination, 0, 0);
-        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --contextOwner->state14278;
+        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --contextOwner->blackoutFrames;
     } else {
         videoOwner->DrawSurface(work.source, contextOwner->extraA, work.destination, 0, 0);
-        if (contextOwner->blob != 0) contextOwner->blob->Render(field045c, field0460, 0);
+        if (contextOwner->blob != 0) contextOwner->blob->Render(cameraRenderX, cameraRenderY, 0);
     }
 }
 
@@ -118,7 +118,7 @@ void Scene3::RenderHealthBars()
         secondary[1]->damageTrailHealth -= (secondary[1]->damageTrailHealth > secondary[1]->health) * 100;
         if (secondary[1]->damageTrailHealth < secondary[1]->health) secondary[1]->damageTrailHealth = secondary[1]->health;
     }
-    if (contextOwner->state1420c > 0) return;
+    if (contextOwner->hudHideFrames > 0) return;
     {
         work.source = MakeSurfaceRect(0, 0, (int)secondary[0]->patterns[48].frames->width, (int)secondary[0]->patterns[48].frames->height);
         work.destination = MakeSurfaceRect(0, 0xe, (int)secondary[0]->patterns[48].frames->width, (int)secondary[0]->patterns[48].frames->height);
@@ -149,7 +149,7 @@ void Scene3::RenderHealthBars()
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         } else {
             if (work.width > 0) {
-                work.source = MakeSurfaceRect(0x78 - work.width, ((secondary[0]->field30f0 % 0x24) / 0x12) * 6 + 0x4f, work.width, 6);
+                work.source = MakeSurfaceRect(0x78 - work.width, ((secondary[0]->hudAnimationTick % 0x24) / 0x12) * 6 + 0x4f, work.width, 6);
                 work.destination = MakeSurfaceRect(0x8a - work.width, 0x12, work.width, 6);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             }
@@ -168,56 +168,56 @@ void Scene3::RenderHealthBars()
         } else {
             if (work.width > 0) {
                 // The original right-side low-health source rectangle is eight pixels high.
-                work.source = MakeSurfaceRect(0x78, ((secondary[1]->field30f0 % 0x24) / 0x12) * 6 + 0x4f, work.width, 8);
+                work.source = MakeSurfaceRect(0x78, ((secondary[1]->hudAnimationTick % 0x24) / 0x12) * 6 + 0x4f, work.width, 8);
                 work.destination = MakeSurfaceRect(0xb6, 0x12, work.width, 6);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             }
         }
         work.source = MakeSurfaceRect(0x53, 0x93, 7, 0xd);
-        if ((char)contextOwner->selection134e >= 1) {
+        if ((char)contextOwner->roundsToWin >= 1) {
             work.destination = MakeSurfaceRect(0x7b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             work.destination = MakeSurfaceRect(0xbe, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if ((char)contextOwner->selection134e >= 2) {
+        if ((char)contextOwner->roundsToWin >= 2) {
             work.destination = MakeSurfaceRect(0x83, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             work.destination = MakeSurfaceRect(0xb6, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if ((char)contextOwner->selection134e >= 3) {
+        if ((char)contextOwner->roundsToWin >= 3) {
             work.destination = MakeSurfaceRect(0x8b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             work.destination = MakeSurfaceRect(0xae, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
         work.source = MakeSurfaceRect(0x4c, 0x93, 7, 0xd);
-        if (secondary[0]->field00ac >= 1) {
+        if (secondary[0]->roundsWon >= 1) {
             work.destination = MakeSurfaceRect(0x7b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[0]->field00ac >= 2) {
+        if (secondary[0]->roundsWon >= 2) {
             work.destination = MakeSurfaceRect(0x83, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[0]->field00ac >= 3) {
+        if (secondary[0]->roundsWon >= 3) {
             work.destination = MakeSurfaceRect(0x8b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[1]->field00ac >= 1) {
+        if (secondary[1]->roundsWon >= 1) {
             work.destination = MakeSurfaceRect(0xbe, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[1]->field00ac >= 2) {
+        if (secondary[1]->roundsWon >= 2) {
             work.destination = MakeSurfaceRect(0xb6, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[1]->field00ac >= 3) {
+        if (secondary[1]->roundsWon >= 3) {
             work.destination = MakeSurfaceRect(0xae, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        DrawNumber(0xa9,9,field043c,0,2,0);
+        DrawNumber(0xa9,9,fpsDisplayValue,0,2,0);
     }
 }
 
@@ -231,7 +231,7 @@ void Scene3::RenderHud()
         SurfaceRect destination;
         int stroke;
     } work;
-    if (contextOwner->state1420c > 0) return;
+    if (contextOwner->hudHideFrames > 0) return;
     {
         work.source = MakeSurfaceRect(0, 0x28, 0x140, 0x21);
         work.destination = MakeSurfaceRect(0, 0xce, 0x140, 0x21);
@@ -259,7 +259,7 @@ void Scene3::RenderHud()
             work.source = MakeSurfaceRect(0x30, 0x94, 0x18, 0x18);
             work.destination = MakeSurfaceRect(6, 0xd1, 0x18, 0x18);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-            work.source = MakeSurfaceRect(0x6c - work.width, ((secondary[0]->field30f0 % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
+            work.source = MakeSurfaceRect(0x6c - work.width, ((secondary[0]->hudAnimationTick % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
             work.destination = MakeSurfaceRect(0x8c - work.width, 0xe0, work.width, 4);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
@@ -286,56 +286,56 @@ void Scene3::RenderHud()
             work.source = MakeSurfaceRect(0x30, 0x94, 0x18, 0x18);
             work.destination = MakeSurfaceRect(0x122, 0xd1, 0x18, 0x18);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-            work.source = MakeSurfaceRect(0x6c, ((secondary[1]->field30f0 % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
+            work.source = MakeSurfaceRect(0x6c, ((secondary[1]->hudAnimationTick % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
             work.destination = MakeSurfaceRect(0xb4, 0xe0, work.width, 4);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[0]->field0120 == '\0') {
-            if (secondary[0]->field0118 < 500.0) {
-                work.width = (int)(60.0 * secondary[0]->field0118 * 2 / 1000.0);
+        if (secondary[0]->icActive == '\0') {
+            if (secondary[0]->icGauge < 500.0) {
+                work.width = (int)(60.0 * secondary[0]->icGauge * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c - work.width, 0x66, work.width, 2);
             } else {
                 work.source = MakeSurfaceRect(0, 0x66, 0x3c, 2);
                 work.destination = MakeSurfaceRect(0x4f, 0xe8, 0x3c, 2);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-                work.width = (int)((secondary[0]->field0118 - 500.0) * 60.0 * 2 / 1000.0);
+                work.width = (int)((secondary[0]->icGauge - 500.0) * 60.0 * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c - work.width, 100, work.width, 2);
             }
         } else {
-            work.width = (int)(60.0 * secondary[0]->field0118 / 1000.0);
-            work.source = MakeSurfaceRect(0x3c - work.width, ((secondary[0]->field30f0 % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
+            work.width = (int)(60.0 * secondary[0]->icGauge / 1000.0);
+            work.source = MakeSurfaceRect(0x3c - work.width, ((secondary[0]->hudAnimationTick % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
         }
         work.destination = MakeSurfaceRect(0x8b - work.width, 0xe8, work.width, 2);
         videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-        if (secondary[1]->field0120 == '\0') {
-            if (secondary[1]->field0118 < 500.0) {
-                work.width = (int)(60.0 * secondary[1]->field0118 * 2 / 1000.0);
+        if (secondary[1]->icActive == '\0') {
+            if (secondary[1]->icGauge < 500.0) {
+                work.width = (int)(60.0 * secondary[1]->icGauge * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c, 0x66, work.width, 2);
             } else {
                 work.source = MakeSurfaceRect(0x3c, 0x66, 0x3c, 2);
                 work.destination = MakeSurfaceRect(0xb5, 0xe8, 0x3c, 2);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-                work.width = (int)((secondary[1]->field0118 - 500.0) * 60.0 * 2 / 1000.0);
+                work.width = (int)((secondary[1]->icGauge - 500.0) * 60.0 * 2 / 1000.0);
                 work.source = MakeSurfaceRect(0x3c, 100, work.width, 2);
             }
         } else {
-            work.width = (int)(60.0 * secondary[1]->field0118 / 1000.0);
-            work.source = MakeSurfaceRect(0x3c, ((secondary[1]->field30f0 % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
+            work.width = (int)(60.0 * secondary[1]->icGauge / 1000.0);
+            work.source = MakeSurfaceRect(0x3c, ((secondary[1]->hudAnimationTick % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
         }
         work.destination = MakeSurfaceRect(0xb5, 0xe8, work.width, 2);
         videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-        if (contextOwner->counter1354 == 0) {
+        if (contextOwner->roundOverState == 0) {
             for (work.player = 0; work.player < 2; work.player = work.player + 1) {
                 if (((((0 < secondary[work.player]->airActionLockFrames) &&
                     (secondary[work.player]->airActionDisabled == 0)) &&
                     (secondary[work.player]->positionY < 0.0)) &&
-                    ((secondary[work.player]->field0008 >= 50 &&
-                    (secondary[work.player]->field0008 < 0x96)))) &&
-                    ((secondary[work.player]->sequences[secondary[work.player]->field0008].data[secondary[work.player]->field000a].attackFlags & 0x400) == 0)) {
+                    ((secondary[work.player]->actionState >= 50 &&
+                    (secondary[work.player]->actionState < 0x96)))) &&
+                    ((secondary[work.player]->sequences[secondary[work.player]->actionState].data[secondary[work.player]->animationFrame].attackFlags & 0x400) == 0)) {
                     if (secondary[work.player]->facing == '\x01') {
                         for (work.stroke = 0; work.stroke < 3; work.stroke = work.stroke + 1) {
-                            work.destination.left = (int)secondary[work.player]->positionX + field045c + work.stroke;
-                            work.destination.top = ((field0460 + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
+                            work.destination.left = (int)secondary[work.player]->positionX + cameraRenderX + work.stroke;
+                            work.destination.top = ((cameraRenderY + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
                             work.destination.right = (int)secondary[work.player]->airActionLockFrames * (unsigned int)(secondary[work.player]->airActionLockFrames < 100) + work.destination.left + (unsigned int)(secondary[work.player]->airActionLockFrames >= 100) * 100;
                             work.destination.bottom = work.destination.top + 1;
                             videoOwner->FillRectangle(work.destination, 211 - (secondary[work.player]->airActionLockFrames > 30) * 3 - (secondary[work.player]->airActionLockFrames > 60) * 7);
@@ -345,8 +345,8 @@ void Scene3::RenderHud()
                         }
                     } else {
                         for (work.stroke = 0; work.stroke < 3; work.stroke = work.stroke + 1) {
-                            work.destination.left = (((int)secondary[work.player]->positionX + field045c) - ((int)secondary[work.player]->airActionLockFrames * (unsigned int)(secondary[work.player]->airActionLockFrames < 100) + (unsigned int)(secondary[work.player]->airActionLockFrames >= 100) * 100)) - work.stroke;
-                            work.destination.top = ((field0460 + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
+                            work.destination.left = (((int)secondary[work.player]->positionX + cameraRenderX) - ((int)secondary[work.player]->airActionLockFrames * (unsigned int)(secondary[work.player]->airActionLockFrames < 100) + (unsigned int)(secondary[work.player]->airActionLockFrames >= 100) * 100)) - work.stroke;
+                            work.destination.top = ((cameraRenderY + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
                             work.destination.right = (int)secondary[work.player]->airActionLockFrames * (unsigned int)(secondary[work.player]->airActionLockFrames < 100) + work.destination.left + (unsigned int)(secondary[work.player]->airActionLockFrames >= 100) * 100;
                             work.destination.bottom = work.destination.top + 1;
                             videoOwner->FillRectangle(work.destination, 211 - (secondary[work.player]->airActionLockFrames > 30) * 3 - (secondary[work.player]->airActionLockFrames > 60) * 7);
@@ -359,8 +359,8 @@ void Scene3::RenderHud()
                 if ((secondary[work.player]->airActionGauge != 0.0f) && secondary[work.player]->IsStateGroupA() != 0) {
                     if (secondary[work.player]->facing == '\x01') {
                         for (work.stroke = 0; work.stroke < 3; work.stroke = work.stroke + 1) {
-                            work.destination.left = (int)secondary[work.player]->positionX + field045c + work.stroke;
-                            work.destination.top = ((field0460 + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
+                            work.destination.left = (int)secondary[work.player]->positionX + cameraRenderX + work.stroke;
+                            work.destination.top = ((cameraRenderY + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
                             work.destination.right = (int)(work.destination.left + secondary[work.player]->airActionGauge * 100.0f / 360.0f);
                             work.destination.bottom = work.destination.top + 1;
                             videoOwner->FillRectangle(work.destination, 0xdc);
@@ -370,8 +370,8 @@ void Scene3::RenderHud()
                         }
                     } else {
                         for (work.stroke = 0; work.stroke < 3; work.stroke = work.stroke + 1) {
-                            work.destination.left = (int)(((int)secondary[work.player]->positionX + field045c) - secondary[work.player]->airActionGauge * 100.0f / 360.0f - work.stroke);
-                            work.destination.top = ((field0460 + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
+                            work.destination.left = (int)(((int)secondary[work.player]->positionX + cameraRenderX) - secondary[work.player]->airActionGauge * 100.0f / 360.0f - work.stroke);
+                            work.destination.top = ((cameraRenderY + 0xd2 + (int)secondary[work.player]->positionY) - (unsigned int)(secondary[work.player]->positionY < 0.0)) + work.stroke;
                             work.destination.right = (int)(work.destination.left + secondary[work.player]->airActionGauge * 100.0f / 360.0f);
                             work.destination.bottom = work.destination.top + 1;
                             videoOwner->FillRectangle(work.destination, 0xdc);
@@ -441,8 +441,8 @@ void Scene3::RenderShadows()
         int offset;
     } work;
     for (work.player = 0; work.player < 2; ++work.player) {
-        if (secondary[work.player]->field0060 != 0) {
-            work.frame = &secondary[work.player]->patterns[secondary[work.player]->field0008].frames[secondary[work.player]->field000a];
+        if (secondary[work.player]->castShadow != 0) {
+            work.frame = &secondary[work.player]->patterns[secondary[work.player]->actionState].frames[secondary[work.player]->animationFrame];
             if (work.frame->v < work.frame->height) {
                 work.height = work.frame->v;
                 work.offset = 0;
@@ -454,10 +454,10 @@ void Scene3::RenderShadows()
             work.source.top = 0;
             work.source.right = work.frame->width;
             work.source.bottom = work.height;
-            work.destination.left = (int)secondary[work.player]->positionX + field045c
+            work.destination.left = (int)secondary[work.player]->positionX + cameraRenderX
             - work.frame->u * (secondary[work.player]->facing == 1)
             - (work.frame->width - work.frame->u) * (secondary[work.player]->facing == -1);
-            work.destination.top = (210 - ((int)secondary[work.player]->positionY - (secondary[work.player]->positionY < 0.0))) + field0460 + work.offset;
+            work.destination.top = (210 - ((int)secondary[work.player]->positionY - (secondary[work.player]->positionY < 0.0))) + cameraRenderY + work.offset;
             work.destination.right = work.frame->width + work.destination.left;
             work.destination.bottom = work.height / 3 + work.destination.top;
             if (work.destination.top < 240 && work.destination.bottom > 0) {
@@ -467,8 +467,8 @@ void Scene3::RenderShadows()
         }
         work.effect = secondary[work.player]->effectRead;
         while (work.effect != secondary[work.player]->effectWrite) {
-            if (secondary[work.player]->effectActive[work.effect] != 0 && secondary[work.player]->effects[work.effect].field0058 != 0 &&
-                (secondary[work.player]->effects[work.effect].field008c != 0 || contextOwner->state1420e == 0)) {
+            if (secondary[work.player]->effectActive[work.effect] != 0 && secondary[work.player]->effects[work.effect].castShadow != 0 &&
+                (secondary[work.player]->effects[work.effect].visibleDuringFreeze != 0 || contextOwner->superFreezeFrames == 0)) {
                 work.frame = &secondary[work.player]->patterns[secondary[work.player]->effects[work.effect].type].frames[secondary[work.player]->effects[work.effect].frame];
                 if (work.frame->v < work.frame->height) {
                     work.height = work.frame->v;
@@ -481,20 +481,20 @@ void Scene3::RenderShadows()
                 work.source.top = 0;
                 work.source.right = work.frame->width;
                 work.source.bottom = work.height;
-                if (secondary[work.player]->effects[work.effect].flag0048 == -1) {
-                    work.destination.left = (int)secondary[work.player]->effects[work.effect].x + field045c - (work.frame->width - work.frame->u);
-                    work.destination.top = ((field0460 + 210) - (int)secondary[work.player]->effects[work.effect].y) + work.offset;
+                if (secondary[work.player]->effects[work.effect].direction == -1) {
+                    work.destination.left = (int)secondary[work.player]->effects[work.effect].x + cameraRenderX - (work.frame->width - work.frame->u);
+                    work.destination.top = ((cameraRenderY + 210) - (int)secondary[work.player]->effects[work.effect].y) + work.offset;
                     work.destination.right = work.frame->width + work.destination.left;
                     work.destination.bottom = work.height / 3 + work.destination.top;
                 } else {
-                    work.destination.left = (int)secondary[work.player]->effects[work.effect].x + field045c - work.frame->u;
-                    work.destination.top = ((field0460 + 210) - (int)secondary[work.player]->effects[work.effect].y) + work.offset;
+                    work.destination.left = (int)secondary[work.player]->effects[work.effect].x + cameraRenderX - work.frame->u;
+                    work.destination.top = ((cameraRenderY + 210) - (int)secondary[work.player]->effects[work.effect].y) + work.offset;
                     work.destination.right = work.frame->width + work.destination.left;
                     work.destination.bottom = work.height / 3 + work.destination.top;
                 }
                 if (work.destination.top < 240 && work.destination.bottom > 0) {
                     videoOwner->DrawShadowSurface(work.destination, secondary[work.player]->surfaces[work.frame->texture], work.source,
-                        secondary[work.player]->colorKey, secondary[work.player]->effects[work.effect].flag0048 == -1, 0xb0);
+                        secondary[work.player]->colorKey, secondary[work.player]->effects[work.effect].direction == -1, 0xb0);
                 }
             }
             ++work.effect;
@@ -510,8 +510,8 @@ void Scene3::ClipFrame()
     struct ClipWork {
         int vertical, x, y, horizontal;
     } work;
-    work.x = -field045c;
-    work.y = 240 - field0460;
+    work.x = -cameraRenderX;
+    work.y = 240 - cameraRenderY;
     work.horizontal = 0;
     work.vertical = 0;
     if (work.x > 320) {

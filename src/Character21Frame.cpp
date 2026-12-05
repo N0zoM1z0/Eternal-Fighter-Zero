@@ -8,23 +8,23 @@ Character21::Character21(Secondary **opponent, Context *context, Video *video,
 {
     std::strcpy(resourceName, "minagi");
     surfaceCount = 692;
-    field3138 = 0;
-    field313c = 0;
-    field3140 = 0;
-    field3144 = 0;
-    field3148 = 0;
-    field314c = 0;
-    field3150 = 0;
-    field2ad0[0] = -8;
-    field2af8[0] = -66;
-    field2ad0[1] = -19;
-    field2af8[1] = 0;
-    field2ad0[2] = 3;
-    field2af8[2] = -7;
-    field2ad0[3] = 9;
-    field2af8[3] = -2;
-    field2ad0[4] = 35;
-    field2af8[4] = -37;
+    poseStateA = 0;
+    poseStateB = 0;
+    poseStateC = 0;
+    freezeEffectActive = 0;
+    assistState = 0;
+    specialEffectState = 0;
+    trackedEffectX = 0;
+    grabAnchorOffsetX[0] = -8;
+    grabAnchorOffsetY[0] = -66;
+    grabAnchorOffsetX[1] = -19;
+    grabAnchorOffsetY[1] = 0;
+    grabAnchorOffsetX[2] = 3;
+    grabAnchorOffsetY[2] = -7;
+    grabAnchorOffsetX[3] = 9;
+    grabAnchorOffsetY[3] = -2;
+    grabAnchorOffsetX[4] = 35;
+    grabAnchorOffsetY[4] = -37;
     commandCount = 8;
     commands[0] = 1;
     commands[1] = 0;
@@ -35,8 +35,8 @@ Character21::Character21(Secondary **opponent, Context *context, Video *video,
     commands[6] = 23;
     commands[10] = 7;
     for (int i = 0; i < 64; ++i) {
-        field3154[i] = 0;
-        field3254[i] = 0;
-        field3354[i] = 0;
+        localEffectA[i] = 0;
+        localEffectB[i] = 0;
+        localEffectC[i] = 0;
     }
 }

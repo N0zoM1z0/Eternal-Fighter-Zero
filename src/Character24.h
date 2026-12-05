@@ -3,9 +3,9 @@
 #define EFZ_CHARACTER24_H
 #include "CharacterViews.h"
 class Character24 : public Secondary {
-    int field3138, field313c, field3140, field3144;
-    int field3148[64], field3248[64], field3348[64];
-    int field3448, field344c, field3450, field3454, field3458;
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive;
+    int localEffectA[64], localEffectB[64], localEffectC[64];
+    int summonState, summonTriggerFlag, savedEffectDirection, effectChainActive, flightActive;
 public:
     Character24(Secondary **, Context *, Video *, Input *, Audio *, char);
     virtual void ResetPose();
@@ -21,4 +21,5 @@ public:
     virtual void RemoveLocalEffect(short);
     virtual void InitializeState();
 };
+typedef char Character24ExtentMustMatchNativeAllocation[(sizeof(Character24) == 0x3460) ? 1 : -1];
 #endif

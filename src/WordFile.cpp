@@ -1,17 +1,11 @@
 // Word-oriented file access with the original handle and read-count behavior.
 #include "Engine.h"
+#include "I18n.h"
 
-// Original replay-file diagnostics in CP932 for MessageBoxA.
-#define REPLAY_FILE_CP932 "\x83\x8a\x83\x76\x83\x8c\x83\x43\x83\x74\x83\x40\x83\x43\x83\x8b\x82\xcc"
-#define TRANSFER_FAILED_CP932 "\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd\x81\x42"
-extern const char wordReadTitle[] = "\x8a\x6d\x94\x46";
-extern const char wordReadError[] =
-    REPLAY_FILE_CP932 "\x93\xc7\x82\xdd\x8d\x9e\x82\xdd" TRANSFER_FAILED_CP932;
-extern const char wordWriteTitle[] = "ReplaySave ERROR";
-extern const char wordWriteError[] =
-    REPLAY_FILE_CP932 "\x8f\x91\x82\xab\x8d\x9e\x82\xdd" TRANSFER_FAILED_CP932;
-#undef REPLAY_FILE_CP932
-#undef TRANSFER_FAILED_CP932
+extern const char wordReadTitle[] = EFZ_STR_REPLAY_TITLE_CONFIRM;
+extern const char wordReadError[] = EFZ_STR_REPLAY_ERR_READ;
+extern const char wordWriteTitle[] = EFZ_STR_REPLAY_TITLE_SAVE_ERROR;
+extern const char wordWriteError[] = EFZ_STR_REPLAY_ERR_WRITE;
 
 WordFile::WordFile() { exhausted = 0; file = 0; }
 WordFile::~WordFile() { if (file) CloseHandle(file); }

@@ -60,37 +60,37 @@ Scene1::Scene1(HWND handle, Secondary **first, Secondary **second, Context *cont
     playerSurfaces[1] = 0;
     portraitSurface = 0;
     phase = 1;
-    flag002d = 0;
-    field049c[0] = 0;
-    field049c[1] = 0;
-    field0450 = 0.0;
-    field0478 = 60;
-    field0458 = 50.0;
+    exitRequested = 0;
+    directionHeld[0] = 0;
+    directionHeld[1] = 0;
+    backgroundScrollY = 0.0;
+    backgroundSlideAngle = 60;
+    leftRibbonOffsetX = 50.0;
     playerDelta[0] = 0;
-    field0460 = 50.0;
+    rightRibbonOffsetX = 50.0;
     playerDelta[1] = 0;
-    field0468 = 0.0;
-    field0484 = 0;
-    field0470 = -240.0;
-    field0488 = 60;
-    field048c = 0;
-    field0490 = 0;
-    field0498[0] = 300;
-    field0498[1] = 300;
-    field0494[0] = 180;
-    field0494[1] = 180;
-    field049e[0] = 5;
-    field049e[1] = 5;
-    field053c[0] = 2;
-    field053c[1] = 9;
-    field053e[0] = 0;
-    field053e[1] = 0;
-    field0540[0] = 0;
-    field0540[1] = 0;
-    field0538[0] = 0;
-    field053a[0] = 0;
-    field0538[1] = 2;
-    field053a[1] = 0;
+    ribbonScrollY = 0.0;
+    unusedField0484 = 0;
+    rosterGridOffsetY = -240.0;
+    rosterSlideAngle = 60;
+    stagePanelAngle = 0;
+    stageScrollAngle = 0;
+    portraitOffsetX[0] = 300;
+    portraitOffsetX[1] = 300;
+    portraitSlideAngle[0] = 180;
+    portraitSlideAngle[1] = 180;
+    selectPhase[0] = 5;
+    selectPhase[1] = 5;
+    selectedCharacter[0] = 2;
+    selectedCharacter[1] = 9;
+    selectedPalette[0] = 0;
+    selectedPalette[1] = 0;
+    randomRollTimer[0] = 0;
+    randomRollTimer[1] = 0;
+    cursorCol[0] = 0;
+    cursorRow[0] = 0;
+    cursorCol[1] = 2;
+    cursorRow[1] = 0;
     gridCharacters[0] = 6;
     gridCharacters[1] = 0;
     gridCharacters[2] = 4;
@@ -184,19 +184,19 @@ unsigned char Scene1::Step()
 {
     int i;
     if (phase > 0) Enter();
-    if (flag002d > 0) {
+    if (exitRequested > 0) {
         FadeOut(palette, 0, 0, 100);
         phase = 1;
-        contextOwner->flag0f32 = 0;
-        flag002d = 0;
+        contextOwner->stageId = 0;
+        exitRequested = 0;
         contextOwner->ReleaseMusic();
-        if (contextOwner->mode1364 == 5) return 8;
+        if (contextOwner->gameMode == 5) return 8;
         return 0;
     }
     PollKeyboard();
     contextOwner->PollInput();
     for (i = 0; i < 2; ++i) {
-        if (contextOwner->mode1364 == 0 && contextOwner->cpuPlayer[i] == 1) {
+        if (contextOwner->gameMode == 0 && contextOwner->cpuPlayer[i] == 1) {
             contextOwner->directionX[i] = 0;
             contextOwner->directionY[i] = 0;
             contextOwner->buttonA[i] = 0;
@@ -205,8 +205,8 @@ unsigned char Scene1::Step()
             contextOwner->buttonD[i] = 0;
         }
         if (contextOwner->cpuPlayer[i] == 1 &&
-            (contextOwner->mode1364 == 1 || contextOwner->mode1364 == 3 || contextOwner->mode1364 == 5)) {
-            if (field049e[i] < 4 && field049e[1 - i] == 6) {
+            (contextOwner->gameMode == 1 || contextOwner->gameMode == 3 || contextOwner->gameMode == 5)) {
+            if (selectPhase[i] < 4 && selectPhase[1 - i] == 6) {
                 contextOwner->directionX[i] = contextOwner->directionX[1 - i];
                 contextOwner->directionY[i] = contextOwner->directionY[1 - i];
                 contextOwner->buttonA[i] = contextOwner->buttonA[1 - i];
@@ -222,197 +222,197 @@ unsigned char Scene1::Step()
         }
     }
     for (i = 0; i < 2; ++i) {
-        switch (field049e[i]) {
+        switch (selectPhase[i]) {
         case 0:
             contextOwner->alternateStyle[i] = 0;
             playerDelta[i] = 2;
-            if ((contextOwner->buttonC[i] != 0 && field0540[i] == 0) ||
-                (contextOwner->buttonA[i] != 0 && field0538[i] == 1 && field053a[i] == 7))
-                field0540[i] = 60;
-            if (field0540[i] > 0) {
-                --field0540[i];
+            if ((contextOwner->buttonC[i] != 0 && randomRollTimer[i] == 0) ||
+                (contextOwner->buttonA[i] != 0 && cursorCol[i] == 1 && cursorRow[i] == 7))
+                randomRollTimer[i] = 60;
+            if (randomRollTimer[i] > 0) {
+                --randomRollTimer[i];
                 contextOwner->directionX[i] = std::rand() % 3 - 1;
                 contextOwner->directionY[i] = std::rand() % 2;
                 contextOwner->buttonA[i] = 0;
-                field049c[i] = 0;
-                if (field0540[i] == 0) {
-                    field053c[i] = gridCharacters[field0538[i] + field053a[i] * 3];
-                    if (field053c[i] < 0) ++field0540[i];
+                directionHeld[i] = 0;
+                if (randomRollTimer[i] == 0) {
+                    selectedCharacter[i] = gridCharacters[cursorCol[i] + cursorRow[i] * 3];
+                    if (selectedCharacter[i] < 0) ++randomRollTimer[i];
                     if (contextOwner->characterDataMode == 0 &&
-                        (field053c[i] == 19 || field053c[i] == 20 || field053c[i] == 21 || field053c[i] == 23)) ++field0540[i];
+                        (selectedCharacter[i] == 19 || selectedCharacter[i] == 20 || selectedCharacter[i] == 21 || selectedCharacter[i] == 23)) ++randomRollTimer[i];
                     if (contextOwner->characterDataMode == -1 &&
-                        (field053c[i] == 12 || field053c[i] == 13 || field053c[i] == 14 || field053c[i] == 15)) ++field0540[i];
+                        (selectedCharacter[i] == 12 || selectedCharacter[i] == 13 || selectedCharacter[i] == 14 || selectedCharacter[i] == 15)) ++randomRollTimer[i];
                 }
-                if (field0540[i] == 0) {
+                if (randomRollTimer[i] == 0) {
                     contextOwner->directionX[i] = 0;
                     contextOwner->directionY[i] = 0;
                     contextOwner->buttonA[i] = 1;
                 }
             }
-            if (field049c[i] == 0) {
+            if (directionHeld[i] == 0) {
                 if (contextOwner->directionY[i] < 0) {
-                    field053a[i] = (field053a[i] + 7) % 8;
+                    cursorRow[i] = (cursorRow[i] + 7) % 8;
                     contextOwner->PlayEffectSound(8);
-                    field049c[i] = 1;
+                    directionHeld[i] = 1;
                 } else if (contextOwner->directionY[i] > 0) {
-                    field053a[i] = (field053a[i] + 1) % 8;
+                    cursorRow[i] = (cursorRow[i] + 1) % 8;
                     contextOwner->PlayEffectSound(8);
-                    field0494[i] = 40;
-                    field049c[i] = 1;
+                    portraitSlideAngle[i] = 40;
+                    directionHeld[i] = 1;
                 } else if (contextOwner->directionX[i] < 0) {
-                    field0538[i] = (field0538[i] + 2) % 3;
+                    cursorCol[i] = (cursorCol[i] + 2) % 3;
                     contextOwner->PlayEffectSound(8);
-                    field0494[i] = 40;
-                    field049c[i] = 1;
+                    portraitSlideAngle[i] = 40;
+                    directionHeld[i] = 1;
                 } else if (contextOwner->directionX[i] > 0) {
-                    field0538[i] = (field0538[i] + 1) % 3;
+                    cursorCol[i] = (cursorCol[i] + 1) % 3;
                     contextOwner->PlayEffectSound(8);
-                    field0494[i] = 40;
-                    field049c[i] = 1;
+                    portraitSlideAngle[i] = 40;
+                    directionHeld[i] = 1;
                 }
-                field053c[i] = gridCharacters[field0538[i] + field053a[i] * 3];
-            } else if (contextOwner->directionX[i] == 0 && contextOwner->directionY[i] == 0) field049c[i] = 0;
+                selectedCharacter[i] = gridCharacters[cursorCol[i] + cursorRow[i] * 3];
+            } else if (contextOwner->directionX[i] == 0 && contextOwner->directionY[i] == 0) directionHeld[i] = 0;
             if (contextOwner->characterDataMode == 0 &&
-                (field053c[i] == 19 || field053c[i] == 20 || field053c[i] == 21 || field053c[i] == 23)) contextOwner->buttonA[i] = 0;
+                (selectedCharacter[i] == 19 || selectedCharacter[i] == 20 || selectedCharacter[i] == 21 || selectedCharacter[i] == 23)) contextOwner->buttonA[i] = 0;
             if (contextOwner->characterDataMode == -1 &&
-                (field053c[i] == 12 || field053c[i] == 13 || field053c[i] == 14 || field053c[i] == 15)) contextOwner->buttonA[i] = 0;
+                (selectedCharacter[i] == 12 || selectedCharacter[i] == 13 || selectedCharacter[i] == 14 || selectedCharacter[i] == 15)) contextOwner->buttonA[i] = 0;
             if (contextOwner->buttonA[i] != 0 && contextOwner->directionY[i] == 0 && contextOwner->directionX[i] == 0) {
-                if (field049e[1 - i] < 7 && field049e[1 - i] > 0 && field053e[0] == field053e[1] && field053c[0] == field053c[1]) {
-                    ++field053e[i];
-                    if (field053e[i] >= 6) field053e[i] = 0;
+                if (selectPhase[1 - i] < 7 && selectPhase[1 - i] > 0 && selectedPalette[0] == selectedPalette[1] && selectedCharacter[0] == selectedCharacter[1]) {
+                    ++selectedPalette[i];
+                    if (selectedPalette[i] >= 6) selectedPalette[i] = 0;
                 }
                 contextOwner->PlayEffectSound(6);
                 if (i == 0) LoadCharacter(secondarySlotA, secondarySlotB, 0);
                 else LoadCharacter(secondarySlotB, secondarySlotA, 1);
-                field049e[i] = 1;
-                field0494[i] = 90;
+                selectPhase[i] = 1;
+                portraitSlideAngle[i] = 90;
             }
             break;
         case 1:
             playerDelta[i] = -2;
-            field0498[i] = (std::cos(field0494[i] / (180.0 / 3.141592)) + 1.0) * 300.0;
-            field0494[i] += 5;
-            if (field0494[i] > 180) {
-                field049e[i] = 3;
-                contextOwner->PlayEffectSound(field053c[i] + 40);
+            portraitOffsetX[i] = (std::cos(portraitSlideAngle[i] / (180.0 / 3.141592)) + 1.0) * 300.0;
+            portraitSlideAngle[i] += 5;
+            if (portraitSlideAngle[i] > 180) {
+                selectPhase[i] = 3;
+                contextOwner->PlayEffectSound(selectedCharacter[i] + 40);
             }
             if (contextOwner->buttonB[i] != 0) {
-                field049e[i] = 2;
-                field0540[i] = 0;
+                selectPhase[i] = 2;
+                randomRollTimer[i] = 0;
             }
             break;
         case 2:
-            if (field0494[i] >= 90) {
-                field0498[i] = (std::cos(field0494[i] / (180.0 / 3.141592)) + 1.0) * 300.0;
-                field0494[i] -= 5;
-            } else field049e[i] = 0;
+            if (portraitSlideAngle[i] >= 90) {
+                portraitOffsetX[i] = (std::cos(portraitSlideAngle[i] / (180.0 / 3.141592)) + 1.0) * 300.0;
+                portraitSlideAngle[i] -= 5;
+            } else selectPhase[i] = 0;
             break;
         case 3:
             contextOwner->alternateStyle[i] = contextOwner->directionY[i] > 0;
-            if (field049c[i] == 0 && contextOwner->directionX[i] != 0) {
+            if (directionHeld[i] == 0 && contextOwner->directionX[i] != 0) {
                 contextOwner->PlayEffectSound(8);
-                field053e[i] += contextOwner->directionX[i];
-                if (field053e[i] >= 6) field053e[i] = 0;
-                else if (field053e[i] < 0) field053e[i] = 5;
-                if (field049e[1 - i] > 0 && field053e[0] == field053e[1] && field053c[0] == field053c[1]) {
-                    field053e[i] += contextOwner->directionX[i];
-                    if (field053e[i] >= 6) field053e[i] = 0;
-                    else if (field053e[i] < 0) field053e[i] = 5;
+                selectedPalette[i] += contextOwner->directionX[i];
+                if (selectedPalette[i] >= 6) selectedPalette[i] = 0;
+                else if (selectedPalette[i] < 0) selectedPalette[i] = 5;
+                if (selectPhase[1 - i] > 0 && selectedPalette[0] == selectedPalette[1] && selectedCharacter[0] == selectedCharacter[1]) {
+                    selectedPalette[i] += contextOwner->directionX[i];
+                    if (selectedPalette[i] >= 6) selectedPalette[i] = 0;
+                    else if (selectedPalette[i] < 0) selectedPalette[i] = 5;
                 }
                 LoadPlayerPalette(i);
             }
             if (contextOwner->buttonA[i] != 0 || contextOwner->buttonD[i] != 0) {
                 if (contextOwner->buttonD[i] != 0) contextOwner->alternateStyle[i] = 1;
-                secondary[i]->paletteIndex = field053e[i];
+                secondary[i]->paletteIndex = selectedPalette[i];
                 contextOwner->PlayEffectSound(6);
-                field049e[i] = 6;
-                if (contextOwner->mode1364 == 0 || contextOwner->mode1364 == 2) {
+                selectPhase[i] = 6;
+                if (contextOwner->gameMode == 0 || contextOwner->gameMode == 2) {
                     FadeOut(palette, 0, 0, 50);
                     phase = 2;
-                    contextOwner->flag1358 = 1;
-                    contextOwner->field135c = 0;
-                    contextOwner->field1360 = 0;
+                    contextOwner->arcadeStageNumber = 1;
+                    contextOwner->defeatedCharactersMask = 0;
+                    contextOwner->visitedStagesMask = 0;
                     return 2;
                 }
             }
-            if (contextOwner->buttonB[i] != 0) field049e[i] = 2;
+            if (contextOwner->buttonB[i] != 0) selectPhase[i] = 2;
             break;
         case 4:
-            if (field049e[1 - i] == 4) {
-                if (field0540[0] > 0) {
-                    --field0540[0];
-                    if (field0540[0] == 0) {
-                        if (contextOwner->characterDataMode == 0 && contextOwner->flag0f32 >= 13 && contextOwner->flag0f32 <= 16)
-                            field0540[0] = std::rand() % 23 + 1;
-                        if (contextOwner->characterDataMode == -1 && contextOwner->flag0f32 >= 18 && contextOwner->flag0f32 <= 22)
-                            field0540[0] = std::rand() % 23 + 1;
+            if (selectPhase[1 - i] == 4) {
+                if (randomRollTimer[0] > 0) {
+                    --randomRollTimer[0];
+                    if (randomRollTimer[0] == 0) {
+                        if (contextOwner->characterDataMode == 0 && contextOwner->stageId >= 13 && contextOwner->stageId <= 16)
+                            randomRollTimer[0] = std::rand() % 23 + 1;
+                        if (contextOwner->characterDataMode == -1 && contextOwner->stageId >= 18 && contextOwner->stageId <= 22)
+                            randomRollTimer[0] = std::rand() % 23 + 1;
                     }
-                    if (field0540[0] == 0) {
+                    if (randomRollTimer[0] == 0) {
                         contextOwner->PlayEffectSound(6);
                         LoadStage();
                         FadeOut(palette, 0, 0, 50);
                         phase = 2;
-                        contextOwner->flag1358 = 1;
-                        contextOwner->field135c = 0;
-                        contextOwner->field1360 = 0;
+                        contextOwner->arcadeStageNumber = 1;
+                        contextOwner->defeatedCharactersMask = 0;
+                        contextOwner->visitedStagesMask = 0;
                         return 2;
                     }
-                    ++contextOwner->flag0f32;
-                    if (contextOwner->flag0f32 >= 23) contextOwner->flag0f32 = 0;
+                    ++contextOwner->stageId;
+                    if (contextOwner->stageId >= 23) contextOwner->stageId = 0;
                 } else {
                     if (contextOwner->directionY[i] > 0 || contextOwner->directionX[i] > 0) {
                         contextOwner->PlayEffectSound(8);
-                        field049e[0] = 10;
-                        field049e[1] = 10;
+                        selectPhase[0] = 10;
+                        selectPhase[1] = 10;
                     } else if (contextOwner->directionX[i] < 0 || contextOwner->directionY[i] < 0) {
                         contextOwner->PlayEffectSound(8);
-                        field049e[0] = 9;
-                        field049e[1] = 9;
+                        selectPhase[0] = 9;
+                        selectPhase[1] = 9;
                     }
-                    if (contextOwner->characterDataMode == 0 && contextOwner->flag0f32 >= 13 && contextOwner->flag0f32 <= 16) contextOwner->buttonA[i] = 0;
-                    if (contextOwner->characterDataMode == -1 && contextOwner->flag0f32 >= 18 && contextOwner->flag0f32 <= 22) contextOwner->buttonA[i] = 0;
+                    if (contextOwner->characterDataMode == 0 && contextOwner->stageId >= 13 && contextOwner->stageId <= 16) contextOwner->buttonA[i] = 0;
+                    if (contextOwner->characterDataMode == -1 && contextOwner->stageId >= 18 && contextOwner->stageId <= 22) contextOwner->buttonA[i] = 0;
                     if (contextOwner->buttonA[i] != 0) {
                         contextOwner->PlayEffectSound(6);
                         FadeOut(palette, 0, 0, 50);
                         phase = 2;
-                        contextOwner->flag1358 = 1;
-                        contextOwner->field135c = 0;
-                        contextOwner->field1360 = 0;
+                        contextOwner->arcadeStageNumber = 1;
+                        contextOwner->defeatedCharactersMask = 0;
+                        contextOwner->visitedStagesMask = 0;
                         return 2;
                     }
                 }
-                if (contextOwner->buttonC[i] != 0 && field0540[0] == 0 && true) field0540[0] = std::rand() % 23 + 60;
+                if (contextOwner->buttonC[i] != 0 && randomRollTimer[0] == 0 && true) randomRollTimer[0] = std::rand() % 23 + 60;
             }
             if (contextOwner->buttonB[i] != 0) {
-                field049e[i] = 8;
-                field049e[1 - i] = 8;
-                field0540[0] = 0;
-                field0540[1] = 0;
+                selectPhase[i] = 8;
+                selectPhase[1 - i] = 8;
+                randomRollTimer[0] = 0;
+                randomRollTimer[1] = 0;
             }
             break;
         }
-        if ((field049e[0] == 0 && contextOwner->buttonB[0] != 0 && contextOwner->cpuPlayer[0] == 0) ||
-            (field049e[1] == 0 && contextOwner->buttonB[1] != 0 && contextOwner->cpuPlayer[1] == 0)) flag002d = 1;
-        field049c[i] = contextOwner->directionX[i] != 0 || contextOwner->directionY[i] != 0;
+        if ((selectPhase[0] == 0 && contextOwner->buttonB[0] != 0 && contextOwner->cpuPlayer[0] == 0) ||
+            (selectPhase[1] == 0 && contextOwner->buttonB[1] != 0 && contextOwner->cpuPlayer[1] == 0)) exitRequested = 1;
+        directionHeld[i] = contextOwner->directionX[i] != 0 || contextOwner->directionY[i] != 0;
     }
-    if (field049e[0] == 6 && field049e[1] == 6) {
-        if (field0494[0] >= 90) {
-            field0498[0] = (std::cos(field0494[0] / (180.0 / 3.141592)) + 1.0) * 300.0;
-            field0498[1] = (std::cos(field0494[1] / (180.0 / 3.141592)) + 1.0) * 300.0;
-            field0494[0] -= 5;
-            field0494[1] -= 5;
-        } else if (field0488 < 60) {
-            field0470 = (int)(((std::cos(field0488 / (180.0 / 3.141592)) - 0.5) * 2.0 - 1.0) * 240.0);
-            field0488 += 3;
+    if (selectPhase[0] == 6 && selectPhase[1] == 6) {
+        if (portraitSlideAngle[0] >= 90) {
+            portraitOffsetX[0] = (std::cos(portraitSlideAngle[0] / (180.0 / 3.141592)) + 1.0) * 300.0;
+            portraitOffsetX[1] = (std::cos(portraitSlideAngle[1] / (180.0 / 3.141592)) + 1.0) * 300.0;
+            portraitSlideAngle[0] -= 5;
+            portraitSlideAngle[1] -= 5;
+        } else if (rosterSlideAngle < 60) {
+            rosterGridOffsetY = (int)(((std::cos(rosterSlideAngle / (180.0 / 3.141592)) - 0.5) * 2.0 - 1.0) * 240.0);
+            rosterSlideAngle += 3;
         } else {
             char path[40];
             {
                 char digits[8];
-                field049e[0] = 7;
-                field049e[1] = 7;
-                if (contextOwner->flag0f32 < 10) std::strcpy(path, selectStagePrefixZero);
+                selectPhase[0] = 7;
+                selectPhase[1] = 7;
+                if (contextOwner->stageId < 10) std::strcpy(path, selectStagePrefixZero);
                 else std::strcpy(path, selectStagePrefix);
-                _itoa(contextOwner->flag0f32, digits, 10);
+                _itoa(contextOwner->stageId, digits, 10);
                 std::strcat(path, digits);
                 if (true) {
                     std::strcat(path, selectDatExtension);
@@ -429,72 +429,72 @@ unsigned char Scene1::Step()
                 videoOwner->ApplyPaletteRange(palette, 0xaf, 0x50);
             }
         }
-    } else if (field049e[0] == 6) {
-        if (contextOwner->buttonB[0] != 0) field049e[0] = 2;
-    } else if (field049e[1] == 6) {
-        if (contextOwner->buttonB[1] != 0) field049e[1] = 2;
-    } else if (field049e[0] == 7) {
-        if (field048c < 85) field048c += 5;
+    } else if (selectPhase[0] == 6) {
+        if (contextOwner->buttonB[0] != 0) selectPhase[0] = 2;
+    } else if (selectPhase[1] == 6) {
+        if (contextOwner->buttonB[1] != 0) selectPhase[1] = 2;
+    } else if (selectPhase[0] == 7) {
+        if (stagePanelAngle < 85) stagePanelAngle += 5;
         else {
-            field048c = 90;
-            field049e[0] = 4;
-            field049e[1] = 4;
+            stagePanelAngle = 90;
+            selectPhase[0] = 4;
+            selectPhase[1] = 4;
         }
-    } else if (field049e[0] == 8 || field049e[1] == 8) {
-        if (field048c > 0) field048c -= 4;
-        else if (field0488 > 0) {
-            field0470 = (int)(((std::cos(field0488 / (180.0 / 3.141592)) - 0.5) * 2.0 - 1.0) * 240.0);
-            field0488 -= 3;
+    } else if (selectPhase[0] == 8 || selectPhase[1] == 8) {
+        if (stagePanelAngle > 0) stagePanelAngle -= 4;
+        else if (rosterSlideAngle > 0) {
+            rosterGridOffsetY = (int)(((std::cos(rosterSlideAngle / (180.0 / 3.141592)) - 0.5) * 2.0 - 1.0) * 240.0);
+            rosterSlideAngle -= 3;
         } else {
-            field049e[0] = 0;
-            field049e[1] = 0;
+            selectPhase[0] = 0;
+            selectPhase[1] = 0;
         }
     }
-    if (field049e[0] == 5 || field049e[1] == 5) {
-        if (field0478 > 0) {
-            field0450 = (int)(std::cos(field0478 * 1.5 / (180.0 / 3.141592)) * 240.0);
-            --field0478;
+    if (selectPhase[0] == 5 || selectPhase[1] == 5) {
+        if (backgroundSlideAngle > 0) {
+            backgroundScrollY = (int)(std::cos(backgroundSlideAngle * 1.5 / (180.0 / 3.141592)) * 240.0);
+            --backgroundSlideAngle;
         }
-        if (field0488 > 0) {
-            field0470 = (int)(((std::cos(field0488 / (180.0 / 3.141592)) - 0.5) * 2.0 - 1.0) * 240.0);
-            --field0488;
-            if (field0488 == 0) {
-                field049e[0] = 0;
-                field049e[1] = 0;
+        if (rosterSlideAngle > 0) {
+            rosterGridOffsetY = (int)(((std::cos(rosterSlideAngle / (180.0 / 3.141592)) - 0.5) * 2.0 - 1.0) * 240.0);
+            --rosterSlideAngle;
+            if (rosterSlideAngle == 0) {
+                selectPhase[0] = 0;
+                selectPhase[1] = 0;
             }
         }
     }
-    field0458 -= playerDelta[0];
-    if (field0458 < 0.0) field0458 = 0.0;
-    if (field0458 > 50.0) field0458 = 50.0;
-    field0460 -= playerDelta[1];
-    if (field0460 < 0.0) field0460 = 0.0;
-    if (field0460 > 50.0) field0460 = 50.0;
-    field0468 += 1.0;
-    if (field0468 >= 240.0) field0468 -= 240.0;
+    leftRibbonOffsetX -= playerDelta[0];
+    if (leftRibbonOffsetX < 0.0) leftRibbonOffsetX = 0.0;
+    if (leftRibbonOffsetX > 50.0) leftRibbonOffsetX = 50.0;
+    rightRibbonOffsetX -= playerDelta[1];
+    if (rightRibbonOffsetX < 0.0) rightRibbonOffsetX = 0.0;
+    if (rightRibbonOffsetX > 50.0) rightRibbonOffsetX = 50.0;
+    ribbonScrollY += 1.0;
+    if (ribbonScrollY >= 240.0) ribbonScrollY -= 240.0;
     Slot0();
-    if (field049e[0] == 9) {
-        if (field0490 < 90) field0490 += 10;
+    if (selectPhase[0] == 9) {
+        if (stageScrollAngle < 90) stageScrollAngle += 10;
         else {
-            field0490 = 0;
-            field049e[0] = 4;
-            field049e[1] = 4;
-            ++contextOwner->flag0f32;
-            if (contextOwner->characterDataMode == 0 && contextOwner->flag0f32 == 13) contextOwner->flag0f32 = 17;
-            if (contextOwner->characterDataMode == -1 && contextOwner->flag0f32 == 18) contextOwner->flag0f32 = 0;
-            if (contextOwner->flag0f32 >= 23) contextOwner->flag0f32 = 0;
+            stageScrollAngle = 0;
+            selectPhase[0] = 4;
+            selectPhase[1] = 4;
+            ++contextOwner->stageId;
+            if (contextOwner->characterDataMode == 0 && contextOwner->stageId == 13) contextOwner->stageId = 17;
+            if (contextOwner->characterDataMode == -1 && contextOwner->stageId == 18) contextOwner->stageId = 0;
+            if (contextOwner->stageId >= 23) contextOwner->stageId = 0;
             LoadStage();
         }
-    } else if (field049e[0] == 10) {
-        if (field0490 < 90) field0490 += 10;
+    } else if (selectPhase[0] == 10) {
+        if (stageScrollAngle < 90) stageScrollAngle += 10;
         else {
-            field0490 = 0;
-            field049e[0] = 4;
-            field049e[1] = 4;
-            --contextOwner->flag0f32;
-            if (contextOwner->flag0f32 < 0) contextOwner->flag0f32 = 22;
-            if (contextOwner->characterDataMode == 0 && contextOwner->flag0f32 == 16) contextOwner->flag0f32 = 12;
-            if (contextOwner->characterDataMode == -1 && contextOwner->flag0f32 == 22) contextOwner->flag0f32 = 17;
+            stageScrollAngle = 0;
+            selectPhase[0] = 4;
+            selectPhase[1] = 4;
+            --contextOwner->stageId;
+            if (contextOwner->stageId < 0) contextOwner->stageId = 22;
+            if (contextOwner->characterDataMode == 0 && contextOwner->stageId == 16) contextOwner->stageId = 12;
+            if (contextOwner->characterDataMode == -1 && contextOwner->stageId == 22) contextOwner->stageId = 17;
             LoadStage();
         }
     }
@@ -506,162 +506,162 @@ void Scene1::Slot0()
     SurfaceRect source;
     {
         SurfaceRect destination;
-        source = MakeSurfaceRect(0, (int)field0450, 320, 240);
+        source = MakeSurfaceRect(0, (int)backgroundScrollY, 320, 240);
         destination = MakeSurfaceRect(0, 0, 320, 240);
         videoOwner->DrawSurface(destination, backgroundSurface, source, 0, 0);
-        if (contextOwner->cpuPlayer[0] != 1 || contextOwner->mode1364 != 0) {
+        if (contextOwner->cpuPlayer[0] != 1 || contextOwner->gameMode != 0) {
             source = MakeSurfaceRect(133, 128, 22, 240);
-            destination = MakeSurfaceRect(5 - (int)field0458, (int)field0468, 22, 240);
+            destination = MakeSurfaceRect(5 - (int)leftRibbonOffsetX, (int)ribbonScrollY, 22, 240);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect(5 - (int)field0458, (int)field0468 - 240, 22, 240);
+            destination = MakeSurfaceRect(5 - (int)leftRibbonOffsetX, (int)ribbonScrollY - 240, 22, 240);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
         }
-        if (contextOwner->cpuPlayer[1] != 1 || contextOwner->mode1364 != 0) {
+        if (contextOwner->cpuPlayer[1] != 1 || contextOwner->gameMode != 0) {
             source = MakeSurfaceRect(165, 128, 22, 240);
-            destination = MakeSurfaceRect((int)field0460 + 292, 0 - (int)field0468, 22, 240);
+            destination = MakeSurfaceRect((int)rightRibbonOffsetX + 292, 0 - (int)ribbonScrollY, 22, 240);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect((int)field0460 + 292, 0 - (int)field0468 + 240, 22, 240);
+            destination = MakeSurfaceRect((int)rightRibbonOffsetX + 292, 0 - (int)ribbonScrollY + 240, 22, 240);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
         }
-        if (field049e[0] > 0) {
-            if ((contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2) || contextOwner->cpuPlayer[0] != 1) {
+        if (selectPhase[0] > 0) {
+            if ((contextOwner->gameMode != 0 && contextOwner->gameMode != 2) || contextOwner->cpuPlayer[0] != 1) {
                 source = MakeSurfaceRect(0, 0, 320, 240);
-                destination = MakeSurfaceRect(-80 - field0498[0] + portraitOffsets[field0538[0] + field053a[0] * 3], 0, 320, 240);
+                destination = MakeSurfaceRect(-80 - portraitOffsetX[0] + portraitOffsets[cursorCol[0] + cursorRow[0] * 3], 0, 320, 240);
                 videoOwner->DrawSurface(destination, playerSurfaces[0], source, playerColorKey[0], 1);
                 source = MakeSurfaceRect(192, 9, 122, 95);
-                destination = MakeSurfaceRect(0 - field0498[0] / 2, 137, 122, 95);
+                destination = MakeSurfaceRect(0 - portraitOffsetX[0] / 2, 137, 122, 95);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-                source = MakeSurfaceRect(0, characterOrder[field053c[0]] * 32 + 256, 122, 32);
-                destination = MakeSurfaceRect(0 - field0498[0] / 2, 192, 122, 32);
+                source = MakeSurfaceRect(0, characterOrder[selectedCharacter[0]] * 32 + 256, 122, 32);
+                destination = MakeSurfaceRect(0 - portraitOffsetX[0] / 2, 192, 122, 32);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
             }
             if (contextOwner->alternateStyle[0]) {
                 source = MakeSurfaceRect(0, 224, 128, 32);
-                destination = MakeSurfaceRect(-16 - field0498[0] / 2, 5, 128, 32);
+                destination = MakeSurfaceRect(-16 - portraitOffsetX[0] / 2, 5, 128, 32);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
             }
         }
-        if (field049e[1] > 0) {
-            if ((contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2) || contextOwner->cpuPlayer[1] != 1) {
+        if (selectPhase[1] > 0) {
+            if ((contextOwner->gameMode != 0 && contextOwner->gameMode != 2) || contextOwner->cpuPlayer[1] != 1) {
                 source = MakeSurfaceRect(0, 0, 320, 240);
-                destination = MakeSurfaceRect(field0498[1] + 80 - portraitOffsets[field0538[1] + field053a[1] * 3], 0, 320, 240);
+                destination = MakeSurfaceRect(portraitOffsetX[1] + 80 - portraitOffsets[cursorCol[1] + cursorRow[1] * 3], 0, 320, 240);
                 videoOwner->DrawSurface(destination, playerSurfaces[1], source, playerColorKey[1], 0);
                 source = MakeSurfaceRect(198, 137, 122, 95);
-                destination = MakeSurfaceRect(field0498[1] / 2 + 198, 137, 122, 95);
+                destination = MakeSurfaceRect(portraitOffsetX[1] / 2 + 198, 137, 122, 95);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-                source = MakeSurfaceRect(198, characterOrder[field053c[1]] * 32 + 256, 122, 32);
-                destination = MakeSurfaceRect(field0498[1] / 2 + 198, 192, 122, 32);
+                source = MakeSurfaceRect(198, characterOrder[selectedCharacter[1]] * 32 + 256, 122, 32);
+                destination = MakeSurfaceRect(portraitOffsetX[1] / 2 + 198, 192, 122, 32);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
             }
             if (contextOwner->alternateStyle[1]) {
                 source = MakeSurfaceRect(0, 224, 128, 32);
-                destination = MakeSurfaceRect(field0498[1] / 2 + 207, 5, 128, 32);
+                destination = MakeSurfaceRect(portraitOffsetX[1] / 2 + 207, 5, 128, 32);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
             }
         }
         source = MakeSurfaceRect(0, 0, 128, 217);
-        destination = MakeSurfaceRect(96, (int)field0470, 128, 217);
+        destination = MakeSurfaceRect(96, (int)rosterGridOffsetY, 128, 217);
         videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
         source = MakeSurfaceRect(138, 96, 41, 25);
         if (contextOwner->characterDataMode == 0) {
-            destination = MakeSurfaceRect(103, (int)field0470 + 114, 41, 25);
+            destination = MakeSurfaceRect(103, (int)rosterGridOffsetY + 114, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect(143, (int)field0470 + 114, 41, 25);
+            destination = MakeSurfaceRect(143, (int)rosterGridOffsetY + 114, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect(183, (int)field0470 + 114, 41, 25);
+            destination = MakeSurfaceRect(183, (int)rosterGridOffsetY + 114, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect(177, (int)field0470 + 192, 41, 25);
+            destination = MakeSurfaceRect(177, (int)rosterGridOffsetY + 192, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
         }
         if (contextOwner->characterDataMode == -1) {
-            destination = MakeSurfaceRect(97, (int)field0470 + 140, 41, 25);
+            destination = MakeSurfaceRect(97, (int)rosterGridOffsetY + 140, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect(137, (int)field0470 + 140, 41, 25);
+            destination = MakeSurfaceRect(137, (int)rosterGridOffsetY + 140, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect(143, (int)field0470 + 166, 41, 25);
+            destination = MakeSurfaceRect(143, (int)rosterGridOffsetY + 166, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
-            destination = MakeSurfaceRect(183, (int)field0470 + 166, 41, 25);
+            destination = MakeSurfaceRect(183, (int)rosterGridOffsetY + 166, 41, 25);
             videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
         }
-        if (field0470 == 0.0) {
-            if (field053c[0] == field053c[1] &&
-                (contextOwner->cpuPlayer[0] != 1 || contextOwner->mode1364 != 0) &&
-                (contextOwner->cpuPlayer[1] != 1 || contextOwner->mode1364 != 0)) {
+        if (rosterGridOffsetY == 0.0) {
+            if (selectedCharacter[0] == selectedCharacter[1] &&
+                (contextOwner->cpuPlayer[0] != 1 || contextOwner->gameMode != 0) &&
+                (contextOwner->cpuPlayer[1] != 1 || contextOwner->gameMode != 0)) {
                 source = MakeSurfaceRect(129, 64, 63, 24);
-                destination = MakeSurfaceRect(field0538[0] * 40 + 88 + (field053a[0] % 2 == 0) * 6, field053a[0] * 26 + 10, 63, 24);
+                destination = MakeSurfaceRect(cursorCol[0] * 40 + 88 + (cursorRow[0] % 2 == 0) * 6, cursorRow[0] * 26 + 10, 63, 24);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
             } else {
-                if (contextOwner->cpuPlayer[1] != 1 || contextOwner->mode1364 != 0) {
+                if (contextOwner->cpuPlayer[1] != 1 || contextOwner->gameMode != 0) {
                     source = MakeSurfaceRect(129, 32, 63, 24);
-                    destination = MakeSurfaceRect(field0538[1] * 40 + 88 + (field053a[1] % 2 == 0) * 6, field053a[1] * 26 + 10, 63, 24);
+                    destination = MakeSurfaceRect(cursorCol[1] * 40 + 88 + (cursorRow[1] % 2 == 0) * 6, cursorRow[1] * 26 + 10, 63, 24);
                     videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
                 }
-                if (contextOwner->cpuPlayer[0] != 1 || contextOwner->mode1364 != 0) {
+                if (contextOwner->cpuPlayer[0] != 1 || contextOwner->gameMode != 0) {
                     source = MakeSurfaceRect(129, 0, 63, 24);
-                    destination = MakeSurfaceRect(field0538[0] * 40 + 88 + (field053a[0] % 2 == 0) * 6, field053a[0] * 26 + 10, 63, 24);
+                    destination = MakeSurfaceRect(cursorCol[0] * 40 + 88 + (cursorRow[0] % 2 == 0) * 6, cursorRow[0] * 26 + 10, 63, 24);
                     videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
                 }
             }
         }
-        if ((field049e[0] == 7 || field049e[0] == 8 || field049e[0] == 4) &&
-            contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2) {
-            if (field0540[0] == 0) {
+        if ((selectPhase[0] == 7 || selectPhase[0] == 8 || selectPhase[0] == 4) &&
+            contextOwner->gameMode != 0 && contextOwner->gameMode != 2) {
+            if (randomRollTimer[0] == 0) {
                 int skipped = 0;
                 for (int row = 1; row <= 7; ++row) {
-                    while (stageUnavailable[(contextOwner->flag0f32 + row + skipped) % 23]) ++skipped;
-                    source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + skipped) % 23) * 32, 160, 32);
-                    destination = MakeSurfaceRect(row * 11 + 170, 205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))), 160, 32);
+                    while (stageUnavailable[(contextOwner->stageId + row + skipped) % 23]) ++skipped;
+                    source = MakeSurfaceRect(0, ((contextOwner->stageId + row + skipped) % 23) * 32, 160, 32);
+                    destination = MakeSurfaceRect(row * 11 + 170, 205 - row * 33 + (int)((190 + row * 33) * std::cos(stagePanelAngle / (180.0 / 3.141592))), 160, 32);
                     videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
                 }
-                source = MakeSurfaceRect(160, contextOwner->flag0f32 * 32, 160, 32);
-                destination = MakeSurfaceRect(170, (int)(std::cos(field048c / (180.0 / 3.141592)) * 190.0) + 205, 160, 32);
+                source = MakeSurfaceRect(160, contextOwner->stageId * 32, 160, 32);
+                destination = MakeSurfaceRect(170, (int)(std::cos(stagePanelAngle / (180.0 / 3.141592)) * 190.0) + 205, 160, 32);
                 videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
                 source = MakeSurfaceRect(1, 0, 195, 222);
-                destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+                destination = MakeSurfaceRect(0 - (int)(std::cos(stagePanelAngle / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
                 videoOwner->DrawSurface(destination, portraitSurface, source, portraitColorKey, 0);
             } else {
                 int skipped = 0;
                 for (int row = 0; row <= 8; ++row) {
-                    while (stageUnavailable[(contextOwner->flag0f32 + row + skipped) % 23]) ++skipped;
-                    source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + skipped) % 23) * 32, 160, 32);
-                    destination = MakeSurfaceRect(row * 11 + 170, 205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))), 160, 32);
+                    while (stageUnavailable[(contextOwner->stageId + row + skipped) % 23]) ++skipped;
+                    source = MakeSurfaceRect(0, ((contextOwner->stageId + row + skipped) % 23) * 32, 160, 32);
+                    destination = MakeSurfaceRect(row * 11 + 170, 205 - row * 33 + (int)((190 + row * 33) * std::cos(stagePanelAngle / (180.0 / 3.141592))), 160, 32);
                     videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
                 }
                 source = MakeSurfaceRect(0, 985, 195, 222);
-                destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+                destination = MakeSurfaceRect(0 - (int)(std::cos(stagePanelAngle / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
                 videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
             }
-        } else if (field049e[0] == 9) {
+        } else if (selectPhase[0] == 9) {
             int skipped = 0;
             for (int row = 0; row <= 8; ++row) {
-                while (stageUnavailable[(contextOwner->flag0f32 + row + skipped) % 23]) ++skipped;
-                source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + skipped) % 23) * 32, 160, 32);
-                destination = MakeSurfaceRect(row * 11 + 170 - (int)(std::sin(field0490 / (180.0 / 3.141592)) * 11.0),
-                    205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))) + (int)(std::sin(field0490 / (180.0 / 3.141592)) * 33.0), 160, 32);
+                while (stageUnavailable[(contextOwner->stageId + row + skipped) % 23]) ++skipped;
+                source = MakeSurfaceRect(0, ((contextOwner->stageId + row + skipped) % 23) * 32, 160, 32);
+                destination = MakeSurfaceRect(row * 11 + 170 - (int)(std::sin(stageScrollAngle / (180.0 / 3.141592)) * 11.0),
+                    205 - row * 33 + (int)((190 + row * 33) * std::cos(stagePanelAngle / (180.0 / 3.141592))) + (int)(std::sin(stageScrollAngle / (180.0 / 3.141592)) * 33.0), 160, 32);
                 videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
             }
             source = MakeSurfaceRect(1, 0, 195, 222);
-            destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+            destination = MakeSurfaceRect(0 - (int)(std::cos(stagePanelAngle / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
             videoOwner->DrawSurface(destination, portraitSurface, source, portraitColorKey, 0);
-        } else if (field049e[0] == 10) {
+        } else if (selectPhase[0] == 10) {
             int skipped = 0;
             int row;
             for (row = 0; row <= 8; ++row) {
-                while (stageUnavailable[(contextOwner->flag0f32 + row + 23 + skipped) % 23]) ++skipped;
-                source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + 23 + skipped) % 23) * 32, 160, 32);
-                destination = MakeSurfaceRect(row * 11 + (int)(std::sin(field0490 / (180.0 / 3.141592)) * 11.0) + 170,
-                    205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))) - (int)(std::sin(field0490 / (180.0 / 3.141592)) * 33.0), 160, 32);
+                while (stageUnavailable[(contextOwner->stageId + row + 23 + skipped) % 23]) ++skipped;
+                source = MakeSurfaceRect(0, ((contextOwner->stageId + row + 23 + skipped) % 23) * 32, 160, 32);
+                destination = MakeSurfaceRect(row * 11 + (int)(std::sin(stageScrollAngle / (180.0 / 3.141592)) * 11.0) + 170,
+                    205 - row * 33 + (int)((190 + row * 33) * std::cos(stagePanelAngle / (180.0 / 3.141592))) - (int)(std::sin(stageScrollAngle / (180.0 / 3.141592)) * 33.0), 160, 32);
                 videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
             }
             row = -1;
             skipped = 0;
-            while (stageUnavailable[(contextOwner->flag0f32 + row + 23 + skipped) % 23]) --skipped;
-            source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + 23 + skipped) % 23) * 32, 160, 32);
-            destination = MakeSurfaceRect(row * 11 + (int)(std::sin(field0490 / (180.0 / 3.141592)) * 11.0) + 170,
-                205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))) - (int)(std::sin(field0490 / (180.0 / 3.141592)) * 33.0), 160, 32);
+            while (stageUnavailable[(contextOwner->stageId + row + 23 + skipped) % 23]) --skipped;
+            source = MakeSurfaceRect(0, ((contextOwner->stageId + row + 23 + skipped) % 23) * 32, 160, 32);
+            destination = MakeSurfaceRect(row * 11 + (int)(std::sin(stageScrollAngle / (180.0 / 3.141592)) * 11.0) + 170,
+                205 - row * 33 + (int)((190 + row * 33) * std::cos(stagePanelAngle / (180.0 / 3.141592))) - (int)(std::sin(stageScrollAngle / (180.0 / 3.141592)) * 33.0), 160, 32);
             videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
             source = MakeSurfaceRect(1, 0, 195, 222);
-            destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+            destination = MakeSurfaceRect(0 - (int)(std::cos(stagePanelAngle / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
             videoOwner->DrawSurface(destination, portraitSurface, source, portraitColorKey, 0);
         }
         videoOwner->Present();
@@ -671,7 +671,7 @@ void Scene1::Slot0()
 void Scene1::LoadCharacter(Secondary **created, Secondary **opponent, char player)
 {
     char path[40];
-    switch (field053c[player]) {
+    switch (selectedCharacter[player]) {
     case 0: *created = new Character00(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 1: *created = new Character01(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 2: *created = new Character04(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
@@ -697,7 +697,7 @@ void Scene1::LoadCharacter(Secondary **created, Secondary **opponent, char playe
     case 22: *created = new Character10(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     case 23: *created = new Character23(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
     }
-    (*created)->characterId = field053c[player];
+    (*created)->characterId = selectedCharacter[player];
     secondary[player] = *created;
     (*created)->cpuControlled = contextOwner->cpuPlayer[player];
     if (true) {
@@ -707,7 +707,7 @@ void Scene1::LoadCharacter(Secondary **created, Secondary **opponent, char playe
         std::strcat(path, (*created)->resourceName);
         std::strcat(path, characterExtensionDat);
         contextOwner->LoadObjectFile(&playerSurfaces[player], path, 0, player * 40 + 0xaf);
-        videoOwner->LoadPalette(palette, path, field053e[player] * 40, player * 40 + 0xaf, 40);
+        videoOwner->LoadPalette(palette, path, selectedPalette[player] * 40, player * 40 + 0xaf, 40);
     } else {
         std::strcpy(path, characterSystemBmp);
         std::strcat(path, (*created)->resourceName);
@@ -715,7 +715,7 @@ void Scene1::LoadCharacter(Secondary **created, Secondary **opponent, char playe
         std::strcat(path, (*created)->resourceName);
         std::strcat(path, characterExtensionBmp);
         videoOwner->LoadSurface(&playerSurfaces[player], path, player * 40 + 0xaf);
-        videoOwner->LoadBitmapPalette(palette, path, field053e[player] * 40, player * 40 + 0xaf, 40);
+        videoOwner->LoadBitmapPalette(palette, path, selectedPalette[player] * 40, player * 40 + 0xaf, 40);
     }
     videoOwner->ApplyPalette(palette);
     playerColorKey[player] = videoOwner->SurfaceProperty(playerSurfaces[player]);
@@ -728,9 +728,9 @@ void Scene1::LoadStage()
     char path[40];
     {
         char digits[8];
-        if (contextOwner->flag0f32 < 10) std::strcpy(path, selectReloadStagePrefixZero);
+        if (contextOwner->stageId < 10) std::strcpy(path, selectReloadStagePrefixZero);
         else std::strcpy(path, selectReloadStagePrefix);
-        _itoa(contextOwner->flag0f32, digits, 10);
+        _itoa(contextOwner->stageId, digits, 10);
         std::strcat(path, digits);
         if (true) {
             std::strcat(path, selectReloadDatExtension);
@@ -755,14 +755,14 @@ void Scene1::LoadPlayerPalette(char player)
         std::strcat(path, selectPlayerSeparatorDat);
         std::strcat(path, secondary[player]->resourceName);
         std::strcat(path, selectPlayerExtensionDat);
-        videoOwner->LoadPalette(palette, path, field053e[player] * 40, player * 40 + 0xaf, 40);
+        videoOwner->LoadPalette(palette, path, selectedPalette[player] * 40, player * 40 + 0xaf, 40);
     } else {
         std::strcpy(path, selectPlayerPrefixBmp);
         std::strcat(path, secondary[player]->resourceName);
         std::strcat(path, selectPlayerSeparatorBmp);
         std::strcat(path, secondary[player]->resourceName);
         std::strcat(path, selectPlayerExtensionBmp);
-        videoOwner->LoadBitmapPalette(palette, path, field053e[player] * 40, player * 40 + 0xaf, 40);
+        videoOwner->LoadBitmapPalette(palette, path, selectedPalette[player] * 40, player * 40 + 0xaf, 40);
     }
     videoOwner->ApplyPaletteRange(palette, player * 40 + 0xaf, 40);
 }
@@ -774,7 +774,7 @@ void Scene1::PollKeyboard()
         HRESULT result;
         result = inputOwner->keyboard->GetDeviceState(256, state);
         if (result < 0) { if (result == DIERR_INPUTLOST) inputOwner->keyboard->Acquire(); }
-        if (state[1] & 0x80) flag002d = 1;
+        if (state[1] & 0x80) exitRequested = 1;
         if (state[0x3b] & 0x80) inputOwner->Defaults();
         if (state[0x3c] & 0x80) { if (ReadConfigByte(0x98) > 0) inputOwner->Configure(1); }
         if (state[0x3d] & 0x80) { if (ReadConfigByte(0x98) > 0) inputOwner->Configure(2); }
@@ -784,47 +784,47 @@ void Scene1::PollKeyboard()
 
 void Scene1::Enter()
 {
-    field049c[0] = 0;
-    field049c[1] = 0;
-    field0450 = 0.0;
-    field0478 = 60;
-    field0458 = 50.0;
+    directionHeld[0] = 0;
+    directionHeld[1] = 0;
+    backgroundScrollY = 0.0;
+    backgroundSlideAngle = 60;
+    leftRibbonOffsetX = 50.0;
     playerDelta[0] = 0;
-    field0460 = 50.0;
+    rightRibbonOffsetX = 50.0;
     playerDelta[1] = 0;
-    field0468 = 0.0;
-    field0484 = 0;
-    field0470 = -480.0;
-    field0488 = 60;
-    field048c = 0;
-    field0490 = 0;
-    field0498[0] = 300;
-    field0498[1] = 300;
-    field0494[0] = 180;
-    field0494[1] = 180;
-    field049e[0] = 5;
-    field049e[1] = 5;
-    field0540[0] = 0;
-    field0540[1] = 0;
-    field053e[0] = 0;
-    field053e[1] = 0;
-    contextOwner->playerFlag1378[0] = 0;
-    contextOwner->playerFlag1378[1] = 0;
+    ribbonScrollY = 0.0;
+    unusedField0484 = 0;
+    rosterGridOffsetY = -480.0;
+    rosterSlideAngle = 60;
+    stagePanelAngle = 0;
+    stageScrollAngle = 0;
+    portraitOffsetX[0] = 300;
+    portraitOffsetX[1] = 300;
+    portraitSlideAngle[0] = 180;
+    portraitSlideAngle[1] = 180;
+    selectPhase[0] = 5;
+    selectPhase[1] = 5;
+    randomRollTimer[0] = 0;
+    randomRollTimer[1] = 0;
+    selectedPalette[0] = 0;
+    selectedPalette[1] = 0;
+    contextOwner->arcadeContinueState[0] = 0;
+    contextOwner->arcadeContinueState[1] = 0;
     contextOwner->alternateStyle[0] = 0;
     contextOwner->alternateStyle[1] = 0;
-    if (contextOwner->mode1364 < 5) {
+    if (contextOwner->gameMode < 5) {
         if (true) videoOwner->LoadPalette(palette, selectEnterPaletteDat, 0, 1, 0x30);
         else videoOwner->LoadBitmapPalette(palette, selectEnterPaletteBmp, 0, 1, 0x30);
-        if (contextOwner->mode1364 == 0 || contextOwner->mode1364 == 2) {
+        if (contextOwner->gameMode == 0 || contextOwner->gameMode == 2) {
             if (contextOwner->cpuPlayer[0] == 1) {
-                field049e[0] = 4;
-                field053e[0] = -1;
+                selectPhase[0] = 4;
+                selectedPalette[0] = -1;
             } else {
-                field049e[1] = 4;
-                field053e[1] = -1;
+                selectPhase[1] = 4;
+                selectedPalette[1] = -1;
             }
         }
-        contextOwner->flag14283 = 0;
+        contextOwner->replayMode = 0;
     }
     std::memset(stageUnavailable, 0, 23);
     if (contextOwner->characterDataMode == 0) {
@@ -839,7 +839,7 @@ void Scene1::Enter()
         stageUnavailable[21] = 1;
         stageUnavailable[22] = 1;
     }
-    if ((contextOwner->mode1364 == 5 || contextOwner->mode1364 == 1) && contextOwner->characterDataMode != 0) contextOwner->LoadMusic(1);
+    if ((contextOwner->gameMode == 5 || contextOwner->gameMode == 1) && contextOwner->characterDataMode != 0) contextOwner->LoadMusic(1);
     else contextOwner->LoadMusic(0);
     Slot0();
     FadeIn(palette, 1);

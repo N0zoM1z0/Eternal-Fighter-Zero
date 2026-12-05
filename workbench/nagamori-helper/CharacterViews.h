@@ -4,11 +4,11 @@
 #define EFZ_NAGAMORI_PROXIMITY_VIEW_H
 #include "../../src/Engine.h"
 class Character06 : public Secondary {
-    int field3138, field313c, field3140, field3144, field3148;
-    int field314c, field3150, field3154, field3158, field315c;
-    int field3160, field3164, field3168;
-    unsigned char field316c[64];
-    int field31ac[64], field32ac[64], field33ac[64];
+    int poseStateA, poseStateB, poseStateC, freezeEffectActive, specialEffectActive;
+    int persistTrapActive, modeGauge, effectCommand, effectDurationBonus, actionCooldown;
+    int unconsumedActionCounter3160, effectCycleIndex, bouncingEffectActive;
+    unsigned char localEffectHitFlag[64];
+    int localEffectA[64], localEffectB[64], localEffectC[64];
     unsigned char unknown_34ac[4];
 public:
     Character06(Secondary **, Context *, Video *, Input *, Audio *, char);

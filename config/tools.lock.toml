@@ -3,9 +3,12 @@ schema_version = 1
 [msvc71]
 repository = "https://github.com/archaic-msvc/msvc710.git"
 commit = "2932d76fe417b0bc49010b26d4be2e5b743cc4be"
+standard_media = "https://archive.org/download/msdvvsd-1/VCSSTDD1.iso"
+standard_media_path = "PROGRAMF/MICROSOF/VC7/BIN"
+edition = "Standard"
 compiler_version = "13.10.3077"
 linker_version = "7.10.3077"
-status = "RTM candidate supported by EFZ Rich build 3077; production flags open"
+status = "VC7.1 RTM 13.10.3077 Standard Edition compiler (comp.id 0x62, VCSSTDD1.iso) with pinned RTM linker/CRT/SDK"
 
 [wine]
 version = "9.0 (Ubuntu 9.0~repack-4build3)"
@@ -16,10 +19,10 @@ loader_sha256 = "e6fb92dbdf361e700b13d8c5bc83da47560ee3c3d6f3f81e0023230bc07b515
 [files]
 "Vc7/bin/atlprov.dll" = "96d5605211a7bbc0431aa40e0184a1c3aced303bb4e70b56eb2ce66361122704"
 "Vc7/bin/bscmake.exe" = "51dc5196c44f1b0409ffde540fc57a8868c9c784c4a745e32553f4bac2355ea6"
-"Vc7/bin/c1.dll" = "11f452af93f8e686b36b348763b33d32ae2766f1b0c360a447053bf44ec50fcc"
-"Vc7/bin/c1xx.dll" = "353f3d5dcd050b876e1c044b99c4bf47958d255f395a4919f406a19921be4dfa"
-"Vc7/bin/c2.dll" = "bcd28f39b1798b07989c30a1df471cf87fc20e3802d130901a08f83800e6b81e"
-"Vc7/bin/cl.exe" = "2ecf86a3edfd3deae498e08298e210e984537ce9e11759930561e43f40bd2515"
+"Vc7/bin/c1.dll" = "1e6ab77c84758433210175f67b90e8f90e5a6616941f8ef3a1c8a58b614da341"
+"Vc7/bin/c1xx.dll" = "81df4d1e1ab65cba6ca6a49db665d8150207691713401913db09e3a49f719040"
+"Vc7/bin/c2.dll" = "2ce7fc3758b6598e209106ff3ede4b32a40dc77ef4ae94370613ea6804fbc6ea"
+"Vc7/bin/cl.exe" = "20adad4f2e8b7ea2356aeb4c1895610585cf5c1dd23c3ca5dbad89b4e998afd6"
 "Vc7/bin/clstencil.exe" = "e1ae79dc694138a150da1726ec670826c8f7dff0fe195a61d83faccb18240b7f"
 "Vc7/bin/cvtres.exe" = "c08ec0a3053434a0ba017d50cf1fcd8a3bcc32cb67e43a2aefe3c01a41eedbf7"
 "Vc7/bin/dumpbin.exe" = "199d4a4d355a987de84efeb7dc9012d5e31c2edd9c544580d91c949f52f95ce6"
