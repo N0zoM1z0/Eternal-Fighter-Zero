@@ -11,9 +11,9 @@ void Character21::Slot07()
     EffectSpawn spawn;
     while (effectIndex != effectWrite) {
         if (((effectActive[effectIndex] != 0) &&
-            (effects[effectIndex].field0086 == 0)) &&
+            (effects[effectIndex].hitstopFrames == 0)) &&
             (((short)hitstunFrames == 0 ||
-            ((0 < (short)hitstunFrames && (effects[effectIndex].field0088 != 0)))))) {
+            ((0 < (short)hitstunFrames && (effects[effectIndex].ignoreOwnerHitstun != 0)))))) {
             unsigned short frameDuration = patterns[effects[effectIndex].type].frames[effects[effectIndex].frame].duration;
             unsigned short frameCount = patterns[effects[effectIndex].type].count;
             ResetLocalEffectSpawn(&spawn);
@@ -21,7 +21,7 @@ void Character21::Slot07()
             switch (effects[effectIndex].type) {
             case 400:
                 field3154[effectIndex] = 0;
-                effects[effectIndex].field0084 = 0;
+                effects[effectIndex].remainingHitCount = 0;
                 if (effects[effectIndex].x > (*opponentSlot)->positionX) {
                     effects[effectIndex].direction = -1;
                 }
@@ -256,7 +256,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
                         }
@@ -267,7 +267,7 @@ void Character21::Slot07()
                     field3154[effectIndex] = 0;
                     effects[effectIndex].vy = 0.0;
                     effects[effectIndex].vx = 0.0;
-                    effects[effectIndex].field0084 = 0;
+                    effects[effectIndex].remainingHitCount = 0;
                     if (effects[effectIndex].x > (*opponentSlot)->positionX) {
                         effects[effectIndex].direction = -1;
                     }
@@ -491,7 +491,7 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0x11) {
                                 effects[effectIndex].frame = 8;
                             }
@@ -506,7 +506,7 @@ void Character21::Slot07()
                 }
             case 0x192:
                 field3148 = 2;
-                effects[effectIndex].field0084 = 0;
+                effects[effectIndex].remainingHitCount = 0;
                 if (effects[effectIndex].frame < 0xb) {
                     effects[effectIndex].vx = 1.5;
                     effects[effectIndex].vy = 0.0;
@@ -902,7 +902,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 0xb) &&
                             (field3154[effectIndex] < 0)) {
                             effects[effectIndex].frame = 0;
@@ -919,7 +919,7 @@ void Character21::Slot07()
                 break;
             case 0x193:
                 field3148 = 4;
-                effects[effectIndex].field0088 = 0;
+                effects[effectIndex].ignoreOwnerHitstun = 0;
                 field3154[effectIndex] = 0;
                 field3254[effectIndex] = 0;
                 field3354[effectIndex] = 0;
@@ -975,7 +975,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 7) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -2;
@@ -990,7 +990,7 @@ void Character21::Slot07()
                 break;
             case 0x194:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1007,7 +1007,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.9;
                         effects[effectIndex].vy = -1.1;
                         effects[effectIndex].ay = 0.025;
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame < 12 &&
@@ -1021,7 +1021,7 @@ void Character21::Slot07()
                         break;
                     }
                     else {
-                        if (effects[effectIndex].field0080 > 0) {
+                        if (effects[effectIndex].collisionState > 0) {
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
                             effects[effectIndex].type = 0x1a9;
@@ -1040,7 +1040,7 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xc) {
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + -2;
@@ -1057,7 +1057,7 @@ void Character21::Slot07()
                 break;
             case 0x195:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1074,7 +1074,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 1.5;
                         effects[effectIndex].vy = -1.4;
                         effects[effectIndex].ay = 0.025;
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame < 12 &&
@@ -1088,7 +1088,7 @@ void Character21::Slot07()
                         break;
                     }
                     else {
-                        if (effects[effectIndex].field0080 > 0) {
+                        if (effects[effectIndex].collisionState > 0) {
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
                             effects[effectIndex].type = 0x1a9;
@@ -1107,7 +1107,7 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xc) {
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + -2;
@@ -1124,7 +1124,7 @@ void Character21::Slot07()
                 break;
             case 0x196:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1141,7 +1141,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 2.0;
                         effects[effectIndex].vy = -1.4;
                         effects[effectIndex].ay = 0.025;
-                        effects[effectIndex].field0084 = 5;
+                        effects[effectIndex].remainingHitCount = 5;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame < 12 &&
@@ -1155,7 +1155,7 @@ void Character21::Slot07()
                         break;
                     }
                     else {
-                        if (effects[effectIndex].field0080 > 0) {
+                        if (effects[effectIndex].collisionState > 0) {
                             effects[effectIndex].frame = 0;
                             effects[effectIndex].tick = 0;
                             effects[effectIndex].type = 0x1a9;
@@ -1174,7 +1174,7 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xc) {
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + -2;
@@ -1191,7 +1191,7 @@ void Character21::Slot07()
                 break;
             case 0x197:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1202,7 +1202,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0084 = 0;
+                        effects[effectIndex].remainingHitCount = 0;
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
@@ -1212,14 +1212,14 @@ void Character21::Slot07()
                     }
                     if (effects[effectIndex].frame == 9) {
                         if ((*opponentSlot)->positionY < 0.0) {
-                            effects[effectIndex].field0084 = 1;
+                            effects[effectIndex].remainingHitCount = 1;
                         } else {
-                            effects[effectIndex].field0084 = 0;
+                            effects[effectIndex].remainingHitCount = 0;
                         }
                     }
                     if ((effects[effectIndex].frame == 10) &&
                         (effects[effectIndex].tick == 0)) {
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) &&
@@ -1240,7 +1240,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = -0.8;
                         effects[effectIndex].vy = -1.0;
                         effects[effectIndex].ay = 0.035;
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0x17)) &&
@@ -1269,7 +1269,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame = effects[effectIndex].frame - 1;
                         }
@@ -1286,7 +1286,7 @@ void Character21::Slot07()
                 break;
             case 0x198:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1297,7 +1297,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0084 = 0;
+                        effects[effectIndex].remainingHitCount = 0;
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
@@ -1307,14 +1307,14 @@ void Character21::Slot07()
                     }
                     if (effects[effectIndex].frame == 9) {
                         if ((*opponentSlot)->positionY < 0.0) {
-                            effects[effectIndex].field0084 = 1;
+                            effects[effectIndex].remainingHitCount = 1;
                         } else {
-                            effects[effectIndex].field0084 = 0;
+                            effects[effectIndex].remainingHitCount = 0;
                         }
                     }
                     if ((effects[effectIndex].frame == 10) &&
                         (effects[effectIndex].tick == 0)) {
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0xf)) &&
@@ -1335,7 +1335,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = -0.8;
                         effects[effectIndex].vy = -1.0;
                         effects[effectIndex].ay = 0.035;
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0x17)) &&
@@ -1364,7 +1364,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame = effects[effectIndex].frame - 1;
                         }
@@ -1381,7 +1381,7 @@ void Character21::Slot07()
                 break;
             case 0x199:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1392,7 +1392,7 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0084 = 0;
+                        effects[effectIndex].remainingHitCount = 0;
                     }
                     if ((effects[effectIndex].frame == 9) &&
                         (effects[effectIndex].tick == 0)) {
@@ -1402,14 +1402,14 @@ void Character21::Slot07()
                     }
                     if (effects[effectIndex].frame == 9) {
                         if ((*opponentSlot)->positionY < 0.0) {
-                            effects[effectIndex].field0084 = 1;
+                            effects[effectIndex].remainingHitCount = 1;
                         } else {
-                            effects[effectIndex].field0084 = 0;
+                            effects[effectIndex].remainingHitCount = 0;
                         }
                     }
                     if ((effects[effectIndex].frame == 10) &&
                         (effects[effectIndex].tick == 0)) {
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].vx > 0.0)) &&
@@ -1437,14 +1437,14 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].tick = 0;
                         effects[effectIndex].frame = 0xf;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                     }
                     if ((effects[effectIndex].frame == 0x12) &&
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = -1.0;
                         effects[effectIndex].vy = -1.0;
                         effects[effectIndex].ay = 0.035;
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if ((((effects[effectIndex].y < 0.0) &&
                         (effects[effectIndex].frame < 0x17)) &&
@@ -1460,7 +1460,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].tick = 0;
                         effects[effectIndex].frame = 0x17;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -1474,7 +1474,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame = effects[effectIndex].frame - 1;
                         }
@@ -1491,7 +1491,7 @@ void Character21::Slot07()
                 break;
             case 0x19a:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1513,7 +1513,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
-                        effects[effectIndex].field0084 = 4;
+                        effects[effectIndex].remainingHitCount = 4;
                         field3154[effectIndex] = field3154[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
@@ -1546,7 +1546,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
@@ -1561,7 +1561,7 @@ void Character21::Slot07()
                 break;
             case 0x19b:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1583,7 +1583,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -2.8;
                         effects[effectIndex].ay = 0.055;
-                        effects[effectIndex].field0084 = 6;
+                        effects[effectIndex].remainingHitCount = 6;
                         field3154[effectIndex] = field3154[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
@@ -1616,7 +1616,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
@@ -1631,7 +1631,7 @@ void Character21::Slot07()
                 break;
             case 0x19c:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1653,7 +1653,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
-                        effects[effectIndex].field0084 = 0xc;
+                        effects[effectIndex].remainingHitCount = 0xc;
                         field3154[effectIndex] = field3154[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
@@ -1686,7 +1686,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
@@ -1704,7 +1704,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].frame < 0x10) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1715,10 +1715,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 300) && (actionState != 0x132)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 16 &&
@@ -1744,9 +1744,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 field3254[effectIndex] = 0;
                                 field3154[effectIndex] = 0;
                                 effects[effectIndex].frame =
@@ -1788,7 +1788,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].frame < 0x14) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1799,10 +1799,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x12d) && (actionState != 0x133)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 16 &&
@@ -1828,9 +1828,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 field3254[effectIndex] = 0;
                                 field3154[effectIndex] = 0;
                                 effects[effectIndex].frame =
@@ -1873,7 +1873,7 @@ void Character21::Slot07()
                     (*opponentSlot)->SetHorizontalShake(50,30);
                     contextOwner->SetSceneTimer(15);
                 }
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1884,10 +1884,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x12e) && (actionState != 0x134)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 16 &&
@@ -1913,9 +1913,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 field3254[effectIndex] = 0;
                                 field3154[effectIndex] = 0;
                                 effects[effectIndex].frame =
@@ -1954,7 +1954,7 @@ void Character21::Slot07()
                 break;
             case 0x1a0:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -1976,12 +1976,12 @@ void Character21::Slot07()
                         spawn.layer = 1;
                         spawn.facing = (unsigned int)((char)effects[effectIndex].direction == '\x01');
                         contextOwner->EmitEffect(&spawn);
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 5) &&
-                        (effects[effectIndex].field0080 == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x2d;
-                        effects[effectIndex].field0086 = 0x2d;
+                        effects[effectIndex].hitstopFrames = 0x2d;
                         field3154[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
@@ -1996,7 +1996,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
@@ -2007,7 +2007,7 @@ void Character21::Slot07()
                 break;
             case 0x1a1:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2049,12 +2049,12 @@ void Character21::Slot07()
                         spawn.layer = 1;
                         spawn.facing = (unsigned int)((char)effects[effectIndex].direction == '\x01');
                         contextOwner->EmitEffect(&spawn);
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].field0080 == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x5a;
-                        effects[effectIndex].field0086 = 0x5a;
+                        effects[effectIndex].hitstopFrames = 0x5a;
                         field3154[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
@@ -2069,7 +2069,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 6) &&
                             (field3254[effectIndex] < 2)) {
                             effects[effectIndex].frame =
@@ -2091,7 +2091,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].frame < 0x10) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2113,12 +2113,12 @@ void Character21::Slot07()
                         spawn.layer = 1;
                         spawn.facing = (unsigned int)((char)effects[effectIndex].direction == '\x01');
                         contextOwner->EmitEffect(&spawn);
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 5) &&
-                        (effects[effectIndex].field0080 == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x4b;
-                        effects[effectIndex].field0086 = 0x4b;
+                        effects[effectIndex].hitstopFrames = 0x4b;
                         field3154[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
@@ -2133,7 +2133,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
@@ -2144,7 +2144,7 @@ void Character21::Slot07()
                 break;
             case 0x1a3:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2186,12 +2186,12 @@ void Character21::Slot07()
                         spawn.layer = 1;
                         spawn.facing = (unsigned int)((char)effects[effectIndex].direction == '\x01');
                         contextOwner->EmitEffect(&spawn);
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].field0080 == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 0x96;
-                        effects[effectIndex].field0086 = 0x96;
+                        effects[effectIndex].hitstopFrames = 0x96;
                         field3154[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
@@ -2206,7 +2206,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 6) &&
                             (field3254[effectIndex] < 4)) {
                             effects[effectIndex].frame =
@@ -2229,7 +2229,7 @@ void Character21::Slot07()
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
                 contextOwner->SetSceneTimer(15);
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2251,12 +2251,12 @@ void Character21::Slot07()
                         spawn.layer = 1;
                         spawn.facing = (unsigned int)((char)effects[effectIndex].direction == '\x01');
                         contextOwner->EmitEffect(&spawn);
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 5) &&
-                        (effects[effectIndex].field0080 == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 100;
-                        effects[effectIndex].field0086 = 100;
+                        effects[effectIndex].hitstopFrames = 100;
                         field3154[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
@@ -2271,7 +2271,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].type = 400;
                             effects[effectIndex].frame = 0;
@@ -2282,7 +2282,7 @@ void Character21::Slot07()
                 break;
             case 0x1a5:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2324,12 +2324,12 @@ void Character21::Slot07()
                         spawn.layer = 1;
                         spawn.facing = (unsigned int)((char)effects[effectIndex].direction == '\x01');
                         contextOwner->EmitEffect(&spawn);
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (((effects[effectIndex].frame == 0xb) &&
-                        (effects[effectIndex].field0080 == 3)) && (field3154[effectIndex] == 0)) {
+                        (effects[effectIndex].collisionState == 3)) && (field3154[effectIndex] == 0)) {
                         (*opponentSlot)->hitstopFrames = 200;
-                        effects[effectIndex].field0086 = 200;
+                        effects[effectIndex].hitstopFrames = 200;
                         field3154[effectIndex] = 1;
                     }
                     if (effects[effectIndex].x > 620.0) {
@@ -2344,7 +2344,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 6) &&
                             (field3254[effectIndex] < 6)) {
                             effects[effectIndex].frame =
@@ -2363,7 +2363,7 @@ void Character21::Slot07()
                 break;
             case 0x1a6:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2380,7 +2380,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.9;
                         effects[effectIndex].vy = -1.1;
                         effects[effectIndex].ay = 0.025;
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame < 12 &&
@@ -2406,7 +2406,7 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xc) {
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + -2;
@@ -2422,7 +2422,7 @@ void Character21::Slot07()
                 break;
             case 0x1a7:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2439,7 +2439,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 1.5;
                         effects[effectIndex].vy = -1.4;
                         effects[effectIndex].ay = 0.025;
-                        effects[effectIndex].field0084 = 1;
+                        effects[effectIndex].remainingHitCount = 1;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame < 12 &&
@@ -2465,7 +2465,7 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xc) {
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + -2;
@@ -2481,7 +2481,7 @@ void Character21::Slot07()
                 break;
             case 0x1a8:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2498,7 +2498,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 2.0;
                         effects[effectIndex].vy = -1.4;
                         effects[effectIndex].ay = 0.025;
-                        effects[effectIndex].field0084 = 5;
+                        effects[effectIndex].remainingHitCount = 5;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame < 12 &&
@@ -2524,7 +2524,7 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xc) {
                                 effects[effectIndex].frame =
                                     effects[effectIndex].frame + -2;
@@ -2574,7 +2574,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame == 8) {
                         effects[effectIndex].frame =
                             effects[effectIndex].frame + -2;
@@ -2589,7 +2589,7 @@ void Character21::Slot07()
                 break;
             case 0x1aa:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2621,7 +2621,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
-                        effects[effectIndex].field0084 = 4;
+                        effects[effectIndex].remainingHitCount = 4;
                         field3154[effectIndex] = field3154[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
@@ -2655,7 +2655,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
@@ -2670,7 +2670,7 @@ void Character21::Slot07()
                 break;
             case 0x1ab:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2702,7 +2702,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -2.8;
                         effects[effectIndex].ay = 0.055;
-                        effects[effectIndex].field0084 = 6;
+                        effects[effectIndex].remainingHitCount = 6;
                         field3154[effectIndex] = field3154[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
@@ -2736,7 +2736,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
@@ -2751,7 +2751,7 @@ void Character21::Slot07()
                 break;
             case 0x1ac:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -2783,7 +2783,7 @@ void Character21::Slot07()
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = -1.8;
                         effects[effectIndex].ay = 0.055;
-                        effects[effectIndex].field0084 = 0xc;
+                        effects[effectIndex].remainingHitCount = 0xc;
                         field3154[effectIndex] = field3154[effectIndex] + 1;
                     }
                     if ((effects[effectIndex].y < 0.0) &&
@@ -2817,7 +2817,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0xf) {
                             effects[effectIndex].frame =
                                 effects[effectIndex].frame + -4;
@@ -2833,7 +2833,7 @@ void Character21::Slot07()
             case 0x1ad:
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 1;
+                    effects[effectIndex].remainingHitCount = 1;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx = 1.7;
                 }
@@ -2843,7 +2843,7 @@ void Character21::Slot07()
                     effects[effectIndex].vx < 0.8)) {
                     effects[effectIndex].vx = 0.8;
                 }
-                if (((0 < effects[effectIndex].field0080) && (field3154[effectIndex] == 0)) &&
+                if (((0 < effects[effectIndex].collisionState) && (field3154[effectIndex] == 0)) &&
                     ((char)effects[effectIndex].group == '\0')) {
                     effects[effectIndex].group = 1;
                     field3154[effectIndex] = 0x1e;
@@ -2860,7 +2860,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
                             if (field3354[effectIndex] > 0) {
@@ -2876,7 +2876,7 @@ void Character21::Slot07()
             case 0x1ae:
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 1;
+                    effects[effectIndex].remainingHitCount = 1;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx = 2.1;
                 }
@@ -2886,7 +2886,7 @@ void Character21::Slot07()
                     effects[effectIndex].vx < 0.8)) {
                     effects[effectIndex].vx = 0.8;
                 }
-                if (((0 < effects[effectIndex].field0080) && (field3154[effectIndex] == 0)) &&
+                if (((0 < effects[effectIndex].collisionState) && (field3154[effectIndex] == 0)) &&
                     ((char)effects[effectIndex].group == '\0')) {
                     effects[effectIndex].group = 1;
                     field3154[effectIndex] = 0x1e;
@@ -2903,7 +2903,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
                             if (field3354[effectIndex] > 1) {
@@ -2920,7 +2920,7 @@ void Character21::Slot07()
                 field3150 = (int)(effects[effectIndex].x);
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 2;
+                    effects[effectIndex].remainingHitCount = 2;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx = 2.0;
                 }
@@ -2930,7 +2930,7 @@ void Character21::Slot07()
                     effects[effectIndex].vx < 0.6)) {
                     effects[effectIndex].vx = 0.6;
                 }
-                if ((((short)effects[effectIndex].field0084 == 0) && (field3154[effectIndex] == 0)) &&
+                if ((((short)effects[effectIndex].remainingHitCount == 0) && (field3154[effectIndex] == 0)) &&
                     ((char)effects[effectIndex].group == '\0')) {
                     field314c = 2;
                     effects[effectIndex].group = 1;
@@ -2950,7 +2950,7 @@ void Character21::Slot07()
                         ++effects[effectIndex].frame;
                         if ((effects[effectIndex].frame == 6) ||
                             (effects[effectIndex].frame == 0xc)) {
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                         }
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
@@ -2977,7 +2977,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame == 0x18) {
                             effects[effectIndex].frame = 0;
                         }
@@ -2989,7 +2989,7 @@ void Character21::Slot07()
                 break;
             case 0x1b4:
                 field3148 = 2;
-                effects[effectIndex].field0084 = 0;
+                effects[effectIndex].remainingHitCount = 0;
                 if (effects[effectIndex].frame < 10) {
                     effects[effectIndex].vx = 1.5;
                 }
@@ -3195,7 +3195,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 10) &&
                             (((effects[effectIndex].x < positionX &&
                             (effects[effectIndex].x - positionX <
@@ -3216,7 +3216,7 @@ void Character21::Slot07()
                 break;
             case 0x1b5:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3227,11 +3227,11 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if (((actionState != 0x138) && (actionState != 0x139)) &&
                         (actionState != 0x13a)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -3257,7 +3257,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 8) &&
                             (field3254[effectIndex] <
                             (int)((unsigned int)(actionState == 0x139) * 3 + 5 +
@@ -3272,7 +3272,7 @@ void Character21::Slot07()
                             effects[effectIndex].tick = 0;
                             field3148 = 0;
                             field3254[effectIndex] = 0;
-                            effects[effectIndex].field0088 = 0;
+                            effects[effectIndex].ignoreOwnerHitstun = 0;
                         }
                     }
                 }
@@ -3280,7 +3280,7 @@ void Character21::Slot07()
             case 0x1b8:
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 1;
+                    effects[effectIndex].remainingHitCount = 1;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 1.2;
@@ -3295,7 +3295,7 @@ void Character21::Slot07()
                 }
                 effects[effectIndex].vy =
                     effects[effectIndex].vy - 0.015;
-                if ((0 < effects[effectIndex].field0080) &&
+                if ((0 < effects[effectIndex].collisionState) &&
                     (effects[effectIndex].frame < 0x18)) {
                     effects[effectIndex].tick = 0;
                     effects[effectIndex].frame = 0x18;
@@ -3304,7 +3304,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3313,7 +3313,7 @@ void Character21::Slot07()
             case 0x1b9:
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 1;
+                    effects[effectIndex].remainingHitCount = 1;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 1.6;
@@ -3328,7 +3328,7 @@ void Character21::Slot07()
                 }
                 effects[effectIndex].vy =
                     effects[effectIndex].vy - 0.015;
-                if ((0 < effects[effectIndex].field0080) &&
+                if ((0 < effects[effectIndex].collisionState) &&
                     (effects[effectIndex].frame < 0x18)) {
                     effects[effectIndex].tick = 0;
                     effects[effectIndex].frame = 0x18;
@@ -3337,7 +3337,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3346,7 +3346,7 @@ void Character21::Slot07()
             case 0x1ba:
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 1;
+                    effects[effectIndex].remainingHitCount = 1;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 2.0;
@@ -3361,7 +3361,7 @@ void Character21::Slot07()
                 }
                 effects[effectIndex].vy =
                     effects[effectIndex].vy - 0.015;
-                if ((0 < effects[effectIndex].field0080) &&
+                if ((0 < effects[effectIndex].collisionState) &&
                     (effects[effectIndex].frame < 0x18)) {
                     effects[effectIndex].tick = 0;
                     effects[effectIndex].frame = 0x18;
@@ -3370,7 +3370,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3379,7 +3379,7 @@ void Character21::Slot07()
             case 0x1bb:
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 1;
+                    effects[effectIndex].remainingHitCount = 1;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx =
                         (double)(unsigned short)RandomRange(0,10) * 0.1 + 0.5;
@@ -3394,7 +3394,7 @@ void Character21::Slot07()
                 }
                 effects[effectIndex].vy =
                     effects[effectIndex].vy - 0.015;
-                if ((0 < effects[effectIndex].field0080) &&
+                if ((0 < effects[effectIndex].collisionState) &&
                     (effects[effectIndex].frame < 0x18)) {
                     effects[effectIndex].tick = 0;
                     effects[effectIndex].frame = 0x18;
@@ -3403,7 +3403,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3411,7 +3411,7 @@ void Character21::Slot07()
                 break;
             case 0x1be:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3423,11 +3423,11 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                         pendingCharacterSoundSlot = 2;
                     }
                     if (actionState != 0x13b) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].x > 620.0) {
                         effects[effectIndex].vx = 0.0;
@@ -3455,7 +3455,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if ((effects[effectIndex].frame == 0x16) &&
                             (field3254[effectIndex] < 0x11)) {
                             effects[effectIndex].frame =
@@ -3468,7 +3468,7 @@ void Character21::Slot07()
                             effects[effectIndex].tick = 0;
                             field3148 = 0;
                             field3254[effectIndex] = 0;
-                            effects[effectIndex].field0088 = 0;
+                            effects[effectIndex].ignoreOwnerHitstun = 0;
                         }
                     }
                 }
@@ -3476,7 +3476,7 @@ void Character21::Slot07()
             case 0x1bf:
                 if (((effects[effectIndex].frame == 0) &&
                     (effects[effectIndex].tick == 0)) && (field3254[effectIndex] == 0)) {
-                    effects[effectIndex].field0084 = 1;
+                    effects[effectIndex].remainingHitCount = 1;
                     field3254[effectIndex] = field3254[effectIndex] + 1;
                     effects[effectIndex].vx = 1.5;
                     effects[effectIndex].vy = 3.0;
@@ -3505,7 +3505,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         effects[effectIndex].frame = 0;
                     }
@@ -3516,7 +3516,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3527,7 +3527,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3538,7 +3538,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3549,7 +3549,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3560,7 +3560,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3595,7 +3595,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].frame == 3) {
                         effects[effectIndex].group = 1;
                     }
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -3603,7 +3603,7 @@ void Character21::Slot07()
                 break;
             case 0x1c6:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3614,10 +3614,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 300) && (actionState != 0x132)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 3 &&
@@ -3661,10 +3661,10 @@ void Character21::Slot07()
                             if (((effects[effectIndex].frame == 1) ||
                                 (effects[effectIndex].frame == 5)) ||
                                 (effects[effectIndex].frame == 7)) {
-                                effects[effectIndex].field0080 = 0;
+                                effects[effectIndex].collisionState = 0;
                             }
                             if (effects[effectIndex].frame == 4) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 effects[effectIndex].vx = 0.5;
                                 effects[effectIndex].vy = -0.5;
                                 break;
@@ -3688,7 +3688,7 @@ void Character21::Slot07()
                 break;
             case 0x1c7:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3699,10 +3699,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x12d) && (actionState != 0x133)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 3 &&
@@ -3746,10 +3746,10 @@ void Character21::Slot07()
                             if (((effects[effectIndex].frame == 1) ||
                                 (effects[effectIndex].frame == 5)) ||
                                 (effects[effectIndex].frame == 7)) {
-                                effects[effectIndex].field0080 = 0;
+                                effects[effectIndex].collisionState = 0;
                             }
                             if (effects[effectIndex].frame == 4) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 effects[effectIndex].vx = 0.65;
                                 effects[effectIndex].vy = -0.52;
                                 break;
@@ -3773,7 +3773,7 @@ void Character21::Slot07()
                 break;
             case 0x1c8:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3784,10 +3784,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x12e) && (actionState != 0x134)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 3 &&
@@ -3832,10 +3832,10 @@ void Character21::Slot07()
                             if (((effects[effectIndex].frame == 1) ||
                                 (effects[effectIndex].frame == 5)) ||
                                 (effects[effectIndex].frame == 7)) {
-                                effects[effectIndex].field0080 = 0;
+                                effects[effectIndex].collisionState = 0;
                             }
                             if (effects[effectIndex].frame == 4) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 effects[effectIndex].vx = 0.85;
                                 effects[effectIndex].vy = -0.55;
                                 break;
@@ -3859,7 +3859,7 @@ void Character21::Slot07()
                 break;
             case 0x1c9:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3870,10 +3870,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x13c) && (actionState != 0x13f)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 3 &&
@@ -3904,10 +3904,10 @@ void Character21::Slot07()
                             if (((effects[effectIndex].frame == 1) ||
                                 (effects[effectIndex].frame == 5)) ||
                                 (effects[effectIndex].frame == 7)) {
-                                effects[effectIndex].field0080 = 0;
+                                effects[effectIndex].collisionState = 0;
                             }
                             if (effects[effectIndex].frame == 4) {
-                                effects[effectIndex].field0084 = 5;
+                                effects[effectIndex].remainingHitCount = 5;
                                 effects[effectIndex].vx = 1.5;
                                 effects[effectIndex].vy = -1.4;
                                 break;
@@ -3929,7 +3929,7 @@ void Character21::Slot07()
                 break;
             case 0x1ca:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -3940,10 +3940,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x13d) && (actionState != 0x140)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 3 &&
@@ -3974,10 +3974,10 @@ void Character21::Slot07()
                             if (((effects[effectIndex].frame == 1) ||
                                 (effects[effectIndex].frame == 5)) ||
                                 (effects[effectIndex].frame == 7)) {
-                                effects[effectIndex].field0080 = 0;
+                                effects[effectIndex].collisionState = 0;
                             }
                             if (effects[effectIndex].frame == 4) {
-                                effects[effectIndex].field0084 = 8;
+                                effects[effectIndex].remainingHitCount = 8;
                                 effects[effectIndex].vx = 1.8;
                                 effects[effectIndex].vy = -1.4;
                                 break;
@@ -4000,7 +4000,7 @@ void Character21::Slot07()
             case 0x1cb:
                 field3148 = 4;
                 contextOwner->SetSceneTimer(15);
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -4011,10 +4011,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x13e) && (actionState != 0x141)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 3 &&
@@ -4045,10 +4045,10 @@ void Character21::Slot07()
                             if (((effects[effectIndex].frame == 1) ||
                                 (effects[effectIndex].frame == 5)) ||
                                 (effects[effectIndex].frame == 7)) {
-                                effects[effectIndex].field0080 = 0;
+                                effects[effectIndex].collisionState = 0;
                             }
                             if (effects[effectIndex].frame == 4) {
-                                effects[effectIndex].field0084 = 0xc;
+                                effects[effectIndex].remainingHitCount = 0xc;
                                 effects[effectIndex].vx = 2.1;
                                 effects[effectIndex].vy = -1.4;
                                 break;
@@ -4073,7 +4073,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].frame < 0x10) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -4084,10 +4084,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 300) && (actionState != 0x132)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 16 &&
@@ -4113,9 +4113,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 field3254[effectIndex] = 0;
                                 field3154[effectIndex] = 0;
                                 effects[effectIndex].frame =
@@ -4157,7 +4157,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].frame < 0x14) {
                     (*opponentSlot)->SetHorizontalShake(50,30);
                 }
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -4168,10 +4168,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x12d) && (actionState != 0x133)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 16 &&
@@ -4197,9 +4197,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 field3254[effectIndex] = 0;
                                 field3154[effectIndex] = 0;
                                 effects[effectIndex].frame =
@@ -4242,7 +4242,7 @@ void Character21::Slot07()
                     (*opponentSlot)->SetHorizontalShake(50,30);
                     contextOwner->SetSceneTimer(15);
                 }
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -4253,10 +4253,10 @@ void Character21::Slot07()
                         (effects[effectIndex].tick == 0)) {
                         effects[effectIndex].vx = 0.0;
                         effects[effectIndex].vy = 0.0;
-                        effects[effectIndex].field0088 = 1;
+                        effects[effectIndex].ignoreOwnerHitstun = 1;
                     }
                     if ((actionState != 0x12e) && (actionState != 0x134)) {
-                        effects[effectIndex].field0088 = 0;
+                        effects[effectIndex].ignoreOwnerHitstun = 0;
                     }
                     if (effects[effectIndex].y < 0.0 &&
                         effects[effectIndex].frame > 16 &&
@@ -4282,9 +4282,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 10) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 field3254[effectIndex] = 0;
                                 field3154[effectIndex] = 0;
                                 effects[effectIndex].frame =
@@ -4327,7 +4327,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -4339,7 +4339,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -4351,7 +4351,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }
@@ -4359,7 +4359,7 @@ void Character21::Slot07()
                 break;
             case 0x1d2:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -4396,9 +4396,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xb) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 effects[effectIndex].vx = 0.5;
                                 effects[effectIndex].vy = -2.0;
                             }
@@ -4417,7 +4417,7 @@ void Character21::Slot07()
                 break;
             case 0x1d3:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -4454,9 +4454,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xb) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 effects[effectIndex].vx = 0.5;
                                 effects[effectIndex].vy = -2.0;
                             }
@@ -4475,7 +4475,7 @@ void Character21::Slot07()
                 break;
             case 0x1d4:
                 field3148 = 4;
-                if ((effects[effectIndex].field0080 == 4) || (effects[effectIndex].field0080 == 5)) {
+                if ((effects[effectIndex].collisionState == 4) || (effects[effectIndex].collisionState == 5)) {
                     effects[effectIndex].type = 0x193;
                     effects[effectIndex].frame = 0;
                     effects[effectIndex].tick = 0;
@@ -4512,9 +4512,9 @@ void Character21::Slot07()
                         if (effects[effectIndex].tick >= frameDuration) {
                             effects[effectIndex].tick = 0;
                             ++effects[effectIndex].frame;
-                            effects[effectIndex].field0080 = 0;
+                            effects[effectIndex].collisionState = 0;
                             if (effects[effectIndex].frame == 0xb) {
-                                effects[effectIndex].field0084 = 99;
+                                effects[effectIndex].remainingHitCount = 99;
                                 effects[effectIndex].vx = 0.5;
                                 effects[effectIndex].vy = -2.0;
                             }
@@ -4538,7 +4538,7 @@ void Character21::Slot07()
                 break;
             case 0x1d5:
                 field3148 = 4;
-                effects[effectIndex].field0088 = 0;
+                effects[effectIndex].ignoreOwnerHitstun = 0;
                 field3154[effectIndex] = 0;
                 field3254[effectIndex] = 0;
                 field3354[effectIndex] = 0;
@@ -4559,7 +4559,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         effects[effectIndex].type = 400;
                         effects[effectIndex].frame = 0;
@@ -4569,7 +4569,7 @@ void Character21::Slot07()
                 break;
             case 0x1ef:
                 effects[effectIndex].vx = -0.02;
-                effects[effectIndex].field008c = 30000;
+                effects[effectIndex].visibleDuringFreeze = 30000;
                 ++effects[effectIndex].tick;
                 if (actionState != 0x57) {
                     RemoveLocalEffect((short)effectIndex);
@@ -4577,7 +4577,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         effects[effectIndex].frame = 0;
                     }
@@ -4668,7 +4668,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
                         }
@@ -4703,7 +4703,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
                         }
@@ -4738,7 +4738,7 @@ void Character21::Slot07()
                     if (effects[effectIndex].tick >= frameDuration) {
                         effects[effectIndex].tick = 0;
                         ++effects[effectIndex].frame;
-                        effects[effectIndex].field0080 = 0;
+                        effects[effectIndex].collisionState = 0;
                         if (effects[effectIndex].frame >= frameCount) {
                             effects[effectIndex].frame = 0;
                         }
@@ -4752,7 +4752,7 @@ void Character21::Slot07()
                 if (effects[effectIndex].tick >= frameDuration) {
                     effects[effectIndex].tick = 0;
                     ++effects[effectIndex].frame;
-                    effects[effectIndex].field0080 = 0;
+                    effects[effectIndex].collisionState = 0;
                     if (effects[effectIndex].frame >= frameCount) {
                         RemoveLocalEffect((short)effectIndex);
                     }

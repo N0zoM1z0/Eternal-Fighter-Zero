@@ -5815,7 +5815,7 @@ void Character05::Slot06()
             effect.group = 0;
             effect.layer = 1;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
@@ -5825,7 +5825,7 @@ void Character05::Slot06()
             effect.y = -320.0;
             effect.group = 0;
             effect.layer = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (unsigned char)facing;
             effect.owner = 1;
             EmitLocalEffect(&effect);

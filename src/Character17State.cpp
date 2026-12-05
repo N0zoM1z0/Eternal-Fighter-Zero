@@ -5049,7 +5049,7 @@ void Character17::Slot06() {
                     gravity = 0.015;
                 }
                 if (animationFrame == 0xe) {
-                    effect.field0028 = 1;
+                    effect.castShadow = 1;
                     effect.type = 0x19c;
                     effect.x = (double)((int)positionX + (char)facing * 0x3c);
                     effect.y = (double)((int)positionY - 0x50);

@@ -4575,7 +4575,7 @@ void Character04::Slot06() {
                 effect.owner = 1;
                 effect.direction = 1;
                 effect.layer = 0;
-                effect.field0030 = 1;
+                effect.ignoreOwnerHitstun = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1a4;
                 effect.x = 0.0;
@@ -4584,7 +4584,7 @@ void Character04::Slot06() {
                 effect.owner = 1;
                 effect.direction = 1;
                 effect.layer = 1;
-                effect.field0030 = 1;
+                effect.ignoreOwnerHitstun = 1;
                 EmitLocalEffect(&effect);
                 return;
             }
@@ -4822,7 +4822,7 @@ void Character04::Slot06() {
             effect.type = 0x1ab;
             effect.x = (double)((int)positionX + (char)facing * 0x14);
             effect.y = 0.0;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             effect.direction = (char)facing;
             effect.group = '\x02';
             effect.owner = 1;
@@ -5014,7 +5014,7 @@ void Character04::Slot06() {
             effect.owner = 1;
             effect.layer = 0;
             effect.direction = (char)facing;
-            effect.field0030 = 300;
+            effect.ignoreOwnerHitstun = 300;
             EmitLocalEffect(&effect);
             C04->field3144 = 2;
         }
@@ -5071,7 +5071,7 @@ void Character04::Slot06() {
             effect.owner = 1;
             effect.layer = 0;
             effect.direction = (char)facing;
-            effect.field0030 = 300;
+            effect.ignoreOwnerHitstun = 300;
             EmitLocalEffect(&effect);
             C04->field3144 = 2;
         }
@@ -5128,7 +5128,7 @@ void Character04::Slot06() {
             effect.owner = 1;
             effect.layer = 0;
             effect.direction = (char)facing;
-            effect.field0030 = 300;
+            effect.ignoreOwnerHitstun = 300;
             EmitLocalEffect(&effect);
             C04->field3144 = 2;
         }

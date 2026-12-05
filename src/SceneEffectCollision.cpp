@@ -12,8 +12,8 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
     work.slot = &first->effects[index];
     work.attack = &first->sequences[work.slot->type].data[work.slot->frame];
     work.defense = &pose->frame;
-    if (work.slot->field0080 == 0 && (work.defense->frameFlags & 0x20) == 0 &&
-        work.slot->field0084 > 0 &&
+    if (work.slot->collisionState == 0 && (work.defense->frameFlags & 0x20) == 0 &&
+        work.slot->remainingHitCount > 0 &&
         !(second->throwInvulnerabilityFrames > 0 && (work.attack->attackFlags & 0x40) > 0) &&
         second->AirActionReady() == 0 && second->hitInvulnerabilityFrames == 0) {
         struct CollisionBoxes {
@@ -66,14 +66,14 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                             }
                         }
                         if (((work.defense->frameFlags & 0x400) > 0) && ((work.attack->attackFlags & 0x100) == 0)) {
-                            --work.slot->field0084;
-                            work.slot->field0080 = 2;
+                            --work.slot->remainingHitCount;
+                            work.slot->collisionState = 2;
                             first->attackCollisionResult = 6;
                             second->attackCollisionResult = 6;
                         } else if (((second->attackWasGuarded != 0) && (((second->guardInputFrames >= 0x1e) && (second->field013a == 0)) && (second->GuardInput(work.attack) != 0))) && ((work.attack->attackFlags & 0x80) == 0)) {
-                            work.slot->field0080 = 2;
+                            work.slot->collisionState = 2;
                             first->meter += work.attack->guardMeterGain;
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             second->outgoingPushbackActive = 1;
                             effect.owner = 0;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
@@ -98,9 +98,9 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                             second->attackWasGuarded = 0;
                             first->attackWasGuarded = 1;
                         } else if (((second->guardInputFrames >= 0x1e) && (second->positionY < 0.0)) && (second->CanGuard(work.attack, work.defense) != 0)) {
-                            work.slot->field0080 = 2;
+                            work.slot->collisionState = 2;
                             first->meter += work.attack->guardMeterGain;
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             second->outgoingPushbackActive = 1;
                             effect.owner = 0;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
@@ -120,9 +120,9 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                             second->hitstunFrames = 0x3c;
                             first->attackWasGuarded = 1;
                         } else if (((second->CanGuard(work.attack, work.defense) != 0) && (second->guardInputFrames >= 0x1e)) && ((second->positionY == 0.0) && ((second->actionState != 0xa8) && (second->actionState != 0xa9)))) {
-                            work.slot->field0080 = 2;
+                            work.slot->collisionState = 2;
                             first->meter += work.attack->guardMeterGain;
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             second->outgoingPushbackActive = 1;
                             effect.owner = 0;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
@@ -142,7 +142,7 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                             second->hitstunFrames = 0x3c;
                             first->attackWasGuarded = 1;
                         } else if (((work.defense->frameFlags & 0x200) > 0) && (((work.defense->attackFlags & 1) > 0) && ((work.attack->attackFlags & 1) > 0))) {
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             effect.owner = 0;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
                             effect.y = (double)((intersection.bottom + intersection.top) / 2);
@@ -166,7 +166,7 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                                 second->airActionGauge = 360.0f;
                             }
                         } else if (((work.defense->frameFlags & 0x200) > 0) && (((work.defense->attackFlags & 2) > 0) && ((work.attack->attackFlags & 2) > 0))) {
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             effect.owner = 0;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
                             effect.y = (double)((intersection.bottom + intersection.top) / 2);
@@ -190,7 +190,7 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                                 second->airActionGauge = 360.0f;
                             }
                         } else if (((work.defense->frameFlags & 0x200) > 0) && ((((work.defense->attackFlags & 4) > 0) && ((work.attack->attackFlags & 4) > 0)) && (second->positionY < 0.0))) {
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             effect.owner = 0;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
                             effect.y = (double)((intersection.bottom + intersection.top) / 2);
@@ -225,11 +225,11 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                             }
                             second->ResetPose();
                             second->facing = -work.slot->direction;
-                            work.slot->field0080 = 2;
-                            work.slot->field0086 = work.attack->attackerHitstopFrames;
+                            work.slot->collisionState = 2;
+                            work.slot->hitstopFrames = work.attack->attackerHitstopFrames;
                             second->hitstopFrames = work.attack->defenderHitstopFrames;
                             first->meter += work.attack->guardMeterGain;
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             second->outgoingPushbackActive = 0;
                             effect.owner = 0;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
@@ -285,13 +285,13 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                                     if (work.attack->airHitState > 0) second->actionState = work.attack->airHitState;
                                     else second->actionState = 59;
                                 }
-                                work.slot->field0080 = 3;
+                                work.slot->collisionState = 3;
                                 second->ResetPose();
                                 second->facing = -work.slot->direction;
                             } else {
                                 first->comboHitCount = 0;
                                 second->SetCharacterTint(0xe9,3);
-                                work.slot->field0080 = 7;
+                                work.slot->collisionState = 7;
                             }
                             if ((work.defense->frameFlags & 0x10) > 0) {
                                 first->comboHitCount = 0;
@@ -330,9 +330,9 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                             first->comboDisplayTimer = 0xb4;
                             first->comboDamage = second->damageTrailHealth - second->health;
                             first->meter += work.attack->hitMeterGain;
-                            work.slot->field0086 = work.attack->attackerHitstopFrames;
+                            work.slot->hitstopFrames = work.attack->attackerHitstopFrames;
                             second->hitstopFrames = work.attack->defenderHitstopFrames;
-                            --work.slot->field0084;
+                            --work.slot->remainingHitCount;
                             effect.owner = 0;
                             effect.type = (short)work.attack->hitEffectType;
                             effect.x = (double)((intersection.right + intersection.left) / 2);
@@ -369,23 +369,23 @@ void Scene3::ResolveEffectClash(Secondary *first, Secondary *second, int firstIn
     work.secondSlot = &second->effects[secondIndex];
     work.attack = &first->sequences[work.firstSlot->type].data[work.firstSlot->frame];
     work.defense = &second->sequences[work.secondSlot->type].data[work.secondSlot->frame];
-    if (work.firstSlot->field0080 == 0 && work.secondSlot->field0080 == 0 &&
-        work.firstSlot->field0084 > 0 && work.secondSlot->field0084 > 0 &&
+    if (work.firstSlot->collisionState == 0 && work.secondSlot->collisionState == 0 &&
+        work.firstSlot->remainingHitCount > 0 && work.secondSlot->remainingHitCount > 0 &&
         first->sequences[work.firstSlot->type].cancelRank > 0 &&
         second->sequences[work.secondSlot->type].cancelRank > 0) {
         work.firstBounds = TransformPoseBox(reinterpret_cast<const SecondaryPose *>(work.firstSlot), &work.attack->bodyBox);
         work.secondBounds = TransformPoseBox(reinterpret_cast<const SecondaryPose *>(work.secondSlot), &work.defense->bodyBox);
         if (BoxesOverlap(&work.firstBounds, &work.secondBounds) != 0) {
             if (second->sequences[work.secondSlot->type].cancelRank == first->sequences[work.firstSlot->type].cancelRank) {
-                work.firstSlot->field0080 = 4;
-                work.secondSlot->field0080 = 4;
+                work.firstSlot->collisionState = 4;
+                work.secondSlot->collisionState = 4;
             } else if (second->sequences[work.secondSlot->type].cancelRank > first->sequences[work.firstSlot->type].cancelRank) {
-                work.firstSlot->field0080 = 4;
+                work.firstSlot->collisionState = 4;
             } else if (second->sequences[work.secondSlot->type].cancelRank < first->sequences[work.firstSlot->type].cancelRank) {
-                work.secondSlot->field0080 = 4;
+                work.secondSlot->collisionState = 4;
             }
-            if (second->sequences[work.secondSlot->type].cancelRank > 1) --work.firstSlot->field0084;
-            if (first->sequences[work.firstSlot->type].cancelRank > 1) --work.secondSlot->field0084;
+            if (second->sequences[work.secondSlot->type].cancelRank > 1) --work.firstSlot->remainingHitCount;
+            if (first->sequences[work.firstSlot->type].cancelRank > 1) --work.secondSlot->remainingHitCount;
         }
     }
 }
@@ -404,7 +404,7 @@ void Scene3::ResolveEffectPair(Secondary *first, Secondary *second, int firstInd
     work.secondSlot = &second->effects[secondIndex];
     work.attack = &first->sequences[work.firstSlot->type].data[work.firstSlot->frame];
     work.defense = &second->sequences[work.secondSlot->type].data[work.secondSlot->frame];
-    if (work.firstSlot->field0080 == 0 && work.firstSlot->field0084 > 0 && (work.attack->attackFlags & 0x40) == 0) {
+    if (work.firstSlot->collisionState == 0 && work.firstSlot->remainingHitCount > 0 && (work.attack->attackFlags & 0x40) == 0) {
         struct CollisionBoxes {
             int overlap[4][5];
             SurfaceRect defenseBoxes[5], attackBoxes[4];
@@ -443,10 +443,10 @@ void Scene3::ResolveEffectPair(Secondary *first, Secondary *second, int firstInd
                         }
                     }
                     if ((work.defense->frameFlags & 0x10) == 0) {
-                        --work.firstSlot->field0084;
-                        work.firstSlot->field0080 = 5;
+                        --work.firstSlot->remainingHitCount;
+                        work.firstSlot->collisionState = 5;
                     }
-                    work.secondSlot->field0080 = 5;
+                    work.secondSlot->collisionState = 5;
                     if ((work.defense->frameFlags & 0x2000) > 0) {
                         // This path overwrites the live effect frame with the character frame.
                         *work.defense = second->sequences[second->actionState].data[second->animationFrame];
@@ -579,7 +579,7 @@ void Scene3::ResolveBodyEffect(Secondary *first, Secondary *second, BattleCollis
                         --first->remainingHitCount;
                         first->attackCollisionResult = 5;
                     }
-                    work.slot->field0080 = 5;
+                    work.slot->collisionState = 5;
                     if ((boxes.defense.frameFlags & 0x2000) > 0) {
                         // Body attacks replace only the local defense copy.
                         boxes.defense = secondPose->frame;

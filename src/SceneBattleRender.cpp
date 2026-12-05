@@ -441,7 +441,7 @@ void Scene3::RenderShadows()
         int offset;
     } work;
     for (work.player = 0; work.player < 2; ++work.player) {
-        if (secondary[work.player]->field0060 != 0) {
+        if (secondary[work.player]->castShadow != 0) {
             work.frame = &secondary[work.player]->patterns[secondary[work.player]->actionState].frames[secondary[work.player]->animationFrame];
             if (work.frame->v < work.frame->height) {
                 work.height = work.frame->v;
@@ -467,8 +467,8 @@ void Scene3::RenderShadows()
         }
         work.effect = secondary[work.player]->effectRead;
         while (work.effect != secondary[work.player]->effectWrite) {
-            if (secondary[work.player]->effectActive[work.effect] != 0 && secondary[work.player]->effects[work.effect].field0058 != 0 &&
-                (secondary[work.player]->effects[work.effect].field008c != 0 || contextOwner->state1420e == 0)) {
+            if (secondary[work.player]->effectActive[work.effect] != 0 && secondary[work.player]->effects[work.effect].castShadow != 0 &&
+                (secondary[work.player]->effects[work.effect].visibleDuringFreeze != 0 || contextOwner->state1420e == 0)) {
                 work.frame = &secondary[work.player]->patterns[secondary[work.player]->effects[work.effect].type].frames[secondary[work.player]->effects[work.effect].frame];
                 if (work.frame->v < work.frame->height) {
                     work.height = work.frame->v;

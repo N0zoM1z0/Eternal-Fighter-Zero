@@ -4961,7 +4961,7 @@ void Character20::Slot06()
             effect.group = 2;
             effect.owner = 1;
             effect.layer = 1;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
         }
         ++frameTick;
@@ -5799,7 +5799,7 @@ void Character20::Slot06()
                 effect.owner = 1;
                 effect.direction = 1;
                 effect.payload = 1;
-                effect.field0030 = 1;
+                effect.ignoreOwnerHitstun = 1;
                 EmitLocalEffect(&effect);
             }
             if (animationFrame == 8) {

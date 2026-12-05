@@ -6147,7 +6147,7 @@ void Character14::Slot06() {
             effect.group = 0;
             effect.owner = 1;
             effect.direction = (char)facing;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1b4;
@@ -6156,7 +6156,7 @@ void Character14::Slot06() {
             effect.group = 0;
             effect.owner = 1;
             effect.direction = (char)facing;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1b5;
@@ -6165,7 +6165,7 @@ void Character14::Slot06() {
             effect.group = 0;
             effect.owner = 1;
             effect.direction = -(char)facing;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1b6;
@@ -6174,7 +6174,7 @@ void Character14::Slot06() {
             effect.group = 0;
             effect.owner = 1;
             effect.direction = -(char)facing;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 0;
             EmitLocalEffect(&effect);
         }

@@ -247,8 +247,8 @@ void Secondary::InitializeState()
     trail.held = 0;
     field30f0 = 0;
     field30ec = 0;
-    field0058 = 0;
-    field0060 = 1;
+    blendMode = 0;
+    castShadow = 1;
     field30dc = 0;
     field30d4 = 0;
     field30d8 = 0;
@@ -350,9 +350,9 @@ void Secondary::UpdateMovement()
         if (positionY > 0.0) positionY = 0.0;
     }
     while (i != effectWrite) {
-        if (effectActive[i] != 0 && (hitstunFrames <= 0 || effects[i].field0088 != 0)
-        && effects[i].field0086 == 0 && (*opponentSlot)->hitstunFrames == 0) {
-            effects[i].x += (effects[i].vx + 0.0 * effects[i].field0070) * effects[i].direction;
+        if (effectActive[i] != 0 && (hitstunFrames <= 0 || effects[i].ignoreOwnerHitstun != 0)
+        && effects[i].hitstopFrames == 0 && (*opponentSlot)->hitstunFrames == 0) {
+            effects[i].x += (effects[i].vx + 0.0 * effects[i].unusedVelocityX) * effects[i].direction;
             effects[i].y = effects[i].y + effects[i].vy;
         }
         ++i;
@@ -397,8 +397,8 @@ void Secondary::UpdateTimers()
         i = effectRead;
         while (i != effectWrite) {
             if (effectActive[i] != 0) {
-                if (effects[i].field0086 > 0) --effects[i].field0086;
-                else effects[i].field0086 = 0;
+                if (effects[i].hitstopFrames > 0) --effects[i].hitstopFrames;
+                else effects[i].hitstopFrames = 0;
             }
             ++i;
             if (i >= 64) i = 0;
@@ -978,8 +978,8 @@ void Secondary::Render(int offsetX, int offsetY)
                     destination.bottom = frame.height + destination.top;
                     if (destination.top < 240) {
                         if (field30bc == 0) {
-                            if (field0058 == 3) videoOwner->DrawCharacterSpecial(destination, surfaces[frame.texture], source, colorKey, facing == -1);
-                            else if (field0058 > 0) videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1, field0058 - 1);
+                            if (blendMode == 3) videoOwner->DrawCharacterSpecial(destination, surfaces[frame.texture], source, colorKey, facing == -1);
+                            else if (blendMode > 0) videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1, blendMode - 1);
                             else videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1);
                         } else {
                             videoOwner->DrawCharacterTint(destination, surfaces[frame.texture], source, colorKey, facing == -1, tint30b8);
@@ -1064,15 +1064,15 @@ void Secondary::EmitLocalEffect(SecondaryEffectSpawn *spawn)
     effects[effectWrite].palette = spawn->palette;
     effects[effectWrite].payload = spawn->payload;
     effects[effectWrite].layer = spawn->layer;
-    effects[effectWrite].field0058 = spawn->field0028;
-    effects[effectWrite].field0088 = spawn->field0030;
-    effects[effectWrite].field008c = 0;
+    effects[effectWrite].castShadow = spawn->castShadow;
+    effects[effectWrite].ignoreOwnerHitstun = spawn->ignoreOwnerHitstun;
+    effects[effectWrite].visibleDuringFreeze = 0;
     effects[effectWrite].bounds = spawn->bounds;
-    effects[effectWrite].field0080 = 0;
-    effects[effectWrite].field0084 = 0;
-    effects[effectWrite].field0086 = 0;
-    effects[effectWrite].field0070 = 0.0;
-    effects[effectWrite].field0078 = 0.0;
+    effects[effectWrite].collisionState = 0;
+    effects[effectWrite].remainingHitCount = 0;
+    effects[effectWrite].hitstopFrames = 0;
+    effects[effectWrite].unusedVelocityX = 0.0;
+    effects[effectWrite].unusedVelocityY = 0.0;
     AdvanceEffectWrite();
 }
 
@@ -1120,8 +1120,8 @@ void Secondary::ResetLocalEffectSpawn(SecondaryEffectSpawn *spawn)
     spawn->group = 0;
     spawn->palette = 255;
     spawn->payload = 0;
-    spawn->field0028 = 0;
-    spawn->field0030 = 0;
+    spawn->castShadow = 0;
+    spawn->ignoreOwnerHitstun = 0;
     spawn->bounds.top = 0;
     spawn->bounds.bottom = 0;
     spawn->bounds.left = 0;
@@ -1141,7 +1141,7 @@ void Secondary::RenderLocalEffects(int offsetX, int offsetY, unsigned char layer
                     i = effectRead;
                     while (i != effectWrite) {
                         if (effectActive[i] != 0 && layer == effects[i].layer
-                        && (effects[i].field008c != 0 || contextOwner->state1420e == 0)) {
+                        && (effects[i].visibleDuringFreeze != 0 || contextOwner->state1420e == 0)) {
                             frame = &patterns[effects[i].type].frames[effects[i].frame];
                             source = MakeSurfaceRect(0, 0, frame->width, frame->height);
                             if (effects[i].direction == -1) {

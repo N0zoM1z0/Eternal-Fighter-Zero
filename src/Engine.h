@@ -140,14 +140,14 @@ struct SecondaryEffectSlot {
     char group;
     unsigned char layer;
     unsigned char unknown_0052[2];
-    int payload, field0058;
+    int payload, castShadow;
     SurfaceRect bounds;
     unsigned char palette;
     unsigned char unknown_006d[3];
-    double field0070, field0078;
-    int field0080;
-    short field0084, field0086;
-    int field0088, field008c;
+    double unusedVelocityX, unusedVelocityY;
+    int collisionState;
+    short remainingHitCount, hitstopFrames;
+    int ignoreOwnerHitstun, visibleDuringFreeze;
     unsigned char unknown_0090[8];
     void SetVelocityPolar(double, double);
 };
@@ -161,14 +161,23 @@ struct SecondaryEffectSpawn {
     int facing;
     char group;
     unsigned char layer;
-    int payload, field0028;
+    int payload, castShadow;
     unsigned char palette;
-    int field0030;
+    int ignoreOwnerHitstun;
     SurfaceRect bounds;
 };
 typedef char SecondaryEffectSpawnLayout[(sizeof(SecondaryEffectSpawn) == 0x48) ? 1 : -1];
 typedef char SecondarySequenceLayout[(sizeof(SecondarySequence) == 0x8) ? 1 : -1];
-typedef char SecondaryEffectSlotLayout[(sizeof(SecondaryEffectSlot) == 0x98 && offsetof(SecondaryEffectSlot, direction) == 0x48) ? 1 : -1];
+typedef char SecondaryEffectSlotLayout[(
+    sizeof(SecondaryEffectSlot) == 0x98 &&
+    offsetof(SecondaryEffectSlot, direction) == 0x48 &&
+    offsetof(SecondaryEffectSlot, castShadow) == 0x58 &&
+    offsetof(SecondaryEffectSlot, collisionState) == 0x80 &&
+    offsetof(SecondaryEffectSlot, remainingHitCount) == 0x84 &&
+    offsetof(SecondaryEffectSlot, hitstopFrames) == 0x86 &&
+    offsetof(SecondaryEffectSlot, ignoreOwnerHitstun) == 0x88 &&
+    offsetof(SecondaryEffectSlot, visibleDuringFreeze) == 0x8c
+) ? 1 : -1];
 class CharacterStatistics {
 public:
     int values[8];
@@ -193,13 +202,20 @@ public:
     double velocityX, velocityY, horizontalDeceleration, gravity;
     char facing;
     unsigned char unknown_0051[0x7];
-    char field0058;
+    char blendMode;
     unsigned char unknown_0059[0x7];
     double VectorAngle(double, double);
-    int field0060;
+    int castShadow;
     unsigned char unknown_0064[0x14];
 };
-typedef char SecondaryPoseLayout[(sizeof(SecondaryPose) == 0x70 && offsetof(SecondaryPose, actionState) == 0x00 && offsetof(SecondaryPose, animationFrame) == 0x02 && offsetof(SecondaryPose, frameTick) == 0x04) ? 1 : -1];
+typedef char SecondaryPoseLayout[(
+    sizeof(SecondaryPose) == 0x70 &&
+    offsetof(SecondaryPose, actionState) == 0x00 &&
+    offsetof(SecondaryPose, animationFrame) == 0x02 &&
+    offsetof(SecondaryPose, frameTick) == 0x04 &&
+    offsetof(SecondaryPose, blendMode) == 0x50 &&
+    offsetof(SecondaryPose, castShadow) == 0x58
+) ? 1 : -1];
 class Secondary : public SecondaryPose {
 public:
     virtual void ResetPose();

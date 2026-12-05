@@ -5186,7 +5186,7 @@ void Character01::Slot06() {
             effect.group = '\x02';
             effect.layer = 0;
             effect.palette = 0xff;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             effect.owner = 1;
             EmitLocalEffect(&effect);
         }

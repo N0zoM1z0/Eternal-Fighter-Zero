@@ -34,7 +34,7 @@ void Character21::InitializeState()
     effect.group = 0;
     effect.payload = 0;
     effect.layer = 0;
-    effect.field0028 = 1;
+    effect.castShadow = 1;
     effect.owner = 1;
     effect.direction = (unsigned char)facing;
     EmitLocalEffect(&effect);

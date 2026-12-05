@@ -3559,7 +3559,7 @@ void Character10::Slot06()
             effect.x = (double)((int)positionX + (int)facing * 14);
             effect.y = (double)((int)positionY - 41);
             effect.group = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 0;
             effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
@@ -3586,7 +3586,7 @@ void Character10::Slot06()
             effect.x = (double)((int)positionX + (int)facing * 14);
             effect.y = (double)((int)positionY - 41);
             effect.group = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 0;
             effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
@@ -3625,7 +3625,7 @@ void Character10::Slot06()
             effect.type = 0x193;
             effect.x = (double)((int)positionX + (int)facing * 14);
             effect.y = (double)((int)positionY - 41);
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.group = 0;
             effect.layer = 0;
             effect.direction = (unsigned char)facing;
@@ -4608,7 +4608,7 @@ void Character10::Slot06()
                 effect.x = (double)((int)positionX + (int)facing * 30);
                 effect.y = (double)((int)positionY - 50);
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.layer = 0;
                 effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
@@ -4870,7 +4870,7 @@ void Character10::Slot06()
             effect.y = (double)((int)positionY - 41);
             effect.group = 0;
             effect.layer = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             pendingCharacterSoundSlot = 0;
@@ -4896,7 +4896,7 @@ void Character10::Slot06()
             effect.x = (double)((int)positionX + (int)facing * 14);
             effect.y = (double)((int)positionY - 41);
             effect.group = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 0;
             effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
@@ -4993,7 +4993,7 @@ void Character10::Slot06()
             effect.y = (double)((int)positionY - 41);
             effect.group = 0;
             effect.layer = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             pendingCharacterSoundSlot = 0;
@@ -5042,7 +5042,7 @@ void Character10::Slot06()
             effect.y = (double)((int)positionY - 41);
             effect.group = 0;
             effect.layer = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             pendingCharacterSoundSlot = 0;
@@ -5384,7 +5384,7 @@ void Character10::Slot06()
                     effect.y = (double)(int)positionY;
                     effect.group = 0;
                     effect.layer = 0;
-                    effect.field0028 = 1;
+                    effect.castShadow = 1;
                     effect.direction = (unsigned char)facing;
                     EmitLocalEffect(&effect);
                 }

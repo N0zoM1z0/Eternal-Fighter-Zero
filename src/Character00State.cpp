@@ -4101,7 +4101,7 @@ void Character00::Slot06() {
             effect.y = (double)((int)positionY - 0x2c);
             effect.direction = (char)facing;
             effect.layer = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.owner = 1;
             effect.group = 0;
             EmitLocalEffect(&effect);
@@ -4163,7 +4163,7 @@ void Character00::Slot06() {
             effect.layer = 0;
             effect.group = 0;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x191;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
@@ -4253,7 +4253,7 @@ void Character00::Slot06() {
             effect.layer = 0;
             effect.group = 0;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x191;
             effect.x = (double)((int)positionX + (char)facing * 0x4b);
@@ -4936,7 +4936,7 @@ void Character00::Slot06() {
             effect.group = 0;
             effect.owner = 1;
             effect.layer = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1a7;
             effect.group = '\x02';
@@ -4989,7 +4989,7 @@ void Character00::Slot06() {
             effect.group = 0;
             effect.owner = 1;
             effect.layer = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1a7;
             effect.group = '\x02';
@@ -5046,7 +5046,7 @@ void Character00::Slot06() {
             effect.group = 0;
             effect.owner = 1;
             effect.layer = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1a7;
             effect.group = '\x02';

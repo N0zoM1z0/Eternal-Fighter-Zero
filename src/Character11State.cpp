@@ -3750,7 +3750,7 @@ void Character11::Slot06()
                     effect.owner = 1;
                     effect.direction = (char)facing;
                     effect.layer = 0;
-                    effect.field0028 = 1;
+                    effect.castShadow = 1;
                     EmitLocalEffect(&effect);
                 }
                 if (animationFrame == 5) {
@@ -7191,7 +7191,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7203,7 +7203,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7219,7 +7219,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7232,7 +7232,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7248,7 +7248,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7260,7 +7260,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7281,7 +7281,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7293,7 +7293,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7309,7 +7309,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7321,7 +7321,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b9;
                 effect.layer = 0;
@@ -7341,7 +7341,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 effect.type = 0x1b7;
                 effect.x = (double)((int)(*opponentSlot)->positionX - (char)facing * 0x3c);
@@ -7349,7 +7349,7 @@ void Character11::Slot06()
                 effect.direction = (char)facing;
                 effect.layer = 1;
                 effect.group = 0;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 (*opponentSlot)->actionState = 99;
                 pendingCharacterSoundSlot = 9;

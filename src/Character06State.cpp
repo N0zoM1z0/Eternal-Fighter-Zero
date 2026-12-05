@@ -5355,7 +5355,7 @@ void Character06::Slot06() {
             effect.direction = (char)facing;
             effect.group = '\x02';
             effect.layer = 1;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
         } else if (animationFrame == 3) {
             // Later ticks of frame 3 keep the single effect.
@@ -5639,7 +5639,7 @@ void Character06::Slot06() {
             effect.direction = (char)facing;
             effect.group = '\x02';
             effect.layer = 1;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
         }
         ++field313c;
@@ -5675,7 +5675,7 @@ void Character06::Slot06() {
                 effect.direction = (char)facing;
                 effect.group = 0;
                 effect.layer = 0;
-                effect.field0030 = 1;
+                effect.ignoreOwnerHitstun = 1;
                 pendingCharacterSoundSlot = 2;
                 EmitLocalEffect(&effect);
             }

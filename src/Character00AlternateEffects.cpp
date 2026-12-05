@@ -16,8 +16,8 @@ void Character00::UpdateAlternateEffects() {
     i = (int)effectRead;
     EffectSpawn effect;
     while (i != effectWrite) {
-        if (effectActive[i] != 0 && effects[i].field0086 == 0 &&
-        (hitstunFrames == 0 || (hitstunFrames > 0 && effects[i].field0088 != 0))) {
+        if (effectActive[i] != 0 && effects[i].hitstopFrames == 0 &&
+        (hitstunFrames == 0 || (hitstunFrames > 0 && effects[i].ignoreOwnerHitstun != 0))) {
             unsigned short frameDuration = patterns[effects[i].type].frames[effects[i].frame].duration;
             unsigned short frameCount = patterns[effects[i].type].count;
             ResetLocalEffectSpawn(&effect);
@@ -25,13 +25,13 @@ void Character00::UpdateAlternateEffects() {
 
             case 400:
                 if (C00->field314c[i] == 0) {
-                    effects[i].field0084 = 99;
+                    effects[i].remainingHitCount = 99;
                     ++C00->field314c[i];
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                 }
                 if (C00->field324c[i] >= 15) {
                     C00->field324c[i] = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                 }
                 C00->field324c[i] = C00->field324c[i] + 1;
                 effects[i].vx = 3.0;
@@ -79,9 +79,9 @@ void Character00::UpdateAlternateEffects() {
                 effect.layer = 1;
                 contextOwner->EmitEffect(&effect);
                 if (C00->field314c[i] == 0) {
-                    effects[i].field0084 = 99;
+                    effects[i].remainingHitCount = 99;
                     ++C00->field314c[i];
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                 }
                 effects[i].vx = 3.0;
                 effects[i].vy = 1.8;
@@ -102,14 +102,14 @@ void Character00::UpdateAlternateEffects() {
                     ++effects[i].frame;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                     }
                 }
                 break;
 
             case 0x192:
                 if (effects[i].frame == 1) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if ((effects[i].frame < 0xc) && ((unsigned short)RandomRange(0,100) < 10)) {
                     effect.type = 0x1ab;
@@ -124,7 +124,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -155,7 +155,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -176,7 +176,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -185,19 +185,19 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x195:
                 if ((0x31 < actionState) && (actionState < 0x96)) {
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (C00->field314c[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,10) * 0.1;
                     effects[i].vy = -2.0 - (double)(unsigned short)RandomRange(0,10) * 0.1;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                     ++C00->field314c[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (effects[i].vy + effects[i].y > 0.0 && effects[i].group == 0) {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].group = 1;
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
@@ -221,7 +221,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -230,19 +230,19 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x196:
                 if ((0x31 < actionState) && (actionState < 0x96)) {
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (C00->field314c[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,5) * 0.1;
                     effects[i].vy = -2.3 - (double)(unsigned short)RandomRange(0,10) * 0.1;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                     ++C00->field314c[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (effects[i].vy + effects[i].y > 0.0 && effects[i].group == 0) {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].group = 1;
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
@@ -266,7 +266,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -275,19 +275,19 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x197:
                 if ((0x31 < actionState) && (actionState < 0x96)) {
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (C00->field314c[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,4) * 0.1;
                     effects[i].vy = -2.5 - (double)(unsigned short)RandomRange(0,10) * 0.1;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                     ++C00->field314c[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (effects[i].vy + effects[i].y > 0.0 && effects[i].group == 0) {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].group = 1;
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
@@ -311,7 +311,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -320,19 +320,19 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x198:
                 if ((0x31 < actionState) && (actionState < 0x96)) {
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (C00->field314c[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,0xd) * 0.1;
                     effects[i].vy = 1.7 - (double)(unsigned short)RandomRange(0,10) * 0.1;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                     ++C00->field314c[i];
                 }
                 effects[i].vy = effects[i].vy + 0.035;
                 if (effects[i].vy + effects[i].y > 0.0 && effects[i].group == 0) {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].group = 1;
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
@@ -356,7 +356,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -365,7 +365,7 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x199:
                 if ((0x31 < actionState) && (actionState < 0x96)) {
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (C00->field314c[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,10) * 0.1;
@@ -377,7 +377,7 @@ void Character00::UpdateAlternateEffects() {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].y = 0.0;
                     effects[i].group = 1;
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (effects[i].vy + effects[i].y > 0.0 && effects[i].group == 1) {
                     RemoveLocalEffect((short)i);
@@ -387,7 +387,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -396,7 +396,7 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x19a:
                 if ((0x31 < actionState) && (actionState < 0x96)) {
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (C00->field314c[i] == 0) {
                     effects[i].vx = (double)(unsigned short)RandomRange(0,10) * 0.1;
@@ -408,7 +408,7 @@ void Character00::UpdateAlternateEffects() {
                     effects[i].vy = -effects[i].vy * 0.5;
                     effects[i].y = 0.0;
                     effects[i].group = 1;
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                 }
                 if (effects[i].vy + effects[i].y > 0.0 && effects[i].group == 1) {
                     RemoveLocalEffect((short)i);
@@ -418,7 +418,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -430,7 +430,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -442,7 +442,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -451,13 +451,13 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x19d:
                 if (C00->field314c[i] == 0) {
-                    effects[i].field0084 = 99;
+                    effects[i].remainingHitCount = 99;
                     ++C00->field314c[i];
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                 }
                 if (C00->field324c[i] >= 15) {
                     C00->field324c[i] = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                 }
                 C00->field324c[i] = C00->field324c[i] + 1;
                 effects[i].vx = 3.0;
@@ -498,7 +498,7 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x19e:
-                effects[i].field0084 = 1;
+                effects[i].remainingHitCount = 1;
                 if (((effects[i].frame == 4) && (effects[i].tick == 0)) && (effects[i].y > -10.0)) {
                     effect.type = 0x19e;
                     effect.x = (double)(int)((effects[i].x + 60.0) - (double)(unsigned short)RandomRange(0,0x78));
@@ -522,7 +522,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -571,9 +571,9 @@ void Character00::UpdateAlternateEffects() {
                     effects[i].tick = 0;
                     ++effects[i].frame;
                     if ((effects[i].frame == 1) || (effects[i].frame == 5)) {
-                        effects[i].field0084 = 1;
+                        effects[i].remainingHitCount = 1;
                     }
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -636,9 +636,9 @@ void Character00::UpdateAlternateEffects() {
                     effects[i].tick = 0;
                     ++effects[i].frame;
                     if ((effects[i].frame == 1) || (effects[i].frame == 5)) {
-                        effects[i].field0084 = 1;
+                        effects[i].remainingHitCount = 1;
                     }
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -715,9 +715,9 @@ void Character00::UpdateAlternateEffects() {
                     effects[i].tick = 0;
                     ++effects[i].frame;
                     if ((effects[i].frame == 1) || (effects[i].frame == 5)) {
-                        effects[i].field0084 = 1;
+                        effects[i].remainingHitCount = 1;
                     }
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -738,7 +738,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -747,7 +747,7 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x1a6:
                 if (effects[i].frame == 1) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if ((effects[i].frame < 0xc) && ((unsigned short)RandomRange(0,100) < 0x14)) {
                     effect.type = 0x1ab;
@@ -762,7 +762,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -771,7 +771,7 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x1a9:
                 if (effects[i].frame == 1) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if ((effects[i].frame < 0xc) && ((unsigned short)RandomRange(0,100) < 0x14)) {
                     effect.type = 0x1ab;
@@ -786,7 +786,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -795,7 +795,7 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x1aa:
                 if (effects[i].frame == 1) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if ((effects[i].frame < 0xc) && ((unsigned short)RandomRange(0,100) < 0x14)) {
                     effect.type = 0x1ab;
@@ -810,7 +810,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -836,9 +836,9 @@ void Character00::UpdateAlternateEffects() {
                         effects[i].tick = 0;
                         ++effects[i].frame;
                         if ((effects[i].frame == 1) || (effects[i].frame == 5)) {
-                            effects[i].field0084 = 1;
+                            effects[i].remainingHitCount = 1;
                         }
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -870,7 +870,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -893,7 +893,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -956,7 +956,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         if (C00->field314c[i] < 3) {
                             effects[i].frame = 0;
@@ -1000,7 +1000,7 @@ void Character00::UpdateAlternateEffects() {
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -1010,7 +1010,7 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x1ef:
                 effects[i].vx = -0.02;
-                effects[i].field008c = 30000;
+                effects[i].visibleDuringFreeze = 30000;
                 ++effects[i].tick;
                 if (actionState != 0x57) {
                     RemoveLocalEffect((short)i);
@@ -1018,7 +1018,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -1107,7 +1107,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -1140,7 +1140,7 @@ void Character00::UpdateAlternateEffects() {
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -1174,7 +1174,7 @@ void Character00::UpdateAlternateEffects() {
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -1189,7 +1189,7 @@ void Character00::UpdateAlternateEffects() {
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }

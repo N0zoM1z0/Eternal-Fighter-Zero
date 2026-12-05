@@ -3799,7 +3799,7 @@ void Character03::Slot06()
                 effect.owner = 1;
                 effect.layer = 1;
                 effect.direction = (unsigned char)facing;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 pendingContextSoundSlot = 21;
             }
@@ -3829,7 +3829,7 @@ void Character03::Slot06()
                 effect.owner = 1;
                 effect.layer = 1;
                 effect.direction = (unsigned char)facing;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 pendingContextSoundSlot = 21;
             }
@@ -3871,7 +3871,7 @@ void Character03::Slot06()
                 effect.owner = 1;
                 effect.layer = 1;
                 effect.direction = (unsigned char)facing;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 pendingContextSoundSlot = 21;
             }
@@ -4215,7 +4215,7 @@ void Character03::Slot06()
                 effect.owner = 1;
                 effect.layer = 1;
                 effect.direction = (unsigned char)facing;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 EmitLocalEffect(&effect);
                 pendingContextSoundSlot = 21;
             }

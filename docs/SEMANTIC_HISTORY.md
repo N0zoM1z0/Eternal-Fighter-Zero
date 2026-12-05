@@ -103,3 +103,41 @@ Append-only record of semantic and readability batches on the
 - Verification: full 191-TU rebuild (`build_objects.py`) + `make_order.py` +
   `link_product.py` + `placement.py` + `compare_image.py -v` +
   `link_reordered.py` + `check_pi.py` + `scripts/ci.py`.
+
+### Batch 4: `SecondaryEffectSlot`, `SecondaryEffectSpawn`, and `SecondaryPose` — 2026-12-05
+
+- Scope: `src/Engine.h`, `workbench/shiori-state/Engine.h`, and 53 `src/*.cpp`
+  files (3,604 changed lines).
+- Observed & corroborated:
+  - `SecondaryEffectSlot::field0058` / `SecondaryEffectSpawn::field0028` (`int`)
+    -> `castShadow`, and `SecondaryPose::field0060` (`int`) -> `castShadow`:
+    gates `DrawShadowSurface` for fighters and local effects in
+    `SceneBattleRender.cpp:444,470`.
+  - `SecondaryEffectSlot::field0070` / `field0078` (`double`) ->
+    `unusedVelocityX` / `unusedVelocityY` (zero-initialized; `field0070` is
+    multiplied by `0.0` in `Secondary.cpp:355`).
+  - `SecondaryEffectSlot::field0080` (`int`, 1,459 occ) -> `collisionState`
+    (`0` active, `1` hit-triggered, `2` hit/guard/clash consumed).
+  - `SecondaryEffectSlot::field0084` (`short`, 654 occ) -> `remainingHitCount`
+    (decremented per hit/guard/clash in `SceneEffectCollision.cpp`).
+  - `SecondaryEffectSlot::field0086` (`short`) -> `hitstopFrames` (set from
+    `attackerHitstopFrames`, decremented in `Secondary::UpdateTimers`).
+  - `SecondaryEffectSlot::field0088` / `SecondaryEffectSpawn::field0030` (`int`,
+    391 occ) -> `ignoreOwnerHitstun` (allows effects to tick while owner
+    `hitstunFrames > 0`).
+  - `SecondaryEffectSlot::field008c` (`int`) -> `visibleDuringFreeze` (set to
+    `30000`/`3` on super-flash/cut-in effects, tested against
+    `contextOwner->state1420e` in `Secondary.cpp` and `SceneBattleRender.cpp`).
+  - `SecondaryPose::field0058` (`char`) -> `blendMode` (`0` normal, `1..2`
+    `DrawBlendedSurface`, `3` `DrawCharacterSpecial` in `Secondary.cpp`).
+  - Synced `workbench/shiori-state/Engine.h` `SecondaryPose::field0020..field0048`
+    to `positionX`, `positionY`, `velocityX`, `velocityY`,
+    `horizontalDeceleration`, `gravity` (matching `src/Engine.h`) and updated
+    `src/Character08StateUpdate.cpp`.
+- Layout assertions expanded: `SecondaryEffectSlotLayout`, `SecondaryPoseLayout`.
+- Debt impact: `15,995` -> `12,018` occurrences (`315` -> `300` distinct;
+  `-86.6%` cumulative).
+- Verification: 6-TU smoke compile (`Secondary`, `SceneEffectCollision`,
+  `SceneBattleRender`, `Character08StateUpdate`, `Character06Effects`,
+  `Character01Effects`) + `link_product.py` + `compare_image.py -v` -> 0
+  differing bytes in `.text`, `.data`, `.rsrc`.

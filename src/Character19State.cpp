@@ -5244,7 +5244,7 @@ void Character19::Slot06()
                     spawn.layer = 1;
                     spawn.facing = (this->facing != 1);
                     spawn.direction = (unsigned char)this->facing;
-                    spawn.field0028 = 1;
+                    spawn.castShadow = 1;
                     spawn.owner = 1;
                     this->EmitLocalEffect(&spawn);
 
@@ -5283,7 +5283,7 @@ void Character19::Slot06()
                     spawn.layer = 1;
                     spawn.facing = (this->facing != 1);
                     spawn.direction = (unsigned char)this->facing;
-                    spawn.field0028 = 1;
+                    spawn.castShadow = 1;
                     spawn.owner = 1;
                     this->EmitLocalEffect(&spawn);
 
@@ -5322,7 +5322,7 @@ void Character19::Slot06()
                     spawn.layer = 1;
                     spawn.facing = (this->facing != 1);
                     spawn.direction = (unsigned char)this->facing;
-                    spawn.field0028 = 1;
+                    spawn.castShadow = 1;
                     spawn.owner = 1;
                     this->EmitLocalEffect(&spawn);
 
@@ -5359,7 +5359,7 @@ void Character19::Slot06()
                 spawn.layer = 1;
                 spawn.facing = (this->facing != 1);
                 spawn.direction = (unsigned char)this->facing;
-                spawn.field0028 = 0;
+                spawn.castShadow = 0;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
             }
@@ -5372,7 +5372,7 @@ void Character19::Slot06()
                 spawn.layer = 1;
                 spawn.facing = (this->facing != 1);
                 spawn.direction = (unsigned char)this->facing;
-                spawn.field0028 = 0;
+                spawn.castShadow = 0;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
 
@@ -5422,7 +5422,7 @@ void Character19::Slot06()
                 spawn.owner = 1;
                 spawn.facing = (this->facing != 1);
                 spawn.direction = (unsigned char)this->facing;
-                spawn.field0028 = 0;
+                spawn.castShadow = 0;
                 this->EmitLocalEffect(&spawn);
             }
 
@@ -5480,7 +5480,7 @@ void Character19::Slot06()
                 spawn.group = 2;
                 spawn.layer = 0;
                 spawn.palette = 0xff;
-                spawn.field0030 = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 spawn.owner = 1;
                 this->EmitLocalEffect(&spawn);
             }
@@ -5756,7 +5756,7 @@ void Character19::Slot06()
                 spawn.owner = 1;
                 spawn.payload = 1;
                 spawn.direction = 1;
-                spawn.field0030 = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
 
                 spawn.type = 0x1b5;
@@ -5767,7 +5767,7 @@ void Character19::Slot06()
                 spawn.owner = 1;
                 spawn.payload = 1;
                 spawn.direction = 1;
-                spawn.field0030 = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
 
                 spawn.type = 0x1b6;
@@ -5778,7 +5778,7 @@ void Character19::Slot06()
                 spawn.owner = 1;
                 spawn.payload = 1;
                 spawn.direction = 1;
-                spawn.field0030 = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
                 this->pendingCharacterSoundSlot = 11;
             }
@@ -5799,7 +5799,7 @@ void Character19::Slot06()
                 spawn.layer = 1;
                 spawn.owner = 1;
                 spawn.direction = 1;
-                spawn.field0030 = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
                 (*this->opponentSlot)->contextOwner->state1420e = 0;
             }
@@ -5815,7 +5815,7 @@ void Character19::Slot06()
                 spawn.layer = 1;
                 spawn.owner = 1;
                 spawn.direction = 1;
-                spawn.field0030 = 1;
+                spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
 
                 spawn.x = this->positionX + 40.0;
@@ -5895,7 +5895,7 @@ void Character19::Slot06()
                             spawn.layer = 1;
                             spawn.owner = 1;
                             spawn.direction = this->facing;
-                            spawn.field0030 = 1;
+                            spawn.ignoreOwnerHitstun = 1;
                             this->EmitLocalEffect(&spawn);
                         }
 

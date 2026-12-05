@@ -593,7 +593,7 @@ void Scene9::PrepareResults()
         secondary[0]->field30bc = 0;
         secondary[0]->trail.pending = 0;
         secondary[0]->trail.held = 0;
-        secondary[0]->field0058 = 0;
+        secondary[0]->blendMode = 0;
         secondary[0]->outgoingPushbackVelocityX = 0.0;
         secondary[1]->outgoingPushbackVelocityX = 0.0;
     } else {
@@ -606,7 +606,7 @@ void Scene9::PrepareResults()
         secondary[1]->field30bc = 0;
         secondary[1]->trail.pending = 0;
         secondary[1]->trail.held = 0;
-        secondary[1]->field0058 = 0;
+        secondary[1]->blendMode = 0;
         secondary[0]->outgoingPushbackVelocityX = 0.0;
         secondary[1]->outgoingPushbackVelocityX = 0.0;
     }

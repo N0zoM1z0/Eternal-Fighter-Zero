@@ -97,7 +97,7 @@ void Character23::InitializeState()
     spawn.y = -320.0;
     spawn.group = 0;
     spawn.layer = 1;
-    spawn.field0028 = 1;
+    spawn.castShadow = 1;
     spawn.owner = 1;
     spawn.direction = facing;
     EmitLocalEffect(&spawn);

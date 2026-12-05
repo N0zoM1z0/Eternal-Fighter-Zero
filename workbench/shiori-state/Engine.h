@@ -130,14 +130,14 @@ struct SecondaryEffectSlot {
     char group;
     unsigned char layer;
     unsigned char unknown_0052[2];
-    int payload, field0058;
+    int payload, castShadow;
     SurfaceRect bounds;
     unsigned char palette;
     unsigned char unknown_006d[3];
-    double field0070, field0078;
-    int field0080;
-    short field0084, field0086;
-    int field0088, field008c;
+    double unusedVelocityX, unusedVelocityY;
+    int collisionState;
+    short remainingHitCount, hitstopFrames;
+    int ignoreOwnerHitstun, visibleDuringFreeze;
     unsigned char unknown_0090[8];
 };
 struct SecondaryEffectSpawn {
@@ -151,10 +151,10 @@ struct SecondaryEffectSpawn {
     char group;
     unsigned char layer;
     unsigned char unknown_0022[2];
-    int payload, field0028;
+    int payload, castShadow;
     unsigned char palette;
     unsigned char unknown_002d[3];
-    int field0030;
+    int ignoreOwnerHitstun;
     SurfaceRect bounds;
 };
 class CharacterStatistics {
@@ -175,14 +175,14 @@ public:
     unsigned short surfaceCount;
     unsigned char colorKey;
     unsigned char unknown_001b[5];
-    double field0020;
-    double field0028;
-    double field0030, field0038, field0040, field0048;
+    double positionX;
+    double positionY;
+    double velocityX, velocityY, horizontalDeceleration, gravity;
     char facing;
     unsigned char unknown_0051[0x7];
-    char field0058;
+    char blendMode;
     unsigned char unknown_0059[0x7];
-    int field0060;
+    int castShadow;
     unsigned char unknown_0064[0x14];
 };
 class Secondary : public SecondaryPose {

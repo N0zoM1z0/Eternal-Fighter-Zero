@@ -16,7 +16,7 @@ void Character18::Slot06() {
     default:
         velocityX = 0.0;
         velocityY = 0.0;
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -30,7 +30,7 @@ void Character18::Slot06() {
 
     case 1:
         dashMomentumFlag = 0;
-        field0058 = 0;
+        blendMode = 0;
         velocityX = 0.8;
         velocityY = 0.0;
         ++frameTick;
@@ -45,7 +45,7 @@ void Character18::Slot06() {
 
     case 2:
         dashMomentumFlag = 0;
-        field0058 = 0;
+        blendMode = 0;
         velocityX = -0.8;
         velocityY = 0.0;
         ++frameTick;
@@ -61,7 +61,7 @@ void Character18::Slot06() {
     case 3:
         velocityX = 0.0;
         velocityY = 0.0;
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         FaceOpponent();
         ++frameTick;
@@ -75,7 +75,7 @@ void Character18::Slot06() {
         return;
 
     case 4:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             if ((unsigned char)dashMomentumFlag == 0) {
                 FaceOpponent();
@@ -112,7 +112,7 @@ void Character18::Slot06() {
         return;
 
     case 5:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             if ((unsigned char)dashMomentumFlag == 0) {
                 FaceOpponent();
@@ -149,7 +149,7 @@ void Character18::Slot06() {
         return;
 
     case 6:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             if ((unsigned char)dashMomentumFlag == 0) {
                 FaceOpponent();
@@ -182,7 +182,7 @@ void Character18::Slot06() {
         return;
 
     case 7:
-        field0058 = 0;
+        blendMode = 0;
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -199,7 +199,7 @@ void Character18::Slot06() {
         return;
 
     case 8:
-        field0058 = 0;
+        blendMode = 0;
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -216,7 +216,7 @@ void Character18::Slot06() {
         return;
 
     case 9:
-        field0058 = 0;
+        blendMode = 0;
         velocityY = velocityY + gravity;
         dashMomentumFlag = 0;
         if (gravity == 0.0) {
@@ -239,7 +239,7 @@ void Character18::Slot06() {
         return;
 
     case 13:
-        field0058 = 0;
+        blendMode = 0;
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
@@ -260,7 +260,7 @@ void Character18::Slot06() {
 
     case 14:
         gravity = 0.043;
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityY = -3.0;
             velocityX = 0.0;
@@ -287,7 +287,7 @@ void Character18::Slot06() {
 
     case 15:
         gravity = 0.043;
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityY = -3.0;
             velocityX = 1.0;
@@ -313,7 +313,7 @@ void Character18::Slot06() {
 
     case 16:
         gravity = 0.043;
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityY = -3.0;
             velocityX = -1.0;
@@ -339,7 +339,7 @@ void Character18::Slot06() {
         return;
 
     case 20:
-        field0058 = 0;
+        blendMode = 0;
         velocityY = velocityY + gravity;
         dashMomentumFlag = 0;
         if (gravity == 0.0) {
@@ -390,7 +390,7 @@ void Character18::Slot06() {
         return;
 
     case 50:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -429,7 +429,7 @@ void Character18::Slot06() {
         return;
 
     case 51:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -468,7 +468,7 @@ void Character18::Slot06() {
         return;
 
     case 52:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -507,7 +507,7 @@ void Character18::Slot06() {
         return;
 
     case 53:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -546,7 +546,7 @@ void Character18::Slot06() {
         return;
 
     case 54:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -585,7 +585,7 @@ void Character18::Slot06() {
         return;
 
     case 55:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -624,7 +624,7 @@ void Character18::Slot06() {
         return;
 
     case 56:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -660,7 +660,7 @@ void Character18::Slot06() {
         return;
 
     case 57:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -696,7 +696,7 @@ void Character18::Slot06() {
         return;
 
     case 58:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -732,7 +732,7 @@ void Character18::Slot06() {
         return;
 
     case 59:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -779,7 +779,7 @@ void Character18::Slot06() {
         return;
 
     case 60:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -826,7 +826,7 @@ void Character18::Slot06() {
         return;
 
     case 61:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -873,7 +873,7 @@ void Character18::Slot06() {
         return;
 
     case 62:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -914,7 +914,7 @@ void Character18::Slot06() {
         return;
 
     case 63:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -955,7 +955,7 @@ void Character18::Slot06() {
         return;
 
     case 64:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1007,7 +1007,7 @@ void Character18::Slot06() {
         return;
 
     case 65:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1059,7 +1059,7 @@ void Character18::Slot06() {
         return;
 
     case 66:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1105,7 +1105,7 @@ void Character18::Slot06() {
         return;
 
     case 67:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1151,7 +1151,7 @@ void Character18::Slot06() {
         return;
 
     case 68:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 1.5;
         }
@@ -1191,7 +1191,7 @@ void Character18::Slot06() {
         return;
 
     case 69:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 1.5;
         }
@@ -1226,7 +1226,7 @@ void Character18::Slot06() {
         return;
 
     case 70:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1268,7 +1268,7 @@ void Character18::Slot06() {
         return;
 
     case 71:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1309,7 +1309,7 @@ void Character18::Slot06() {
         return;
 
     case 72:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1337,7 +1337,7 @@ void Character18::Slot06() {
         return;
 
     case 73:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1365,7 +1365,7 @@ void Character18::Slot06() {
         return;
 
     case 74:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1390,7 +1390,7 @@ void Character18::Slot06() {
         return;
 
     case 75:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -1431,7 +1431,7 @@ void Character18::Slot06() {
         return;
 
     case 76:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -1472,7 +1472,7 @@ void Character18::Slot06() {
         return;
 
     case 77:
-        field0058 = 0;
+        blendMode = 0;
         if (icActive != 0) {
             icGauge = icGauge - 0.6;
         }
@@ -1510,7 +1510,7 @@ void Character18::Slot06() {
         return;
 
     case 81:
-        field0058 = 0;
+        blendMode = 0;
         if ((char)icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1553,7 +1553,7 @@ void Character18::Slot06() {
         return;
 
     case 82:
-        field0058 = 0;
+        blendMode = 0;
         if ((char)icActive != 0) {
             icGauge = icGauge - 0.8;
         }
@@ -1602,7 +1602,7 @@ void Character18::Slot06() {
         return;
 
     case 83:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1656,7 +1656,7 @@ void Character18::Slot06() {
         return;
 
     case 84:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1710,7 +1710,7 @@ void Character18::Slot06() {
         return;
 
     case 85:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1756,7 +1756,7 @@ void Character18::Slot06() {
         return;
 
     case 86:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
@@ -1846,7 +1846,7 @@ void Character18::Slot06() {
         return;
 
     case 97:
-        field0058 = 0;
+        blendMode = 0;
         velocityX = 0.0;
         velocityY = 0.0;
         if ((animationFrame == 0) && (frameTick == 0)) {
@@ -1871,7 +1871,7 @@ void Character18::Slot06() {
         return;
 
     case 98:
-        field0058 = 0;
+        blendMode = 0;
         velocityX = 0.0;
         velocityY = 0.0;
         if ((animationFrame == 0) && (frameTick == 0)) {
@@ -1896,7 +1896,7 @@ void Character18::Slot06() {
         return;
 
     case 99:
-        field0058 = 0;
+        blendMode = 0;
         if (((0 < health) && (99 < frameTick)) && (animationFrame == 0)) {
             actionState = 0x60;
             ResetPose();
@@ -2338,10 +2338,10 @@ void Character18::Slot06() {
             velocityX = 1.5;
         }
         if ((animationFrame == 5) && (frameTick == 0)) {
-            field0058 = 1;
+            blendMode = 1;
         }
         if ((animationFrame == 6) && (frameTick == 0)) {
-            field0058 = 3;
+            blendMode = 3;
         }
         dashMomentumFlag = 1;
         ++frameTick;
@@ -2355,12 +2355,12 @@ void Character18::Slot06() {
         }
         if ((inputX == facing) && (field313c >= 42)) {
             actionState = 0xb2;
-            field0058 = 1;
+            blendMode = 1;
             ResetPose();
         }
         if ((inputX != facing) && (field313c >= 24)) {
             actionState = 0xb2;
-            field0058 = 1;
+            blendMode = 1;
             ResetPose();
         }
         return;
@@ -2388,16 +2388,16 @@ void Character18::Slot06() {
             frameTick = 0;
             ++animationFrame;
             if (animationFrame == 4) {
-                field0058 = 1;
+                blendMode = 1;
             }
             if (animationFrame == 5) {
-                field0058 = 3;
+                blendMode = 3;
             }
             if (animationFrame == 7) {
-                field0058 = 1;
+                blendMode = 1;
             }
             if (animationFrame == 8) {
-                field0058 = 0;
+                blendMode = 0;
             }
             if (animationFrame == 0xc) {
                 animationFrame -= 2;
@@ -2494,7 +2494,7 @@ void Character18::Slot06() {
         return;
 
     case 167:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -2536,7 +2536,7 @@ void Character18::Slot06() {
         return;
 
     case 168:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
@@ -2568,7 +2568,7 @@ void Character18::Slot06() {
         return;
 
     case 169:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
@@ -2600,7 +2600,7 @@ void Character18::Slot06() {
         return;
 
     case 170:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             field3138 = (int)(velocityX * 100.0);
             field313c = (int)(velocityY * 100.0);
@@ -2715,7 +2715,7 @@ void Character18::Slot06() {
             frameTick = 0;
             ++animationFrame;
             if (animationFrame == 1) {
-                field0058 = 0;
+                blendMode = 0;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 0;
@@ -2778,7 +2778,7 @@ void Character18::Slot06() {
                 field3458 = 0;
             }
         }
-        field0058 = 0;
+        blendMode = 0;
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
             frameTick = 0;
@@ -2797,7 +2797,7 @@ void Character18::Slot06() {
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 1.5;
         }
-        field0058 = 0;
+        blendMode = 0;
         if (field3458 <= 0) {
             gravity = 0.035;
             ResetPose();
@@ -2860,7 +2860,7 @@ void Character18::Slot06() {
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = -1.5;
         }
-        field0058 = 0;
+        blendMode = 0;
         if (field3458 <= 0) {
             gravity = 0.035;
             ResetPose();
@@ -2952,7 +2952,7 @@ void Character18::Slot06() {
         return;
 
     case 200:
-        field0058 = 0;
+        blendMode = 0;
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -3008,7 +3008,7 @@ void Character18::Slot06() {
         return;
 
     case 201:
-        field0058 = 0;
+        blendMode = 0;
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -3064,7 +3064,7 @@ void Character18::Slot06() {
         return;
 
     case 202:
-        field0058 = 0;
+        blendMode = 0;
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -3104,7 +3104,7 @@ void Character18::Slot06() {
         return;
 
     case 203:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
         }
@@ -3151,7 +3151,7 @@ void Character18::Slot06() {
         return;
 
     case 204:
-        field0058 = 0;
+        blendMode = 0;
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -3208,7 +3208,7 @@ void Character18::Slot06() {
         return;
 
     case 205:
-        field0058 = 0;
+        blendMode = 0;
         if ((unsigned char)dashMomentumFlag == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -3265,7 +3265,7 @@ void Character18::Slot06() {
         return;
 
     case 206:
-        field0058 = 0;
+        blendMode = 0;
         if ((((unsigned char)dashMomentumFlag == 0) && (animationFrame == 0)) && (frameTick == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -3325,7 +3325,7 @@ void Character18::Slot06() {
         return;
 
     case 207:
-        field0058 = 0;
+        blendMode = 0;
         if (field3458 == 0) {
             velocityY = velocityY + gravity;
         }
@@ -3402,7 +3402,7 @@ void Character18::Slot06() {
         return;
 
     case 208:
-        field0058 = 0;
+        blendMode = 0;
         if (field3458 == 0) {
             velocityY = velocityY + gravity;
         }
@@ -3479,7 +3479,7 @@ void Character18::Slot06() {
         return;
 
     case 209:
-        field0058 = 0;
+        blendMode = 0;
         if (field3458 == 0) {
             velocityY = velocityY + gravity;
         }
@@ -3563,7 +3563,7 @@ void Character18::Slot06() {
         return;
 
     case 210:
-        field0058 = 0;
+        blendMode = 0;
         if (field3458 == 0) {
             velocityY = velocityY + gravity;
         }
@@ -3770,7 +3770,7 @@ void Character18::Slot06() {
     case 220:
         velocityX = 0.0;
         velocityY = 0.0;
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if (((animationFrame == 1) && (frameTick == 0)) && ((*opponentSlot)->positionY == 0.0)) {
             remainingHitCount = 1;
@@ -3826,7 +3826,7 @@ void Character18::Slot06() {
             effect.y = 0.0;
             effect.group = 0;
             effect.layer = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x1c9;
@@ -3834,7 +3834,7 @@ void Character18::Slot06() {
             effect.y = 0.0;
             effect.group = 0;
             effect.layer = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x1ca;
@@ -3842,7 +3842,7 @@ void Character18::Slot06() {
             effect.y = 0.0;
             effect.group = 0;
             effect.layer = 0;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
         }
@@ -3882,7 +3882,7 @@ void Character18::Slot06() {
             pendingContextSoundSlot = 0x15;
             remainingHitCount = 1;
         }
-        if (((char)field0058 == '\x03') || ((char)field0058 == 1)) {
+        if (((char)blendMode == '\x03') || ((char)blendMode == 1)) {
             hitInvulnerabilityFrames = 2;
         }
         ++frameTick;
@@ -3901,14 +3901,14 @@ void Character18::Slot06() {
                 effect.direction = (char)facing;
                 EmitLocalEffect(&effect);
             }
-            if ((char)field0058 == 1) {
-                field0058 = 0;
+            if ((char)blendMode == 1) {
+                blendMode = 0;
             }
-            if ((char)field0058 == '\x03') {
-                field0058 = 1;
+            if ((char)blendMode == '\x03') {
+                blendMode = 1;
             }
             if (animationFrame >= timing.animationFrameCount) {
-                field0058 = 0;
+                blendMode = 0;
                 actionState = 0;
                 ResetPose();
             }
@@ -3956,7 +3956,7 @@ void Character18::Slot06() {
                 pendingContextSoundSlot = 0x14;
                 remainingHitCount = 1;
             }
-            if (((char)field0058 == '\x03') || ((char)field0058 == 1)) {
+            if (((char)blendMode == '\x03') || ((char)blendMode == 1)) {
                 hitInvulnerabilityFrames = 2;
             }
             ++frameTick;
@@ -3966,11 +3966,11 @@ void Character18::Slot06() {
                 if (animationFrame == 1) {
                     attackCollisionResult = 0;
                 }
-                if ((char)field0058 == 1) {
-                    field0058 = 0;
+                if ((char)blendMode == 1) {
+                    blendMode = 0;
                 }
-                if ((char)field0058 == '\x03') {
-                    field0058 = 1;
+                if ((char)blendMode == '\x03') {
+                    blendMode = 1;
                 }
                 if (animationFrame >= timing.animationFrameCount) {
                     actionState = 0;
@@ -4005,7 +4005,7 @@ void Character18::Slot06() {
             pendingContextSoundSlot = 0x14;
             remainingHitCount = 1;
         }
-        if (((char)field0058 == '\x03') || ((char)field0058 == 1)) {
+        if (((char)blendMode == '\x03') || ((char)blendMode == 1)) {
             hitInvulnerabilityFrames = 2;
         }
         ++frameTick;
@@ -4015,11 +4015,11 @@ void Character18::Slot06() {
             if (animationFrame == 1) {
                 attackCollisionResult = 0;
             }
-            if ((char)field0058 == 1) {
-                field0058 = 0;
+            if ((char)blendMode == 1) {
+                blendMode = 0;
             }
-            if ((char)field0058 == '\x03') {
-                field0058 = 1;
+            if ((char)blendMode == '\x03') {
+                blendMode = 1;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 0;
@@ -4051,7 +4051,7 @@ void Character18::Slot06() {
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
         }
-        if (((char)field0058 == '\x03') || ((char)field0058 == 1)) {
+        if (((char)blendMode == '\x03') || ((char)blendMode == 1)) {
             hitInvulnerabilityFrames = 2;
         }
         ++frameTick;
@@ -4061,14 +4061,14 @@ void Character18::Slot06() {
             if (animationFrame == 1) {
                 attackCollisionResult = 0;
             }
-            if ((char)field0058 == 1) {
-                field0058 = 0;
+            if ((char)blendMode == 1) {
+                blendMode = 0;
             }
-            if ((char)field0058 == '\x03') {
-                field0058 = 1;
+            if ((char)blendMode == '\x03') {
+                blendMode = 1;
             }
             if (animationFrame >= timing.animationFrameCount) {
-                field0058 = 0;
+                blendMode = 0;
                 actionState = 3;
                 ResetPose();
             }
@@ -4114,7 +4114,7 @@ void Character18::Slot06() {
                 effect.direction = (char)facing;
                 EmitLocalEffect(&effect);
             }
-            if (((char)field0058 == '\x03') || ((char)field0058 == 1)) {
+            if (((char)blendMode == '\x03') || ((char)blendMode == 1)) {
                 hitInvulnerabilityFrames = 2;
             }
             ++frameTick;
@@ -4124,11 +4124,11 @@ void Character18::Slot06() {
                 if (animationFrame == 1) {
                     attackCollisionResult = 0;
                 }
-                if ((char)field0058 == 1) {
-                    field0058 = 0;
+                if ((char)blendMode == 1) {
+                    blendMode = 0;
                 }
-                if ((char)field0058 == '\x03') {
-                    field0058 = 1;
+                if ((char)blendMode == '\x03') {
+                    blendMode = 1;
                 }
                 if (animationFrame >= timing.animationFrameCount) {
                     actionState = 3;
@@ -4154,7 +4154,7 @@ void Character18::Slot06() {
             actionState = 0xd;
             return;
         }
-        if (((char)field0058 == '\x03') || ((char)field0058 == 1)) {
+        if (((char)blendMode == '\x03') || ((char)blendMode == 1)) {
             hitInvulnerabilityFrames = 2;
         }
         ++frameTick;
@@ -4164,16 +4164,16 @@ void Character18::Slot06() {
             if (animationFrame == 1) {
                 attackCollisionResult = 3;
             }
-            if ((char)field0058 == 1) {
-                field0058 = 0;
+            if ((char)blendMode == 1) {
+                blendMode = 0;
             }
             if (animationFrame == 2) {
                 velocityY = -1.3;
                 velocityX = 1.0;
                 gravity = 0.02;
             }
-            if ((char)field0058 == '\x03') {
-                field0058 = 1;
+            if ((char)blendMode == '\x03') {
+                blendMode = 1;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 animationFrame -= 2;
@@ -4258,7 +4258,7 @@ void Character18::Slot06() {
         return;
 
     case 250:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4311,7 +4311,7 @@ void Character18::Slot06() {
         return;
 
     case 251:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4364,7 +4364,7 @@ void Character18::Slot06() {
         return;
 
     case 252:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             StartTrail(3);
@@ -4418,7 +4418,7 @@ void Character18::Slot06() {
         return;
 
     case 253:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4446,7 +4446,7 @@ void Character18::Slot06() {
         return;
 
     case 254:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4474,7 +4474,7 @@ void Character18::Slot06() {
         return;
 
     case 255:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4515,7 +4515,7 @@ void Character18::Slot06() {
         return;
 
     case 256:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4575,7 +4575,7 @@ void Character18::Slot06() {
         return;
 
     case 257:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4635,7 +4635,7 @@ void Character18::Slot06() {
         return;
 
     case 258:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4695,7 +4695,7 @@ void Character18::Slot06() {
         return;
 
     case 259:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4733,7 +4733,7 @@ void Character18::Slot06() {
         return;
 
     case 260:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4771,7 +4771,7 @@ void Character18::Slot06() {
         return;
 
     case 261:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -4823,7 +4823,7 @@ void Character18::Slot06() {
         return;
 
     case 262:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -4869,7 +4869,7 @@ void Character18::Slot06() {
         return;
 
     case 263:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -4915,7 +4915,7 @@ void Character18::Slot06() {
         return;
 
     case 264:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             StartTrail(3);
             velocityX = 0.0;
@@ -4963,7 +4963,7 @@ void Character18::Slot06() {
         return;
 
     case 265:
-        field0058 = 0;
+        blendMode = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
             velocityY = 0.0;
@@ -4997,13 +4997,13 @@ void Character18::Slot06() {
         return;
 
     case 266:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
-            field0058 = 2;
+            blendMode = 2;
         }
         if ((animationFrame == 9) && (frameTick == 0)) {
             pendingCharacterSoundSlot = 0xe;
@@ -5015,7 +5015,7 @@ void Character18::Slot06() {
             velocityX = 0.0;
         }
         if ((animationFrame == 0x17) && (frameTick == 0)) {
-            field0058 = 0;
+            blendMode = 0;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -5030,13 +5030,13 @@ void Character18::Slot06() {
         return;
 
     case 267:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
-            field0058 = 2;
+            blendMode = 2;
         }
         if ((animationFrame == 9) && (frameTick == 0)) {
             pendingCharacterSoundSlot = 0xe;
@@ -5048,7 +5048,7 @@ void Character18::Slot06() {
             velocityX = 0.0;
         }
         if ((animationFrame == 0x17) && (frameTick == 0)) {
-            field0058 = 0;
+            blendMode = 0;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -5063,13 +5063,13 @@ void Character18::Slot06() {
         return;
 
     case 268:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
-            field0058 = 2;
+            blendMode = 2;
         }
         if ((animationFrame == 9) && (frameTick == 0)) {
             pendingCharacterSoundSlot = 0xe;
@@ -5078,7 +5078,7 @@ void Character18::Slot06() {
             velocityX = 0.0;
         }
         if ((animationFrame == 0x17) && (frameTick == 0)) {
-            field0058 = 0;
+            blendMode = 0;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -5098,7 +5098,7 @@ void Character18::Slot06() {
         return;
 
     case 269:
-        field0058 = 0;
+        blendMode = 0;
         airDashCount = 1;
         airActionCount = 1;
         if ((animationFrame == 0) && (frameTick == 0)) {
@@ -5106,7 +5106,7 @@ void Character18::Slot06() {
             velocityY = 0.0;
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
-            field0058 = 2;
+            blendMode = 2;
         }
         if ((animationFrame == 9) && (frameTick == 0)) {
             pendingCharacterSoundSlot = 0xe;
@@ -5118,7 +5118,7 @@ void Character18::Slot06() {
             velocityX = 0.0;
         }
         if ((animationFrame == 0x17) && (frameTick == 0)) {
-            field0058 = 0;
+            blendMode = 0;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -5136,7 +5136,7 @@ void Character18::Slot06() {
         return;
 
     case 270:
-        field0058 = 0;
+        blendMode = 0;
         airDashCount = 1;
         airActionCount = 1;
         if ((animationFrame == 0) && (frameTick == 0)) {
@@ -5144,7 +5144,7 @@ void Character18::Slot06() {
             velocityY = 0.0;
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
-            field0058 = 2;
+            blendMode = 2;
         }
         if ((animationFrame == 9) && (frameTick == 0)) {
             pendingCharacterSoundSlot = 0xe;
@@ -5156,7 +5156,7 @@ void Character18::Slot06() {
             velocityX = 0.0;
         }
         if ((animationFrame == 0x17) && (frameTick == 0)) {
-            field0058 = 0;
+            blendMode = 0;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -5174,7 +5174,7 @@ void Character18::Slot06() {
         return;
 
     case 271:
-        field0058 = 0;
+        blendMode = 0;
         airDashCount = 1;
         airActionCount = 1;
         if ((animationFrame == 0) && (frameTick == 0)) {
@@ -5182,7 +5182,7 @@ void Character18::Slot06() {
             velocityY = 0.0;
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
-            field0058 = 2;
+            blendMode = 2;
         }
         if ((animationFrame == 9) && (frameTick == 0)) {
             pendingCharacterSoundSlot = 0xe;
@@ -5192,7 +5192,7 @@ void Character18::Slot06() {
             field3458 = 0;
         }
         if ((animationFrame == 0x17) && (frameTick == 0)) {
-            field0058 = 0;
+            blendMode = 0;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -5211,7 +5211,7 @@ void Character18::Slot06() {
         return;
 
     case 300:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -5263,7 +5263,7 @@ void Character18::Slot06() {
         return;
 
     case 301:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -5315,7 +5315,7 @@ void Character18::Slot06() {
         return;
 
     case 302:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -5368,7 +5368,7 @@ void Character18::Slot06() {
         return;
 
     case 303:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
@@ -5391,7 +5391,7 @@ void Character18::Slot06() {
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
             effect.type = 0x1b8;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.x = (double)(int)(*opponentSlot)->positionX;
             effect.y = -480.0;
             effect.direction = (char)facing;
@@ -5419,7 +5419,7 @@ void Character18::Slot06() {
         return;
 
     case 304:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
@@ -5442,7 +5442,7 @@ void Character18::Slot06() {
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
             effect.type = 0x1b8;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.x = (double)(int)(*opponentSlot)->positionX;
             effect.y = -480.0;
             effect.direction = (char)facing;
@@ -5470,7 +5470,7 @@ void Character18::Slot06() {
         return;
 
     case 305:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             velocityX = 0.0;
@@ -5497,7 +5497,7 @@ void Character18::Slot06() {
         }
         if ((animationFrame == 8) && (frameTick == 0)) {
             effect.type = 0x1b8;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.x = (double)(int)(*opponentSlot)->positionX;
             effect.y = -480.0;
             effect.direction = (char)facing;
@@ -5591,7 +5591,7 @@ void Character18::Slot06() {
             effect.y = 0.0;
             effect.group = 0;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 0;
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
@@ -5679,7 +5679,7 @@ void Character18::Slot06() {
             effect.y = 0.0;
             effect.group = 0;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.layer = 0;
             effect.direction = (char)facing;
             EmitLocalEffect(&effect);
@@ -6112,7 +6112,7 @@ void Character18::Slot06() {
         return;
 
     case 313:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -6166,7 +6166,7 @@ void Character18::Slot06() {
         return;
 
     case 314:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -6423,7 +6423,7 @@ void Character18::Slot06() {
         return;
 
     case 316:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();
@@ -6476,7 +6476,7 @@ void Character18::Slot06() {
         return;
 
     case 317:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if (animationFrame > 19 && (velocityY = velocityY + 0.035, positionY + velocityY > 0.0)) {
             positionY = 0.0;
@@ -6508,7 +6508,7 @@ void Character18::Slot06() {
             // Preserve both original owner stores around this emission.
             effect.owner = 1;
             effect.type = 0x1d0;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             effect.x = (double)((int)(char)facing << 1) + positionX;
             effect.y = positionY - 29.0;
             effect.owner = 1;
@@ -6534,7 +6534,7 @@ void Character18::Slot06() {
         return;
 
     case 318:
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if (animationFrame > 19 && (velocityY = velocityY + 0.035, positionY + velocityY > 0.0)) {
             positionY = 0.0;
@@ -6566,7 +6566,7 @@ void Character18::Slot06() {
             // Preserve both original owner stores around this emission.
             effect.owner = 1;
             effect.type = 0x1d2;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             effect.x = (double)((int)(char)facing << 1) + positionX;
             effect.y = positionY - 29.0;
             effect.owner = 1;
@@ -6595,7 +6595,7 @@ void Character18::Slot06() {
         if (4 < animationFrame) {
             contextOwner->SetSceneTimer(0xf);
         }
-        field0058 = 0;
+        blendMode = 0;
         dashMomentumFlag = 0;
         if (animationFrame > 19 && (velocityY = velocityY + 0.035, positionY + velocityY > 0.0)) {
             positionY = 0.0;
@@ -6628,7 +6628,7 @@ void Character18::Slot06() {
             // Preserve both original owner stores around this emission.
             effect.owner = 1;
             effect.type = 0x1d5;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             effect.x = (double)((int)(char)facing << 1) + positionX;
             effect.y = positionY - 29.0;
             effect.owner = 1;

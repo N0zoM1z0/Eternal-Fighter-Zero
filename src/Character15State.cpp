@@ -7516,7 +7516,7 @@ void Character15::Slot06()
             effect.owner = 1;
             effect.layer = 1;
             effect.direction = (unsigned char)facing;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
         }
         if ((animationFrame == 7) && ((unsigned short)frameTick == 0)) {

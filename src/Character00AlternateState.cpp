@@ -4887,7 +4887,7 @@ void Character00::UpdateAlternateState() {
             effect.group = 0;
             effect.owner = 1;
             effect.layer = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1a7;
             effect.group = '\x02';
@@ -4944,7 +4944,7 @@ void Character00::UpdateAlternateState() {
             effect.group = 0;
             effect.owner = 1;
             effect.layer = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
             effect.type = 0x1a7;
             effect.group = '\x02';

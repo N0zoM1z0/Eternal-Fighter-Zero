@@ -9,8 +9,8 @@ void Character02::Slot07()
     i = (int)effectRead;
     EffectSpawn effect;
     while (i != effectWrite) {
-        if (effectActive[i] != 0 && effects[i].field0086 == 0 &&
-            (hitstunFrames == 0 || (hitstunFrames > 0 && effects[i].field0088 != 0))) {
+        if (effectActive[i] != 0 && effects[i].hitstopFrames == 0 &&
+            (hitstunFrames == 0 || (hitstunFrames > 0 && effects[i].ignoreOwnerHitstun != 0))) {
             unsigned short frameDuration = patterns[effects[i].type].frames[effects[i].frame].duration;
             unsigned short frameCount = patterns[effects[i].type].count;
             ResetLocalEffectSpawn(&effect);
@@ -19,21 +19,21 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 4.0;
                     effects[i].vy = 2.0;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 ++effects[i].tick;
-                if (((effects[i].field0080 == 3) || (effects[i].y >= 0.0)) && (field314c[i] == 0)) {
+                if (((effects[i].collisionState == 3) || (effects[i].y >= 0.0)) && (field314c[i] == 0)) {
                     effects[i].frame = 1;
                     field314c[i] = 1;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                 }
-                if ((effects[i].field0080 == 2) || (effects[i].field0080 == 4)) {
+                if ((effects[i].collisionState == 2) || (effects[i].collisionState == 4)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -1.0;
                     effects[i].vy = -2.0;
                     effects[i].type = 0x194;
@@ -41,7 +41,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -55,21 +55,21 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 4.0;
                     effects[i].vy = 1.3;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 ++effects[i].tick;
-                if (((effects[i].field0080 == 3) || (effects[i].y >= 0.0)) && (field314c[i] == 0)) {
+                if (((effects[i].collisionState == 3) || (effects[i].y >= 0.0)) && (field314c[i] == 0)) {
                     effects[i].frame = 1;
                     field314c[i] = 1;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                 }
-                if ((effects[i].field0080 == 2) || (effects[i].field0080 == 4)) {
+                if ((effects[i].collisionState == 2) || (effects[i].collisionState == 4)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -1.0;
                     effects[i].vy = -2.0;
                     effects[i].type = 0x194;
@@ -77,7 +77,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -91,29 +91,29 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 4.0;
                     effects[i].vy = 2.0;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 ++effects[i].tick;
-                if (((effects[i].field0080 == 3) || (effects[i].y >= 0.0)) && (field314c[i] == 0)) {
+                if (((effects[i].collisionState == 3) || (effects[i].y >= 0.0)) && (field314c[i] == 0)) {
                     effects[i].frame = 1;
                     field314c[i] = 1;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = 0.0;
                     effects[i].vy = 0.0;
                 }
-                if (effects[i].field0080 == 4) {
+                if (effects[i].collisionState == 4) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vy = -2.0;
                     effects[i].vx = -1.0;
                     effects[i].type = 0x194;
                 }
-                if (effects[i].field0080 == 2) {
+                if (effects[i].collisionState == 2) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = 0.2;
                     effects[i].vy = -3.5;
                     effects[i].type = 0x193;
@@ -121,7 +121,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -134,21 +134,21 @@ void Character02::Slot07()
             case 0x193:
                 effects[i].vy = effects[i].vy + 0.04;
                 if (effects[i].vy > 0.0) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 ++effects[i].tick;
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
                 }
-                if ((1 < effects[i].field0080) || (effects[i].y > 0.0)) {
+                if ((1 < effects[i].collisionState) || (effects[i].y > 0.0)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vy = -2.0;
                     effects[i].type = 0x194;
                 }
@@ -161,7 +161,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -175,13 +175,13 @@ void Character02::Slot07()
                 effects[i].vx = 0.0;
                 effects[i].vy = -8.0;
                 if (effects[i].tick == 0) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (effects[i].y < -1000.0) {
                     effects[i].group = 0;
 
                     if ((unsigned short)RandomRange(0, 100) < 0x32) {
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         effects[i].type = 0x197;
                         effects[i].frame = 0;
                         effects[i].tick = 0;
@@ -213,7 +213,7 @@ void Character02::Slot07()
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             RemoveLocalEffect((short)i);
                         }
@@ -232,7 +232,7 @@ void Character02::Slot07()
                     effects[i].vy = 0.0;
                 }
                 if (effects[i].frame == 0) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if ((effects[i].y >= (double)(field314c[i] - 15)) && (effects[i].frame == 0)) {
                     effects[i].frame = 1;
@@ -242,7 +242,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -260,7 +260,7 @@ void Character02::Slot07()
                     effects[i].vy = 0.0;
                 }
                 if (effects[i].frame == 0) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if ((effects[i].y >= (double)(field314c[i] - 15)) && (effects[i].frame == 0)) {
                     effects[i].frame = 1;
@@ -270,7 +270,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -288,7 +288,7 @@ void Character02::Slot07()
                     effects[i].vy = 0.0;
                 }
                 if (effects[i].frame == 0) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if ((effects[i].y >= (double)(field314c[i] - 15)) && (effects[i].frame == 0)) {
                     effects[i].frame = 1;
@@ -298,7 +298,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }
@@ -309,7 +309,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 1.5;
                     if (field314c[i] == 0) {
-                        effects[i].field0084 = 1;
+                        effects[i].remainingHitCount = 1;
                         field314c[i] = field314c[i] + 1;
                     }
                     effect.type = 0x1f;
@@ -321,7 +321,7 @@ void Character02::Slot07()
                     contextOwner->EmitEffect(&effect);
                 }
                 ++effects[i].tick;
-                if ((effects[i].field0080 == 4) || (effects[i].field0080 == 5)) {
+                if ((effects[i].collisionState == 4) || (effects[i].collisionState == 5)) {
                     effect.type = 0x19b;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
@@ -332,7 +332,7 @@ void Character02::Slot07()
                     EmitLocalEffect(&effect);
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -0.8;
                     effects[i].vy = -3.0;
                     effects[i].type = 0x19a;
@@ -342,7 +342,7 @@ void Character02::Slot07()
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -385,7 +385,7 @@ void Character02::Slot07()
                         if (effects[i].frame == 6) {
                             effects[i].frame -= 2;
                         }
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                             effects[i].tick = 0;
@@ -406,7 +406,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         --effects[i].frame;
                     }
@@ -422,16 +422,16 @@ void Character02::Slot07()
                     field324c[i] = 0;
                     effects[i].vx = 2.0;
                     effects[i].vy = 0.0;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 effects[i].vx = effects[i].vx - 0.05;
                 if (effects[i].vx < 0.1) {
                     effects[i].vx = 0.1;
                 }
-                if ((effects[i].frame < 0x1a) && ((short)effects[i].field0084 == 0)) {
+                if ((effects[i].frame < 0x1a) && ((short)effects[i].remainingHitCount == 0)) {
                     effects[i].frame = 0x1a;
                     effects[i].tick = 0;
-                    if (effects[i].field0080 == 3) {
+                    if (effects[i].collisionState == 3) {
                         (*opponentSlot)->hitstopFrames = 0x5a;
                     }
                     break;
@@ -461,7 +461,7 @@ void Character02::Slot07()
                         effects[i].vx = -6.0;
                         effects[i].vy = -4.0;
                     }
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         --effects[i].frame;
                     }
@@ -476,15 +476,15 @@ void Character02::Slot07()
                 if (((effects[i].frame == 0) && (effects[i].tick == 0)) && (field314c[i] == 0)) {
                     effects[i].vx = 2.3;
                     effects[i].vy = 0.8;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                     field314c[i] = field314c[i] + 1;
                 }
                 effects[i].vy = effects[i].vy - 0.015;
                 ++effects[i].tick;
-                if ((effects[i].field0080 == 4) || (effects[i].field0080 == 5)) {
+                if ((effects[i].collisionState == 4) || (effects[i].collisionState == 5)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -0.8;
                     effects[i].vy = -3.0;
                     effects[i].type = 0x19a;
@@ -492,7 +492,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -507,7 +507,7 @@ void Character02::Slot07()
                 if (((effects[i].frame == 0) && (effects[i].tick == 0)) && (field314c[i] == 0)) {
                     effects[i].vx = 3.0;
                     effects[i].vy = 0.0;
-                    effects[i].field0084 = 0;
+                    effects[i].remainingHitCount = 0;
                     field314c[i] = field314c[i] + 1;
                 }
                 if (effects[i].x - (*opponentSlot)->positionX < 60.0 && effects[i].x - (*opponentSlot)->positionX > -60.0 && effects[i].frame < 3) {
@@ -522,10 +522,10 @@ void Character02::Slot07()
                         effects[i].vx = 0.0;
                     }
                     ++effects[i].tick;
-                    if ((effects[i].field0080 == 4) || (effects[i].field0080 == 5)) {
+                    if ((effects[i].collisionState == 4) || (effects[i].collisionState == 5)) {
                         effects[i].frame = 0;
                         effects[i].tick = 0;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         effects[i].vx = -0.8;
                         effects[i].vy = -3.0;
                         effects[i].type = 0x19a;
@@ -533,7 +533,7 @@ void Character02::Slot07()
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if ((effects[i].frame == 3) && (field314c[i] < 10)) {
                             field314c[i] = field314c[i] + 1;
                             effects[i].frame -= 2;
@@ -549,17 +549,17 @@ void Character02::Slot07()
 
             case 0x1a0:
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 effects[i].vx = effects[i].vx - 0.04;
                 if (effects[i].vx < 0.0) {
                     effects[i].vx = 0.0;
                 }
                 ++effects[i].tick;
-                if ((effects[i].field0080 == 4) || (effects[i].field0080 == 5)) {
+                if ((effects[i].collisionState == 4) || (effects[i].collisionState == 5)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -0.8;
                     effects[i].vy = -3.0;
                     effects[i].type = 0x19a;
@@ -567,7 +567,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                         effects[i].type = 0x19d;
@@ -577,10 +577,10 @@ void Character02::Slot07()
                 break;
 
             case 0x1a1:
-                if ((effects[i].field0080 == 4) || (effects[i].field0080 == 5)) {
+                if ((effects[i].collisionState == 4) || (effects[i].collisionState == 5)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -0.8;
                     effects[i].vy = -3.0;
                     effects[i].type = 0x19a;
@@ -589,7 +589,7 @@ void Character02::Slot07()
                 }
                 else {
                     if (4 < effects[i].frame) {
-                        effects[i].field0088 = 0;
+                        effects[i].ignoreOwnerHitstun = 0;
                     }
                     if (actionState != 0x132 && effects[i].frame < 0x12) {
                         effects[i].tick = 0;
@@ -601,7 +601,7 @@ void Character02::Slot07()
                         if ((effects[i].frame == 0) && ((effects[i].tick == 0 && (field314c[i] == 0)))) {
                             effects[i].vx = 4.0;
                             effects[i].vy = 0.0;
-                            effects[i].field0084 = 0xb;
+                            effects[i].remainingHitCount = 0xb;
                             field314c[i] = field314c[i] + 1;
                         }
                         if (effects[i].frame < 2 && effects[i].y + effects[i].vy > 0.0) {
@@ -634,7 +634,7 @@ void Character02::Slot07()
                                 if (effects[i].tick >= frameDuration) {
                                     effects[i].tick = 0;
                                     ++effects[i].frame;
-                                    effects[i].field0080 = 0;
+                                    effects[i].collisionState = 0;
                                     if (effects[i].frame == 2) {
                                         effects[i].frame -= 2;
                                     }
@@ -664,10 +664,10 @@ void Character02::Slot07()
                 break;
 
             case 0x1a2:
-                if ((effects[i].field0080 == 4) || (effects[i].field0080 == 5)) {
+                if ((effects[i].collisionState == 4) || (effects[i].collisionState == 5)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -0.8;
                     effects[i].vy = -3.0;
                     effects[i].type = 0x19a;
@@ -676,7 +676,7 @@ void Character02::Slot07()
                 }
                 else {
                     if (4 < effects[i].frame) {
-                        effects[i].field0088 = 0;
+                        effects[i].ignoreOwnerHitstun = 0;
                     }
                     if (actionState != 0x133 && effects[i].frame < 0x19) {
                         effects[i].tick = 0;
@@ -688,7 +688,7 @@ void Character02::Slot07()
                         if ((effects[i].frame == 0) && ((effects[i].tick == 0 && (field314c[i] == 0)))) {
                             effects[i].vx = 4.0;
                             effects[i].vy = 0.0;
-                            effects[i].field0084 = 99;
+                            effects[i].remainingHitCount = 99;
                             field314c[i] = field314c[i] + 1;
                         }
                         if (effects[i].frame < 2 && effects[i].y + effects[i].vy > 0.0) {
@@ -727,7 +727,7 @@ void Character02::Slot07()
                                 if (effects[i].tick >= frameDuration) {
                                     effects[i].tick = 0;
                                     ++effects[i].frame;
-                                    effects[i].field0080 = 0;
+                                    effects[i].collisionState = 0;
                                     if (effects[i].frame == 2) {
                                         effects[i].frame -= 2;
                                     }
@@ -757,10 +757,10 @@ void Character02::Slot07()
                 break;
 
             case 0x1a3:
-                if ((effects[i].field0080 == 4) || (effects[i].field0080 == 5)) {
+                if ((effects[i].collisionState == 4) || (effects[i].collisionState == 5)) {
                     effects[i].frame = 0;
                     effects[i].tick = 0;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     effects[i].vx = -0.8;
                     effects[i].vy = -3.0;
                     effects[i].type = 0x19a;
@@ -769,12 +769,12 @@ void Character02::Slot07()
                 else {
                     contextOwner->SetSceneTimer(15);
                     if (4 < effects[i].frame) {
-                        effects[i].field0088 = 0;
+                        effects[i].ignoreOwnerHitstun = 0;
                     }
                     if (((effects[i].frame == 0) && (effects[i].tick == 0)) && (field314c[i] == 0)) {
                         effects[i].vx = 4.0;
                         effects[i].vy = 0.0;
-                        effects[i].field0084 = 1;
+                        effects[i].remainingHitCount = 1;
                         field314c[i] = field314c[i] + 1;
                     }
                     if (effects[i].frame < 2 && effects[i].y + effects[i].vy > 0.0) {
@@ -796,11 +796,11 @@ void Character02::Slot07()
                             if (((effects[i].tick == 0) && (effects[i].frame == 7)) && (effects[i].frame == 0xc)) {
                                 pendingContextSoundSlot = 0x14;
                             }
-                            if ((effects[i].frame == 0x16) && (effects[i].field0080 == 3)) {
+                            if ((effects[i].frame == 0x16) && (effects[i].collisionState == 3)) {
                                 effects[i].vx = 0.05;
                                 effects[i].vy = -0.2;
                                 (*opponentSlot)->hitstopFrames = 0x78;
-                                effects[i].field0080 = 0;
+                                effects[i].collisionState = 0;
                                 effect.type = 0x1a4;
                                 effect.x = (double)(int)effects[i].x;
                                 effect.y = (double)(int)effects[i].y;
@@ -821,7 +821,7 @@ void Character02::Slot07()
                             if (effects[i].tick >= frameDuration) {
                                 effects[i].tick = 0;
                                 ++effects[i].frame;
-                                effects[i].field0080 = 0;
+                                effects[i].collisionState = 0;
                                 if (effects[i].frame == 2) {
                                     effects[i].frame -= 2;
                                 }
@@ -860,7 +860,7 @@ void Character02::Slot07()
                 else if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -871,7 +871,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = -10.0;
                     effects[i].vy = 0.0;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (((effects[i].x > (double)(contextOwner->cameraBounds.right + 0x3c)) && ((char)effects[i].direction == -1)) || ((effects[i].x < (double)(contextOwner->cameraBounds.left - 0x3c) && ((char)effects[i].direction == '\x01')))) {
                     effects[i].vx = 0.0;
@@ -887,7 +887,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -898,7 +898,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = -9.0;
                     effects[i].vy = -1.8;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (((effects[i].x > (double)(contextOwner->cameraBounds.right + 0x3c)) && ((char)effects[i].direction == -1)) || ((effects[i].x < (double)(contextOwner->cameraBounds.left - 0x3c) && ((char)effects[i].direction == '\x01')))) {
                     effects[i].vx = 0.0;
@@ -914,7 +914,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -925,7 +925,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = -9.6;
                     effects[i].vy = -3.8;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (((effects[i].x > (double)(contextOwner->cameraBounds.right + 0x3c)) && ((char)effects[i].direction == -1)) || ((effects[i].x < (double)(contextOwner->cameraBounds.left - 0x3c) && ((char)effects[i].direction == '\x01')))) {
                     effects[i].vx = 0.0;
@@ -941,7 +941,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -952,7 +952,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 10.0;
                     effects[i].vy = 0.0;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (((effects[i].x > (double)(contextOwner->cameraBounds.right + 0x3c)) && ((char)effects[i].direction == '\x01')) || ((effects[i].x < (double)(contextOwner->cameraBounds.left - 0x3c) && ((char)effects[i].direction == -1)))) {
                     effects[i].vx = 0.0;
@@ -968,7 +968,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -979,7 +979,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 9.8;
                     effects[i].vy = -2.46;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (((effects[i].x > (double)(contextOwner->cameraBounds.right + 0x3c)) && ((char)effects[i].direction == '\x01')) || ((effects[i].x < (double)(contextOwner->cameraBounds.left - 0x3c) && ((char)effects[i].direction == -1)))) {
                     effects[i].vx = 0.0;
@@ -995,7 +995,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -1006,7 +1006,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 10.0;
                     effects[i].vy = -4.0;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (((effects[i].x > (double)(contextOwner->cameraBounds.right + 0x3c)) && ((char)effects[i].direction == '\x01')) || ((effects[i].x < (double)(contextOwner->cameraBounds.left - 0x3c) && ((char)effects[i].direction == -1)))) {
                     effects[i].vx = 0.0;
@@ -1022,7 +1022,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -1033,7 +1033,7 @@ void Character02::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].vx = 0.0;
                     effects[i].vy = -10.0;
-                    effects[i].field0084 = 1;
+                    effects[i].remainingHitCount = 1;
                 }
                 if (effects[i].y < (*opponentSlot)->positionY - 180.0) {
                     effects[i].vx = 0.0;
@@ -1049,7 +1049,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -1061,7 +1061,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if ((effects[i].frame == 0x38) && (0 < (*opponentSlot)->koDelayFrames)) {
                         contextOwner->StartFade(20, 120, 20);
                     }
@@ -1080,7 +1080,7 @@ void Character02::Slot07()
 
             case 0x1ef:
                 effects[i].vx = -0.02;
-                effects[i].field008c = 30000;
+                effects[i].visibleDuringFreeze = 30000;
                 ++effects[i].tick;
                 if (actionState != 0x57) {
                     RemoveLocalEffect((short)i);
@@ -1088,7 +1088,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         effects[i].frame = 0;
                     }
@@ -1177,7 +1177,7 @@ void Character02::Slot07()
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -1209,7 +1209,7 @@ void Character02::Slot07()
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -1241,7 +1241,7 @@ void Character02::Slot07()
                     if (effects[i].tick >= frameDuration) {
                         effects[i].tick = 0;
                         ++effects[i].frame;
-                        effects[i].field0080 = 0;
+                        effects[i].collisionState = 0;
                         if (effects[i].frame >= frameCount) {
                             effects[i].frame = 0;
                         }
@@ -1256,7 +1256,7 @@ void Character02::Slot07()
                 if (effects[i].tick >= frameDuration) {
                     effects[i].tick = 0;
                     ++effects[i].frame;
-                    effects[i].field0080 = 0;
+                    effects[i].collisionState = 0;
                     if (effects[i].frame >= frameCount) {
                         RemoveLocalEffect((short)i);
                     }

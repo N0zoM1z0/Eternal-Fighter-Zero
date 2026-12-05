@@ -4352,8 +4352,8 @@ void Character23::Slot06()
             effect.group = 0;
             effect.layer = 1;
             effect.direction = (unsigned char)facing;
-            effect.field0030 = 1;
-            effect.field0028 = 1;
+            effect.ignoreOwnerHitstun = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
         }
         ++frameTick;
@@ -4394,8 +4394,8 @@ void Character23::Slot06()
             effect.group = 0;
             effect.layer = 1;
             effect.direction = (unsigned char)facing;
-            effect.field0030 = 1;
-            effect.field0028 = 1;
+            effect.ignoreOwnerHitstun = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
         }
         ++frameTick;
@@ -4441,8 +4441,8 @@ void Character23::Slot06()
             effect.layer = 1;
             effect.owner = 1;
             effect.direction = (unsigned char)facing;
-            effect.field0030 = 1;
-            effect.field0028 = 1;
+            effect.ignoreOwnerHitstun = 1;
+            effect.castShadow = 1;
             EmitLocalEffect(&effect);
         }
         ++frameTick;
@@ -4677,7 +4677,7 @@ void Character23::Slot06()
             effect.layer = 1;
             effect.owner = 1;
             effect.direction = 1;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
         }
         if ((6 < animationFrame) && (animationFrame < 0x2a)) {
@@ -4741,7 +4741,7 @@ void Character23::Slot06()
             effect.owner = 1;
             effect.direction = 1;
             effect.payload = 1;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
         }
         if ((animationFrame == 0x29) && ((unsigned short)frameTick == 0)) {

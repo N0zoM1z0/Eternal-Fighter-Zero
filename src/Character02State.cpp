@@ -3645,7 +3645,7 @@ void Character02::Slot06()
             field3144 = 1;
             if (0x1e0 < (int) (positionX + (*opponentSlot)->positionX) / 2) {
                 ++field3140;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x19e;
                 effect.x = (double)((int)((char)facing == 1) * 0x118 + (int)((char)facing == -1) * 0x2a8);
                 effect.y = -80.0;
@@ -3657,7 +3657,7 @@ void Character02::Slot06()
             }
             if ((int)(positionX + (*opponentSlot)->positionX) / 2 < 0xa0) {
                 ++field3140;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x19e;
                 effect.x = (double)(int)((int)((char)facing == 1) * -0x28 + (int)((char)facing == -1) * 0x168);
                 effect.y = -80.0;
@@ -3669,7 +3669,7 @@ void Character02::Slot06()
             }
             if (field3140 == 0) {
                 effect.type = 0x19e;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.x = (positionX + (*opponentSlot)->positionX) / 2.0 - (double)((char)facing * 0xa0);
                 effect.y = -80.0;
                 effect.direction = (char)facing;
@@ -3703,7 +3703,7 @@ void Character02::Slot06()
             field3144 = 1;
             if (0x1e0 < (int) (positionX + (*opponentSlot)->positionX) / 2) {
                 ++field3140;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x19f;
                 effect.x = (double)((int)((char)facing == 1) * 0x118 + (int)((char)facing == -1) * 0x2a8);
                 effect.y = 0.0;
@@ -3715,7 +3715,7 @@ void Character02::Slot06()
             }
             if ((int)(positionX + (*opponentSlot)->positionX) / 2 < 0xa0) {
                 ++field3140;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x19f;
                 effect.x = (double)(int)((int)((char)facing == 1) * -0x28 + (int)((char)facing == -1) * 0x168);
                 effect.y = 0.0;
@@ -3726,7 +3726,7 @@ void Character02::Slot06()
                 EmitLocalEffect(&effect);
             }
             if (field3140 == 0) {
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x19f;
                 effect.x = (positionX + (*opponentSlot)->positionX) / 2.0 - (double)((char)facing * 0xa0);
                 effect.y = 0.0;
@@ -3773,7 +3773,7 @@ void Character02::Slot06()
             field3144 = 1;
             if (0x1e0 < (int) (positionX + (*opponentSlot)->positionX) / 2) {
                 ++field3140;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x199;
                 effect.x = (double)((int)((char)facing == -1) * 0x118 + (int)((char)facing == 1) * 0x2a8);
                 effect.y = 0.0;
@@ -3785,7 +3785,7 @@ void Character02::Slot06()
             }
             if ((int)(positionX + (*opponentSlot)->positionX) / 2 < 0xa0) {
                 ++field3140;
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x199;
                 effect.x = (double)(int)((int)((char)facing == -1) * -0x28 + (int)((char)facing == 1) * 0x168);
                 effect.y = 0.0;
@@ -3796,7 +3796,7 @@ void Character02::Slot06()
                 EmitLocalEffect(&effect);
             }
             if (field3140 == 0) {
-                effect.field0028 = 1;
+                effect.castShadow = 1;
                 effect.type = 0x199;
                 effect.x = (positionX + (*opponentSlot)->positionX) / 2.0 + (double)((char)facing * 0xa0);
                 effect.y = 0.0;
@@ -5356,9 +5356,9 @@ void Character02::Slot06()
             effect.group = 0;
             effect.layer = 1;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (char)facing;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
             field3144 = 2;
         }
@@ -5409,9 +5409,9 @@ void Character02::Slot06()
             effect.group = 0;
             effect.layer = 1;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (char)facing;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
             field3144 = 2;
         }
@@ -5462,9 +5462,9 @@ void Character02::Slot06()
             effect.group = 0;
             effect.layer = 1;
             effect.owner = 1;
-            effect.field0028 = 1;
+            effect.castShadow = 1;
             effect.direction = (char)facing;
-            effect.field0030 = 1;
+            effect.ignoreOwnerHitstun = 1;
             EmitLocalEffect(&effect);
             field3144 = 2;
             pendingContextSoundSlot = 0x25;
@@ -5574,7 +5574,7 @@ void Character02::Slot06()
                     effect.group = 0;
                     effect.layer = 0;
                     effect.owner = 1;
-                    effect.field0028 = 0;
+                    effect.castShadow = 0;
                     effect.direction = 1;
                     effect.payload = 1;
                     EmitLocalEffect(&effect);
