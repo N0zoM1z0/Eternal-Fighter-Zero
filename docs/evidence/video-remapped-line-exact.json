@@ -2,7 +2,7 @@
   "schema_version": 1,
   "authority": "complete original PE owner under native VC7.1 C++ codegen",
   "owner": "Video::DrawRemappedLine",
-  "source": "src/VideoRemappedLine.cpp",
+  "source": "src/Video.cpp",
   "original_boundary": {
     "address": "0x0040AE10",
     "exclusive_end": "0x0040B109",

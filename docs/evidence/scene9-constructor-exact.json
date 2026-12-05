@@ -3,7 +3,7 @@
   "authority": "complete original native PE byte identity under pinned VC7.1 normal C++ and 10 original call/data/vtable bindings",
   "method": "selected native PE 0x007712F0 259-byte extent vs compiled normal C++ Scene9 ctor, no full cold replay",
   "source": "src/Scene9Constructor.cpp",
-  "resource_strings": "src/Scene9ResourcePaths.cpp",
+  "resource_strings": "src/Scene9Constructor.cpp",
   "origin": "authored Scene9 results/winner scene constructor",
   "native_extent": {
     "address": "0x007712F0",

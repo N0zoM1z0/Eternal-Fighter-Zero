@@ -59,7 +59,7 @@
     "next_owner_start": "0x00724780"
   },
   "original_image_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-  "source": "src/Character16Action.cpp",
+  "source": "src/Character16Lifecycle.cpp",
   "source_status": "natural C++ reconstruction; strict whole-function codegen is still in progress",
   "not_an_exact_codegen_certificate": true
 }

@@ -156354,10 +156354,10 @@ evidence = "Canonical Minagi vtable Slot04 0x00788950 => 0x005AA3F0; native oper
 
 [units.scene6-fade-config-palette]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6PaletteFade.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-fade-config-palette/Scene6PaletteFade.obj"
+object = "build/match-units/scene6-fade-config-palette/Scene6.obj"
 symbol = "?FadeConfigPalette@Scene6@@QAEXE@Z"
 target_address = 0x0075d8d0
 size = 146
@@ -156392,10 +156392,10 @@ evidence = "original PE 0075D945 indirect WINMM timeGetTime import, verified nat
 
 [units.scene6-fade-config-palette-in]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6PaletteFade.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-fade-config-palette-in/Scene6PaletteFade.obj"
+object = "build/match-units/scene6-fade-config-palette-in/Scene6.obj"
 symbol = "?FadeConfigPaletteIn@Scene6@@QAEXE@Z"
 target_address = 0x0075d970
 size = 181
@@ -156437,10 +156437,10 @@ evidence = "native PE 0075DA07 WINMM import call; frame clock reset"
 
 [units.scene6-settings-slide]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6SettingsAnimation.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-settings-slide/Scene6SettingsAnimation.obj"
+object = "build/match-units/scene6-settings-slide/Scene6.obj"
 symbol = "?AnimateSettingsSlide@Scene6@@QAEXE@Z"
 target_address = 0x0075da30
 size = 318
@@ -156552,10 +156552,10 @@ evidence = "native PE WINMM IAT call at 0x0075DB53; original complete 0x0075DA30
 
 [units.scene6-settings-preview]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6SettingsPreview.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-settings-preview/Scene6SettingsPreview.obj"
+object = "build/match-units/scene6-settings-preview/Scene6.obj"
 symbol = "?AnimateSettingsPreview@Scene6@@QAEXXZ"
 target_address = 0x0075d580
 size = 219
@@ -156633,9 +156633,9 @@ evidence = "original WINMM timeGetTime IAT call, original native PE 0x0075D632 i
 [units.scene6-keyboard]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene6Keyboard.cpp"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-keyboard/Scene6Keyboard.obj"
+object = "build/match-units/scene6-keyboard/Scene6.obj"
 symbol = "?PollKeyboard@Scene6@@UAEXXZ"
 target_address = 0x0075d350
 size = 171
@@ -156656,10 +156656,10 @@ evidence = "original native PE 0x0075D3F3 GS security check call"
 
 [units.scene6-config-number]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6Number.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-config-number/Scene6Number.obj"
+object = "build/match-units/scene6-config-number/Scene6.obj"
 symbol = "?DrawConfigNumber@Scene6@@QAEXHHI@Z"
 target_address = 0x0075d260
 size = 236
@@ -156721,9 +156721,9 @@ size = 485
 [units.scene6-reload-selected-preview]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene6PreviewReload.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/Scene6PreviewPaths.cpp"]
-object = "build/match-units/scene6-reload-selected-preview/Scene6PreviewReload.obj"
+source = "src/Scene6.cpp"
+dependencies = ["src/Engine.h", "src/Input.h"]
+object = "build/match-units/scene6-reload-selected-preview/Scene6.obj"
 symbol = "?ReloadSelectedPreview@Scene6@@QAEXXZ"
 target_address = 0x0075d400
 size = 375
@@ -156857,9 +156857,9 @@ evidence = "independently decoded original native PE operand at 0x0075D56F; CRT/
 [units.scene6-destructor]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene6Destructor.cpp"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-destructor/Scene6Destructor.obj"
+object = "build/match-units/scene6-destructor/Scene6.obj"
 symbol = "??1Scene6@@QAE@XZ"
 target_address = 0x0075a3b0
 size = 265
@@ -160092,10 +160092,10 @@ size = 11
 
 [units.scene6-constructor]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6Constructor.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-constructor/Scene6Constructor.obj"
+object = "build/match-units/scene6-constructor/Scene6.obj"
 symbol = "??0Scene6@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z"
 target_address = 0x00759f30
 size = 1138
@@ -160599,10 +160599,10 @@ evidence = "Original EFZ PE 0x0075A392, independently checked _strcpy points to 
 
 [units.scene6-step]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6Step.cpp"
-dependencies = ["src/Engine.h", "src/Input.h", "src/Scene6StepPaths.cpp"]
-object = "build/match-units/scene6-step/Scene6Step.obj"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
+dependencies = ["src/Engine.h", "src/Input.h"]
+object = "build/match-units/scene6-step/Scene6.obj"
 symbol = "?Step@Scene6@@UAEEXZ"
 target_address = 0x0075a4c0
 size = 3032
@@ -160694,9 +160694,9 @@ evidence = "Original EFZ PE operand 0x0075A6A0, independently reviewed ?PlayEffe
 [[units.scene6-step.relocations]]
 offset = 575
 type = "DIR32"
-symbol = "$L61635"
+symbol = "$L62739"
 target = 0x0075b078
-evidence = "Original EFZ PE operand 0x0075A6FF, independently reviewed $L61635 destination 0x0075B078"
+evidence = "Original EFZ PE operand 0x0075A6FF, independently reviewed $L62739 destination 0x0075B078"
 
 [[units.scene6-step.relocations]]
 offset = 741
@@ -161023,65 +161023,65 @@ evidence = "Original EFZ PE operand 0x0075B05F, independently reviewed ?FadeConf
 [[units.scene6-step.relocations]]
 offset = 3000
 type = "DIR32"
-symbol = "$L61546"
+symbol = "$L62260"
 target = 0x0075a703
-evidence = "Original EFZ PE operand 0x0075B078, independently reviewed $L61546 destination 0x0075A703"
+evidence = "Original EFZ PE operand 0x0075B078, independently reviewed $L62260 destination 0x0075A703"
 
 [[units.scene6-step.relocations]]
 offset = 3004
 type = "DIR32"
-symbol = "$L61550"
+symbol = "$L62264"
 target = 0x0075a7cb
-evidence = "Original EFZ PE operand 0x0075B07C, independently reviewed $L61550 destination 0x0075A7CB"
+evidence = "Original EFZ PE operand 0x0075B07C, independently reviewed $L62264 destination 0x0075A7CB"
 
 [[units.scene6-step.relocations]]
 offset = 3008
 type = "DIR32"
-symbol = "$L61556"
+symbol = "$L62270"
 target = 0x0075a893
-evidence = "Original EFZ PE operand 0x0075B080, independently reviewed $L61556 destination 0x0075A893"
+evidence = "Original EFZ PE operand 0x0075B080, independently reviewed $L62270 destination 0x0075A893"
 
 [[units.scene6-step.relocations]]
 offset = 3012
 type = "DIR32"
-symbol = "$L61560"
+symbol = "$L62274"
 target = 0x0075a95e
-evidence = "Original EFZ PE operand 0x0075B084, independently reviewed $L61560 destination 0x0075A95E"
+evidence = "Original EFZ PE operand 0x0075B084, independently reviewed $L62274 destination 0x0075A95E"
 
 [[units.scene6-step.relocations]]
 offset = 3016
 type = "DIR32"
-symbol = "$L61566"
+symbol = "$L62280"
 target = 0x0075aa26
-evidence = "Original EFZ PE operand 0x0075B088, independently reviewed $L61566 destination 0x0075AA26"
+evidence = "Original EFZ PE operand 0x0075B088, independently reviewed $L62280 destination 0x0075AA26"
 
 [[units.scene6-step.relocations]]
 offset = 3020
 type = "DIR32"
-symbol = "$L61572"
+symbol = "$L62286"
 target = 0x0075aaee
-evidence = "Original EFZ PE operand 0x0075B08C, independently reviewed $L61572 destination 0x0075AAEE"
+evidence = "Original EFZ PE operand 0x0075B08C, independently reviewed $L62286 destination 0x0075AAEE"
 
 [[units.scene6-step.relocations]]
 offset = 3024
 type = "DIR32"
-symbol = "$L61574"
+symbol = "$L62288"
 target = 0x0075ab1b
-evidence = "Original EFZ PE operand 0x0075B090, independently reviewed $L61574 destination 0x0075AB1B"
+evidence = "Original EFZ PE operand 0x0075B090, independently reviewed $L62288 destination 0x0075AB1B"
 
 [[units.scene6-step.relocations]]
 offset = 3028
 type = "DIR32"
-symbol = "$L61578"
+symbol = "$L62292"
 target = 0x0075abc4
-evidence = "Original EFZ PE operand 0x0075B094, independently reviewed $L61578 destination 0x0075ABC4"
+evidence = "Original EFZ PE operand 0x0075B094, independently reviewed $L62292 destination 0x0075ABC4"
 
 [units.scene6-render]
 artifact_kind = "coff"
-profile = "vc71-od-static"
-source = "src/Scene6Render.cpp"
+profile = "vc71-od-static-gs"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-render/Scene6Render.obj"
+object = "build/match-units/scene6-render/Scene6.obj"
 symbol = "?Slot0@Scene6@@UAEXXZ"
 target_address = 0x0075b0a0
 size = 8640
@@ -161159,9 +161159,9 @@ evidence = "Original EFZ PE 0x0075B39A operand: compiler COFF symbol ?DrawSurfac
 [[units.scene6-render.relocations]]
 offset = 807
 type = "DIR32"
-symbol = "$L61759"
+symbol = "$L62863"
 target = 0x0075d240
-evidence = "Original EFZ PE 0x0075B3C7 operand: compiler COFF symbol $L61759 resolves to 0x0075D240"
+evidence = "Original EFZ PE 0x0075B3C7 operand: compiler COFF symbol $L62863 resolves to 0x0075D240"
 
 [[units.scene6-render.relocations]]
 offset = 830
@@ -161775,65 +161775,65 @@ evidence = "Original EFZ PE 0x0075D238 operand: compiler COFF symbol ?Present@Vi
 [[units.scene6-render.relocations]]
 offset = 8608
 type = "DIR32"
-symbol = "$L61537"
+symbol = "$L62358"
 target = 0x0075b3cb
-evidence = "Original EFZ PE 0x0075D240 operand: compiler COFF symbol $L61537 resolves to 0x0075B3CB"
+evidence = "Original EFZ PE 0x0075D240 operand: compiler COFF symbol $L62358 resolves to 0x0075B3CB"
 
 [[units.scene6-render.relocations]]
 offset = 8612
 type = "DIR32"
-symbol = "$L61540"
+symbol = "$L62361"
 target = 0x0075b4cf
-evidence = "Original EFZ PE 0x0075D244 operand: compiler COFF symbol $L61540 resolves to 0x0075B4CF"
+evidence = "Original EFZ PE 0x0075D244 operand: compiler COFF symbol $L62361 resolves to 0x0075B4CF"
 
 [[units.scene6-render.relocations]]
 offset = 8616
 type = "DIR32"
-symbol = "$L61543"
+symbol = "$L62364"
 target = 0x0075b5d3
-evidence = "Original EFZ PE 0x0075D248 operand: compiler COFF symbol $L61543 resolves to 0x0075B5D3"
+evidence = "Original EFZ PE 0x0075D248 operand: compiler COFF symbol $L62364 resolves to 0x0075B5D3"
 
 [[units.scene6-render.relocations]]
 offset = 8620
 type = "DIR32"
-symbol = "$L61546"
+symbol = "$L62367"
 target = 0x0075b6da
-evidence = "Original EFZ PE 0x0075D24C operand: compiler COFF symbol $L61546 resolves to 0x0075B6DA"
+evidence = "Original EFZ PE 0x0075D24C operand: compiler COFF symbol $L62367 resolves to 0x0075B6DA"
 
 [[units.scene6-render.relocations]]
 offset = 8624
 type = "DIR32"
-symbol = "$L61549"
+symbol = "$L62370"
 target = 0x0075b7e1
-evidence = "Original EFZ PE 0x0075D250 operand: compiler COFF symbol $L61549 resolves to 0x0075B7E1"
+evidence = "Original EFZ PE 0x0075D250 operand: compiler COFF symbol $L62370 resolves to 0x0075B7E1"
 
 [[units.scene6-render.relocations]]
 offset = 8628
 type = "DIR32"
-symbol = "$L61552"
+symbol = "$L62373"
 target = 0x0075b8e8
-evidence = "Original EFZ PE 0x0075D254 operand: compiler COFF symbol $L61552 resolves to 0x0075B8E8"
+evidence = "Original EFZ PE 0x0075D254 operand: compiler COFF symbol $L62373 resolves to 0x0075B8E8"
 
 [[units.scene6-render.relocations]]
 offset = 8632
 type = "DIR32"
-symbol = "$L61555"
+symbol = "$L62376"
 target = 0x0075b9f5
-evidence = "Original EFZ PE 0x0075D258 operand: compiler COFF symbol $L61555 resolves to 0x0075B9F5"
+evidence = "Original EFZ PE 0x0075D258 operand: compiler COFF symbol $L62376 resolves to 0x0075B9F5"
 
 [[units.scene6-render.relocations]]
 offset = 8636
 type = "DIR32"
-symbol = "$L61558"
+symbol = "$L62379"
 target = 0x0075bb02
-evidence = "Original EFZ PE 0x0075D25C operand: compiler COFF symbol $L61558 resolves to 0x0075BB02"
+evidence = "Original EFZ PE 0x0075D25C operand: compiler COFF symbol $L62379 resolves to 0x0075BB02"
 
 [units.scene6-number-backdrop]
 artifact_kind = "coff"
 profile = "vc71-od-static-gs"
-source = "src/Scene6NumberBackdrop.cpp"
+source = "src/Scene6.cpp"
 dependencies = ["src/Engine.h", "src/Input.h"]
-object = "build/match-units/scene6-number-backdrop/Scene6NumberBackdrop.obj"
+object = "build/match-units/scene6-number-backdrop/Scene6.obj"
 symbol = "?TransitionNumberBackdrop@Scene6@@QAEXXZ"
 target_address = 0x0075d660
 size = 615

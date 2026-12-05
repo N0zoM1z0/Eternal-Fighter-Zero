@@ -15,7 +15,7 @@
     "following_alignment": "0x007256AF (one CC byte)",
     "next_owner": "0x007256B0"
   },
-  "source": "src/Character16Render.cpp",
+  "source": "src/Character16Lifecycle.cpp",
   "behavior": {
     "charge_gauge": {
       "condition": "field3148 > 0",

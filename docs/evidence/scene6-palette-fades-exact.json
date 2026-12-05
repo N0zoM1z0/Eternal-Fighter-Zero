@@ -4,7 +4,7 @@
   "method": "selected two normal COFF functions only; full original PE extents and nine independently reviewed WinMM and Video call bindings; no full cold replay",
   "owner": "Scene6 options/configuration scene (0x760-byte native object); not Scene5 (0x474-byte class)",
   "owner_evidence": "Native Ghidra 0x0075A4C0 options-step calls 0x0075D8D0/0x0075D970; functions 0x0075D580, 0x0075DA30 and 0x0075D660 access related owner fields at +0x750/+0x754/+0x758. Only Scene6 extends to 0x760 bytes. Class identity corrected without changing original PE bytes or call targets.",
-  "source": "src/Scene6PaletteFade.cpp",
+  "source": "src/Scene6.cpp",
   "original_extents": [
     {
       "address": "0x0075D8D0",
@@ -72,17 +72,17 @@
       "target_address": "0x0075D8D0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "aa090cec06ba54af32d1e732dad8cd75dae3b7f89a74f7d803038ebdbc889837",
-      "source_sha256": "ad8806045829dd53b6b46ccb5d2f9b21edb33846325623e69461bdb120c85317",
+      "object_sha256": "ecc660bdd3a989560d44ee1082d07b0e77dffa051ab4d1d2cdfb57fa84dd3487",
+      "source_sha256": "8667b1c9cb4812c792073bf95435688b809e167b6e954089b688d7d84bd7a299",
       "dependencies": {
-        "src/Engine.h": "9a68c8d7490826712e7732f23a110e24bf2b0ee6d713d79f487ed02727025531",
+        "src/Engine.h": "50900be544af561bede507dd98bf16353467c042c2d5e67cc1868eca6a40fd8e",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "12202027cb79a8547acec316bb141b61add0dec5592297d81d86077cdd72c4f5",
+      "units_manifest_sha256": "f0b2139cd8fb428d17a06d371797c5e1dc7e2c528b9acab64187932c69fe6b84",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "ef81c710fb7260f13863ccea6d85444448bcc75de3880749ea54ced2ffa0fa4b",
-      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "unit_sha256": "9702502a99b8cc57f6ac08514fd5bb8f0688aa01b768255868f38ff2971164c7",
+      "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     },
     {
@@ -145,17 +145,17 @@
       "target_address": "0x0075D970",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
       "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
-      "object_sha256": "aa090cec06ba54af32d1e732dad8cd75dae3b7f89a74f7d803038ebdbc889837",
-      "source_sha256": "ad8806045829dd53b6b46ccb5d2f9b21edb33846325623e69461bdb120c85317",
+      "object_sha256": "ecc660bdd3a989560d44ee1082d07b0e77dffa051ab4d1d2cdfb57fa84dd3487",
+      "source_sha256": "8667b1c9cb4812c792073bf95435688b809e167b6e954089b688d7d84bd7a299",
       "dependencies": {
-        "src/Engine.h": "9a68c8d7490826712e7732f23a110e24bf2b0ee6d713d79f487ed02727025531",
+        "src/Engine.h": "50900be544af561bede507dd98bf16353467c042c2d5e67cc1868eca6a40fd8e",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "12202027cb79a8547acec316bb141b61add0dec5592297d81d86077cdd72c4f5",
+      "units_manifest_sha256": "f0b2139cd8fb428d17a06d371797c5e1dc7e2c528b9acab64187932c69fe6b84",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "c2a01430c80e1373b32bd5fad255895dfb4d4152b9fd89b62e6b00dde0c20646",
-      "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
+      "unit_sha256": "eb672c2f83be9fdde279fc9db93045ecc8f32b5f882a7ff95c448eda86402e82",
+      "profile_sha256": "0e59d893ade8099fdcbb466c6648fd9ad9999c388fd3b149a824210340f5b1d5",
       "acceptance_authority": "complete-function-codegen"
     }
   ],

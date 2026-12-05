@@ -58,10 +58,10 @@
     "sha256": "4714c5e0f69c1224ae9e676bd763871975b128f24ebc6c67ee6f2e6b87e8462a",
     "qualification": "All 2201 original native instruction forms and operands match the compiled natural C++ after normalizing numeric branch/direct-call targets and original PE constants. Natural local FP arithmetic restores original 20-byte stack frame. The incomplete source still has a temporary local epilogue, not full original owner Exact."
   },
-  "accepted_full_source": "src/Character06Input.cpp",
+  "accepted_full_source": "src/Character06Delegates.cpp",
   "accepted_match_unit": "character-06-slot04",
   "full_exact_certificate": "docs/evidence/nagamori-slot04-exact.json",
   "qualification": "Historic first-32-action diagnostic (8824 original bytes and 2201 instructions) is retained for reproduction and context. It was superseded by independent complete 12277/12277-byte strict codegen Exact with all 100 canonical relocations; see full_exact_certificate. The partial workbench itself remains intentionally incomplete.",
   "strict_certificate": "docs/evidence/nagamori-slot04-exact.json",
-  "accepted_production_source": "src/Character06Input.cpp"
+  "accepted_production_source": "src/Character06Delegates.cpp"
 }

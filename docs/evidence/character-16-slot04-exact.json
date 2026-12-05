@@ -15,7 +15,7 @@
     "following_alignment": "0x0072477C:0x0072477F = CC CC CC CC",
     "next_owner": "Character16::Slot01 at 0x00724780"
   },
-  "source": "src/Character16Action.cpp",
+  "source": "src/Character16Lifecycle.cpp",
   "behavior": {
     "per_frame_dispatch": "updates buffered-input counters and dispatches action-state transitions from the active secondary sequence and frame",
     "sequence_gating": "checks sequence durations, frame flags, current state and special-state eligibility",

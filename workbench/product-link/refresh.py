@@ -32,6 +32,9 @@ for name in sys.argv[2:]:
     cert["reports"] = reps
     if "boundary_review" in cert and len(reps) == 1:
         cert["boundary_review"]["sha256"] = r["target_extent_sha256"]
+    for key in ("source", "resource_data_source"):
+        if isinstance(cert.get(key), str) and not (ROOT / cert[key]).exists():
+            cert[key] = u["source"]
     cert.setdefault("authority", "complete native codegen; every owner byte and every original-bound relocation compared without masks")
     evp.write_text(json.dumps(cert, indent=2) + "\n")
     row = [old[0], old[1], name, u["source"], u["symbol"], r["target_sha256"], r["source_sha256"], r["unit_sha256"],

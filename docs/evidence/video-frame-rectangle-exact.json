@@ -3,7 +3,7 @@
   "authority": "complete original PE 485-byte function identity under typed native VC7.1 C++ codegen",
   "method": "selected normal COFF compiler unit and whole native 0x0040B110 extent comparison, no full cold replay",
   "owner": "Video::FrameRectangle",
-  "source": "src/VideoFrameRectangle.cpp",
+  "source": "src/Video.cpp",
   "original_boundary": {
     "address": "0x0040B110",
     "exclusive_end": "0x0040B2F5",
