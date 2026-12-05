@@ -991,8 +991,8 @@ void Character24::Slot07()
                 }
                 if (((effects[i].frame == 4) &&
                     ((unsigned int)effects[i].tick == frameDuration - 0xc)) &&
-                    ((field00ac == '\0' ||
-                    ((field00ac == '\x01' && (0 < (*opponentSlot)->health))))))
+                    ((roundsWon == '\0' ||
+                    ((roundsWon == '\x01' && (0 < (*opponentSlot)->health))))))
                 {
                     contextOwner->StartFade(9,3,0xc);
                 }

@@ -5364,7 +5364,7 @@ void Character16::Slot06()
                 animationFrame = 3;
             }
             if (animationFrame == 5) {
-                if ((*opponentSlot)->health <= 0 && (char)field00ac == (char)contextOwner->selection134e) goto finishAkikoAnimation;
+                if ((*opponentSlot)->health <= 0 && (char)roundsWon == (char)contextOwner->roundsToWin) goto finishAkikoAnimation;
                 contextOwner->FadeMusic(0,1000);
             }
             finishAkikoAnimation:

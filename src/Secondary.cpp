@@ -214,7 +214,7 @@ void Secondary::InitializeState()
     airActionCount = 0;
     guardInputFrames = 0;
     guardInputLatched = 0;
-    field00ac = 0;
+    roundsWon = 0;
     field0138 = 0;
     field013a = 0;
     hitInvulnerabilityFrames = 0;
@@ -449,7 +449,7 @@ int Secondary::CanGuard(const SecondaryFrame *attack, const SecondaryFrame *defe
 int Secondary::GuardInput(const SecondaryFrame *attack)
 {
     if (cpuControlled != 0) {
-        if (contextOwner->mode1364 == 1) {
+        if (contextOwner->gameMode == 1) {
             if (contextOwner->counter1348 == 0) return 0;
         } else {
             if (float(std::rand()) > field00a8 * 10000.0f) return 0;
@@ -491,9 +491,9 @@ int Secondary::IsStateGroupC()
 
 double Secondary::DamageFactor()
 {
-    if (contextOwner->mode1364 == 2) return field0118 / 10000.0 + 1.0;
-    else if ((char)contextOwner->setting1370 == 1) return (field0118 / 10000.0 + 1.0) / 2.0;
-    else if ((char)contextOwner->setting1370 == 2) return field0118 / 10000.0 + 1.0;
+    if (contextOwner->gameMode == 2) return field0118 / 10000.0 + 1.0;
+    else if ((char)contextOwner->damageScaleSetting == 1) return (field0118 / 10000.0 + 1.0) / 2.0;
+    else if ((char)contextOwner->damageScaleSetting == 2) return field0118 / 10000.0 + 1.0;
     else return (field0118 / 10000.0 + 1.0) * 2.0;
 }
 
@@ -547,8 +547,8 @@ short Secondary::RandomRange(short low, short high)
     short result;
     {
         unsigned short value = std::rand();
-        if (contextOwner->flag14283 == 1) value = contextOwner->replayFile.ReadWord();
-        else if (contextOwner->flag14283 == 2) contextOwner->replayFile.WriteWord(value);
+        if (contextOwner->replayMode == 1) value = contextOwner->replayFile.ReadWord();
+        else if (contextOwner->replayMode == 2) contextOwner->replayFile.WriteWord(value);
         result = low + (high - low) * value / 32768;
     }
     return result;
@@ -591,7 +591,7 @@ void Secondary::SetCharacterTint(unsigned char value, int duration)
 {
     tint30b8 = value;
     field30bc = duration;
-    if (contextOwner->setting136c == 0) {
+    if (contextOwner->frameRateSetting == 0) {
         field30bc = field30bc / 2;
     }
 }
@@ -600,7 +600,7 @@ void Secondary::SetTint(unsigned char value, int duration)
 {
     field30c0 = value;
     field30c4 = duration;
-    if (contextOwner->setting136c == 0) {
+    if (contextOwner->frameRateSetting == 0) {
         field30c4 = field30c4 / 2;
     }
     contextOwner->field0f33 = player;
@@ -660,11 +660,11 @@ void Secondary::LoadResources()
     }
     InitializeState();
     if (cpuControlled == 0) {
-        if ((contextOwner->mode1364 == 0 || contextOwner->mode1364 == 2) && contextOwner->flag1358 == 1) {
+        if ((contextOwner->gameMode == 0 || contextOwner->gameMode == 2) && contextOwner->flag1358 == 1) {
             statistics.Read(resourceName);
             ++statistics.values[0];
             statistics.Write(resourceName);
-        } else if (contextOwner->mode1364 == 1 || contextOwner->mode1364 == 3 || contextOwner->mode1364 == 4) {
+        } else if (contextOwner->gameMode == 1 || contextOwner->gameMode == 3 || contextOwner->gameMode == 4) {
             statistics.Read(resourceName);
             ++statistics.values[0];
             statistics.Write(resourceName);
@@ -861,7 +861,7 @@ void Secondary::UpdateInput()
 {
     unsigned char state;
     if (cpuControlled != 0) {
-        if (contextOwner->mode1364 == 1) {
+        if (contextOwner->gameMode == 1) {
             buttonPulse[0] = 0;
             buttonPulse[1] = 0;
             buttonPulse[2] = 0;
@@ -882,8 +882,8 @@ void Secondary::UpdateInput()
         }
     } else {
         state = inputOwner->ReadState(player);
-        if (contextOwner->flag14283 == 1) state = contextOwner->replayFile.ReadWord();
-        else if (contextOwner->flag14283 == 2) contextOwner->replayFile.WriteWord(state);
+        if (contextOwner->replayMode == 1) state = contextOwner->replayFile.ReadWord();
+        else if (contextOwner->replayMode == 2) contextOwner->replayFile.WriteWord(state);
         inputX = 0;
         inputY = 0;
         buttonPulse[0] = 0;

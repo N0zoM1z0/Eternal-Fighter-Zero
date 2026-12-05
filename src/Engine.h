@@ -228,7 +228,7 @@ public:
     char resourceName[16];
     int cpuControlled;
     float field00a8;
-    char field00ac;
+    char roundsWon;
     unsigned char unknown_00ad[0x3];
     double velocityXCorrection;
     double outgoingPushbackVelocityX;
@@ -430,6 +430,20 @@ struct EffectSlot {
     unsigned char palette;
     unsigned char unknown_006d[3];
 };
+enum GameMode {
+    GAME_MODE_ARCADE = 0,
+    GAME_MODE_PRACTICE = 1,
+    GAME_MODE_ARCADE_ALT = 2,
+    GAME_MODE_VS_CPU = 3,
+    GAME_MODE_VS_HUMAN = 4,
+    GAME_MODE_REPLAY = 5,
+    GAME_MODE_DEMO = 6
+};
+enum ReplayMode {
+    REPLAY_MODE_OFF = 0,
+    REPLAY_MODE_PLAYBACK = 1,
+    REPLAY_MODE_RECORD = 2
+};
 class Context {
 public:
     Video *videoOwner;
@@ -448,7 +462,7 @@ public:
     int targetVolume, currentVolume;
     short volumeStep;
 public:
-    char flag0f32;
+    char stageId;
 private:
 public:
     char field0f33;
@@ -478,13 +492,13 @@ private:
 public:
     int counter1348;
 public:
-    char winner134c;
+    char matchWinner;
 public:
     char effectSelector;
 public:
-    unsigned char selection134e;
+    unsigned char roundsToWin;
 public:
-    char setting134f;
+    char matchRoundsSetting;
     char effectFlag1350;
 private:
     unsigned char unknown_1351;
@@ -499,16 +513,16 @@ private:
 public:
     int field135c, field1360;
 public:
-    char mode1364;
+    char gameMode;
 public:
-    char setting1365;
-    char setting1366;
+    char cpuDifficultySetting;
+    char effectQualitySetting;
 private:
     unsigned char unknown_1367;
 public:
     int framePhase;
-    int setting136c;
-    char setting1370;
+    int frameRateSetting;
+    char damageScaleSetting;
 private:
     unsigned char unknown_1371[3];
 public:
@@ -555,9 +569,9 @@ private:
 public:
     char state14280;
 public:
-    char field14281, field14282;
+    char replaySlotColumn, replaySlotRow;
 public:
-    char flag14283;
+    char replayMode;
 private:
 public:
     WordFile replayFile;
@@ -595,6 +609,20 @@ public:
     void UpdateCameraShake();
     void UpdatePaletteFade();
 };
+typedef char ContextSettingsLayout[(
+    offsetof(Context, stageId) == 0x0f32 &&
+    offsetof(Context, matchWinner) == 0x134c &&
+    offsetof(Context, roundsToWin) == 0x134e &&
+    offsetof(Context, matchRoundsSetting) == 0x134f &&
+    offsetof(Context, gameMode) == 0x1364 &&
+    offsetof(Context, cpuDifficultySetting) == 0x1365 &&
+    offsetof(Context, effectQualitySetting) == 0x1366 &&
+    offsetof(Context, frameRateSetting) == 0x136c &&
+    offsetof(Context, damageScaleSetting) == 0x1370 &&
+    offsetof(Context, replaySlotColumn) == 0x14281 &&
+    offsetof(Context, replaySlotRow) == 0x14282 &&
+    offsetof(Context, replayMode) == 0x14283
+) ? 1 : -1];
 class Scene {
 public:
     virtual void Slot0() = 0;

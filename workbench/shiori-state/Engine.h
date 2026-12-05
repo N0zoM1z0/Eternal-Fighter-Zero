@@ -213,7 +213,7 @@ public:
     char resourceName[16];
     int cpuControlled;
     float field00a8;
-    char field00ac;
+    char roundsWon;
     unsigned char unknown_00ad[0x3];
     double field00b0;
     double field00b8;
@@ -411,7 +411,7 @@ public:
     int targetVolume, currentVolume;
     short volumeStep;
 public:
-    char flag0f32;
+    char stageId;
 private:
     unsigned char unknown_0f33;
 public:
@@ -443,9 +443,9 @@ private:
 public:
     char effectSelector;
 public:
-    unsigned char selection134e;
+    unsigned char roundsToWin;
 public:
-    unsigned char setting134f;
+    unsigned char matchRoundsSetting;
     char effectFlag1350;
 private:
     unsigned char unknown_1351[3];
@@ -458,16 +458,16 @@ private:
 public:
     int field135c, field1360;
 public:
-    char mode1364;
+    char gameMode;
 public:
-    unsigned char setting1365;
-    char setting1366;
+    unsigned char cpuDifficultySetting;
+    char effectQualitySetting;
 private:
     unsigned char unknown_1367;
 public:
     int framePhase;
-    int setting136c;
-    unsigned char setting1370;
+    int frameRateSetting;
+    unsigned char damageScaleSetting;
 private:
     unsigned char unknown_1371[3];
 public:
@@ -504,7 +504,7 @@ public:
 private:
     unsigned char unknown_14280[3];
 public:
-    char flag14283;
+    char replayMode;
 private:
 public:
     WordFile replayFile;

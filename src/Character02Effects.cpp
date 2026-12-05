@@ -1066,11 +1066,11 @@ void Character02::Slot07()
                         contextOwner->StartFade(20, 120, 20);
                     }
                     if (effects[i].frame >= frameCount) {
-                        if ((char)field00ac + 1 != (int)(char)contextOwner->selection134e) {
+                        if ((char)roundsWon + 1 != (int)(char)contextOwner->roundsToWin) {
                             RemoveLocalEffect((short)i);
                             field3140 = 10;
                         }
-                        if ((char)field00ac + 1 == (int)(char)contextOwner->selection134e) {
+                        if ((char)roundsWon + 1 == (int)(char)contextOwner->roundsToWin) {
                             effects[i].frame = effects[i].frame - 1;
                             (*opponentSlot)->koDelayFrames = 0;
                         }

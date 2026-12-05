@@ -59,7 +59,7 @@ unsigned char Scene0::Step()
     // Preserve the original build's enabled inactivity guard.
     if (idleTicks > 1800 && true) {
         idleTicks = 0;
-        contextOwner->mode1364 = 6;
+        contextOwner->gameMode = 6;
         FadeOut(palette, 1, 0, 0);
         phase = 2;
         return 2;
@@ -86,8 +86,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[1] = i == 0;
                 contextOwner->selectedPlayer = i;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 0;
-                contextOwner->selection134e = 2;
+                contextOwner->gameMode = 0;
+                contextOwner->roundsToWin = 2;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -95,8 +95,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[0] = i == 1;
                 contextOwner->cpuPlayer[1] = i == 0;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 3;
-                contextOwner->selection134e = contextOwner->setting134f;
+                contextOwner->gameMode = 3;
+                contextOwner->roundsToWin = contextOwner->matchRoundsSetting;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -104,8 +104,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[0] = 0;
                 contextOwner->cpuPlayer[1] = 0;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 4;
-                contextOwner->selection134e = contextOwner->setting134f;
+                contextOwner->gameMode = 4;
+                contextOwner->roundsToWin = contextOwner->matchRoundsSetting;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -114,8 +114,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[1] = i == 0;
                 contextOwner->selectedPlayer = i;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 1;
-                contextOwner->selection134e = 2;
+                contextOwner->gameMode = 1;
+                contextOwner->roundsToWin = 2;
                 FadeOut(palette, 1, 0, 0);
                 phase = 2;
                 return 1;
@@ -123,8 +123,8 @@ unsigned char Scene0::Step()
                 contextOwner->cpuPlayer[0] = 0;
                 contextOwner->cpuPlayer[1] = 0;
                 contextOwner->PlayEffectSound(6);
-                contextOwner->mode1364 = 5;
-                contextOwner->selection134e = 2;
+                contextOwner->gameMode = 5;
+                contextOwner->roundsToWin = 2;
                 FadeOut(palette, 1, 0, 0);
                 phase = 3;
                 return 8;

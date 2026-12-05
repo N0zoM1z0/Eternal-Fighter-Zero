@@ -1132,7 +1132,7 @@ kanna_state11_deeper:
                     if (((distance.forward < 120.0) && (field3110 < 0x195)) &&
                        ((400 < field3110 &&
                         (((field314c == 0 && (meter >= 3000))
-                         && ((*opponentSlot)->field00ac != '\0')))))) {
+                         && ((*opponentSlot)->roundsWon != '\0')))))) {
                       recognizedCommand = 0x5c;
                       return;
                     }

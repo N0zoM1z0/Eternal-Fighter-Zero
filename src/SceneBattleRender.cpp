@@ -174,46 +174,46 @@ void Scene3::RenderHealthBars()
             }
         }
         work.source = MakeSurfaceRect(0x53, 0x93, 7, 0xd);
-        if ((char)contextOwner->selection134e >= 1) {
+        if ((char)contextOwner->roundsToWin >= 1) {
             work.destination = MakeSurfaceRect(0x7b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             work.destination = MakeSurfaceRect(0xbe, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if ((char)contextOwner->selection134e >= 2) {
+        if ((char)contextOwner->roundsToWin >= 2) {
             work.destination = MakeSurfaceRect(0x83, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             work.destination = MakeSurfaceRect(0xb6, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if ((char)contextOwner->selection134e >= 3) {
+        if ((char)contextOwner->roundsToWin >= 3) {
             work.destination = MakeSurfaceRect(0x8b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             work.destination = MakeSurfaceRect(0xae, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
         work.source = MakeSurfaceRect(0x4c, 0x93, 7, 0xd);
-        if (secondary[0]->field00ac >= 1) {
+        if (secondary[0]->roundsWon >= 1) {
             work.destination = MakeSurfaceRect(0x7b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[0]->field00ac >= 2) {
+        if (secondary[0]->roundsWon >= 2) {
             work.destination = MakeSurfaceRect(0x83, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[0]->field00ac >= 3) {
+        if (secondary[0]->roundsWon >= 3) {
             work.destination = MakeSurfaceRect(0x8b, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[1]->field00ac >= 1) {
+        if (secondary[1]->roundsWon >= 1) {
             work.destination = MakeSurfaceRect(0xbe, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[1]->field00ac >= 2) {
+        if (secondary[1]->roundsWon >= 2) {
             work.destination = MakeSurfaceRect(0xb6, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
-        if (secondary[1]->field00ac >= 3) {
+        if (secondary[1]->roundsWon >= 3) {
             work.destination = MakeSurfaceRect(0xae, 0x21, 7, 0xd);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }

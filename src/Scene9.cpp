@@ -73,17 +73,17 @@ unsigned char Scene9::Step()
         FadeIn(contextOwner->characterPalette, 1);
         phase = 0;
     } else if (flag002d == 1) {
-        FadeOut(contextOwner->characterPalette, contextOwner->mode1364 != 0, 0, 100);
-        contextOwner->field1360 |= 1 << contextOwner->flag0f32;
+        FadeOut(contextOwner->characterPalette, contextOwner->gameMode != 0, 0, 100);
+        contextOwner->field1360 |= 1 << contextOwner->stageId;
         if (contextOwner->blob) {
             void *releasedBackground = contextOwner->blob;
             ::operator delete(releasedBackground);
             contextOwner->blob = 0;
         }
-        if (contextOwner->flag14283 > 0)
+        if (contextOwner->replayMode > 0)
             contextOwner->replayFile.Close();
-        if (contextOwner->mode1364 == 0) {
-            if (contextOwner->winner134c == (char)contextOwner->selectedPlayer) {
+        if (contextOwner->gameMode == 0) {
+            if (contextOwner->matchWinner == (char)contextOwner->selectedPlayer) {
                 if (contextOwner->flag1358 == 8) {
                     delete *secondarySlotA;
                     delete *secondarySlotB;
@@ -121,8 +121,8 @@ unsigned char Scene9::Step()
             phase = 1;
             return 1;
         }
-        if (contextOwner->mode1364 == 2 &&
-            contextOwner->winner134c == (char)contextOwner->selectedPlayer &&
+        if (contextOwner->gameMode == 2 &&
+            contextOwner->matchWinner == (char)contextOwner->selectedPlayer &&
             contextOwner->flag1358 < 8) {
             if ((char)contextOwner->selectedPlayer == 1) {
                 contextOwner->field135c |= 1 << (*secondarySlotA)->characterId;
@@ -138,7 +138,7 @@ unsigned char Scene9::Step()
             phase = 1;
             return 2;
         }
-        if (contextOwner->mode1364 == 6) {
+        if (contextOwner->gameMode == 6) {
             delete *secondarySlotA;
             delete *secondarySlotB;
             *secondarySlotA = 0;
@@ -159,7 +159,7 @@ unsigned char Scene9::Step()
     PollKeyboard();
     if (resultIntroTimer < 60) {
         ++resultIntroTimer;
-        if (contextOwner->winner134c == 1) {
+        if (contextOwner->matchWinner == 1) {
             secondary[0]->Slot06();
             secondary[0]->UpdateMovement();
             secondary[0]->Slot06();
@@ -185,16 +185,16 @@ unsigned char Scene9::Step()
             }
         }
         if (resultIntroTimer == 60) {
-                        if (secondary[(char)contextOwner->winner134c]->characterId == 19 || secondary[(char)contextOwner->winner134c]->characterId == 20 ||
-                secondary[(char)contextOwner->winner134c]->characterId == 21 || secondary[(char)contextOwner->winner134c]->characterId == 23)
+                        if (secondary[(char)contextOwner->matchWinner]->characterId == 19 || secondary[(char)contextOwner->matchWinner]->characterId == 20 ||
+                secondary[(char)contextOwner->matchWinner]->characterId == 21 || secondary[(char)contextOwner->matchWinner]->characterId == 23)
                 contextOwner->LoadMusic(4);
-            else if (secondary[(char)contextOwner->winner134c]->characterId == 14)
+            else if (secondary[(char)contextOwner->matchWinner]->characterId == 14)
                 contextOwner->LoadMusic(9);
-            else if (secondary[(char)contextOwner->winner134c]->characterId == 1 || secondary[(char)contextOwner->winner134c]->characterId == 16 ||
-                     secondary[(char)contextOwner->winner134c]->characterId == 17 || secondary[(char)contextOwner->winner134c]->characterId == 13 ||
-                     secondary[(char)contextOwner->winner134c]->characterId == 15 || secondary[(char)contextOwner->winner134c]->characterId == 2 ||
-                     secondary[(char)contextOwner->winner134c]->characterId == 3 || secondary[(char)contextOwner->winner134c]->characterId == 8 ||
-                     secondary[(char)contextOwner->winner134c]->characterId == 9 || secondary[(char)contextOwner->winner134c]->characterId == 10)
+            else if (secondary[(char)contextOwner->matchWinner]->characterId == 1 || secondary[(char)contextOwner->matchWinner]->characterId == 16 ||
+                     secondary[(char)contextOwner->matchWinner]->characterId == 17 || secondary[(char)contextOwner->matchWinner]->characterId == 13 ||
+                     secondary[(char)contextOwner->matchWinner]->characterId == 15 || secondary[(char)contextOwner->matchWinner]->characterId == 2 ||
+                     secondary[(char)contextOwner->matchWinner]->characterId == 3 || secondary[(char)contextOwner->matchWinner]->characterId == 8 ||
+                     secondary[(char)contextOwner->matchWinner]->characterId == 9 || secondary[(char)contextOwner->matchWinner]->characterId == 10)
                 contextOwner->LoadMusic(2);
             else
                 contextOwner->LoadMusic(3);
@@ -235,16 +235,16 @@ unsigned char Scene9::Step()
                contextOwner->buttonC[0] || contextOwner->buttonD[0] ||
                contextOwner->buttonA[1] || contextOwner->buttonB[1] ||
                contextOwner->buttonC[1] || contextOwner->buttonD[1]) {
-        if (contextOwner->mode1364 == 0 &&
-            contextOwner->winner134c != (char)contextOwner->selectedPlayer &&
+        if (contextOwner->gameMode == 0 &&
+            contextOwner->matchWinner != (char)contextOwner->selectedPlayer &&
             resultPhase < 2) {
             if (resultPhase == 0) {
-                                if (secondary[(char)contextOwner->winner134c]->characterId == 19 || secondary[(char)contextOwner->winner134c]->characterId == 20 ||
-                    secondary[(char)contextOwner->winner134c]->characterId == 21 || secondary[(char)contextOwner->winner134c]->characterId == 23)
+                                if (secondary[(char)contextOwner->matchWinner]->characterId == 19 || secondary[(char)contextOwner->matchWinner]->characterId == 20 ||
+                    secondary[(char)contextOwner->matchWinner]->characterId == 21 || secondary[(char)contextOwner->matchWinner]->characterId == 23)
                     contextOwner->LoadMusic(4);
-                else if (secondary[(char)contextOwner->winner134c]->characterId == 1 || secondary[(char)contextOwner->winner134c]->characterId == 2 ||
-                         secondary[(char)contextOwner->winner134c]->characterId == 3 || secondary[(char)contextOwner->winner134c]->characterId == 8 ||
-                         secondary[(char)contextOwner->winner134c]->characterId == 9 || secondary[(char)contextOwner->winner134c]->characterId == 10)
+                else if (secondary[(char)contextOwner->matchWinner]->characterId == 1 || secondary[(char)contextOwner->matchWinner]->characterId == 2 ||
+                         secondary[(char)contextOwner->matchWinner]->characterId == 3 || secondary[(char)contextOwner->matchWinner]->characterId == 8 ||
+                         secondary[(char)contextOwner->matchWinner]->characterId == 9 || secondary[(char)contextOwner->matchWinner]->characterId == 10)
                     contextOwner->LoadMusic(2);
                 else
                     contextOwner->LoadMusic(3);
@@ -255,14 +255,14 @@ unsigned char Scene9::Step()
             resultPanelY = 40;
             resultPanelAcceleration = 160;
             resultIntroTimer = 60;
-        } else if (contextOwner->mode1364 == 2 && resultPhase < 2) {
+        } else if (contextOwner->gameMode == 2 && resultPhase < 2) {
             if (resultPhase == 0) {
-                                if (secondary[(char)contextOwner->winner134c]->characterId == 19 || secondary[(char)contextOwner->winner134c]->characterId == 20 ||
-                    secondary[(char)contextOwner->winner134c]->characterId == 21 || secondary[(char)contextOwner->winner134c]->characterId == 23)
+                                if (secondary[(char)contextOwner->matchWinner]->characterId == 19 || secondary[(char)contextOwner->matchWinner]->characterId == 20 ||
+                    secondary[(char)contextOwner->matchWinner]->characterId == 21 || secondary[(char)contextOwner->matchWinner]->characterId == 23)
                     contextOwner->LoadMusic(4);
-                else if (secondary[(char)contextOwner->winner134c]->characterId == 1 || secondary[(char)contextOwner->winner134c]->characterId == 2 ||
-                         secondary[(char)contextOwner->winner134c]->characterId == 3 || secondary[(char)contextOwner->winner134c]->characterId == 8 ||
-                         secondary[(char)contextOwner->winner134c]->characterId == 9 || secondary[(char)contextOwner->winner134c]->characterId == 10)
+                else if (secondary[(char)contextOwner->matchWinner]->characterId == 1 || secondary[(char)contextOwner->matchWinner]->characterId == 2 ||
+                         secondary[(char)contextOwner->matchWinner]->characterId == 3 || secondary[(char)contextOwner->matchWinner]->characterId == 8 ||
+                         secondary[(char)contextOwner->matchWinner]->characterId == 9 || secondary[(char)contextOwner->matchWinner]->characterId == 10)
                     contextOwner->LoadMusic(2);
                 else
                     contextOwner->LoadMusic(3);
@@ -301,7 +301,7 @@ unsigned char Scene9::Step()
     }
     if (resultPanelYStart < 0 && resultPanelAcceleration > 120) {
         resultPanelYStart += resultPanelYOffset;
-        if (resultPanelYStart >= 0 && contextOwner->mode1364 == 6)
+        if (resultPanelYStart >= 0 && contextOwner->gameMode == 6)
             flag002d = 1;
         if (resultPanelYStart > -120)
             --resultPanelYOffset;
@@ -320,7 +320,7 @@ void Scene9::Slot0()
     DRAW((0, 0, 320, 160), contextOwner->extraA,
          ((int)resultPanelY, 320, 320, 160), 0);
     FILL((0, 160, 320, 80), 0xb0);
-    if (contextOwner->winner134c == 1) {
+    if (contextOwner->matchWinner == 1) {
         secondary[0]->Render(-resultPanelY, -80);
     } else {
         secondary[1]->Render(-resultPanelY, -80);
@@ -466,35 +466,35 @@ void Scene9::PrepareResults()
     {
     int i;
     {
-    image = std::rand() % secondary[(char)contextOwner->winner134c]->commandCount;
+    image = std::rand() % secondary[(char)contextOwner->matchWinner]->commandCount;
     if (resultBackdropSurface) { resultBackdropSurface->Release(); resultBackdropSurface = 0; }
     if (resultOverlaySurface) { resultOverlaySurface->Release(); resultOverlaySurface = 0; }
     std::strcpy(path, resultsSystemPrefix);
-    std::strcat(path, secondary[(char)contextOwner->winner134c]->resourceName);
+    std::strcat(path, secondary[(char)contextOwner->matchWinner]->resourceName);
     std::strcat(path, resultsPathSeparator);
-    std::strcat(path, secondary[(char)contextOwner->winner134c]->resourceName);
+    std::strcat(path, secondary[(char)contextOwner->matchWinner]->resourceName);
     if (true) {
         std::strcat(path, resultsDataExtension);
-        contextOwner->LoadObjectFile(&resultBackdropSurface, path, 0, (char)contextOwner->winner134c * 40 + 95);
+        contextOwner->LoadObjectFile(&resultBackdropSurface, path, 0, (char)contextOwner->matchWinner * 40 + 95);
         videoOwner->LoadPalette(contextOwner->characterPalette, path,
-            (char)secondary[(char)contextOwner->winner134c]->paletteIndex * 40,
-            (char)contextOwner->winner134c * 40 + 95, 40);
+            (char)secondary[(char)contextOwner->matchWinner]->paletteIndex * 40,
+            (char)contextOwner->matchWinner * 40 + 95, 40);
     } else {
         std::strcat(path, resultsPortraitBmpExtension);
-        videoOwner->LoadSurface(&resultBackdropSurface, path, (char)contextOwner->winner134c * 40 + 95);
+        videoOwner->LoadSurface(&resultBackdropSurface, path, (char)contextOwner->matchWinner * 40 + 95);
         videoOwner->LoadBitmapPalette(contextOwner->characterPalette, path,
-            (char)secondary[(char)contextOwner->winner134c]->paletteIndex * 40,
-            (char)contextOwner->winner134c * 40 + 95, 40);
+            (char)secondary[(char)contextOwner->matchWinner]->paletteIndex * 40,
+            (char)contextOwner->matchWinner * 40 + 95, 40);
     }
     colorKey = videoOwner->SurfaceProperty(resultBackdropSurface);
     for (i = 0; i < 20; ++i) {
-        if (secondary[1 - (char)contextOwner->winner134c]->characterId ==
-            secondary[(char)contextOwner->winner134c]->commands[i]) {
+        if (secondary[1 - (char)contextOwner->matchWinner]->characterId ==
+            secondary[(char)contextOwner->matchWinner]->commands[i]) {
             image = i + 10;
         }
     }
     std::strcpy(path, resultsOverlaySystemPrefix);
-    std::strcat(path, secondary[(char)contextOwner->winner134c]->resourceName);
+    std::strcat(path, secondary[(char)contextOwner->matchWinner]->resourceName);
     std::strcat(path, resultsNumberExtension);  // separator for result variants
     _itoa(image, digits, 10);
     if (image < 10) std::strcat(path, resultsNumberZero);
@@ -507,8 +507,8 @@ void Scene9::PrepareResults()
         videoOwner->LoadSurface(&resultOverlaySurface, path, 175);
     }
 
-    if (contextOwner->mode1364 == 4) {
-        if (contextOwner->winner134c == 0) {
+    if (contextOwner->gameMode == 4) {
+        if (contextOwner->matchWinner == 0) {
             secondary[0]->statistics.Read(secondary[0]->resourceName);
             ++secondary[0]->statistics.values[1];
             secondary[0]->statistics.Write(secondary[0]->resourceName);
@@ -524,7 +524,7 @@ void Scene9::PrepareResults()
             secondary[0]->statistics.Write(secondary[0]->resourceName);
         }
     }
-    if (contextOwner->mode1364 == 2) {
+    if (contextOwner->gameMode == 2) {
         healthBonus = (unsigned)secondary[(char)contextOwner->selectedPlayer]->field30dc / 100;
         secondary[(char)contextOwner->selectedPlayer]->field30d0 += healthBonus;
         comboBonus = secondary[(char)contextOwner->selectedPlayer]->field30d4 << 1;
@@ -532,7 +532,7 @@ void Scene9::PrepareResults()
         damageBonus = secondary[(char)contextOwner->selectedPlayer]->field30d8 / 100;
         secondary[(char)contextOwner->selectedPlayer]->field30d0 += damageBonus;
         winBonus = (char)contextOwner->flag1358 * 50 *
-                   (secondary[1 - (char)contextOwner->selectedPlayer]->field00ac == 0);
+                   (secondary[1 - (char)contextOwner->selectedPlayer]->roundsWon == 0);
         secondary[(char)contextOwner->selectedPlayer]->field30d0 += winBonus;
         secondary[(char)contextOwner->selectedPlayer]->statistics.Read(
             secondary[(char)contextOwner->selectedPlayer]->resourceName);
@@ -552,7 +552,7 @@ void Scene9::PrepareResults()
         secondary[(char)contextOwner->selectedPlayer]->statistics.Write(
             secondary[(char)contextOwner->selectedPlayer]->resourceName);
     }
-    if ((char)contextOwner->setting1370 == 2) {
+    if ((char)contextOwner->damageScaleSetting == 2) {
         if (contextOwner->cpuPlayer[0] == 0) {
             secondary[0]->statistics.Read(secondary[0]->resourceName);
             if ((unsigned)secondary[0]->statistics.values[6] < secondary[0]->field30d4)
@@ -583,7 +583,7 @@ void Scene9::PrepareResults()
     resultPanelYDeceleration = 15;
     resultPanelYOffset = 15;
     resultIntroTimer = 0;
-    if (contextOwner->winner134c == 1) {
+    if (contextOwner->matchWinner == 1) {
         secondary[0]->positionX = 480.0;
         secondary[0]->positionY = -240.0;
         secondary[0]->facing = -1;

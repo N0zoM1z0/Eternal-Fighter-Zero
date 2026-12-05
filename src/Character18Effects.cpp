@@ -871,7 +871,7 @@ void Character18::Slot07()
                     effects[i].vx = (double)field3148[i] * 0.01;
                     effects[i].vy = (double)field3248[i] * 0.01;
                 }
-                if (((effects[i].frame == 4) && ((int)effects[i].tick == frameDuration - 0xc)) && (((char)field00ac == '\0' || (((char)field00ac == '\x01' && (0 < (*opponentSlot)->health)))))) {
+                if (((effects[i].frame == 4) && ((int)effects[i].tick == frameDuration - 0xc)) && (((char)roundsWon == '\0' || (((char)roundsWon == '\x01' && (0 < (*opponentSlot)->health)))))) {
                     contextOwner->StartFade(9, 3, 12);
                 }
                 if (effects[i].frame != 2) {

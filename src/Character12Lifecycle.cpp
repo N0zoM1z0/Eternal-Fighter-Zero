@@ -387,8 +387,8 @@ void Character12::Slot08()
 
     if (field3454 == 0 && meter == 3000 && health < 1666 &&
         health > 0 && (*opponentSlot)->health > 0 &&
-        (int)(*opponentSlot)->field00ac + 1 == (int)(char)contextOwner->selection134e &&
-        (int)field00ac + 1 == (int)(char)contextOwner->selection134e &&
+        (int)(*opponentSlot)->roundsWon + 1 == (int)(char)contextOwner->roundsToWin &&
+        (int)roundsWon + 1 == (int)(char)contextOwner->roundsToWin &&
         positionY == 0.0 && actionState < 8 && actionState != 0x140) {
         ResetPose();
         ResetFrame();

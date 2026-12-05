@@ -124,13 +124,13 @@ unsigned char Scene8::Step()
         FadeOut(palette, 1, 0, 0);
         if (flag002d == 2) {
             phase = 2;
-            contextOwner->flag0f32 = 0;
+            contextOwner->stageId = 0;
             flag002d = 0;
             contextOwner->ReleaseMusic();
             return 1;
         } else {
             phase = 1;
-            contextOwner->flag0f32 = 0;
+            contextOwner->stageId = 0;
             flag002d = 0;
             contextOwner->ReleaseMusic();
             return 0;
@@ -182,9 +182,9 @@ unsigned char Scene8::Step()
             if (contextOwner->buttonA[player] != 0) {
                 contextOwner->PlayEffectSound(6);
                 if (replayAvailable[(int)replayRow][(int)replayColumn] != 0 && replayMenuSubchoice == 0) {
-                    contextOwner->field14281 = replayColumn;
-                    contextOwner->field14282 = replayRow;
-                    contextOwner->flag14283 = 1;
+                    contextOwner->replaySlotColumn = replayColumn;
+                    contextOwner->replaySlotRow = replayRow;
+                    contextOwner->replayMode = 1;
                     FadeOut(palette, 0, 0, 50);
                     phase = 2;
                     return 2;
@@ -193,9 +193,9 @@ unsigned char Scene8::Step()
                     if (replayAvailable[(int)replayRow][(int)replayColumn] != 0) {
                         replayMenuPhase = 4;
                     } else {
-                        contextOwner->field14281 = replayColumn;
-                        contextOwner->field14282 = replayRow;
-                        contextOwner->flag14283 = 2;
+                        contextOwner->replaySlotColumn = replayColumn;
+                        contextOwner->replaySlotRow = replayRow;
+                        contextOwner->replayMode = 2;
                         flag002d = 2;
                     }
                 } else {
@@ -226,9 +226,9 @@ unsigned char Scene8::Step()
                 contextOwner->PlayEffectSound(6);
                 replayMenuPhase = 2;
                 if (replayOverwriteChoice == 0) {
-                    contextOwner->field14281 = replayColumn;
-                    contextOwner->field14282 = replayRow;
-                    contextOwner->flag14283 = 2;
+                    contextOwner->replaySlotColumn = replayColumn;
+                    contextOwner->replaySlotRow = replayRow;
+                    contextOwner->replayMode = 2;
                     flag002d = 2;
                 }
             }

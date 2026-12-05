@@ -48,3 +48,26 @@ Append-only record of semantic and readability batches on the
   `SceneBattle`, `Character08StateUpdate`) + `link_product.py` +
   `compare_image.py -v` -> 0 differing bytes in `.text`, `.data`, `.rsrc`.
   Full 191-TU rebuild scheduled after the header batches complete.
+
+### Batch 2: `Context` settings/mode/stage/replay and `Secondary::roundsWon` — 2026-12-05
+
+- Scope: `src/Engine.h`, `workbench/shiori-state/Engine.h`, and 19 consuming
+  `src/*.cpp` files (391 replacements).
+- Observed & corroborated (including `Scene6` config UI labels and `KEY.ini`
+  config byte offsets `0x21..0x26`):
+  - `Context::setting136c` (`int`, `+0x136c`, config `0x22`) -> `frameRateSetting` (`0` = 30 FPS, `1` = 60 FPS).
+  - `Context::setting1370` (`char`, `+0x1370`, config `0x24`) -> `damageScaleSetting` (`1` = 50%, `2` = 100%, `3` = 200%).
+  - `Context::setting1366` (`char`, `+0x1366`, config `0x23`) -> `effectQualitySetting` (`0` = simple, `1` = normal).
+  - `Context::setting1365` (`char`, `+0x1365`, config `0x21`) -> `cpuDifficultySetting` (`1..4`).
+  - `Context::setting134f` (`char`, `+0x134f`, config `0x26`) -> `matchRoundsSetting` (`1..3`).
+  - `Context::selection134e` (`unsigned char`, `+0x134e`) -> `roundsToWin`.
+  - `Context::winner134c` (`char`, `+0x134c`) -> `matchWinner`.
+  - `Context::mode1364` (`char`, `+0x1364`) -> `gameMode` (`enum GameMode`: `0` Arcade, `1` Practice, `2` Arcade-alt, `3` VS CPU, `4` VS Human, `5` Replay, `6` Demo).
+  - `Context::flag0f32` (`char`, `+0x0f32`) -> `stageId`.
+  - `Context::field14281` / `field14282` / `flag14283` (`+0x14281..+0x14283`) -> `replaySlotColumn`, `replaySlotRow`, `replayMode` (`enum ReplayMode`: `0` Off, `1` Playback, `2` Record).
+  - `Secondary::field00ac` (`char`, `+0x00ac`) -> `roundsWon` (incremented on round win in `SceneBattle`, compared against `roundsToWin`, rendered as round diamonds in `SceneBattleRender`).
+- Layout assertions added: `ContextSettingsLayout` (all 12 `offsetof(Context, ...)`).
+- Verification: 9-TU smoke compile (`Context`, `SceneTitle`, `Scene6`, `Scene8`,
+  `Scene9`, `SceneBattle`, `SceneBattleRender`, `SceneSelect`, `Secondary`) +
+  `link_product.py` + `compare_image.py -v` -> 0 differing bytes in `.text`,
+  `.data`, `.rsrc`.

@@ -95,13 +95,13 @@ unsigned char Scene3::Step()
         }
         flag002d = 0;
         phase = 1;
-        if (contextOwner->flag14283 > 0) {
+        if (contextOwner->replayMode > 0) {
             contextOwner->replayFile.Close();
-            contextOwner->flag14283 = 0;
+            contextOwner->replayMode = 0;
             contextOwner->ReleaseMusic();
             return 8;
         }
-        if (contextOwner->mode1364 == 6) return 0;
+        if (contextOwner->gameMode == 6) return 0;
         return 1;
     }
     PollKeyboard();
@@ -112,9 +112,9 @@ unsigned char Scene3::Step()
             if (UpdateRoundExit() != 0) {
                 flag002d = 0;
                 phase = 1;
-                if (contextOwner->flag14283 > 0) {
+                if (contextOwner->replayMode > 0) {
                     contextOwner->replayFile.Close();
-                    contextOwner->flag14283 = 0;
+                    contextOwner->replayMode = 0;
                     contextOwner->ReleaseMusic();
                     delete *secondarySlotA;
                     *secondarySlotA = 0;
@@ -161,7 +161,7 @@ unsigned char Scene3::Step()
         contextOwner->UpdatePaletteFade();
         contextOwner->UpdateFrameControls();
         UpdateCamera();
-        if (contextOwner->setting136c != 0 || (contextOwner->setting136c == 0 && contextOwner->framePhase != 0)) Slot0();
+        if (contextOwner->frameRateSetting != 0 || (contextOwner->frameRateSetting == 0 && contextOwner->framePhase != 0)) Slot0();
         contextOwner->UpdateEffects();
         if (contextOwner->blob != 0) contextOwner->blob->Update();
     }
@@ -325,7 +325,7 @@ void Scene3::PlayEffectSounds()
 void Scene3::UpdateRound()
 {
     if (field0574 != 0) return;
-    if (contextOwner->mode1364 == 1) return;
+    if (contextOwner->gameMode == 1) return;
     {
         if (contextOwner->counter1354 != 0) {
             secondary[0]->buttonPulse[0] = 0;
@@ -345,10 +345,10 @@ void Scene3::UpdateRound()
         } else {
             EffectSpawn effect;
             if (secondary[0]->health <= 0 && secondary[1]->health <= 0) {
-                ++secondary[0]->field00ac;
-                ++secondary[1]->field00ac;
-                if (secondary[0]->field00ac >= (char)contextOwner->selection134e) --secondary[0]->field00ac;
-                if (secondary[1]->field00ac >= (char)contextOwner->selection134e) --secondary[1]->field00ac;
+                ++secondary[0]->roundsWon;
+                ++secondary[1]->roundsWon;
+                if (secondary[0]->roundsWon >= (char)contextOwner->roundsToWin) --secondary[0]->roundsWon;
+                if (secondary[1]->roundsWon >= (char)contextOwner->roundsToWin) --secondary[1]->roundsWon;
                 secondary[0]->actionState = 59;
                 secondary[0]->ResetPose();
                 secondary[1]->actionState = 59;
@@ -357,8 +357,8 @@ void Scene3::UpdateRound()
                 if (contextOwner->effectSelector < 9) ++contextOwner->effectSelector;
             } else if (secondary[0]->health <= 0 && secondary[0]->koDelayFrames == 0) {
                 secondary[1]->field30dc += secondary[1]->health;
-                if (secondary[1]->field00ac < (char)contextOwner->selection134e - 1) {
-                    ++secondary[1]->field00ac;
+                if (secondary[1]->roundsWon < (char)contextOwner->roundsToWin - 1) {
+                    ++secondary[1]->roundsWon;
                     secondary[0]->hitstunFrames += 180;
                     secondary[1]->hitstunFrames += 180;
                     secondary[0]->ResetPose();
@@ -375,17 +375,17 @@ void Scene3::UpdateRound()
                     contextOwner->counter1354 = 1;
                     if (contextOwner->effectSelector < 9) ++contextOwner->effectSelector;
                 } else {
-                    ++secondary[1]->field00ac;
+                    ++secondary[1]->roundsWon;
                     secondary[0]->ResetPose();
                     contextOwner->counter1354 = 1;
                     flag002d = 2;
                     field0580 = 0.0;
-                    contextOwner->winner134c = 1;
+                    contextOwner->matchWinner = 1;
                 }
             } else if (secondary[1]->health <= 0 && secondary[1]->koDelayFrames == 0) {
                 secondary[0]->field30dc += secondary[0]->health;
-                if (secondary[0]->field00ac < (char)contextOwner->selection134e - 1) {
-                    ++secondary[0]->field00ac;
+                if (secondary[0]->roundsWon < (char)contextOwner->roundsToWin - 1) {
+                    ++secondary[0]->roundsWon;
                     secondary[0]->hitstunFrames += 180;
                     secondary[1]->hitstunFrames += 180;
                     effect.owner = 0;
@@ -402,12 +402,12 @@ void Scene3::UpdateRound()
                     contextOwner->counter1354 = 1;
                     if (contextOwner->effectSelector < 9) ++contextOwner->effectSelector;
                 } else {
-                    ++secondary[0]->field00ac;
+                    ++secondary[0]->roundsWon;
                     secondary[1]->ResetPose();
                     contextOwner->counter1354 = 1;
                     flag002d = 2;
                     field0580 = 0.0;
-                    contextOwner->winner134c = 0;
+                    contextOwner->matchWinner = 0;
                 }
             }
         }
@@ -421,11 +421,11 @@ void Scene3::PollKeyboard()
         HRESULT result;
         result = inputOwner->keyboard->GetDeviceState(256, state);
         if (result < 0) { if (result == DIERR_INPUTLOST) inputOwner->keyboard->Acquire(); }
-        if (contextOwner->flag14283 == 1 && contextOwner->replayFile.exhausted != 0) {
+        if (contextOwner->replayMode == 1 && contextOwner->replayFile.exhausted != 0) {
             contextOwner->replayFile.exhausted = 0;
             flag002d = 1;
         }
-        if (flag002d == 0 && contextOwner->mode1364 == 6) {
+        if (flag002d == 0 && contextOwner->gameMode == 6) {
             contextOwner->PollInput();
             if (contextOwner->buttonA[0] != 0 || contextOwner->buttonA[1] != 0 || contextOwner->buttonB[0] != 0 || contextOwner->buttonB[1] != 0 || (state[DIK_ESCAPE] & 0x80)) {
                 flag002d = 1;
@@ -438,7 +438,7 @@ void Scene3::PollKeyboard()
             field0588 = 0;
         }
         if ((state[DIK_F4] & 0x80) && contextOwner->effectFlag1350 == 0 && contextOwner->counter1354 == 0 &&
-            contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2 && contextOwner->mode1364 != 6) {
+            contextOwner->gameMode != 0 && contextOwner->gameMode != 2 && contextOwner->gameMode != 6) {
             field0574 += 5;
             if (field0574 > 2000) field0574 = 0;
             field0576 = 9999;
@@ -446,7 +446,7 @@ void Scene3::PollKeyboard()
             secondary[1]->field30ec = field0574;
             secondary[0]->field30ee = field0576;
             secondary[1]->field30ee = field0576;
-        } else if ((state[DIK_F5] & 0x80) && battleKeyHeld == 0 && contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2 && contextOwner->mode1364 != 6) {
+        } else if ((state[DIK_F5] & 0x80) && battleKeyHeld == 0 && contextOwner->gameMode != 0 && contextOwner->gameMode != 2 && contextOwner->gameMode != 6) {
             if (field0574 == 1000) {
                 if (field0576 == 3332) field0574 = 2000;
                 else field0576 = 3332;
@@ -457,7 +457,7 @@ void Scene3::PollKeyboard()
             secondary[1]->field30ee = field0576;
             battleKeyHeld = 1;
         }
-        if (contextOwner->mode1364 == 1) {
+        if (contextOwner->gameMode == 1) {
             if ((state[DIK_F6] & 0x80) && battleKeyHeld == 0) {
                 ++contextOwner->flag1346;
                 if ((char)contextOwner->flag1346 > 2) contextOwner->flag1346 = 0;
@@ -466,7 +466,7 @@ void Scene3::PollKeyboard()
                 contextOwner->counter1348 = contextOwner->counter1348 == 0;
                 battleKeyHeld = 1;
             }
-        } else if (contextOwner->mode1364 == 5 && contextOwner->flag14283 == 2 && (state[DIK_F6] & 0x80)) {
+        } else if (contextOwner->gameMode == 5 && contextOwner->replayMode == 2 && (state[DIK_F6] & 0x80)) {
             ResetReplay();
         }
         if ((state[DIK_F8] & 0x80) && battleKeyHeld == 0) {
@@ -499,7 +499,7 @@ void Scene3::PollKeyboard()
                 secondary[1]->health = 1;
             }
         }
-        if (contextOwner->flag14283 == 1 && field0588 == 0) {
+        if (contextOwner->replayMode == 1 && field0588 == 0) {
             if (contextOwner->flag1340 > 0) {
                 field0574 = contextOwner->replayFile.ReadWord();
                 field0576 = contextOwner->replayFile.ReadWord();
@@ -511,7 +511,7 @@ void Scene3::PollKeyboard()
             secondary[1]->field30ec = field0574;
             secondary[0]->field30ee = field0576;
             secondary[1]->field30ee = field0576;
-        } else if (contextOwner->flag14283 == 2 && field0588 == 0) {
+        } else if (contextOwner->replayMode == 2 && field0588 == 0) {
             contextOwner->replayFile.WriteWord(field0574);
             contextOwner->replayFile.WriteWord(field0576);
         }
@@ -569,21 +569,21 @@ void Scene3::ResetReplay()
 {
     char path[40];
     char number[8];
-    if (contextOwner->mode1364 == 5 && contextOwner->flag14283 == 2) {
+    if (contextOwner->gameMode == 5 && contextOwner->replayMode == 2) {
         FadeOut(contextOwner->characterPalette, 0, 0, 0);
         contextOwner->replayFile.Close();
         std::strcpy(path, "replay\\data");
-        _itoa(contextOwner->field14282 + 1, number, 10);
+        _itoa(contextOwner->replaySlotRow + 1, number, 10);
         std::strcat(path, number);
         std::strcat(path, "-");
-        _itoa(contextOwner->field14281 + 1, number, 10);
+        _itoa(contextOwner->replaySlotColumn + 1, number, 10);
         std::strcat(path, number);
         std::strcat(path, ".rep");
         contextOwner->replayFile.OpenWrite(path);
         contextOwner->replayFile.WriteWord((short)(*secondarySlotA)->characterId);
         contextOwner->replayFile.WriteWord((short)(*secondarySlotB)->characterId);
         contextOwner->replayFile.WriteWord(104);
-        contextOwner->replayFile.WriteWord((short)contextOwner->flag0f32);
+        contextOwner->replayFile.WriteWord((short)contextOwner->stageId);
         contextOwner->replayFile.WriteWord((short)(*secondarySlotA)->paletteIndex);
         contextOwner->replayFile.WriteWord((short)(*secondarySlotB)->paletteIndex);
         contextOwner->ResetState();

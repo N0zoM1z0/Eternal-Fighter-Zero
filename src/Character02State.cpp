@@ -5564,7 +5564,7 @@ void Character02::Slot06()
                 (*opponentSlot)->frameTick = 0;
                 (*opponentSlot)->actionState = 99;
                 ApplyDamage(0x1194,1000.0);
-                if ((char)field00ac + 1 != (char)contextOwner->selection134e) {
+                if ((char)roundsWon + 1 != (char)contextOwner->roundsToWin) {
                     (*opponentSlot)->koDelayFrames = 30000;
                 }
                 if ((*opponentSlot)->health <= 0) {

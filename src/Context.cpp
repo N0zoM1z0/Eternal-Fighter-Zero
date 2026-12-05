@@ -51,7 +51,7 @@ Context::Context(Video *video, Input *input, Audio *audio)
     videoOwner = video;
     inputOwner = input;
     audioOwner = audio;
-    flag0f32 = 0;
+    stageId = 0;
     field1382 = 0;
     field1380 = 0;
     for (i = 0; i < 0x41; ++i) soundSlots[i] = 150;
@@ -64,18 +64,18 @@ Context::Context(Video *video, Input *input, Audio *audio)
     patterns = 0;
     configured = ReadConfigByte(0x21) > 0;
     if (configured) {
-        setting1365 = ReadConfigByte(0x21);
-        setting136c = ReadConfigByte(0x22) - 1;
-        setting1366 = ReadConfigByte(0x23) - 1;
-        setting1370 = ReadConfigByte(0x24);
-        setting134f = ReadConfigByte(0x26);
+        cpuDifficultySetting = ReadConfigByte(0x21);
+        frameRateSetting = ReadConfigByte(0x22) - 1;
+        effectQualitySetting = ReadConfigByte(0x23) - 1;
+        damageScaleSetting = ReadConfigByte(0x24);
+        matchRoundsSetting = ReadConfigByte(0x26);
         flag1345 = 0;
     } else {
-        setting1365 = 2;
-        setting136c = 1;
-        setting1366 = 1;
-        setting1370 = 2;
-        setting134f = 2;
+        cpuDifficultySetting = 2;
+        frameRateSetting = 1;
+        effectQualitySetting = 1;
+        damageScaleSetting = 2;
+        matchRoundsSetting = 2;
         flag1345 = 0;
     }
     ProbeCharacterData();
@@ -534,7 +534,7 @@ void Context::StartReverseFade(int attack, int hold, int release)
 void Context::SetSceneTimer(int duration)
 {
     state14278 = duration;
-    if (setting136c == 0) {
+    if (frameRateSetting == 0) {
         state14278 = state14278 / 2;
     }
 }
