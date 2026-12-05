@@ -77,6 +77,11 @@ call linking, data placement or runtime "open", this file supersedes them.
   `SecondaryEffectSlot`, `Secondary`, `Context`, `Scene3`, and all 24 fighter
   subclasses (`Character00`..`Character24`), while preserving 100% byte-identical
   VC7.1 Standard Edition codegen, all 618 exact proofs, and Windows i386 PI.
+  All 43 Win32/DirectX/replay Shift-JIS diagnostic literals live in
+  `config/i18n.csv` -> `src/I18n.h` (verified by `scripts/ci.py`), and
+  standalone links (`link_reordered.py` and `link_product.py --placeholder-icon`)
+  use project-owned `resources/placeholder.ico` via `scripts/prepare-icon.py`
+  with zero build-time dependency on `resources/EFZ.exe`.
 
 ## Next actions
 

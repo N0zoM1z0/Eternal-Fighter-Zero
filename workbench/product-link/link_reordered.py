@@ -12,12 +12,13 @@ without touching build/product/EFZ-rebuilt.exe.
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from common import load_units, verify_target  # noqa: E402
+from common import load_units  # noqa: E402
 from native_build import TOOL_ROOT, run_tool, verify_toolchain, winpath  # noqa: E402
 
 verify_toolchain()
@@ -45,13 +46,19 @@ for _i, _stem in enumerate(("VideoGlobal", "InputGlobal", "AudioGlobal")):
 objs = list(reversed(sorted((out / "obj").glob("*.obj"), key=lambda o: (_first.get(o.stem, 1 << 32), o.stem))))
 assert len(objs) == 191, f"expected 191 game objects, got {len(objs)}"
 
-res = out / "EFZ.res"
-if not res.exists():
-    sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
-    from verify_icon import extract_icon, read_resources  # noqa: E402
-    (out / "efz.ico").write_bytes(extract_icon(read_resources(verify_target())[2]))
-    run_tool("rc.exe", ["/i" + winpath(out), "/fo" + winpath(res), winpath(ROOT / "src/EFZ.rc")],
-             logs / "rc-reordered.log", timeout=60)
+# Build the Windows resource section independently from resources/placeholder.ico
+# without reading or copying anything from resources/EFZ.exe.
+rsrc_dir = out / "reordered-rsrc"
+rsrc_dir.mkdir(parents=True, exist_ok=True)
+res = rsrc_dir / "EFZ-reordered.res"
+ico = rsrc_dir / "efz.ico"
+subprocess.run(
+    [sys.executable, str(ROOT / "scripts/prepare-icon.py"),
+     str(ROOT / "resources/placeholder.ico"), str(ico)],
+    cwd=ROOT, check=True,
+)
+run_tool("rc.exe", ["/i" + winpath(rsrc_dir), "/fo" + winpath(res), winpath(ROOT / "src/EFZ.rc")],
+         logs / "rc-reordered.log", timeout=60)
 
 sdk = TOOL_ROOT / "Vc7/PlatformSDK/Lib"
 DXSDK = DDRAW.parent

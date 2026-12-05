@@ -1,4 +1,6 @@
-// The original Japanese Windows application icon group.
-// Supply efz.ico from the canonical asset extraction; see workbench/pe-resources.
+// The Japanese Windows application icon group (group 101, 32x32 8-bit DIB).
+// Standalone builds supply efz.ico from resources/placeholder.ico via
+// scripts/prepare-icon.py; exact .rsrc comparisons extract it from the
+// canonical target (see workbench/pe-resources).
 LANGUAGE 0x11, 0x01
 101 ICON "efz.ico"

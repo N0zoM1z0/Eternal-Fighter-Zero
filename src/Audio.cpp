@@ -1,66 +1,40 @@
 // DirectSound resource ownership, native PCM loading and loop maintenance.
 #include "Engine.h"
+#include "I18n.h"
 #include <cstring>
 
-#define NO_FREE_CHANNEL_CP932 \
-    "\x8e\x67\x97\x70\x82\xc5\x82\xab\x82\xe9\x83\x60\x83\x83\x83\x93\x83\x6c" \
-    "\x83\x8b\x82\xaa\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1"
-
-#define CANNOT_PLAY_CP932 "\x8d\xc4\x90\xb6\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1"
-
-extern const char audioinitializeTitle[] = "DS";
-extern const char audioinitializeError[] = "DirectSound"
-    "\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4e\x83\x67\x82\xaa\x90\xb6\x90\xac"
-    "\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1";
-extern const char audiocooperativeTitle[] = "DS";
-extern const char audiocooperativeError[] =
-    "\x8b\xa6\x92\xb2\x83\x8c\x83\x78\x83\x8b\x82\xf0\x90\xdd\x92\xe8"
-    "\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1";
-extern const char audiolockTitle[] = "DS";
-extern const char audiolockError[] = "Lock"
-    "\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
-extern const char audiounlockTitle[] = "DS";
-extern const char audiounlockError[] = "Unlock"
-    "\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
-extern const char audioreleaseTitle[] = "DS";
-extern const char audioreleaseError[] =
-    "\x83\x6f\x83\x62\x83\x74\x83\x40\x82\xcc\x89\xf0\x95\xfa\x82\xc9"
-    "\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
-extern const char audiocreateTitle[] = "DS";
-extern const char audiocreateError[] =
-    "\x83\x6f\x83\x62\x83\x74\x83\x40\x82\xaa\x8d\xec\x90\xac\x82\xc5"
-    "\x82\xab\x82\xdc\x82\xb9\x82\xf1\x82\xc5\x82\xb5\x82\xbd";
-extern const char audiofullTitle[] = "DS" NO_FREE_CHANNEL_CP932;
-extern const char audiofullError[] = NO_FREE_CHANNEL_CP932;
-extern const char audioPlayTitle[] = "DS" CANNOT_PLAY_CP932;
-extern const char audioPlayError[] = CANNOT_PLAY_CP932;
-extern const char audioriffTitle[] = "DS";
-extern const char audioriffError[] = "WAVE"
-    "\x83\x74\x83\x40\x83\x43\x83\x8b\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1";
-extern const char audioformatTitle[] = "DS";
-extern const char audioformatError[] =
-    "\x83\x74\x83\x40\x83\x43\x83\x8b\x82\xf0\x8a\x4a\x82\xad\x82\xb1\x82\xc6"
-    "\x82\xaa\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1";
-extern const char audioreadFormatTitle[] = "DS";
-extern const char audioreadFormatError[] = "fmt"
-    "\x83\x60\x83\x83\x83\x93\x83\x4e\x82\xf0\x93\xc7\x82\xdd\x8e\xe6\x82\xe9"
-    "\x82\xb1\x82\xc6\x82\xaa\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1";
-extern const char audiopcmTitle[] = "DS";
-extern const char audiopcmError[] = "WAVE\x83\x74\x83\x40\x83\x43\x83\x8b\x82\xcd" "PCM"
-    "\x83\x74\x83\x48\x81\x5b\x83\x7d\x83\x62\x83\x67\x82\xc5\x82\xcd\x82\xa0"
-    "\x82\xe8\x82\xdc\x82\xb9\x82\xf1";
-extern const char audioascendTitle[] = "DS";
-extern const char audioascendError[] =
-    "\x83\x41\x83\x5a\x83\x93\x83\x68\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1";
-extern const char audiodataTitle[] = "DS";
-extern const char audiodataError[] = "WAVE\x83\x74\x83\x40\x83\x43\x83\x8b\x82\xc9" "data"
-    "\x83\x60\x83\x83\x83\x93\x83\x4e\x82\xaa\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1";
-extern const char audioallocateTitle[] = "DS";
-extern const char audioallocateError[] = "\x83\x47\x83\x89\x81\x5b";
-extern const char audioreadDataTitle[] = "DS";
-extern const char audioreadDataError[] = "data"
-    "\x83\x60\x83\x83\x83\x93\x83\x4e\x82\xf0\x93\xc7\x82\xdd\x8e\xe6\x82\xe9"
-    "\x82\xb1\x82\xc6\x82\xaa\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1";
+extern const char audioinitializeTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioinitializeError[] = EFZ_STR_AUDIO_ERR_CREATE_OBJECT;
+extern const char audiocooperativeTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audiocooperativeError[] = EFZ_STR_AUDIO_ERR_COOPERATIVE_LEVEL;
+extern const char audiolockTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audiolockError[] = EFZ_STR_AUDIO_ERR_LOCK;
+extern const char audiounlockTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audiounlockError[] = EFZ_STR_AUDIO_ERR_UNLOCK;
+extern const char audioreleaseTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioreleaseError[] = EFZ_STR_AUDIO_ERR_RELEASE_BUFFER;
+extern const char audiocreateTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audiocreateError[] = EFZ_STR_AUDIO_ERR_CREATE_BUFFER;
+extern const char audiofullTitle[] = EFZ_STR_AUDIO_TITLE_NO_FREE_CHANNEL;
+extern const char audiofullError[] = EFZ_STR_AUDIO_ERR_NO_FREE_CHANNEL;
+extern const char audioPlayTitle[] = EFZ_STR_AUDIO_TITLE_CANNOT_PLAY;
+extern const char audioPlayError[] = EFZ_STR_AUDIO_ERR_CANNOT_PLAY;
+extern const char audioriffTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioriffError[] = EFZ_STR_AUDIO_ERR_NOT_WAVE;
+extern const char audioformatTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioformatError[] = EFZ_STR_AUDIO_ERR_OPEN_FILE;
+extern const char audioreadFormatTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioreadFormatError[] = EFZ_STR_AUDIO_ERR_READ_FMT;
+extern const char audiopcmTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audiopcmError[] = EFZ_STR_AUDIO_ERR_NOT_PCM;
+extern const char audioascendTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioascendError[] = EFZ_STR_AUDIO_ERR_ASCEND;
+extern const char audiodataTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audiodataError[] = EFZ_STR_AUDIO_ERR_NO_DATA_CHUNK;
+extern const char audioallocateTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioallocateError[] = EFZ_STR_AUDIO_ERR_ALLOCATE;
+extern const char audioreadDataTitle[] = EFZ_STR_AUDIO_TITLE_DS;
+extern const char audioreadDataError[] = EFZ_STR_AUDIO_ERR_READ_DATA;
 
 Audio::Audio()
 {

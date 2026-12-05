@@ -2,59 +2,45 @@
 // lifetime and display-mode transitions, surfaces, renderers and palettes.
 // Error exits post WM_CLOSE and retain the original integer return value of one.
 #include "Engine.h"
+#include "I18n.h"
 
 SurfaceRect MakeSurfaceRect(int, int, int, int);
 
 #include <string.h>
 #include <stdlib.h>
 
-#define DISPLAY_MODE_FAILURE_CP932 \
-    "\x82\xcc\x89\xf0\x91\x9c\x93\x78\x82\xcc\x90\xdd\x92\xe8\x82\xc9\x8e\xb8\x94\x73"
-#define PRIMARY_FAILURE_CP932 \
-    "\x8e\xe5\x83\x54\x81\x5b\x83\x74\x83\x46\x83\x43\x83\x58" \
-    "\x82\xcc\x90\xb6\x90\xac\x82\xc9\x8e\xb8\x94\x73"
-#define BACK_FAILURE_CP932 \
-    "\x83\x6f\x83\x62\x83\x4e\x83\x6f\x83\x62\x83\x74\x83\x40" \
-    "\x82\xcc\x90\xb6\x90\xac\x82\xc9\x8e\xb8\x94\x73"
-
-#define OFFSCREEN_FAILURE_CP932 \
-    "\x83\x49\x83\x74\x83\x58\x83\x4e\x83\x8a\x81\x5b\x83\x93" \
-    "\x83\x54\x81\x5b\x83\x74\x83\x46\x83\x43\x83\x58\x82\xcc" \
-    "\x90\xb6\x90\xac\x82\xc9\x8e\xb8\x94\x73"
-
-extern const char initCreateTitle[] = "ERROR";
-extern const char initCreateError[] = "DirectDraw"
-    "\x83\x49\x83\x75\x83\x57\x83\x46\x83\x4e\x83\x67\x82\xcc\x90\xb6\x90\xac\x82\xc9\x8e\xb8\x94\x73";
-extern const char initCooperativeTitle[] = "ERROR";
-extern const char initCooperativeError[] = "DirectDraw\x8b\xa6\x92\xb2\x82\xc9\x8e\xb8\x94\x73";
-extern const char initLargeTitle[] = "ERROR";
-extern const char initLargeError[] = "640*480" DISPLAY_MODE_FAILURE_CP932;
-extern const char initSmallTitle[] = "ERROR";
-extern const char initSmallError[] = "320*240" DISPLAY_MODE_FAILURE_CP932;
-extern const char initPrimaryTitle[] = "ERROR";
-extern const char initPrimaryError[] = PRIMARY_FAILURE_CP932;
-extern const char initBackTitle[] = "ERROR";
-extern const char initBackError[] = BACK_FAILURE_CP932;
-extern const char reset8LargeTitle[] = "ERROR";
-extern const char reset8LargeError[] = "640*480" DISPLAY_MODE_FAILURE_CP932;
-extern const char reset8SmallTitle[] = "ERROR";
-extern const char reset8SmallError[] = "320*240" DISPLAY_MODE_FAILURE_CP932;
-extern const char reset8PrimaryTitle[] = "ERROR";
-extern const char reset8PrimaryError[] = PRIMARY_FAILURE_CP932;
-extern const char reset8BackTitle[] = "ERROR";
-extern const char reset8BackError[] = BACK_FAILURE_CP932;
-extern const char reset16LargeTitle[] = "ERROR";
-extern const char reset16LargeError[] = "640*480" DISPLAY_MODE_FAILURE_CP932;
-extern const char reset16SmallTitle[] = "ERROR";
-extern const char reset16SmallError[] = "320*240" DISPLAY_MODE_FAILURE_CP932;
-extern const char reset16PrimaryTitle[] = "ERROR";
-extern const char reset16PrimaryError[] = PRIMARY_FAILURE_CP932;
-extern const char reset16BackTitle[] = "ERROR";
-extern const char reset16BackError[] = BACK_FAILURE_CP932;
-extern const char bitmapFailure[] = OFFSCREEN_FAILURE_CP932;
-extern const char characterBitmapFailure[] = OFFSCREEN_FAILURE_CP932;
-extern const char packedFailure[] = OFFSCREEN_FAILURE_CP932;
-extern const char characterPackedFailure[] = OFFSCREEN_FAILURE_CP932;
+extern const char initCreateTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char initCreateError[] = EFZ_STR_VIDEO_ERR_CREATE_OBJECT;
+extern const char initCooperativeTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char initCooperativeError[] = EFZ_STR_VIDEO_ERR_COOPERATIVE_LEVEL;
+extern const char initLargeTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char initLargeError[] = EFZ_STR_VIDEO_ERR_MODE_640X480;
+extern const char initSmallTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char initSmallError[] = EFZ_STR_VIDEO_ERR_MODE_320X240;
+extern const char initPrimaryTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char initPrimaryError[] = EFZ_STR_VIDEO_ERR_CREATE_PRIMARY;
+extern const char initBackTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char initBackError[] = EFZ_STR_VIDEO_ERR_CREATE_BACK;
+extern const char reset8LargeTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset8LargeError[] = EFZ_STR_VIDEO_ERR_MODE_640X480;
+extern const char reset8SmallTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset8SmallError[] = EFZ_STR_VIDEO_ERR_MODE_320X240;
+extern const char reset8PrimaryTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset8PrimaryError[] = EFZ_STR_VIDEO_ERR_CREATE_PRIMARY;
+extern const char reset8BackTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset8BackError[] = EFZ_STR_VIDEO_ERR_CREATE_BACK;
+extern const char reset16LargeTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset16LargeError[] = EFZ_STR_VIDEO_ERR_MODE_640X480;
+extern const char reset16SmallTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset16SmallError[] = EFZ_STR_VIDEO_ERR_MODE_320X240;
+extern const char reset16PrimaryTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset16PrimaryError[] = EFZ_STR_VIDEO_ERR_CREATE_PRIMARY;
+extern const char reset16BackTitle[] = EFZ_STR_VIDEO_TITLE_ERROR;
+extern const char reset16BackError[] = EFZ_STR_VIDEO_ERR_CREATE_BACK;
+extern const char bitmapFailure[] = EFZ_STR_VIDEO_ERR_CREATE_OFFSCREEN;
+extern const char characterBitmapFailure[] = EFZ_STR_VIDEO_ERR_CREATE_OFFSCREEN;
+extern const char packedFailure[] = EFZ_STR_VIDEO_ERR_CREATE_OFFSCREEN;
+extern const char characterPackedFailure[] = EFZ_STR_VIDEO_ERR_CREATE_OFFSCREEN;
 extern const char screenshotPrefix[] = "snap\\sn";
 extern const char screenshotZeroThousands[] = "0";
 extern const char screenshotZeroHundreds[] = "0";

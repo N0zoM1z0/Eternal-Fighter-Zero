@@ -5,10 +5,17 @@ and the pinned CRT/SDK libraries into build/product/EFZ-rebuilt.exe with a
 map (/SUBSYSTEM:WINDOWS, fixed base 0x400000, file alignment 0x1000, /DEBUG,
 /SAFESEH). Reports unresolved and duplicate symbols from the log. See README.
 """
+import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
+
+_parser = argparse.ArgumentParser(description=__doc__)
+_parser.add_argument("--placeholder-icon", action="store_true",
+                     help="use project-owned resources/placeholder.ico instead of extracting from resources/EFZ.exe")
+_args = _parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -50,10 +57,18 @@ early_imports = [s for s in (ROOT / "workbench/pe-imports/import-order.txt").rea
 assert len(early_imports) == 41
 import_roots = []
 res = out / "EFZ.res"
-sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
-from verify_icon import extract_icon, read_resources  # noqa: E402
-from common import verify_target  # noqa: E402
-(out / "efz.ico").write_bytes(extract_icon(read_resources(verify_target())[2]))
+use_placeholder = _args.placeholder_icon or not (ROOT / "resources/EFZ.exe").exists()
+if use_placeholder:
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts/prepare-icon.py"),
+         str(ROOT / "resources/placeholder.ico"), str(out / "efz.ico")],
+        cwd=ROOT, check=True,
+    )
+else:
+    sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
+    from verify_icon import extract_icon, read_resources  # noqa: E402
+    from common import verify_target  # noqa: E402
+    (out / "efz.ico").write_bytes(extract_icon(read_resources(verify_target())[2]))
 run_tool("rc.exe", ["/i" + winpath(out), "/fo" + winpath(res), winpath(ROOT / "src/EFZ.rc")], logs / "rc.log", timeout=60)
 sdk = TOOL_ROOT / "Vc7/PlatformSDK/Lib"
 # DirectX 2004 SDK archive (reviewed hint-8 ddraw.lib); its dinput.lib and

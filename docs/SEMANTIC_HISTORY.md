@@ -276,3 +276,30 @@ Append-only record of semantic and readability batches on the
 - Verification: 11-TU smoke compile -> 0 differing bytes, followed by full
   191-TU exact rebuild, `compare_image.py -v`, `link_reordered.py` +
   `check_pi.py`, full 618-unit proof replay/refresh, and `scripts/ci.py`.
+
+### Batch 8: Externalize diagnostic strings (`config/i18n.csv`) & standalone placeholder icon — 2026-12-05
+
+- Scope: `config/i18n.csv`, `scripts/generate-i18n.py`, `src/I18n.h`,
+  `src/Audio.cpp`, `src/Video.cpp`, `src/Input.cpp`, `src/WordFile.cpp`,
+  `resources/placeholder.ico`, `scripts/prepare-icon.py`, `src/EFZ.rc`,
+  `workbench/product-link/link_reordered.py`,
+  `workbench/product-link/link_product.py`, `scripts/ci.py`, and
+  `scripts/tests/test_assets.py`.
+- Changes:
+  - Moved all 43 hex-escaped CP932 diagnostic string literals from `Audio.cpp`,
+    `Video.cpp`, `Input.cpp`, and `WordFile.cpp` into `config/i18n.csv`
+    (`identifier,jp,en`) and generated `src/I18n.h` (`EFZ_STR_*` macros, CP932
+    by default for exact codegen, optional `-DEFZ_LANG_EN` English strings),
+    enforced by `scripts/ci.py` (`i18n` check). Zero raw `\x..` Shift-JIS
+    literals remain in `src/*.cpp`.
+  - Added original project-owned `resources/placeholder.ico` (32×32, 8-bit
+    indexed ICO, 2,238 bytes) and `scripts/prepare-icon.py` so
+    `link_reordered.py` (default) and `link_product.py --placeholder-icon` (or
+    when `resources/EFZ.exe` is absent) build a complete Windows executable with
+    zero dependency on `resources/EFZ.exe`.
+- Verification: 4 affected TUs recompiled -> 0 differing bytes in `.text`,
+  `.data`, `.rsrc` (`EFZ-rebuilt.exe`); standalone `link_reordered.py` +
+  `check_pi.py` pass without reading `resources/EFZ.exe`; affected exact units
+  replayed and refreshed (`validate-tracking.py --check-proofs` OK);
+  `scripts/ci.py` + `scripts/ci.py --only oracle` (including `test_assets.py`)
+  pass.
