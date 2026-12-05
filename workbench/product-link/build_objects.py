@@ -38,6 +38,7 @@ def local_headers(path, seen=None):
 
 
 out = ROOT / "build/product/obj"
+lock_sha = sha256(ROOT / "config/tools.lock.toml")
 # Objects whose source no longer exists (merged or removed TUs) must not link.
 for stale in out.glob("*.obj"):
     if not (ROOT / "src" / (stale.stem + ".cpp")).exists():
@@ -57,6 +58,7 @@ for src in sources:
     if obj.exists() and rec.exists():
         r = json.loads(rec.read_text())
         if (r.get("source_sha256") == sha256(src) and r.get("flags") == profiles[prof]["flags"]
+                and r.get("toolchain_lock_sha256") == lock_sha
                 and all(obj.stat().st_mtime > h.stat().st_mtime for h in local_headers(src))):
             skipped += 1
             continue

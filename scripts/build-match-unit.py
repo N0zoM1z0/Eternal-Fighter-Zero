@@ -13,9 +13,10 @@ def translation_unit_key(unit: dict) -> tuple:
             tuple(unit.get("dependencies", [])))
 
 
-def build_unit(name: str, *, shared_from: str | None = None) -> dict:
+def build_unit(name: str, *, shared_from: str | None = None, verify_tools: bool = True) -> dict:
     verify_target()
-    verify_toolchain()
+    if verify_tools:
+        verify_toolchain()
     units = load_units()
     unit = units[name]
     profile = load_toml(ROOT / "config/build.toml")["profiles"][unit["profile"]]
