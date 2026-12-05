@@ -79,12 +79,18 @@ if _crt.exists() and _map.exists():
         _root = _root or next((s for s in _syms if s in _pubset), None)
         _root = _root or next(iter(_publics.get(_mems[0], [])), None)
         if _root:
+            # Data-only members have no code address; the original .rdata
+            # places timeset.obj (day/month names) just before tzset.obj.
+            if _mems[0] == "LIBCMT:tzset.obj":
+                crt_roots.append("___dnames")
             crt_roots.append(_root)
 args = ["/nologo", "/subsystem:windows", "/machine:x86", "/fixed", "/filealign:4096",
         "/opt:noicf", "/opt:noref", "/debug", "/incremental:no", "/pdb:" + winpath(out / "EFZ.pdb"),
-        "/pdbaltpath:D:\\nonotaro\\works\\EFZ\\EFZ.pdb", "/safeseh", "/include:__load_config_used",
-        *("/include:" + s for s in import_roots), *("/include:" + s for s in crt_roots), "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
+        "/pdbaltpath:D:\\nonotaro\\works\\EFZ\\EFZ.pdb", "/safeseh",
+        *("/include:" + s for s in import_roots), *("/include:" + s for s in crt_roots), "/include:__load_config_used", "/order:@" + winpath(out / "order.txt"), "/out:" + winpath(exe), "/map:" + winpath(out / "EFZ-rebuilt.map"),
         *(winpath(o) for o in objs), winpath(res), *(winpath(l) for l in libs), winpath(TOOL_ROOT / "Vc7/lib/LIBCMT.lib")]
+# A fresh PDB keeps the CodeView age at 1, as in the original.
+(out / "EFZ.pdb").unlink(missing_ok=True)
 rsp = out / "link.rsp"
 rsp.write_text("\r\n".join('"' + a + '"' if " " in a else a for a in args) + "\r\n", encoding="ascii")
 try:

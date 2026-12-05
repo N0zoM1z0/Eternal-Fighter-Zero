@@ -65,5 +65,15 @@ unit-unique names, then `relabel.py` names them from the shared object),
 replay of every affected unit with one relabel retry. `finalize.sh STEM`
 refreshes accepted certificates and ledgers. A shared-header change needs a
 replay of every consumer (one build per TU, `relabel.py`, then the replay).
-Since Scene1 the first `.rdata` difference is at 0x0078947C (Scene6). Then `.data`/`.bss`
+After the Scene merges and the Scene3 render/core split, every game object's
+`.rdata` matches up to the dxguid block at 0x007899BC. That block is one
+monolithic `dxguid.obj` in both images, but the original's revision (550
+GUIDs: DxDiag `IID_IDxDiagContainer`, `IID_IDxDiagProvider`,
+`CLSID_DxDiagProvider` first, five more DirectMusic 8 GUIDs, no D3DX8 or
+DirectMusic melody/song GUIDs) is a DirectX 9.0-era SDK library that no local
+SDK copy provides (PlatformSDK: 556 GUIDs; the Nov 2008 SDK splits members).
+Everything after it in `.rdata` matches at +0x60 except the `.data` cookie
+pointer and the CodeView GUID, once the data-only `timeset.obj` is rooted
+before `tzset.obj` and `__load_config_used` is included after the CRT roots.
+Each link starts from a fresh PDB (CodeView age 1, as in the original). Then `.data`/`.bss`
 order, the CodeView GUID and timestamps (per-build values).

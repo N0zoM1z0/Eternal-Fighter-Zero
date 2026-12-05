@@ -13,8 +13,9 @@ match; the remaining image differences are `.rdata`/`.data` order (and the
 per-build CodeView GUID/timestamps). The `.rdata` differences come from the
 TU partition: merge each original object's functions into one source
 (`merge.sh`, see the README and the KB "Original TU partition" note), then
-relink. Next: Scene2 (0x0076C6F0..), Scene8, Scene9, then the split objects
-`data_runs.py` lists.
+relink. Game-object `.rdata` now matches up to the dxguid block; that block
+needs the original DirectX 9.0-era `dxguid.lib` (see the product-link README),
+an input not available locally. Next: `.data`/`.bss` order.
 
 ## Working rules and entry points
 
