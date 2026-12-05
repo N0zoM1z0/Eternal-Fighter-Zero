@@ -573,7 +573,7 @@ class Scene0 : public Scene {
     char unusedFlag0442;
     unsigned char unknown_0443;
     unsigned int idleTicks;
-    int unusedField0448;
+    int paletteFading;
 public:
     Scene0(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
     ~Scene0();

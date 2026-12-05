@@ -4238,7 +4238,7 @@ void Character03::Slot06()
         }
         if (animationFrame >= 1) {
             // This two-byte member is not yet named in the shared view.
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         if (animationFrame == 5 && frameTick == 0 && poseStateA == 0) {
             effect.type = 418;
@@ -4294,7 +4294,7 @@ void Character03::Slot06()
         }
         if (animationFrame >= 1) {
             // This two-byte member is not yet named in the shared view.
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         if (animationFrame == 5 && frameTick == 0 && poseStateA == 0) {
             effect.type = 419;
@@ -4350,7 +4350,7 @@ void Character03::Slot06()
         }
         if (animationFrame >= 1) {
             // This two-byte member is not yet named in the shared view.
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         if (animationFrame == 5 && frameTick == 0 && poseStateA == 0) {
             effect.type = 420;
@@ -4865,7 +4865,7 @@ void Character03::Slot06()
             }
         }
         if (animationFrame >= 1) {
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -4943,7 +4943,7 @@ void Character03::Slot06()
             }
         }
         if (animationFrame >= 1) {
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {
@@ -5042,7 +5042,7 @@ void Character03::Slot06()
             }
         }
         if (animationFrame >= 1) {
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         ++frameTick;
         if (frameTick >= timing.frameDuration) {

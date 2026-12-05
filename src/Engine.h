@@ -253,7 +253,10 @@ public:
     unsigned char unknown_00d4[8];
     short unconsumedState00DC;
     unsigned char unconsumedState00DE;
-    unsigned char unknown_00df[0x15];
+    unsigned char unknown_00df[0x9];
+    double unconsumedState00E8;
+    unsigned char unknown_00f0[0x2];
+    short unconsumedState00F2;
     short comboDisplayHitCount;
     unsigned char unknown_00f6[0x2];
     double comboDamageScaleDisplay;
@@ -403,6 +406,8 @@ typedef char SecondaryCoreLayout[(
     sizeof(Secondary) == 0x3138 &&
     offsetof(Secondary, cpuDifficultyLevel) == 0x00a8 &&
     offsetof(Secondary, roundsWon) == 0x00ac &&
+    offsetof(Secondary, unconsumedState00E8) == 0x00e8 &&
+    offsetof(Secondary, unconsumedState00F2) == 0x00f2 &&
     offsetof(Secondary, icGauge) == 0x0118 &&
     offsetof(Secondary, icActive) == 0x0120 &&
     offsetof(Secondary, superArmorFrames) == 0x0138 &&
@@ -482,6 +487,78 @@ enum ReplayMode {
     REPLAY_MODE_OFF = 0,
     REPLAY_MODE_PLAYBACK = 1,
     REPLAY_MODE_RECORD = 2
+};
+// Scene array slot indices constructed in Startup.cpp (`scenes[0..8]`).
+enum SceneId {
+    SCENE_TITLE = 0,
+    SCENE_SELECT = 1,
+    SCENE_LOADING = 2,
+    SCENE_BATTLE = 3,
+    SCENE_RESULTS = 5,
+    SCENE_CONFIG = 6,
+    SCENE_STAFF = 7,
+    SCENE_REPLAY = 8
+};
+// Playable roster IDs dispatched in Scene1::LoadCharacter / Scene2::LoadCharacter.
+// Note: IDs 2 (Character04 Mai) and 4 (Character02 Akane) are swapped relative to
+// class numbers; ID 22 shares Character10 (Nayuki).
+enum CharacterId {
+    CHAR_NANASE = 0,
+    CHAR_AYU = 1,
+    CHAR_MAI = 2,
+    CHAR_MAKOTO = 3,
+    CHAR_AKANE = 4,
+    CHAR_MAYU = 5,
+    CHAR_NAGAMORI = 6,
+    CHAR_MISAKI = 7,
+    CHAR_SHIORI = 8,
+    CHAR_SAYURI = 9,
+    CHAR_NAYUKI = 10,
+    CHAR_MIO = 11,
+    CHAR_EX_NANASE = 12,
+    CHAR_KAORI = 13,
+    CHAR_IKUMI = 14,
+    CHAR_MISHIO = 15,
+    CHAR_AKIKO = 16,
+    CHAR_NAYUKI_ASLEEP = 17,
+    CHAR_MIZUKA_UNKNOWN = 18,
+    CHAR_KANNA = 19,
+    CHAR_KANO = 20,
+    CHAR_MINAGI = 21,
+    CHAR_NAYUKI_ALT = 22,
+    CHAR_MISUZU = 23,
+    CHAR_MIZUKA = 24
+};
+// Bitmasks tested on SecondaryFrame::attackFlags in SceneBodyHit / SceneEffectCollision.
+enum AttackFlag {
+    ATTACK_FLAG_GUARD_HIGH = 0x0001,
+    ATTACK_FLAG_GUARD_LOW = 0x0002,
+    ATTACK_FLAG_GUARD_AIR = 0x0004,
+    ATTACK_FLAG_HIT_LOW_REEL = 0x0008,
+    ATTACK_FLAG_STRENGTH_BIT0 = 0x0010,
+    ATTACK_FLAG_STRENGTH_BIT1 = 0x0020,
+    ATTACK_FLAG_THROW = 0x0040,
+    ATTACK_FLAG_NO_JUST_GUARD = 0x0080,
+    ATTACK_FLAG_PIERCE_SPECIAL = 0x0100,
+    ATTACK_FLAG_DISABLE_AIR_TECH = 0x0400,
+    ATTACK_FLAG_KNOCKDOWN = 0x0800,
+    ATTACK_FLAG_COUNTER_MARK = 0x2000
+};
+// Bitmasks tested on SecondaryFrame::frameFlags in Secondary / SceneBodyHit / Character*.
+enum FrameFlag {
+    FRAME_FLAG_STANDING = 0x0001,
+    FRAME_FLAG_CROUCHING = 0x0002,
+    FRAME_FLAG_AIRBORNE = 0x0003,
+    FRAME_FLAG_SUPER_ARMOR = 0x0004,
+    FRAME_FLAG_CANCELABLE = 0x0008,
+    FRAME_FLAG_RESET_COMBO = 0x0010,
+    FRAME_FLAG_INVULNERABLE = 0x0020,
+    FRAME_FLAG_THROW_INVULN = 0x0040,
+    FRAME_FLAG_GUARD_POINT = 0x0200,
+    FRAME_FLAG_COUNTER_PROJECTILE = 0x0400,
+    FRAME_FLAG_COUNTER_LOW = 0x0800,
+    FRAME_FLAG_COUNTER_HIGH = 0x1000,
+    FRAME_FLAG_COUNTER_VULN = 0x2000
 };
 class Context {
 public:
@@ -705,7 +782,7 @@ class Scene0 : public Scene {
     char unusedFlag0442;
     unsigned char unknown_0443;
     unsigned int idleTicks;
-    int unusedField0448;
+    int paletteFading;
 public:
     Scene0(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
     ~Scene0();
@@ -772,9 +849,10 @@ class Scene6 : public Scene {
     IUnknown *previewSurface; // native offset 0x43C
     IUnknown *numberSurface;  // native offset 0x440
     IUnknown *numberBackdrop; // native offset 0x444
-    char unknown_0448;
+    char menuSelection;       // native offset 0x448
     char previewSelection;    // native offset 0x449
-    unsigned char unknown_044a[0x44d - 0x44a];
+    // [0] unused flag at +0x44A, [1..2] per-player direction-held flags at +0x44B..+0x44C.
+    unsigned char directionHeld[0x44d - 0x44a];
     char numberBackdropPhase; // native offset 0x44D
     unsigned char unknown_044e[0x450 - 0x44e];
     CharacterStatistics previewStatistics; // native offset 0x450

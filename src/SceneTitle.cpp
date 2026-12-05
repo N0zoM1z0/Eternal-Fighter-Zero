@@ -32,7 +32,7 @@ Scene0::Scene0(HWND handle, Secondary **first, Secondary **second, Context *cont
     directionHeld[1] = 0;
     phase = 1;
     exitRequested = 0;
-    unusedField0448 = 0;
+    paletteFading = 0;
     idleTicks = 0;
 }
 

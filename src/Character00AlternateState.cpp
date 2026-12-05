@@ -4593,7 +4593,7 @@ void Character00::UpdateAlternateState() {
             contextOwner->EmitEffect(&effect);
         }
         if (animationFrame >= 1) {
-            (*reinterpret_cast<short *>(unknown_00df + 19)) = 10;
+            unconsumedState00F2 = 10;
         }
         if ((animationFrame == 6) && (frameTick == 0)) {
             SetVerticalShake(0x14,0);
@@ -4632,7 +4632,7 @@ void Character00::UpdateAlternateState() {
             contextOwner->EmitEffect(&effect);
         }
         if (animationFrame >= 1) {
-            (*reinterpret_cast<short *>(unknown_00df + 19)) = 10;
+            unconsumedState00F2 = 10;
         }
         if ((animationFrame == 5) && (frameTick == 0)) {
             velocityX = 6.0;
@@ -4676,7 +4676,7 @@ void Character00::UpdateAlternateState() {
             contextOwner->EmitEffect(&effect);
         }
         if (animationFrame >= 1) {
-            (*reinterpret_cast<short *>(unknown_00df + 19)) = 10;
+            unconsumedState00F2 = 10;
         }
         if ((animationFrame == 5) && (frameTick == 0)) {
             velocityX = 6.0;

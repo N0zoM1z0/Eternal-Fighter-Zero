@@ -4963,7 +4963,7 @@ void Character06::Slot06() {
         else {
             velocityX = 0.0;
         }
-        (*reinterpret_cast<short *>(unknown_00df + 19)) = 3;
+        unconsumedState00F2 = 3;
         if ((animationFrame == 6) && (frameTick == 0)) {
             (*opponentSlot)->hitstopFrames = 0x1e;
             effect.type = 0;
@@ -5076,7 +5076,7 @@ void Character06::Slot06() {
         else {
             velocityX = 0.0;
         }
-        (*reinterpret_cast<short *>(unknown_00df + 19)) = 3;
+        unconsumedState00F2 = 3;
         if ((animationFrame == 6) && (frameTick == 0)) {
             (*opponentSlot)->hitstopFrames = 0x1e;
             effect.type = 0;
@@ -5210,7 +5210,7 @@ void Character06::Slot06() {
         else {
             velocityX = 0.0;
         }
-        (*reinterpret_cast<short *>(unknown_00df + 19)) = 3;
+        unconsumedState00F2 = 3;
         if ((animationFrame == 6) && (frameTick == 0)) {
             (*opponentSlot)->hitstopFrames = 0x1e;
             effect.type = 0;

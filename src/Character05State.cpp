@@ -5292,7 +5292,7 @@ void Character05::Slot06()
             SetHorizontalShake(0x32,0x78);
         }
         if (animationFrame >= 1) {
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         if (((animationFrame == 2) || (animationFrame == 7)) &&
             ((unsigned short)frameTick == 0)) {
@@ -5361,7 +5361,7 @@ void Character05::Slot06()
             SetHorizontalShake(0x32,0x78);
         }
         if (animationFrame >= 1) {
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         }
         if (((animationFrame == 2) || (animationFrame == 7)) &&
             ((unsigned short)frameTick == 0)) {

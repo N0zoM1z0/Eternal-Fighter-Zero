@@ -4862,7 +4862,7 @@ void Character10::Slot06()
             contextOwner->EmitEffect(&effect);
         }
         if (animationFrame >= 2)
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         if (animationFrame == 4 && frameTick == 0) {
             effect.owner = 1;
             effect.type = 0x196;
@@ -4985,7 +4985,7 @@ void Character10::Slot06()
             contextOwner->EmitEffect(&effect);
         }
         if (animationFrame >= 2)
-            reinterpret_cast<short&>(unknown_00df[0x13]) = 10;
+            unconsumedState00F2 = 10;
         if (animationFrame == 4 && frameTick == 0) {
             effect.owner = 1;
             effect.type = 0x197;

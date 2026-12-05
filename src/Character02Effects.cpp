@@ -365,7 +365,7 @@ void Character02::Slot07()
                     effects[i].vy = 0.0;
                     effects[i].y = 0.0;
                     // The native landing response writes a double at Secondary + 0xE8.
-                    reinterpret_cast<double&>(unknown_00df[9]) = 1.5;
+                    unconsumedState00E8 = 1.5;
                     effect.type = 3;
                     effect.palette = 7;
                     effect.x = (double)(int)effects[i].x;

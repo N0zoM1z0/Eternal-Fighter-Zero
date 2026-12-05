@@ -19,6 +19,12 @@ SCAN_ROOTS = [
 DEBT_RE = re.compile(
     r"\b(?:field|flag|unknown_|unk_|setting|counter|state|mode|selection|winner|tint|playerFlag)[0-9a-fA-F]{2,}\b"
 )
+ACTIONABLE_RE = re.compile(
+    r"\b(?:field|flag|unk_|setting|counter|state|mode|selection|winner|tint|playerFlag)[0-9a-fA-F]{2,}\b"
+)
+OPAQUE_DECL_RE = re.compile(
+    r"(?:\bunsigned\s+(?:char|int)\s+|,\s*)unknown_[0-9a-fA-F]{2,}\b"
+)
 
 
 def strip_comments_and_strings(text: str) -> str:
@@ -32,6 +38,7 @@ def scan() -> dict:
     by_ident: Counter[str] = Counter()
     by_file: Counter[str] = Counter()
     by_header: Counter[str] = Counter()
+    actionable_by_ident: Counter[str] = Counter()
     file_count = 0
     for base in SCAN_ROOTS:
         if not base.exists():
@@ -48,10 +55,20 @@ def scan() -> dict:
                 by_ident.update(hits)
                 if path.suffix == ".h":
                     by_header[rel] = len(hits)
+            # Actionable: any non-unknown_ provisional name, plus any unknown_ used outside
+            # an `unsigned char unknown_XXXX` opaque storage declaration.
+            actionable_by_ident.update(ACTIONABLE_RE.findall(clean))
+            without_opaque_decls = OPAQUE_DECL_RE.sub("", clean)
+            actionable_by_ident.update(re.findall(r"\bunknown_[0-9a-fA-F]{2,}\b", without_opaque_decls))
+    total_occ = sum(by_ident.values())
+    actionable_occ = sum(actionable_by_ident.values())
     return {
         "files_scanned": file_count,
-        "total_occurrences": sum(by_ident.values()),
+        "total_occurrences": total_occ,
+        "actionable_occurrences": actionable_occ,
+        "opaque_padding_occurrences": total_occ - actionable_occ,
         "distinct_identifiers": len(by_ident),
+        "actionable_identifiers": actionable_by_ident.most_common(30),
         "top_identifiers": by_ident.most_common(30),
         "top_files": by_file.most_common(20),
         "headers": by_header.most_common(),
@@ -66,9 +83,15 @@ def main() -> int:
     if args.json:
         print(json.dumps(data, indent=2))
         return 0
-    print(f"Files scanned:        {data['files_scanned']}")
-    print(f"Total occurrences:    {data['total_occurrences']}")
-    print(f"Distinct identifiers: {data['distinct_identifiers']}")
+    print(f"Files scanned:              {data['files_scanned']}")
+    print(f"Total occurrences:          {data['total_occurrences']}")
+    print(f"  Actionable code/fields:   {data['actionable_occurrences']}")
+    print(f"  Opaque padding storage:   {data['opaque_padding_occurrences']}")
+    print(f"Distinct identifiers:       {data['distinct_identifiers']}")
+    if data["actionable_identifiers"]:
+        print("\nActionable provisional identifiers:")
+        for name, count in data["actionable_identifiers"]:
+            print(f"  {name:32s} {count:6d}")
     print("\nHeaders with provisional identifiers:")
     for name, count in data["headers"]:
         print(f"  {name:48s} {count:5d}")
