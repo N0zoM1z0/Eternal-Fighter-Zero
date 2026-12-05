@@ -84,5 +84,13 @@ places it next to (`DATA_BEFORE`/`DATA_AFTER`). Several members carry empty
 16-aligned `.data` sections whose padding fixes the exact neighbour. With
 that, every LIBCMT `.data` contribution sits at its original address and
 initialized `.data` differs only in pointers: 102 into `.rdata` (+0x60, the
-dxguid revision) and 11 into `.bss`. Then `.data`/`.bss`
+dxguid revision) and 11 into `.bss`. `.bss` (positions from code operands,
+`data-map.json`) matches through the game objects up to `Input.obj`: the
+original has 16 unreferenced bytes between `enumeratingInput` (0x007B1278)
+and `enumeratedJoysticks` (0x007B128C). No original instruction touches them
+and `.CRT$XCU` rules out a constructed global (TH075 keeps a 16-byte
+`std::vector` there), so the variable is unknown. Every later `.bss` item,
+CRT members included (`_newmode`, `nlsdata2`, `nlsdata3` rooted too), sits at
+original-0x10; the communal block follows at -0x20 through `__bufin`'s
+alignment. Then `.data`/`.bss`
 order, the CodeView GUID and timestamps (per-build values).

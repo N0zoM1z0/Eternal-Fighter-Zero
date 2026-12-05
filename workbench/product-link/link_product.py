@@ -73,7 +73,9 @@ DATA_BEFORE = {"LIBCMT:tzset.obj": ["___dnames"]}          # timeset.obj (.rdata
 DATA_AFTER = {"LIBCMT:secchk.obj": ["___security_cookie"],  # seccook.obj (.data)
               "LIBCMT:genexcep.obj": ["__cfltcvt_tab"],     # cmiscdat.obj (.data)
               "LIBCMT:strncpy.obj": ["___mb_cur_max"],      # nlsdata1.obj (.data)
-              "LIBCMT:lconv.obj": ["___lc_clike"],          # nlsdata2.obj (.data)
+              "LIBCMT:getqloc.obj": ["___lc_clike"],        # nlsdata2.obj (.data/.bss)
+              "LIBCMT:a_str.obj": ["___lc_id"],             # nlsdata3.obj (.bss)
+              "LIBCMT:handler.obj": ["__newmode"],          # _newmode.obj (.bss)
               "LIBCMT:tzset.obj": ["__lpdays"],             # days.obj (.data)
               "LIBCMT:llmul.obj": ["__pow10pos"]}           # constpow.obj (.data)
 if _crt.exists() and _map.exists():

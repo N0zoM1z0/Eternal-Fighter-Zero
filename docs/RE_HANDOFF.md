@@ -15,7 +15,10 @@ TU partition: merge each original object's functions into one source
 (`merge.sh`, see the README and the KB "Original TU partition" note), then
 relink. Game-object `.rdata` now matches up to the dxguid block; that block
 needs the original DirectX 9.0-era `dxguid.lib` (see the product-link README),
-an input not available locally. Next: `.data`/`.bss` order.
+an input not available locally. `.data`/`.bss` match except pointers caused
+by that block and one unknown 16-byte `.bss` item in the Input object (see
+the README). Next: the remaining `.text` operand differences, then runtime
+comparison.
 
 ## Working rules and entry points
 
