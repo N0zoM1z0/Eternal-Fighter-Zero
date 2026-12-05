@@ -16,10 +16,18 @@ TU partition: merge each original object's functions into one source
 relink. The linked image is identical to the original in `.text`, `.data`,
 `.rsrc` and `.rdata` except per-build values (debug timestamp, CodeView
 GUID), using the DirectX SDK Summer 2004 `dxguid.lib` (see the README) and a
-provisional 16-byte Input `.bss` item. The Rich header shows the original
-compiled 152 game C++ objects with `/GL` (LTCG, comp.id 0x62) and 4 without;
-we have 195 plain objects, so the TU partition still has about 39 objects
-too many and the LTCG build is open. Runtime comparison is the next phase.
+provisional 16-byte Input `.bss` item. Only the PE headers still differ:
+timestamps and the Rich header. Its rows show the toolchain: LIBCMT accounts
+exactly for the 112 C (0x5f), 31 MASM (0x0f) and 4 C++ (0x60: handler, delete,
+new, initsect) objects, the DX2004/Summer 2004 libraries for the 4035 rows,
+and the game itself is 152 C++ objects with comp.id 0x62 `Utc1310_CPP_Std`:
+Visual C++ .NET 2003 **Standard Edition** (no optimizer, hence `/Od`
+everywhere), not LTCG (a `/GL` build gives 0x64). We have 191 game objects
+compiled by the Professional compiler. Matching the header needs that
+compiler (not available) and 39 TU merges; the `.rdata` order forces only 29
+boundaries (between characters and scene groups), so which of the 161
+allowed adjacent merges are real is not determined by the image bytes.
+Runtime comparison is the next phase.
 
 ## Working rules and entry points
 

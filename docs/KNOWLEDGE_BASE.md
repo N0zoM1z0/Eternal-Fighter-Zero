@@ -76,6 +76,14 @@ and the constructor-to-`ResetReplay` core (`src/SceneBattle.cpp`) the next;
 with that split the first `.rdata` difference moves to the dxguid block
 (0x007899BC). Interleaving of earlier file assignments is only a hint.
 
+Toolchain from the Rich header (2026-12-05): the game's 152 C++ objects carry
+comp.id 0x62 build 3077 (`Utc1310_CPP_Std`, the Visual C++ .NET 2003 Standard
+Edition compiler, which has no optimizer); the four 0x60 C++ rows are LIBCMT's
+handler, delete, new and initsect, and the 112 C / 31 MASM rows are LIBCMT too.
+A `/GL` experiment yields 0x64 (LTCG), so the original is not LTCG. VC7.1 at
+`/Od` keeps duplicate string literals within one TU (no pooling), so
+duplicate strings say nothing about TU boundaries.
+
 One object has one `/GS` setting. Scene3's `PollKeyboard` and `ResetReplay`
 carry security cookies while `UpdateIntro` and `UpdateRound`, in the same
 object, do not, although both have an `EffectSpawn` local. VC7.1 treats a
