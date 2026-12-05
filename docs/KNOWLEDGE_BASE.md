@@ -102,7 +102,7 @@ sections are 4/8-aligned and strings are 4-aligned within a TU as well), and
 per-function `.text` COMDATs are 16-aligned either way. Inline header
 functions (kept `SELECT_ANY` COMDATs, emitted after the TU's own code) end
 their object: StartupWindow, EffectUpdate, Context, Secondary, Backgrounds
-and SceneSelect. That does not lower the minimum either. The image bytes do not
+and SceneSelect. The minimum stays at 38 with these boundaries. The image bytes do not
 determine the TU partition; only the Rich count does.
 
 ## Configuration file access
