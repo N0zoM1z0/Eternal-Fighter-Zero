@@ -14,23 +14,22 @@ scripts/repo-python workbench/product-link/data_map.py        # optional: origin
 
 ## Result (2026-12-05)
 
-`build/product/EFZ-rebuilt.exe` has the original file size and section layout;
-`.text`, `.data` and `.rsrc` are byte-identical, and `.rdata` differs only in
-the debug directory timestamp and the CodeView GUID (20 bytes, per-build
-values). In the headers only the PE `TimeDateStamp` and the Rich header
-differ (so `e_lfanew` is 0x108, not 0x100). All 618 authored and 421
+`build/product/EFZ-rebuilt.exe` has the original file size, `e_lfanew` (`0x100`)
+and section layout; `.text`, `.data` and `.rsrc` are byte-identical, and
+`.rdata` differs only in the debug directory timestamp and the CodeView GUID
+(20 bytes, per-build values). In the headers only the PE `TimeDateStamp`
+(`0x108..0x10b`) and the Rich header differ. All 618 authored and 421
 CRT-region functions sit at their original addresses; imports, IAT order,
 `.data` and `.bss` match.
 
-The Rich header is not reproduced with the pinned toolchain: the original
-game objects are 152 C++ objects with comp.id 0x62 build 3077
-(`Utc1310_CPP_Std`, the Visual C++ .NET 2003 Standard Edition compiler), we
-build 191 objects with the Professional compiler (0x60), and the image does
-not determine which 39 merges produce the original 152 objects (KB
-"Original TU partition"). Every library row (LIBCMT, DX2004/Summer 2004
-libraries) matches. The genuine Standard compiler files are kept in
-`.analysis/kanna-join/standard-backend/` (KB "Kanna same-source genuine
-Standard compiler control"); the product has not been built with them.
+The pinned toolchain now uses the genuine Visual C++ .NET 2003 Standard Edition
+compiler (`cl.exe`, `c1.dll`, `c1xx.dll`, `c2.dll`, 13.10.3077, `@comp.id`
+`00620C05`, in `.tools/msvc710-std-efz-verified/`). All 12 Rich header rows now
+match the original in order and `(prod_id, build)` — including every LIBCMT and
+DX2004/Summer 2004 library row and the game's `(0x62, 3077)` row — differing
+only in the game object count (`191` vs `152`), because the image does not
+determine which 39 TU merges produce the original 152 objects (KB "Original TU
+partition").
 
 ## How the link is set up
 

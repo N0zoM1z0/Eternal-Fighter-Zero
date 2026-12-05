@@ -22,18 +22,19 @@ call linking, data placement or runtime "open", this file supersedes them.
   `resources/EFZ.exe`. `.rdata` differs only in the debug-directory timestamp
   and CodeView GUID; the headers differ only in `TimeDateStamp` and the Rich
   header. Every authored and CRT function is at its original address.
-- **Rich header.** The original game objects are 152 C++ objects with comp.id
-  0x62 build 3077 (`Utc1310_CPP_Std`, Visual C++ .NET 2003 **Standard
-  Edition**, which has no optimizer, hence `/Od` everywhere). We build 191
-  objects with the pinned Professional compiler (0x60). The genuine Standard
-  `cl.exe`, `c1xx.dll` and `c2.dll` (13.10.3077, `@comp.id` 00620C05) were
-  recovered from the archived 2003 Standard media and are kept, with their
-  origin and hashes, in ignored `.analysis/kanna-join/standard-backend/` (KB
-  "Kanna same-source genuine Standard compiler control"; on Kanna they produce
-  the same code as the pinned compiler). The product has not been built with
-  them yet. The object count still needs 39 TU merges that the image does not
-  determine (KB "Original TU partition": the `.rdata` order, `/GS` settings
-  and inline-function placement allow as few as 38 objects).
+- **Rich header.** The pinned toolchain now uses the genuine Visual C++ .NET
+  2003 **Standard Edition** compiler (`cl.exe`, `c1.dll`, `c1xx.dll`, `c2.dll`,
+  13.10.3077, `@comp.id` `00610C05`/`00620C05`, from `VCSSTDD1.iso`, installed
+  in durable `.tools/msvc710-std-efz-verified/`, operator decision 2026-12-05)
+  with the pinned RTM linker, CRT and SDK. All 618 accepted units were replayed
+  and refreshed (`validate-tracking.py --check-proofs` passes), and the rebuilt
+  product keeps `.text`, `.data` and `.rsrc` byte-identical, restores `e_lfanew`
+  to `0x100`, leaves only `TimeDateStamp` differing in `0x100..0x400`, and
+  matches all 12 Rich header rows in order and `(prod_id, build)`. Only the
+  `(0x62, 3077)` object count still differs (`191` vs `152`), needing 39 TU
+  merges that the image does not determine (KB "Original TU partition": the
+  `.rdata` order, `/GS` settings and inline-function placement allow as few as
+  38 objects).
 - **Runtime.** Without game assets, both EXEs produce identical relay traces
   through startup, DirectInput setup and the same crash in `Context::Load`
   on the missing `system\effect\effect.pat`. Method and results are in the
@@ -46,13 +47,11 @@ call linking, data placement or runtime "open", this file supersedes them.
    EXEs (title, menus, a battle, replays) with the trace method from the
    product-link README. Use a separate probe prefix under `.analysis/`, one
    CPU, nice 10 and bounded runs; delete large traces afterwards.
-2. Rich header: building the product with the Standard tools changes the
-   pinned toolchain, so get an operator decision first. Move the files to a
-   durable tool location (they are in a disposable directory), build every TU
-   with them, and check that all units stay Exact and the sections stay
-   identical. The object count (152) still needs TU merges backed by new
-   evidence; `merge.sh` does a merge with affected-unit replay (see the
-   product-link README).
+2. Rich header object count: the Standard Edition compiler is now pinned and
+   reproduces all 12 Rich `(prod_id, build)` rows in order (`e_lfanew = 0x100`).
+   Only the `(0x62, 3077)` count (`191 -> 152`) remains open and needs TU merges
+   backed by new evidence; `merge.sh` does a merge with affected-unit replay
+   (see the product-link README).
 3. Portability starts after the runtime baseline is established.
 
 ## Working rules and entry points

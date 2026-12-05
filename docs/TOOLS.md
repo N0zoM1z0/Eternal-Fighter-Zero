@@ -22,14 +22,15 @@ These profiles do not establish settings for every original translation unit.
 Early `/GS` and `/Zi` trials on ReadConfigByte were inconclusive; later exact
 owners provide independent evidence for their own selected profiles.
 
-EFZ's Rich entry `0x62/3077/count 152` differs from the selected compiler's
-ordinary C++ `0x60/3077` and a controlled `/GL` input's `0x64/3077`. `0x62` is
-`Utc1310_CPP_Std`, the Visual C++ .NET 2003 Standard Edition compiler (no
-optimizer). Its genuine `cl.exe`/`c1xx.dll`/`c2.dll` were recovered from the
-archived 2003 media into ignored `.analysis/kanna-join/standard-backend/` and
-emit `@comp.id` 00620C05; on Kanna they reproduce the pinned compiler's code.
-They are not part of the pinned tree; changing the toolchain needs an operator
-decision. See
+EFZ's Rich entry `0x62/3077/count 152` identifies `Utc1310_CPP_Std`, the Visual
+C++ .NET 2003 Standard Edition compiler (no optimizer), as opposed to
+Professional `0x60/3077` or `/GL` `0x64/3077`. By operator decision
+(2026-12-05), `.tools/msvc710` points to durable `.tools/msvc710-std-efz-verified/`
+and `config/tools.lock.toml` pins the genuine Standard `cl.exe`, `c1.dll`,
+`c1xx.dll` and `c2.dll` (`VCSSTDD1.iso:PROGRAMF/MICROSOF/VC7/BIN`, `@comp.id`
+`00610C05` for C and `00620C05` for C++) alongside the pinned RTM linker,
+tools, CRT and Platform SDK. Its provenance record is stored in
+`.tools/msvc710-std-efz-verified/standard-origin.json`. See
 [the knowledge base](KNOWLEDGE_BASE.md#compiler-producer-variant-controls).
 
 Native builds use `.tools/wine-msvc710`, `WINEARCH=win32`, Xvfb, CPU affinity to
