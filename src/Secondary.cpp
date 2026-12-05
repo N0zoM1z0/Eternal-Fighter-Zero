@@ -408,7 +408,7 @@ void Secondary::UpdateTimers()
             scoreDecayStep = 12;
         }
         if (((*opponentSlot)->actionState < 50 || (*opponentSlot)->actionState >= 200)
-        && contextOwner->effectFlag1350 == 0 && contextOwner->counter1354 == 0) {
+        && contextOwner->roundIntroPhase == 0 && contextOwner->roundOverState == 0) {
             if (scoreDecayTimer > 0) --scoreDecayTimer;
             else {
                 if (scoreDecayStep > 1) --scoreDecayStep;
@@ -450,7 +450,7 @@ int Secondary::GuardInput(const SecondaryFrame *attack)
 {
     if (cpuControlled != 0) {
         if (contextOwner->gameMode == 1) {
-            if (contextOwner->counter1348 == 0) return 0;
+            if (contextOwner->practiceDummyGuard == 0) return 0;
         } else {
             if (float(std::rand()) > cpuDifficultyLevel * 10000.0f) return 0;
             if ((attack->attackFlags & 1) == 0) inputY = 1;
@@ -571,20 +571,20 @@ void Secondary::StartTrail(unsigned char spacing)
 
 void Secondary::SetVerticalShake(int magnitude, int hold)
 {
-    contextOwner->state14210 = magnitude;
-    contextOwner->state14218 = hold;
+    contextOwner->cameraShakeMagnitude = magnitude;
+    contextOwner->cameraShakeHoldFrames = hold;
 }
 
 void Secondary::SetHorizontalOffset(int magnitude, int hold)
 {
-    contextOwner->state14238 = (1 - player * 2) * magnitude;
-    contextOwner->state14240 = hold;
+    contextOwner->cameraOverrideX = (1 - player * 2) * magnitude;
+    contextOwner->cameraOverrideXFrames = hold;
 }
 
 void Secondary::SetHorizontalShake(int magnitude, int hold)
 {
-    contextOwner->state1423c = (1 - player * 2) * magnitude;
-    contextOwner->state14244 = hold;
+    contextOwner->cameraOverrideY = (1 - player * 2) * magnitude;
+    contextOwner->cameraOverrideYFrames = hold;
 }
 
 void Secondary::SetCharacterTint(unsigned char value, int duration)
@@ -603,7 +603,7 @@ void Secondary::SetTint(unsigned char value, int duration)
     if (contextOwner->frameRateSetting == 0) {
         screenFlashFrames = screenFlashFrames / 2;
     }
-    contextOwner->field0f33 = player;
+    contextOwner->screenFlashOwner = player;
 }
 
 void Secondary::LoadResources()
@@ -660,7 +660,7 @@ void Secondary::LoadResources()
     }
     InitializeState();
     if (cpuControlled == 0) {
-        if ((contextOwner->gameMode == 0 || contextOwner->gameMode == 2) && contextOwner->flag1358 == 1) {
+        if ((contextOwner->gameMode == 0 || contextOwner->gameMode == 2) && contextOwner->arcadeStageNumber == 1) {
             statistics.Read(resourceName);
             ++statistics.values[0];
             statistics.Write(resourceName);
@@ -867,13 +867,13 @@ void Secondary::UpdateInput()
             buttonPulse[2] = 0;
             buttonPulse[3] = 0;
             inputX = 0;
-            if ((char)contextOwner->flag1346 == 1) inputY = -1;
-            else if ((char)contextOwner->flag1346 == 2) inputY = 1;
+            if ((char)contextOwner->practiceDummyStance == 1) inputY = -1;
+            else if ((char)contextOwner->practiceDummyStance == 2) inputY = 1;
             else inputY = 0;
             return;
         }
         Slot05();
-        if (contextOwner->effectFlag1350 != 0 || contextOwner->counter1354 != 0) {
+        if (contextOwner->roundIntroPhase != 0 || contextOwner->roundOverState != 0) {
             buttonPulse[0] = 0;
             buttonPulse[1] = 0;
             buttonPulse[2] = 0;
@@ -907,7 +907,7 @@ void Secondary::UpdateInput()
         else buttonHeld[2] = 0;
         if ((state & 128) > 0) { buttonPulse[3] = buttonHeld[3] == 0; buttonHeld[3] = 1; }
         else buttonHeld[3] = 0;
-        if (contextOwner->effectFlag1350 != 0 || contextOwner->counter1354 != 0) {
+        if (contextOwner->roundIntroPhase != 0 || contextOwner->roundOverState != 0) {
             buttonPulse[0] = 0;
             buttonPulse[1] = 0;
             buttonPulse[2] = 0;
@@ -1141,7 +1141,7 @@ void Secondary::RenderLocalEffects(int offsetX, int offsetY, unsigned char layer
                     i = effectRead;
                     while (i != effectWrite) {
                         if (effectActive[i] != 0 && layer == effects[i].layer
-                        && (effects[i].visibleDuringFreeze != 0 || contextOwner->state1420e == 0)) {
+                        && (effects[i].visibleDuringFreeze != 0 || contextOwner->superFreezeFrames == 0)) {
                             frame = &patterns[effects[i].type].frames[effects[i].frame];
                             source = MakeSurfaceRect(0, 0, frame->width, frame->height);
                             if (effects[i].direction == -1) {

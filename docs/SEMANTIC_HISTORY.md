@@ -174,3 +174,31 @@ Append-only record of semantic and readability batches on the
   `-87.5%` cumulative).
 - Verification: 8-TU smoke compile + `link_product.py` + `compare_image.py -v`
   -> 0 differing bytes in `.text`, `.data`, `.rsrc`.
+
+### Batch 6: Close all remaining `Video`, `Context`, `Scene0`, `Scene1`, and `Scene3` fields — 2026-12-05
+
+- Scope: `src/Engine.h`, `src/SceneBattle.h`, `workbench/shiori-state/Engine.h`,
+  and 22 `src/*.cpp` files (915 replacements). Eliminates every non-padding
+  provisional member from `src/Engine.h` and `src/SceneBattle.h`.
+- Observed & corroborated:
+  - `Video::doubleResolution` (`+0x0004`, `0` = 320×240, `1` = 640×480).
+  - `Scene::exitRequested` (`+0x002d`); `Scene0::{unusedFlag0442, unusedField0448}`.
+  - `Context`: `screenFlashOwner`, `replayHasPracticeHeader`, `unusedFlag1345`,
+    `practiceDummyStance`, `practiceDummyGuard`, `roundIntroPhase`,
+    `roundIntroTimer`, `roundOverState`, `arcadeStageNumber`,
+    `defeatedCharactersMask`, `visitedStagesMask`, `arcadeContinueState`,
+    `effectWrite`, `effectRead`, `hudHideFrames`, `superFreezeFrames`,
+    `cameraShakeMagnitude`, `cameraShakeHoldFrames`, `cameraShakeOffsetX`,
+    `cameraShakeOffsetY`, `cameraShakePhaseX`, `cameraShakePhaseY`,
+    `cameraOverrideX`, `cameraOverrideY`, `cameraOverrideXFrames`,
+    `cameraOverrideYFrames`, `blackoutFrames`, `playbackSpeedPending`,
+    `requestedPlaybackSpeed`.
+  - `Scene1` (`src/SceneSelect.cpp`): all 19 select-screen scroll, slide,
+    cursor, character/palette selection, and random-roulette fields.
+  - `Scene3` (`src/SceneBattle.h`): all 19 FPS counter, camera tracking,
+    practice refill, playback speed, round-exit fade, pause, and screenshot
+    capture fields.
+- Layout assertions added/expanded: `ContextSettingsLayout` (22 offsets),
+  `Scene3Layout` (`sizeof(Scene3) == 0x598`).
+- Verification: 13-TU smoke compile + `link_product.py` + `compare_image.py -v`
+  -> 0 differing bytes in `.text`, `.data`, `.rsrc`.

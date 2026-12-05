@@ -67,7 +67,7 @@ int Video::Initialize(HWND handle, unsigned char mode)
     DDSCAPS caps;
     {
         DDSURFACEDESC description; // Only the observed fields are assigned.
-        flag0004 = mode;
+        doubleResolution = mode;
         window = handle;
         result = DirectDrawCreate(0, &directDraw, 0);
         if (result != DD_OK) {
@@ -94,8 +94,8 @@ int Video::Initialize(HWND handle, unsigned char mode)
         }
         description.dwSize = sizeof(DDSURFACEDESC);
         description.dwFlags = 0x21;
-        description.dwWidth = flag0004 * 320 + 320;
-        description.dwHeight = flag0004 * 240 + 240;
+        description.dwWidth = doubleResolution * 320 + 320;
+        description.dwHeight = doubleResolution * 240 + 240;
         description.ddsCaps.dwCaps = 0xa18;
         description.dwBackBufferCount = 1;
         result = directDraw->CreateSurface(&description, &primarySurface, 0);
@@ -123,7 +123,7 @@ int Video::Recreate8Bit()
         DDSURFACEDESC description; // Only the observed fields are assigned.
         if (backSurface) { backSurface->Release(); backSurface = 0; }
         if (primarySurface) { primarySurface->Release(); primarySurface = 0; }
-        if (flag0004 == 1) {
+        if (doubleResolution == 1) {
             result = directDraw->SetDisplayMode(640, 480, 8);
             if (result != DD_OK) {
                 MessageBoxA(0, reset8LargeError, reset8LargeTitle, 0);
@@ -138,8 +138,8 @@ int Video::Recreate8Bit()
         }
         description.dwSize = sizeof(DDSURFACEDESC);
         description.dwFlags = 0x21;
-        description.dwWidth = flag0004 * 320 + 320;
-        description.dwHeight = flag0004 * 240 + 240;
+        description.dwWidth = doubleResolution * 320 + 320;
+        description.dwHeight = doubleResolution * 240 + 240;
         description.ddsCaps.dwCaps = 0xa18;
         description.dwBackBufferCount = 1;
         result = directDraw->CreateSurface(&description, &primarySurface, 0);
@@ -165,7 +165,7 @@ int Video::Recreate16Bit()
         DDSURFACEDESC description; // Only the observed fields are assigned.
         if (backSurface) { backSurface->Release(); backSurface = 0; }
         if (primarySurface) { primarySurface->Release(); primarySurface = 0; }
-        if (flag0004 == 1) {
+        if (doubleResolution == 1) {
             result = directDraw->SetDisplayMode(640, 480, 16);
             if (result != DD_OK) {
                 MessageBoxA(0, reset16LargeError, reset16LargeTitle, 0);
@@ -180,8 +180,8 @@ int Video::Recreate16Bit()
         }
         description.dwSize = sizeof(DDSURFACEDESC);
         description.dwFlags = 0x21;
-        description.dwWidth = flag0004 * 320 + 320;
-        description.dwHeight = flag0004 * 240 + 240;
+        description.dwWidth = doubleResolution * 320 + 320;
+        description.dwHeight = doubleResolution * 240 + 240;
         description.ddsCaps.dwCaps = 0xa18;
         description.dwBackBufferCount = 1;
         result = directDraw->CreateSurface(&description, &primarySurface, 0);
@@ -1718,7 +1718,7 @@ int Video::ConvertBackBuffer()
 int Video::Present()
 {
     HRESULT result;
-    if (flag0004) ConvertBackBuffer();
+    if (doubleResolution) ConvertBackBuffer();
     result = primarySurface->Flip(0, 1);
     if (result != DD_OK) {
         if (result == DDERR_SURFACELOST) return 0;
@@ -1989,7 +1989,7 @@ void Video::SaveScreenshot(int index, const unsigned char *colors)
                     desc.dwSize = sizeof(desc);
                     work.lockResult = backSurface->Lock(0, &desc, DDLOCK_WAIT, 0);
                     work.source = static_cast<unsigned char *>(desc.lpSurface);
-                    work.stride = (flag0004 + 1) * 320;
+                    work.stride = (doubleResolution + 1) * 320;
                     for (work.row = 0; work.row < 240; ++work.row) {
                         for (work.column = 0; work.column < 320; ++work.column) {
                             bitmap[0x12ef6 - work.row * 320 + work.column] = work.source[work.row * work.stride + work.column];

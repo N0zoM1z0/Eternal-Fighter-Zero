@@ -27,12 +27,12 @@ Scene0::Scene0(HWND handle, Secondary **first, Secondary **second, Context *cont
     colorKey = videoOwner->SurfaceProperty(objectSurface);
     selection = 0;
     animationTick = 0;
-    flag0442 = 0;
+    unusedFlag0442 = 0;
     directionHeld[0] = 0;
     directionHeld[1] = 0;
     phase = 1;
-    flag002d = 0;
-    field0448 = 0;
+    exitRequested = 0;
+    unusedField0448 = 0;
     idleTicks = 0;
 }
 
@@ -45,7 +45,7 @@ Scene0::~Scene0()
 unsigned char Scene0::Step()
 {
     if (phase == 1) {
-        flag0442 = 0;
+        unusedFlag0442 = 0;
         phase = 0;
         videoOwner->ApplyPalette(palette);
     } else if (phase == 2) {

@@ -5152,9 +5152,9 @@ void Character13::Slot06() {
             SetTint(0xb1,3);
         }
         if ((animationFrame == 1) && (frameTick == 0)) {
-            contextOwner->state1420e = 30000;
-            (*opponentSlot)->contextOwner->state1420e = 30000;
-            contextOwner->state1420c = 30000;
+            contextOwner->superFreezeFrames = 30000;
+            (*opponentSlot)->contextOwner->superFreezeFrames = 30000;
+            contextOwner->hudHideFrames = 30000;
             ApplyDamage(5000,1000.0);
             (*opponentSlot)->ResetPose();
             (*opponentSlot)->ResetFrame();
@@ -5185,9 +5185,9 @@ void Character13::Slot06() {
             SetHorizontalShake(0x32,3);
         }
         if ((animationFrame == 3) && (frameTick == 0)) {
-            contextOwner->state1420e = 0;
-            (*opponentSlot)->contextOwner->state1420e = 0;
-            contextOwner->state1420c = 0;
+            contextOwner->superFreezeFrames = 0;
+            (*opponentSlot)->contextOwner->superFreezeFrames = 0;
+            contextOwner->hudHideFrames = 0;
             (*opponentSlot)->animationFrame = 0;
             (*opponentSlot)->facing = 0;
             (*opponentSlot)->airActionDisabled = 1;

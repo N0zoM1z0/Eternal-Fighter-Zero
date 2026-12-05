@@ -89,7 +89,7 @@ Scene6::Scene6(HWND handle, Secondary **first, Secondary **second, Context *cont
     unknown_044a[2] = 0;
     numberBackdropPhase = 0;
     phase = 1;
-    flag002d = 0;
+    exitRequested = 0;
     settingsAnimationTime = 0.0;
     settingsPulseOffset = 0;
     settingsSlideOffset = 0;
@@ -161,11 +161,11 @@ unsigned char Scene6::Step()
         else contextOwner->LoadMusic(7);
         FadeIn(palette, 1);
     }
-    if (flag002d == 1) {
+    if (exitRequested == 1) {
         FadeOut(palette, 1, 0, 100);
         contextOwner->ReleaseMusic();
         phase = 1;
-        flag002d = 0;
+        exitRequested = 0;
         numberBackdropPhase = 0;
         return 0;
     }
@@ -254,10 +254,10 @@ unsigned char Scene6::Step()
                 }
                 break;
             case 7:
-                if (contextOwner->buttonA[player] == 1) flag002d = 1;
+                if (contextOwner->buttonA[player] == 1) exitRequested = 1;
                 break;
             }
-            if (contextOwner->buttonB[player] == 1) flag002d = 1;
+            if (contextOwner->buttonB[player] == 1) exitRequested = 1;
         }
     } else if (numberBackdropPhase == 1) {
         contextOwner->PollInput();
@@ -487,7 +487,7 @@ void Scene6::PollKeyboard()
                 inputOwner->keyboard->Acquire();
         }
         if (state[1] & 0x80)
-            flag002d = 1;
+            exitRequested = 1;
     }
 }
 

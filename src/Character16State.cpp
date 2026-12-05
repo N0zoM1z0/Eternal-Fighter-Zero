@@ -5249,8 +5249,8 @@ void Character16::Slot06()
             (*opponentSlot)->actionState = 0x79;
             SetTint(0xb0,6000);
             contextOwner->FadeMusic(-10000,1000);
-            contextOwner->state1420e = 30000;
-            (*opponentSlot)->contextOwner->state1420e = 30000;
+            contextOwner->superFreezeFrames = 30000;
+            (*opponentSlot)->contextOwner->superFreezeFrames = 30000;
             return;
         }
         else {
@@ -5333,9 +5333,9 @@ void Character16::Slot06()
                 pendingCharacterSoundSlot = 0x11;
             }
             if (animationFrame == 2) {
-                contextOwner->state1420e = 30000;
-                (*opponentSlot)->contextOwner->state1420e = 30000;
-                contextOwner->state1420c = 30000;
+                contextOwner->superFreezeFrames = 30000;
+                (*opponentSlot)->contextOwner->superFreezeFrames = 30000;
+                contextOwner->hudHideFrames = 30000;
                 (*opponentSlot)->ResetPose();
                 (*opponentSlot)->actionState = 0x79;
                 effect.type = 0x1aa;
@@ -5351,9 +5351,9 @@ void Character16::Slot06()
                 pendingCharacterSoundSlot = 0x10;
             }
             if (animationFrame == 3) {
-                contextOwner->state1420e = 0;
-                (*opponentSlot)->contextOwner->state1420e = 0;
-                contextOwner->state1420c = 0;
+                contextOwner->superFreezeFrames = 0;
+                (*opponentSlot)->contextOwner->superFreezeFrames = 0;
+                contextOwner->hudHideFrames = 0;
                 pendingCharacterSoundSlot = 0xe;
                 ApplyDamage(0x157c,1000.0);
                 (*opponentSlot)->ResetPose();

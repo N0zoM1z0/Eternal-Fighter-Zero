@@ -4705,14 +4705,14 @@ void Character23::Slot06()
         if ((animationFrame == 0xc) && ((unsigned short)frameTick == 0)) {
             velocityY = 0.7;
             SetTint(-0x4f,3);
-            contextOwner->state1420e = 30000;
-            (*opponentSlot)->contextOwner->state1420e = 30000;
-            contextOwner->state1420c = 30000;
+            contextOwner->superFreezeFrames = 30000;
+            (*opponentSlot)->contextOwner->superFreezeFrames = 30000;
+            contextOwner->hudHideFrames = 30000;
         }
         if (animationFrame == 0x26) {
-            contextOwner->state1420e = 30000;
-            (*opponentSlot)->contextOwner->state1420e = 30000;
-            contextOwner->state1420c = 30000;
+            contextOwner->superFreezeFrames = 30000;
+            (*opponentSlot)->contextOwner->superFreezeFrames = 30000;
+            contextOwner->hudHideFrames = 30000;
         }
         if (((0xb < animationFrame) && (animationFrame < 0xe)) &&
             (0.0 < velocityY + positionY)) {
@@ -4745,9 +4745,9 @@ void Character23::Slot06()
             EmitLocalEffect(&effect);
         }
         if ((animationFrame == 0x29) && ((unsigned short)frameTick == 0)) {
-            contextOwner->state1420e = 0;
-            (*opponentSlot)->contextOwner->state1420e = 0;
-            contextOwner->state1420c = 0;
+            contextOwner->superFreezeFrames = 0;
+            (*opponentSlot)->contextOwner->superFreezeFrames = 0;
+            contextOwner->hudHideFrames = 0;
         }
         ++frameTick;
         if ((unsigned short)frameTick >= frameDuration) {

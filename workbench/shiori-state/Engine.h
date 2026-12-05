@@ -9,7 +9,7 @@
 struct SurfaceRect { int left, top, right, bottom; };
 class Video {
     HWND window;
-    unsigned char flag0004;
+    unsigned char doubleResolution;
     PALETTEENTRY paletteEntries[256];
     unsigned char meanBlend[256][256];
     unsigned char sumBlend[256][256];
@@ -431,13 +431,13 @@ public:
     unsigned char selectedPlayer;
     unsigned char cpuPlayer[2];
 public:
-    unsigned char flag1345;
+    unsigned char unusedFlag1345;
 public:
-    unsigned char flag1346;
+    unsigned char practiceDummyStance;
 private:
     unsigned char unknown_1347;
 public:
-    int counter1348;
+    int practiceDummyGuard;
 private:
     unsigned char unknown_134c;
 public:
@@ -446,17 +446,17 @@ public:
     unsigned char roundsToWin;
 public:
     unsigned char matchRoundsSetting;
-    char effectFlag1350;
+    char roundIntroPhase;
 private:
     unsigned char unknown_1351[3];
 public:
-    int counter1354;
+    int roundOverState;
 public:
-    char flag1358;
+    char arcadeStageNumber;
 private:
     unsigned char unknown_1359[3];
 public:
-    int field135c, field1360;
+    int defeatedCharactersMask, visitedStagesMask;
 public:
     char gameMode;
 public:
@@ -473,24 +473,24 @@ private:
 public:
     int configured;
 public:
-    char playerFlag1378[2];
+    char arcadeContinueState[2];
 private:
     unsigned char unknown_137a[2];
 public:
     unsigned char *blob;
-    short field1380, field1382;
+    short effectWrite, effectRead;
     int effectActive[640], effectOwner[640];
     char effectFlags[640];
     EffectSlot effects[640];
     PatternSequence *patterns;
 public:
-    short state1420c, state1420e;
-    double state14210;
-    int state14218, state1421c, state14220;
+    short hudHideFrames, superFreezeFrames;
+    double cameraShakeMagnitude;
+    int cameraShakeHoldFrames, cameraShakeOffsetX, cameraShakeOffsetY;
 private:
     unsigned char unknown_14224[4];
 public:
-    double state14228, state14230;
+    double cameraShakePhaseX, cameraShakePhaseY;
 private:
     unsigned char unknown_14238[0x28];
 public:
@@ -500,7 +500,7 @@ public:
 private:
     unsigned char unknown_1426d[3];
 public:
-    int fadeAttack, fadeRelease, state14278, state1427c;
+    int fadeAttack, fadeRelease, blackoutFrames, playbackSpeedPending;
 private:
     unsigned char unknown_14280[3];
 public:
@@ -555,7 +555,7 @@ protected:
     Input *inputOwner;
     Audio *audioOwner;
     char phase;
-    char flag002d;
+    char exitRequested;
     unsigned char palette[1024];
     unsigned char colorKey;
 public:
@@ -570,7 +570,7 @@ class Scene0 : public Scene {
     unsigned char unknown_043d;
     short animationTick;
     unsigned char directionHeld[2];
-    char flag0442;
+    char unusedFlag0442;
     unsigned char unknown_0443;
     unsigned int idleTicks;
     int field0448;

@@ -52,8 +52,8 @@ Context::Context(Video *video, Input *input, Audio *audio)
     inputOwner = input;
     audioOwner = audio;
     stageId = 0;
-    field1382 = 0;
-    field1380 = 0;
+    effectRead = 0;
+    effectWrite = 0;
     for (i = 0; i < 0x41; ++i) soundSlots[i] = 150;
     audioMode = 150;
     extraC = 0;
@@ -69,14 +69,14 @@ Context::Context(Video *video, Input *input, Audio *audio)
         effectQualitySetting = ReadConfigByte(0x23) - 1;
         damageScaleSetting = ReadConfigByte(0x24);
         matchRoundsSetting = ReadConfigByte(0x26);
-        flag1345 = 0;
+        unusedFlag1345 = 0;
     } else {
         cpuDifficultySetting = 2;
         frameRateSetting = 1;
         effectQualitySetting = 1;
         damageScaleSetting = 2;
         matchRoundsSetting = 2;
-        flag1345 = 0;
+        unusedFlag1345 = 0;
     }
     ProbeCharacterData();
     ResetState();
@@ -104,31 +104,31 @@ Context::~Context()
 
 void Context::ResetState()
 {
-    field1382 = 0;
-    field1380 = 0;
+    effectRead = 0;
+    effectWrite = 0;
     ClearEffects();
-    state14210 = 0.0;
-    state14218 = 0;
-    state1421c = 0;
-    state14220 = 0;
-    state14228 = 0.0;
-    state14230 = 0.0;
-    state1427c = 0;
-    flag1346 = 0;
-    counter1348 = 0;
+    cameraShakeMagnitude = 0.0;
+    cameraShakeHoldFrames = 0;
+    cameraShakeOffsetX = 0;
+    cameraShakeOffsetY = 0;
+    cameraShakePhaseX = 0.0;
+    cameraShakePhaseY = 0.0;
+    playbackSpeedPending = 0;
+    practiceDummyStance = 0;
+    practiceDummyGuard = 0;
     fadeLevel = 0.0;
     fadeHold = 0;
     fadeAttack = 0;
     fadeRelease = 0;
     fadeDirection = 0;
-    state14278 = 0;
-    state1420e = 0;
-    state1420c = 0;
+    blackoutFrames = 0;
+    superFreezeFrames = 0;
+    hudHideFrames = 0;
     volumeStep = 0;
     currentVolume = 0;
     effectSelector = 1;
-    effectFlag1350 = 1;
-    counter1354 = 0;
+    roundIntroPhase = 1;
+    roundOverState = 0;
 }
 
 void Context::PollInput()
@@ -320,20 +320,20 @@ void Context::Load()
 
 void Context::EmitEffect(EffectSpawn *spawn)
 {
-    effectActive[field1380] = 1;
-    effectOwner[field1380] = spawn->owner;
-    effectFlags[field1380] = 0;
-    effects[field1380].type = spawn->type;
-    effects[field1380].frame = 0;
-    effects[field1380].tick = 0;
-    effects[field1380].x = spawn->x;
-    effects[field1380].y = spawn->y;
-    effects[field1380].direction = spawn->direction;
-    effects[field1380].facing = spawn->facing;
-    effects[field1380].group = spawn->group;
-    effects[field1380].palette = spawn->palette;
-    effects[field1380].payload = spawn->payload;
-    effects[field1380].layer = spawn->layer;
+    effectActive[effectWrite] = 1;
+    effectOwner[effectWrite] = spawn->owner;
+    effectFlags[effectWrite] = 0;
+    effects[effectWrite].type = spawn->type;
+    effects[effectWrite].frame = 0;
+    effects[effectWrite].tick = 0;
+    effects[effectWrite].x = spawn->x;
+    effects[effectWrite].y = spawn->y;
+    effects[effectWrite].direction = spawn->direction;
+    effects[effectWrite].facing = spawn->facing;
+    effects[effectWrite].group = spawn->group;
+    effects[effectWrite].palette = spawn->palette;
+    effects[effectWrite].payload = spawn->payload;
+    effects[effectWrite].layer = spawn->layer;
     AdvanceEffectWrite();
 }
 
@@ -341,11 +341,11 @@ void Context::RemoveEffect(short slot)
 {
     effectActive[slot] = 0;
     effectOwner[slot] = 0;
-    if (slot == field1382) {
-        while (field1382 != field1380 && effectActive[field1382] == 0) {
-            effectOwner[field1382] = 0;
-            ++field1382;
-            if (field1382 >= 640) field1382 = 0;
+    if (slot == effectRead) {
+        while (effectRead != effectWrite && effectActive[effectRead] == 0) {
+            effectOwner[effectRead] = 0;
+            ++effectRead;
+            if (effectRead >= 640) effectRead = 0;
         }
     }
 }
@@ -354,29 +354,29 @@ void Context::AdvanceEffectWrite()
 {
     int count = 0;
     do {
-        ++field1380;
-        if (field1380 >= 640) field1380 = 0;
-        if (field1380 == field1382) {
-            ++field1382;
-            if (field1382 >= 640) field1382 = 0;
-            while (field1382 != field1380 && effectActive[field1382] == 0) {
-                effectOwner[field1382] = 0;
-                ++field1382;
-                if (field1382 >= 640) field1382 = 0;
+        ++effectWrite;
+        if (effectWrite >= 640) effectWrite = 0;
+        if (effectWrite == effectRead) {
+            ++effectRead;
+            if (effectRead >= 640) effectRead = 0;
+            while (effectRead != effectWrite && effectActive[effectRead] == 0) {
+                effectOwner[effectRead] = 0;
+                ++effectRead;
+                if (effectRead >= 640) effectRead = 0;
             }
         }
         ++count;
-    } while (effectOwner[field1380] != 0 && count < 640);
+    } while (effectOwner[effectWrite] != 0 && count < 640);
 }
 
 void Context::RemoveEffectsOfType(int type)
 {
-    int i = field1382;
+    int i = effectRead;
     do {
         if (effects[i].type == type && effectActive[i]) RemoveEffect(i);
         ++i;
         if (i >= 640) i = 0;
-    } while (i != field1380 + 1 - 640 * (field1380 == 639));
+    } while (i != effectWrite + 1 - 640 * (effectWrite == 639));
 }
 
 void Context::ClearEffects()
@@ -389,8 +389,8 @@ void Context::ClearEffects()
 
 void Context::UpdateEffects()
 {
-    int i = field1382;
-    while (i != field1380) {
+    int i = effectRead;
+    while (i != effectWrite) {
         if (effectActive[i]) UpdateEffect(i);
         ++i;
         if (i >= 640) i = 0;
@@ -399,11 +399,11 @@ void Context::UpdateEffects()
 
 void Context::RenderEffects(int cameraX, int cameraY, unsigned char layer)
 {
-    int i = field1382;
+    int i = effectRead;
     SurfaceRect destination;
     PatternFrame *frame;
     SurfaceRect source;
-    while (i != field1380) {
+    while (i != effectWrite) {
         if (effectActive[i] && layer == effects[i].layer) {
             frame = &patterns[effects[i].type].frames[effects[i].frame];
             source = MakeSurfaceRect(0, 0, frame->width, frame->height);
@@ -431,10 +431,10 @@ void Context::RenderEffects(int cameraX, int cameraY, unsigned char layer)
 
 void Context::UpdateFrameControls()
 {
-    if (state1420e > 0) --state1420e;
-    if (state1420e < 0) state1420e = 0;
-    if (state1420c > 0) --state1420c;
-    if (state1420c < 0) state1420c = 0;
+    if (superFreezeFrames > 0) --superFreezeFrames;
+    if (superFreezeFrames < 0) superFreezeFrames = 0;
+    if (hudHideFrames > 0) --hudHideFrames;
+    if (hudHideFrames < 0) hudHideFrames = 0;
     if (volumeStep > 0) {
         if (targetVolume > currentVolume) {
             currentVolume = volumeStep + currentVolume;
@@ -455,27 +455,27 @@ void Context::UpdateFrameControls()
 
 void Context::UpdateCameraShake()
 {
-    if (state14210 >= 1.0) {
-        state1421c = (int)(std::cos(state14228 * 3.141592 / 180.0) * state14210);
-        state14220 = (int)(std::sin(state14230 * 3.141592 / 180.0) * state14210);
-        state14228 = state14228 + 83.0;
-        if (state14228 >= 360.0) state14228 = state14228 - 360.0;
-        state14230 = state14230 + 107.0;
-        if (state14230 >= 360.0) state14230 = state14230 - 360.0;
-        if (state14218 > 0) --state14218;
-        else state14210 = state14210 * 0.95;
-        if (state14210 < 1.0) {
-            state14210 = 0.0;
-            state1421c = 0;
-            state14220 = 0;
+    if (cameraShakeMagnitude >= 1.0) {
+        cameraShakeOffsetX = (int)(std::cos(cameraShakePhaseX * 3.141592 / 180.0) * cameraShakeMagnitude);
+        cameraShakeOffsetY = (int)(std::sin(cameraShakePhaseY * 3.141592 / 180.0) * cameraShakeMagnitude);
+        cameraShakePhaseX = cameraShakePhaseX + 83.0;
+        if (cameraShakePhaseX >= 360.0) cameraShakePhaseX = cameraShakePhaseX - 360.0;
+        cameraShakePhaseY = cameraShakePhaseY + 107.0;
+        if (cameraShakePhaseY >= 360.0) cameraShakePhaseY = cameraShakePhaseY - 360.0;
+        if (cameraShakeHoldFrames > 0) --cameraShakeHoldFrames;
+        else cameraShakeMagnitude = cameraShakeMagnitude * 0.95;
+        if (cameraShakeMagnitude < 1.0) {
+            cameraShakeMagnitude = 0.0;
+            cameraShakeOffsetX = 0;
+            cameraShakeOffsetY = 0;
         }
     }
 }
 
 void Context::RequestTransition(char request)
 {
-    state1427c = 1;
-    state14280 = request;
+    playbackSpeedPending = 1;
+    requestedPlaybackSpeed = request;
 }
 
 void Context::UpdatePaletteFade()
@@ -533,9 +533,9 @@ void Context::StartReverseFade(int attack, int hold, int release)
 
 void Context::SetSceneTimer(int duration)
 {
-    state14278 = duration;
+    blackoutFrames = duration;
     if (frameRateSetting == 0) {
-        state14278 = state14278 / 2;
+        blackoutFrames = blackoutFrames / 2;
     }
 }
 

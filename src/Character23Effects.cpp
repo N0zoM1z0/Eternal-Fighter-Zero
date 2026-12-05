@@ -2068,9 +2068,9 @@ void Character23::Slot07()
                             }
                             else {
                                 RemoveLocalEffect((short)i);
-                                contextOwner->state1420e = 0;
-                                (*opponentSlot)->contextOwner->state1420e = 0;
-                                contextOwner->state1420c = 0;
+                                contextOwner->superFreezeFrames = 0;
+                                (*opponentSlot)->contextOwner->superFreezeFrames = 0;
+                                contextOwner->hudHideFrames = 0;
                             }
                         }
                         if (effects[i].frame >= frameCount) {

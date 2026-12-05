@@ -37,7 +37,7 @@ Scene9::Scene9(HWND handle, Secondary **first, Secondary **second, Context *cont
     resultOverlaySurface = 0;
     resultBackdropSurface = 0;
     phase = 1;
-    flag002d = 0;
+    exitRequested = 0;
     resultTransitionState = 0;
 }
 
@@ -72,9 +72,9 @@ unsigned char Scene9::Step()
         contextOwner->ReleaseMusic();
         FadeIn(contextOwner->characterPalette, 1);
         phase = 0;
-    } else if (flag002d == 1) {
+    } else if (exitRequested == 1) {
         FadeOut(contextOwner->characterPalette, contextOwner->gameMode != 0, 0, 100);
-        contextOwner->field1360 |= 1 << contextOwner->stageId;
+        contextOwner->visitedStagesMask |= 1 << contextOwner->stageId;
         if (contextOwner->blob) {
             void *releasedBackground = contextOwner->blob;
             ::operator delete(releasedBackground);
@@ -84,32 +84,32 @@ unsigned char Scene9::Step()
             contextOwner->replayFile.Close();
         if (contextOwner->gameMode == 0) {
             if (contextOwner->matchWinner == (char)contextOwner->selectedPlayer) {
-                if (contextOwner->flag1358 == 8) {
+                if (contextOwner->arcadeStageNumber == 8) {
                     delete *secondarySlotA;
                     delete *secondarySlotB;
                     *secondarySlotA = 0;
                     *secondarySlotB = 0;
-                    flag002d = 0;
+                    exitRequested = 0;
                     phase = 1;
                     return 7;
                 }
                 if ((char)contextOwner->selectedPlayer == 1) {
-                    contextOwner->field135c |= 1 << (*secondarySlotA)->characterId;
+                    contextOwner->defeatedCharactersMask |= 1 << (*secondarySlotA)->characterId;
                     delete *secondarySlotA;
                     *secondarySlotA = 0;
                 } else {
-                    contextOwner->field135c |= 1 << (*secondarySlotB)->characterId;
+                    contextOwner->defeatedCharactersMask |= 1 << (*secondarySlotB)->characterId;
                     delete *secondarySlotB;
                     *secondarySlotB = 0;
                 }
-                ++contextOwner->flag1358;
-                contextOwner->playerFlag1378[0] = 0;
-                flag002d = 0;
+                ++contextOwner->arcadeStageNumber;
+                contextOwner->arcadeContinueState[0] = 0;
+                exitRequested = 0;
                 phase = 1;
                 return 2;
             }
-            if ((unsigned char)contextOwner->playerFlag1378[0] > 0) {
-                flag002d = 0;
+            if ((unsigned char)contextOwner->arcadeContinueState[0] > 0) {
+                exitRequested = 0;
                 phase = 1;
                 return 2;
             }
@@ -117,24 +117,24 @@ unsigned char Scene9::Step()
             delete *secondarySlotB;
             *secondarySlotA = 0;
             *secondarySlotB = 0;
-            flag002d = 0;
+            exitRequested = 0;
             phase = 1;
             return 1;
         }
         if (contextOwner->gameMode == 2 &&
             contextOwner->matchWinner == (char)contextOwner->selectedPlayer &&
-            contextOwner->flag1358 < 8) {
+            contextOwner->arcadeStageNumber < 8) {
             if ((char)contextOwner->selectedPlayer == 1) {
-                contextOwner->field135c |= 1 << (*secondarySlotA)->characterId;
+                contextOwner->defeatedCharactersMask |= 1 << (*secondarySlotA)->characterId;
                 delete *secondarySlotA;
                 *secondarySlotA = 0;
             } else {
-                contextOwner->field135c |= 1 << (*secondarySlotB)->characterId;
+                contextOwner->defeatedCharactersMask |= 1 << (*secondarySlotB)->characterId;
                 delete *secondarySlotB;
                 *secondarySlotB = 0;
             }
-            ++contextOwner->flag1358;
-            flag002d = 0;
+            ++contextOwner->arcadeStageNumber;
+            exitRequested = 0;
             phase = 1;
             return 2;
         }
@@ -143,7 +143,7 @@ unsigned char Scene9::Step()
             delete *secondarySlotB;
             *secondarySlotA = 0;
             *secondarySlotB = 0;
-            flag002d = 0;
+            exitRequested = 0;
             phase = 1;
             return 0;
         }
@@ -151,7 +151,7 @@ unsigned char Scene9::Step()
         delete *secondarySlotB;
         *secondarySlotA = 0;
         *secondarySlotB = 0;
-        flag002d = 0;
+        exitRequested = 0;
         phase = 1;
         return 1;
     }
@@ -220,15 +220,15 @@ unsigned char Scene9::Step()
         if (contextOwner->buttonA[(char)contextOwner->selectedPlayer]) {
             contextOwner->PlayEffectSound(6);
             if (resultTransitionState == 0) {
-                if (contextOwner->flag1358 < 8)
-                    contextOwner->playerFlag1378[1] = contextOwner->flag1358;
+                if (contextOwner->arcadeStageNumber < 8)
+                    contextOwner->arcadeContinueState[1] = contextOwner->arcadeStageNumber;
                 else
-                    contextOwner->playerFlag1378[1] = 0;
-                contextOwner->playerFlag1378[0] = 1;
-                flag002d = 1;
+                    contextOwner->arcadeContinueState[1] = 0;
+                contextOwner->arcadeContinueState[0] = 1;
+                exitRequested = 1;
             } else {
-                contextOwner->playerFlag1378[0] = 0;
-                flag002d = 1;
+                contextOwner->arcadeContinueState[0] = 0;
+                exitRequested = 1;
             }
         }
     } else if (contextOwner->buttonA[0] || contextOwner->buttonB[0] ||
@@ -274,7 +274,7 @@ unsigned char Scene9::Step()
             resultPanelAcceleration = 160;
             resultIntroTimer = 60;
         } else {
-            flag002d = 1;
+            exitRequested = 1;
         }
     }
     resultScrollA += 2;
@@ -302,7 +302,7 @@ unsigned char Scene9::Step()
     if (resultPanelYStart < 0 && resultPanelAcceleration > 120) {
         resultPanelYStart += resultPanelYOffset;
         if (resultPanelYStart >= 0 && contextOwner->gameMode == 6)
-            flag002d = 1;
+            exitRequested = 1;
         if (resultPanelYStart > -120)
             --resultPanelYOffset;
     }
@@ -394,7 +394,7 @@ void Scene9::Slot0()
         }
     } else if (resultPhase == 3) {
         DRAW((73, 9, 214, 42), resultSurface,
-             (0, ((int)contextOwner->flag1358 - 1) * 42, 214, 42), contextOwner->colorKey);
+             (0, ((int)contextOwner->arcadeStageNumber - 1) * 42, 214, 42), contextOwner->colorKey);
         DRAW((9, 59, 52, 18), resultSurface,
              (0, 353, 52, 18), contextOwner->colorKey);
         DrawResultNumber(310, 58, healthBonus);
@@ -531,7 +531,7 @@ void Scene9::PrepareResults()
         secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier += comboBonus;
         damageBonus = secondary[(char)contextOwner->selectedPlayer]->maxComboDamage / 100;
         secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier += damageBonus;
-        winBonus = (char)contextOwner->flag1358 * 50 *
+        winBonus = (char)contextOwner->arcadeStageNumber * 50 *
                    (secondary[1 - (char)contextOwner->selectedPlayer]->roundsWon == 0);
         secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier += winBonus;
         secondary[(char)contextOwner->selectedPlayer]->statistics.Read(
@@ -627,8 +627,8 @@ void Scene9::PollKeyboard()
                 inputOwner->keyboard->Acquire();
         }
         if (state[1] & 0x80) {
-            flag002d = 1;
-            contextOwner->playerFlag1378[0] = 0;
+            exitRequested = 1;
+            contextOwner->arcadeContinueState[0] = 0;
         }
     }
 }

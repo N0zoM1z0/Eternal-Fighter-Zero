@@ -3,6 +3,6 @@
 
 Video::Video()
 {
-    flag0004 = 0;
+    doubleResolution = 0;
     for (int i = 0; i < 512; ++i) squaredDifference[i] = (i - 256) * (i - 256) / 4;
 }

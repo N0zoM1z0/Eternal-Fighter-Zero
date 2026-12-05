@@ -5741,7 +5741,7 @@ void Character19::Slot06()
                 this->remainingHitCount = 99;
                 (*this->opponentSlot)->positionX = this->positionX;
                 this->pendingCharacterSoundSlot = 10;
-                this->contextOwner->state1420e = 30000;
+                this->contextOwner->superFreezeFrames = 30000;
             }
 
             if ((this->animationFrame == 0x33) && (this->frameTick == 0)) {
@@ -5801,7 +5801,7 @@ void Character19::Slot06()
                 spawn.direction = 1;
                 spawn.ignoreOwnerHitstun = 1;
                 this->EmitLocalEffect(&spawn);
-                (*this->opponentSlot)->contextOwner->state1420e = 0;
+                (*this->opponentSlot)->contextOwner->superFreezeFrames = 0;
             }
 
             if ((this->animationFrame == 0x37) && (this->frameTick == 0)) {

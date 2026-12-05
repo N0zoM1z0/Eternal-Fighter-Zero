@@ -10,7 +10,7 @@
 struct SurfaceRect { int left, top, right, bottom; };
 class Video {
     HWND window;
-    unsigned char flag0004;
+    unsigned char doubleResolution;
     PALETTEENTRY paletteEntries[256];
     unsigned char meanBlend[256][256];
     unsigned char sumBlend[256][256];
@@ -504,7 +504,7 @@ public:
     char stageId;
 private:
 public:
-    char field0f33;
+    char screenFlashOwner;
 private:
 public:
     unsigned char colorKey;
@@ -516,20 +516,20 @@ private:
 public:
     int alternateStyle[2];
 public:
-    char flag1340;
+    char replayHasPracticeHeader;
 public:
     char characterDataMode;
 public:
     unsigned char selectedPlayer;
     unsigned char cpuPlayer[2];
 public:
-    unsigned char flag1345;
+    unsigned char unusedFlag1345;
 public:
-    unsigned char flag1346;
+    unsigned char practiceDummyStance;
 private:
     unsigned char unknown_1347;
 public:
-    int counter1348;
+    int practiceDummyGuard;
 public:
     char matchWinner;
 public:
@@ -538,19 +538,19 @@ public:
     unsigned char roundsToWin;
 public:
     char matchRoundsSetting;
-    char effectFlag1350;
+    char roundIntroPhase;
 private:
     unsigned char unknown_1351;
 public:
-    short state1352;
+    short roundIntroTimer;
 public:
-    int counter1354;
+    int roundOverState;
 public:
-    char flag1358;
+    char arcadeStageNumber;
 private:
     unsigned char unknown_1359[3];
 public:
-    int field135c, field1360;
+    int defeatedCharactersMask, visitedStagesMask;
 public:
     char gameMode;
 public:
@@ -567,32 +567,32 @@ private:
 public:
     int configured;
 public:
-    char playerFlag1378[2];
+    char arcadeContinueState[2];
 private:
     unsigned char unknown_137a[2];
 public:
     BattleBackground *blob;
-    short field1380, field1382;
+    short effectWrite, effectRead;
     int effectActive[640], effectOwner[640];
     char effectFlags[640];
     EffectSlot effects[640];
     PatternSequence *patterns;
 public:
-    short state1420c, state1420e;
-    double state14210;
-    int state14218, state1421c, state14220;
+    short hudHideFrames, superFreezeFrames;
+    double cameraShakeMagnitude;
+    int cameraShakeHoldFrames, cameraShakeOffsetX, cameraShakeOffsetY;
 private:
     unsigned char unknown_14224[4];
 public:
-    double state14228, state14230;
+    double cameraShakePhaseX, cameraShakePhaseY;
 public:
-    int state14238;
+    int cameraOverrideX;
 public:
-    int state1423c;
+    int cameraOverrideY;
 public:
-    int state14240;
+    int cameraOverrideXFrames;
 public:
-    int state14244;
+    int cameraOverrideYFrames;
 public:
     SurfaceRect cameraBounds;
     double backgroundScale;
@@ -603,10 +603,10 @@ public:
 private:
     unsigned char unknown_1426d[3];
 public:
-    int fadeAttack, fadeRelease, state14278, state1427c;
+    int fadeAttack, fadeRelease, blackoutFrames, playbackSpeedPending;
 private:
 public:
-    char state14280;
+    char requestedPlaybackSpeed;
 public:
     char replaySlotColumn, replaySlotRow;
 public:
@@ -650,14 +650,24 @@ public:
 };
 typedef char ContextSettingsLayout[(
     offsetof(Context, stageId) == 0x0f32 &&
+    offsetof(Context, screenFlashOwner) == 0x0f33 &&
     offsetof(Context, matchWinner) == 0x134c &&
     offsetof(Context, roundsToWin) == 0x134e &&
     offsetof(Context, matchRoundsSetting) == 0x134f &&
+    offsetof(Context, roundIntroPhase) == 0x1350 &&
+    offsetof(Context, roundOverState) == 0x1354 &&
+    offsetof(Context, arcadeStageNumber) == 0x1358 &&
     offsetof(Context, gameMode) == 0x1364 &&
     offsetof(Context, cpuDifficultySetting) == 0x1365 &&
     offsetof(Context, effectQualitySetting) == 0x1366 &&
     offsetof(Context, frameRateSetting) == 0x136c &&
     offsetof(Context, damageScaleSetting) == 0x1370 &&
+    offsetof(Context, effectWrite) == 0x1380 &&
+    offsetof(Context, effectRead) == 0x1382 &&
+    offsetof(Context, hudHideFrames) == 0x1420c &&
+    offsetof(Context, superFreezeFrames) == 0x1420e &&
+    offsetof(Context, cameraShakeMagnitude) == 0x14210 &&
+    offsetof(Context, blackoutFrames) == 0x14278 &&
     offsetof(Context, replaySlotColumn) == 0x14281 &&
     offsetof(Context, replaySlotRow) == 0x14282 &&
     offsetof(Context, replayMode) == 0x14283
@@ -677,7 +687,7 @@ protected:
     Input *inputOwner;
     Audio *audioOwner;
     char phase;
-    char flag002d;
+    char exitRequested;
     unsigned char palette[1024];
     unsigned char colorKey;
 public:
@@ -692,10 +702,10 @@ class Scene0 : public Scene {
     unsigned char unknown_043d;
     short animationTick;
     unsigned char directionHeld[2];
-    char flag0442;
+    char unusedFlag0442;
     unsigned char unknown_0443;
     unsigned int idleTicks;
-    int field0448;
+    int unusedField0448;
 public:
     Scene0(HWND, Secondary **, Secondary **, Context *, Video *, Input *, Audio *);
     ~Scene0();
@@ -716,17 +726,17 @@ class Scene1 : public Scene {
     IUnknown *backgroundSurface, *objectSurface, *portraitSurface, *stageSurface;
     IUnknown *playerSurfaces[2];
     unsigned char playerColorKey[2], stageColorKey, portraitColorKey;
-    double field0450, field0458, field0460, field0468, field0470;
-    int field0478, playerDelta[2], field0484, field0488, field048c, field0490;
-    short field0494[2], field0498[2];
-    unsigned char field049c[2];
-    char field049e[2];
+    double backgroundScrollY, leftRibbonOffsetX, rightRibbonOffsetX, ribbonScrollY, rosterGridOffsetY;
+    int backgroundSlideAngle, playerDelta[2], unusedField0484, rosterSlideAngle, stagePanelAngle, stageScrollAngle;
+    short portraitSlideAngle[2], portraitOffsetX[2];
+    unsigned char directionHeld[2];
+    char selectPhase[2];
     char characterOrder[25], gridCharacters[24];
     unsigned char unknown_04d1[3];
     int portraitOffsets[24];
     unsigned char unknown_0534[4];
-    char field0538[2], field053a[2], field053c[2], field053e[2];
-    short field0540[2];
+    char cursorCol[2], cursorRow[2], selectedCharacter[2], selectedPalette[2];
+    short randomRollTimer[2];
     unsigned char stageUnavailable[23];
     unsigned char unknown_055b[5];
 public:
@@ -893,7 +903,7 @@ inline Scene::Scene(HWND handle, Secondary **first, Secondary **second, Context 
     inputOwner = input;
     audioOwner = audio;
     phase = -1;
-    flag002d = 0;
+    exitRequested = 0;
 }
 
 inline void Scene::FadeOut(unsigned char *colors, unsigned char mode, int volume, int step)

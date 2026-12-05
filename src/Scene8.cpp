@@ -43,7 +43,7 @@ Scene8::Scene8(HWND handle, Secondary **first, Secondary **second, Context *cont
     replayUnusedPointerA = 0;
     replayUnusedPointerB = 0;
     phase = 1;
-    flag002d = 0;
+    exitRequested = 0;
     heldDirection[0] = 0;
     heldDirection[1] = 0;
     scrollLeft = 300;
@@ -120,18 +120,18 @@ unsigned char Scene8::Step()
         contextOwner->LoadMusic(6);
         PrepareReplayList();
     }
-    if (flag002d > 0) {
+    if (exitRequested > 0) {
         FadeOut(palette, 1, 0, 0);
-        if (flag002d == 2) {
+        if (exitRequested == 2) {
             phase = 2;
             contextOwner->stageId = 0;
-            flag002d = 0;
+            exitRequested = 0;
             contextOwner->ReleaseMusic();
             return 1;
         } else {
             phase = 1;
             contextOwner->stageId = 0;
-            flag002d = 0;
+            exitRequested = 0;
             contextOwner->ReleaseMusic();
             return 0;
         }
@@ -154,14 +154,14 @@ unsigned char Scene8::Step()
                 else if (replayRow < 0) replayRow = 9;
             }
             if (contextOwner->buttonA[player] != 0) {
-                if (replayRow == 9) flag002d = 1;
+                if (replayRow == 9) exitRequested = 1;
                 else {
                     contextOwner->PlayEffectSound(6);
                     replayMenuPhase = 1;
                 }
             }
             if (replayMenuPhase == 0 && (contextOwner->buttonB[0] != 0 || contextOwner->buttonB[1] != 0)) {
-                flag002d = 1;
+                exitRequested = 1;
             }
             break;
         case 1:
@@ -196,7 +196,7 @@ unsigned char Scene8::Step()
                         contextOwner->replaySlotColumn = replayColumn;
                         contextOwner->replaySlotRow = replayRow;
                         contextOwner->replayMode = 2;
-                        flag002d = 2;
+                        exitRequested = 2;
                     }
                 } else {
                     replayMenuPhase = 3;
@@ -229,7 +229,7 @@ unsigned char Scene8::Step()
                     contextOwner->replaySlotColumn = replayColumn;
                     contextOwner->replaySlotRow = replayRow;
                     contextOwner->replayMode = 2;
-                    flag002d = 2;
+                    exitRequested = 2;
                 }
             }
             if (contextOwner->buttonB[player] != 0) {
@@ -358,7 +358,7 @@ void Scene8::PollKeyboard()
                 inputOwner->keyboard->Acquire();
         }
         if (state[1] & 0x80)
-            flag002d = 1;
+            exitRequested = 1;
     }
 }
 
@@ -384,9 +384,9 @@ void Scene8::PrepareReplayList()
                     replayOverwriteChoice = 0;
                     replayScrollX = 0.0;
                     replayScrollY = 0.0;
-                    contextOwner->flag1358 = 0;
-                    contextOwner->playerFlag1378[0] = 0;
-                    contextOwner->playerFlag1378[1] = 0;
+                    contextOwner->arcadeStageNumber = 0;
+                    contextOwner->arcadeContinueState[0] = 0;
+                    contextOwner->arcadeContinueState[1] = 0;
                     contextOwner->alternateStyle[0] = 0;
                     contextOwner->alternateStyle[1] = 0;
                     if (true) {

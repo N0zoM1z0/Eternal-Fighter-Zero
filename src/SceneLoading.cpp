@@ -128,9 +128,9 @@ void Scene2::PrepareBattle()
                     LoadCharacter(secondarySlotB, secondarySlotA, 1, (char)contextOwner->replayFile.ReadWord());
                     contextOwner->stageId = (char)contextOwner->replayFile.ReadWord();
                     if (contextOwner->stageId > 100) {
-                        contextOwner->flag1340 = contextOwner->stageId;
+                        contextOwner->replayHasPracticeHeader = contextOwner->stageId;
                         contextOwner->stageId = (char)contextOwner->replayFile.ReadWord();
-                    } else contextOwner->flag1340 = 0;
+                    } else contextOwner->replayHasPracticeHeader = 0;
                     (*secondarySlotA)->paletteIndex = (char)contextOwner->replayFile.ReadWord();
                     (*secondarySlotB)->paletteIndex = (char)contextOwner->replayFile.ReadWord();
                 } else if (contextOwner->replayMode == 2) {
@@ -142,24 +142,24 @@ void Scene2::PrepareBattle()
                     contextOwner->replayFile.WriteWord((short)(*secondarySlotA)->paletteIndex);
                     contextOwner->replayFile.WriteWord((short)(*secondarySlotB)->paletteIndex);
                 }
-            } else if ((contextOwner->gameMode == 0 && (unsigned char)contextOwner->playerFlag1378[0] == 0) || contextOwner->gameMode == 2) {
+            } else if ((contextOwner->gameMode == 0 && (unsigned char)contextOwner->arcadeContinueState[0] == 0) || contextOwner->gameMode == 2) {
                 choice = 22;
-                while (((1 << choice) & contextOwner->field135c) != 0 || choice == 18 || choice == 19 || choice == 22) {
+                while (((1 << choice) & contextOwner->defeatedCharactersMask) != 0 || choice == 18 || choice == 19 || choice == 22) {
                     choice = std::rand() % 24;
                     if (contextOwner->characterDataMode == 0 && (choice == 20 || choice == 21 || choice == 23)) choice = 22;
                     if (contextOwner->characterDataMode == -1 && (choice == 12 || choice == 13 || choice == 14 || choice == 15)) choice = 22;
                 }
                 if (contextOwner->gameMode == 0) {
-                    if (contextOwner->flag1358 == 8) {
-                        if ((unsigned char)contextOwner->playerFlag1378[1] == 0 || (unsigned char)contextOwner->playerFlag1378[1] == 8) choice = 19;
+                    if (contextOwner->arcadeStageNumber == 8) {
+                        if ((unsigned char)contextOwner->arcadeContinueState[1] == 0 || (unsigned char)contextOwner->arcadeContinueState[1] == 8) choice = 19;
                         else choice = 24;
                         if (contextOwner->characterDataMode == 0) choice = 24;
                     }
                 } else if (contextOwner->characterDataMode == 0) {
-                    if (contextOwner->flag1358 == 8) choice = 24;
+                    if (contextOwner->arcadeStageNumber == 8) choice = 24;
                 } else {
-                    if (contextOwner->flag1358 == 8) choice = 19;
-                    if (contextOwner->flag1358 == 7) choice = 24;
+                    if (contextOwner->arcadeStageNumber == 8) choice = 19;
+                    if (contextOwner->arcadeStageNumber == 7) choice = 24;
                 }
                 if (contextOwner->cpuPlayer[0] == 1) {
                     LoadCharacter(secondarySlotA, secondarySlotB, 0, (char)choice);
@@ -243,8 +243,8 @@ void Scene2::PrepareBattle()
             (*secondarySlotA)->LoadResources();
             (*secondarySlotB)->LoadResources();
             if (contextOwner->gameMode == 2) {
-                (*secondarySlotA)->cpuDifficultyLevel = (float)contextOwner->flag1358 / 1.5f;
-                (*secondarySlotB)->cpuDifficultyLevel = (float)contextOwner->flag1358 / 1.5f;
+                (*secondarySlotA)->cpuDifficultyLevel = (float)contextOwner->arcadeStageNumber / 1.5f;
+                (*secondarySlotB)->cpuDifficultyLevel = (float)contextOwner->arcadeStageNumber / 1.5f;
             } else {
                 (*secondarySlotA)->cpuDifficultyLevel = (float)(char)contextOwner->cpuDifficultySetting;
                 (*secondarySlotB)->cpuDifficultyLevel = (float)(char)contextOwner->cpuDifficultySetting;

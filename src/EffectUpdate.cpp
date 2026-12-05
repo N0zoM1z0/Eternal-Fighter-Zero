@@ -359,7 +359,7 @@ void Context::UpdateEffect(short slot)
                     spawn.type = 18;
                     spawn.palette = 255;
                     EmitEffect(&spawn);
-                    effectFlag1350 = 0;
+                    roundIntroPhase = 0;
                 }
             }
             return;
