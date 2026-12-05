@@ -3063,7 +3063,8 @@
     "random_range_return": "all20 original callers zero-extend AX",
     "rand_calls": 16,
     "following_entry": "0x5571f0",
-    "acceptance_status": "complete original code/table boundaries and279 operand destinations independently reviewed; full29876-byte native contribution exact"
+    "acceptance_status": "complete original code/table boundaries and279 operand destinations independently reviewed; full29876-byte native contribution exact",
+    "sha256": "a001bb97c5d106856ba75ba4aa0037bfc139ce62b78696f588205074c65c5d26"
   },
   "reports": [
     {
@@ -3096,7 +3097,7 @@
           "target": 5599616,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63078",
+          "symbol": "$L63156",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 29776 independently checked",
           "local_target_offset": 29776,
           "addend": 0
@@ -3106,7 +3107,7 @@
           "target": 5599408,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63148",
+          "symbol": "$L63226",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original dispatch instruction and complete selector/address table; compiler-local offset 29568 independently checked",
           "local_target_offset": 29568,
           "addend": 0
@@ -5123,7 +5124,7 @@
           "target": 5570194,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62539",
+          "symbol": "$L62615",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 0 for effect types 400; compiler-local offset 354 and canonical destination independently checked",
           "local_target_offset": 354,
           "addend": 0
@@ -5133,7 +5134,7 @@
           "target": 5570958,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62551",
+          "symbol": "$L62627",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 1 for effect types 401; compiler-local offset 1118 and canonical destination independently checked",
           "local_target_offset": 1118,
           "addend": 0
@@ -5143,7 +5144,7 @@
           "target": 5571807,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62564",
+          "symbol": "$L62640",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 2 for effect types 402; compiler-local offset 1967 and canonical destination independently checked",
           "local_target_offset": 1967,
           "addend": 0
@@ -5153,7 +5154,7 @@
           "target": 5572340,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62573",
+          "symbol": "$L62649",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 3 for effect types 403; compiler-local offset 2500 and canonical destination independently checked",
           "local_target_offset": 2500,
           "addend": 0
@@ -5163,7 +5164,7 @@
           "target": 5572759,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62581",
+          "symbol": "$L62657",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 4 for effect types 404; compiler-local offset 2919 and canonical destination independently checked",
           "local_target_offset": 2919,
           "addend": 0
@@ -5173,7 +5174,7 @@
           "target": 5573193,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62589",
+          "symbol": "$L62665",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 5 for effect types 405; compiler-local offset 3353 and canonical destination independently checked",
           "local_target_offset": 3353,
           "addend": 0
@@ -5183,7 +5184,7 @@
           "target": 5573612,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62597",
+          "symbol": "$L62673",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 6 for effect types 406; compiler-local offset 3772 and canonical destination independently checked",
           "local_target_offset": 3772,
           "addend": 0
@@ -5193,7 +5194,7 @@
           "target": 5574031,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62605",
+          "symbol": "$L62681",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 7 for effect types 407; compiler-local offset 4191 and canonical destination independently checked",
           "local_target_offset": 4191,
           "addend": 0
@@ -5203,7 +5204,7 @@
           "target": 5574450,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62613",
+          "symbol": "$L62689",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 8 for effect types 408; compiler-local offset 4610 and canonical destination independently checked",
           "local_target_offset": 4610,
           "addend": 0
@@ -5213,7 +5214,7 @@
           "target": 5575072,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62629",
+          "symbol": "$L62705",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 9 for effect types 409; compiler-local offset 5232 and canonical destination independently checked",
           "local_target_offset": 5232,
           "addend": 0
@@ -5223,7 +5224,7 @@
           "target": 5575356,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62634",
+          "symbol": "$L62710",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 10 for effect types 410; compiler-local offset 5516 and canonical destination independently checked",
           "local_target_offset": 5516,
           "addend": 0
@@ -5233,7 +5234,7 @@
           "target": 5575570,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62638",
+          "symbol": "$L62714",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 11 for effect types 411; compiler-local offset 5730 and canonical destination independently checked",
           "local_target_offset": 5730,
           "addend": 0
@@ -5243,7 +5244,7 @@
           "target": 5575784,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62642",
+          "symbol": "$L62718",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 12 for effect types 412; compiler-local offset 5944 and canonical destination independently checked",
           "local_target_offset": 5944,
           "addend": 0
@@ -5253,7 +5254,7 @@
           "target": 5577040,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62675",
+          "symbol": "$L62751",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 13 for effect types 413; compiler-local offset 7200 and canonical destination independently checked",
           "local_target_offset": 7200,
           "addend": 0
@@ -5263,7 +5264,7 @@
           "target": 5576390,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62658",
+          "symbol": "$L62734",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 14 for effect types 414; compiler-local offset 6550 and canonical destination independently checked",
           "local_target_offset": 6550,
           "addend": 0
@@ -5273,7 +5274,7 @@
           "target": 5577661,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62692",
+          "symbol": "$L62768",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 15 for effect types 415; compiler-local offset 7821 and canonical destination independently checked",
           "local_target_offset": 7821,
           "addend": 0
@@ -5283,7 +5284,7 @@
           "target": 5578294,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62709",
+          "symbol": "$L62785",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 16 for effect types 416; compiler-local offset 8454 and canonical destination independently checked",
           "local_target_offset": 8454,
           "addend": 0
@@ -5293,7 +5294,7 @@
           "target": 5578927,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62726",
+          "symbol": "$L62802",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 17 for effect types 417; compiler-local offset 9087 and canonical destination independently checked",
           "local_target_offset": 9087,
           "addend": 0
@@ -5303,7 +5304,7 @@
           "target": 5580051,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62743",
+          "symbol": "$L62819",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 18 for effect types 418; compiler-local offset 10211 and canonical destination independently checked",
           "local_target_offset": 10211,
           "addend": 0
@@ -5313,7 +5314,7 @@
           "target": 5580305,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62748",
+          "symbol": "$L62824",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 19 for effect types 419; compiler-local offset 10465 and canonical destination independently checked",
           "local_target_offset": 10465,
           "addend": 0
@@ -5323,7 +5324,7 @@
           "target": 5580559,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62753",
+          "symbol": "$L62829",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 20 for effect types 420; compiler-local offset 10719 and canonical destination independently checked",
           "local_target_offset": 10719,
           "addend": 0
@@ -5333,7 +5334,7 @@
           "target": 5580813,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62758",
+          "symbol": "$L62834",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 21 for effect types 421; compiler-local offset 10973 and canonical destination independently checked",
           "local_target_offset": 10973,
           "addend": 0
@@ -5343,7 +5344,7 @@
           "target": 5581000,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62762",
+          "symbol": "$L62838",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 22 for effect types 422; compiler-local offset 11160 and canonical destination independently checked",
           "local_target_offset": 11160,
           "addend": 0
@@ -5353,7 +5354,7 @@
           "target": 5581927,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62772",
+          "symbol": "$L62848",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 23 for effect types 423; compiler-local offset 12087 and canonical destination independently checked",
           "local_target_offset": 12087,
           "addend": 0
@@ -5363,7 +5364,7 @@
           "target": 5582854,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62782",
+          "symbol": "$L62858",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 24 for effect types 424; compiler-local offset 13014 and canonical destination independently checked",
           "local_target_offset": 13014,
           "addend": 0
@@ -5373,7 +5374,7 @@
           "target": 5583781,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62792",
+          "symbol": "$L62868",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 25 for effect types 425; compiler-local offset 13941 and canonical destination independently checked",
           "local_target_offset": 13941,
           "addend": 0
@@ -5383,7 +5384,7 @@
           "target": 5584708,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62802",
+          "symbol": "$L62878",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 26 for effect types 426; compiler-local offset 14868 and canonical destination independently checked",
           "local_target_offset": 14868,
           "addend": 0
@@ -5393,7 +5394,7 @@
           "target": 5585635,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62812",
+          "symbol": "$L62888",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 27 for effect types 427; compiler-local offset 15795 and canonical destination independently checked",
           "local_target_offset": 15795,
           "addend": 0
@@ -5403,7 +5404,7 @@
           "target": 5586562,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62822",
+          "symbol": "$L62898",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 28 for effect types 428; compiler-local offset 16722 and canonical destination independently checked",
           "local_target_offset": 16722,
           "addend": 0
@@ -5413,7 +5414,7 @@
           "target": 5587489,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62832",
+          "symbol": "$L62908",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 29 for effect types 429; compiler-local offset 17649 and canonical destination independently checked",
           "local_target_offset": 17649,
           "addend": 0
@@ -5423,7 +5424,7 @@
           "target": 5587798,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62839",
+          "symbol": "$L62915",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 30 for effect types 430; compiler-local offset 17958 and canonical destination independently checked",
           "local_target_offset": 17958,
           "addend": 0
@@ -5433,7 +5434,7 @@
           "target": 5588052,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62844",
+          "symbol": "$L62920",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 31 for effect types 431; compiler-local offset 18212 and canonical destination independently checked",
           "local_target_offset": 18212,
           "addend": 0
@@ -5443,7 +5444,7 @@
           "target": 5588306,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62849",
+          "symbol": "$L62925",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 32 for effect types 432; compiler-local offset 18466 and canonical destination independently checked",
           "local_target_offset": 18466,
           "addend": 0
@@ -5453,7 +5454,7 @@
           "target": 5588560,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62854",
+          "symbol": "$L62930",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 33 for effect types 433; compiler-local offset 18720 and canonical destination independently checked",
           "local_target_offset": 18720,
           "addend": 0
@@ -5463,7 +5464,7 @@
           "target": 5589487,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62864",
+          "symbol": "$L62940",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 34 for effect types 434; compiler-local offset 19647 and canonical destination independently checked",
           "local_target_offset": 19647,
           "addend": 0
@@ -5473,7 +5474,7 @@
           "target": 5590414,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62874",
+          "symbol": "$L62950",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 35 for effect types 435; compiler-local offset 20574 and canonical destination independently checked",
           "local_target_offset": 20574,
           "addend": 0
@@ -5483,7 +5484,7 @@
           "target": 5590761,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62881",
+          "symbol": "$L62957",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 36 for effect types 436; compiler-local offset 20921 and canonical destination independently checked",
           "local_target_offset": 20921,
           "addend": 0
@@ -5493,7 +5494,7 @@
           "target": 5590948,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62885",
+          "symbol": "$L62961",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 37 for effect types 437; compiler-local offset 21108 and canonical destination independently checked",
           "local_target_offset": 21108,
           "addend": 0
@@ -5503,7 +5504,7 @@
           "target": 5591672,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62900",
+          "symbol": "$L62976",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 38 for effect types 438; compiler-local offset 21832 and canonical destination independently checked",
           "local_target_offset": 21832,
           "addend": 0
@@ -5513,7 +5514,7 @@
           "target": 5592396,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62915",
+          "symbol": "$L62991",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 39 for effect types 439; compiler-local offset 22556 and canonical destination independently checked",
           "local_target_offset": 22556,
           "addend": 0
@@ -5523,7 +5524,7 @@
           "target": 5592583,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62919",
+          "symbol": "$L62995",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 40 for effect types 440; compiler-local offset 22743 and canonical destination independently checked",
           "local_target_offset": 22743,
           "addend": 0
@@ -5533,7 +5534,7 @@
           "target": 5592770,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62923",
+          "symbol": "$L62999",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 41 for effect types 441; compiler-local offset 22930 and canonical destination independently checked",
           "local_target_offset": 22930,
           "addend": 0
@@ -5543,7 +5544,7 @@
           "target": 5592957,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62927",
+          "symbol": "$L63003",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 42 for effect types 442; compiler-local offset 23117 and canonical destination independently checked",
           "local_target_offset": 23117,
           "addend": 0
@@ -5553,7 +5554,7 @@
           "target": 5593540,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62942",
+          "symbol": "$L63018",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 43 for effect types 443; compiler-local offset 23700 and canonical destination independently checked",
           "local_target_offset": 23700,
           "addend": 0
@@ -5563,7 +5564,7 @@
           "target": 5594123,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62957",
+          "symbol": "$L63033",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 44 for effect types 444; compiler-local offset 24283 and canonical destination independently checked",
           "local_target_offset": 24283,
           "addend": 0
@@ -5573,7 +5574,7 @@
           "target": 5594850,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62972",
+          "symbol": "$L63048",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 45 for effect types 445; compiler-local offset 25010 and canonical destination independently checked",
           "local_target_offset": 25010,
           "addend": 0
@@ -5583,7 +5584,7 @@
           "target": 5595577,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62987",
+          "symbol": "$L63063",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 46 for effect types 495; compiler-local offset 25737 and canonical destination independently checked",
           "local_target_offset": 25737,
           "addend": 0
@@ -5593,7 +5594,7 @@
           "target": 5595873,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62992",
+          "symbol": "$L63068",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 47 for effect types 496; compiler-local offset 26033 and canonical destination independently checked",
           "local_target_offset": 26033,
           "addend": 0
@@ -5603,7 +5604,7 @@
           "target": 5597274,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63030",
+          "symbol": "$L63106",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 48 for effect types 497; compiler-local offset 27434 and canonical destination independently checked",
           "local_target_offset": 27434,
           "addend": 0
@@ -5613,7 +5614,7 @@
           "target": 5598198,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63046",
+          "symbol": "$L63122",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 49 for effect types 498; compiler-local offset 28358 and canonical destination independently checked",
           "local_target_offset": 28358,
           "addend": 0
@@ -5623,7 +5624,7 @@
           "target": 5599116,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63062",
+          "symbol": "$L63138",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 50 for effect types 499; compiler-local offset 29276 and canonical destination independently checked",
           "local_target_offset": 29276,
           "addend": 0
@@ -5633,7 +5634,7 @@
           "target": 5599375,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62531",
+          "symbol": "$L62607",
           "evidence": "docs/KNOWLEDGE_BASE.md#mishio-local-effect-dispatch-and-controls; original switch address entry 51 for effect types 446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494; compiler-local offset 29535 and canonical destination independently checked",
           "local_target_offset": 29535,
           "addend": 0
@@ -5661,18 +5662,18 @@
       "symbol": "?Slot07@Character15@@UAEXXZ",
       "target_address": "0x0054FD30",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "406477947098dcdc1ad639dad2c3fb660c448a6cac0bc07fbf9dc947c56d825b",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "cf7d4218afaa31e95240f45dbb2bbd74694b9b965f903c236e5dca94393c543a",
       "source_sha256": "37ed42fff656f0cc123eeabbc6a0af2202d7e605c6ff789becf0ca902c32ff91",
       "dependencies": {
-        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Engine.h": "9a68c8d7490826712e7732f23a110e24bf2b0ee6d713d79f487ed02727025531",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
+        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "29d59eeff7128402d0f08517772e2b84c6257acdae18d6627f673e8c65bb7ac2",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "bdbcacc266d409c11426c472e7e33593116a1f6350ec905920e534dddd8ddc4f",
+      "unit_sha256": "1ffc22a12dbb34b458801d5969a80581aa091b8f443b571cea90694f813991c8",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

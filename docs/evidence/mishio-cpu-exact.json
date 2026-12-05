@@ -4099,7 +4099,8 @@
     "local_data": [],
     "following_cc_bytes": 6,
     "next_entry": "0x54fd30",
-    "abi": "Character15 thiscall void virtual slot05 at78877c; receiver EBP-14; sixteen-byte used forward/vertical distance record at EBP-10/-8; frame C0; RET0"
+    "abi": "Character15 thiscall void virtual slot05 at78877c; receiver EBP-14; sixteen-byte used forward/vertical distance record at EBP-10/-8; frame C0; RET0",
+    "sha256": "6176ef7be7c25894bf68af194cf6d99ec8923e45023a6a0213644e18ded5d594"
   },
   "reports": [
     {
@@ -6789,16 +6790,16 @@
       "symbol": "?Slot05@Character15@@UAEXXZ",
       "target_address": "0x0054C250",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "86aa4b2f7f082915048df0e0f0091772d007ddd1c17d4534d3c18bf8abd1827f",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "68c150da2c60afd8c1edc5bcd103d546fcbe528c8eb3f11ce52fd71b16c61f0e",
       "source_sha256": "d92efdcb8f2fe0c6ddde4746beacac29f285550cdcdaaf92ee2da2a872272871",
       "dependencies": {
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de",
-        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25",
+        "src/Engine.h": "9a68c8d7490826712e7732f23a110e24bf2b0ee6d713d79f487ed02727025531",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "29d59eeff7128402d0f08517772e2b84c6257acdae18d6627f673e8c65bb7ac2",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
       "unit_sha256": "0b5ec0bacc2f0188708e83e3934536f32dfec49e6a3e0704bfaa0d1588039af5",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",

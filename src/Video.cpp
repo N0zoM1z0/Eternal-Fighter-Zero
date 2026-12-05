@@ -1,7 +1,7 @@
 // Original Video translation unit (0x004083B0..0x0040C5DF): DirectDraw device
 // lifetime and display-mode transitions, surfaces, renderers and palettes.
 // Error exits post WM_CLOSE and retain the original integer return value of one.
-#include "../workbench/video/VideoView.h"
+#include "Engine.h"
 
 SurfaceRect MakeSurfaceRect(int, int, int, int);
 

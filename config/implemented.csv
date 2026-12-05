@@ -101,9 +101,9 @@ address,name,source,symbol,status,evidence
 0x004068B0,?LoadMusic@Context@@QAEXG@Z,src/Context.cpp,?LoadMusic@Context@@QAEXG@Z,complete,docs/evidence/context-io-exact.json
 0x00406A10,?ReleaseMusic@Context@@QAEXXZ,src/Context.cpp,?ReleaseMusic@Context@@QAEXXZ,complete,docs/evidence/context-io-exact.json
 0x00406A70,?FadeMusic@Context@@QAEXHF@Z,src/Context.cpp,?FadeMusic@Context@@QAEXHF@Z,complete,docs/evidence/context-io-exact.json
-0x00759C10,??0Scene@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z,src/SceneBase.cpp,??0Scene@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z,complete,docs/evidence/scene-base-exact.json
-0x00759C90,?FadeOut@Scene@@QAEXPAEEHH@Z,src/SceneBase.cpp,?FadeOut@Scene@@QAEXPAEEHH@Z,complete,docs/evidence/scene-base-exact.json
-0x00759E20,?FadeIn@Scene@@QAEXPAEE@Z,src/SceneBase.cpp,?FadeIn@Scene@@QAEXPAEE@Z,complete,docs/evidence/scene-base-exact.json
+0x00759C10,??0Scene@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z,src/SceneSelect.cpp,??0Scene@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z,complete,docs/evidence/scene-base-exact.json
+0x00759C90,?FadeOut@Scene@@QAEXPAEEHH@Z,src/SceneSelect.cpp,?FadeOut@Scene@@QAEXPAEEHH@Z,complete,docs/evidence/scene-base-exact.json
+0x00759E20,?FadeIn@Scene@@QAEXPAEE@Z,src/SceneSelect.cpp,?FadeIn@Scene@@QAEXPAEE@Z,complete,docs/evidence/scene-base-exact.json
 0x00775D60,??0Scene0@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z,src/SceneTitle.cpp,??0Scene0@@QAE@PAUHWND__@@PAPAVSecondary@@1PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@@Z,complete,docs/evidence/scene-title-exact.json
 0x00775F30,??1Scene0@@QAE@XZ,src/SceneTitle.cpp,??1Scene0@@QAE@XZ,complete,docs/evidence/scene-title-exact.json
 0x00775FB0,?Step@Scene0@@UAEEXZ,src/SceneTitle.cpp,?Step@Scene0@@UAEEXZ,complete,docs/evidence/scene-title-exact.json
@@ -120,8 +120,8 @@ address,name,source,symbol,status,evidence
 0x007595D0,?LoadPlayerPalette@Scene1@@QAEXD@Z,src/SceneSelect.cpp,?LoadPlayerPalette@Scene1@@QAEXD@Z,complete,docs/evidence/scene-select-exact.json
 0x00759770,?PollKeyboard@Scene1@@UAEXXZ,src/SceneSelect.cpp,?PollKeyboard@Scene1@@UAEXXZ,complete,docs/evidence/scene-select-exact.json
 0x007598D0,?Enter@Scene1@@QAEXXZ,src/SceneSelect.cpp,?Enter@Scene1@@QAEXXZ,complete,docs/evidence/scene-select-exact.json
-0x00755500,?Slot0@Scene1@@UAEXXZ,src/SceneSelectRender.cpp,?Slot0@Scene1@@UAEXXZ,complete,docs/evidence/scene-select-render-exact.json
-0x007586B0,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,src/SceneCharacterCreate.cpp,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
+0x00755500,?Slot0@Scene1@@UAEXXZ,src/SceneSelect.cpp,?Slot0@Scene1@@UAEXXZ,complete,docs/evidence/scene-select-render-exact.json
+0x007586B0,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,src/SceneSelect.cpp,?LoadCharacter@Scene1@@QAEXPAPAVSecondary@@0D@Z,complete,docs/evidence/character-factory-constructor-bindings-exact.json
 0x0040EAE0,??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,src/Secondary.cpp,??0Secondary@@QAE@PAPAV0@PAVContext@@PAVVideo@@PAVInput@@PAVAudio@@D@Z,complete,docs/evidence/secondary-lifetime-exact.json
 0x0040ECB0,??1Secondary@@QAE@XZ,src/Secondary.cpp,??1Secondary@@QAE@XZ,complete,docs/evidence/secondary-lifetime-exact.json
 0x00412820,??0SecondarySequence@@QAE@XZ,src/Secondary.cpp,??0SecondarySequence@@QAE@XZ,complete,docs/evidence/secondary-lifetime-exact.json
@@ -620,4 +620,4 @@ address,name,source,symbol,status,evidence
 0x0040A440,Video::DrawCharacterTint,src/Video.cpp,?DrawCharacterTint@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHD@Z,complete,docs/evidence/video-draw-character-tint-exact.json
 0x0040A0B0,Video::DrawBlendedSurface,src/Video.cpp,?DrawBlendedSurface@Video@@QAEHUSurfaceRect@@PAUIUnknown@@0EHH@Z,complete,docs/evidence/video-draw-blended-surface-exact.json
 0x00409DB0,Video::CopySurface640,src/Video.cpp,?CopySurface640@Video@@QAEHPAUIDirectDrawSurface@@USurfaceRect@@01EH@Z,complete,docs/evidence/video-copy-surface-640-exact.json
-0x006D2410,Character12::NoOpAt006D2410,src/Character12NoOp.cpp,?NoOpAt006D2410@Character12@@QAEXH@Z,complete,docs/evidence/character-12-noop-006d2410-exact.json
+0x006D2410,Character12::NoOpAt006D2410,src/Character12Lifecycle.cpp,?NoOpAt006D2410@Character12@@QAEXH@Z,complete,docs/evidence/character-12-noop-006d2410-exact.json

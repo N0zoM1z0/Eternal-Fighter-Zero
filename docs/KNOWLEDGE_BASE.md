@@ -1009,7 +1009,8 @@ checked. All nine code bodies in the changed translation units remain Exact
 results preparation and activation comparisons. The original external asset
 contents and final layout are not supplied by these pathname comparisons.
 
-`src/SceneSelectPaths.cpp` restores the single 462-byte carrier at `007890F0`.
+`src/SceneSelect.cpp` (Scene1's translation unit) restores the single 462-byte
+carrier at `007890F0`.
 Its 32 definitions keep the six character-factory paths between the two
 stage-selection groups. All six consuming functions pass strict native
 comparison (13,631 bytes, 286 fields), and equal-text address substitution
@@ -9564,10 +9565,9 @@ Origin review (2026-12-04): authored. The entry lies inside EX Nanase's
 contiguous authored object, with ordinary INT3 alignment on both sides; all
 library code is linked elsewhere and no release library or SDK input holds
 the body; its frame/`RET 4` shape is not a compiler-generated helper; and the
-same developer's TH075 has it as a game-owned no-op. `src/Character12NoOp.cpp`
+same developer's TH075 has it as a game-owned no-op. `src/Character12Lifecycle.cpp`
 reconstructs it, as TH075 does, as a provisional empty member
-`Character12::NoOpAt006D2410(int)` behind a minimal in-file declaration
-(the shared header is unchanged). The class, name and argument type remain
+`Character12::NoOpAt006D2410(int)`, declared in `src/CharacterViews.h`. The class, name and argument type remain
 provisional; EFZ has no caller. Selected replay of
 `character-12-noop-006d2410` compares all 13 bytes with zero differences.
 Certificate: `docs/evidence/character-12-noop-006d2410-exact.json`.

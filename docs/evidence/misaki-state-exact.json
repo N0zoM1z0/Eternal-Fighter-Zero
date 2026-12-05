@@ -9506,7 +9506,8 @@
       "value": "int3"
     },
     "following_function": "0x567900",
-    "acceptance_status": "complete target boundary and operands independently reviewed; final selected cold strict comparison exact"
+    "acceptance_status": "complete target boundary and operands independently reviewed; final selected cold strict comparison exact",
+    "sha256": "1c623c98688bcfd07ac4563d7b25aa50d0d0e39ba1bc40a93f0edf679aceaf3e"
   },
   "reports": [
     {
@@ -9539,7 +9540,7 @@
           "target": 5666757,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64395",
+          "symbol": "$L64473",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original dispatch instruction and complete selector/address table; compiler-local offset 67029 independently checked",
           "local_target_offset": 67029,
           "addend": 0
@@ -9549,7 +9550,7 @@
           "target": 5666229,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64599",
+          "symbol": "$L64677",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original dispatch instruction and complete selector/address table; compiler-local offset 66501 independently checked",
           "local_target_offset": 66501,
           "addend": 0
@@ -22006,7 +22007,7 @@
           "target": 5600024,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62488",
+          "symbol": "$L62564",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 0 for animation IDs 1; compiler-local offset 296 and canonical destination independently checked",
           "local_target_offset": 296,
           "addend": 0
@@ -22016,7 +22017,7 @@
           "target": 5600147,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62492",
+          "symbol": "$L62568",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 1 for animation IDs 2; compiler-local offset 419 and canonical destination independently checked",
           "local_target_offset": 419,
           "addend": 0
@@ -22026,7 +22027,7 @@
           "target": 5600270,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62496",
+          "symbol": "$L62572",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 2 for animation IDs 3; compiler-local offset 542 and canonical destination independently checked",
           "local_target_offset": 542,
           "addend": 0
@@ -22036,7 +22037,7 @@
           "target": 5600401,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62500",
+          "symbol": "$L62576",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 3 for animation IDs 4; compiler-local offset 673 and canonical destination independently checked",
           "local_target_offset": 673,
           "addend": 0
@@ -22046,7 +22047,7 @@
           "target": 5600756,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62514",
+          "symbol": "$L62590",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 4 for animation IDs 5; compiler-local offset 1028 and canonical destination independently checked",
           "local_target_offset": 1028,
           "addend": 0
@@ -22056,7 +22057,7 @@
           "target": 5601123,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62528",
+          "symbol": "$L62604",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 5 for animation IDs 6; compiler-local offset 1395 and canonical destination independently checked",
           "local_target_offset": 1395,
           "addend": 0
@@ -22066,7 +22067,7 @@
           "target": 5601453,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62540",
+          "symbol": "$L62616",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 6 for animation IDs 7; compiler-local offset 1725 and canonical destination independently checked",
           "local_target_offset": 1725,
           "addend": 0
@@ -22076,7 +22077,7 @@
           "target": 5601594,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62544",
+          "symbol": "$L62620",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 7 for animation IDs 8; compiler-local offset 1866 and canonical destination independently checked",
           "local_target_offset": 1866,
           "addend": 0
@@ -22086,7 +22087,7 @@
           "target": 5601735,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62548",
+          "symbol": "$L62624",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 8 for animation IDs 9; compiler-local offset 2007 and canonical destination independently checked",
           "local_target_offset": 2007,
           "addend": 0
@@ -22096,7 +22097,7 @@
           "target": 5601918,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62553",
+          "symbol": "$L62629",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 9 for animation IDs 13; compiler-local offset 2190 and canonical destination independently checked",
           "local_target_offset": 2190,
           "addend": 0
@@ -22106,7 +22107,7 @@
           "target": 5602083,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62558",
+          "symbol": "$L62634",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 10 for animation IDs 14; compiler-local offset 2355 and canonical destination independently checked",
           "local_target_offset": 2355,
           "addend": 0
@@ -22116,7 +22117,7 @@
           "target": 5602344,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62565",
+          "symbol": "$L62641",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 11 for animation IDs 15; compiler-local offset 2616 and canonical destination independently checked",
           "local_target_offset": 2616,
           "addend": 0
@@ -22126,7 +22127,7 @@
           "target": 5602605,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62572",
+          "symbol": "$L62648",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 12 for animation IDs 16; compiler-local offset 2877 and canonical destination independently checked",
           "local_target_offset": 2877,
           "addend": 0
@@ -22136,7 +22137,7 @@
           "target": 5602866,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62579",
+          "symbol": "$L62655",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 13 for animation IDs 47; compiler-local offset 3138 and canonical destination independently checked",
           "local_target_offset": 3138,
           "addend": 0
@@ -22146,7 +22147,7 @@
           "target": 5603170,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62587",
+          "symbol": "$L62663",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 14 for animation IDs 50; compiler-local offset 3442 and canonical destination independently checked",
           "local_target_offset": 3442,
           "addend": 0
@@ -22156,7 +22157,7 @@
           "target": 5603667,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62601",
+          "symbol": "$L62677",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 15 for animation IDs 51; compiler-local offset 3939 and canonical destination independently checked",
           "local_target_offset": 3939,
           "addend": 0
@@ -22166,7 +22167,7 @@
           "target": 5604164,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62615",
+          "symbol": "$L62691",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 16 for animation IDs 52; compiler-local offset 4436 and canonical destination independently checked",
           "local_target_offset": 4436,
           "addend": 0
@@ -22176,7 +22177,7 @@
           "target": 5604661,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62629",
+          "symbol": "$L62705",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 17 for animation IDs 53; compiler-local offset 4933 and canonical destination independently checked",
           "local_target_offset": 4933,
           "addend": 0
@@ -22186,7 +22187,7 @@
           "target": 5605158,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62643",
+          "symbol": "$L62719",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 18 for animation IDs 54; compiler-local offset 5430 and canonical destination independently checked",
           "local_target_offset": 5430,
           "addend": 0
@@ -22196,7 +22197,7 @@
           "target": 5605655,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62657",
+          "symbol": "$L62733",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 19 for animation IDs 55; compiler-local offset 5927 and canonical destination independently checked",
           "local_target_offset": 5927,
           "addend": 0
@@ -22206,7 +22207,7 @@
           "target": 5606152,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62671",
+          "symbol": "$L62747",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 20 for animation IDs 56; compiler-local offset 6424 and canonical destination independently checked",
           "local_target_offset": 6424,
           "addend": 0
@@ -22216,7 +22217,7 @@
           "target": 5606625,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62684",
+          "symbol": "$L62760",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 21 for animation IDs 57; compiler-local offset 6897 and canonical destination independently checked",
           "local_target_offset": 6897,
           "addend": 0
@@ -22226,7 +22227,7 @@
           "target": 5607098,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62697",
+          "symbol": "$L62773",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 22 for animation IDs 58; compiler-local offset 7370 and canonical destination independently checked",
           "local_target_offset": 7370,
           "addend": 0
@@ -22236,7 +22237,7 @@
           "target": 5607571,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62710",
+          "symbol": "$L62786",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 23 for animation IDs 59; compiler-local offset 7843 and canonical destination independently checked",
           "local_target_offset": 7843,
           "addend": 0
@@ -22246,7 +22247,7 @@
           "target": 5608082,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62725",
+          "symbol": "$L62801",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 24 for animation IDs 60; compiler-local offset 8354 and canonical destination independently checked",
           "local_target_offset": 8354,
           "addend": 0
@@ -22256,7 +22257,7 @@
           "target": 5608593,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62740",
+          "symbol": "$L62816",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 25 for animation IDs 61; compiler-local offset 8865 and canonical destination independently checked",
           "local_target_offset": 8865,
           "addend": 0
@@ -22266,7 +22267,7 @@
           "target": 5609104,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62755",
+          "symbol": "$L62831",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 26 for animation IDs 62; compiler-local offset 9376 and canonical destination independently checked",
           "local_target_offset": 9376,
           "addend": 0
@@ -22276,7 +22277,7 @@
           "target": 5609543,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62767",
+          "symbol": "$L62843",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 27 for animation IDs 63; compiler-local offset 9815 and canonical destination independently checked",
           "local_target_offset": 9815,
           "addend": 0
@@ -22286,7 +22287,7 @@
           "target": 5609970,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62779",
+          "symbol": "$L62855",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 28 for animation IDs 64; compiler-local offset 10242 and canonical destination independently checked",
           "local_target_offset": 10242,
           "addend": 0
@@ -22296,7 +22297,7 @@
           "target": 5610531,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62795",
+          "symbol": "$L62871",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 29 for animation IDs 65; compiler-local offset 10803 and canonical destination independently checked",
           "local_target_offset": 10803,
           "addend": 0
@@ -22306,7 +22307,7 @@
           "target": 5611092,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62811",
+          "symbol": "$L62887",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 30 for animation IDs 66; compiler-local offset 11364 and canonical destination independently checked",
           "local_target_offset": 11364,
           "addend": 0
@@ -22316,7 +22317,7 @@
           "target": 5611581,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62824",
+          "symbol": "$L62900",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 31 for animation IDs 67; compiler-local offset 11853 and canonical destination independently checked",
           "local_target_offset": 11853,
           "addend": 0
@@ -22326,7 +22327,7 @@
           "target": 5612058,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62837",
+          "symbol": "$L62913",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 32 for animation IDs 68; compiler-local offset 12330 and canonical destination independently checked",
           "local_target_offset": 12330,
           "addend": 0
@@ -22336,7 +22337,7 @@
           "target": 5612374,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62846",
+          "symbol": "$L62922",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 33 for animation IDs 69; compiler-local offset 12646 and canonical destination independently checked",
           "local_target_offset": 12646,
           "addend": 0
@@ -22346,7 +22347,7 @@
           "target": 5612651,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62854",
+          "symbol": "$L62930",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 34 for animation IDs 70; compiler-local offset 12923 and canonical destination independently checked",
           "local_target_offset": 12923,
           "addend": 0
@@ -22356,7 +22357,7 @@
           "target": 5613131,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62866",
+          "symbol": "$L62942",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 35 for animation IDs 71; compiler-local offset 13403 and canonical destination independently checked",
           "local_target_offset": 13403,
           "addend": 0
@@ -22366,7 +22367,7 @@
           "target": 5613558,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62878",
+          "symbol": "$L62954",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 36 for animation IDs 72; compiler-local offset 13830 and canonical destination independently checked",
           "local_target_offset": 13830,
           "addend": 0
@@ -22376,7 +22377,7 @@
           "target": 5613899,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62888",
+          "symbol": "$L62964",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 37 for animation IDs 73; compiler-local offset 14171 and canonical destination independently checked",
           "local_target_offset": 14171,
           "addend": 0
@@ -22386,7 +22387,7 @@
           "target": 5614240,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62898",
+          "symbol": "$L62974",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 38 for animation IDs 74; compiler-local offset 14512 and canonical destination independently checked",
           "local_target_offset": 14512,
           "addend": 0
@@ -22396,7 +22397,7 @@
           "target": 5614557,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62907",
+          "symbol": "$L62983",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 39 for animation IDs 75; compiler-local offset 14829 and canonical destination independently checked",
           "local_target_offset": 14829,
           "addend": 0
@@ -22406,7 +22407,7 @@
           "target": 5615066,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62921",
+          "symbol": "$L62997",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 40 for animation IDs 76; compiler-local offset 15338 and canonical destination independently checked",
           "local_target_offset": 15338,
           "addend": 0
@@ -22416,7 +22417,7 @@
           "target": 5615575,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62935",
+          "symbol": "$L63011",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 41 for animation IDs 77; compiler-local offset 15847 and canonical destination independently checked",
           "local_target_offset": 15847,
           "addend": 0
@@ -22426,7 +22427,7 @@
           "target": 5616060,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62948",
+          "symbol": "$L63024",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 42 for animation IDs 81; compiler-local offset 16332 and canonical destination independently checked",
           "local_target_offset": 16332,
           "addend": 0
@@ -22436,7 +22437,7 @@
           "target": 5616545,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62962",
+          "symbol": "$L63038",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 43 for animation IDs 82; compiler-local offset 16817 and canonical destination independently checked",
           "local_target_offset": 16817,
           "addend": 0
@@ -22446,7 +22447,7 @@
           "target": 5617091,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62977",
+          "symbol": "$L63053",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 44 for animation IDs 83; compiler-local offset 17363 and canonical destination independently checked",
           "local_target_offset": 17363,
           "addend": 0
@@ -22456,7 +22457,7 @@
           "target": 5617672,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62994",
+          "symbol": "$L63070",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 45 for animation IDs 84; compiler-local offset 17944 and canonical destination independently checked",
           "local_target_offset": 17944,
           "addend": 0
@@ -22466,7 +22467,7 @@
           "target": 5618253,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63011",
+          "symbol": "$L63087",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 46 for animation IDs 85; compiler-local offset 18525 and canonical destination independently checked",
           "local_target_offset": 18525,
           "addend": 0
@@ -22476,7 +22477,7 @@
           "target": 5618720,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63025",
+          "symbol": "$L63101",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 47 for animation IDs 86; compiler-local offset 18992 and canonical destination independently checked",
           "local_target_offset": 18992,
           "addend": 0
@@ -22486,7 +22487,7 @@
           "target": 5619202,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63040",
+          "symbol": "$L63116",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 48 for animation IDs 87; compiler-local offset 19474 and canonical destination independently checked",
           "local_target_offset": 19474,
           "addend": 0
@@ -22496,7 +22497,7 @@
           "target": 5619381,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63046",
+          "symbol": "$L63122",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 49 for animation IDs 96; compiler-local offset 19653 and canonical destination independently checked",
           "local_target_offset": 19653,
           "addend": 0
@@ -22506,7 +22507,7 @@
           "target": 5619530,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63052",
+          "symbol": "$L63128",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 50 for animation IDs 97; compiler-local offset 19802 and canonical destination independently checked",
           "local_target_offset": 19802,
           "addend": 0
@@ -22516,7 +22517,7 @@
           "target": 5619778,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63060",
+          "symbol": "$L63136",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 51 for animation IDs 98; compiler-local offset 20050 and canonical destination independently checked",
           "local_target_offset": 20050,
           "addend": 0
@@ -22526,7 +22527,7 @@
           "target": 5620026,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63068",
+          "symbol": "$L63144",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 52 for animation IDs 99; compiler-local offset 20298 and canonical destination independently checked",
           "local_target_offset": 20298,
           "addend": 0
@@ -22536,7 +22537,7 @@
           "target": 5620212,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63075",
+          "symbol": "$L63151",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 53 for animation IDs 150; compiler-local offset 20484 and canonical destination independently checked",
           "local_target_offset": 20484,
           "addend": 0
@@ -22546,7 +22547,7 @@
           "target": 5620640,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63089",
+          "symbol": "$L63165",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 54 for animation IDs 151; compiler-local offset 20912 and canonical destination independently checked",
           "local_target_offset": 20912,
           "addend": 0
@@ -22556,7 +22557,7 @@
           "target": 5621068,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63103",
+          "symbol": "$L63179",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 55 for animation IDs 152; compiler-local offset 21340 and canonical destination independently checked",
           "local_target_offset": 21340,
           "addend": 0
@@ -22566,7 +22567,7 @@
           "target": 5621496,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63117",
+          "symbol": "$L63193",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 56 for animation IDs 153; compiler-local offset 21768 and canonical destination independently checked",
           "local_target_offset": 21768,
           "addend": 0
@@ -22576,7 +22577,7 @@
           "target": 5621900,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63130",
+          "symbol": "$L63206",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 57 for animation IDs 154; compiler-local offset 22172 and canonical destination independently checked",
           "local_target_offset": 22172,
           "addend": 0
@@ -22586,7 +22587,7 @@
           "target": 5622304,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63143",
+          "symbol": "$L63219",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 58 for animation IDs 155; compiler-local offset 22576 and canonical destination independently checked",
           "local_target_offset": 22576,
           "addend": 0
@@ -22596,7 +22597,7 @@
           "target": 5622708,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63156",
+          "symbol": "$L63232",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 59 for animation IDs 156; compiler-local offset 22980 and canonical destination independently checked",
           "local_target_offset": 22980,
           "addend": 0
@@ -22606,7 +22607,7 @@
           "target": 5622980,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63163",
+          "symbol": "$L63239",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 60 for animation IDs 157; compiler-local offset 23252 and canonical destination independently checked",
           "local_target_offset": 23252,
           "addend": 0
@@ -22616,7 +22617,7 @@
           "target": 5623322,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63173",
+          "symbol": "$L63249",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 61 for animation IDs 158; compiler-local offset 23594 and canonical destination independently checked",
           "local_target_offset": 23594,
           "addend": 0
@@ -22626,7 +22627,7 @@
           "target": 5623664,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63183",
+          "symbol": "$L63259",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 62 for animation IDs 161; compiler-local offset 23936 and canonical destination independently checked",
           "local_target_offset": 23936,
           "addend": 0
@@ -22636,7 +22637,7 @@
           "target": 5623940,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63191",
+          "symbol": "$L63267",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 63 for animation IDs 162; compiler-local offset 24212 and canonical destination independently checked",
           "local_target_offset": 24212,
           "addend": 0
@@ -22646,7 +22647,7 @@
           "target": 5624431,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63205",
+          "symbol": "$L63281",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 64 for animation IDs 163; compiler-local offset 24703 and canonical destination independently checked",
           "local_target_offset": 24703,
           "addend": 0
@@ -22656,7 +22657,7 @@
           "target": 5624946,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63220",
+          "symbol": "$L63296",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 65 for animation IDs 164; compiler-local offset 25218 and canonical destination independently checked",
           "local_target_offset": 25218,
           "addend": 0
@@ -22666,7 +22667,7 @@
           "target": 5625305,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63229",
+          "symbol": "$L63305",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 66 for animation IDs 165; compiler-local offset 25577 and canonical destination independently checked",
           "local_target_offset": 25577,
           "addend": 0
@@ -22676,7 +22677,7 @@
           "target": 5625738,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63239",
+          "symbol": "$L63315",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 67 for animation IDs 166; compiler-local offset 26010 and canonical destination independently checked",
           "local_target_offset": 26010,
           "addend": 0
@@ -22686,7 +22687,7 @@
           "target": 5626175,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63253",
+          "symbol": "$L63329",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 68 for animation IDs 167; compiler-local offset 26447 and canonical destination independently checked",
           "local_target_offset": 26447,
           "addend": 0
@@ -22696,7 +22697,7 @@
           "target": 5626663,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63268",
+          "symbol": "$L63344",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 69 for animation IDs 168; compiler-local offset 26935 and canonical destination independently checked",
           "local_target_offset": 26935,
           "addend": 0
@@ -22706,7 +22707,7 @@
           "target": 5626993,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63277",
+          "symbol": "$L63353",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 70 for animation IDs 169; compiler-local offset 27265 and canonical destination independently checked",
           "local_target_offset": 27265,
           "addend": 0
@@ -22716,7 +22717,7 @@
           "target": 5627323,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63286",
+          "symbol": "$L63362",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 71 for animation IDs 170; compiler-local offset 27595 and canonical destination independently checked",
           "local_target_offset": 27595,
           "addend": 0
@@ -22726,7 +22727,7 @@
           "target": 5627780,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63298",
+          "symbol": "$L63374",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 72 for animation IDs 171; compiler-local offset 28052 and canonical destination independently checked",
           "local_target_offset": 28052,
           "addend": 0
@@ -22736,7 +22737,7 @@
           "target": 5628364,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63315",
+          "symbol": "$L63391",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 73 for animation IDs 178; compiler-local offset 28636 and canonical destination independently checked",
           "local_target_offset": 28636,
           "addend": 0
@@ -22746,7 +22747,7 @@
           "target": 5628664,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63325",
+          "symbol": "$L63401",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 74 for animation IDs 180; compiler-local offset 28936 and canonical destination independently checked",
           "local_target_offset": 28936,
           "addend": 0
@@ -22756,7 +22757,7 @@
           "target": 5629034,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63335",
+          "symbol": "$L63411",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 75 for animation IDs 200; compiler-local offset 29306 and canonical destination independently checked",
           "local_target_offset": 29306,
           "addend": 0
@@ -22766,7 +22767,7 @@
           "target": 5629501,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63352",
+          "symbol": "$L63428",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 76 for animation IDs 201; compiler-local offset 29773 and canonical destination independently checked",
           "local_target_offset": 29773,
           "addend": 0
@@ -22776,7 +22777,7 @@
           "target": 5629968,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63369",
+          "symbol": "$L63445",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 77 for animation IDs 202; compiler-local offset 30240 and canonical destination independently checked",
           "local_target_offset": 30240,
           "addend": 0
@@ -22786,7 +22787,7 @@
           "target": 5630282,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63381",
+          "symbol": "$L63457",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 78 for animation IDs 203; compiler-local offset 30554 and canonical destination independently checked",
           "local_target_offset": 30554,
           "addend": 0
@@ -22796,7 +22797,7 @@
           "target": 5630921,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63402",
+          "symbol": "$L63478",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 79 for animation IDs 204; compiler-local offset 31193 and canonical destination independently checked",
           "local_target_offset": 31193,
           "addend": 0
@@ -22806,7 +22807,7 @@
           "target": 5631396,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63420",
+          "symbol": "$L63496",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 80 for animation IDs 205; compiler-local offset 31668 and canonical destination independently checked",
           "local_target_offset": 31668,
           "addend": 0
@@ -22816,7 +22817,7 @@
           "target": 5631887,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63438",
+          "symbol": "$L63514",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 81 for animation IDs 206; compiler-local offset 32159 and canonical destination independently checked",
           "local_target_offset": 32159,
           "addend": 0
@@ -22826,7 +22827,7 @@
           "target": 5632415,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63456",
+          "symbol": "$L63532",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 82 for animation IDs 207; compiler-local offset 32687 and canonical destination independently checked",
           "local_target_offset": 32687,
           "addend": 0
@@ -22836,7 +22837,7 @@
           "target": 5632886,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63469",
+          "symbol": "$L63545",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 83 for animation IDs 208; compiler-local offset 33158 and canonical destination independently checked",
           "local_target_offset": 33158,
           "addend": 0
@@ -22846,7 +22847,7 @@
           "target": 5633357,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63482",
+          "symbol": "$L63558",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 84 for animation IDs 209; compiler-local offset 33629 and canonical destination independently checked",
           "local_target_offset": 33629,
           "addend": 0
@@ -22856,7 +22857,7 @@
           "target": 5633828,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63495",
+          "symbol": "$L63571",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 85 for animation IDs 210; compiler-local offset 34100 and canonical destination independently checked",
           "local_target_offset": 34100,
           "addend": 0
@@ -22866,7 +22867,7 @@
           "target": 5634282,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63511",
+          "symbol": "$L63587",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 86 for animation IDs 211; compiler-local offset 34554 and canonical destination independently checked",
           "local_target_offset": 34554,
           "addend": 0
@@ -22876,7 +22877,7 @@
           "target": 5634669,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63524",
+          "symbol": "$L63600",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 87 for animation IDs 212; compiler-local offset 34941 and canonical destination independently checked",
           "local_target_offset": 34941,
           "addend": 0
@@ -22886,7 +22887,7 @@
           "target": 5635112,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63534",
+          "symbol": "$L63610",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 88 for animation IDs 213; compiler-local offset 35384 and canonical destination independently checked",
           "local_target_offset": 35384,
           "addend": 0
@@ -22896,7 +22897,7 @@
           "target": 5635300,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63540",
+          "symbol": "$L63616",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 89 for animation IDs 214; compiler-local offset 35572 and canonical destination independently checked",
           "local_target_offset": 35572,
           "addend": 0
@@ -22906,7 +22907,7 @@
           "target": 5635587,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63549",
+          "symbol": "$L63625",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 90 for animation IDs 220; compiler-local offset 35859 and canonical destination independently checked",
           "local_target_offset": 35859,
           "addend": 0
@@ -22916,7 +22917,7 @@
           "target": 5636067,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63560",
+          "symbol": "$L63636",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 91 for animation IDs 221; compiler-local offset 36339 and canonical destination independently checked",
           "local_target_offset": 36339,
           "addend": 0
@@ -22926,7 +22927,7 @@
           "target": 5636661,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63574",
+          "symbol": "$L63650",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 92 for animation IDs 230; compiler-local offset 36933 and canonical destination independently checked",
           "local_target_offset": 36933,
           "addend": 0
@@ -22936,7 +22937,7 @@
           "target": 5636968,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63584",
+          "symbol": "$L63660",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 93 for animation IDs 231; compiler-local offset 37240 and canonical destination independently checked",
           "local_target_offset": 37240,
           "addend": 0
@@ -22946,7 +22947,7 @@
           "target": 5637275,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63594",
+          "symbol": "$L63670",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 94 for animation IDs 232; compiler-local offset 37547 and canonical destination independently checked",
           "local_target_offset": 37547,
           "addend": 0
@@ -22956,7 +22957,7 @@
           "target": 5637709,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63609",
+          "symbol": "$L63685",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 95 for animation IDs 233; compiler-local offset 37981 and canonical destination independently checked",
           "local_target_offset": 37981,
           "addend": 0
@@ -22966,7 +22967,7 @@
           "target": 5638016,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63619",
+          "symbol": "$L63695",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 96 for animation IDs 234; compiler-local offset 38288 and canonical destination independently checked",
           "local_target_offset": 38288,
           "addend": 0
@@ -22976,7 +22977,7 @@
           "target": 5638323,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63629",
+          "symbol": "$L63705",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 97 for animation IDs 235; compiler-local offset 38595 and canonical destination independently checked",
           "local_target_offset": 38595,
           "addend": 0
@@ -22986,7 +22987,7 @@
           "target": 5638806,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63644",
+          "symbol": "$L63720",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 98 for animation IDs 236; compiler-local offset 39078 and canonical destination independently checked",
           "local_target_offset": 39078,
           "addend": 0
@@ -22996,7 +22997,7 @@
           "target": 5639289,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63659",
+          "symbol": "$L63735",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 99 for animation IDs 248; compiler-local offset 39561 and canonical destination independently checked",
           "local_target_offset": 39561,
           "addend": 0
@@ -23006,7 +23007,7 @@
           "target": 5639818,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63670",
+          "symbol": "$L63746",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 100 for animation IDs 249; compiler-local offset 40090 and canonical destination independently checked",
           "local_target_offset": 40090,
           "addend": 0
@@ -23016,7 +23017,7 @@
           "target": 5640627,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63686",
+          "symbol": "$L63762",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 101 for animation IDs 250; compiler-local offset 40899 and canonical destination independently checked",
           "local_target_offset": 40899,
           "addend": 0
@@ -23026,7 +23027,7 @@
           "target": 5641519,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63711",
+          "symbol": "$L63787",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 102 for animation IDs 251; compiler-local offset 41791 and canonical destination independently checked",
           "local_target_offset": 41791,
           "addend": 0
@@ -23036,7 +23037,7 @@
           "target": 5642386,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63735",
+          "symbol": "$L63811",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 103 for animation IDs 252; compiler-local offset 42658 and canonical destination independently checked",
           "local_target_offset": 42658,
           "addend": 0
@@ -23046,7 +23047,7 @@
           "target": 5643471,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63766",
+          "symbol": "$L63842",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 104 for animation IDs 253; compiler-local offset 43743 and canonical destination independently checked",
           "local_target_offset": 43743,
           "addend": 0
@@ -23056,7 +23057,7 @@
           "target": 5643781,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63772",
+          "symbol": "$L63848",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 105 for animation IDs 254; compiler-local offset 44053 and canonical destination independently checked",
           "local_target_offset": 44053,
           "addend": 0
@@ -23066,7 +23067,7 @@
           "target": 5644151,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63782",
+          "symbol": "$L63858",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 106 for animation IDs 255; compiler-local offset 44423 and canonical destination independently checked",
           "local_target_offset": 44423,
           "addend": 0
@@ -23076,7 +23077,7 @@
           "target": 5644521,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63792",
+          "symbol": "$L63868",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 107 for animation IDs 256; compiler-local offset 44793 and canonical destination independently checked",
           "local_target_offset": 44793,
           "addend": 0
@@ -23086,7 +23087,7 @@
           "target": 5645085,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63808",
+          "symbol": "$L63884",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 108 for animation IDs 257; compiler-local offset 45357 and canonical destination independently checked",
           "local_target_offset": 45357,
           "addend": 0
@@ -23096,7 +23097,7 @@
           "target": 5646776,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63841",
+          "symbol": "$L63917",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 109 for animation IDs 258; compiler-local offset 47048 and canonical destination independently checked",
           "local_target_offset": 47048,
           "addend": 0
@@ -23106,7 +23107,7 @@
           "target": 5647498,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63857",
+          "symbol": "$L63933",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 110 for animation IDs 259; compiler-local offset 47770 and canonical destination independently checked",
           "local_target_offset": 47770,
           "addend": 0
@@ -23116,7 +23117,7 @@
           "target": 5648260,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63872",
+          "symbol": "$L63948",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 111 for animation IDs 260; compiler-local offset 48532 and canonical destination independently checked",
           "local_target_offset": 48532,
           "addend": 0
@@ -23126,7 +23127,7 @@
           "target": 5649966,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63905",
+          "symbol": "$L63981",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 112 for animation IDs 261; compiler-local offset 50238 and canonical destination independently checked",
           "local_target_offset": 50238,
           "addend": 0
@@ -23136,7 +23137,7 @@
           "target": 5650349,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63916",
+          "symbol": "$L63992",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 113 for animation IDs 262; compiler-local offset 50621 and canonical destination independently checked",
           "local_target_offset": 50621,
           "addend": 0
@@ -23146,7 +23147,7 @@
           "target": 5650696,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63928",
+          "symbol": "$L64004",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 114 for animation IDs 263; compiler-local offset 50968 and canonical destination independently checked",
           "local_target_offset": 50968,
           "addend": 0
@@ -23156,7 +23157,7 @@
           "target": 5651264,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63945",
+          "symbol": "$L64021",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 115 for animation IDs 264; compiler-local offset 51536 and canonical destination independently checked",
           "local_target_offset": 51536,
           "addend": 0
@@ -23166,7 +23167,7 @@
           "target": 5651795,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63961",
+          "symbol": "$L64037",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 116 for animation IDs 265; compiler-local offset 52067 and canonical destination independently checked",
           "local_target_offset": 52067,
           "addend": 0
@@ -23176,7 +23177,7 @@
           "target": 5652178,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63972",
+          "symbol": "$L64048",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 117 for animation IDs 300; compiler-local offset 52450 and canonical destination independently checked",
           "local_target_offset": 52450,
           "addend": 0
@@ -23186,7 +23187,7 @@
           "target": 5652872,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L63991",
+          "symbol": "$L64067",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 118 for animation IDs 301; compiler-local offset 53144 and canonical destination independently checked",
           "local_target_offset": 53144,
           "addend": 0
@@ -23196,7 +23197,7 @@
           "target": 5653566,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64010",
+          "symbol": "$L64086",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 119 for animation IDs 302; compiler-local offset 53838 and canonical destination independently checked",
           "local_target_offset": 53838,
           "addend": 0
@@ -23206,7 +23207,7 @@
           "target": 5654295,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64030",
+          "symbol": "$L64106",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 120 for animation IDs 303; compiler-local offset 54567 and canonical destination independently checked",
           "local_target_offset": 54567,
           "addend": 0
@@ -23216,7 +23217,7 @@
           "target": 5655201,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64057",
+          "symbol": "$L64133",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 121 for animation IDs 304; compiler-local offset 55473 and canonical destination independently checked",
           "local_target_offset": 55473,
           "addend": 0
@@ -23226,7 +23227,7 @@
           "target": 5656119,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64084",
+          "symbol": "$L64160",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 122 for animation IDs 305; compiler-local offset 56391 and canonical destination independently checked",
           "local_target_offset": 56391,
           "addend": 0
@@ -23236,7 +23237,7 @@
           "target": 5657072,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64112",
+          "symbol": "$L64188",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 123 for animation IDs 306; compiler-local offset 57344 and canonical destination independently checked",
           "local_target_offset": 57344,
           "addend": 0
@@ -23246,7 +23247,7 @@
           "target": 5658337,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64147",
+          "symbol": "$L64223",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 124 for animation IDs 307; compiler-local offset 58609 and canonical destination independently checked",
           "local_target_offset": 58609,
           "addend": 0
@@ -23256,7 +23257,7 @@
           "target": 5659602,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64182",
+          "symbol": "$L64258",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 125 for animation IDs 308; compiler-local offset 59874 and canonical destination independently checked",
           "local_target_offset": 59874,
           "addend": 0
@@ -23266,7 +23267,7 @@
           "target": 5660849,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64217",
+          "symbol": "$L64293",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 126 for animation IDs 309; compiler-local offset 61121 and canonical destination independently checked",
           "local_target_offset": 61121,
           "addend": 0
@@ -23276,7 +23277,7 @@
           "target": 5661872,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64237",
+          "symbol": "$L64313",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 127 for animation IDs 310; compiler-local offset 62144 and canonical destination independently checked",
           "local_target_offset": 62144,
           "addend": 0
@@ -23286,7 +23287,7 @@
           "target": 5663029,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64261",
+          "symbol": "$L64337",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 128 for animation IDs 311; compiler-local offset 63301 and canonical destination independently checked",
           "local_target_offset": 63301,
           "addend": 0
@@ -23296,7 +23297,7 @@
           "target": 5664503,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64302",
+          "symbol": "$L64378",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 129 for animation IDs 312; compiler-local offset 64775 and canonical destination independently checked",
           "local_target_offset": 64775,
           "addend": 0
@@ -23306,7 +23307,7 @@
           "target": 5665550,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L64334",
+          "symbol": "$L64410",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 130 for animation IDs 313; compiler-local offset 65822 and canonical destination independently checked",
           "local_target_offset": 65822,
           "addend": 0
@@ -23316,7 +23317,7 @@
           "target": 5599901,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62484",
+          "symbol": "$L62560",
           "evidence": "docs/KNOWLEDGE_BASE.md#misaki-animation-and-state-owner; original switch address entry 131 for animation IDs 10,11,12,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,78,79,80,88,89,90,91,92,93,94,95,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,159,160,172,173,174,175,176,177,179,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,215,216,217,218,219,222,223,224,225,226,227,228,229,237,238,239,240,241,242,243,244,245,246,247,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299; compiler-local offset 173 and canonical destination independently checked",
           "local_target_offset": 173,
           "addend": 0
@@ -23344,18 +23345,18 @@
       "symbol": "?Slot06@Character07@@UAEXXZ",
       "target_address": "0x005571F0",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "96b9ab00d53a628d1523bcd24414b02a84cc0299d91191f506495ef3f573b7dd",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "7fd761754304ec858564054946035f6d18ae3681d96aebc3c2c498f7ff180636",
       "source_sha256": "b1c72c58d97e3c94e4c00b5174d17dfee3555ee5a9909fa3ea69c543263f56f6",
       "dependencies": {
-        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Engine.h": "9a68c8d7490826712e7732f23a110e24bf2b0ee6d713d79f487ed02727025531",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
+        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "29d59eeff7128402d0f08517772e2b84c6257acdae18d6627f673e8c65bb7ac2",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "5b67b99a1c7d6f4def7024cd2b6409fa2a84c961ac72c21810ffc6aec1a881a0",
+      "unit_sha256": "0d3707ad1748cbb6de87560fcddb63f99e2928f236ff275c2b18ae16c185ed00",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }

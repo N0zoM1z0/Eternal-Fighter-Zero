@@ -1,7 +1,44 @@
 // Character selection scene; provisional fields follow reviewed target accesses.
 #include "Engine.h"
-extern const char selectBackgroundDat[], selectObjectsDat[], selectStagesDat[], selectPaletteDat[];
-extern const char selectBackgroundBmp[], selectObjectsBmp[], selectStagesBmp[], selectPaletteBmp[];
+
+#include <cmath>
+extern SurfaceRect __cdecl MakeSurfaceRect(int, int, int, int);
+
+#include "CharacterViews.h"
+#include <cstring>
+
+extern const char selectBackgroundDat[] = "system\\chr_sel_bg.dat";
+extern const char selectObjectsDat[] = "system\\chr_sel_ob.dat";
+extern const char selectStagesDat[] = "system\\stage\\all.dat";
+extern const char selectPaletteDat[] = "system\\chr_sel_ob.dat";
+extern const char selectBackgroundBmp[] = "system\\chr_sel_bg.bmp";
+extern const char selectObjectsBmp[] = "system\\chr_sel_ob.bmp";
+extern const char selectStagesBmp[] = "system\\stage\\all.bmp";
+extern const char selectPaletteBmp[] = "system\\chr_sel_ob.bmp";
+extern const char selectStagePrefixZero[] = "system\\stage\\0";
+extern const char selectStagePrefix[] = "system\\stage\\";
+extern const char selectDatExtension[] = ".dat";
+extern const char selectStagePaletteDat[] = "system\\stage\\all.dat";
+extern const char selectBmpExtension[] = ".bmp";
+extern const char selectStagePaletteBmp[] = "system\\stage\\all.bmp";
+extern const char characterSystemDat[] = "system\\";
+extern const char characterSeparatorDat[] = "\\";
+extern const char characterExtensionDat[] = ".dat";
+extern const char characterSystemBmp[] = "system\\";
+extern const char characterSeparatorBmp[] = "\\";
+extern const char characterExtensionBmp[] = ".bmp";
+extern const char selectReloadStagePrefixZero[] = "system\\stage\\0";
+extern const char selectReloadStagePrefix[] = "system\\stage\\";
+extern const char selectReloadDatExtension[] = ".dat";
+extern const char selectReloadBmpExtension[] = ".bmp";
+extern const char selectPlayerPrefixDat[] = "system\\";
+extern const char selectPlayerSeparatorDat[] = "\\";
+extern const char selectPlayerExtensionDat[] = ".dat";
+extern const char selectPlayerPrefixBmp[] = "system\\";
+extern const char selectPlayerSeparatorBmp[] = "\\";
+extern const char selectPlayerExtensionBmp[] = ".bmp";
+extern const char selectEnterPaletteDat[] = "system\\chr_sel_bg.dat";
+extern const char selectEnterPaletteBmp[] = "system\\chr_sel_bg.bmp";
 
 Scene1::Scene1(HWND handle, Secondary **first, Secondary **second, Context *context, Video *video, Input *input, Audio *audio)
 : Scene(handle, first, second, context, video, input, audio)
@@ -142,8 +179,6 @@ Scene1::~Scene1()
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
-extern const char selectStagePrefixZero[], selectStagePrefix[], selectDatExtension[], selectStagePaletteDat[];
-extern const char selectBmpExtension[], selectStagePaletteBmp[];
 
 unsigned char Scene1::Step()
 {
@@ -466,12 +501,226 @@ unsigned char Scene1::Step()
     return 1;
 }
 
+void Scene1::Slot0()
+{
+    SurfaceRect source;
+    {
+        SurfaceRect destination;
+        source = MakeSurfaceRect(0, (int)field0450, 320, 240);
+        destination = MakeSurfaceRect(0, 0, 320, 240);
+        videoOwner->DrawSurface(destination, backgroundSurface, source, 0, 0);
+        if (contextOwner->cpuPlayer[0] != 1 || contextOwner->mode1364 != 0) {
+            source = MakeSurfaceRect(133, 128, 22, 240);
+            destination = MakeSurfaceRect(5 - (int)field0458, (int)field0468, 22, 240);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect(5 - (int)field0458, (int)field0468 - 240, 22, 240);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+        }
+        if (contextOwner->cpuPlayer[1] != 1 || contextOwner->mode1364 != 0) {
+            source = MakeSurfaceRect(165, 128, 22, 240);
+            destination = MakeSurfaceRect((int)field0460 + 292, 0 - (int)field0468, 22, 240);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect((int)field0460 + 292, 0 - (int)field0468 + 240, 22, 240);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+        }
+        if (field049e[0] > 0) {
+            if ((contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2) || contextOwner->cpuPlayer[0] != 1) {
+                source = MakeSurfaceRect(0, 0, 320, 240);
+                destination = MakeSurfaceRect(-80 - field0498[0] + portraitOffsets[field0538[0] + field053a[0] * 3], 0, 320, 240);
+                videoOwner->DrawSurface(destination, playerSurfaces[0], source, playerColorKey[0], 1);
+                source = MakeSurfaceRect(192, 9, 122, 95);
+                destination = MakeSurfaceRect(0 - field0498[0] / 2, 137, 122, 95);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+                source = MakeSurfaceRect(0, characterOrder[field053c[0]] * 32 + 256, 122, 32);
+                destination = MakeSurfaceRect(0 - field0498[0] / 2, 192, 122, 32);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            }
+            if (contextOwner->alternateStyle[0]) {
+                source = MakeSurfaceRect(0, 224, 128, 32);
+                destination = MakeSurfaceRect(-16 - field0498[0] / 2, 5, 128, 32);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            }
+        }
+        if (field049e[1] > 0) {
+            if ((contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2) || contextOwner->cpuPlayer[1] != 1) {
+                source = MakeSurfaceRect(0, 0, 320, 240);
+                destination = MakeSurfaceRect(field0498[1] + 80 - portraitOffsets[field0538[1] + field053a[1] * 3], 0, 320, 240);
+                videoOwner->DrawSurface(destination, playerSurfaces[1], source, playerColorKey[1], 0);
+                source = MakeSurfaceRect(198, 137, 122, 95);
+                destination = MakeSurfaceRect(field0498[1] / 2 + 198, 137, 122, 95);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+                source = MakeSurfaceRect(198, characterOrder[field053c[1]] * 32 + 256, 122, 32);
+                destination = MakeSurfaceRect(field0498[1] / 2 + 198, 192, 122, 32);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            }
+            if (contextOwner->alternateStyle[1]) {
+                source = MakeSurfaceRect(0, 224, 128, 32);
+                destination = MakeSurfaceRect(field0498[1] / 2 + 207, 5, 128, 32);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            }
+        }
+        source = MakeSurfaceRect(0, 0, 128, 217);
+        destination = MakeSurfaceRect(96, (int)field0470, 128, 217);
+        videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+        source = MakeSurfaceRect(138, 96, 41, 25);
+        if (contextOwner->characterDataMode == 0) {
+            destination = MakeSurfaceRect(103, (int)field0470 + 114, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect(143, (int)field0470 + 114, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect(183, (int)field0470 + 114, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect(177, (int)field0470 + 192, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+        }
+        if (contextOwner->characterDataMode == -1) {
+            destination = MakeSurfaceRect(97, (int)field0470 + 140, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect(137, (int)field0470 + 140, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect(143, (int)field0470 + 166, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            destination = MakeSurfaceRect(183, (int)field0470 + 166, 41, 25);
+            videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+        }
+        if (field0470 == 0.0) {
+            if (field053c[0] == field053c[1] &&
+                (contextOwner->cpuPlayer[0] != 1 || contextOwner->mode1364 != 0) &&
+                (contextOwner->cpuPlayer[1] != 1 || contextOwner->mode1364 != 0)) {
+                source = MakeSurfaceRect(129, 64, 63, 24);
+                destination = MakeSurfaceRect(field0538[0] * 40 + 88 + (field053a[0] % 2 == 0) * 6, field053a[0] * 26 + 10, 63, 24);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            } else {
+                if (contextOwner->cpuPlayer[1] != 1 || contextOwner->mode1364 != 0) {
+                    source = MakeSurfaceRect(129, 32, 63, 24);
+                    destination = MakeSurfaceRect(field0538[1] * 40 + 88 + (field053a[1] % 2 == 0) * 6, field053a[1] * 26 + 10, 63, 24);
+                    videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+                }
+                if (contextOwner->cpuPlayer[0] != 1 || contextOwner->mode1364 != 0) {
+                    source = MakeSurfaceRect(129, 0, 63, 24);
+                    destination = MakeSurfaceRect(field0538[0] * 40 + 88 + (field053a[0] % 2 == 0) * 6, field053a[0] * 26 + 10, 63, 24);
+                    videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+                }
+            }
+        }
+        if ((field049e[0] == 7 || field049e[0] == 8 || field049e[0] == 4) &&
+            contextOwner->mode1364 != 0 && contextOwner->mode1364 != 2) {
+            if (field0540[0] == 0) {
+                int skipped = 0;
+                for (int row = 1; row <= 7; ++row) {
+                    while (stageUnavailable[(contextOwner->flag0f32 + row + skipped) % 23]) ++skipped;
+                    source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + skipped) % 23) * 32, 160, 32);
+                    destination = MakeSurfaceRect(row * 11 + 170, 205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))), 160, 32);
+                    videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
+                }
+                source = MakeSurfaceRect(160, contextOwner->flag0f32 * 32, 160, 32);
+                destination = MakeSurfaceRect(170, (int)(std::cos(field048c / (180.0 / 3.141592)) * 190.0) + 205, 160, 32);
+                videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
+                source = MakeSurfaceRect(1, 0, 195, 222);
+                destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+                videoOwner->DrawSurface(destination, portraitSurface, source, portraitColorKey, 0);
+            } else {
+                int skipped = 0;
+                for (int row = 0; row <= 8; ++row) {
+                    while (stageUnavailable[(contextOwner->flag0f32 + row + skipped) % 23]) ++skipped;
+                    source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + skipped) % 23) * 32, 160, 32);
+                    destination = MakeSurfaceRect(row * 11 + 170, 205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))), 160, 32);
+                    videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
+                }
+                source = MakeSurfaceRect(0, 985, 195, 222);
+                destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+                videoOwner->DrawSurface(destination, objectSurface, source, colorKey, 0);
+            }
+        } else if (field049e[0] == 9) {
+            int skipped = 0;
+            for (int row = 0; row <= 8; ++row) {
+                while (stageUnavailable[(contextOwner->flag0f32 + row + skipped) % 23]) ++skipped;
+                source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + skipped) % 23) * 32, 160, 32);
+                destination = MakeSurfaceRect(row * 11 + 170 - (int)(std::sin(field0490 / (180.0 / 3.141592)) * 11.0),
+                    205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))) + (int)(std::sin(field0490 / (180.0 / 3.141592)) * 33.0), 160, 32);
+                videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
+            }
+            source = MakeSurfaceRect(1, 0, 195, 222);
+            destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+            videoOwner->DrawSurface(destination, portraitSurface, source, portraitColorKey, 0);
+        } else if (field049e[0] == 10) {
+            int skipped = 0;
+            int row;
+            for (row = 0; row <= 8; ++row) {
+                while (stageUnavailable[(contextOwner->flag0f32 + row + 23 + skipped) % 23]) ++skipped;
+                source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + 23 + skipped) % 23) * 32, 160, 32);
+                destination = MakeSurfaceRect(row * 11 + (int)(std::sin(field0490 / (180.0 / 3.141592)) * 11.0) + 170,
+                    205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))) - (int)(std::sin(field0490 / (180.0 / 3.141592)) * 33.0), 160, 32);
+                videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
+            }
+            row = -1;
+            skipped = 0;
+            while (stageUnavailable[(contextOwner->flag0f32 + row + 23 + skipped) % 23]) --skipped;
+            source = MakeSurfaceRect(0, ((contextOwner->flag0f32 + row + 23 + skipped) % 23) * 32, 160, 32);
+            destination = MakeSurfaceRect(row * 11 + (int)(std::sin(field0490 / (180.0 / 3.141592)) * 11.0) + 170,
+                205 - row * 33 + (int)((190 + row * 33) * std::cos(field048c / (180.0 / 3.141592))) - (int)(std::sin(field0490 / (180.0 / 3.141592)) * 33.0), 160, 32);
+            videoOwner->DrawSurface(destination, stageSurface, source, stageColorKey, 0);
+            source = MakeSurfaceRect(1, 0, 195, 222);
+            destination = MakeSurfaceRect(0 - (int)(std::cos(field048c / (180.0 / 3.141592)) * 230.0), 0, 195, 222);
+            videoOwner->DrawSurface(destination, portraitSurface, source, portraitColorKey, 0);
+        }
+        videoOwner->Present();
+    }
+}
 
-extern const char selectReloadStagePrefixZero[], selectReloadStagePrefix[];
-extern const char selectReloadDatExtension[], selectReloadBmpExtension[];
-extern const char selectPlayerPrefixDat[], selectPlayerSeparatorDat[], selectPlayerExtensionDat[];
-extern const char selectPlayerPrefixBmp[], selectPlayerSeparatorBmp[], selectPlayerExtensionBmp[];
-extern const char selectEnterPaletteDat[], selectEnterPaletteBmp[];
+void Scene1::LoadCharacter(Secondary **created, Secondary **opponent, char player)
+{
+    char path[40];
+    switch (field053c[player]) {
+    case 0: *created = new Character00(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 1: *created = new Character01(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 2: *created = new Character04(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 3: *created = new Character03(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 4: *created = new Character02(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 5: *created = new Character05(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 6: *created = new Character06(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 7: *created = new Character07(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 8: *created = new Character08(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 9: *created = new Character09(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 10: *created = new Character10(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 11: *created = new Character11(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 12: *created = new Character12(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 13: *created = new Character13(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 14: *created = new Character14(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 15: *created = new Character15(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 16: *created = new Character16(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 17: *created = new Character17(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 18: *created = new Character18(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 19: *created = new Character19(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 20: *created = new Character20(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 21: *created = new Character21(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 22: *created = new Character10(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    case 23: *created = new Character23(opponent, contextOwner, videoOwner, inputOwner, audioOwner, player); break;
+    }
+    (*created)->characterId = field053c[player];
+    secondary[player] = *created;
+    (*created)->cpuControlled = contextOwner->cpuPlayer[player];
+    if (true) {
+        std::strcpy(path, characterSystemDat);
+        std::strcat(path, (*created)->resourceName);
+        std::strcat(path, characterSeparatorDat);
+        std::strcat(path, (*created)->resourceName);
+        std::strcat(path, characterExtensionDat);
+        contextOwner->LoadObjectFile(&playerSurfaces[player], path, 0, player * 40 + 0xaf);
+        videoOwner->LoadPalette(palette, path, field053e[player] * 40, player * 40 + 0xaf, 40);
+    } else {
+        std::strcpy(path, characterSystemBmp);
+        std::strcat(path, (*created)->resourceName);
+        std::strcat(path, characterSeparatorBmp);
+        std::strcat(path, (*created)->resourceName);
+        std::strcat(path, characterExtensionBmp);
+        videoOwner->LoadSurface(&playerSurfaces[player], path, player * 40 + 0xaf);
+        videoOwner->LoadBitmapPalette(palette, path, field053e[player] * 40, player * 40 + 0xaf, 40);
+    }
+    videoOwner->ApplyPalette(palette);
+    playerColorKey[player] = videoOwner->SurfaceProperty(playerSurfaces[player]);
+}
+
 extern "C" unsigned char __cdecl ReadConfigByte(unsigned char);
 
 void Scene1::LoadStage()

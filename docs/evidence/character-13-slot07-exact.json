@@ -71,7 +71,8 @@
       "0x00641FDD",
       "0x0064235C",
       "0x006426F2"
-    ]
+    ],
+    "sha256": "d4b5d348681e7770b58bc98b76ca63306850ab42b415bd4d10dedf782de427ec"
   },
   "reports": [
     {
@@ -104,8 +105,8 @@
           "target": 6564188,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62783",
-          "evidence": "Original code/table operand 00640867; reviewed owned compiler label $L62783 at owner offset 224C.",
+          "symbol": "$L62861",
+          "evidence": "Original code/table operand 00640867; reviewed owned compiler label $L62861 at owner offset 224C.",
           "local_target_offset": 8780,
           "addend": 0
         },
@@ -114,8 +115,8 @@
           "target": 6564116,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62839",
-          "evidence": "Original code/table operand 0064086E; reviewed owned compiler label $L62839 at owner offset 2204.",
+          "symbol": "$L62917",
+          "evidence": "Original code/table operand 0064086E; reviewed owned compiler label $L62917 at owner offset 2204.",
           "local_target_offset": 8708,
           "addend": 0
         },
@@ -817,8 +818,8 @@
           "target": 6555762,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62539",
-          "evidence": "Original code/table operand 00642914; reviewed owned compiler label $L62539 at owner offset 162.",
+          "symbol": "$L62615",
+          "evidence": "Original code/table operand 00642914; reviewed owned compiler label $L62615 at owner offset 162.",
           "local_target_offset": 354,
           "addend": 0
         },
@@ -827,8 +828,8 @@
           "target": 6556133,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62547",
-          "evidence": "Original code/table operand 00642918; reviewed owned compiler label $L62547 at owner offset 2D5.",
+          "symbol": "$L62623",
+          "evidence": "Original code/table operand 00642918; reviewed owned compiler label $L62623 at owner offset 2D5.",
           "local_target_offset": 725,
           "addend": 0
         },
@@ -837,8 +838,8 @@
           "target": 6556347,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62551",
-          "evidence": "Original code/table operand 0064291C; reviewed owned compiler label $L62551 at owner offset 3AB.",
+          "symbol": "$L62627",
+          "evidence": "Original code/table operand 0064291C; reviewed owned compiler label $L62627 at owner offset 3AB.",
           "local_target_offset": 939,
           "addend": 0
         },
@@ -847,8 +848,8 @@
           "target": 6556618,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62558",
-          "evidence": "Original code/table operand 00642920; reviewed owned compiler label $L62558 at owner offset 4BA.",
+          "symbol": "$L62634",
+          "evidence": "Original code/table operand 00642920; reviewed owned compiler label $L62634 at owner offset 4BA.",
           "local_target_offset": 1210,
           "addend": 0
         },
@@ -857,8 +858,8 @@
           "target": 6556889,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62565",
-          "evidence": "Original code/table operand 00642924; reviewed owned compiler label $L62565 at owner offset 5C9.",
+          "symbol": "$L62641",
+          "evidence": "Original code/table operand 00642924; reviewed owned compiler label $L62641 at owner offset 5C9.",
           "local_target_offset": 1481,
           "addend": 0
         },
@@ -867,8 +868,8 @@
           "target": 6557160,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62572",
-          "evidence": "Original code/table operand 00642928; reviewed owned compiler label $L62572 at owner offset 6D8.",
+          "symbol": "$L62648",
+          "evidence": "Original code/table operand 00642928; reviewed owned compiler label $L62648 at owner offset 6D8.",
           "local_target_offset": 1752,
           "addend": 0
         },
@@ -877,8 +878,8 @@
           "target": 6557686,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62592",
-          "evidence": "Original code/table operand 0064292C; reviewed owned compiler label $L62592 at owner offset 8E6.",
+          "symbol": "$L62668",
+          "evidence": "Original code/table operand 0064292C; reviewed owned compiler label $L62668 at owner offset 8E6.",
           "local_target_offset": 2278,
           "addend": 0
         },
@@ -887,8 +888,8 @@
           "target": 6558212,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62612",
-          "evidence": "Original code/table operand 00642930; reviewed owned compiler label $L62612 at owner offset AF4.",
+          "symbol": "$L62688",
+          "evidence": "Original code/table operand 00642930; reviewed owned compiler label $L62688 at owner offset AF4.",
           "local_target_offset": 2804,
           "addend": 0
         },
@@ -897,8 +898,8 @@
           "target": 6558750,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62632",
-          "evidence": "Original code/table operand 00642934; reviewed owned compiler label $L62632 at owner offset D0E.",
+          "symbol": "$L62708",
+          "evidence": "Original code/table operand 00642934; reviewed owned compiler label $L62708 at owner offset D0E.",
           "local_target_offset": 3342,
           "addend": 0
         },
@@ -907,8 +908,8 @@
           "target": 6559036,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62637",
-          "evidence": "Original code/table operand 00642938; reviewed owned compiler label $L62637 at owner offset E2C.",
+          "symbol": "$L62713",
+          "evidence": "Original code/table operand 00642938; reviewed owned compiler label $L62713 at owner offset E2C.",
           "local_target_offset": 3628,
           "addend": 0
         },
@@ -917,8 +918,8 @@
           "target": 6559347,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62642",
-          "evidence": "Original code/table operand 0064293C; reviewed owned compiler label $L62642 at owner offset F63.",
+          "symbol": "$L62718",
+          "evidence": "Original code/table operand 0064293C; reviewed owned compiler label $L62718 at owner offset F63.",
           "local_target_offset": 3939,
           "addend": 0
         },
@@ -927,8 +928,8 @@
           "target": 6559952,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62652",
-          "evidence": "Original code/table operand 00642940; reviewed owned compiler label $L62652 at owner offset 11C0.",
+          "symbol": "$L62728",
+          "evidence": "Original code/table operand 00642940; reviewed owned compiler label $L62728 at owner offset 11C0.",
           "local_target_offset": 4544,
           "addend": 0
         },
@@ -937,8 +938,8 @@
           "target": 6560285,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62660",
-          "evidence": "Original code/table operand 00642944; reviewed owned compiler label $L62660 at owner offset 130D.",
+          "symbol": "$L62736",
+          "evidence": "Original code/table operand 00642944; reviewed owned compiler label $L62736 at owner offset 130D.",
           "local_target_offset": 4877,
           "addend": 0
         },
@@ -947,8 +948,8 @@
           "target": 6560581,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62665",
-          "evidence": "Original code/table operand 00642948; reviewed owned compiler label $L62665 at owner offset 1435.",
+          "symbol": "$L62741",
+          "evidence": "Original code/table operand 00642948; reviewed owned compiler label $L62741 at owner offset 1435.",
           "local_target_offset": 5173,
           "addend": 0
         },
@@ -957,8 +958,8 @@
           "target": 6561982,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62733",
-          "evidence": "Original code/table operand 0064294C; reviewed owned compiler label $L62733 at owner offset 19AE.",
+          "symbol": "$L62809",
+          "evidence": "Original code/table operand 0064294C; reviewed owned compiler label $L62809 at owner offset 19AE.",
           "local_target_offset": 6574,
           "addend": 0
         },
@@ -967,8 +968,8 @@
           "target": 6562906,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62750",
-          "evidence": "Original code/table operand 00642950; reviewed owned compiler label $L62750 at owner offset 1D4A.",
+          "symbol": "$L62826",
+          "evidence": "Original code/table operand 00642950; reviewed owned compiler label $L62826 at owner offset 1D4A.",
           "local_target_offset": 7498,
           "addend": 0
         },
@@ -977,8 +978,8 @@
           "target": 6563824,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62767",
-          "evidence": "Original code/table operand 00642954; reviewed owned compiler label $L62767 at owner offset 20E0.",
+          "symbol": "$L62843",
+          "evidence": "Original code/table operand 00642954; reviewed owned compiler label $L62843 at owner offset 20E0.",
           "local_target_offset": 8416,
           "addend": 0
         },
@@ -987,8 +988,8 @@
           "target": 6564083,
           "type": "DIR32",
           "type_id": 6,
-          "symbol": "$L62531",
-          "evidence": "Original code/table operand 00642958; reviewed owned compiler label $L62531 at owner offset 21E3.",
+          "symbol": "$L62607",
+          "evidence": "Original code/table operand 00642958; reviewed owned compiler label $L62607 at owner offset 21E3.",
           "local_target_offset": 8675,
           "addend": 0
         }
@@ -1015,18 +1016,18 @@
       "symbol": "?Slot07@Character13@@UAEXXZ",
       "target_address": "0x00640710",
       "target_sha256": "3a1616d6c76d2eea08a95bb198d853e96cb6b9b3266e277ca1d167426dd66481",
-      "boundary_ledger_sha256": "6242d648b117bd6f0396326fe315d50cad7f4daee414049539dfc4a5624ff00f",
-      "object_sha256": "29694eff5eee870c174c7568cae7011525593e2d92d5a7ed826aef74f187f708",
+      "boundary_ledger_sha256": "0a739c6f2d8a17161f2e0149ca4d46f5cf83ad7e412c279a482ebcaee8a06fa9",
+      "object_sha256": "0fed84cff6c1bf87836c561c76a75cf767e156308e13391541addb69f0221891",
       "source_sha256": "53cfc4363fb3e6c73952d89773895cfd9b7c1691a1b911cbc506537e95727cc1",
       "dependencies": {
-        "src/Engine.h": "9860dbc52924c21239a092f46f703524d78a572f80020e7f0d7318444fbd4466",
+        "src/Engine.h": "9a68c8d7490826712e7732f23a110e24bf2b0ee6d713d79f487ed02727025531",
         "src/Input.h": "7e1b92c1a534d672ee17dc33d9e2b2db1983a24617b1f41d140064757204a47e",
-        "src/CharacterViews.h": "7bbb91cbead1459f92eafba7fff505d86be033c1175367561bb8b330ffdcc8de"
+        "src/CharacterViews.h": "269b53bca285d527c8862814f53fab5987e90b444499fd69e8bb56b3dd6c4c25"
       },
       "toolchain_lock_sha256": "ab22e62f7bbf43240220c0d12d59bab183a26b2ad1634375be0f8d6766681287",
-      "units_manifest_sha256": "f5f9d433a64b2386f89032562d6add41e981c04268756bf76091ae7560d8136a",
+      "units_manifest_sha256": "29d59eeff7128402d0f08517772e2b84c6257acdae18d6627f673e8c65bb7ac2",
       "build_manifest_sha256": "2ffe5c7e02599516ec9efc3017c5dd7d8ee3789a2ac001b1639f61f46c284576",
-      "unit_sha256": "1e60e8a42206262db0f02876ed808ef1f03df78619f6d80d48ef16ae92b0beeb",
+      "unit_sha256": "fd69d5af98be769ca3d8798f8907a1d941f5b5aab889283f191a1fba4649bb96",
       "profile_sha256": "61202bf0419eb8b82d13bfef8669f9aada95d990a712e11f3355f20c1d3d163d",
       "acceptance_authority": "complete-function-codegen"
     }
