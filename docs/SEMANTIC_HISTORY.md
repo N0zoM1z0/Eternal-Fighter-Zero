@@ -202,3 +202,77 @@ Append-only record of semantic and readability batches on the
   `Scene3Layout` (`sizeof(Scene3) == 0x598`).
 - Verification: 13-TU smoke compile + `link_product.py` + `compare_image.py -v`
   -> 0 differing bytes in `.text`, `.data`, `.rsrc`.
+
+### Batch 7a: Sync `workbench/shiori-state/Engine.h` and `Character08StateUpdate` — 2026-12-05
+
+- Scope: `workbench/shiori-state/Engine.h` and `src/Character08StateUpdate.cpp`
+  (616 replacements).
+- Synchronized `SecondaryFrame` and `Secondary` member names in the isolated
+  Shiori header view to match `src/Engine.h` while preserving exact field types
+  and signedness.
+- Debt impact: `10,325` -> `9,654` occurrences (`175` distinct).
+- Verification: `Character08StateUpdate` compile + `link_product.py` +
+  `compare_image.py -v` -> 0 differing bytes in `.text`, `.data`, `.rsrc`.
+
+### Batch 7b: All 24 fighter subclasses (`Character00`..`Character24`) — 2026-12-05
+
+- Scope: `src/CharacterViews.h`, `src/Character24.h`,
+  `workbench/nagamori-helper/CharacterViews.h`,
+  `workbench/shiori-state/CharacterViews.h`, `workbench/shiori-state/Engine.h`,
+  and 108 `src/Character*.cpp` files (9,375 replacements across 112 files).
+- Universal fighter fields corroborated across all 24 classes:
+  - `poseStateA`, `poseStateB`, `poseStateC` (plus `poseStateD` on
+    `Character14`, preserving `double` types on `Character11`): cleared in
+    every fighter's `ResetPose()`.
+  - `freezeEffectActive`: guards emission of ice-block effect `0x1f0` across
+    frozen hitstun states `83..86` and clears when `0x1f0` shatters into
+    `0x1f1`/`0x1f2`.
+  - `localEffectA[64]`, `localEffectB[64]`, `localEffectC[64]` (plus
+    `Character06::localEffectHitFlag[64]`): parallel per-slot local effect
+    state cleared in `RemoveLocalEffect()`.
+- Per-character mechanic fields named from verified producers/consumers across
+  all 24 fighters (e.g. `Character00::alternateModeTimer`/`summonActive`,
+  `Character04::assistState`/`assistTimer`, `Character10::powerLevel`,
+  `Character11::alternateStance`, `Character12::awakenedMode`,
+  `Character14::transformCharge`/`transformStacks`/`transformTimer`,
+  `Character15::stanceMode`/`modeGauge`, `Character16::restrictionTimer`/
+  `clockDigitOnes`/`clockDigitTens`/`clockDigitHundreds`/`clockFinishTimer`,
+  `Character17::orbitAngle`/`orbitLevel`/`orbitGauge`/`orbitScale`,
+  `Character18`/`Character24::flightActive`/`summonState`,
+  `Character20::specialGauge`/`idleMeterTimer`/`pendingDropCount`,
+  `Character23::poisonTimer`/`poisonLevel`/`poisonDamageTick`/`chargeStock`),
+  with write-only slots marked honestly as `unconsumed...`.
+- Layout assertions added: `CharacterViewsLayout` (all 21 remaining classes in
+  `src/CharacterViews.h`) and `Character24ExtentMustMatchNativeAllocation`
+  (`sizeof(Character24) == 0x3460`).
+- Debt impact: `9,654` -> `260` total occurrences (`104` distinct).
+- Verification: 13-TU smoke compile across all character families and all 4
+  `workbench/` views + `link_product.py` + `compare_image.py -v` -> 0 differing
+  bytes in `.text`, `.data`, `.rsrc`.
+
+### Batch 7c: Protocol enums, `Scene0`/`Scene6` fields, and `unknown_00df` cleanup — 2026-12-05
+
+- Scope: `src/Engine.h`, `workbench/shiori-state/Engine.h`,
+  `src/SceneTitle.cpp`, `src/Scene0PaletteFade.cpp`, `src/Scene6.cpp`, 8
+  `src/Character*.cpp` files, and `scripts/report-semantic-debt.py`.
+- Changes:
+  - Added evidence-backed protocol enums in `src/Engine.h`: `SceneId`,
+    `CharacterId`, `AttackFlag`, `FrameFlag`.
+  - Split `Secondary::unknown_00df[0x15]` to expose `double unconsumedState00E8`
+    (`+0x00e8`) and `short unconsumedState00F2` (`+0x00f2`), asserting both in
+    `SecondaryCoreLayout` and eliminating all 21 `reinterpret_cast` accesses
+    into `unknown_00df` across 8 fighter TUs.
+  - Renamed `Scene0::unusedField0448` -> `paletteFading` (updating both
+    `SceneTitle.cpp` and `Scene0PaletteFade.cpp`).
+  - Renamed `Scene6::unknown_0448` -> `menuSelection` and
+    `Scene6::unknown_044a` -> `directionHeld` (`[0]` unused flag, `[1..2]`
+    per-player hold).
+  - Updated `scripts/report-semantic-debt.py` to distinguish actionable
+    code/field debt from genuine unreferenced `unknown_XXXX` padding storage.
+- Final debt measurement: `89,773` -> `205` total occurrences (`-99.77%`), with
+  **`0` actionable code/field provisional identifiers** remaining across all
+  204 files (all 205 remaining tokens are unreferenced opaque `unknown_XXXX`
+  padding/storage declarations).
+- Verification: 11-TU smoke compile -> 0 differing bytes, followed by full
+  191-TU exact rebuild, `compare_image.py -v`, `link_reordered.py` +
+  `check_pi.py`, full 618-unit proof replay/refresh, and `scripts/ci.py`.

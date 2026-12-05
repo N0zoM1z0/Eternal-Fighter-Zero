@@ -64,6 +64,20 @@ call linking, data placement or runtime "open", this file supersedes them.
   (`0` differing pixels on all static screens, identical opened files modulo
   random loading splash, clean `exit_code = 232`).
 
+- **Semantic & readability cleanup (`semantic/readability`).** Completed
+  TH08-aligned semantic reconstruction across all 204 source and isolated-view
+  files (`docs/SEMANTIC_RECONSTRUCTION.md`, `docs/SEMANTIC_INDEX.md`,
+  `docs/SEMANTIC_HISTORY.md`, `docs/SOURCE_MAP.md`,
+  `scripts/report-semantic-debt.py`). Reduced provisional identifiers from
+  `89,773` (`339` distinct) to `205` genuine unreferenced opaque `unknown_XXXX`
+  storage/padding declarations — **`0` actionable code/field provisional
+  identifiers remain**. Added protocol enums (`GameMode`, `ReplayMode`,
+  `SceneId`, `CharacterId`, `AttackFlag`, `FrameFlag`) and compile-time
+  `sizeof`/`offsetof` guards across `SecondaryPose`, `SecondarySequence`,
+  `SecondaryEffectSlot`, `Secondary`, `Context`, `Scene3`, and all 24 fighter
+  subclasses (`Character00`..`Character24`), while preserving 100% byte-identical
+  VC7.1 Standard Edition codegen, all 618 exact proofs, and Windows i386 PI.
+
 ## Next actions
 
 1. **Portability.** With exact codegen (618/618), byte-identical sections in

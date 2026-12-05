@@ -7,7 +7,7 @@ isolated header view, and build/verification script lives.
 
 | Header | Role |
 | --- | --- |
-| `src/Engine.h` | Core declarations: `Video`, `Audio`, `SecondaryFrame`, `SecondarySequence`, `SecondaryTrail`, `SecondaryEffectSlot`, `SecondaryEffectSpawn`, `SecondaryPose`, `Secondary`, `WordFile`, `PatternSequence`, `EffectSpawn`, `EffectSlot`, `Context`, `Scene`, `Scene0`..`Scene10`. |
+| `src/Engine.h` | Core declarations: `Video`, `Audio`, `SecondaryFrame`, `SecondarySequence`, `SecondaryTrail`, `SecondaryEffectSlot`, `SecondaryEffectSpawn`, `SecondaryPose`, `Secondary`, `WordFile`, `PatternSequence`, `EffectSpawn`, `EffectSlot`, `Context`, `Scene`, `Scene0`..`Scene10`, plus protocol enums (`GameMode`, `ReplayMode`, `SceneId`, `CharacterId`, `AttackFlag`, `FrameFlag`) and compile-time layout assertions. |
 | `src/Input.h` | `Input` DirectInput 7 keyboard/joystick state and `KEY.ini` profile loader. |
 | `src/PatternReader.h` | Binary `.pat` sprite/frame reader used by `Context` and `Secondary`. |
 | `src/SceneBattle.h` | `Scene3` (battle scene) layout and method declarations. |
@@ -41,18 +41,18 @@ member renames synchronized only if a view declares the renamed member:
 | Fighter base (`Secondary`) | `src/Secondary.cpp`, `src/MizukaEffectSupport.cpp` |
 | Resources | `src/EFZ.rc` (icon extracted by `workbench/pe-resources`) |
 
-## Scenes (`Scene0`..`Scene10`)
+## Scenes (`Scene0`..`Scene10` in `Startup.cpp` `scenes[]`)
 
-| Scene ID | Class | Role | Source file(s) |
+| `SceneId` slot | Class | Role | Source file(s) |
 | ---: | --- | --- | --- |
-| 0 | `Scene0` | Title screen & main menu | `src/SceneTitle.cpp`, `src/Scene0PaletteFade.cpp` |
-| 1 | `Scene1` | Character & stage select | `src/SceneSelect.cpp` |
-| 2 | `Scene2` | Loading splash & fighter instantiation | `src/SceneLoading.cpp` |
-| 3 | `Scene3` | Battle simulation, collisions, HUD, replay I/O | `src/SceneBattle.cpp`, `src/SceneBattleRender.cpp`, `src/SceneBattlePushboxes.cpp`, `src/SceneBodyHit.cpp`, `src/SceneCollision.cpp`, `src/SceneCollisionContact.cpp`, `src/SceneCollisionGeometry.cpp`, `src/SceneEffectCollision.cpp` |
-| 6 | `Scene6` | Config / settings & character statistics viewer | `src/Scene6.cpp` |
-| 8 | `Scene8` | Replay browser (`replay\dataR-C.rep`) | `src/Scene8.cpp` |
-| 9 | `Scene9` | Match results & score bonus screen | `src/Scene9.cpp` |
-| 10 | `Scene10` | Staff roll / credits | `src/Scene10Constructor.cpp`, `src/Scene10Destructor.cpp`, `src/Scene10Keyboard.cpp`, `src/Scene10Render.cpp`, `src/Scene10Step.cpp` |
+| 0 (`SCENE_TITLE`) | `Scene0` | Title screen & main menu | `src/SceneTitle.cpp`, `src/Scene0PaletteFade.cpp` |
+| 1 (`SCENE_SELECT`) | `Scene1` | Character & stage select | `src/SceneSelect.cpp` |
+| 2 (`SCENE_LOADING`) | `Scene2` | Loading splash & fighter instantiation | `src/SceneLoading.cpp` |
+| 3 (`SCENE_BATTLE`) | `Scene3` | Battle simulation, collisions, HUD, replay I/O | `src/SceneBattle.cpp`, `src/SceneBattleRender.cpp`, `src/SceneBattlePushboxes.cpp`, `src/SceneBodyHit.cpp`, `src/SceneCollision.cpp`, `src/SceneCollisionContact.cpp`, `src/SceneCollisionGeometry.cpp`, `src/SceneEffectCollision.cpp` |
+| 5 (`SCENE_RESULTS`) | `Scene9` | Match results & score bonus screen | `src/Scene9.cpp` |
+| 6 (`SCENE_CONFIG`) | `Scene6` | Config / settings & character statistics viewer | `src/Scene6.cpp` |
+| 7 (`SCENE_STAFF`) | `Scene10` | Staff roll / credits | `src/Scene10Constructor.cpp`, `src/Scene10Destructor.cpp`, `src/Scene10Keyboard.cpp`, `src/Scene10Render.cpp`, `src/Scene10Step.cpp` |
+| 8 (`SCENE_REPLAY`) | `Scene8` | Replay browser (`replay\dataR-C.rep`) | `src/Scene8.cpp` |
 
 ## Fighter roster (`Scene2::LoadCharacter` dispatch)
 

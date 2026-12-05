@@ -39,8 +39,36 @@ naming and verification rules.
   (`SecondaryEffectSlot`), afterimage trail (`SecondaryTrail`), and virtual
   character dispatch (`Slot01`..`Slot08`, `EmitLocalEffect`, `RemoveLocalEffect`).
 - **Per-character subclasses (`Character00`..`Character24`):**
-  `src/CharacterViews.h` and `src/CharacterXX*.cpp` (state machine, commands,
-  CPU AI, local effects, frame/lifecycle).
+  `src/CharacterViews.h`, `src/Character24.h`, and `src/CharacterXX*.cpp`
+  (state machine, commands, CPU AI, local effects, frame/lifecycle). Every
+  fighter subclass shares the same universal layout conventions:
+  `poseStateA`..`poseStateC` (plus `poseStateD` on `Character14`, cleared in
+  `ResetPose()`), `freezeEffectActive` (guards ice-block effect `0x1f0` across
+  frozen hitstun states `83..86`), `localEffectA[64]`/`localEffectB[64]`/`localEffectC[64]`
+  (cleared in `RemoveLocalEffect()`), plus character-specific mechanic state.
+
+## Protocol enums and layout guards (`src/Engine.h`, `src/SceneBattle.h`, `src/CharacterViews.h`)
+
+- **Protocol enums (`src/Engine.h`):**
+  - `GameMode` (`GAME_MODE_ARCADE`..`GAME_MODE_DEMO`)
+  - `ReplayMode` (`REPLAY_MODE_OFF`, `REPLAY_MODE_PLAYBACK`, `REPLAY_MODE_RECORD`)
+  - `SceneId` (`SCENE_TITLE = 0`, `SCENE_SELECT = 1`, `SCENE_LOADING = 2`,
+    `SCENE_BATTLE = 3`, `SCENE_RESULTS = 5`, `SCENE_CONFIG = 6`,
+    `SCENE_STAFF = 7`, `SCENE_REPLAY = 8`)
+  - `CharacterId` (`CHAR_NANASE = 0`..`CHAR_MIZUKA = 24`, noting the
+    `CHAR_MAI = 2` / `CHAR_AKANE = 4` swap relative to class numbers)
+  - `AttackFlag` (`SecondaryFrame::attackFlags` bitmasks: guard high/low/air,
+    hitstun reel/strength, throw, no-just-guard, pierce-special, disable-air-tech,
+    knockdown, counter-mark)
+  - `FrameFlag` (`SecondaryFrame::frameFlags` bitmasks: standing/crouching/airborne,
+    super-armor, cancelable, reset-combo, invulnerable, throw-invuln, guard-point,
+    projectile/low/high counter, counter-vuln)
+- **Compile-time layout assertions:** `SecondaryPoseLayout`,
+  `SecondarySequenceLayout`, `SecondaryEffectSlotLayout`, `SecondaryCoreLayout`,
+  `ContextSettingsLayout`, `Scene3Layout`, `CharacterViewsLayout`,
+  `Character00ExtentMustMatchNativeAllocation`,
+  `Character02ExtentMustMatchNativeAllocation`, and
+  `Character24ExtentMustMatchNativeAllocation`.
 
 ## Scenes and replay protocol
 
