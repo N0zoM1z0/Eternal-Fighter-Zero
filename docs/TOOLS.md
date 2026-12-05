@@ -22,13 +22,14 @@ These profiles do not establish settings for every original translation unit.
 Early `/GS` and `/Zi` trials on ReadConfigByte were inconclusive; later exact
 owners provide independent evidence for their own selected profiles.
 
-The producer variant is also open. EFZ's Rich entry `0x62/3077/count 152`
-differs from the selected compiler's ordinary C++ `0x60/3077` and a controlled
-`/GL` input's `0x64/3077`. The producer-name catalog calls `0x62`
-`Utc1310_CPP_Std`; this is a Standard-backend hypothesis requiring a genuine
-same-version input and complete affected-owner comparison. It does not weaken
-existing zero-difference results or authorize changing the pinned tree.
-See the bounded controls in
+EFZ's Rich entry `0x62/3077/count 152` differs from the selected compiler's
+ordinary C++ `0x60/3077` and a controlled `/GL` input's `0x64/3077`. `0x62` is
+`Utc1310_CPP_Std`, the Visual C++ .NET 2003 Standard Edition compiler (no
+optimizer). Its genuine `cl.exe`/`c1xx.dll`/`c2.dll` were recovered from the
+archived 2003 media into ignored `.analysis/kanna-join/standard-backend/` and
+emit `@comp.id` 00620C05; on Kanna they reproduce the pinned compiler's code.
+They are not part of the pinned tree; changing the toolchain needs an operator
+decision. See
 [the knowledge base](KNOWLEDGE_BASE.md#compiler-producer-variant-controls).
 
 Native builds use `.tools/wine-msvc710`, `WINEARCH=win32`, Xvfb, CPU affinity to

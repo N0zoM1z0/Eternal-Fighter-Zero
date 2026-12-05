@@ -51,7 +51,8 @@ the toolchain can build and run its own small C/C++/resource program.
 
 Static Ghidra observations are a separate analysis aid. The wrapper verifies
 target identity and memory bytes, while function boundaries/types and origin
-remain review work. Runtime behavior has not been validated against the original.
+remain review work. Runtime comparison of the linked product is described in
+the [product-link README](../workbench/product-link/README.md).
 
 ## Target-free self-tests
 

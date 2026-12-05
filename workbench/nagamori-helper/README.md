@@ -14,7 +14,6 @@ Nagamori class declaration, including this nonvirtual helper. It is
 required by the accepted proximity and `character-06-slot07` recipes and
 included directly by their sources. The complete effect update in
 `src/Character06Effects.cpp` makes five original calls to the same helper.
-The unaccepted state candidate in workbench/nagamori-state uses it too.
 Keep this header until the helper is integrated with the shared class
 declaration. Individual codegen exactness does not establish whole-program
 ODR/linkage correctness.

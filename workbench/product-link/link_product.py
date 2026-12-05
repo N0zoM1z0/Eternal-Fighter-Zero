@@ -1,10 +1,9 @@
-"""First whole-product link of all src objects (private diagnostic).
+"""Whole-product link of all src objects.
 
-Links build/product/obj/*.obj, the compiled EFZ.rc and the pinned CRT/SDK
-libraries into build/product/EFZ-rebuilt.exe with a map, exactly as the
-original PE header suggests (/SUBSYSTEM:WINDOWS, fixed base 0x400000, file
-alignment 0x1000). Reports unresolved and duplicate symbols from the log.
-No ordering or layout is forced yet; this measures link closure only.
+Links build/product/obj/*.obj (in original object order), the compiled EFZ.rc
+and the pinned CRT/SDK libraries into build/product/EFZ-rebuilt.exe with a
+map (/SUBSYSTEM:WINDOWS, fixed base 0x400000, file alignment 0x1000, /DEBUG,
+/SAFESEH). Reports unresolved and duplicate symbols from the log. See README.
 """
 import json
 import re
@@ -50,11 +49,6 @@ early_imports = [s for s in (ROOT / "workbench/pe-imports/import-order.txt").rea
                  if s and not s.startswith("#")]
 assert len(early_imports) == 41
 import_roots = []
-# Optional data-driven object order written by data_order.py.
-_oo = out / "object-order.txt"
-if _oo.exists():
-    _rank = {s: i for i, s in enumerate(_oo.read_text().split())}
-    objs.sort(key=lambda o: _rank.get(o.stem, len(_rank)))
 res = out / "EFZ.res"
 sys.path.insert(0, str(ROOT / "workbench/pe-resources"))
 from verify_icon import extract_icon, read_resources  # noqa: E402

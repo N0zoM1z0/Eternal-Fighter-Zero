@@ -19,8 +19,10 @@ Exactness is established by reproducible complete-function comparisons.
 is an engine-family research reference; its VC8 compiler and recovered layouts
 are not EFZ evidence.
 
-This is a partial reconstruction, not a runnable replacement game.
-See [progress](docs/PROGRESS.md) and the [current handoff](docs/RE_HANDOFF.md).
+Every authored function is reconstructed and the whole-product link
+rebuilds the executable with byte-identical code, data and resources (only
+per-build values and the Rich header differ). See [progress](docs/PROGRESS.md)
+and the [current handoff](docs/RE_HANDOFF.md).
 
 ## Exact target
 
@@ -60,22 +62,20 @@ the affected units. Optional certificate audits use
 `validate-tracking.py --check-proofs --unit NAME`. See the
 [workflow](docs/RE_WORKFLOW.md).
 
-Accepted sources cover shared engine behavior, scenes, rendering, input, audio,
-and substantial character owners. Nayuki's complete state update, both Ikumi
-state/effect modes, and MizukaB's complete state update are accepted in `src/`.
-Their full code, owned tables and original-bound relocations have selected
-strict receipts in `docs/evidence/`.
+Accepted sources cover the engine, scenes, rendering, input, audio and every
+character owner. Their full code, owned tables and original-bound relocations
+have strict receipts in `docs/evidence/`.
 
-The [current handoff](docs/RE_HANDOFF.md) lists the unfinished state and
-rendering owners and Scene2 preparation. `DrawRemappedLine` is now Exact.
-A complete candidate is not acceptance; patched-image or prefix comparisons
-do not qualify.
-
-Scoped CRT, SDK, PE resource/import and application links have independent
-proofs. Original translation-unit partitioning, full linked placement,
-the complete Windows product, and original-vs-reconstructed runtime
-comparison remain open. Original game assets are retained privately in
-`_reference/game-assets`; the sole canonical code input is `resources/EFZ.exe`.
+The [whole-product link](workbench/product-link/README.md) links all `src/`
+objects with the pinned CRT and SDK libraries. `.text`, `.data` and `.rsrc`
+are byte-identical to the target; `.rdata` differs only in the debug
+timestamp and CodeView GUID, and the headers only in the timestamp and the
+Rich header (the original was built by the Visual C++ .NET 2003 Standard
+Edition compiler as 152 objects; the original TU partition is not
+determined by the image). Runtime traces of both executables match on the
+paths exercised so far; a comparison with the game assets (kept privately in
+`_reference/game-assets`) is next. The sole canonical code input is
+`resources/EFZ.exe`.
 
 ## Setup
 
@@ -138,7 +138,7 @@ are open. [Oracle contract](docs/ORACLES.md), [workflow](docs/RE_WORKFLOW.md).
 | --- | --- |
 | `config/` | target/tool locks, build recipes and independent progress ledgers |
 | `src/` | handwritten natural C/C++ reconstruction |
-| `workbench/` | unfinished candidates, isolated declaration views and PE reproducers |
+| `workbench/` | whole-product link, isolated declaration views and PE reproducers |
 | `probes/` | compiler/linker/resource smoke inputs |
 | `scripts/` | verification, Ghidra, build, exact comparison and reporting |
 | `docs/` | handoff, durable findings, workflow and comparison evidence |

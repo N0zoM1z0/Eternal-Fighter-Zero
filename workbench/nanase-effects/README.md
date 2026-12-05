@@ -18,4 +18,5 @@ Normal Slot07 is strict Exact across all 18,311 bytes, including its 24-entry
 address table and 100 selectors. The completed candidate source was removed.
 The separate alternate-effects owner is also strict Exact: 24,777 complete
 bytes including its 33-entry address table and 100 selectors. Its completed
-candidate was removed too. Neither acceptance closes the two Nanase state owners.
+candidate was removed too. The two Nanase state owners are accepted separately
+(`workbench/nanase-state-view`).

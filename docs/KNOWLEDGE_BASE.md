@@ -12,6 +12,17 @@ files are not required to use these findings. Older sections record historical
 intermediate candidate sizes and superseded progress counts; use the generated
 progress report, active handoff and selected native receipts for current status.
 
+Current state (2026-12-05): the whole-product link
+([workbench/product-link](../workbench/product-link/README.md)) rebuilds the
+image with byte-identical `.text`, `.data` and `.rsrc`, and `.rdata` that
+differs only in per-build values. Every authored and CRT-region function is
+at its original address. Older sections that call full linking, global or
+section placement, data ownership or runtime "open", or that describe
+unexecuted partial link hosts, are superseded by that link; their partial
+hosts, private CRT review reproducers and reports (`.analysis/*-link`,
+`crt-origin-review`, `review_crt_*.py`) were deleted on 2026-12-05 because the
+product link reproduces those placements from the pinned libraries.
+
 ## Target identity
 
 The supplied RAR has SHA-256
@@ -44,7 +55,9 @@ The Rich records include build 3077 counts at product IDs `0x60`, `0x0f`,
 records. Record these numeric observations rather than claiming that one build
 compiled every component. The selected existing VC7.1 RTM tree reports
 13.10.3077 / 7.10.3077 and is hash-pinned. The initial codegen profile matches
-the two functions below; production TU partitions and global flags remain open.
+the two functions below. The 0x62 records are the game's 152 C++ objects
+(Standard Edition producer, see "Toolchain from the Rich header"); the TU
+partition is discussed under "Original TU partition".
 
 Local Ghidra 12.1.3 completed default analysis and produced **950 non-external
 function candidates**. This count excludes imported external functions and is
@@ -82,7 +95,9 @@ Edition compiler, which has no optimizer); the four 0x60 C++ rows are LIBCMT's
 handler, delete, new and initsect, and the 112 C / 31 MASM rows are LIBCMT too.
 A `/GL` experiment yields 0x64 (LTCG), so the original is not LTCG. VC7.1 at
 `/Od` keeps duplicate string literals within one TU (no pooling), so
-duplicate strings say nothing about TU boundaries.
+duplicate strings say nothing about TU boundaries. The genuine Standard
+compiler files were recovered earlier (see "Kanna same-source genuine Standard
+compiler control"); the product has not yet been built with them.
 
 One object has one `/GS` setting. Scene3's `PollKeyboard` and `ResetReplay`
 carry security cookies while `UpdateIntro` and `UpdateRound`, in the same
@@ -238,17 +253,16 @@ fields. This resolves two real link names without inventing aliases or changing
 configuration, storage sizes, scene indices or original target addresses.
 
 `src/StartupWindow.cpp` now owns the original callback and its deleting
-helpers, separate from WinMain. All four affected functions remain Exact.
-A stub-free host links the complete callback and FrameThread with the real
+helpers, separate from WinMain. All four affected functions remain Exact. A
+stub-free host links the complete callback and FrameThread with the real
 Context and Secondary lifetime and loader objects, device objects and global
 initializers. It verifies 121 distinct complete code contributions (29,938
 bytes, 733 fields) and 2,068 bytes of owned initialized input. It also checks
 both DirectInput formats and all 12 GUIDs, the linked Secondary base table,
 three startup registrations, original BSS offsets through the enumeration
-receiver, and the three actual device adapters. Substituting Input shutdown
-for Audio shutdown fails. No scene instances are constructed and the host was
-not executed; this is not a full application link. Local comparison:
-`.analysis/window-lifetime-link`.
+receiver, and the three actual device adapters. Substituting Input shutdown for
+Audio shutdown fails. No scene instances are constructed and the host was not
+executed; this is not a full application link.
 
 `src/StartupGlobals.cpp` now defines twelve shared startup objects and four
 separate name arrays. Its complete 80-byte zero-initialized contribution
@@ -261,9 +275,8 @@ A pinned data-only link confirms all sixteen symbol offsets and actual loader
 zero initialization. The complete WinMain, WindowProcedure and FrameThread
 comparisons rebind all 91 fields for these definitions; the equal-text name
 substitution fails the WinMain comparison. Only the new data and the missing
-FrameThread object needed compilation. Private reproducer and results:
-`.analysis/startup-link`. This does not establish global placement in the
-full program link.
+FrameThread object needed compilation. This does not establish global placement
+in the full program link.
 
 A separate `/NOENTRY` link of the actual FrameThread and StartupGlobals
 objects resolves every symbol without stubs, using pinned WinMM/Kernel32.
@@ -281,33 +294,31 @@ through the correct named or ordinal slots, including hint 8 for DirectDraw.
 Five complete readonly contributions match their native data.
 
 In this link, the actual BSS offsets from `lastTick` through the enumeration
-receiver reproduce the native `00790100..007B127C` displacement chain and
-all `0x2117C` initial bytes. This includes the actual padding between Input
-and Audio. The joystick counter is separately verified as one zero byte, but
-its probe placement lacks the 16 intervening native bytes; their ownership
-remains open. No absolute address literal in the canonical image names any
-byte of the gap; this does not prove that no code addresses it indirectly.
-The following four-byte battle keyboard latch at `007B1290` is now defined
-in `src/SceneBattle.cpp`. All ten absolute occurrences are the reviewed
-keyboard operands; both code bodies and the complete four-byte COFF BSS
-contribution compare. Local comparison: `.analysis/battle-storage`.
-The actual Video/Input/Audio `.CRT$XCU` contributions bind in
-that order, reproducing all three original registration fields at `0078F008`.
-An exchanged registration order fails. Local comparison: `.analysis/audio-link`.
-The console host is not the game entry point and was not executed.
+receiver reproduce the native `00790100..007B127C` displacement chain and all
+`0x2117C` initial bytes. This includes the actual padding between Input and
+Audio. The joystick counter is separately verified as one zero byte. No
+absolute address literal in the canonical image names any byte of the 16
+intervening native bytes; the product link now defines them as the provisional
+`unknown_007B127C[16]` in `src/Input.cpp`. The following
+four-byte battle keyboard latch at `007B1290` is now defined in
+`src/SceneBattle.cpp`. All ten absolute occurrences are the reviewed keyboard
+operands; both code bodies and the complete four-byte COFF BSS contribution
+compare. The actual Video/Input/Audio `.CRT$XCU` contributions bind in that
+order, reproducing all three original registration fields at `0078F008`. An
+exchanged registration order fails. The console host is not the game entry
+point and was not executed.
 
 ## Context and pattern lifetime
 
-`src/Context.cpp` now owns `ClearEffects`, separate from effect rendering.
-All four affected frame/reset bodies still replay Exact. A real console host
-links the Context lifetime, pattern loader, state and I/O with the actual
-Audio, Input, WordFile, Config and PatternReader objects. At both placements,
-71 complete code bodies match (13,222 bytes and 328 fields), along with
-1,014 bytes of application readonly data, the original security cookie,
-both device import adapters, and both complete DirectInput data formats with
-all 12 GUIDs. Exchanging two initialization paths fails. The host does not
-execute the loader, instantiate game state, or stand in for EFZ startup.
-Local comparison: `.analysis/context-audio-link`.
+`src/Context.cpp` now owns `ClearEffects`, separate from effect rendering. All
+four affected frame/reset bodies still replay Exact. A real console host links
+the Context lifetime, pattern loader, state and I/O with the actual Audio,
+Input, WordFile, Config and PatternReader objects. At both placements, 71
+complete code bodies match (13,222 bytes and 328 fields), along with 1,014
+bytes of application readonly data, the original security cookie, both device
+import adapters, and both complete DirectInput data formats with all 12 GUIDs.
+Exchanging two initialization paths fails. The host does not execute the
+loader, instantiate game state, or stand in for EFZ startup.
 
 The original constructor at `0x406070..0x40625D` (493 bytes), destructor at
 `0x406260..0x40643D` (477 bytes), and pattern loader at
@@ -418,11 +429,10 @@ complete final zero-difference result is accepted.
 Public comparison: `docs/evidence/activation-exact.json`.
 
 A stub-free console link combines Activation, Surface, Palette and the real
-SurfaceMessages object with the pinned CRT. All ten complete code bodies
-match at their native and linked placements (4,483 bytes, 64 fields);
-the nine activation paths, four CP932 diagnostics, named Win32 imports and
-initial security-cookie value also match. The host in `.analysis/scene-results-link`
-was not executed and does not initialize DirectDraw or load actual assets.
+SurfaceMessages object with the pinned CRT. All ten complete code bodies match
+at their native and linked placements (4,483 bytes, 64 fields); the nine
+activation paths, four CP932 diagnostics, named Win32 imports and initial
+security-cookie value also match.
 
 ## Surface transfer
 
@@ -634,15 +644,13 @@ complete strict exact in `docs/evidence/device-exact.json`. Revalidation used
 seven cold source/profile artifacts for 34 new/shared-header-dependent bodies;
 configuration recipes were untouched.
 
-`src/Video.cpp` now defines the 28 original diagnostics in a single
-507-byte CP932/ASCII carrier at `007875D8`. All nine `Device.cpp` methods also
-link without stubs or a CRT into a `/NOENTRY` probe (2,324 code bytes and 58
+`src/Video.cpp` now defines the 28 original diagnostics in a single 507-byte
+CP932/ASCII carrier at `007875D8`. All nine `Device.cpp` methods also link
+without stubs or a CRT into a `/NOENTRY` probe (2,324 code bytes and 58
 fields). The linked bytes compare at their actual placements, and the same
-complete contributions match the canonical target. The DirectDraw adapter
-uses the independently verified hint-8 archive; both PE IATs bind the real
-DirectDrawCreate name. Equal-text title substitution fails. The local
-proof is `.analysis/device-link`; the probe was not run and does not include
-the renderer or original full-product placement.
+complete contributions match the canonical target. The DirectDraw adapter uses
+the independently verified hint-8 archive; both PE IATs bind the real
+DirectDrawCreate name. Equal-text title substitution fails.
 
 The global definition exposed a COFF-reader defect: VC7.1 advertises the `.bss`
 allocation size (133,144 bytes) with raw pointer zero, while the previous reader
@@ -681,11 +689,10 @@ described below; that acceptance is independent of this rendering owner.
 Shared row work and an explicit `sumBlend` row pointer reduced the Tint
 candidate from 1,129 to 1,027 bytes and raw union differences from 1,048 to
 956. Applying the fixed-column lookup from Shadow gives 1,020 bytes and 955
-differences. All three paths still read the column selected by the unsigned
-low tint byte. The complete comparison retains four native COM slots and
-RET 0x30; the 0x10C frame is still four bytes larger than original. All four
-sibling bodies were checked against their complete baselines and unchanged.
-Local comparison: `.analysis/tint-flat-index`.
+differences. All three paths still read the column selected by the unsigned low
+tint byte. The complete comparison retains four native COM slots and RET 0x30;
+the 0x10C frame is still four bytes larger than original. All four sibling
+bodies were checked against their complete baselines and unchanged.
 
 The adjacent 799-byte `0x409A90` target is now boundary-reviewed as
 `Video::DrawSurface`. Its `ret 0x2c` is at `0x409DAC`, ending at `0x409DAF`;
@@ -725,11 +732,10 @@ successively nested scopes restores the native stack homes for both locks
 (EBP-0x70 and -0xE0), the HRESULT, and the mirror scratch values. The 115
 instructions from the receiver spill through the Lock checks align with
 identical operand forms apart from local branch addresses. This is an
-instruction diagnostic only: there are still missing saves, different live
-loop allocation, and 1,036 complete candidate bytes with 978 raw differences.
-The scoped form was reverted; the selected 906-byte baseline and all four
-unchanged siblings were verified again. Private evidence is in
-`.analysis/video-draw-surface/descriptor-scope-*`.
+instruction diagnostic only: there are still missing saves, different live loop
+allocation, and 1,036 complete candidate bytes with 978 raw differences. The
+scoped form was reverted; the selected 906-byte baseline and all four unchanged
+siblings were verified again.
 
 The 897-byte target at `0x40A0B0` is boundary-reviewed as
 `Video::DrawBlendedSurface`. Its `ret 0x30` is at `0x40A42E`, ending at
@@ -758,11 +764,11 @@ relocation inventories. No Exact row changed.
 
 Unlike Tint and Shadow, Blended has no constant color column to hoist.
 Flattening its two live palette bytes into one index gives 1,107 bytes and
-1,041 raw union differences. Using a local destination-byte reference to
-share the read/write address gives 1,128 bytes and 1,063 differences. Both
-controls were reverted. The selected replay restores 1,101 bytes and 1,036
-differences; all four sibling bodies, branch bounds, COM slots and return ABI
-were rechecked. Local controls: `.analysis/blended-flat-index`.
+1,041 raw union differences. Using a local destination-byte reference to share
+the read/write address gives 1,128 bytes and 1,063 differences. Both controls
+were reverted. The selected replay restores 1,101 bytes and 1,036 differences;
+all four sibling bodies, branch bounds, COM slots and return ABI were
+rechecked.
 
 The 808-byte target at `0x40AAE0` is now boundary-reviewed as
 `Video::DrawCharacterSpecial`. Its `ret 0x2c` is at `0x40AE05`, ending at
@@ -794,25 +800,23 @@ before source unlock are preserved. The unkeyed path need not update its
 unused source pointer. The complete disassembly and four other emitted
 bodies were checked; those bodies are unchanged.
 
-Testing the source mask byte directly eliminates the extra spill in both
-keyed loops, reducing the full candidate from 895/837 to 871 bytes and 802
-raw differences. The 0x104 frame, leftward three-byte tap, four COM slots,
-internal branch bounds and RET 0x2C were rechecked; all four sibling bodies
-are byte-identical. The destination lock home and branch-local register loops
-remain different. Local comparison: `.analysis/special-key-direct`.
+Testing the source mask byte directly eliminates the extra spill in both keyed
+loops, reducing the full candidate from 895/837 to 871 bytes and 802 raw
+differences. The 0x104 frame, leftward three-byte tap, four COM slots, internal
+branch bounds and RET 0x2C were rechecked; all four sibling bodies are
+byte-identical. The destination lock home and branch-local register loops
+remain different.
 
-Holding a destination pixel pointer for both the leftward tap and the store
-was tested separately. Its spills increase the full candidate to 907 bytes
-and 844 differences. The indexed form was restored: 871 bytes, 802
-differences, the native frame, and four unchanged sibling bodies. Local
-control: `.analysis/special-tap`.
+Holding a destination pixel pointer for both the leftward tap and the store was
+tested separately. Its spills increase the full candidate to 907 bytes and 844
+differences. The indexed form was restored: 871 bytes, 802 differences, the
+native frame, and four unchanged sibling bodies.
 
-A separate control used the native height-minus-one countdown and stepped
-both pitches at the bottom of every row, including the unmasked path.
-This did not recover the register loops: the complete result grew to 901
-bytes and 840 differences. The ordinary candidate was restored and all
-five complete bodies compared again. Local control:
-`.analysis/special-counted-rows`.
+A separate control used the native height-minus-one countdown and stepped both
+pitches at the bottom of every row, including the unmasked path. This did not
+recover the register loops: the complete result grew to 901 bytes and 840
+differences. The ordinary candidate was restored and all five complete bodies
+compared again.
 
 The ordinary, blended, tint, shadow and special rendering kernels now all have
 natural C++ semantic owners in `src/Video.cpp` and focused build
@@ -1041,10 +1045,9 @@ constructors reference the same independently checked eight-byte floating
 zero. Four code bodies (4,885 bytes, 147 fields) pass selected replays.
 
 A selected replay of the Scene8 and Scene10 virtual methods refreshed stale
-receipts. The Scene8 step object renumbered six switch-local labels; each
-field offset, table or code destination and complete byte extent is unchanged.
-The canonical recipe now names the actual emitted labels. Local complete data
-comparisons: `.analysis/resource-link` (the four selected unit names).
+receipts. The Scene8 step object renumbered six switch-local labels; each field
+offset, table or code destination and complete byte extent is unchanged. The
+canonical recipe now names the actual emitted labels.
 
 Title, results and activation now define another 30 original paths in four
 complete carriers (469 bytes): `007898E0`, `007897E8`, `00789838` and
@@ -1057,14 +1060,13 @@ results preparation and activation comparisons. The original external asset
 contents and final layout are not supplied by these pathname comparisons.
 
 `src/SceneSelect.cpp` (Scene1's translation unit) restores the single 462-byte
-carrier at `007890F0`.
-Its 32 definitions keep the six character-factory paths between the two
-stage-selection groups. All six consuming functions pass strict native
-comparison (13,631 bytes, 286 fields), and equal-text address substitution
-fails in each. Six renumbered Scene1 Step labels bind their original offsets
-and destinations; this was checked against the full 6,928-byte extent, then
-replayed with the corrected recipe. The path carrier does not establish the
-original source partition. Local comparison: `.analysis/scene-results-link`.
+carrier at `007890F0`. Its 32 definitions keep the six character-factory paths
+between the two stage-selection groups. All six consuming functions pass strict
+native comparison (13,631 bytes, 286 fields), and equal-text address
+substitution fails in each. Six renumbered Scene1 Step labels bind their
+original offsets and destinations; this was checked against the full 6,928-byte
+extent, then replayed with the corrected recipe. The path carrier does not
+establish the original source partition.
 
 The replay browser's real list loader, file primitives, palette and fade
 helpers now link without stubs in a separate console host. With `Present`
@@ -1073,24 +1075,22 @@ reference even under `/OPT:REF`. `src/Video.cpp` now owns the same
 94-byte presentation wrapper; the wrapper and three palette functions all
 replay Exact. No renderer candidate is linked in the new probe.
 
-All 23 complete code contributions compare at both placements (5,600 bytes,
-96 fields), along with the named Win32/WinMM imports and initial cookie. The
-seven definitions in `src/Scene8.cpp` reproduce 102 bytes at
-`00789774`; the linked WordFile diagnostics contribute another 115 verified
-bytes. Binding the initial DAT path to its equal-text restored path fails.
-Local comparison: `.analysis/replay-browser-link`. The host was not run and
-is not evidence of replay playback or the final image layout.
+All 23 complete code contributions compare at both placements (5,600 bytes, 96
+fields), along with the named Win32/WinMM imports and initial cookie. The seven
+definitions in `src/Scene8.cpp` reproduce 102 bytes at `00789774`; the linked
+WordFile diagnostics contribute another 115 verified bytes. Binding the initial
+DAT path to its equal-text restored path fails. The host was not run and is not
+evidence of replay playback or the final image layout.
 
-The two standalone Scene6 settings/preview path objects reproduce 229 and
-25 readonly bytes at `0078947C` and `00789564`. All 14 definitions bind
-through the complete Step and ReloadSelectedPreview comparisons; substituting
-the equal-text restore path for the initial menu path fails. The accepted
+The two standalone Scene6 settings/preview path objects reproduce 229 and 25
+readonly bytes at `0078947C` and `00789564`. All 14 definitions bind through
+the complete Step and ReloadSelectedPreview comparisons; substituting the
+equal-text restore path for the initial menu path fails. The accepted
 `src/SceneLoading.cpp` object now also defines the five loading-screen paths
-(37 bytes at `007895F4`) and verifies its full 12-byte vtable and all five
-code bodies (845 bytes, 30 fields). The separately built PrepareBattle
-workbench TU still owns its diagnostic copy of these strings; it is not an
-additional production object. Local comparison: `.analysis/scene-path-replay`
-and `.analysis/resource-link`.
+(37 bytes at `007895F4`) and verifies its full 12-byte vtable and all five code
+bodies (845 bytes, 30 fields). The separately built PrepareBattle workbench TU
+still owns its diagnostic copy of these strings; it is not an additional
+production object.
 
 ## Raw file reader and audio loading
 
@@ -1174,11 +1174,11 @@ hardened. Open and ReadLine block scopes preserve observed /Od local allocation.
 
 The actual PatternReader, WordFile, Config and CharacterStatistics objects link
 without stubs in a separate console host with the pinned CRT. All 31 code
-contributions compare at their linked and native addresses (2,895 bytes,
-101 fields), with named PE imports and the original security-cookie value.
-The real config, statistics and replay diagnostics also reproduce 179
-contiguous readonly bytes at `00787378` with 13 named definitions. Local
-comparison: `.analysis/file-link`. This host was not run and is not EFZ startup.
+contributions compare at their linked and native addresses (2,895 bytes, 101
+fields), with named PE imports and the original security-cookie value. The real
+config, statistics and replay diagnostics also reproduce 179 contiguous
+readonly bytes at `00787378` with 13 named definitions. This host was not run
+and is not EFZ startup.
 
 The complete original class size/alignment remains unresolved: only offsets
 0/4 are identified. The provisional 12-byte view preserves the accepted loader
@@ -1284,15 +1284,14 @@ without `/GS`. Public comparisons: `audio-exact.json` and `audio-global-exact.js
 
 A separate console host links the real Audio resources, playback, volume,
 global and message objects without replacement symbols. Its own `main` calls
-Audio::Shutdown; the host is not an EFZ entry point and was not executed.
-All 17 complete Audio functions, including the two global lifetime wrappers,
-match at both native and probe placements (3,551 code bytes, 94 fields).
-The link binds the actual DSOUND ordinal-1 thunk, named MMIO/Win32 imports,
-and pinned CRT definitions. The 591-byte message carrier, full `0x718`-byte
-initial Audio storage, security cookie and actual four-byte `.CRT$XCU`
-registration all match their original contributions. The registration points
-to the initializer, not the exit wrapper. Local reproducer and comparison:
-`.analysis/audio-link`. Native full-image placement and runtime remain open.
+Audio::Shutdown; the host is not an EFZ entry point and was not executed. All
+17 complete Audio functions, including the two global lifetime wrappers, match
+at both native and probe placements (3,551 code bytes, 94 fields). The link
+binds the actual DSOUND ordinal-1 thunk, named MMIO/Win32 imports, and pinned
+CRT definitions. The 591-byte message carrier, full `0x718`-byte initial Audio
+storage, security cookie and actual four-byte `.CRT$XCU` registration all match
+their original contributions. The registration points to the initializer, not
+the exit wrapper. Native full-image placement and runtime remain open.
 
 ## DirectInput owner
 
@@ -1376,13 +1375,12 @@ the device object without changing either reader. All eight affected
 functions replay Exact from two cold compilations; the unchanged enumeration
 object is checked without rebuilding.
 
-A real pinned SDK `/NOENTRY` link closes the seven device functions
-(2,834 bytes and 47 fields) without CRT or stubs. The actual IAT names,
-DirectInput import adapter, complete keyboard and joystick formats, and
-all twelve required GUIDs were checked at their linked destinations.
-The probe has extra library data and does not reproduce full native section
-order. The two file readers remain separate; the probe was not run.
-Local verification: `.analysis/input-link`.
+A real pinned SDK `/NOENTRY` link closes the seven device functions (2,834
+bytes and 47 fields) without CRT or stubs. The actual IAT names, DirectInput
+import adapter, complete keyboard and joystick formats, and all twelve required
+GUIDs were checked at their linked destinations. The probe has extra library
+data and does not reproduce full native section order. The two file readers
+remain separate; the probe was not run.
 
 ReadState accepts player 0/1 and returns a packed eight-bit state. It reads
 keyboard state and polls both joysticks, attempting reacquisition only for
@@ -2119,7 +2117,6 @@ from vtable entries before Exact registration.
 Proof: `docs/evidence/character-18-lifecycle-exact.json`. Selected
 complete-function Exact still does not assert whole-game linkage or
 runtime equivalence; no unrelated sources or shared headers changed.
-
 
 ### Kanna Character19 lifecycle: six complete Exact native functions
 
@@ -2911,26 +2908,23 @@ name literals also match their complete emitted sections at `00788318`
 (7 bytes) and `00788DD8` (9 bytes). The unreferenced `006D2410` entry is
 not a slot in either actual table; these comparisons do not assign its origin.
 
-The EX constructor object emits one 452-byte function. The Normal object
-emits six functions totaling 1,194 bytes, including both exact 106-byte
-vector deleting helpers and the complete compiler-generated 35-byte
-constructor and 48-byte destructor iterators. Those iterators bind to
-`00408380` and `004082A0` through actual accepted callers, not guessed
-local object placement. All emitted code and initialized data in both
-objects compare through their complete extents. A shifted slot target fails.
-Private reproduction: `.analysis/verify_nanase_link_data.py`, with complete
-reports in `.analysis/{nanase,exnanase}-link`. No ledger or source credit
-was added, and neither comparison establishes a full program link.
+The EX constructor object emits one 452-byte function. The Normal object emits
+six functions totaling 1,194 bytes, including both exact 106-byte vector
+deleting helpers and the complete compiler-generated 35-byte constructor and
+48-byte destructor iterators. Those iterators bind to `00408380` and `004082A0`
+through actual accepted callers, not guessed local object placement. All
+emitted code and initialized data in both objects compare through their
+complete extents. A shifted slot target fails. No ledger or source credit was
+added, and neither comparison establishes a full program link.
 
 A single grouped EX Nanase translation unit also reproduces all thirteen
 complete functions (108,996 bytes and 2,020 fields, including owned switch
 tables). All 141 emitted readonly definitions are independently placed and
-match 1,145 bytes, including the complete vtable and resource name. Local
-label renames were verified against actual COFF offsets and destinations;
-source recipes are unchanged. This is a compatible grouping control, not
-proof of the original TU boundary, linker ordering, or the adjacent empty
-entry's membership. Reproducer and code/data comparisons are retained in
-`.analysis/exnanase-link`.
+match 1,145 bytes, including the complete vtable and resource name. Local label
+renames were verified against actual COFF offsets and destinations; source
+recipes are unchanged. This is a compatible grouping control, not proof of the
+original TU boundary, linker ordering, or the adjacent empty entry's
+membership.
 
 ### EX Nanase Character12::Slot02: 4,460-byte original Exact command recognizer
 
@@ -3684,24 +3678,24 @@ There are no local-table bytes or compiler-local bindings in the new functions.
 | 0x405CF0 | 357 | CharacterStatistics::Read |
 
 The base table at 0x787BCC contains ResetPose, eight purecall entries at
-0x77893D, EmitLocalEffect, RemoveLocalEffect, LoadResources and InitializeState,
-in that order. The source uses ordinary virtual declarations and no virtual
-destructor; normal C++ construction/destruction emits the observed table writes.
-EmitLocalEffect takes a spawn pointer, RemoveLocalEffect takes a signed short,
-and the other recovered virtual members have no stack arguments. Reviewed
-calls of provisional slots 1..8 and sampled complete child bodies support a
-no-stack-argument, unused-result interface. Their numerical names and void
-source view remain provisional, without claiming unique original declarations.
-All 23 child tables were read to declare the observed override sets in
-CharacterViews.h and keep the children concrete. The accepted lifetime object
-now verifies the complete 52-byte base vtable at `00787BCC`: all eight purecall
-fields bind the independently verified vendor entry and the other five bind
-complete exact virtual methods. Both the constructor and destructor publish
-this table. Substituting the adjacent purecall setter fails. All eleven code
-bodies emitted by the lifetime object, including the generated helpers, and
-its eight-byte floating zero were checked as complete contributions. Local
-comparison: `.analysis/secondary-base-link`. Original linked placement and
-child-body credit do not follow from this comparison.
+0x77893D, EmitLocalEffect, RemoveLocalEffect, LoadResources and
+InitializeState, in that order. The source uses ordinary virtual declarations
+and no virtual destructor; normal C++ construction/destruction emits the
+observed table writes. EmitLocalEffect takes a spawn pointer, RemoveLocalEffect
+takes a signed short, and the other recovered virtual members have no stack
+arguments. Reviewed calls of provisional slots 1..8 and sampled complete child
+bodies support a no-stack-argument, unused-result interface. Their numerical
+names and void source view remain provisional, without claiming unique original
+declarations. All 23 child tables were read to declare the observed override
+sets in CharacterViews.h and keep the children concrete. The accepted lifetime
+object now verifies the complete 52-byte base vtable at `00787BCC`: all eight
+purecall fields bind the independently verified vendor entry and the other five
+bind complete exact virtual methods. Both the constructor and destructor
+publish this table. Substituting the adjacent purecall setter fails. All eleven
+code bodies emitted by the lifetime object, including the generated helpers,
+and its eight-byte floating zero were checked as complete contributions.
+Original linked placement and child-body credit do not follow from this
+comparison.
 
 The current Secondary data view extends through 0x3138. VC7.1 naturally places
 its first short at offset 8 when the class has eight-byte alignment and a vptr;
@@ -5382,16 +5376,15 @@ the original stack layout. The useful correction was to retain the standalone
 conditional expressions and put both returns at the original branch scope,
 as described above. Accepted source: `src/SceneBattlePushboxes.cpp`.
 
-Ordinary double literals now emit the four actual readonly COMDATs at the
-same original operands; the writable stand-ins were removed. A stub-free
-console link combines Pushboxes, the geometry object and SecondaryFrame.
-All 13 complete authored bodies match at both placements (7,545 bytes,
-105 fields). The 16 readonly input COMDATs (120 bytes) and the complete
-117-byte `__ftol2` implementation also compare. Rebinding the right boundary
-operand to the left-boundary definition fails. TH075's contact transforms
-and TH105's extent accumulator illustrate related geometry, but do not
-establish EFZ's signed overlap result or asymmetric response. Local evidence:
-`.analysis/battle-pushbox-link`; the probe was not executed.
+Ordinary double literals now emit the four actual readonly COMDATs at the same
+original operands; the writable stand-ins were removed. A stub-free console
+link combines Pushboxes, the geometry object and SecondaryFrame. All 13
+complete authored bodies match at both placements (7,545 bytes, 105 fields).
+The 16 readonly input COMDATs (120 bytes) and the complete 117-byte `__ftol2`
+implementation also compare. Rebinding the right boundary operand to the
+left-boundary definition fails. TH075's contact transforms and TH105's extent
+accumulator illustrate related geometry, but do not establish EFZ's signed
+overlap result or asymmetric response.
 
 ### Complete dispatch and body-contact test
 
@@ -5401,18 +5394,16 @@ stub-free host links the contact classifier, pushboxes, geometry, Secondary
 frame/combat, surface and word-file objects. All 35 complete emitted bodies,
 13,152 code bytes and 179 fields compare at both placements. The actual named
 imports, 454 readonly input bytes (including original diagnostics), and full
-`__ftol2` also match. This unexecuted host does not include the effects
-or hit response dispatch, and is not a battle runtime test. Local comparison:
-`.analysis/battle-pushbox-link/contact-comparison.json`.
+`__ftol2` also match. This unexecuted host does not include the effects or hit
+response dispatch, and is not a battle runtime test.
 
 A third host adds the actual collision dispatcher, all five hit/effect
 resolvers, facing and the Context effect-pool object. It links without stubs
-and compares 47 complete authored bodies (34,320 bytes and 358 fields) and
-558 readonly input bytes, including named imports, shared literals and the
-complete CRT conversion helper. Rebinding the clash call to the effect-pair
-resolver fails. This closes the real linked dispatch contribution, not the
-battle scene constructor, renderer, or collision behavior during execution.
-Local comparison: `.analysis/battle-pushbox-link/dispatch-comparison.json`.
+and compares 47 complete authored bodies (34,320 bytes and 358 fields) and 558
+readonly input bytes, including named imports, shared literals and the complete
+CRT conversion helper. Rebinding the clash call to the effect-pair resolver
+fails. This closes the real linked dispatch contribution, not the battle scene
+constructor, renderer, or collision behavior during execution.
 
 DispatchCollisions first tests both character directions with TestBodyInteraction
 and clears field144 for both. Its 64-slot local-effect rings retain their signed
@@ -6089,11 +6080,10 @@ all branch bounds and all four unchanged sibling bodies were compared.
 
 Testing the loaded source byte directly against the key removes the separate
 mask spill in both paths. The full candidate is now 798 bytes (original 806)
-with 755 raw differences, compared with 814/776. All four sibling bodies
-remain byte-identical, and the four COM slots, branch bounds and RET 0x30
-still match their reviewed forms. The 0x10C candidate frame, body-local saves
-and pitch stepping still prevent Exact acceptance. Local comparisons:
-`.analysis/shadow-flat-index` and `.analysis/shadow-key-direct`.
+with 755 raw differences, compared with 814/776. All four sibling bodies remain
+byte-identical, and the four COM slots, branch bounds and RET 0x30 still match
+their reviewed forms. The 0x10C candidate frame, body-local saves and pitch
+stepping still prevent Exact acceptance.
 
 ### Keyboard and replay behavior
 
@@ -7907,7 +7897,6 @@ in docs/evidence/legacy-object-converter-exact.json; it covers **all** bytes
 and relocation sites, not merely the disassembled instruction forms. Neither
 whole-product linkage nor runtime equivalence is established by this owner.
 
-
 <a id="nanase-lifecycle"></a>
 
 ## Nanase Character00 local effect and locomotion lifecycle
@@ -7936,7 +7925,6 @@ Exact, 4/4 relocation targets**. The four strict selected receipts are in
 `docs/evidence/character-00-lifecycle-exact.json`. Only these units were
 replayed, not the full cold replay. Other Nanase methods remain separately open.
 
-
 <a id="nanase-initialize"></a>
 
 ## Nanase reset-bank initialization and no-op render leaf
@@ -7958,7 +7946,6 @@ original call targets (2/2 REL32); the 11-byte Slot08 has no relocations.
 Exact proof: `docs/evidence/character-00-initialize-exact.json`. Source is
 in a separate TU so that previously accepted constructor/lifecycle receipts
 are not invalidated by changing a shared header. No full cold replay.
-
 
 <a id="nanase-alternate-patterns"></a>
 
@@ -7993,7 +7980,6 @@ Exact** and **41/41 originally bound relocations**, preserved at
 artificial padding, whole-game linkage claim or full cold replay. Remaining
 Nanase state/action/render owners remain separately open.
 
-
 <a id="nanase-gauge-render"></a>
 
 ## Nanase Character00 dual gauge renderer
@@ -8018,7 +8004,6 @@ differences, and **8/8 original-bound REL32 calls**. Public certificate:
 `docs/evidence/character-00-slot01-exact.json`. The renderer uses a private
 child-field view to avoid invalidating other exact character units. Only this
 unit was rebuilt; no full cold replay or whole-game runtime parity claim.
-
 
 <a id="nanase-command-recognition"></a>
 
@@ -8053,7 +8038,6 @@ normalized or partial instruction-structure metric. Public selected strict
 certificate: `docs/evidence/character-00-slot02-exact.json`. No ASM, `_emit`,
 forced opcode bytes, padding or full all-unit cold replay. Nanase's other large
 state/action/effects owners remain separately open.
-
 
 <a id="nanase-action-natural"></a>
 <a id="nanase-cpu-a8-aa-progress"></a>
@@ -8116,7 +8100,6 @@ is anchored to src/Character00Constructor.cpp and its selected strict proof.
 Nanase Slot05 is also independently Exact; its normal/alternate state and
 effect owners remain open. No assembly, emitted bytes or padding were used.
 
-
 <a id="nanase-cpu-natural"></a>
 
 ## Nanase Character00 Slot05 CPU boss: native-specific natural C++ prototype
@@ -8141,7 +8124,6 @@ Mayu-derived decisions in later CPU branches. The diagnostic evidence is
 not registered in the formal exact ledgers, never uses ASM or padding,
 and is not evidence of complete Nanase CPU parity. Further natural C++
 source reconstruction is required.
-
 
 <a id="ayu-lifecycle"></a>
 
@@ -8172,7 +8154,6 @@ contains the accepted proof, with independently reviewed vtable and return
 boundaries. No shared class headers were edited and no ASM, `_emit`, padding
 or full cold replay were used. Ayu's larger action/state/CPU owners remain open.
 
-
 <a id="ayu-initialize"></a>
 
 ## Ayu Character01 original 296-byte state initialization
@@ -8195,7 +8176,6 @@ independently bound original REL32 call. Original complete RET is at
 `docs/evidence/character-01-initialize-exact.json`. No ASM, `_emit`, padding
 or all-unit cold replay. Ayu's larger Slot02/04/05/06/07 remain separately
 open.
-
 
 <a id="ayu-command-recognizer"></a>
 
@@ -8223,7 +8203,6 @@ virtual entry. The selected single-unit strict replay is recorded at
 `docs/evidence/character-01-slot02-exact.json`. No ASM, `_emit`,
 padding, synthetic opcode injection or full cold all-unit replay.
 Ayu's Slot04/05/06/07 bosses remain open.
-
 
 <a id="ayu-action-progress"></a>
 <a id="ayu-action-exact"></a>
@@ -8265,7 +8244,6 @@ strict receipt for src/Character01Lifecycle.cpp certifies this complete owner.
 Ayu Slot05 is independently Exact; Slot06/Slot07 remain open. No assembly,
 padding or unrelated native replay was used.
 
-
 <a id="akane-lifecycle"></a>
 
 ## Akane Character02 original lifecycle and local-effect leaves
@@ -8302,13 +8280,12 @@ for Slot06 fails. The separate Secondary base table, actual `__purecall`
 and `__ftol2`, and named/ordinal device adapters also bind. The wider host
 checks 148 complete application bodies (164,271 bytes, 2,946 fields).
 
-Both original factory paths independently request `0x3450` bytes and call
-this same constructor at `0x007039D0`; the factories are not linked into the
-host. TH075's concrete construction and TH105's roster setup put allocation
-and virtual initialization in different owners, so neither sister layout was
-used to infer EFZ's table or call order. Local host, link inputs and comparison:
-`.analysis/akane-link/`. The host was not executed; neither whole-image layout
-nor runtime behavior is implied.
+Both original factory paths independently request `0x3450` bytes and call this
+same constructor at `0x007039D0`; the factories are not linked into the host.
+TH075's concrete construction and TH105's roster setup put allocation and
+virtual initialization in different owners, so neither sister layout was used
+to infer EFZ's table or call order. The host was not executed; neither
+whole-image layout nor runtime behavior is implied.
 
 <a id="akane-initialize"></a>
 
@@ -8330,7 +8307,6 @@ alignment, not substituted by padding or emitted instructions. Certificate:
 accepted Akane lifecycle leaves, seven new Akane owners now total
 **509/509 exact bytes**, with five original-bound call relocations. The
 remaining large Akane input/CPU/state owners remain open. No full cold replay.
-
 
 <a id="akane-command-recognition"></a>
 
@@ -9598,16 +9574,15 @@ file has no matching absolute pointer or near REL32 transfer operand. This
 cannot rule out computed calls or identify a source class or argument type.
 Do not classify or author a nominal empty method from adjacency alone.
 
-The same complete body is at `0045B850` in verified TH075. Decoding from
-four reviewed game-owner starts confirms fourteen direct calls, including
-Marisa's three beyond the earlier eleven-call evidence. That supports the
-TH075 game origin, not the EFZ origin. Verified TH105 contains no identical
-sequence. A separate scan of 248 pinned VC7.1 and Platform SDK archive/object
-inputs finds 48 complete relocation-free matches in two debug C++ runtime
-archives, spanning ten distinct `imbue`, facet initializer and message-locale
-symbols. No release or SDK input has the sequence. This rules out using a
-sole byte match to assign a nominal method or library owner. Private result:
-`.analysis/nanase-empty-entry/pinned-input-candidates.json`.
+The same complete body is at `0045B850` in verified TH075. Decoding from four
+reviewed game-owner starts confirms fourteen direct calls, including Marisa's
+three beyond the earlier eleven-call evidence. That supports the TH075 game
+origin, not the EFZ origin. Verified TH105 contains no identical sequence. A
+separate scan of 248 pinned VC7.1 and Platform SDK archive/object inputs finds
+48 complete relocation-free matches in two debug C++ runtime archives, spanning
+ten distinct `imbue`, facet initializer and message-locale symbols. No release
+or SDK input has the sequence. This rules out using a sole byte match to assign
+a nominal method or library owner.
 
 Origin review (2026-12-04): authored. The entry lies inside EX Nanase's
 contiguous authored object, with ordinary INT3 alignment on both sides; all
@@ -10577,7 +10552,6 @@ real UpdateAlternateState declaration is still absent from the shared view;
 recover the complete candidates before planning that declaration's actual
 consumer replay. Do not accept either inventory code-size-only interval.
 
-
 ### Ikumi alternate-state shared declaration integration
 
 The genuine nonvirtual UpdateAlternateState declaration is now integrated in
@@ -10708,15 +10682,13 @@ the public identity. Similar spelling or a Ghidra label was not the binding
 basis. These six-byte adapters own neither their IAT destinations' DLL code
 nor the DLL implementations; runtime import resolution remains separate.
 
-The complete linked runs were later checked as groups, without adding
-inventory rows for each glue function: 39 adapters at `0077697E..00776A68`,
-74 at `0078625E..0078641A`, plus the separate DirectInput and DirectSound
-entries. For all 115 adapters, a bounded link of actual SDK short-import
-members emits the same complete instruction; every operand is independently
-bound to the canonical named or ordinal IAT. All 690 code bytes and 115
-fields match. This uses no EFZ source rebuild or runtime execution of the
-probe DLL. Local reproducer `.analysis/review_sdk_thunk_runs.py`, with the
-full result at `.analysis/directinput-format/sdk-adapter-runs.json`.
+The complete linked runs were later checked as groups, without adding inventory
+rows for each glue function: 39 adapters at `0077697E..00776A68`, 74 at
+`0078625E..0078641A`, plus the separate DirectInput and DirectSound entries.
+For all 115 adapters, a bounded link of actual SDK short-import members emits
+the same complete instruction; every operand is independently bound to the
+canonical named or ordinal IAT. All 690 code bytes and 115 fields match. This
+uses no EFZ source rebuild or runtime execution of the probe DLL.
 
 ### SDK complete DirectInput data formats
 
@@ -10730,14 +10702,12 @@ three original input-call GUIDs. The existing native `Input::Initialize`
 and `EnumerateInputDevice` proofs corroborate both header locations without
 recompiling their source.
 
-`dinput8.lib` has the same arrays and interior 24-byte header values, but
-its full 516-byte readonly sections fail at the canonical placements. A
-one-record shift of either original array pointer also fails. TH075's
-keyboard format and TH105's DirectInput paths supplied comparison context;
-only EFZ and the pinned SDK establish these exact contributions. Reproduce
-with `.analysis/review_directinput_full_formats.py`; proof is under
-`.analysis/directinput-format/`. This is linked SDK contribution evidence,
-not a complete game link or new authored Exact credit.
+`dinput8.lib` has the same arrays and interior 24-byte header values, but its
+full 516-byte readonly sections fail at the canonical placements. A one-record
+shift of either original array pointer also fails. TH075's keyboard format and
+TH105's DirectInput paths supplied comparison context; only EFZ and the pinned
+SDK establish these exact contributions. This is linked SDK contribution
+evidence, not a complete game link or new authored Exact credit.
 
 ### MizukaB complete exact state update
 
@@ -10907,12 +10877,11 @@ single unsigned-word RNG-plus-base expression observed in the original.
 
 The existing read-only ftol2 fixup recovers conversion input expressions that
 untyped decompilation omitted. Landing/removal branch order and x87 predicates
-remain provisional, starting with case 400 and parallel cases 405..408.
-Case 429's randomized emission is a useful EDI-lifetime frontier; do not add
-inert storage to force a saved register. The local same-size Character00 view
-adds the real UpdateAlternateEffects declaration without touching accepted
-shared headers. See the workbench README for complete reproduction; private
-native/case diagnostics remain in .analysis/nanase-effects.
+remain provisional, starting with case 400 and parallel cases 405..408. Case
+429's randomized emission is a useful EDI-lifetime frontier; do not add inert
+storage to force a saved register. The local same-size Character00 view adds
+the real UpdateAlternateEffects declaration without touching accepted shared
+headers.
 
 ### Nanase complete exact normal effects
 
@@ -11197,13 +11166,11 @@ byte wrappers, artificial storage or target patching was used.
 
 ### Minagi linked character contribution
 
-The unexecuted stub-free host in `.analysis/minagi-link/` extends the Akane
-link with all thirteen Minagi methods, including both complete state/effect
-dispatch contributions. A selected replay of only `character-21-*` confirms
-180,358 bytes and 2,689 original-bound fields, with shared lifecycle inputs
-compiled once. The linked comparison checks every byte again at the actual
-linked definitions, including all same-owner table destinations. The wider
-host has 161 complete application bodies, 344,629 bytes and 5,635 fields.
+A selected replay of only `character-21-*` confirms 180,358 bytes and 2,689
+original-bound fields, with shared lifecycle inputs compiled once. The linked
+comparison checks every byte again at the actual linked definitions, including
+all same-owner table destinations. The wider host has 161 complete application
+bodies, 344,629 bytes and 5,635 fields.
 
 Both constructor objects use the local name `$SG62530`; the verifier resolves
 it per object to the distinct `akane` and `minagi` definitions. A name-only map
@@ -11219,9 +11186,7 @@ preserves every complete code/data comparison. Minagi Slot06 moves from
 00465BF8 to 00465590. Substituting Slot07 in the Slot06 field or Akane's
 same-spelled local name operand fails. TH075's reordered-link check supplied
 the method; all destinations and data here come from EFZ and its own objects.
-Reports, host, build inputs, serial bounded native exit logs and
-`verify_link.py` remain in `.analysis/minagi-link/`. These unexecuted links
-do not establish whole-image layout or runtime closure.
+These unexecuted links do not establish whole-image layout or runtime closure.
 
 ### Kaori exact complete state update
 
@@ -11431,11 +11396,8 @@ CRT globals, the remaining fabs/except1 chain, EH and whole-product linkage
 remain open. The subsequent complete numeric-initializer review below closes
 __handle_exc's separately defined operand identities.
 
-The locked archives are the retained inputs. Reproducible private extraction
-and full code/data reports are under `.analysis/crt-origin-review/fp-status`,
-using `.analysis/review_fp_status_defs.py` and
-`.analysis/review_fp_status_owner.py`; generated disassembly and object inputs
-remain outside Git. No compiler cohort was replayed for this origin review.
+The locked archives are the retained inputs. No compiler cohort was replayed
+for this origin review.
 
 ### CRT exception handler and complete numeric initializer
 
@@ -11480,11 +11442,10 @@ exponent adjustment, mantissa shifting, sign restoration and inexact-status
 reporting before the common return. The full owner ends after that return,
 not at an earlier control-flow join.
 
-Reproducer: `.analysis/review_handle_exc.py`; complete input/code/data reports
-and disassembly are under `.analysis/crt-origin-review/fp-status`. Locked archive
-members remain the reproducible authority. MT/ST equality does not determine
-the original threading flavor. Only origin/boundary ledgers and generated
-progress changed; there was no authored-source edit or native cohort replay.
+Locked archive members remain the reproducible authority. MT/ST equality does
+not determine the original threading flavor. Only origin/boundary ledgers and
+generated progress changed; there was no authored-source edit or native cohort
+replay.
 
 ### C2 trace identity lesson
 
@@ -11556,13 +11517,11 @@ are independently open. The ST __umatherr body is 160 bytes versus MT/original
 do not establish whole-program immutability or general linked-data source
 acceptance. Identical lookup/table definitions alone do not identify threading.
 
-Reproducer `.analysis/review_crt_fname.py` checks locked archive member bytes,
-complete code, the entire table, every string and both return paths. Its private
-report is `.analysis/crt-origin-review/fp-status/get-fname-origin.json`. The
-remaining __umatherr blockers include __set_errno and __matherr. The canonical
-__errno at 0077FC10 calls the still-open __getptd at 00778D11; TLS/FLS globals
-and the exception-action table require their own ownership evidence. No new
-compiler cohort was needed for this pinned-library origin/boundary review.
+The remaining __umatherr blockers include __set_errno and __matherr. The
+canonical __errno at 0077FC10 calls the still-open __getptd at 00778D11;
+TLS/FLS globals and the exception-action table require their own ownership
+evidence. No new compiler cohort was needed for this pinned-library
+origin/boundary review.
 
 ### CRT complete winsig contribution
 
@@ -11575,17 +11534,16 @@ comparison binds all 60 code fields independently. The native FP reset path at
 `0077FA24` calls `___pxcptinfoptrs`; the signal path registers the console callback
 through the named `SetConsoleCtrlHandler` import.
 
-All three 12-byte scope records at `0078DCC0`, `0078DCD0`, and `0078DCE0`
-bind the actual parent finally entries. Replacing the raise EH entry with
-its interior cleanup instruction fails. The complete 20-byte zero-fill section
-at `007B166C` ends at the independently verified timezone BSS and has the
-five actual signal-state definitions. The `.sxdata` index names the already
-verified `__except_handler3`, present in both actual PE SafeSEH tables.
-An unexecuted, stub-free CRT console probe also verifies the whole object
-at linked placement, including the three scopes, BSS and the full initialized
-exception table it consumes. Local evidence: `.analysis/crt-gap-7837ac`.
-These are vendor origin/boundary rows, not authored Exact credit or an
-exception-delivery runtime test.
+All three 12-byte scope records at `0078DCC0`, `0078DCD0`, and `0078DCE0` bind
+the actual parent finally entries. Replacing the raise EH entry with its
+interior cleanup instruction fails. The complete 20-byte zero-fill section at
+`007B166C` ends at the independently verified timezone BSS and has the five
+actual signal-state definitions. The `.sxdata` index names the already verified
+`__except_handler3`, present in both actual PE SafeSEH tables. An unexecuted,
+stub-free CRT console probe also verifies the whole object at linked placement,
+including the three scopes, BSS and the full initialized exception table it
+consumes. These are vendor origin/boundary rows, not authored Exact credit or
+an exception-delivery runtime test.
 
 ### CRT complete character classification and FP reset
 
@@ -11604,9 +11562,8 @@ from `tolower.obj`, not the general locale-aware `_tolower` wrapper. The
 43-byte `__fpreset` at `0077FA23` is the full `ieee87.obj` function, including
 FNINIT, conditional exception-context writes, and both real call fields. Its
 calls bind the newly verified `___pxcptinfoptrs` and the independent default
-precision owner. All contributions also compare at actual linked placements
-in unexecuted pinned-library probes. Local evidence: `.analysis/crt-gap-77ecfc`,
-`.analysis/crt-gap-77efdc`, and `.analysis/crt-gap-77fa23`.
+precision owner. All contributions also compare at actual linked placements in
+unexecuted pinned-library probes.
 
 ### CRT pure virtual dispatch and integer conversion
 
@@ -11618,30 +11575,28 @@ fields and the fatal exit call are independently bound. Substituting the
 four-byte keyboard latch for the handler cell fails. Fifteen INT3 bytes
 follow the setter; they are not part of its body.
 
-`atox.obj` accounts for the full `_atol`, its separate five-byte `_atoi`
-tail entry, and `__atoi64` (167 bytes). `llmul.obj` supplies the true
-52-byte `__allmul` at `007857F0` with both RET 16 exits. `abs.obj` supplies
-`_abs` (11 bytes) and the adjacent `__abs64` (28 bytes). TH075's known
-absolute-value pair and multiply helper identify library candidates, not EFZ
-addresses. All eight complete bodies (435 bytes, 14 fields) also match at
-actual linked placements in a stub-free, unexecuted console probe. The six
-previously missing owners are classified as vendor code. Local evidence:
-`.analysis/crt-gap-784d69` and the corresponding member candidate directories.
+`atox.obj` accounts for the full `_atol`, its separate five-byte `_atoi` tail
+entry, and `__atoi64` (167 bytes). `llmul.obj` supplies the true 52-byte
+`__allmul` at `007857F0` with both RET 16 exits. `abs.obj` supplies `_abs` (11
+bytes) and the adjacent `__abs64` (28 bytes). TH075's known absolute-value pair
+and multiply helper identify library candidates, not EFZ addresses. All eight
+complete bodies (435 bytes, 14 fields) also match at actual linked placements
+in a stub-free, unexecuted console probe. The six previously missing owners are
+classified as vendor code.
 
 ### CRT complete multibyte classification and selectors
 
-The pinned `ismbbyte.obj` supplies the whole `00780298..007803A8` group:
-12 functions / 272 bytes, including the already reviewed common worker and
+The pinned `ismbbyte.obj` supplies the whole `00780298..007803A8` group: 12
+functions / 272 bytes, including the already reviewed common worker and
 lead-byte predicate. The first 17-byte wrapper resembles `_tell` before
 relocation; its actual call is to the classifier, not `__lseek`. Distinct
 narrow/lead/punctuation flags are retained. The codepage selector
 `_getSystemCP` (70 bytes at `0077E11C`) and getter `__getmbcp` (16 at
 `0077E545`) complete the two gaps in the `mbctype.obj` sequence. The selector
-uses both named Win32 tail calls and the private flag previously placed by
-the complete setter. All 14 functions / 358 bytes / 23 fields compare at
-native and actual linked placements. The unexecuted probe pulls the real
-MT members, without stubs or an unrelated game build. Local comparison:
-`.analysis/crt-gap-7802cb`; the classification is vendor origin only.
+uses both named Win32 tail calls and the private flag previously placed by the
+complete setter. All 14 functions / 358 bytes / 23 fields compare at native and
+actual linked placements. The unexecuted probe pulls the real MT members,
+without stubs or an unrelated game build.
 
 ### CRT time and environment public wrappers
 
@@ -11656,12 +11611,12 @@ DST worker. The matching TH075 DST wrapper offers a call-graph reference;
 EFZ's own linked and native comparisons bind all actual targets.
 
 The getenv wrapper's shape alone also fits putenv/wide environment variants.
-Its independently verified call to the narrow `__getenv_lk` and real scope
-bind the actual symbol. `__tzset` at `0078499E` is distinct from `___tzset`
-at `00784952`, and `_strftime` forwards to `__Strftime`, not `__Strftime_mt`.
-The separate six-byte entry after `_strftime` is not part of its extent.
-Local comparison: `.analysis/crt-wrapper-link`. The probe was not executed;
-no authored Exact credit or runtime locale/exception claims are added.
+Its independently verified call to the narrow `__getenv_lk` and real scope bind
+the actual symbol. `__tzset` at `0078499E` is distinct from `___tzset` at
+`00784952`, and `_strftime` forwards to `__Strftime`, not `__Strftime_mt`. The
+separate six-byte entry after `_strftime` is not part of its extent. The probe
+was not executed; no authored Exact credit or runtime locale/exception claims
+are added.
 
 ### CRT FP status, exception and locale leaf boundaries
 
@@ -11673,12 +11628,11 @@ at `0077BB8A` binds its call to `__XcptFilter`, while the 39-byte
 conversion wrapper calls a different function and fails strict replay.
 
 The two separate 51-byte `_fix_grouping` bodies at `007815B7` and `00781816`
-are identical. The independently verified release/initializer pairs and
-the contiguous source extents distinguish `initnum.obj` and `initmon.obj`;
-byte identity alone does not. The six complete definitions (201 bytes,
-seven fields) also compare in the unexecuted real CRT link, including both
-private grouping symbols from their actual defining members. Local proof:
-`.analysis/crt-wrapper-link`. No authored Exact credit changes.
+are identical. The independently verified release/initializer pairs and the
+contiguous source extents distinguish `initnum.obj` and `initmon.obj`; byte
+identity alone does not. The six complete definitions (201 bytes, seven fields)
+also compare in the unexecuted real CRT link, including both private grouping
+symbols from their actual defining members. No authored Exact credit changes.
 
 ### CRT complete locale getters and mode COMMON placement
 
@@ -11696,9 +11650,8 @@ The complete `lconv.obj` getter at `0078105B` binds the actual initialized
 `___lconv` pointer, not the neighboring storage. Four numeric-locale getters,
 two three-byte initializers and the 184-byte `memcmp` already had independent
 native counterparts in the locale category review. These now also compare
-against the actual pinned-link counterparts. All ten reviewed functions
-(289 bytes, 13 fields) compare at both placements in the unexecuted host.
-Local evidence: `.analysis/crt-wrapper-link`.
+against the actual pinned-link counterparts. All ten reviewed functions (289
+bytes, 13 fields) compare at both placements in the unexecuted host.
 
 ### CRT linked locale category dispatch
 
@@ -11711,12 +11664,11 @@ only the EFZ image and the actual pinned link for its addresses.
 
 The full 403-byte initialized carrier independently binds both the private
 locale cache and the public pointer. The 383-byte style carrier, 72-byte
-callback table, complete literals and public setter's 12-byte scope match
-at both placements (935 initialized/readonly bytes in all). Mixing the
-category table with the scope fails; the scope's local finally label binds
-at public entry +329, and the real PE SafeSEH table names its handler. This
-unexecuted console link is not original locale behavior or product placement.
-Local comparison: `.analysis/crt-wrapper-link/locale-dispatch-origin.json`.
+callback table, complete literals and public setter's 12-byte scope match at
+both placements (935 initialized/readonly bytes in all). Mixing the category
+table with the scope fails; the scope's local finally label binds at public
+entry +329, and the real PE SafeSEH table names its handler. This unexecuted
+console link is not original locale behavior or product placement.
 
 ### CRT output argument leaves and exception marker
 
@@ -11729,12 +11681,11 @@ cursor conventions are preserved; no cdecl replacement is inferred. The
 separate one-byte `__fpclear` before `__cfltcvt_init` is likewise bound by
 actual source and linked adjacency, not by an isolated RET match.
 
-The eight ASCII bytes at `00779530` are the original `VC20XC00` marker,
-not another instruction body. They and both following exception functions
-compare as the entire 265-byte `exsup3.obj` carrier with all six typed fields
-at both placements. This extends the earlier native carrier proof to the
-actual pinned file-I/O host. The host was not executed. Local comparison:
-`.analysis/crt-private-entries`.
+The eight ASCII bytes at `00779530` are the original `VC20XC00` marker, not
+another instruction body. They and both following exception functions compare
+as the entire 265-byte `exsup3.obj` carrier with all six typed fields at both
+placements. This extends the earlier native carrier proof to the actual pinned
+file-I/O host. The host was not executed.
 
 ### CRT default exception table and two complete helpers
 
@@ -11789,9 +11740,6 @@ The writable table can be changed at runtime. This finding establishes its
 whole initializer and exported definition offsets, not immutability, SEH source
 acceptance or a complete __getptd implementation. TLS/FLS resolver globals,
 allocation/error callees and exception filters remain separate open work.
-Reproducer `.analysis/review_crt_exception_defaults.py` verifies locked member
-bytes, both complete input initializers, full helper code and every relocation;
-private reports and disassembly are in `.analysis/crt-origin-review/tls`.
 
 ### PrepareBattle original scale order and strict selected unit
 
@@ -11861,15 +11809,12 @@ product0x72/build50727/count42. These references motivate checking the actual
 producer family; they are not alternative EFZ targets or code acceptance.
 No other game tree, compiler state or Wine prefix was written.
 
-Private context `.analysis/compiler-rich` contains CompilerRichProbe.cpp,
-run_probe.py, producer-controls.json and cross-game-metadata.json, with bounded
-serial native command/exit logs. The probe uses the existing frontends and
-one CPU/nice10. /GL input deliberately bypasses normal-COFF compilation only
-for this isolated metadata experiment and never reaches the source oracle.
-The pinned compiler files, global lock, profiles, all source and all Exact
-ledgers remain unchanged. Existing complete zero-difference comparisons retain
-their codegen evidence. Producer metadata alone must not attribute a gap or
-justify a new profile.
+The probe uses the existing frontends and one CPU/nice10. /GL input
+deliberately bypasses normal-COFF compilation only for this isolated metadata
+experiment and never reaches the source oracle. The pinned compiler files,
+global lock, profiles, all source and all Exact ledgers remain unchanged.
+Existing complete zero-difference comparisons retain their codegen evidence.
+Producer metadata alone must not attribute a gap or justify a new profile.
 
 ### Kanna same-source genuine Standard compiler control
 
@@ -11897,9 +11842,9 @@ The compiler files, exact range origins/hashes, macro probe, native exit logs
 and complete checked result are retained in
 `.analysis/kanna-join/standard-backend/`; `compare_kanna.py` verifies the
 ordinary receipt, all four complete producer/profile payloads, actual producer
-IDs and all original bindings. The matching objects are under `build/character19-slot06/probes/`.
-Canonical tool files, lock, profiles, source and acceptance ledgers are unchanged.
-This is a negative source/compiler hypothesis control, not Exact credit.
+IDs and all original bindings. Canonical tool files, lock, profiles, source and
+acceptance ledgers are unchanged. This is a negative source/compiler hypothesis
+control, not Exact credit.
 
 The gap was later closed under the pinned compiler by restoring an
 eliminated grounded condition in state256; see
@@ -11948,14 +11893,11 @@ first WORD is at least 0x8000, it copies all twelve bytes to its real stack loca
 and decrements the WORD at local offset two before multiplication. No extra
 input guard or exponent-range safety claim is introduced.
 
-Private reproducer `.analysis/review_crt_powers.py` verifies the locked code/
-data member bytes, complete arrays and CodeView sizes, all original-bound
-relocations, the full code and final boundary. Reports and disassembly are in
-`.analysis/crt-origin-review/powers`. MT/ST equality here does not identify
-the original threading flavor or resolve the separate C++ producer-variant
-hypothesis. The initializer evidence closes this existing CRT owner only;
-other conversion callees, linked-data source acceptance and whole-product
-closure remain open. No compiler cohort or accepted proof refresh was run.
+MT/ST equality here does not identify the original threading flavor or resolve
+the separate C++ producer-variant hypothesis. The initializer evidence closes
+this existing CRT owner only; other conversion callees, linked-data source
+acceptance and whole-product closure remain open. No compiler cohort or
+accepted proof refresh was run.
 
 ### CRT I10 OUTPUT and fltout2 complete owners
 
@@ -12005,13 +11947,10 @@ result string. These observations do not establish general runtime or
 whole-product closure. Equal MT/ST I10_OUTPUT definitions do not identify the
 original threading flavor.
 
-Private reproducer `.analysis/review_crt_i10.py` validates archive member
-identity, all complete literals, independent bindings, full code and reachable
-boundaries. `.analysis/crt-origin-review/decimal/i10-fltout2-origin.json`
-retains the comparisons. The neighboring strgtold12 is now reviewed across
-all 1,076 bytes, including the 48-byte table omitted by its former inventory
-span; see [the complete parser review](#crt-complete-decimal-parser-and-conversion-consumers).
-Isdigit call/byte closure is recorded in the locale contract review; underlying
+The neighboring strgtold12 is now reviewed across all 1,076 bytes, including
+the 48-byte table omitted by its former inventory span; see [the complete
+parser review](#crt-complete-decimal-parser-and-conversion-consumers). Isdigit
+call/byte closure is recorded in the locale contract review; underlying
 TLS/locale implementations remain open.
 
 ### CRT decimal separator definition and format conversion chain
@@ -12054,10 +11993,7 @@ the adjusted exponent is below -4 or at least the requested precision, keeping
 the native rounding adjustment. These are observed code paths, without a new
 runtime-equivalence claim. No authored source or Exact entry was added.
 
-Private reproducer `.analysis/review_crt_cvt.py` reuses the bounded private
-I10 review helpers and saves full evidence in
-`.analysis/crt-origin-review/decimal/cvt-nlsdata1-origin.json`. It does not run
-a compiler cohort or refresh historical certificates. The later
+It does not run a compiler cohort or refresh historical certificates. The later
 [complete parser review](#crt-complete-decimal-parser-and-conversion-consumers)
 closes ___strgtold12 across all 1,076 bytes, including its entire 48-byte table
 and independently bound isdigit call. Underlying TLS/locale implementations
@@ -12097,12 +12033,10 @@ or runtime-equivalence claim is made.
 cfltcvt dispatches e/E to reviewed cftoe 00779E0D, f to cftof 00779F15, and its
 remaining path to cftog 00779F77. Both RETs and the second path's shared stack
 cleanup are included. The wrapper's actual default route must not be narrowed
-to only g/G without caller evidence. Reproducer
-`.analysis/review_crt_format_post.py` and private decimal report retain all
-five independent bindings, complete comparisons and reachable boundary checks.
-The large output owner still needs its remaining external dependencies.
-Strgtold12 now closes in [the complete parser review](#crt-complete-decimal-parser-and-conversion-consumers);
-that later proof, rather than these helpers alone, establishes its origin.
+to only g/G without caller evidence. The large output owner still needs its
+remaining external dependencies. Strgtold12 now closes in [the complete parser
+review](#crt-complete-decimal-parser-and-conversion-consumers); that later
+proof, rather than these helpers alone, establishes its origin.
 
 ### CRT parser and output complete code/table boundaries
 
@@ -12177,9 +12111,6 @@ keeps the free implementation open. Strgtold12 has a complete
 1,076-byte/26-field comparison below, including all five isdigit fields.
 Agreement outside relocation fields is only boundary-layout corroboration.
 
-Reproducer `.analysis/review_crt_parser_output_boundaries.py` saves all original
-fields, pending identities, full local table comparisons, data definitions and
-native CFG review in `.analysis/crt-origin-review/decimal/parser-output-boundaries.json`.
 No source, match recipe or accepted proof changed; no compiler cohort was run.
 
 ### Scene9 result release callee identity
@@ -12237,12 +12168,9 @@ This initial review observed only the fields. The
 [complete floating-point dispatch review](#crt-complete-floating-point-dispatch-and-initializer)
 subsequently closes the trap, table, writer and fpmath.
 
-Private reproducer `.analysis/review_crt_float_dispatch.py` and
-`.analysis/crt-origin-review/float-init/dispatch-writer-boundary.json` retain
-all eleven writer fields, all six initializer fields and explicit pending
-statuses. No authored source, Exact row, accepted proof or compiler cohort
-changed. This distinguishes initialized trap state from the later conversion
-assignments without assuming startup order or runtime coverage.
+No authored source, Exact row, accepted proof or compiler cohort changed. This
+distinguishes initialized trap state from the later conversion assignments
+without assuming startup order or runtime coverage.
 
 ### CRT complete CTYPE default carriers
 
@@ -12278,10 +12206,8 @@ The narrow/wide tables must not be substituted for one another.
 Two complete auxiliary getters corroborate the independently fixed pointer
 pair: ___pwctype_func at 0078028C and ___pctype_func at 00780292, six bytes and
 one original-bound field each, both zero difference in MT/ST. They are retained
-as controls, with no new inventory/function or authored Exact credit. Private
-reproducer `.analysis/review_crt_ctype.py` saves the entire data/relocation
-comparisons in `.analysis/crt-origin-review/ctype/ctype-defaults.json`.
-The parser/output boundary review now records __pctype as independently bound;
+as controls, with no new inventory/function or authored Exact credit. The
+parser/output boundary review now records __pctype as independently bound;
 other call, locale/EH and FP dispatch dependencies remain open. No source,
 match recipe or accepted historical proof changed; no compiler cohort was run.
 
@@ -12316,13 +12242,10 @@ the actual double/float symbols. The second wrapper must not be treated as a
 second double conversion or given its output width by that provisional name.
 They are contiguous with the reviewed ld12told owner beginning at 0077F3FE.
 
-Private reproducer `.analysis/review_crt_format_records.py` saves archive/data/
-code identity and full boundary review in
-`.analysis/crt-origin-review/float-init/conversion-format-records.json`.
-The format records have actual writable C0300040 flags; static storage does
-not imply runtime immutability. No authored source or Exact credit is added.
-The atof/assignment parser chain and general linked-data source acceptance
-remain open. No compiler cohort or historical proof refresh was run.
+The format records have actual writable C0300040 flags; static storage does not
+imply runtime immutability. No authored source or Exact credit is added. The
+atof/assignment parser chain and general linked-data source acceptance remain
+open. No compiler cohort or historical proof refresh was run.
 
 ### CRT complete default time carrier and grouped literal identity
 
@@ -12350,14 +12273,12 @@ in the target. It selects Sat at 0078CE0C and Dec at 0078CD98, without relying
 on any function operand. Every other field and all trailing bytes participate
 in this group comparison; ambiguity is not hidden by masking or prefix checks.
 
-The ST member defines a different complete 180-byte carrier. It is retained
-as a distinct input and is not accepted as the 184-byte MT definition by
-comparing a shared prefix. A matching initializer alone does not determine
-an executable-wide threading flavor or a unique original translation unit.
-Private reproducer `.analysis/review_crt_time_defaults.py` records every
-symbol/destination, all four group hypotheses and complete comparisons in
-`.analysis/crt-origin-review/locale/time-defaults.json`. No authored source,
-function inventory credit, Exact recipe or historical proof changed.
+The ST member defines a different complete 180-byte carrier. It is retained as
+a distinct input and is not accepted as the 184-byte MT definition by comparing
+a shared prefix. A matching initializer alone does not determine an
+executable-wide threading flavor or a unique original translation unit. No
+authored source, function inventory credit, Exact recipe or historical proof
+changed.
 
 ### CRT complete lconv and initial-locale relocation groups
 
@@ -12401,9 +12322,6 @@ and ___lconv globals; those different storage cells must not be aliased or
 substituted. Current thread/global locale, caches and pointer values remain
 unknown. Writable defaults are not an immutability proof.
 
-Private reproducer `.analysis/review_crt_locale_defaults.py` records the full
-source objects, all fifteen fields, complete placement constraints and BSS
-geometry in `.analysis/crt-origin-review/locale/locale-defaults.json`.
 No authored source, function-origin/Exact credit or historical certificate
 changed. Locale/TLS/EH code and general linked-data source acceptance remain
 open even though the default data identities are now independently established.
@@ -12448,13 +12366,9 @@ Heap/lock/SEH implementation and global SafeSEH provenance remain unproved;
 no free implementation origin or Exact row is added. These observations are
 kept as callee-identity context, without claiming supported EH source replay.
 
-Private reproducer `.analysis/review_crt_locale_release.py` uses the existing
-Scene9 object/receipt without rebuilding or refreshing its public proof, and
-saves full new comparisons and qualified callee evidence in
-`.analysis/crt-origin-review/locale/locale-release-origin.json`. The output
-review can now use independently bound free call identity while leaving that
-implementation open. Whole-product runtime and general linked-data closure
-are unchanged.
+The output review can now use independently bound free call identity while
+leaving that implementation open. Whole-product runtime and general linked-data
+closure are unchanged.
 
 ### CRT random primitives and independent thread-getter identity
 
@@ -12490,12 +12404,8 @@ accepted by boundary-layout agreement or a bound call contract.
 
 This identity is available independently to other CRT callers while TLS/FLS
 state and allocation/error implementations remain open. It does not establish
-callee implementations or whole-product startup order. Private reproducer
-`.analysis/review_crt_random_contract.py` retains full primitive comparisons,
-original game call anchors, all ten getter fields and complete CFG review in
-`.analysis/crt-origin-review/tls/random-thread-contract.json`. No authored
-source or Exact count changes, no unrelated native cohort or proof refresh.
-
+callee implementations or whole-product startup order. No authored source or
+Exact count changes, no unrelated native cohort or proof refresh.
 
 ### CRT thread error accessors and complete error mapping
 
@@ -12532,13 +12442,10 @@ an ordinary map could change that behavior. Unmatched codes 19..36 map to 13,
 188..202 map to 8, and all other unmatched codes map to 22. All four returns,
 six branches and five getter calls belong to the complete 115-byte body.
 
-Private reproducer `.analysis/review_crt_error_mapping.py` saves the full data,
-code, relocation and CFG results in
-`.analysis/crt-origin-review/tls/error-mapping-origin.json`. This is complete
-library origin/boundary review, without authored source/Exact credit, runtime
-TLS claims or general linked-data acceptance. No source, compiler profile,
-match recipe or historical certificate changed; no native cohort was run.
-
+This is complete library origin/boundary review, without authored source/Exact
+credit, runtime TLS claims or general linked-data acceptance. No source,
+compiler profile, match recipe or historical certificate changed; no native
+cohort was run.
 
 ### CRT complete time-string release owner
 
@@ -12558,11 +12465,8 @@ those actions to this routine would be incorrect. The independently reviewed
 default time carrier contains 43 fields but 42 unique string definitions;
 that default must not be assumed to be valid input for this unguarded release.
 
-Private reproducer `.analysis/review_crt_time_release.py` and complete original
-disassembly retain the 400-byte MT/ST comparisons and exact call order in
-`.analysis/crt-origin-review/locale/time-release-origin.json`. This closes
-library origin/boundary review only, without authored source/Exact credit,
-runtime locale acceptance or an unrelated compiler replay.
+This closes library origin/boundary review only, without authored source/Exact
+credit, runtime locale acceptance or an unrelated compiler replay.
 
 ### CRT default matherr flag and corrected operand address
 
@@ -12575,11 +12479,9 @@ located initialized definition.
 
 The earlier negative report used 0078FA78 instead of 0078F978 and inspected
 unrelated zero storage. That rejection is withdrawn and its obsolete private
-report removed. The corrected full data comparison and actual instruction
-operands are in `.analysis/crt-origin-review/fp-status/matherr-default-data.json`.
-The three-byte callback at 0077FC95 also agrees in MT/ST. Its independent
-code identity and complete caller-graph closure are recorded below; tiny-body
-equality alone is not the origin authority.
+report removed. The three-byte callback at 0077FC95 also agrees in MT/ST. Its
+independent code identity and complete caller-graph closure are recorded below;
+tiny-body equality alone is not the origin authority.
 
 ### CRT complete x87 dispatch module and tag carrier
 
@@ -12626,15 +12528,12 @@ that auxiliary extent is not recast as a single-entry function or counted as
 another standalone inventory owner. Its internal calls/branches all land at
 reviewed instruction starts. No local table or EH contribution is omitted.
 
-Private reproducer `.analysis/review_crt_trandisp.py` saves the complete data,
-whole code, three entry comparisons and ST negative result in
-`.analysis/crt-origin-review/fp-status/trandisp-origin.json`. No authored source,
-match recipe, compiler profile or historical certificate changes; no compiler
-cohort was run. External runtime frame/callback state remains open; the
-[math-error chain now closes separately](#crt-complete-math-error-chain-from-independent-game-anchors).
-These vendor-input origin proofs do not authorize assembly
-wrappers or target-byte arrays in reconstruction source.
-
+No authored source, match recipe, compiler profile or historical certificate
+changes; no compiler cohort was run. External runtime frame/callback state
+remains open; the [math-error chain now closes
+separately](#crt-complete-math-error-chain-from-independent-game-anchors).
+These vendor-input origin proofs do not authorize assembly wrappers or
+target-byte arrays in reconstruction source.
 
 ### Effect-update selected replay and local-label reconciliation
 
@@ -12659,7 +12558,6 @@ CRT identity review. Native jobs remained serial, one CPU, nice 10, bounded,
 with real exit logs. No unrelated cohort or historical certificate refresh was
 run. Private local-offset checks are in fp-status/effect-local-label-reconciliation.json;
 selected original reports remain in `.analysis/exact/`.
-
 
 ### CRT complete math-error chain from independent game anchors
 
@@ -12717,16 +12615,11 @@ keep both returns, while __umatherr also retains its second return. No current
 FP control state, exception delivery, callback replacement or runtime equivalence
 is inferred from the initial flag and code identity.
 
-Private reproducer `.analysis/review_crt_math_error_chain.py` saves whole
-sin/cos call contexts, the full bridge, all nine strict comparisons, data
-bindings and CFG reviews in
-`.analysis/crt-origin-review/fp-status/math-error-chain-origin.json`.
-Only the complete 60-byte one-argument bridge receives standalone credit;
-the two-argument prefix is not promoted as a complete owner. No source,
-profile or shared-header change was needed. The two selected game anchor
-rebuilds are recorded separately; no unrelated cohort or authored Exact
-credit is added by these library origin reviews.
-
+Only the complete 60-byte one-argument bridge receives standalone credit; the
+two-argument prefix is not promoted as a complete owner. No source, profile or
+shared-header change was needed. The two selected game anchor rebuilds are
+recorded separately; no unrelated cohort or authored Exact credit is added by
+these library origin reviews.
 
 ### CRT whole common module and shared-tail correction
 
@@ -12771,12 +12664,9 @@ Bridge call identities use the independently accepted whole 83-byte error
 bridge and its actual public entry offsets; no new caller supplies its own
 sole callee authority.
 
-Private reproducer `.analysis/review_crt_common.py` retains whole code/data,
-all input contributions and prefix/CFG distinctions in
-`.analysis/crt-origin-review/fp-status/common-origin.json`. No source, profile,
-match recipe or historical certificate changed; no compiler cohort or authored
-Exact credit is added. Floating runtime/control state remains unverified.
-
+No source, profile, match recipe or historical certificate changed; no compiler
+cohort or authored Exact credit is added. Floating runtime/control state
+remains unverified.
 
 ### CRT complete C dispatch and defining fast-flag storage
 
@@ -12832,15 +12722,10 @@ geometry, not compared with nonexistent file bytes or a runtime snapshot.
 Setfflag's complete sixteen bytes/two fields return the previous fast flag
 and store its new argument. Current values, scheduling and FP state remain open.
 
-Private reproducer `.analysis/review_crt_c_dispatch.py` records complete code,
-the full aligned carrier and rejected suffix, initialized/BSS defining groups,
-actual source labels and every owner CFG in
-`.analysis/crt-origin-review/fp-status/c-dispatch-origin.json`.
 The existing full context-update-effect object still compares exactly without
 rebuild or public proof refresh. No source/profile/header changed; no native
 cohort or authored Exact credit is added. Fpmath/format-writer implementation
 is not promoted by its bound code identity and initialized pointer.
-
 
 ### CRT complete sine/cosine primaries and public C entries
 
@@ -12891,14 +12776,10 @@ instructions are omitted. The two original CC alignment bytes after sine are
 outside its owned extent; cosine ends immediately before the separate one-byte
 fpclear definition at 0077834E, without an invented alignment gap.
 
-Reproducer `.analysis/review_crt_trig.py` saves the full strict comparisons,
-actual public definitions, every external tail/internal call, both name
-carriers and complete CFGs in
-`.analysis/crt-origin-review/fp-status/trig-origin.json`. The existing complete
-context-update-effect object confirms the public game call anchors without
-another native build or public proof refresh. No source/profile/header changes,
-compiler cohort or authored Exact credit are added.
-
+The existing complete context-update-effect object confirms the public game
+call anchors without another native build or public proof refresh. No
+source/profile/header changes, compiler cohort or authored Exact credit are
+added.
 
 ### CRT complete atan2 kernel, descriptor and entry contracts
 
@@ -12959,12 +12840,8 @@ The selected native pose-vector-angle rebuild confirms its whole 45 bytes/two
 fields with zero differences. Its std::atan2(y,x) call still binds 00778970 and
 its exact degree-conversion literal stays unchanged. Only this related source
 unit was rebuilt, serially at one CPU/nice 10, bounded with exit logs; source,
-headers, profile, recipes and historical public certificates did not change.
-Reproducer `.analysis/review_crt_atan2.py` and private
-`.analysis/crt-origin-review/fp-status/atan2-origin.json` retain all full code,
-data, slot/class derivation, entry/CFG checks and the actual new game-anchor
-comparison. No authored Exact credit or runtime FP equivalence is inferred.
-
+headers, profile, recipes and historical public certificates did not change. No
+authored Exact credit or runtime FP equivalence is inferred.
 
 ### CRT complete explicit-locale wide-character conversion
 
@@ -12987,14 +12864,11 @@ error path. The output-argument stack slot is genuinely reused for the BOOL
 result; it is not an extra guessed local or ABI declaration.
 
 This helper receives explicit locale context. The separate 39-byte public
-_wctomb wrapper now has complete review through
-[independent locale call contracts](#crt-independent-locale-call-contracts-and-three-complete-owners);
+_wctomb wrapper now has complete review through [independent locale call
+contracts](#crt-independent-locale-call-contracts-and-three-complete-owners);
 its update-helper implementation remains open. Source/Exact credit and runtime
-locale/API equivalence are unchanged.
-Reproducer `.analysis/review_crt_wctomb.py` saves the whole input, both original
-fields and complete native CFG in
-`.analysis/crt-origin-review/locale/wctomb-mt-origin.json`. No source/header,
-profile, recipe or historical proof changed; no compiler cohort was needed.
+locale/API equivalence are unchanged. No source/header, profile, recipe or
+historical proof changed; no compiler cohort was needed.
 
 ### Rejected elementary sqrt input hypothesis
 
@@ -13005,15 +12879,12 @@ longest 27-byte relocation-free interval alone has no .text occurrence.
 Its full eight-byte name has no initialized .data occurrence either; the one
 matching readonly .rdata string is not a valid writable defining carrier.
 
-This eliminates that pinned input hypothesis for this target; it does not
-claim an absence of square-root behavior. EFZ's already accepted authored
-sqrt overloads remain separate, and other runtime input variants are not
-excluded by this bounded search. No masked/prefix acceptance, candidate,
-origin/boundary row or Exact credit is added. Private
-`.analysis/crt-origin-review/fp-status/sqrt-input-candidate-negative.json`
-retains input/target hashes and exact search scope. Do not transplant TH075's
-186-byte parent or its addresses into EFZ without a new target match.
-
+This eliminates that pinned input hypothesis for this target; it does not claim
+an absence of square-root behavior. EFZ's already accepted authored sqrt
+overloads remain separate, and other runtime input variants are not excluded by
+this bounded search. No masked/prefix acceptance, candidate, origin/boundary
+row or Exact credit is added. Do not transplant TH075's 186-byte parent or its
+addresses into EFZ without a new target match.
 
 ### CRT independent locale call contracts and three complete owners
 
@@ -13068,15 +12939,10 @@ its explicit argument order and locale-update guard; isdigit preserves its
 single-byte table path and multibyte classifier path, returning bit4 rather
 than a fabricated normalized boolean. Current locale/TLS state is unverified.
 
-Private reproducer `.analysis/review_crt_locale_contracts.py` saves every
-context field/status, all full scopes, native entry roots and the three strict
-all-field comparisons in
-`.analysis/crt-origin-review/locale/locale-call-contracts.json`.
-No source, shared header, profile, recipe or historical certificate changed;
-no compiler cohort or authored Exact credit is added. This closes the old
-isdigit dependency of the complete strgtold12 parser; next compare that whole
+No source, shared header, profile, recipe or historical certificate changed; no
+compiler cohort or authored Exact credit is added. This closes the old isdigit
+dependency of the complete strgtold12 parser; next compare that whole
 1,076-byte owner and its 48-byte table, not a prefix.
-
 
 ### CRT complete decimal parser and conversion consumers
 
@@ -13123,15 +12989,11 @@ returns are kept. These four full consumers add 246 bytes/fourteen fields;
 the five complete contributions total 1,322 bytes, including the 48-byte table,
 and all forty fields compare strictly. No owned tables or EH data are omitted.
 
-Reproducer `.analysis/review_crt_parser_chain.py` saves every full owner, all
-original declarations, the entire table, CFGs and consumer ordering in
-`.analysis/crt-origin-review/decimal/parser-chain-origin.json`. No source,
-header, profile, recipe or historical certificate changed; no native compiler
-cohort or authored Exact credit is added. Numeric/runtime equivalence and
-current locale state remain later phases. Output formatting still needs its
+No source, header, profile, recipe or historical certificate changed; no native
+compiler cohort or authored Exact credit is added. Numeric/runtime equivalence
+and current locale state remain later phases. Output formatting still needs its
 remaining write/allocation/dispatch identities; parser closure does not close
 that separate 2,042-byte owner.
-
 
 ### CRT complete case and decimal-point owners
 
@@ -13178,12 +13040,9 @@ converter destination independently bound at this stage. The later
 [floating-point initializer review](#crt-complete-floating-point-dispatch-and-initializer)
 proves the defining trap/table separately.
 
-Private reproducer `.analysis/review_crt_case_format.py` reuses bounded private
-helpers without replaying the previous locale owner set. It saves all context
-fields, full scope, rejected-prefix control and three strict comparisons in
-`.analysis/crt-origin-review/locale/case-format-origin.json`. No source/header,
-profile, recipe or historical certificate changed; no compiler cohort or
-authored Exact credit is added. Runtime locale/format behavior remains unverified.
+No source/header, profile, recipe or historical certificate changed; no
+compiler cohort or authored Exact credit is added. Runtime locale/format
+behavior remains unverified.
 
 ### CRT complete floating-point dispatch and initializer
 
@@ -13217,11 +13076,8 @@ stores EAX at adjust_fdiv (the real +4 member of the eight-byte loader-zeroed
 fastflag pair), conditionally calls default precision and ends with
 FNCLEX/RET. No observed runtime initialization order is inferred.
 
-Private bounded reproducer `.analysis/review_crt_float_init_complete.py`
-retains `.analysis/crt-origin-review/float-init/float-init-origin.json` with
-complete native CFGs, typed field comparisons and the shifted-carrier
-negative control. No game source, profile, historical certificate or authored
-Exact row changed, and no compiler cohort ran.
+No game source, profile, historical certificate or authored Exact row changed,
+and no compiler cohort ran.
 
 ### CRT complete output and private write helpers
 
@@ -13265,11 +13121,8 @@ pointer pair and pctype retain their prior defining evidence. The helper
 paths preserve synthetic/counting FILE behavior and otherwise the original
 flsbuf call. This does not establish runtime FILE or heap behavior.
 
-Private reproducer `.analysis/review_crt_output_complete.py` records complete
-comparisons, independent game anchors, the I/O definition and pending
-contexts in `.analysis/crt-origin-review/decimal/output-complete-origin.json`.
-Only reader-printf was rebuilt; no source, profile, historical certificate
-or authored Exact row changed.
+Only reader-printf was rebuilt; no source, profile, historical certificate or
+authored Exact row changed.
 
 ### Video exact remapped line
 
@@ -13324,9 +13177,6 @@ and the optional debug callback state initially remained open. The
 binds the first three; the banner's debug cell is still pending. TH075 R120
 supplies the dependency map, not EFZ addresses or bytes.
 
-Private reproducer `.analysis/review_crt_error_messages.py` records complete
-literals and data, the rejected suffix, the lookup comparison and all pending
-context fields in `.analysis/crt-origin-review/error-messages/error-messages-origin.json`.
 No compiler cohort, source/header, recipe, or authored Exact credit changed.
 
 ### CRT GUI startup state and fatal exit owners
@@ -13379,11 +13229,9 @@ pending debug callback field. It supplies call identity, not code origin,
 to the fatal wrappers. No runtime behavior or callback execution is inferred.
 
 TH075 R120 is the dependency reference. TH105's VC8 crtMessageBoxA shape is
-different (445 bytes) and supplies no EFZ binding. The private bounded
-`.analysis/review_crt_exit_chain.py` retains all fields, local scope roots,
-data and negative controls in `.analysis/crt-origin-review/exit/exit-chain-origin.json`.
-The existing game startup object was compared without rebuilding; no other
-unit, recipe or certificate was changed.
+different (445 bytes) and supplies no EFZ binding. The existing game startup
+object was compared without rebuilding; no other unit, recipe or certificate
+was changed.
 
 ### CRT complete environment, argv and exception-filter owners
 
@@ -13431,9 +13279,6 @@ verified against native loader-zero geometry, not guessed raw zero cells.
 The wincmdln context binds four of five fields but its one-byte empty
 literal placement is still open; any arbitrary zero is not sufficient.
 
-Private bounded reproducer `.analysis/review_crt_environment_chain.py`
-records all typed fields, context and storage evidence in
-`.analysis/crt-origin-review/environment/environment-chain-origin.json`.
 No game source, unit recipe, or historical certificate changed.
 
 ### CRT complete heap startup and small-block owners
@@ -13477,11 +13322,8 @@ prolog or lock/unlock and does not give heap_alloc or the public malloc
 implementation origin credit. No allocation behavior was observed at runtime.
 
 TH075's heap origin review gives independently useful source topology and
-COMMON evidence; its linked addresses are not used. Private reproducer
-`.analysis/review_crt_heap_chain.py` records complete comparisons, actual
-defining storage and pending scope/call fields in
-`.analysis/crt-origin-review/heap/heap-chain-origin.json`. No source or
-profile changed and no compiler ran for this library review.
+COMMON evidence; its linked addresses are not used. No source or profile
+changed and no compiler ran for this library review.
 
 ### CRT complete unwind and frame registration owners
 
@@ -13526,8 +13368,6 @@ now permits checking the whole prolog. The stricter ordinary CFG decoder
 still rejects FS access; it is enabled only for these reviewed vendor
 bodies, and the real RET 4 cleanup is included where present.
 
-Private reproducer `.analysis/review_crt_unwind_chain.py` records the full
-comparisons in `.analysis/crt-origin-review/unwind/unwind-chain-origin.json`.
 No compiler, source/profile change, or certificate refresh was needed.
 
 ### CRT complete lock definitions and exit wrappers
@@ -13571,10 +13411,8 @@ The six-byte finally body at 00777EFF belongs to onexit, not a new function.
 The onexit implementation and its table growth still require complete
 data/allocator closure; the recorded scope is not a substitute.
 
-TH075 R120 is useful source topology; none of its linked VAs is reused.
-Private reproducer `.analysis/review_crt_lock_chain.py` retains byte and
-scope comparisons and the duplicate-wrapper control in
-`.analysis/crt-origin-review/locks/lock-chain-origin.json`. No compiler ran.
+TH075 R120 is useful source topology; none of its linked VAs is reused. No
+compiler ran.
 
 ### CRT complete allocation and new-handler owners
 
@@ -13616,11 +13454,8 @@ loader zero-fill, not claimed runtime values. The actual optional callback
 is not an independently resolved application implementation.
 
 TH075 R120/R121 gives the comparable allocator/scope topology. No foreign
-address or binary byte is used to fill an EFZ field. Private bounded
-reproducer `.analysis/review_crt_allocator_chain.py` records byte, scope
-and defining storage comparisons in
-`.analysis/crt-origin-review/allocator/allocator-chain-origin.json`.
-No compiler, source or profile change was needed.
+address or binary byte is used to fill an EFZ field. No compiler, source or
+profile change was needed.
 
 ### CRT complete onexit registration and table operations
 
@@ -13650,10 +13485,7 @@ This proves one registration, not the complete linked initialization range.
 Doexit's terminal arrays and cinit's other callbacks remain open.
 
 TH075 R120/R121 supplies the corresponding vendor source graph, not EFZ
-bindings. Private reproducer `.analysis/review_crt_onexit_chain.py` records
-the full code, scope, storage and registration proof in
-`.analysis/crt-origin-review/onexit/onexit-chain-origin.json`. No compiler
-ran, and no authored source or Exact entry changed.
+bindings. No compiler ran, and no authored source or Exact entry changed.
 
 ### CRT complete stdio storage and lowio initialization
 
@@ -13698,10 +13530,7 @@ stdio initializer's complete four-byte .CRT$XIC contribution locates
 uniquely at 0078F024, with all field bytes exact. This does not prove the
 neighboring termination contribution or current loaded handle/FILE contents.
 
-Private reproducer `.analysis/review_crt_stdio_state.py` records code,
-complete FILE data, loader-zero storage, close context and registration in
-`.analysis/crt-origin-review/stdio/stdio-state-origin.json`. No source,
-native cohort or historical certificate changed.
+No source, native cohort or historical certificate changed.
 
 ### CRT complete lowio handle seek write and close owners
 
@@ -13750,8 +13579,6 @@ the selected 475-byte MT read body and two ambiguous layout candidates for
 its generic 171-byte wrapper. Neither is accepted as an EFZ read identity.
 This bounded check does not exclude a different linked read implementation.
 
-Private reproducer `.analysis/review_crt_lowio_chain.py` retains typed
-code/scope comparisons in `.analysis/crt-origin-review/lowio/lowio-chain-origin.json`.
 No compiler or whole-cohort replay was needed.
 
 ### CRT complete stdio shutdown and process exit
@@ -13791,10 +13618,8 @@ the original reverse onexit loop, full scope with its actual finally entry, both
 ranges and both return/termination modes. This does not close the startup
 XI/XC arrays or assign origins to arbitrary registered callbacks.
 
-Reference topology: TH075 stream finalization and R120/R121. Private
-`.analysis/review_crt_stdio_exit.py` retains complete code, scopes, typed
-tail and ranges in `.analysis/crt-origin-review/stdio-exit/stdio-exit-origin.json`.
-No compiler replay or historical certificate refresh was needed.
+Reference topology: TH075 stream finalization and R120/R121. No compiler replay
+or historical certificate refresh was needed.
 
 ### CRT complete cinit and RTC registrations
 
@@ -13829,9 +13654,6 @@ registrations do not imply a runnable product or runtime execution.
 TH075 R125 supplies the comparable source subsection topology, not EFZ
 addresses or its different set of startup callbacks.
 
-Private `.analysis/review_crt_initializers.py` retains the comparisons,
-all actual source records and negative controls in
-`.analysis/crt-origin-review/initializers/initializer-origin.json`.
 No source, recipe, public certificate or authored Exact ledger changed.
 
 ### CRT complete thread startup and FLS teardown
@@ -13869,11 +13691,8 @@ freetlocinfo context is anchored by free and all three complete locale
 release calls; its unresolved international descriptors and refcounts
 still prevent its implementation acceptance.
 
-TH075 R122 supports the topology, not EFZ's bytes or addresses.
-Private `.analysis/review_crt_thread_runtime.py` records whole scopes,
-code, fallback literals and storage in
-`.analysis/crt-origin-review/thread/thread-runtime-origin.json`.
-No compiler replay was needed.
+TH075 R122 supports the topology, not EFZ's bytes or addresses. No compiler
+replay was needed.
 
 ### CRT complete NLS and codepage bridges
 
@@ -13895,13 +13714,10 @@ caches each match their own BSS extent. The eight-byte wide conversion
 buffer at `007B1738` has real +0 and one-past +8 operands; +8 does not
 rebind the buffer to the neighboring locale-info flavor cache.
 
-The prior whole locale-update call contract at `0077D904` binds the
-string wrappers' calls, not the updater's implementation. The TH075
-R123/R135 dependency topology helped locate the right VC7.1 input;
-TH105's patched VC8 archive is not EFZ byte evidence. Local reproducer:
-`.analysis/review_crt_nls_chain.py`, with complete comparison results at
-`.analysis/crt-origin-review/nls/nls-chain-origin.json`. No authored
-source or Exact credit changes.
+The prior whole locale-update call contract at `0077D904` binds the string
+wrappers' calls, not the updater's implementation. The TH075 R123/R135
+dependency topology helped locate the right VC7.1 input; TH105's patched VC8
+archive is not EFZ byte evidence. No authored source or Exact credit changes.
 
 ### CRT complete multibyte state and codepage selection
 
@@ -13915,13 +13731,11 @@ contexts; the previously proved NLS functions bind the case-map and
 collation calls. `__mbulinfo` is a complete 12-byte COMMON even though the
 copy in the public setter uses five entries.
 
-The thread updater at `0077E346` is 111 bytes, not 99. Its full scope
-enters at `0077E3A9`, and its normal path enters the shared cleanup at
-`0077E3AC`; the latter is no longer counted as a separate function.
-Both the updater and public-setter scopes match in full. Local reproducer
-`.analysis/review_crt_multibyte_chain.py` records complete comparisons
-under `.analysis/crt-origin-review/multibyte/`. This is vendor provenance,
-not authored Exact or runtime equivalence.
+The thread updater at `0077E346` is 111 bytes, not 99. Its full scope enters at
+`0077E3A9`, and its normal path enters the shared cleanup at `0077E3AC`; the
+latter is no longer counted as a separate function. Both the updater and
+public-setter scopes match in full. This is vendor provenance, not authored
+Exact or runtime equivalence.
 
 ### CRT complete locale qualification and expansion
 
@@ -13942,12 +13756,9 @@ literal sections before replaying the tables. The expander's two
 initialized caches use the existing 403-byte carrier; its ID/codepage
 cache uses the entire 12-byte BSS at `007B1578` with real +0/+8 fields.
 
-TH075 R136 provides the dependency map, not target placement. The EFZ
-reproducer `.analysis/review_crt_locale_qualification.py` compares the
-complete pinned definitions and writes results under
-`.analysis/crt-origin-review/locale-qualification/`. Locale construction
-and thread-locale release are separate from qualification; no authored
-Exact credit changes.
+TH075 R136 provides the dependency map, not target placement. Locale
+construction and thread-locale release are separate from qualification; no
+authored Exact credit changes.
 
 ### CRT complete locale construction and thread update
 
@@ -13968,10 +13779,8 @@ initializer; the duplicate value inside the default locale carrier
 is an existing inline field, not the exported pointer. Existing time,
 CTYPE, lconv and nlsdata defaults were retained whole.
 
-Local replay: `.analysis/review_crt_locale_construction.py`; results
-under `.analysis/crt-origin-review/locale-construction/`. This closes
-these vendor implementations, not the full category dispatch or linked
-CRT/runtime behavior. No authored Exact credit changes.
+This closes these vendor implementations, not the full category dispatch or
+linked CRT/runtime behavior. No authored Exact credit changes.
 
 ### CRT complete mutable environment and MBCS search
 
@@ -13991,9 +13800,6 @@ separate success entry at `00786190` and the eleven source-emitted alignment
 bytes are covered by the full narrow-search comparison. The old combined
 row now describes only `_mbschr`; the narrow section is auxiliary evidence,
 not extra source or Exact credit.
-
-Use `.analysis/review_crt_mutable_environment.py`; full results are under
-`.analysis/crt-origin-review/mutable-environment/`.
 
 ### CRT complete timezone and time formatting
 
@@ -14016,9 +13822,7 @@ its post-return EH island, localized fallback and actual recursive call to
 assumed. TH075 R131/R137 supply topology, not addresses; TH105's VC8
 `isindst_nolock` is a distinct body.
 
-Local reproducer `.analysis/review_crt_timezone_and_format.py`, full
-comparisons under `.analysis/crt-origin-review/timezone-format/`. No
-linked runtime or authored Exact claim follows.
+No linked runtime or authored Exact claim follows.
 
 ### CRT time, scalar delete and shared floating error entry
 
@@ -14030,12 +13834,10 @@ archive forwarder to `_free` at `00779068`, consistent with the independent
 Scene9 call proof. The two entries are not aliases for one function body.
 
 The 23-byte `__startTwoArgErrorHandling` at `00779C10` has its own COFF
-function extent. Acceptance uses the whole 83-byte two-entry section,
-including its real transfer into `00779C30`, the established one-argument
-tail and the independently bound `__87except` field. It does not treat
-23 matching prefix bytes as a complete implementation. The two own
-extents do not overlap. Local comparison: `.analysis/review_crt_remaining_small_entries.py`;
-results under `.analysis/crt-origin-review/small-entries/`.
+function extent. Acceptance uses the whole 83-byte two-entry section, including
+its real transfer into `00779C30`, the established one-argument tail and the
+independently bound `__87except` field. It does not treat 23 matching prefix
+bytes as a complete implementation. The two own extents do not overlap.
 
 ### CRT complete security cookie and failure path
 
@@ -14048,15 +13850,13 @@ transfer enters `007781AB`; the failure extent is 49 bytes including its
 source terminal INT3 at `007781DB`, not the provisional 48. The 328-byte
 handler likewise includes its terminal trap and both EH entries.
 
-All nine literal sections and the actual four-byte handler cell are bound.
-Two complete neighboring setters corroborate the `_user_handler` address;
-identical setter bodies do not by themselves distinguish their names.
-The difference between original initialized state and a registered runtime
-callback is preserved. The unrelated `__adbgmsg` cell is placed by the separate
+All nine literal sections and the actual four-byte handler cell are bound. Two
+complete neighboring setters corroborate the `_user_handler` address; identical
+setter bodies do not by themselves distinguish their names. The difference
+between original initialized state and a registered runtime callback is
+preserved. The unrelated `__adbgmsg` cell is placed by the separate
 [debug-banner proof](#crt-complete-debug-banner-and-bss-placement). This does
-not establish runtime failure behavior or authored Exact credit. Local reproducer:
-`.analysis/review_crt_security_entries.py`, results under
-`.analysis/crt-origin-review/security/`.
+not establish runtime failure behavior or authored Exact credit.
 
 ### CRT linked time, classification and failure entries
 
@@ -14069,24 +13869,22 @@ existing pinned CRT links. The real LC_TIME callback field selects the time
 initializer, and the getters bind the complete 1,284-byte array contribution
 and its eight-byte pointer carrier. Swapping those pointer destinations fails.
 
-The four secfail contributions preserve their source and linked order after
-the independently bound security handler. The complete handler and both
-scope entries are also checked in the links. The two identical setter bodies
-are distinguished by pinned object/link order, not by a native setter caller;
-they use the private BSS cell independently found through the handler reader.
+The four secfail contributions preserve their source and linked order after the
+independently bound security handler. The complete handler and both scope
+entries are also checked in the links. The two identical setter bodies are
+distinguished by pinned object/link order, not by a native setter caller; they
+use the private BSS cell independently found through the handler reader.
 Calling the neighboring setter instead of the actual handler fails the wrapper
-comparison. The one following INT3 is outside the setter. Local verifier:
-`.analysis/crt-781558/verify.py`. No probe was executed; no authored Exact
-credit or complete runtime behavior is implied.
+comparison. The one following INT3 is outside the setter. No probe was
+executed; no authored Exact credit or complete runtime behavior is implied.
 
 ### CRT complete STRINGTOLD conversion entry
 
 `___STRINGTOLD` at `007834D2` is its own 76-byte COFF function, not part of
 `___strgtold12`'s table or alignment. All four original fields and complete
 code match: the 1,076-byte parser including its table, `__ld12told`, the
-initialized cookie and its complete checker. The source spelling comes
-from the pinned parser member. Local proof: `.analysis/review_crt_stringtold.py`
-and `.analysis/crt-origin-review/small-entries/stringtold-origin.json`.
+initialized cookie and its complete checker. The source spelling comes from the
+pinned parser member.
 
 ### CRT complete locale category dispatch
 
@@ -14101,14 +13899,12 @@ inventory or authored Exact credits.
 
 All six callbacks are bound through their actual source definitions and
 complete 12-byte records. The full 72-byte category carrier at `0078F678`
-matches all 17 fields, not just the locale-name pointers. The complete
-383-byte readonly CTYPE compatibility and first-character carrier includes
-both actual interior symbols, and separate constructor/interpreter contexts
-bind the real initialized `__lc_clike`. Lookup includes complete aligned
-separator and category literals; the full `memcmp` and four adjoining CTYPE
-accessors are independently compared. Local proof:
-`.analysis/review_crt_locale_category.py`, with results under
-`.analysis/crt-origin-review/locale-category/`.
+matches all 17 fields, not just the locale-name pointers. The complete 383-byte
+readonly CTYPE compatibility and first-character carrier includes both actual
+interior symbols, and separate constructor/interpreter contexts bind the real
+initialized `__lc_clike`. Lookup includes complete aligned separator and
+category literals; the full `memcmp` and four adjoining CTYPE accessors are
+independently compared.
 
 ### CRT complete debug banner and BSS placement
 
@@ -14130,11 +13926,8 @@ placement predicts `__adbgmsg` at `007B1308` before reading the original
 banner field. Substituting the neighboring zero-filled alignment address
 `007B130C` fails strict comparison.
 
-The control DLLs are not run and are not reconstructed game products.
-Use `.analysis/review_adbgmsg_layout.py` and
-`.analysis/review_crt_banner_complete.py`; logs and full comparison are in
-`.analysis/crt-origin-review/banner-layout/`. No callback registration,
-linked-product or authored Exact credit is inferred.
+The control DLLs are not run and are not reconstructed game products. No
+callback registration, linked-product or authored Exact credit is inferred.
 
 ### PE Load Configuration and linked SafeSEH
 
@@ -14148,15 +13941,14 @@ The two records are emitted from the original `.sxdata` symbol indices:
 `__unwind_handler` in `exsup.obj`. Both handlers' complete native definitions
 were already compared and independently bound at `00779538` and `0077E6E4`.
 
-The probe places the handler table 24 bytes before the import descriptors.
-The same placement from the verified native import boundary predicts
-`0078DF00`, without reading the native Load Configuration's table pointer.
-Both sorted handler RVAs and all 16 following alignment bytes match.
-A handler-only link omitting the startup member produces one entry, not two.
-A four-byte table shift and a one-byte handler-RVA shift also fail. Retained
-private reproduction and full field report: `.analysis/pe-load-config`.
-This verifies these linked records, not runtime exception behavior or the
-full image link. The intervening CodeView record is separate.
+The probe places the handler table 24 bytes before the import descriptors. The
+same placement from the verified native import boundary predicts `0078DF00`,
+without reading the native Load Configuration's table pointer. Both sorted
+handler RVAs and all 16 following alignment bytes match. A handler-only link
+omitting the startup member produces one entry, not two. A four-byte table
+shift and a one-byte handler-RVA shift also fail. This verifies these linked
+records, not runtime exception behavior or the full image link. The intervening
+CodeView record is separate.
 
 ### PE CodeView placement and PDB identity
 
@@ -14181,10 +13973,10 @@ build timestamp. This is layout and option evidence, not full reproduction
 of either original record.
 
 A bounded workspace scan following the TH075 identity method parsed 3,176
-unique PDBs without a GUID/age match; three older non-MSF7 VC4 files were
-not interpreted. TH105's distinct PDB identity is likewise not evidence
-of EFZ private symbols. The scan does not rule out an external original.
-Local probes and complete report: `.analysis/pe-codeview/`. No probe was run.
+unique PDBs without a GUID/age match; three older non-MSF7 VC4 files were not
+interpreted. TH105's distinct PDB identity is likewise not evidence of EFZ
+private symbols. The scan does not rule out an external original. No probe was
+run.
 
 ### CRT complete canonical GUI PE entry
 
@@ -14212,7 +14004,5 @@ remain in the complete comparison. This is entry and registration closure,
 not linked Windows product, global SafeSEH, runtime or portability evidence.
 
 TH075 R126 supplies the analogous startup graph; its game entry address and
-registration ordering are not used. Private `.analysis/review_crt_pe_entry.py`
-retains the original-bound comparisons and the wrong-zero negative control
-in `.analysis/crt-origin-review/pe-entry/pe-entry-origin.json`. No source,
-profile, recipe or certificate changed.
+registration ordering are not used. No source, profile, recipe or certificate
+changed.
