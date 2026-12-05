@@ -14,10 +14,10 @@ void Scene3::ResolvePushboxes()
     {
         locals.first = this->TransformPoseBox(
             this->secondary[0] != 0 ? (SecondaryPose *)((int)this->secondary[0] + 8) : 0,
-            &this->secondary[0]->sequences[this->secondary[0]->field0008].data[this->secondary[0]->field000a].bodyBox);
+            &this->secondary[0]->sequences[this->secondary[0]->actionState].data[this->secondary[0]->animationFrame].bodyBox);
         locals.second = this->TransformPoseBox(
             this->secondary[1] != 0 ? (SecondaryPose *)((int)this->secondary[1] + 8) : 0,
-            &this->secondary[1]->sequences[this->secondary[1]->field0008].data[this->secondary[1]->field000a].bodyBox);
+            &this->secondary[1]->sequences[this->secondary[1]->actionState].data[this->secondary[1]->animationFrame].bodyBox);
     }
     // Leave the boundary tests as discarded conditional expressions. VC7.1
     // places their compiler-generated temporaries after the pose-box returns;

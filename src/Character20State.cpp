@@ -8,21 +8,21 @@ void Character20::Slot06()
         __declspec(align(4)) unsigned short animationFrameCount;
         __declspec(align(4)) unsigned short frameDuration;
     } timing;
-    timing.frameDuration = patterns[field0008].frames[field000a].duration;
-    timing.animationFrameCount = patterns[field0008].count;
+    timing.frameDuration = patterns[actionState].frames[animationFrame].duration;
+    timing.animationFrameCount = patterns[actionState].count;
     ResetLocalEffectSpawn(&effect);
 
-    switch (field0008) {
+    switch (actionState) {
     default: // Native 0x00642A6C, first 123-byte default handler
         dashMomentumFlag = 0;
         velocityX = 0.0;
         velocityY = 0.0;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = 0;
         }
         return;
 
@@ -30,12 +30,12 @@ void Character20::Slot06()
         dashMomentumFlag = 0;
         velocityX = 0.6;
         velocityY = 0.0;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = 0;
         }
         return;
 
@@ -43,12 +43,12 @@ void Character20::Slot06()
         dashMomentumFlag = 0;
         velocityX = -0.6;
         velocityY = 0.0;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = 0;
         }
         return;
 
@@ -57,22 +57,22 @@ void Character20::Slot06()
         velocityY = 0.0;
         dashMomentumFlag = 0;
         FaceOpponent();
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = 0;
         }
         return;
 
     case 4: // Kano original 0x00642C60: jump and distinct dash-carry timing
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             if ((unsigned char)dashMomentumFlag == 0)
                 FaceOpponent();
             velocityX = 0.0;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             gravity = 0.025;
             velocityY = -2.2;
             if ((unsigned char)dashMomentumFlag == 1) {
@@ -80,32 +80,32 @@ void Character20::Slot06()
                 dashMomentumFlag = 0;
             }
         }
-        if (field000a > 2)
+        if (animationFrame > 2)
             velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 3) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 3) {
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
 
     case 5: // Native-checked Kano from original block 0x005E89F4: forward jump with a two-frame loop
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             if ((unsigned char)dashMomentumFlag == 0) FaceOpponent();
             velocityX = 0.0;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             gravity = 0.025;
             velocityY = -2.2;
             velocityX = 0.7;
@@ -114,55 +114,55 @@ void Character20::Slot06()
                 dashMomentumFlag = 0;
             }
         }
-        if (field000a > 2) velocityY += gravity;
+        if (animationFrame > 2) velocityY += gravity;
 
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
 
-        if (positionY + velocityY >= 0.0 && field000a > 3) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 3) {
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
 
     case 6: // Native-checked Kano from original block 0x005E8B61: backward jump with a two-frame loop
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             if ((unsigned char)dashMomentumFlag == 0) FaceOpponent();
             velocityX = 0.0;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             gravity = 0.025;
             velocityY = -2.2;
             velocityX = -0.7;
             // Unlike case 5, this direction has no dashMomentumFlag override.
         }
-        if (field000a > 2) velocityY += gravity;
+        if (animationFrame > 2) velocityY += gravity;
 
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
 
-        if (positionY + velocityY >= 0.0 && field000a > 3) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 3) {
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
@@ -172,12 +172,12 @@ void Character20::Slot06()
         velocityY = 0.0;
         dashMomentumFlag = 0;
         FaceOpponent();
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
@@ -188,12 +188,12 @@ void Character20::Slot06()
         velocityY = 0.0;
         dashMomentumFlag = 0;
         FaceOpponent();
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -202,18 +202,18 @@ void Character20::Slot06()
     case 9: // Native-checked Kano from sibling pattern 0x005E8DC3: airborne fall and landing reset
         velocityY += gravity;
         dashMomentumFlag = 0;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = 0; // Repeat this animation while in the air.
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = 0; // Repeat this animation while in the air.
             }
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             pendingContextSoundSlot = 9;
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
@@ -223,14 +223,14 @@ void Character20::Slot06()
         velocityY = 0.0;
         dashMomentumFlag = 0;
         FaceOpponent();
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
                 // The original tests inputY (+0x189) after selecting state 0.
-                field0008 = 0;
-                if (inputY == 1) field0008 = 3;
+                actionState = 0;
+                if (inputY == 1) actionState = 3;
                 ResetPose();
             }
         }
@@ -238,7 +238,7 @@ void Character20::Slot06()
 
     case 14: // Native-checked Kano aerial state based on original disassembly 0x005E8F1F: upward launch and landing recovery
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             gravity = 0.025;
             velocityY = -2.2;
             velocityX = 0.0;
@@ -248,27 +248,27 @@ void Character20::Slot06()
             }
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 3) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 3) {
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
 
     case 15: // Native-checked Kano aerial state based on original disassembly 0x005E902E: forward aerial launch
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             gravity = 0.025;
             velocityY = -2.2;
             velocityX = 0.7;
@@ -278,27 +278,27 @@ void Character20::Slot06()
             }
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 3) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 3) {
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
 
     case 16: // Native-checked Kano aerial state based on original disassembly 0x005E913B: backward aerial launch
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             gravity = 0.025;
             velocityY = -2.2;
             velocityX = -0.7;
@@ -306,48 +306,48 @@ void Character20::Slot06()
                 dashMomentumFlag = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 3) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 3) {
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
 
     case 47: // Kano native branch based on original block 0x005E9248: low aerial strike / ground contact
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX = 0.0;
             gravity = 0.035;
         }
         velocityY += gravity;
-        if (positionY + velocityY > 0.0 && field000a < 2) {
-            field000c = 0;
-            field000a = 2;
+        if (positionY + velocityY > 0.0 && animationFrame < 2) {
+            frameTick = 0;
+            animationFrame = 2;
             pendingContextSoundSlot = 7;
             positionY = 0.0;
             velocityY = 0.0;
             gravity = 0.0;
             velocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 2) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 2) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
-            if (field000a >= timing.animationFrameCount) {
-                --field000a;
+            if (animationFrame >= timing.animationFrameCount) {
+                --animationFrame;
             }
         }
         return;
@@ -357,7 +357,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
             if (field0120 != 0) {
@@ -378,13 +378,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
-                if (inputY == 1) field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
+                if (inputY == 1) actionState = 3;
                 ResetPose();
             }
         }
@@ -395,7 +395,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
             if (field0120 != 0) {
@@ -416,13 +416,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
-                if (inputY == 1) field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
+                if (inputY == 1) actionState = 3;
                 ResetPose();
             }
         }
@@ -433,7 +433,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
             if (field0120 != 0) {
@@ -454,13 +454,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
-                if (inputY == 1) field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
+                if (inputY == 1) actionState = 3;
                 ResetPose();
             }
         }
@@ -471,7 +471,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
             if (field0120 != 0) {
@@ -490,13 +490,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
-                if (inputY == 1) field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
+                if (inputY == 1) actionState = 3;
                 ResetPose();
             }
         }
@@ -507,7 +507,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
             if (field0120 != 0) {
@@ -526,13 +526,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
-                if (inputY == 1) field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
+                if (inputY == 1) actionState = 3;
                 ResetPose();
             }
         }
@@ -542,7 +542,7 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.6;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
             if (field0120 != 0) {
@@ -561,13 +561,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
-                if (inputY == 1) field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
+                if (inputY == 1) actionState = 3;
                 ResetPose();
             }
         }
@@ -578,7 +578,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 10);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.1;
             if (field0120 != 0) {
@@ -597,13 +597,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
                 // Unlike cases 50-55, this recovery always chooses crouch.
-                field0008 = 3;
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -614,7 +614,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 15);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.5;
             if (field0120 != 0) {
@@ -633,13 +633,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
                 // Unlike cases 50-55, this recovery always chooses crouch.
-                field0008 = 3;
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -650,7 +650,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 20);
             velocityX = (2.0 - (*opponentSlot)->comboDamageScale / 10000.0) * -1.8;
             if (field0120 != 0) {
@@ -669,13 +669,13 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
                 // Unlike cases 50-55, this recovery always chooses crouch.
-                field0008 = 3;
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -685,7 +685,7 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
@@ -697,29 +697,29 @@ void Character20::Slot06()
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -729,7 +729,7 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
@@ -741,29 +741,29 @@ void Character20::Slot06()
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -773,7 +773,7 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
@@ -785,29 +785,29 @@ void Character20::Slot06()
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -817,36 +817,36 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -856,36 +856,36 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = knockbackVelocityY;
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -895,12 +895,12 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a > 0 && CollisionSide() != 0) {
-            field0008 = 70;
+        if (animationFrame > 0 && CollisionSide() != 0) {
+            actionState = 70;
             ResetPose();
             return;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
@@ -912,29 +912,29 @@ void Character20::Slot06()
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -944,12 +944,12 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a > 0 && CollisionSide() != 0) {
-            field0008 = 70;
+        if (animationFrame > 0 && CollisionSide() != 0) {
+            actionState = 70;
             ResetPose();
             return;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
@@ -961,29 +961,29 @@ void Character20::Slot06()
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -993,41 +993,41 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a > 0 && CollisionSide() != 0) {
-            field0008 = 70;
+        if (animationFrame > 0 && CollisionSide() != 0) {
+            actionState = 70;
             ResetPose();
             return;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = velocityY * 0.75 + knockbackVelocityY;
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -1037,41 +1037,41 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a > 0 && CollisionSide() != 0) {
-            field0008 = 70;
+        if (animationFrame > 0 && CollisionSide() != 0) {
+            actionState = 70;
             ResetPose();
             return;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = knockbackVelocityY;
             gravity = 0.032;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -1084,26 +1084,26 @@ void Character20::Slot06()
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
         velocityY = knockbackVelocityY;
-        ++field000c;
+        ++frameTick;
         if (CollisionSide() != 0) {
-            field0008 = 70;
+            actionState = 70;
             ResetPose();
             return;
         }
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -1116,21 +1116,21 @@ void Character20::Slot06()
         meter = (short)(meter + 3);
         velocityX = knockbackVelocityX;
         velocityY = knockbackVelocityY;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -1140,7 +1140,7 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0 && field3138 == 0) {
+        if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             meter = (short)(meter + 30);
             ++field3138;
             airActionLockFrames = (short)(airActionLockFrames + 120);
@@ -1157,21 +1157,21 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = 0;
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -1181,36 +1181,36 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             velocityX = knockbackVelocityX;
             velocityY = knockbackVelocityY;
             gravity = 0.072;
         }
         if (velocityY <= 0.0) {
-            field000a = 1;
-            field000c = 0;
+            animationFrame = 1;
+            frameTick = 0;
         }
-        if (velocityY >= 0.0 && field000a <= 1) {
-            field000a = 2;
-            field000c = 0;
+        if (velocityY >= 0.0 && animationFrame <= 1) {
+            animationFrame = 2;
+            frameTick = 0;
         }
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -1229,14 +1229,14 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 7;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 7;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1256,14 +1256,14 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 7;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 7;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1283,12 +1283,12 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -1299,7 +1299,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             if (field0120 != 0) {
                 field0118 -= 30.0;
@@ -1320,14 +1320,14 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 7;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 7;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1339,7 +1339,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             if (field0120 != 0) {
                 field0118 -= 30.0;
@@ -1360,14 +1360,14 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 7;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 7;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1379,7 +1379,7 @@ void Character20::Slot06()
             field0118 -= 0.6;
         }
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             meter = (short)(meter + 30);
             if (field0120 != 0) {
                 field0118 -= 30.0;
@@ -1400,12 +1400,12 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -1415,11 +1415,11 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             effect.type = 499;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             EmitLocalEffect(&effect);
             meter = (short)(meter + 30);
@@ -1432,21 +1432,21 @@ void Character20::Slot06()
         if (velocityX > 0.0) {
             velocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                --field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                --animationFrame;
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a == 1) {
+        if (positionY + velocityY >= 0.0 && animationFrame == 1) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
@@ -1456,51 +1456,51 @@ void Character20::Slot06()
         if (field0120 != 0) {
             field0118 -= 0.8;
         }
-        if (field000a == 0 && field000c == 0 && field3138 == 0) {
+        if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             pendingContextSoundSlot = 30;
             velocityY = -0.45;
             velocityX = -0.1;
             ++field3138;
             meter = (short)(meter + 30);
         }
-        if (field000a == 4 && field000c == 0) {
+        if (animationFrame == 4 && frameTick == 0) {
             velocityX = knockbackVelocityX;
             velocityY = knockbackVelocityY;
             gravity = 0.032;
         }
-        if (velocityY > 0.0 && field000a == 4) {
-            field000a = 5;
-            field000c = 0;
+        if (velocityY > 0.0 && animationFrame == 4) {
+            animationFrame = 5;
+            frameTick = 0;
         }
-        if (field000a > 3) {
+        if (animationFrame > 3) {
             velocityY += gravity;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 4 && field3138 < 8) {
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 4 && field3138 < 8) {
+                animationFrame = 0;
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
-        if (positionY + velocityY >= 0.0 && field000a > 4) {
+        if (positionY + velocityY >= 0.0 && animationFrame > 4) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
         return;
 
     case 83: // Native-reviewed Kano: special hit reaction 0x005EC9D9: airborne ground-impact recovery
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
@@ -1508,7 +1508,7 @@ void Character20::Slot06()
                 effect.group = 0;
                 effect.layer = 0;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
@@ -1521,31 +1521,31 @@ void Character20::Slot06()
             meter = (short)(meter + 30);
         }
         velocityY += 0.04;
-        if (field000a == 0 && velocityY + positionY > 0.0) {
+        if (animationFrame == 0 && velocityY + positionY > 0.0) {
             positionY = 0.0;
             velocityY = 0.0;
-            field000c = 0;
-            field000a = 1;
+            frameTick = 0;
+            animationFrame = 1;
             return;
         }
-        if (field000a == 1) {
+        if (animationFrame == 1) {
             velocityX += 0.01;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             velocityX = -2.0;
         }
-        if (field000a > 1) {
+        if (animationFrame > 1) {
             velocityX += 0.06;
         }
         if (velocityX > 0.0) {
             velocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 FaceOpponent();
             }
@@ -1553,7 +1553,7 @@ void Character20::Slot06()
         return;
 
     case 84: // Native-reviewed Kano: special hit reaction 0x005ECC1E: independent ground-impact recovery
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
@@ -1561,7 +1561,7 @@ void Character20::Slot06()
                 effect.group = 0;
                 effect.layer = 0;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
@@ -1574,31 +1574,31 @@ void Character20::Slot06()
             meter = (short)(meter + 30);
         }
         velocityY += 0.04;
-        if (field000a == 0 && velocityY + positionY > 0.0) {
+        if (animationFrame == 0 && velocityY + positionY > 0.0) {
             positionY = 0.0;
             velocityY = 0.0;
-            field000c = 0;
-            field000a = 1;
+            frameTick = 0;
+            animationFrame = 1;
             return;
         }
-        if (field000a == 1) {
+        if (animationFrame == 1) {
             velocityX += 0.01;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             velocityX = -2.0;
         }
-        if (field000a > 1) {
+        if (animationFrame > 1) {
             velocityX += 0.06;
         }
         if (velocityX > 0.0) {
             velocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 FaceOpponent();
             }
@@ -1606,7 +1606,7 @@ void Character20::Slot06()
         return;
 
     case 85: // Native-reviewed Kano: special hit reaction 0x005ECE63: direct airborne knockback and landing
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
@@ -1614,7 +1614,7 @@ void Character20::Slot06()
                 effect.group = 0;
                 effect.layer = 0;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
@@ -1627,12 +1627,12 @@ void Character20::Slot06()
             meter = (short)(meter + 30);
         }
         velocityY += 0.04;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 FaceOpponent();
             }
@@ -1640,17 +1640,17 @@ void Character20::Slot06()
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
         return;
 
     case 86: // Native-reviewed Kano: special hit reaction 0x005ED036: one-shot lift and landing recoil
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             if (field3144 == 0) {
                 effect.type = 0x1f0;
                 effect.x = (double)(int)positionX;
@@ -1658,7 +1658,7 @@ void Character20::Slot06()
                 effect.group = 0;
                 effect.layer = 0;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 field3144 = 1;
             }
@@ -1676,61 +1676,61 @@ void Character20::Slot06()
         }
         // 0x00787DA8 holds 0.06, not the 0.04 used by state 85.
         velocityY += 0.06;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = 0;
             }
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
             if (knockdownOnLanding != 0) {
-                field0008 = 0x61;
+                actionState = 0x61;
                 ResetPose();
             } else {
-                field0008 = 0x62;
+                actionState = 0x62;
                 ResetPose();
             }
         }
         return;
 
     case 87: // Native-reviewed Kano: special hit reaction 0x005ED218: fixed-position effect and idle return
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             effect.type = 0x1ef;
             effect.x = 60.0;
             effect.y = 40.0;
             effect.payload = 1;
-            effect.flag0018 = 1;
+            effect.direction = 1;
             effect.group = 0;
             effect.layer = 0;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 96: // Native-reviewed Kano wake-up or impact 0x005ED2CB: stand/crouch wakeup timing
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             // Face one frame before the animation ends, not at the end.
-            if (field000a == timing.animationFrameCount - 1) {
+            if (animationFrame == timing.animationFrameCount - 1) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 7;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 7;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1740,7 +1740,7 @@ void Character20::Slot06()
     case 97: // Native-reviewed Kano wake-up or impact 0x005ED360: first impact flash
         velocityX = 0.0;
         velocityY = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             SetVerticalShake(3, 0);
             effect.type = 3;
             effect.x = (double)(int)positionX;
@@ -1750,12 +1750,12 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 7;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 99;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 99;
                 ResetPose();
             }
         }
@@ -1764,7 +1764,7 @@ void Character20::Slot06()
     case 98: // Native-reviewed Kano wake-up or impact 0x005ED458: separately dispatched impact flash
         velocityX = 0.0;
         velocityY = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             SetVerticalShake(3, 0);
             effect.type = 3;
             effect.x = (double)(int)positionX;
@@ -1774,31 +1774,31 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 7;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 99;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 99;
                 ResetPose();
             }
         }
         return;
 
     case 99: // Native-reviewed Kano 0x00647980: timed wake-up with conditional health gate
-        ++field000c;
+        ++frameTick;
         dashMomentumFlag = 0;
-        if (health > 0 && field000c > 99 && field000a == 0) {
-            field0008 = 96;
+        if (health > 0 && frameTick > 99 && animationFrame == 0) {
+            actionState = 96;
             ResetPose();
         }
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount)
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount)
                 FaceOpponent();
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 96;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 96;
                 ResetPose();
             }
         }
@@ -1806,12 +1806,12 @@ void Character20::Slot06()
 
     case 150: // Native-reviewed Kano original attack/recoil 0x005ED5FF: {'stand/crouch' if terminal == 0 else 'crouching'} recoil
         if (inputY == 1) {
-            field0008 = 153;
+            actionState = 153;
         }
         if (inputY != 1) {
-            field0008 = 150;
+            actionState = 150;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             meter = (short)(meter + 10);
             velocityX = -1.5;
@@ -1828,17 +1828,17 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1847,12 +1847,12 @@ void Character20::Slot06()
 
     case 151: // Native-reviewed Kano original attack/recoil 0x005ED7AB: {'stand/crouch' if terminal == 0 else 'crouching'} recoil
         if (inputY == 1) {
-            field0008 = 154;
+            actionState = 154;
         }
         if (inputY != 1) {
-            field0008 = 151;
+            actionState = 151;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             meter = (short)(meter + 15);
             velocityX = -1.8;
@@ -1869,17 +1869,17 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1888,12 +1888,12 @@ void Character20::Slot06()
 
     case 152: // Native-reviewed Kano original attack/recoil 0x005ED957: {'stand/crouch' if terminal == 0 else 'crouching'} recoil
         if (inputY == 1) {
-            field0008 = 155;
+            actionState = 155;
         }
         if (inputY != 1) {
-            field0008 = 152;
+            actionState = 152;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             meter = (short)(meter + 20);
             velocityX = -2.3;
@@ -1910,17 +1910,17 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 ResetPose();
             }
@@ -1929,12 +1929,12 @@ void Character20::Slot06()
 
     case 153: // Native-reviewed Kano original attack/recoil 0x005EDB03: {'stand/crouch' if terminal == 0 else 'crouching'} recoil
         if (inputY == 1) {
-            field0008 = 153;
+            actionState = 153;
         }
         if (inputY != 1) {
-            field0008 = 150;
+            actionState = 150;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             meter = (short)(meter + 10);
             velocityX = -1.5;
@@ -1951,15 +1951,15 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -1967,12 +1967,12 @@ void Character20::Slot06()
 
     case 154: // Native-reviewed Kano original attack/recoil 0x005EDC97: {'stand/crouch' if terminal == 0 else 'crouching'} recoil
         if (inputY == 1) {
-            field0008 = 154;
+            actionState = 154;
         }
         if (inputY != 1) {
-            field0008 = 151;
+            actionState = 151;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             meter = (short)(meter + 15);
             velocityX = -1.8;
@@ -1989,15 +1989,15 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -2005,12 +2005,12 @@ void Character20::Slot06()
 
     case 155: // Native-reviewed Kano original attack/recoil 0x005EDE2B: {'stand/crouch' if terminal == 0 else 'crouching'} recoil
         if (inputY == 1) {
-            field0008 = 155;
+            actionState = 155;
         }
         if (inputY != 1) {
-            field0008 = 152;
+            actionState = 152;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             meter = (short)(meter + 20);
             velocityX = -2.3;
@@ -2027,34 +2027,34 @@ void Character20::Slot06()
         } else {
             outgoingPushbackVelocityX = 0.0;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
         return;
 
     case 156: // Native-reviewed Kano original attack/recoil 0x005EDFBF: forward airborne knockback
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = -2.6;
             meter = (short)(meter + 15);
             gravity = 0.06;
         }
         velocityX = -1.2;
         velocityY += gravity;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
@@ -2062,7 +2062,7 @@ void Character20::Slot06()
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
@@ -2070,7 +2070,7 @@ void Character20::Slot06()
     case 157: // Native-reviewed Kano original attack/recoil 0x005EE0CF: aerial effect with two-frame loop
         velocityX = 1.0;
         gravity = 0.045;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = -2.3;
             effect.type = 8;
             effect.x = (double)(int)positionX;
@@ -2081,12 +2081,12 @@ void Character20::Slot06()
         } else {
             velocityY += gravity;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
@@ -2094,7 +2094,7 @@ void Character20::Slot06()
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
@@ -2102,7 +2102,7 @@ void Character20::Slot06()
     case 158: // Native-reviewed Kano original attack/recoil 0x005EE223: opposite-direction aerial effect
         velocityX = -1.0;
         gravity = 0.045;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = -2.3;
             effect.type = 8;
             effect.x = (double)(int)positionX;
@@ -2113,12 +2113,12 @@ void Character20::Slot06()
         } else {
             velocityY += gravity;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
@@ -2126,13 +2126,13 @@ void Character20::Slot06()
             positionY = 0.0;
             pendingContextSoundSlot = 9;
             FaceOpponent();
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
         }
         return;
 
     case 161: // Native-reviewed Kano original 0x005EE377: aerial impact and trail reset
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             ResetFrame();
             effect.type = 9;
             effect.x = (double)(int)positionX;
@@ -2144,12 +2144,12 @@ void Character20::Slot06()
             pendingContextSoundSlot = 62;
             ++field3138;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
                 gravity = 0.035;
             }
@@ -2157,15 +2157,15 @@ void Character20::Slot06()
         return;
 
     case 162: // Native-reviewed Kano original 0x005EE48B: staged aerial launch and impact
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             ResetFrame();
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             velocityY = -1.5;
             gravity = 0.025;
             remainingHitCount = 1;
         }
-        if (field000a == 4 && field000c == 0) {
+        if (animationFrame == 4 && frameTick == 0) {
             ResetFrame();
             effect.type = 9;
             effect.x = (double)(int)positionX;
@@ -2180,65 +2180,65 @@ void Character20::Slot06()
         }
         velocityY += gravity;
         if (positionY + velocityY > 0.0) {
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
             ResetPose();
             positionY = 0.0;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 15) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 15) {
                 gravity = 0.035;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 2);
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
         }
         return;
 
     case 163: // Native-reviewed Kano original 0x005EE676: cancellable forward dash
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             StartTrail(3);
         }
-        if (inputY == -1 && field000a > 0) {
-            field0008 = 4;
+        if (inputY == -1 && animationFrame > 0) {
+            actionState = 4;
             if (inputX == facing) {
-                field0008 = 5;
+                actionState = 5;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 6;
+                actionState = 6;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = 0.0;
             gravity = 0.0;
         }
-        if (field000a > 3)
+        if (animationFrame > 3)
             velocityX = 1.5;
         dashMomentumFlag = 1;
-        ++field000c;
+        ++frameTick;
         ++field3138;
         ++field313c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field000a = (unsigned short)(field000a - 3);
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 return;
             }
         }
         if (inputX == facing && field313c >= 80) {
-            field0008 = 178;
+            actionState = 178;
             ResetPose();
         }
         if (inputX != facing && field3138 >= 60) {
-            field0008 = 178;
+            actionState = 178;
             ResetPose();
         }
         return;
@@ -2246,7 +2246,7 @@ void Character20::Slot06()
     case 164: // Native-reviewed Kano 0x00648C86 reverse dash with momentum recovery
         StartTrail(2);
         dashMomentumFlag = 0;
-        if (field000a == 0 && field000c == 0 && field3138 == 0) {
+        if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             ResetFrame();
             velocityX = -3.1;
             velocityY = 0.0;
@@ -2254,43 +2254,43 @@ void Character20::Slot06()
             field3138 = 1;
             pendingContextSoundSlot = 17;
         }
-        if (field000a > -1)
+        if (animationFrame > -1)
             velocityX += 0.04;
-        if (velocityX >= 0.0 && field000a > -1) {
+        if (velocityX >= 0.0 && animationFrame > -1) {
             velocityX = 0.0;
             velocityY = 0.0;
-            field0008 = 0;
+            actionState = 0;
             ResetPose();
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = 0;
         }
         return;
 
     case 165: // Native-reviewed Kano 0x00648DC5 forward sustained dash and delayed recovery
-        if (field000a == 0 && field000c == 0 && field3138 == 0) {
+        if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             velocityX = 1.1;
             StartTrail(3);
             velocityY = 0.0;
             gravity = 0.0;
             pendingContextSoundSlot = 17;
         }
-        ++field000c;
+        ++frameTick;
         ++field3138;
         ++field313c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = 0;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = 0;
         }
         if (inputX == facing && field313c >= 120) {
-            field0008 = 9;
+            actionState = 9;
             ResetPose();
             velocityX = 0.9;
             gravity = 0.02;
@@ -2298,7 +2298,7 @@ void Character20::Slot06()
                 velocityX = -velocityX;
         }
         if (inputX != facing && field3138 >= 48) {
-            field0008 = 9;
+            actionState = 9;
             ResetPose();
             velocityX = 0.9;
             gravity = 0.02;
@@ -2308,24 +2308,24 @@ void Character20::Slot06()
         return;
 
     case 166: // Native-reviewed Kano 0x00648F6E backward sustained dash and recovery
-        if (field000a == 0 && field000c == 0 && field3138 == 0) {
+        if (animationFrame == 0 && frameTick == 0 && field3138 == 0) {
             velocityX = -1.1;
             velocityY = 0.0;
             gravity = 0.0;
             StartTrail(3);
             pendingContextSoundSlot = 17;
         }
-        ++field000c;
+        ++frameTick;
         ++field3138;
         ++field313c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = 0;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = 0;
         }
         if ((int)inputX == -(int)facing && field313c >= 120) {
-            field0008 = 9;
+            actionState = 9;
             ResetPose();
             velocityX = -0.9;
             gravity = 0.02;
@@ -2333,7 +2333,7 @@ void Character20::Slot06()
                 velocityX = -velocityX;
         }
         if ((int)inputX != -(int)facing && field3138 >= 48) {
-            field0008 = 9;
+            actionState = 9;
             ResetPose();
             velocityX = -0.9;
             gravity = 0.03;
@@ -2343,7 +2343,7 @@ void Character20::Slot06()
         return;
 
     case 167: // Native-reviewed Kano original 0x005EEDC4: stunned recovery with two effects
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
             velocityY = 0.0;
@@ -2354,7 +2354,7 @@ void Character20::Slot06()
             hitstunFrames = 90;
             SetTint(0xb0, 3);
         }
-        if (field000a == 1 && field000c == 0) {
+        if (animationFrame == 1 && frameTick == 0) {
             pendingContextSoundSlot = 18;
             effect.type = 1;
             effect.x = (double)(int)positionX;
@@ -2363,7 +2363,7 @@ void Character20::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             effect.type = 4;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
@@ -2371,13 +2371,13 @@ void Character20::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 FaceOpponent();
                 ResetPose();
             }
@@ -2385,7 +2385,7 @@ void Character20::Slot06()
         return;
 
     case 168: // Native-reviewed Kano original 0x005EEFAC: grounded impact to state 0
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
             velocityY = 0.0;
@@ -2401,22 +2401,22 @@ void Character20::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 169: // Native-reviewed Kano original 0x005EF0F6: grounded impact to state 3
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             velocityX = 0.0;
             velocityY = 0.0;
@@ -2432,22 +2432,22 @@ void Character20::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == timing.animationFrameCount) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == timing.animationFrameCount) {
                 FaceOpponent();
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
         return;
 
     case 170: // Native-reviewed Kano original 0x005EF240: delayed stored-velocity release
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             field3138 = (int)(velocityX * 100.0);
             field313c = (int)(velocityY * 100.0);
             if (gravity == 0.0) {
@@ -2470,22 +2470,22 @@ void Character20::Slot06()
         if (velocityY + positionY > 0.0) {
             ResetFrame();
             positionY = 0.0;
-            field0008 = 169;
+            actionState = 169;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
         return;
 
     case 171: // Native-reviewed Kano original 0x005EF409: frozen hit, one immediate effect
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             field3138 = (int)(velocityX * 100.0);
             field313c = (int)(velocityY * 100.0);
             velocityX = 0.0;
@@ -2498,7 +2498,7 @@ void Character20::Slot06()
             SetTint(0xb0, 3);
         }
         // This effect is also on pose zero, unlike reference characters.
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             pendingContextSoundSlot = 18;
             effect.type = 1;
             effect.x = (double)(int)positionX;
@@ -2507,13 +2507,13 @@ void Character20::Slot06()
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 velocityX = (double)field3138 * 0.01;
                 velocityY = (double)field313c * 0.01;
                 if (gravity == 0.0)
@@ -2530,24 +2530,24 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && field000a > 0) {
-            field0008 = 4;
+        if (inputY == -1 && animationFrame > 0) {
+            actionState = 4;
             if (inputX == facing) {
-                field0008 = 5;
+                actionState = 5;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 6;
+                actionState = 6;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 return;
             }
@@ -2555,7 +2555,7 @@ void Character20::Slot06()
         return;
 
     case 180: // Native-reviewed Kano original 0x005EF70A: trailing aerial landing
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             StartTrail(2);
             velocityX = 0.0;
             velocityY = 0.0;
@@ -2564,28 +2564,28 @@ void Character20::Slot06()
         if (positionY < 0.0) {
             velocityY += gravity;
         }
-        if (positionY + velocityY > 0.0 && field000a < 9) {
+        if (positionY + velocityY > 0.0 && animationFrame < 9) {
             ResetFrame();
             positionY = 0.0;
-            field000c = 0;
-            field000a = 9;
+            frameTick = 0;
+            animationFrame = 9;
             pendingContextSoundSlot = 9;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 2) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 2) {
                 velocityX = -0.5;
                 velocityY = -1.0;
                 gravity = 0.028;
             }
-            if (field000a == 9) {
-                field000a = (unsigned short)(field000a - 2);
+            if (animationFrame == 9) {
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
-            if (field000a >= timing.animationFrameCount) {
+            if (animationFrame >= timing.animationFrameCount) {
                 ResetPose();
-                field0008 = 0;
+                actionState = 0;
             }
         }
         return;
@@ -2601,32 +2601,32 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult >= 2) {
-            field0008 = 4;
+            actionState = 4;
             if (inputX == facing) {
-                field0008 = 5;
+                actionState = 5;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 6;
+                actionState = 6;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 3) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 3) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 FaceOpponent();
                 ResetPose();
             }
@@ -2644,32 +2644,32 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult > 0 && attackCollisionResult != 6) {
-            field0008 = 4;
+            actionState = 4;
             if (inputX == facing) {
-                field0008 = 5;
+                actionState = 5;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 6;
+                actionState = 6;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 1 && field000c == 0) {
+        if (animationFrame == 1 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 4) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 4) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 FaceOpponent();
                 ResetPose();
             }
@@ -2687,19 +2687,19 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (field000a == 4 && field000c == 0) {
+        if (animationFrame == 4 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 6) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 6) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 FaceOpponent();
                 ResetPose();
             }
@@ -2717,32 +2717,32 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult == 3) {
-            field0008 = 4;
+            actionState = 4;
             if (inputX == facing) {
-                field0008 = 5;
+                actionState = 5;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 6;
+                actionState = 6;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 4 && field000c == 0) {
+        if (animationFrame == 4 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 6) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 6) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 FaceOpponent();
                 ResetPose();
             }
@@ -2760,34 +2760,34 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult >= 2) {
-            field0008 = 4;
+            actionState = 4;
             if (inputX == facing) {
-                field0008 = 5;
+                actionState = 5;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 6;
+                actionState = 6;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 1 && field000c == 0) {
+        if (animationFrame == 1 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 3) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 3) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 FaceOpponent();
                 ResetPose();
@@ -2806,34 +2806,34 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult >= 2) {
-            field0008 = 4;
+            actionState = 4;
             if (inputX == facing) {
-                field0008 = 5;
+                actionState = 5;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 6;
+                actionState = 6;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 4) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 4) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 if (inputY == 1) {
-                    field0008 = 3;
+                    actionState = 3;
                 }
                 FaceOpponent();
                 ResetPose();
@@ -2852,19 +2852,19 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (field000a == 1 && field000c == 0) {
+        if (animationFrame == 1 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 if (inputY == 1)
-                    field0008 = 3;
+                    actionState = 3;
                 FaceOpponent();
                 ResetPose();
             }
@@ -2873,39 +2873,39 @@ void Character20::Slot06()
 
     case 207: // Native-reviewed Kano 0x0064A730 natural aerial jump cancel 0x005F0669: aerial attack with jump cancel
         velocityY += gravity;
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
-            field0008 = 14;
+            actionState = 14;
             if (inputX == facing) {
-                field0008 = 15;
+                actionState = 15;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 16;
+                actionState = 16;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 1;
         }
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 3) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 3) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
@@ -2913,41 +2913,41 @@ void Character20::Slot06()
 
     case 208: // Native-reviewed Kano 0x0064A8EF natural aerial jump cancel 0x005F0840: aerial attack with jump cancel
         velocityY += gravity;
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
-            field0008 = 14;
+            actionState = 14;
             if (inputX == facing) {
-                field0008 = 15;
+                actionState = 15;
             }
             if ((int)inputX == -(int)facing) {
-                field0008 = 16;
+                actionState = 16;
             }
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 2;
         }
-        if (field000a == 8 && field000c == 0)
+        if (animationFrame == 8 && frameTick == 0)
             pendingContextSoundSlot = 20;
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 4 || field000a == 9) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 4 || animationFrame == 9) {
                 attackCollisionResult = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
@@ -2955,106 +2955,106 @@ void Character20::Slot06()
 
     case 209: // Native-reviewed Kano 0x0064AADB: repeatable airborne multi-hit combo
         velocityY += gravity;
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult >= 2 && airActionCount == 0) {
             ++airActionCount;
-            field0008 = 14;
+            actionState = 14;
             if (inputX == facing)
-                field0008 = 15;
+                actionState = 15;
             if ((int)inputX == -(int)facing)
-                field0008 = 16;
+                actionState = 16;
             attackCollisionResult = 0;
             ResetPose();
             return;
         }
-        if (field000a == 2 && field000c == 0)
+        if (animationFrame == 2 && frameTick == 0)
             remainingHitCount = 5;
-        if (field000a == 7 && field000c == 0)
+        if (animationFrame == 7 && frameTick == 0)
             pendingContextSoundSlot = 20;
-        if (field000a == 10 && field000c == 0)
+        if (animationFrame == 10 && frameTick == 0)
             pendingContextSoundSlot = 20;
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 7 || field000a == 9 ||
-                field000a == 11 || field000a == 13)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 7 || animationFrame == 9 ||
+                animationFrame == 11 || animationFrame == 13)
                 attackCollisionResult = 0;
-            if (field000a == 14 && field3138 < 1) {
+            if (animationFrame == 14 && field3138 < 1) {
                 ++field3138;
-                field000a = (unsigned short)(field000a - 7);
+                animationFrame = (unsigned short)(animationFrame - 7);
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 9;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 9;
                 ResetPose();
             }
         }
         return;
 
     case 210: // Native-reviewed Kano 0x0064AD38: meter-consuming flying local-effect attack
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a == 8 && field000c == 0) {
+        if (animationFrame == 8 && frameTick == 0) {
             effect.type = 0x199;
             effect.x = (double)((int)positionX + (int)facing * 150);
             effect.y = -40.0;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             ++field3138;
             pendingCharacterSoundSlot = 2;
             meter = (short)(meter - 20);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 8)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 8)
                 attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 211: // Native-reviewed Kano 0x0064AE89: short aerial hit and landing reset
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             velocityX = 1.2;
             velocityY = 1.2;
         }
-        if (field000a == 1 && field000c == 0)
+        if (animationFrame == 1 && frameTick == 0)
             remainingHitCount = 1;
         if (positionY + velocityY >= 0.0) {
             positionY = 0.0;
-            field0008 = 13;
+            actionState = 13;
             ResetPose();
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a >= timing.animationFrameCount)
-                field000a = (unsigned short)(field000a - 1);
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = (unsigned short)(animationFrame - 1);
         }
         return;
 
     case 212: // Native-reviewed Kano 0x0064AFA7: native multi-cycle grounded dash and pose exit
-        if (field000a == 0) {
+        if (animationFrame == 0) {
             if ((unsigned char)dashMomentumFlag == 0) {
                 velocityX = 0.0;
                 velocityY = 0.0;
@@ -3066,29 +3066,29 @@ void Character20::Slot06()
                 dashMomentumFlag = 0;
             }
         }
-        if (field000a == 1 && field000c == 0) {
+        if (animationFrame == 1 && frameTick == 0) {
             velocityX = 2.6;
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        if (field000a > 0)
+        if (animationFrame > 0)
             velocityX -= 0.03;
         if (velocityX < 0.0)
             velocityX = 0.0;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 2)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 2)
                 attackCollisionResult = 0;
-            if (field000a == 4 && field3138 < 3) {
+            if (animationFrame == 4 && field3138 < 3) {
                 ++field3138;
-                field000a = (unsigned short)(field000a - 2);
+                animationFrame = (unsigned short)(animationFrame - 2);
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 7;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 7;
                 if (inputY == 1)
-                    field0008 = 3;
+                    actionState = 3;
                 FaceOpponent();
                 ResetPose();
             }
@@ -3096,96 +3096,96 @@ void Character20::Slot06()
         return;
 
     case 213: // Native-reviewed Kano 0x0064B177: native aerial bounce and polar-velocity hit
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if (field000a == 1 && field000c == 0)
+        if (animationFrame == 1 && frameTick == 0)
             remainingHitCount = 1;
-        if (positionY + velocityY >= 0.0 && field000a < 5) {
+        if (positionY + velocityY >= 0.0 && animationFrame < 5) {
             positionY = 0.0;
             ResetFrame();
-            field000c = 0;
-            field000a = 5;
+            frameTick = 0;
+            animationFrame = 5;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 1)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 1)
                 attackCollisionResult = 0;
-            if (field000a == 3)
-                reinterpret_cast<SecondaryEffectSlot *>(&field0008)->SetVelocityPolar(30.0,2.2);
-            if (field000a == 5)
-                field000a = (unsigned short)(field000a - 2);
-            if (field000a >= timing.animationFrameCount) {
+            if (animationFrame == 3)
+                reinterpret_cast<SecondaryEffectSlot *>(&actionState)->SetVelocityPolar(30.0,2.2);
+            if (animationFrame == 5)
+                animationFrame = (unsigned short)(animationFrame - 2);
+            if (animationFrame >= timing.animationFrameCount) {
                 ResetPose();
-                field0008 = 7;
+                actionState = 7;
                 FaceOpponent();
             }
         }
         return;
 
     case 214: // Native-reviewed Kano 0x0064B2EC: native aerial bounce and polar-velocity hit
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if (field000a == 1 && field000c == 0)
+        if (animationFrame == 1 && frameTick == 0)
             remainingHitCount = 1;
-        if (positionY + velocityY >= 0.0 && field000a < 5) {
+        if (positionY + velocityY >= 0.0 && animationFrame < 5) {
             positionY = 0.0;
             ResetFrame();
-            field000c = 0;
-            field000a = 5;
+            frameTick = 0;
+            animationFrame = 5;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 1)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 1)
                 attackCollisionResult = 0;
-            if (field000a == 3)
-                reinterpret_cast<SecondaryEffectSlot *>(&field0008)->SetVelocityPolar(45.0,1.7);
-            if (field000a == 5)
-                field000a = (unsigned short)(field000a - 2);
-            if (field000a >= timing.animationFrameCount) {
+            if (animationFrame == 3)
+                reinterpret_cast<SecondaryEffectSlot *>(&actionState)->SetVelocityPolar(45.0,1.7);
+            if (animationFrame == 5)
+                animationFrame = (unsigned short)(animationFrame - 2);
+            if (animationFrame >= timing.animationFrameCount) {
                 ResetPose();
-                field0008 = 7;
+                actionState = 7;
                 FaceOpponent();
             }
         }
         return;
 
     case 215: // Native-reviewed Kano 0x0064B461: native aerial bounce and polar-velocity hit
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX = 0.0;
             velocityY = 0.0;
         }
-        if (field000a == 1 && field000c == 0)
+        if (animationFrame == 1 && frameTick == 0)
             remainingHitCount = 1;
-        if (positionY + velocityY >= 0.0 && field000a < 5) {
+        if (positionY + velocityY >= 0.0 && animationFrame < 5) {
             positionY = 0.0;
             ResetFrame();
-            field000c = 0;
-            field000a = 5;
+            frameTick = 0;
+            animationFrame = 5;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 1)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 1)
                 attackCollisionResult = 0;
-            if (field000a == 3)
-                reinterpret_cast<SecondaryEffectSlot *>(&field0008)->SetVelocityPolar(60.0,1.5);
-            if (field000a == 5)
-                field000a = (unsigned short)(field000a - 2);
-            if (field000a >= timing.animationFrameCount) {
+            if (animationFrame == 3)
+                reinterpret_cast<SecondaryEffectSlot *>(&actionState)->SetVelocityPolar(60.0,1.5);
+            if (animationFrame == 5)
+                animationFrame = (unsigned short)(animationFrame - 2);
+            if (animationFrame >= timing.animationFrameCount) {
                 ResetPose();
-                field0008 = 7;
+                actionState = 7;
                 FaceOpponent();
             }
         }
@@ -3202,18 +3202,18 @@ void Character20::Slot06()
             velocityX = 0.0;
             dashMomentumFlag = 0;
         }
-        if (field000a == 4 && field000c == 0) {
+        if (animationFrame == 4 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 6)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 6)
                 attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 FaceOpponent();
                 ResetPose();
             }
@@ -3224,21 +3224,21 @@ void Character20::Slot06()
         velocityX = 0.0;
         velocityY = 0.0;
         dashMomentumFlag = 0;
-        if (field000a == 2 && field000c == 0 &&
+        if (animationFrame == 2 && frameTick == 0 &&
             (*opponentSlot)->positionY == 0.0) {
             remainingHitCount = 1;
         } else {
             remainingHitCount = 0;
         }
-        if (field000a == 2 && attackCollisionResult == 3) {
+        if (animationFrame == 2 && attackCollisionResult == 3) {
             velocityX = 0.0;
             velocityY = 0.0;
             outgoingPushbackVelocityX = 0.0;
             ResetPose();
             (*opponentSlot)->ResetPose();
             (*opponentSlot)->ResetFrame();
-            field0008 = 221;
-            (*opponentSlot)->field0008 = 107;
+            actionState = 221;
+            (*opponentSlot)->actionState = 107;
             effect.type = 0;
             effect.y = -52.0;
             effect.x = (double)(int)(positionX + (double)((int)facing * 35));
@@ -3247,15 +3247,15 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             // Original proceeds to the frame counter even after a grab.
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 7;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 7;
                 if (inputY == 1)
-                    field0008 = 3;
+                    actionState = 3;
                 FaceOpponent();
                 ResetPose();
             }
@@ -3263,7 +3263,7 @@ void Character20::Slot06()
         return;
 
     case 221: // Native-reviewed Kano 0x0064B8D5: post-grab damage, opponent launch and recovery
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             (*opponentSlot)->hitstopFrames = 30;
             effect.type = 0;
             effect.x = (double)((int)positionX + (int)facing * 74);
@@ -3274,17 +3274,17 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             ApplyDamage(1000,750.0);
             (*opponentSlot)->ResetPose();
-            (*opponentSlot)->field0008 = 63;
+            (*opponentSlot)->actionState = 63;
             (*opponentSlot)->knockbackVelocityX = -2.0;
             (*opponentSlot)->knockbackVelocityY = -1.5;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 FaceOpponent();
             }
@@ -3297,22 +3297,22 @@ void Character20::Slot06()
         velocityX -= 0.01;
         if (velocityX < 0.0)
             velocityX = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = 0.0;
             velocityX = 1.2;
         }
-        if (field000a == 1 && field000c == 0) {
+        if (animationFrame == 1 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 3)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 3)
                 attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
@@ -3321,13 +3321,13 @@ void Character20::Slot06()
     case 231: // Native-reviewed Kano original 0x0064BB60: jumping dash cancel and guarded hit
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult == 3) {
-            field0008 = 4;
+            actionState = 4;
             if (inputX == facing)
-                field0008 = 5;
+                actionState = 5;
             if ((int)inputX == -(int)facing)
-                field0008 = 6;
+                actionState = 6;
             attackCollisionResult = 0;
             ResetPose();
             return;
@@ -3335,22 +3335,22 @@ void Character20::Slot06()
         velocityX -= 0.01;
         if (velocityX < 0.0)
             velocityX = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = 0.0;
             velocityX = 1.2;
         }
-        if (field000a == 4 && field000c == 0) {
+        if (animationFrame == 4 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 6)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 6)
                 attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
@@ -3359,13 +3359,13 @@ void Character20::Slot06()
     case 232: // Native-reviewed Kano original 0x0064BD15: jumping dash cancel and guarded hit
         StartTrail(3);
         dashMomentumFlag = 0;
-        if (inputY == -1 && field000a > 0 && field015c < 3 &&
+        if (inputY == -1 && animationFrame > 0 && field015c < 3 &&
             attackCollisionResult == 3) {
-            field0008 = 4;
+            actionState = 4;
             if (inputX == facing)
-                field0008 = 5;
+                actionState = 5;
             if ((int)inputX == -(int)facing)
-                field0008 = 6;
+                actionState = 6;
             attackCollisionResult = 0;
             ResetPose();
             return;
@@ -3373,22 +3373,22 @@ void Character20::Slot06()
         velocityX -= 0.01;
         if (velocityX < 0.0)
             velocityX = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = 0.0;
             velocityX = 1.2;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             pendingContextSoundSlot = 20;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 3)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 3)
                 attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
@@ -3400,22 +3400,22 @@ void Character20::Slot06()
         velocityX -= 0.01;
         if (velocityX < 0.0)
             velocityX = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = 0.0;
             velocityX = 1.2;
         }
-        if (field000a == 1 && field000c == 0) {
+        if (animationFrame == 1 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 3)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 3)
                 attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -3427,22 +3427,22 @@ void Character20::Slot06()
         velocityX -= 0.01;
         if (velocityX < 0.0)
             velocityX = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = 0.0;
             velocityX = 1.2;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 1;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a < 3)
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame < 3)
                 attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -3454,21 +3454,21 @@ void Character20::Slot06()
         velocityX -= 0.01;
         if (velocityX < 0.0)
             velocityX = 0.0;
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityY = 0.0;
             velocityX = 1.2;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             pendingContextSoundSlot = 21;
             remainingHitCount = 6;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 3;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 3;
                 ResetPose();
             }
         }
@@ -3476,13 +3476,13 @@ void Character20::Slot06()
 
     case 248: // Native-reviewed Kano 0x0064C212: native aerial opponent catch and reposition
         velocityY += gravity;
-        if (field000a == 1 && attackCollisionResult == 3) {
+        if (animationFrame == 1 && attackCollisionResult == 3) {
             (*opponentSlot)->ResetFrame();
             (*opponentSlot)->ResetPose();
             ResetPose();
             ResetFrame();
-            field0008 = 249;
-            (*opponentSlot)->field0008 = 100;
+            actionState = 249;
+            (*opponentSlot)->actionState = 100;
             effect.type = 0;
             effect.x = (double)((int)positionX + (int)facing * 29);
             effect.y = (double)((int)positionY - 62);
@@ -3494,141 +3494,141 @@ void Character20::Slot06()
             SetHorizontalOffset(50, 3);
             SetHorizontalShake(50, 3);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
-            if (field000a == 1 && (*opponentSlot)->positionY < 0.0 &&
-                ((*opponentSlot)->field0008 < 50 ||
-                 (*opponentSlot)->field0008 > 149)) {
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
+            if (animationFrame == 1 && (*opponentSlot)->positionY < 0.0 &&
+                ((*opponentSlot)->actionState < 50 ||
+                 (*opponentSlot)->actionState > 149)) {
                 remainingHitCount = 1;
             } else {
                 remainingHitCount = 0;
             }
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 209;
-                field000a = 2;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 209;
+                animationFrame = 2;
             }
         }
         return;
 
     case 249: // Native-reviewed Kano 0x0064C41A: staged aerial throw and opponent tracking
-        if (field000a < 5)
+        if (animationFrame < 5)
             SetHorizontalOffset(50, 3);
-        if (field000a < 5)
+        if (animationFrame < 5)
             SetHorizontalShake(50, 3);
-        if (field000a == 0 && field000c == 1)
+        if (animationFrame == 0 && frameTick == 1)
             (*opponentSlot)->facing = -facing;
         velocityY += gravity;
-        if (velocityY + positionY > 0.0 && field000a > 5) {
+        if (velocityY + positionY > 0.0 && animationFrame > 5) {
             ResetFrame();
             positionY = 0.0;
             ResetPose();
-            field0008 = 13;
+            actionState = 13;
             return;
         }
-        if (field000a == 2) {
+        if (animationFrame == 2) {
             (*opponentSlot)->positionY = positionY - 47.0;
             (*opponentSlot)->positionX = positionX + (double)((int)facing * 28);
-            (*opponentSlot)->field0008 = 101;
+            (*opponentSlot)->actionState = 101;
         }
-        if (field000a == 3) {
+        if (animationFrame == 3) {
             (*opponentSlot)->positionY = positionY - 38.0;
             (*opponentSlot)->positionX = positionX + (double)((int)facing * 20);
-            (*opponentSlot)->field0008 = 101;
+            (*opponentSlot)->actionState = 101;
             (*opponentSlot)->facing = facing;
         }
-        if (field000a == 4) {
+        if (animationFrame == 4) {
             (*opponentSlot)->positionY = positionY - 62.0;
             (*opponentSlot)->positionX = positionX + (double)((int)facing * 29);
-            (*opponentSlot)->field0008 = 100;
+            (*opponentSlot)->actionState = 100;
             (*opponentSlot)->facing = facing;
         }
-        if (field000a == 5 && field000c == 0) {
+        if (animationFrame == 5 && frameTick == 0) {
             (*opponentSlot)->positionY = positionY - 72.0;
             (*opponentSlot)->positionX = positionX;
-            (*opponentSlot)->field0008 = 63;
+            (*opponentSlot)->actionState = 63;
             (*opponentSlot)->facing = facing;
             ApplyDamage(1200, 500.0);
             (*opponentSlot)->ResetPose();
             (*opponentSlot)->knockbackVelocityX = -1.0;
             (*opponentSlot)->knockbackVelocityY = -2.3;
         }
-        if (field000a == 12 && field000c == 0)
+        if (animationFrame == 12 && frameTick == 0)
             gravity = 0.035;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount)
-                field000a = (unsigned short)(field000a - 2);
+            if (animationFrame >= timing.animationFrameCount)
+                animationFrame = (unsigned short)(animationFrame - 2);
         }
         return;
 
     case 250: // Kano 0x0064C750: charged dual-effect special
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a > 2 && field000a < 7) {
+        if (animationFrame > 2 && animationFrame < 7) {
             field3150 += 75;
             ++field3138;
             if (field3150 > 10000)
                 field3150 = 10000;
         }
-        if ((field000a > 2 && field000a < 7 && buttonPulse[3] == 1) ||
-            (field3150 >= 10000 && field000a < 7)) {
-            field000c = 0;
-            field000a = 7;
+        if ((animationFrame > 2 && animationFrame < 7 && buttonPulse[3] == 1) ||
+            (field3150 >= 10000 && animationFrame < 7)) {
+            frameTick = 0;
+            animationFrame = 7;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a < 7) {
+            if (animationFrame < 7) {
                 // Startup and charge frames advance normally.
             }
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 251: // Kano 0x0064C999: special resource drain and dual effect
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 3) {
+            if (animationFrame == 3) {
                 remainingHitCount = 1;
                 if (field0120 == 0)
                     field0118 -= 500.0;
@@ -3640,73 +3640,73 @@ void Character20::Slot06()
                 effect.y = (double)((int)positionY - 40);
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 effect.type = 0x197;
                 effect.x = (double)(int)positionX;
                 effect.y = (double)(int)positionY;
                 effect.group = 2;
                 effect.layer = 0;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 1;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 254: // Kano 0x0064CB5F: charged dual-effect finisher and cancellable launcher
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 7500;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 15 && recognizedCommand == 13 &&
+        if (animationFrame > 15 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 16 && field3138 < 1) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 16 && field3138 < 1) {
                 effect.type = 0x1bb;
                 effect.x = (double)((int)positionX +
                    ((int)facing * 150 + (int)inputX * 70));
@@ -3714,67 +3714,67 @@ void Character20::Slot06()
                 effect.group = 2;
                 effect.layer = 1;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 3;
                 ++field3170;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 255: // Kano 0x0064CEA2: charged dual-effect finisher variant
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 5000;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 15 && recognizedCommand == 13 &&
+        if (animationFrame > 15 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 16 && field3138 < 1) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 16 && field3138 < 1) {
                 effect.type = 0x1bc;
                 effect.x = (double)((int)positionX +
                    ((int)facing * 150 + (int)inputX * 70));
@@ -3782,68 +3782,68 @@ void Character20::Slot06()
                 effect.group = 2;
                 effect.layer = 1;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 3;
                 ++field3170;
                 meter = (short)(meter - 20);
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 256: // Kano 0x0064D1FC: charged dual-effect finisher variant
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 2500;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 15 && recognizedCommand == 13 &&
+        if (animationFrame > 15 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 16 && field3138 < 1) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 16 && field3138 < 1) {
                 effect.type = 0x1bd;
                 effect.x = (double)((int)positionX +
                    ((int)facing * 150 + (int)inputX * 70));
@@ -3851,139 +3851,139 @@ void Character20::Slot06()
                 effect.group = 2;
                 effect.layer = 1;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 3;
                 ++field3170;
                 meter = (short)(meter - 50);
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 257: // Kano 0x0064D556: charged aerial finisher with distinct frame19 loop
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 7500;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 16 && recognizedCommand == 13 &&
+        if (animationFrame > 16 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 17 && field3138 < 1) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 17 && field3138 < 1) {
                 effect.type = 0x191;
                 effect.x = (double)((int)positionX + (int)facing * 38);
                 effect.y = (double)((int)positionY - 45);
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 5;
                 ++field316c;
             }
-            if (field000a == 19 && field3138 < 1) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 19 && field3138 < 1) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 258: // Kano 0x0064D8D9: repeated aerial finisher with three impact effects
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 5000;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 16 && recognizedCommand == 13 &&
+        if (animationFrame > 16 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 17) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 17) {
                 if (field3138 == 0) {
                 effect.type = 0x191;
                 effect.x = (double)((int)positionX + (int)facing * 38);
@@ -3991,7 +3991,7 @@ void Character20::Slot06()
                 effect.group = 2;
                 effect.layer = 1;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 5;
                 ++field316c;
@@ -4003,7 +4003,7 @@ void Character20::Slot06()
                 effect.y = (double)((int)positionY - 20);
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 ++field316c;
@@ -4012,7 +4012,7 @@ void Character20::Slot06()
                 effect.y = (double)((int)positionY - 70);
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 5;
@@ -4020,73 +4020,73 @@ void Character20::Slot06()
                 meter = (short)(meter - 7);
                 }
             }
-            if (field000a == 19 && field3138 < 2) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 19 && field3138 < 2) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 259: // Kano 0x0064DDBF: charged four-tier multi-impact finisher
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 2500;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 16 && recognizedCommand == 13 &&
+        if (animationFrame > 16 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 17) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 17) {
                 if (field3138 == 0) {
                 effect.type = 0x191;
                 effect.x = (double)((int)positionX + (int)facing * 38);
                 effect.y = (double)((int)positionY - 45);
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 5;
@@ -4100,7 +4100,7 @@ void Character20::Slot06()
                 effect.group = 2;
                 effect.layer = 1;
                 effect.owner = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
                 ++field316c;
                 meter = (short)(meter - 10);
@@ -4108,7 +4108,7 @@ void Character20::Slot06()
                 effect.y = (double)((int)positionY - 70);
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 5;
@@ -4121,7 +4121,7 @@ void Character20::Slot06()
                     effect.y = (double)((int)positionY + 5);
                     effect.group = 2;
                     effect.layer = 1;
-                    effect.flag0018 = (unsigned char)facing;
+                    effect.direction = (unsigned char)facing;
                     effect.owner = 1;
                     EmitLocalEffect(&effect);
                     ++field316c;
@@ -4130,7 +4130,7 @@ void Character20::Slot06()
                     effect.y = (double)((int)positionY - 95);
                     effect.group = 2;
                     effect.layer = 1;
-                    effect.flag0018 = (unsigned char)facing;
+                    effect.direction = (unsigned char)facing;
                     effect.owner = 1;
                     EmitLocalEffect(&effect);
                     pendingCharacterSoundSlot = 5;
@@ -4138,72 +4138,72 @@ void Character20::Slot06()
                     meter = (short)(meter - 10);
                 }
             }
-            if (field000a == 19 && field3138 < 3) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 19 && field3138 < 3) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 260: // Kano 0x0064E3F1: charged paired effect and frame12 -80 launcher
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 7500;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 11 && recognizedCommand == 13 &&
+        if (animationFrame > 11 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 12 && field000c == 0) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 12 && frameTick == 0) {
                 effect.type = 0x1b8;
                 effect.x = positionX;
                 effect.y = -80.0;
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 ++field3168;
@@ -4211,68 +4211,68 @@ void Character20::Slot06()
                 field313c = 21;
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 261: // Kano 0x0064E726: charged effect0x1B9 and frame12 resource cost
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 5000;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 11 && recognizedCommand == 13 &&
+        if (animationFrame > 11 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 12 && field000c == 0) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 12 && frameTick == 0) {
                 effect.type = 0x1b9;
                 effect.x = positionX;
                 effect.y = -80.0;
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 pendingCharacterSoundSlot = 4;
@@ -4281,68 +4281,68 @@ void Character20::Slot06()
                 ++field3138;
                 meter = (short)(meter - 20);
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 262: // Kano 0x0064EA72: charged effect0x1BA and 50-meter launch
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 75;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 2500;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a > 11 && recognizedCommand == 13 &&
+        if (animationFrame > 11 && recognizedCommand == 13 &&
             (field0118 >= 500.0 || field0120 > 0)) {
             ResetPose();
             ResetFrame();
-            field0008 = 251;
+            actionState = 251;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 12 && field000c == 0) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 12 && frameTick == 0) {
                 effect.type = 0x1ba;
                 effect.x = positionX;
                 effect.y = -80.0;
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 effect.owner = 1;
                 EmitLocalEffect(&effect);
                 ++field3168;
@@ -4351,155 +4351,155 @@ void Character20::Slot06()
                 ++field3138;
                 meter = (short)(meter - 50);
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 263: // Kano 0x0064EDBE: charged paired effects and frame12 lance
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 6 && field000c == 0) {
+        if (animationFrame == 6 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 6)
+        if (animationFrame > 2 && animationFrame < 6)
             field3150 += 300;
-        if (field000a > 2 && field000a < 6 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 6 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a == 15)
+        if (animationFrame == 15)
             --field313c;
-        if (field000a == 12 && field3138 < 1) {
+        if (animationFrame == 12 && field3138 < 1) {
             effect.type = 0x199;
             effect.x = (double)((int)positionX + (int)facing * 110);
             effect.y = -40.0;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             ++field3138;
             pendingCharacterSoundSlot = 2;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 6)
-                field000a = (unsigned short)(field000a - 3);
-            if (field000a == 16 && field3138 < 2) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 6)
+                animationFrame = (unsigned short)(animationFrame - 3);
+            if (animationFrame == 16 && field3138 < 2) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 264: // Kano 0x0064F0E7: charged extended-range frame12 lance
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 6 && field000c == 0) {
+        if (animationFrame == 6 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 6)
+        if (animationFrame > 2 && animationFrame < 6)
             field3150 += 300;
-        if (field000a > 2 && field000a < 6 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 6 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a == 15)
+        if (animationFrame == 15)
             --field313c;
-        if (field000a == 12 && field3138 < 1) {
+        if (animationFrame == 12 && field3138 < 1) {
             effect.type = 0x199;
             effect.x = (double)((int)positionX + (int)facing * 160);
             effect.y = -40.0;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             ++field3138;
             pendingCharacterSoundSlot = 2;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 6)
-                field000a = (unsigned short)(field000a - 3);
-            if (field000a == 16 && field3138 < 2) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 6)
+                animationFrame = (unsigned short)(animationFrame - 3);
+            if (animationFrame == 16 && field3138 < 2) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 265: // Kano 0x0064F413: triple facing-weighted effects
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             field3138 = 2;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             pendingCharacterSoundSlot = 6;
             effect.type = 0x1a2;
             effect.x = (double)((int)positionX + (int)facing * 100);
             effect.y = (double)((int)positionY - 480);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
@@ -4510,13 +4510,13 @@ void Character20::Slot06()
             effect.y = (double)((int)positionY - 530);
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 FaceOpponent();
             }
@@ -4524,17 +4524,17 @@ void Character20::Slot06()
         return;
 
     case 266: // Kano 0x0064F5FF: triple facing-weighted effects
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             field3138 = 2;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             pendingCharacterSoundSlot = 6;
             effect.type = 0x1a2;
             effect.x = (double)((int)positionX + (int)facing * 180);
             effect.y = (double)((int)positionY - 480);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
@@ -4545,13 +4545,13 @@ void Character20::Slot06()
             effect.y = (double)((int)positionY - 530);
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 FaceOpponent();
             }
@@ -4559,17 +4559,17 @@ void Character20::Slot06()
         return;
 
     case 267: // Kano 0x0064F7F1: triple facing-weighted effects
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             field3138 = 2;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             pendingCharacterSoundSlot = 6;
             effect.type = 0x1a2;
             effect.x = (double)((int)positionX + (int)facing * 260);
             effect.y = (double)((int)positionY - 480);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
@@ -4580,13 +4580,13 @@ void Character20::Slot06()
             effect.y = (double)((int)positionY - 530);
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
                 FaceOpponent();
             }
@@ -4594,7 +4594,7 @@ void Character20::Slot06()
         return;
 
     case 268: // Kano 0x0064F9E3: airborne deceleration and repeatable hit
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX *= 0.5;
             velocityY *= 0.5;
             gravity = 0.01;
@@ -4602,35 +4602,35 @@ void Character20::Slot06()
             field3138 = 3;
         }
         velocityY += gravity;
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             effect.type = 0x197;
             effect.x = (double)((int)positionX - (int)facing * 30);
             effect.y = (double)((int)positionY - 30);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 7 && field3138 < 3) {
+            if (animationFrame == 7 && field3138 < 3) {
                 ++field3138;
-                field000a = (unsigned short)(field000a - 4);
+                animationFrame = (unsigned short)(animationFrame - 4);
                 return;
             }
-            if (field000a >= timing.animationFrameCount) {
+            if (animationFrame >= timing.animationFrameCount) {
                 ResetPose();
-                field0008 = 9;
+                actionState = 9;
                 gravity = 0.035;
             }
         }
         return;
 
     case 269: // Kano 0x0064FBA2: airborne deceleration and repeatable hit
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX *= 0.5;
             velocityY *= 0.5;
             gravity = 0.01;
@@ -4638,35 +4638,35 @@ void Character20::Slot06()
             field3138 = 3;
         }
         velocityY += gravity;
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             effect.type = 0x197;
             effect.x = (double)((int)positionX - (int)facing * 30);
             effect.y = (double)((int)positionY - 30);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 7 && field3138 < 3) {
+            if (animationFrame == 7 && field3138 < 3) {
                 ++field3138;
-                field000a = (unsigned short)(field000a - 4);
+                animationFrame = (unsigned short)(animationFrame - 4);
                 return;
             }
-            if (field000a >= timing.animationFrameCount) {
+            if (animationFrame >= timing.animationFrameCount) {
                 ResetPose();
-                field0008 = 9;
+                actionState = 9;
                 gravity = 0.035;
             }
         }
         return;
 
     case 270: // Kano 0x0064FD61: resource-backed airborne pulse and four-hit wave
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             velocityX *= 0.5;
             velocityY *= 0.5;
             gravity = 0.01;
@@ -4685,22 +4685,22 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
         }
         velocityY += gravity;
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             effect.type = 0x197;
             effect.x = (double)((int)positionX - (int)facing * 30);
             effect.y = (double)((int)positionY - 30);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
         }
-        if (field000a > 1)
+        if (animationFrame > 1)
             ++field313c;
         if (field313c == 16) {
             effect.type = 0x197;
             effect.x = (double)((int)positionX + (int)facing * 30);
             effect.y = (double)((int)positionY - 30);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
@@ -4709,7 +4709,7 @@ void Character20::Slot06()
             effect.type = 0x197;
             effect.x = (double)((int)positionX + (int)facing * 20);
             effect.y = (double)((int)positionY - 10);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
@@ -4718,36 +4718,36 @@ void Character20::Slot06()
             effect.type = 0x197;
             effect.x = (double)((int)positionX - (int)facing * 20);
             effect.y = (double)((int)positionY - 10);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.layer = 1;
             effect.group = 2;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 7 && field3138 < 3) {
+            if (animationFrame == 7 && field3138 < 3) {
                 ++field3138;
-                field000a = (unsigned short)(field000a - 4);
+                animationFrame = (unsigned short)(animationFrame - 4);
                 return;
             }
-            if (field000a >= timing.animationFrameCount) {
+            if (animationFrame >= timing.animationFrameCount) {
                 ResetPose();
-                field0008 = 9;
+                actionState = 9;
                 gravity = 0.035;
             }
         }
         return;
 
     case 300: // Kano 0x00650140: super start, charged shockwave and staged finisher
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 1000);
             SetTint(0xb0, 3);
@@ -4762,44 +4762,44 @@ void Character20::Slot06()
             remainingHitCount = 5;
             ResetFrame();
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 100;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 8;
-            field000c = 0;
+            animationFrame = 8;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 16 && field000c == 0)
+        if (animationFrame == 16 && frameTick == 0)
             pendingCharacterSoundSlot = 29;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 16 && field000c == 0 && field3138 < 1) {
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 16 && frameTick == 0 && field3138 < 1) {
                 effect.type = 0x1c7;
                 effect.x = (double)((int)positionX + (int)facing * 75);
                 effect.y = 0.0;
@@ -4813,27 +4813,27 @@ void Character20::Slot06()
                     effect.x = positionX + (double)((int)facing * 145);
                 effect.group = 2;
                 effect.layer = 1;
-                effect.flag0018 = (unsigned char)facing;
+                effect.direction = (unsigned char)facing;
                 EmitLocalEffect(&effect);
             }
-            if (field000a == 18 && field3138 < 3) {
-                --field000a;
+            if (animationFrame == 18 && field3138 < 3) {
+                --animationFrame;
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 301: // Kano 0x006505D0: two-k meter super with repeated frame19 strike
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 2000);
             SetTint(0xb0, 3);
@@ -4848,98 +4848,98 @@ void Character20::Slot06()
             remainingHitCount = 5;
             ResetFrame();
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 100;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 15 && field000c == 0) {
+        if (animationFrame == 15 && frameTick == 0) {
             effect.type = 0x1a3;
             effect.x = (double)((int)positionX + (int)facing * 40);
             effect.y = (double)((int)positionY - 40);
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 19 && field3138 < 6) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 19 && field3138 < 6) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 302: // Kano 0x00650992: super shock with continuous screen shake
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
         SetHorizontalShake(50,3);
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 100;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 10 && field000c == 0) {
+        if (animationFrame == 10 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 3000);
             SetTint(0xb0, 0xa4);
@@ -4953,38 +4953,38 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 37;
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             effect.type = 0x1c1;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.group = 2;
             effect.owner = 1;
             effect.layer = 1;
             effect.field0030 = 1;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 303: // Kano 0x00650D10: second-stage super with frame14 launch
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 1000);
             SetTint(0xb0, 3);
@@ -4999,65 +4999,65 @@ void Character20::Slot06()
             remainingHitCount = 5;
             ResetFrame();
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 100;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 8;
-            field000c = 0;
+            animationFrame = 8;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 14 && field000c == 0) {
+        if (animationFrame == 14 && frameTick == 0) {
             effect.type = 0x19c;
             effect.x = (double)(int)positionX;
             effect.y = (double)((int)positionY - 110);
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 304: // Kano 0x00651084: four-wave super with native vertical shake
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 9 && field000c == 0) {
+        if (animationFrame == 9 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 2000);
             SetTint(0xb0, 3);
@@ -5072,42 +5072,42 @@ void Character20::Slot06()
             remainingHitCount = 5;
             ResetFrame();
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 150;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 8;
-            field000c = 0;
+            animationFrame = 8;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             effect.type = 0x1ad;
             effect.x = (double)((int)positionX + (int)facing * 60);
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.x = (double)((int)positionX + (int)facing * 45);
             effect.y = (double)((int)positionY + 10);
@@ -5124,56 +5124,56 @@ void Character20::Slot06()
             EmitLocalEffect(&effect);
             SetVerticalShake(4,0);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 305: // Kano 0x00651533: scene-timed super with repeating local aura
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
         SetHorizontalShake(50,3);
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 100;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 9 && field000c == 0) {
+        if (animationFrame == 9 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 3000);
             SetTint(0xb0, 3);
@@ -5187,11 +5187,11 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 37;
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             effect.type = 0x1c2;
             effect.x = (double)((int)positionX + (int)facing * 10);
             effect.y = (double)((int)positionY - 55);
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.group = 2;
             effect.owner = 1;
             effect.layer = 1;
@@ -5200,37 +5200,37 @@ void Character20::Slot06()
             field3160 = 600;
             field3164 = (int)facing;
         }
-        if (field000a > 13)
+        if (animationFrame > 13)
             contextOwner->SetSceneTimer(15);
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a == 12 && field3140 < 8) {
-                field000a = (unsigned short)(field000a - 2);
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame == 12 && field3140 < 8) {
+                animationFrame = (unsigned short)(animationFrame - 2);
                 ++field3140;
             }
-            if (field000a == 17 && field313c < 5) {
-                field000a = (unsigned short)(field000a - 4);
+            if (animationFrame == 17 && field313c < 5) {
+                animationFrame = (unsigned short)(animationFrame - 4);
                 ++field313c;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 306: // Kano 0x00651988: charged super with timed 0x19E follow-ups
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 1000);
             SetTint(0xb0,3);
@@ -5245,18 +5245,18 @@ void Character20::Slot06()
             remainingHitCount = 5;
             ResetFrame();
         }
-        if (field000a == 6 && field000c == 0) {
+        if (animationFrame == 6 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 13) {
+        if (animationFrame > 2 && animationFrame < 13) {
             field3150 += 200;
             if (field3150 > 10000)
                 field3150 = 10000;
         }
-        if (field000a > 15 && field000a < 19)
+        if (animationFrame > 15 && animationFrame < 19)
             --field313c;
-        if (field313c <= 0 && field3140 < 3 && field000a > 15) {
+        if (field313c <= 0 && field3140 < 3 && animationFrame > 15) {
             field3150 = 0;
             pendingCharacterSoundSlot = 14;
             effect.type = 0x19e;
@@ -5265,36 +5265,36 @@ void Character20::Slot06()
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             field313c = 30;
             ++field3140;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 16)
+            if (animationFrame == 16)
                 hitInvulnerabilityFrames = 15;
-            if (field000a == 19 && field3138 < 6) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 19 && field3138 < 6) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 307: // Kano 0x00651CC5: charged super with timed 0x19F follow-ups
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 2000);
             SetTint(0xb0,3);
@@ -5309,18 +5309,18 @@ void Character20::Slot06()
             remainingHitCount = 5;
             ResetFrame();
         }
-        if (field000a == 6 && field000c == 0) {
+        if (animationFrame == 6 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 13) {
+        if (animationFrame > 2 && animationFrame < 13) {
             field3150 += 200;
             if (field3150 > 10000)
                 field3150 = 10000;
         }
-        if (field000a > 15 && field000a < 19)
+        if (animationFrame > 15 && animationFrame < 19)
             --field313c;
-        if (field313c <= 0 && field3140 < 4 && field000a > 15) {
+        if (field313c <= 0 && field3140 < 4 && animationFrame > 15) {
             field3150 = 0;
             pendingCharacterSoundSlot = 14;
             effect.type = 0x19f;
@@ -5329,38 +5329,38 @@ void Character20::Slot06()
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             field313c = 30;
             ++field3140;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 16)
+            if (animationFrame == 16)
                 hitInvulnerabilityFrames = 45;
-            if (field000a == 19 && field3138 < 6) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 19 && field3138 < 6) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 308: // Kano 0x00652002: timed super with scene timer and 0x1A0 follow-ups
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a > 2)
+        if (animationFrame > 2)
             contextOwner->SetSceneTimer(15);
-        if (field000a == 2 && field000c == 0) {
+        if (animationFrame == 2 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 3000);
             SetTint(0xb0,3);
@@ -5376,18 +5376,18 @@ void Character20::Slot06()
             ResetFrame();
             pendingContextSoundSlot = 37;
         }
-        if (field000a == 6 && field000c == 0) {
+        if (animationFrame == 6 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 13) {
+        if (animationFrame > 2 && animationFrame < 13) {
             field3150 += 200;
             if (field3150 > 10000)
                 field3150 = 10000;
         }
-        if (field000a > 15 && field000a < 19)
+        if (animationFrame > 15 && animationFrame < 19)
             --field313c;
-        if (field313c <= 0 && field3140 < 5 && field000a > 15) {
+        if (field313c <= 0 && field3140 < 5 && animationFrame > 15) {
             field3150 = 0;
             pendingCharacterSoundSlot = 14;
             effect.type = 0x1a0;
@@ -5396,36 +5396,36 @@ void Character20::Slot06()
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             field313c = 30;
             ++field3140;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 16)
+            if (animationFrame == 16)
                 hitInvulnerabilityFrames = 180;
-            if (field000a == 19 && field3138 < 6) {
-                field000a = (unsigned short)(field000a - 3);
+            if (animationFrame == 19 && field3138 < 6) {
+                animationFrame = (unsigned short)(animationFrame - 3);
                 ++field3138;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 309: // Kano 0x00652361: stage9 super with local 0x1AE finisher
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 9 && field000c == 0) {
+        if (animationFrame == 9 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 2000);
             SetTint(0xb0, 3);
@@ -5439,66 +5439,66 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             ResetFrame();
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 150;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 8;
-            field000c = 0;
+            animationFrame = 8;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 12 && field000c == 0) {
+        if (animationFrame == 12 && frameTick == 0) {
             effect.type = 0x1ae;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             pendingCharacterSoundSlot = 18;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 312: // Kano 0x006526DF: stage13 super with frame17 0x1A7 finisher
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 1000);
             SetTint(0xb0, 3);
@@ -5512,66 +5512,66 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             ResetFrame();
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 150;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 8;
-            field000c = 0;
+            animationFrame = 8;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 17 && field000c == 0) {
+        if (animationFrame == 17 && frameTick == 0) {
             effect.type = 0x1a7;
             effect.x = (double)((int)positionX + (int)facing * 30);
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             pendingCharacterSoundSlot = 17;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 313: // Kano 0x00652A6D: stage9 super with frame12 0x1AC finisher
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
-        if (field000a == 9 && field000c == 0) {
+        if (animationFrame == 9 && frameTick == 0) {
             hitstunFrames = 120;
             meter = (short)(meter - 2000);
             SetTint(0xb0, 3);
@@ -5585,95 +5585,95 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             ResetFrame();
         }
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 150;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 8;
-            field000c = 0;
+            animationFrame = 8;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 12 && field000c == 0) {
+        if (animationFrame == 12 && frameTick == 0) {
             effect.type = 0x1ac;
             effect.x = (double)(int)positionX;
             effect.y = (double)((int)positionY - 60);
             effect.group = 2;
             effect.layer = 1;
             effect.owner = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             pendingCharacterSoundSlot = 15;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 3;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
         return;
 
     case 314: // Kano 0x00652DEE: shaken frame8 stage super and 0x1B2 launch
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
         }
         SetHorizontalShake(50,3);
-        if (field000a == 7 && field000c == 0) {
+        if (animationFrame == 7 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
         }
-        if (field000a > 2 && field000a < 7)
+        if (animationFrame > 2 && animationFrame < 7)
             field3150 += 100;
-        if (field000a > 2 && field000a < 7 && field3150 >= 10000) {
+        if (animationFrame > 2 && animationFrame < 7 && field3150 >= 10000) {
             field3150 = 0;
-            field000a = 7;
-            field000c = 0;
+            animationFrame = 7;
+            frameTick = 0;
             return;
         }
-        if (field000a == 3 && field000c == 0) {
+        if (animationFrame == 3 && frameTick == 0) {
             effect.type = 0x196;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 1;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
             effect.type = 0x197;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
             effect.group = 2;
             effect.layer = 0;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             EmitLocalEffect(&effect);
         }
-        if (field000a == 8 && field000c == 0) {
+        if (animationFrame == 8 && frameTick == 0) {
             hitstunFrames = 120;
             remainingHitCount = 1;
             meter = (short)(meter - 3000);
@@ -5688,25 +5688,25 @@ void Character20::Slot06()
             contextOwner->EmitEffect(&effect);
             pendingContextSoundSlot = 37;
         }
-        if (field000a == 13 && field000c == 0) {
+        if (animationFrame == 13 && frameTick == 0) {
             effect.type = 0x1b2;
             effect.x = (double)(int)positionX;
             effect.y = (double)(int)positionY;
-            effect.flag0018 = (unsigned char)facing;
+            effect.direction = (unsigned char)facing;
             effect.group = 2;
             effect.owner = 1;
             effect.layer = 1;
             EmitLocalEffect(&effect);
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 7)
-                field000a = (unsigned short)(field000a - 4);
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame == 7)
+                animationFrame = (unsigned short)(animationFrame - 4);
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
@@ -5714,7 +5714,7 @@ void Character20::Slot06()
 
     case 315: // Kano 0x00653171: super impact into opponent throw
         SetHorizontalShake(50, 3);
-        if (field000a == 0 && field000c == 0) {
+        if (animationFrame == 0 && frameTick == 0) {
             dashMomentumFlag = 0;
             ResetFrame();
             pendingCharacterSoundSlot = 0;
@@ -5734,28 +5734,28 @@ void Character20::Slot06()
             effect.type = 0x47;
             contextOwner->EmitEffect(&effect);
         }
-        if (field000a == 7 && attackCollisionResult == 3) {
-            field000a = 0;
-            field0008 = 316;
+        if (animationFrame == 7 && attackCollisionResult == 3) {
+            animationFrame = 0;
+            actionState = 316;
             (*opponentSlot)->ResetFrame();
-            (*opponentSlot)->field000a = 0;
-            (*opponentSlot)->field000c = 0;
-            (*opponentSlot)->field0008 = 107;
+            (*opponentSlot)->animationFrame = 0;
+            (*opponentSlot)->frameTick = 0;
+            (*opponentSlot)->actionState = 107;
             return;
         }
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 7) {
+            if (animationFrame == 7) {
                 if ((*opponentSlot)->positionY == 0.0)
                     remainingHitCount = 1;
                 else
                     remainingHitCount = 0;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }
@@ -5763,32 +5763,32 @@ void Character20::Slot06()
 
     case 316: // Kano 0x0065338F: opponent-positioned super throw finisher
         SetHorizontalShake(50, 3);
-        if (field000a == 0 && field000c == 0)
+        if (animationFrame == 0 && frameTick == 0)
             pendingCharacterSoundSlot = 27;
-        if (field000a > 17 && (*opponentSlot)->field0008 == 99)
-            (*opponentSlot)->field000c = 0;
-        ++field000c;
-        if (field000c >= timing.frameDuration) {
-            field000c = 0;
-            ++field000a;
+        if (animationFrame > 17 && (*opponentSlot)->actionState == 99)
+            (*opponentSlot)->frameTick = 0;
+        ++frameTick;
+        if (frameTick >= timing.frameDuration) {
+            frameTick = 0;
+            ++animationFrame;
             attackCollisionResult = 0;
-            if (field000a == 4) {
-                (*opponentSlot)->field0008 = 100;
+            if (animationFrame == 4) {
+                (*opponentSlot)->actionState = 100;
                 (*opponentSlot)->positionX = positionX + (double)((int)facing * 55);
                 (*opponentSlot)->positionY = -61.0;
             }
-            if (field000a == 5) {
-                (*opponentSlot)->field0008 = 100;
+            if (animationFrame == 5) {
+                (*opponentSlot)->actionState = 100;
                 (*opponentSlot)->positionX = positionX + (double)((int)facing * 46);
                 (*opponentSlot)->positionY = -74.0;
             }
-            if (field000a == 6) {
-                (*opponentSlot)->field0008 = 100;
+            if (animationFrame == 6) {
+                (*opponentSlot)->actionState = 100;
                 (*opponentSlot)->positionX = positionX + (double)((int)facing * 33);
                 (*opponentSlot)->positionY = -86.0;
             }
-            if (field000a == 7) {
-                (*opponentSlot)->field0008 = 100;
+            if (animationFrame == 7) {
+                (*opponentSlot)->actionState = 100;
                 (*opponentSlot)->positionX = positionX + (double)((int)facing * 32);
                 (*opponentSlot)->positionY = -87.0;
                 effect.type = 0x1c8;
@@ -5797,26 +5797,26 @@ void Character20::Slot06()
                 effect.group = 0;
                 effect.layer = 1;
                 effect.owner = 1;
-                effect.flag0018 = 1;
+                effect.direction = 1;
                 effect.payload = 1;
                 effect.field0030 = 1;
                 EmitLocalEffect(&effect);
             }
-            if (field000a == 8) {
-                (*opponentSlot)->field0008 = 100;
+            if (animationFrame == 8) {
+                (*opponentSlot)->actionState = 100;
                 (*opponentSlot)->positionX = positionX + (double)((int)facing * 31);
                 (*opponentSlot)->positionY = -87.0;
             }
-            if (field000a == 11 && field3138 == 0)
-                field000a = (unsigned short)(field000a - 3);
-            if (field000a == 17) {
+            if (animationFrame == 11 && field3138 == 0)
+                animationFrame = (unsigned short)(animationFrame - 3);
+            if (animationFrame == 17) {
                 (*opponentSlot)->hitstopFrames = 0;
-                (*opponentSlot)->field0008 = 59;
+                (*opponentSlot)->actionState = 59;
                 (*opponentSlot)->positionY = -20.0;
                 (*opponentSlot)->gravity = 0.035;
             }
-            if (field000a >= timing.animationFrameCount) {
-                field0008 = 0;
+            if (animationFrame >= timing.animationFrameCount) {
+                actionState = 0;
                 ResetPose();
             }
         }

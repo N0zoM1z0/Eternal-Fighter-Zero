@@ -19,7 +19,7 @@ Background01::Background01(Video *video)
         effects[i].y = -450.0;
         effects[i].frame = 0;
         effects[i].tick = 0;
-        effects[i].flag0048 = 1;
+        effects[i].direction = 1;
         effects[i].group = 2;
         effects[i].layer = 0;
     }
@@ -67,7 +67,7 @@ void Background01::Render(int x, int y, char layer)
                     {
                         frame = patterns[effects[i].type].frames[effects[i].frame];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
-                        if (effects[i].flag0048 == -1) {
+                        if (effects[i].direction == -1) {
                             destination.left = (int)effects[i].x + x - (frame.width - frame.u);
                             destination.top = y + 210 + (int)effects[i].y - frame.v;
                             destination.right = frame.width + destination.left;
@@ -79,9 +79,9 @@ void Background01::Render(int x, int y, char layer)
                             destination.bottom = frame.height + destination.top;
                         }
                         if (effects[i].group > 0) {
-                            videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
+                            videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1, effects[i].group - 1);
                         } else {
-                            videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1);
+                            videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1);
                         }
                     }
                 }
@@ -106,7 +106,7 @@ Background10::Background10(Video *video)
         effects[i].y = -450.0;
         effects[i].frame = 0;
         effects[i].tick = 0;
-        effects[i].flag0048 = 1;
+        effects[i].direction = 1;
         effects[i].group = 2;
         effects[i].layer = 1;
     }
@@ -154,7 +154,7 @@ void Background10::Render(int x, int y, char layer)
                     {
                         frame = patterns[effects[i].type].frames[effects[i].frame];
                         source = MakeSurfaceRect(0, 0, frame.width, frame.height);
-                        if (effects[i].flag0048 == -1) {
+                        if (effects[i].direction == -1) {
                             destination.left = (int)effects[i].x + x - (frame.width - frame.u);
                             destination.top = y + 210 + (int)effects[i].y - frame.v;
                             destination.right = frame.width + destination.left;
@@ -166,9 +166,9 @@ void Background10::Render(int x, int y, char layer)
                             destination.bottom = frame.height + destination.top;
                         }
                         if (effects[i].group > 0) {
-                            videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
+                            videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1, effects[i].group - 1);
                         } else {
-                            videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1);
+                            videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1);
                         }
                     }
                 }
@@ -193,7 +193,7 @@ Background12::Background12(Video *video)
         effects[i].y = -450.0;
         effects[i].frame = 0;
         effects[i].tick = 0;
-        effects[i].flag0048 = 1;
+        effects[i].direction = 1;
         effects[i].group = 2;
         effects[i].layer = 1 - i;
     }
@@ -242,7 +242,7 @@ void Background12::Render(int x, int y, char layer)
                         {
                             frame = patterns[effects[i].type].frames[effects[i].frame];
                             source = MakeSurfaceRect(0, 0, frame.width, frame.height);
-                            if (effects[i].flag0048 == -1) {
+                            if (effects[i].direction == -1) {
                                 destination.left = (int)effects[i].x + x - (frame.width - frame.u);
                                 destination.top = y + 210 + (int)effects[i].y - frame.v;
                                 destination.right = frame.width + destination.left;
@@ -262,11 +262,11 @@ void Background12::Render(int x, int y, char layer)
                                 repeated.bottom = frame.height + repeated.top;
                             }
                             if (effects[i].group > 0) {
-                                videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
-                                videoOwner->DrawBlendedSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
+                                videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1, effects[i].group - 1);
+                                videoOwner->DrawBlendedSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].direction == -1, effects[i].group - 1);
                             } else {
-                                videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1);
-                                videoOwner->DrawSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1);
+                                videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1);
+                                videoOwner->DrawSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].direction == -1);
                             }
                         }
                     }
@@ -292,7 +292,7 @@ Background16::Background16(Video *video)
         effects[i].y = -450.0;
         effects[i].frame = 0;
         effects[i].tick = 0;
-        effects[i].flag0048 = 1;
+        effects[i].direction = 1;
         effects[i].group = 2;
         effects[i].layer = i > 1;
     }
@@ -350,7 +350,7 @@ void Background16::Render(int x, int y, char layer)
                         {
                             frame = patterns[effects[i].type].frames[effects[i].frame];
                             source = MakeSurfaceRect(0, 0, frame.width, frame.height);
-                            if (effects[i].flag0048 == -1) {
+                            if (effects[i].direction == -1) {
                                 destination.left = (int)effects[i].x + x - (frame.width - frame.u);
                                 destination.top = y + 210 + (int)effects[i].y - frame.v;
                                 destination.right = frame.width + destination.left;
@@ -370,11 +370,11 @@ void Background16::Render(int x, int y, char layer)
                                 repeated.bottom = frame.height + repeated.top;
                             }
                             if (effects[i].group > 0) {
-                                videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
-                                videoOwner->DrawBlendedSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
+                                videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1, effects[i].group - 1);
+                                videoOwner->DrawBlendedSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].direction == -1, effects[i].group - 1);
                             } else {
-                                videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1);
-                                videoOwner->DrawSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].flag0048 == -1);
+                                videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, effects[i].direction == -1);
+                                videoOwner->DrawSurface(repeated, surfaces[frame.texture], source, colorKey, effects[i].direction == -1);
                             }
                         }
                     }

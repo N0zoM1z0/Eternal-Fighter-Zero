@@ -54,7 +54,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = 0x192;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     pendingCharacterSoundSlot = 2;
                     effect.layer = 1;
                     effect.group = 2;
@@ -116,7 +116,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.x = (double)(int)((effects[i].x - 50.0) + (double)(unsigned short)RandomRange(0,100));
                     effect.y = (double)(int) (effects[i].y - (double)(unsigned short)RandomRange(0,100));
                     effect.group = 2;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                 }
@@ -164,9 +164,9 @@ void Character00::UpdateAlternateEffects() {
 
             case 0x194:
                 if (effects[i].x - positionX < 30.0 && effects[i].x - positionX > -30.0 && buttonPulse[3] == 1 &&
-                    field0008 < 3) {
+                    actionState < 3) {
                     RemoveLocalEffect((short)i);
-                    field0008 = 299;
+                    actionState = 299;
                     ResetPose();
                     C00->SetAlternateMode(0);
                     C00->field344c = 0;
@@ -184,7 +184,7 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x195:
-                if ((0x31 < field0008) && (field0008 < 0x96)) {
+                if ((0x31 < actionState) && (actionState < 0x96)) {
                     effects[i].field0084 = 0;
                 }
                 if (C00->field314c[i] == 0) {
@@ -201,7 +201,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 0;
                     EmitLocalEffect(&effect);
@@ -229,7 +229,7 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x196:
-                if ((0x31 < field0008) && (field0008 < 0x96)) {
+                if ((0x31 < actionState) && (actionState < 0x96)) {
                     effects[i].field0084 = 0;
                 }
                 if (C00->field314c[i] == 0) {
@@ -246,7 +246,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 0;
                     EmitLocalEffect(&effect);
@@ -274,7 +274,7 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x197:
-                if ((0x31 < field0008) && (field0008 < 0x96)) {
+                if ((0x31 < actionState) && (actionState < 0x96)) {
                     effects[i].field0084 = 0;
                 }
                 if (C00->field314c[i] == 0) {
@@ -291,7 +291,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 0;
                     EmitLocalEffect(&effect);
@@ -319,7 +319,7 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x198:
-                if ((0x31 < field0008) && (field0008 < 0x96)) {
+                if ((0x31 < actionState) && (actionState < 0x96)) {
                     effects[i].field0084 = 0;
                 }
                 if (C00->field314c[i] == 0) {
@@ -336,7 +336,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 0;
                     EmitLocalEffect(&effect);
@@ -364,7 +364,7 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x199:
-                if ((0x31 < field0008) && (field0008 < 0x96)) {
+                if ((0x31 < actionState) && (actionState < 0x96)) {
                     effects[i].field0084 = 0;
                 }
                 if (C00->field314c[i] == 0) {
@@ -395,7 +395,7 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x19a:
-                if ((0x31 < field0008) && (field0008 < 0x96)) {
+                if ((0x31 < actionState) && (actionState < 0x96)) {
                     effects[i].field0084 = 0;
                 }
                 if (C00->field314c[i] == 0) {
@@ -480,7 +480,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = 0x19e;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     pendingCharacterSoundSlot = 2;
                     effect.layer = 1;
                     effect.group = 2;
@@ -503,7 +503,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = 0x19e;
                     effect.x = (double)(int)((effects[i].x + 60.0) - (double)(unsigned short)RandomRange(0,0x78));
                     effect.y = (double)(int) (effects[i].y - 4.0);
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     pendingCharacterSoundSlot = 2;
                     effect.layer = 1;
                     effect.group = 2;
@@ -514,7 +514,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.x = (double)(int)((effects[i].x - 50.0) + (double)(unsigned short)RandomRange(0,100));
                     effect.y = (double)(int) (effects[i].y - (double)(unsigned short)RandomRange(0,100));
                     effect.group = 2;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                 }
@@ -550,7 +550,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = 0x1a6;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
@@ -601,21 +601,21 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = 0x1a9;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a5;
                     effect.x = (double)(int) (effects[i].x + (double)(facing * 0x28));
                     effect.y = 15.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a5;
                     effect.x = (double)(int) (effects[i].x - (double)(facing * 0x28));
                     effect.y = 15.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
@@ -666,35 +666,35 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = 0x1aa;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = 0.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a5;
                     effect.x = (double)(int) (effects[i].x + (double)(facing * 0x3c));
                     effect.y = 15.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a5;
                     effect.x = (double)(int) (effects[i].x - (double)(facing * 0x3c));
                     effect.y = 15.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a5;
                     effect.x = (double)(int) (effects[i].x + (double)(facing * 0x1e));
                     effect.y = -30.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a5;
                     effect.x = (double)(int) (effects[i].x - (double)(facing * 0x1e));
                     effect.y = -30.0;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
@@ -730,7 +730,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.x = (double)(int)((effects[i].x - 50.0) + (double)(unsigned short)RandomRange(0,100));
                     effect.y = (double)(int) (effects[i].y - (double)(unsigned short)RandomRange(0,100));
                     effect.group = 2;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                 }
@@ -754,7 +754,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.x = (double)(int)((effects[i].x - 50.0) + (double)(unsigned short)RandomRange(0,100));
                     effect.y = (double)(int) (effects[i].y - (double)(unsigned short)RandomRange(0,100));
                     effect.group = 2;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                 }
@@ -778,7 +778,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.x = (double)(int)((effects[i].x - 50.0) + (double)(unsigned short)RandomRange(0,100));
                     effect.y = (double)(int) (effects[i].y - (double)(unsigned short)RandomRange(0,100));
                     effect.group = 2;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                 }
@@ -802,7 +802,7 @@ void Character00::UpdateAlternateEffects() {
                     effect.x = (double)(int)((effects[i].x - 50.0) + (double)(unsigned short)RandomRange(0,100));
                     effect.y = (double)(int) (effects[i].y - (double)(unsigned short)RandomRange(0,100));
                     effect.group = 2;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                 }
@@ -907,47 +907,47 @@ void Character00::UpdateAlternateEffects() {
                     effect.type = 0x19b;
                     effect.x = (double)(int)effects[i].x;
                     effect.y = (double)(int)effects[i].y;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     effect.layer = 1;
                     effect.group = 0;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,1) + 0x199;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,4) + 0x195;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,4) + 0x195;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,4) + 0x195;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
                     effect.type = (unsigned short)RandomRange(0,4) + 0x195;
-                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].flag0048 * (0x28 - (unsigned
+                    effect.x = (double)(int)(effects[i].x + (double)((char)effects[i].direction * (0x28 - (unsigned
                         short)RandomRange(0,0x46))));
                     effect.y = (double)(int)effects[i].y;
                     EmitLocalEffect(&effect);
@@ -1012,7 +1012,7 @@ void Character00::UpdateAlternateEffects() {
                 effects[i].vx = -0.02;
                 effects[i].field008c = 30000;
                 ++effects[i].tick;
-                if (field0008 != 0x57) {
+                if (actionState != 0x57) {
                     RemoveLocalEffect((short)i);
                 }
                 if (effects[i].tick >= frameDuration) {
@@ -1026,77 +1026,77 @@ void Character00::UpdateAlternateEffects() {
                 break;
 
             case 0x1f0:
-                if ((field0008 != 0x53 && field0008 != 0x54 && field0008 != 0x55 && field0008 != 0x56) || (field0008 ==
-                    0x53 && field000a > 1) || (field0008 == 0x54 && field000a > 1)) {
+                if ((actionState != 0x53 && actionState != 0x54 && actionState != 0x55 && actionState != 0x56) || (actionState ==
+                    0x53 && animationFrame > 1) || (actionState == 0x54 && animationFrame > 1)) {
                     effect.type = 0x1f1;
                     effect.x = (double)((int)positionX + facing * 0x17 );
                     effect.y = (double)((int)positionY + -4);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)((int)positionX - facing * 4);
                     effect.y = (double)((int)positionY + -6);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)((int)positionX - facing * 0xe );
                     effect.y = (double)((int)positionY + -0x1a);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)(int)positionX;
                     effect.y = (double)(int)positionY;
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)((int)positionX + facing * 0x1e );
                     effect.y = (double)((int)positionY + -0x28);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)((int)positionX - facing * 0x19);
                     effect.y = (double)((int)positionY + -0x50);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)((int)positionX - facing * 0x23);
                     effect.y = (double)((int)positionY + -0x2a);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)((int)positionX - facing * 0x12);
                     effect.y = (double)((int)positionY + -0x14);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)((int)positionX + facing * 2);
                     effect.y = (double)((int)positionY + -0x41);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)((int)positionX + facing * 0x10 );
                     effect.y = (double)((int)positionY + -0x50);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = facing;
+                    effect.direction = facing;
                     EmitLocalEffect(&effect);
                     pendingContextSoundSlot = 0x22;
                     RemoveLocalEffect((short)i);

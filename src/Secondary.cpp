@@ -73,52 +73,52 @@ void Secondary::UpdateLocomotionState()
         airDashCount = 0;
         airActionCount = 0;
     }
-    if (positionY >= 0.0 && field0008 != 4 && field0008 != 5 && field0008 != 6
-    && field0008 != 10 && field0008 != 11 && field0008 != 12) {
+    if (positionY >= 0.0 && actionState != 4 && actionState != 5 && actionState != 6
+    && actionState != 10 && actionState != 11 && actionState != 12) {
         if (field015c < 3 && inputY == -1) {
             FaceOpponent();
             if (recognizedCommand >= 3 && recognizedCommand <= 5) {
                 if (recognizedCommand == 3) {
-                    if (field0008 != 10) ResetPose();
-                    field0008 = 10;
+                    if (actionState != 10) ResetPose();
+                    actionState = 10;
                     return;
                 }
                 if (recognizedCommand == 4) {
-                    if (field0008 != 11) ResetPose();
-                    field0008 = 11;
+                    if (actionState != 11) ResetPose();
+                    actionState = 11;
                     return;
                 }
                 if (recognizedCommand == 5) {
-                    if (field0008 != 12) ResetPose();
-                    field0008 = 12;
+                    if (actionState != 12) ResetPose();
+                    actionState = 12;
                     return;
                 }
             } else {
                 if (inputX == 0) {
-                    if (field0008 != 4) ResetPose();
-                    field0008 = 4;
+                    if (actionState != 4) ResetPose();
+                    actionState = 4;
                     return;
                 }
                 if (inputX == facing) {
-                    if (field0008 != 5) ResetPose();
-                    field0008 = 5;
+                    if (actionState != 5) ResetPose();
+                    actionState = 5;
                     return;
                 }
                 if (inputX == -facing) {
-                    if (field0008 != 6) ResetPose();
-                    field0008 = 6;
+                    if (actionState != 6) ResetPose();
+                    actionState = 6;
                     return;
                 }
             }
         }
         if (inputY == 1) {
-            if (field0008 != 8 && field0008 != 3) {
-                field0008 = 8;
+            if (actionState != 8 && actionState != 3) {
+                actionState = 8;
                 ResetPose();
                 FaceOpponent();
                 return;
-            } else if (field0008 != 8) {
-                field0008 = 3;
+            } else if (actionState != 8) {
+                actionState = 3;
                 FaceOpponent();
                 return;
             }
@@ -126,23 +126,23 @@ void Secondary::UpdateLocomotionState()
         } else if (inputX != 0) {
             FaceOpponent();
             if (inputX == facing) {
-                if (field0008 != 1) ResetPose();
-                field0008 = 1;
+                if (actionState != 1) ResetPose();
+                actionState = 1;
                 return;
             } else {
-                if (field0008 != 2) ResetPose();
-                field0008 = 2;
+                if (actionState != 2) ResetPose();
+                actionState = 2;
                 return;
             }
-        } else if (field0008 == 3 || field0008 == 8) {
-            field0008 = 7;
+        } else if (actionState == 3 || actionState == 8) {
+            actionState = 7;
             FaceOpponent();
             ResetPose();
-        } else if (field0008 == 7 || field0008 == 13) {
+        } else if (actionState == 7 || actionState == 13) {
             FaceOpponent();
         } else {
-            if (field0008 != 0) ResetPose();
-            field0008 = 0;
+            if (actionState != 0) ResetPose();
+            actionState = 0;
             FaceOpponent();
         }
     }
@@ -197,9 +197,9 @@ void Secondary::InitializeState()
     ResetFrame();
     velocityXCorrection = 0.0;
     outgoingPushbackActive = 0;
-    field0008 = 0;
-    field000a = 0;
-    field000c = 0;
+    actionState = 0;
+    animationFrame = 0;
+    frameTick = 0;
     field30bc = 0;
     field30c4 = 0;
     health = 9999;
@@ -256,8 +256,8 @@ void Secondary::InitializeState()
 
 void Secondary::ResetPose()
 {
-    field000a = 0;
-    field000c = 0;
+    animationFrame = 0;
+    frameTick = 0;
     outgoingPushbackVelocityX = 0.0;
     attackCollisionResult = 0;
     attackWasGuarded = 0;
@@ -284,18 +284,18 @@ void Secondary::ResetFrame()
 void Secondary::DispatchState()
 {
     if (hitstopFrames == 0 && (*opponentSlot)->hitstunFrames == 0) {
-        if (field0008 < 50 || field0008 > 150 || field0008 == 96) {
+        if (actionState < 50 || actionState > 150 || actionState == 96) {
             airActionLockFrames = 0;
             knockdownOnLanding = 0;
             (*opponentSlot)->comboHitCount = 0;
             if ((*opponentSlot)->comboDamageScale > 10000.0) (*opponentSlot)->comboDamageScale -= 20.0;
             else (*opponentSlot)->comboDamageScale = 10000.0;
         }
-        if (field0008 < 50) {
+        if (actionState < 50) {
             Slot03();
             outgoingPushbackVelocityX = 0.0;
             (*opponentSlot)->outgoingPushbackVelocityX = 0.0;
-            if (field30ec != 0 && (*opponentSlot)->field0008 < 50) {
+            if (field30ec != 0 && (*opponentSlot)->actionState < 50) {
                 meter = 3000;
                 health = field30ee;
                 if (field30ec > 0) {
@@ -309,8 +309,8 @@ void Secondary::DispatchState()
                 }
             }
         }
-        if (field0008 >= 50 && field0008 < 150 && airActionGauge <= 0.0f
-        && (sequences[field0008].data[field000a].attackFlags & 0x400) == 0) CheckAirAction();
+        if (actionState >= 50 && actionState < 150 && airActionGauge <= 0.0f
+        && (sequences[actionState].data[animationFrame].attackFlags & 0x400) == 0) CheckAirAction();
         Slot04();
     }
 }
@@ -321,11 +321,11 @@ void Secondary::CheckAirAction()
     else if (positionY < 0.0 && airActionDisabled == 0
     && (buttonPulse[0] != 0 || buttonPulse[1] != 0 || buttonPulse[2] != 0 || buttonPulse[3] != 0)) {
         if (inputX == facing) {
-            if (field0008 != 157) ResetPose();
-            field0008 = 157;
+            if (actionState != 157) ResetPose();
+            actionState = 157;
         } else if (inputX == -facing) {
-            if (field0008 != 158) ResetPose();
-            field0008 = 158;
+            if (actionState != 158) ResetPose();
+            actionState = 158;
         }
     }
 }
@@ -352,7 +352,7 @@ void Secondary::UpdateMovement()
     while (i != effectWrite) {
         if (effectActive[i] != 0 && (hitstunFrames <= 0 || effects[i].field0088 != 0)
         && effects[i].field0086 == 0 && (*opponentSlot)->hitstunFrames == 0) {
-            effects[i].x += (effects[i].vx + 0.0 * effects[i].field0070) * effects[i].flag0048;
+            effects[i].x += (effects[i].vx + 0.0 * effects[i].field0070) * effects[i].direction;
             effects[i].y = effects[i].y + effects[i].vy;
         }
         ++i;
@@ -374,7 +374,7 @@ void Secondary::UpdateTimers()
         }
         if (throwInvulnerabilityFrames > 0) --throwInvulnerabilityFrames;
         else throwInvulnerabilityFrames = 0;
-        if ((sequences[field0008].data[field000a].frameFlags & 0x40) > 0) throwInvulnerabilityFrames = 27;
+        if ((sequences[actionState].data[animationFrame].frameFlags & 0x40) > 0) throwInvulnerabilityFrames = 27;
         if (field0138 > 0) --field0138;
         else field0138 = 0;
         if (field013a > 0) --field013a;
@@ -407,7 +407,7 @@ void Secondary::UpdateTimers()
             field30e4 = 900;
             field30e0 = 12;
         }
-        if (((*opponentSlot)->field0008 < 50 || (*opponentSlot)->field0008 >= 200)
+        if (((*opponentSlot)->actionState < 50 || (*opponentSlot)->actionState >= 200)
         && contextOwner->effectFlag1350 == 0 && contextOwner->counter1354 == 0) {
             if (field30e4 > 0) --field30e4;
             else {
@@ -474,19 +474,19 @@ int Secondary::AirActionReady()
 
 int Secondary::IsStateGroupA()
 {
-    return ((field0008 < 150 || field0008 > 156) && (field0008 < 168 || field0008 > 171)) ? 0 : 1;
+    return ((actionState < 150 || actionState > 156) && (actionState < 168 || actionState > 171)) ? 0 : 1;
 }
 
 int Secondary::IsStateGroupB()
 {
-    return (field0008 >= 50 && field0008 < 150 && (*opponentSlot)->field0008 != 97
-    && (*opponentSlot)->field0008 != 98 && (*opponentSlot)->field0008 != 99
-    && (*opponentSlot)->field0008 != 96) ? 1 : 0;
+    return (actionState >= 50 && actionState < 150 && (*opponentSlot)->actionState != 97
+    && (*opponentSlot)->actionState != 98 && (*opponentSlot)->actionState != 99
+    && (*opponentSlot)->actionState != 96) ? 1 : 0;
 }
 
 int Secondary::IsStateGroupC()
 {
-    return (field0008 == 163 || field0008 == 164 || field0008 == 165 || field0008 == 166) ? 1 : 0;
+    return (actionState == 163 || actionState == 164 || actionState == 165 || actionState == 166) ? 1 : 0;
 }
 
 double Secondary::DamageFactor()
@@ -791,8 +791,8 @@ void Secondary::LoadPatterns()
                                 int k;
                                 for (i = 0; i < count; ++i) {
                                     id = reader.ReadInt();
-                                    sequences[id].field0000 = reader.ReadInt();
-                                    sequences[id].field0002 = reader.ReadInt();
+                                    sequences[id].cancelRank = reader.ReadInt();
+                                    sequences[id].cancelThreshold = reader.ReadInt();
                                     patterns[id].count = reader.ReadInt();
                                     frames = patterns[id].count;
                                     sequences[id].Allocate(frames);
@@ -918,8 +918,8 @@ void Secondary::UpdateInput()
         + (inputY == 1) * 4 + (inputY == -1) * 8
         + buttonPulse[0] * 16 + buttonPulse[1] * 32 + buttonPulse[2] * 64 + buttonPulse[3] * 128;
         if (history[inputHistoryWriteIndex] >= 16) {
-            if (field0008 >= 200) actionBufferedInput = history[inputHistoryWriteIndex];
-            if (field0008 >= 163 && field0008 <= 166) {
+            if (actionState >= 200) actionBufferedInput = history[inputHistoryWriteIndex];
+            if (actionState >= 163 && actionState <= 166) {
                 stateGroupCBufferedInput = history[inputHistoryWriteIndex];
                 stateGroupCBufferFrames = 15;
             }
@@ -966,7 +966,7 @@ void Secondary::Render(int offsetX, int offsetY)
                             index += trail.stride;
                         }
                     }
-                    frame = patterns[field0008].frames[field000a];
+                    frame = patterns[actionState].frames[animationFrame];
                     source.left = 0;
                     source.top = 0;
                     source.right = frame.width;
@@ -1019,8 +1019,8 @@ void SecondaryTrail::Capture(const SecondaryPose *pose)
     x[position] = pose->positionX;
     y[position] = pose->positionY;
     facing[position] = pose->facing;
-    type[position] = pose->field0008;
-    frame[position] = pose->field000a;
+    type[position] = pose->actionState;
+    frame[position] = pose->animationFrame;
     ++position;
     if (position >= 60) position = 0;
 }
@@ -1032,8 +1032,8 @@ void SecondaryTrail::Begin(const SecondaryPose *pose, unsigned char spacing)
             x[i] = pose->positionX;
             y[i] = pose->positionY;
             facing[i] = pose->facing;
-            type[i] = pose->field0008;
-            frame[i] = pose->field000a;
+            type[i] = pose->actionState;
+            frame[i] = pose->animationFrame;
         }
     }
     pending = spacing;
@@ -1058,7 +1058,7 @@ void Secondary::EmitLocalEffect(SecondaryEffectSpawn *spawn)
     effects[effectWrite].vy = 0.0;
     effects[effectWrite].ax = 0.0;
     effects[effectWrite].ay = 0.0;
-    effects[effectWrite].flag0048 = spawn->flag0018;
+    effects[effectWrite].direction = spawn->direction;
     effects[effectWrite].facing = spawn->facing;
     effects[effectWrite].group = spawn->group;
     effects[effectWrite].palette = spawn->palette;
@@ -1144,7 +1144,7 @@ void Secondary::RenderLocalEffects(int offsetX, int offsetY, unsigned char layer
                         && (effects[i].field008c != 0 || contextOwner->state1420e == 0)) {
                             frame = &patterns[effects[i].type].frames[effects[i].frame];
                             source = MakeSurfaceRect(0, 0, frame->width, frame->height);
-                            if (effects[i].flag0048 == -1) {
+                            if (effects[i].direction == -1) {
                                 destination.left = int(effects[i].x) + (effects[i].payload == 0) * offsetX
                                 - (frame->width - frame->u);
                                 destination.top = (offsetY + 210) * (effects[i].payload == 0)
@@ -1178,13 +1178,13 @@ void Secondary::RenderLocalEffects(int offsetX, int offsetY, unsigned char layer
                             }
                             if (effects[i].group == 3) {
                                 videoOwner->DrawCharacterSpecial(destination, surfaces[frame->texture], source,
-                                colorKey, effects[i].flag0048 == -1);
+                                colorKey, effects[i].direction == -1);
                             } else if (effects[i].group > 0) {
                                 videoOwner->DrawBlendedSurface(destination, surfaces[frame->texture], source,
-                                colorKey, effects[i].flag0048 == -1, effects[i].group - 1);
+                                colorKey, effects[i].direction == -1, effects[i].group - 1);
                             } else {
                                 videoOwner->DrawSurface(destination, surfaces[frame->texture], source,
-                                colorKey, effects[i].flag0048 == -1);
+                                colorKey, effects[i].direction == -1);
                             }
                         }
                         ++i;

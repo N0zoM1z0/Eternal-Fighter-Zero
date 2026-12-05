@@ -253,7 +253,7 @@ void Character17::Slot02()
         if (((buttons & 0xf) == 4) && (stage == 1)) {
             stage = 2;
         }
-        if ((((buttons & 0xf) == 0) && (stage == 0)) && (field0008 == 0x60)) {
+        if ((((buttons & 0xf) == 0) && (stage == 0)) && (actionState == 0x60)) {
             stage = 1;
         }
     }

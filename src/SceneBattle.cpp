@@ -178,7 +178,7 @@ void Scene3::Slot0()
     contextOwner->RenderEffects(field045c, field0460, 0);
     secondary[0]->RenderLocalEffects(field045c, field0460, 0);
     secondary[1]->RenderLocalEffects(field045c, field0460, 0);
-    if (secondary[1]->field0008 >= 200) {
+    if (secondary[1]->actionState >= 200) {
         secondary[0]->Render(field045c + secondary[0]->IsStateGroupB() * (secondary[0]->hitstopFrames % 2) * 2, field0460);
         secondary[1]->Render(field045c + secondary[1]->IsStateGroupB() * (secondary[1]->hitstopFrames % 2) * 2, field0460);
     } else {
@@ -207,13 +207,13 @@ void Scene3::Slot0()
     // Disabled diagnostics are present in the complete original /Od contribution.
     if (false) {
         DrawNumber(80, 100, secondary[0]->health, 2, 0, 0);
-        DrawNumber(80, 110, secondary[0]->field0008, 2, 0, 0);
-        DrawNumber(80, 120, secondary[0]->field000a, 2, 0, 0);
-        DrawNumber(80, 130, (unsigned short)secondary[0]->field000c, 2, 0, 0);
+        DrawNumber(80, 110, secondary[0]->actionState, 2, 0, 0);
+        DrawNumber(80, 120, secondary[0]->animationFrame, 2, 0, 0);
+        DrawNumber(80, 130, (unsigned short)secondary[0]->frameTick, 2, 0, 0);
         DrawNumber(280, 100, secondary[1]->health, 2, 0, 0);
-        DrawNumber(280, 110, secondary[1]->field0008, 2, 0, 0);
-        DrawNumber(280, 120, secondary[1]->field000a, 2, 0, 0);
-        DrawNumber(280, 130, (unsigned short)secondary[1]->field000c, 2, 0, 0);
+        DrawNumber(280, 110, secondary[1]->actionState, 2, 0, 0);
+        DrawNumber(280, 120, secondary[1]->animationFrame, 2, 0, 0);
+        DrawNumber(280, 130, (unsigned short)secondary[1]->frameTick, 2, 0, 0);
     }
     ClipFrame();
 }
@@ -336,8 +336,8 @@ void Scene3::UpdateRound()
             secondary[1]->buttonPulse[1] = 0;
             secondary[1]->buttonPulse[2] = 0;
             secondary[1]->buttonPulse[3] = 0;
-            if ((secondary[0]->field0008 >= 50 && secondary[0]->IsStateGroupC() == 0) ||
-                (secondary[1]->field0008 >= 50 && secondary[1]->IsStateGroupC() == 0) || flag002d == 2) return;
+            if ((secondary[0]->actionState >= 50 && secondary[0]->IsStateGroupC() == 0) ||
+                (secondary[1]->actionState >= 50 && secondary[1]->IsStateGroupC() == 0) || flag002d == 2) return;
             contextOwner->counter1354 = 0;
             secondary[0]->health = 9999;
             secondary[1]->health = 9999;
@@ -349,9 +349,9 @@ void Scene3::UpdateRound()
                 ++secondary[1]->field00ac;
                 if (secondary[0]->field00ac >= (char)contextOwner->selection134e) --secondary[0]->field00ac;
                 if (secondary[1]->field00ac >= (char)contextOwner->selection134e) --secondary[1]->field00ac;
-                secondary[0]->field0008 = 59;
+                secondary[0]->actionState = 59;
                 secondary[0]->ResetPose();
-                secondary[1]->field0008 = 59;
+                secondary[1]->actionState = 59;
                 secondary[1]->ResetPose();
                 contextOwner->counter1354 = 1;
                 if (contextOwner->effectSelector < 9) ++contextOwner->effectSelector;

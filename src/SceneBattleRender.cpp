@@ -329,9 +329,9 @@ void Scene3::RenderHud()
                 if (((((0 < secondary[work.player]->airActionLockFrames) &&
                     (secondary[work.player]->airActionDisabled == 0)) &&
                     (secondary[work.player]->positionY < 0.0)) &&
-                    ((secondary[work.player]->field0008 >= 50 &&
-                    (secondary[work.player]->field0008 < 0x96)))) &&
-                    ((secondary[work.player]->sequences[secondary[work.player]->field0008].data[secondary[work.player]->field000a].attackFlags & 0x400) == 0)) {
+                    ((secondary[work.player]->actionState >= 50 &&
+                    (secondary[work.player]->actionState < 0x96)))) &&
+                    ((secondary[work.player]->sequences[secondary[work.player]->actionState].data[secondary[work.player]->animationFrame].attackFlags & 0x400) == 0)) {
                     if (secondary[work.player]->facing == '\x01') {
                         for (work.stroke = 0; work.stroke < 3; work.stroke = work.stroke + 1) {
                             work.destination.left = (int)secondary[work.player]->positionX + field045c + work.stroke;
@@ -442,7 +442,7 @@ void Scene3::RenderShadows()
     } work;
     for (work.player = 0; work.player < 2; ++work.player) {
         if (secondary[work.player]->field0060 != 0) {
-            work.frame = &secondary[work.player]->patterns[secondary[work.player]->field0008].frames[secondary[work.player]->field000a];
+            work.frame = &secondary[work.player]->patterns[secondary[work.player]->actionState].frames[secondary[work.player]->animationFrame];
             if (work.frame->v < work.frame->height) {
                 work.height = work.frame->v;
                 work.offset = 0;
@@ -481,7 +481,7 @@ void Scene3::RenderShadows()
                 work.source.top = 0;
                 work.source.right = work.frame->width;
                 work.source.bottom = work.height;
-                if (secondary[work.player]->effects[work.effect].flag0048 == -1) {
+                if (secondary[work.player]->effects[work.effect].direction == -1) {
                     work.destination.left = (int)secondary[work.player]->effects[work.effect].x + field045c - (work.frame->width - work.frame->u);
                     work.destination.top = ((field0460 + 210) - (int)secondary[work.player]->effects[work.effect].y) + work.offset;
                     work.destination.right = work.frame->width + work.destination.left;
@@ -494,7 +494,7 @@ void Scene3::RenderShadows()
                 }
                 if (work.destination.top < 240 && work.destination.bottom > 0) {
                     videoOwner->DrawShadowSurface(work.destination, secondary[work.player]->surfaces[work.frame->texture], work.source,
-                        secondary[work.player]->colorKey, secondary[work.player]->effects[work.effect].flag0048 == -1, 0xb0);
+                        secondary[work.player]->colorKey, secondary[work.player]->effects[work.effect].direction == -1, 0xb0);
                 }
             }
             ++work.effect;

@@ -95,7 +95,7 @@ struct SecondaryFrame {
 };
 class SecondarySequence {
 public:
-    short field0000, field0002;
+    short cancelRank, cancelThreshold;
     SecondaryFrame *data;
     SecondarySequence();
     ~SecondarySequence();
@@ -124,7 +124,7 @@ struct SecondaryEffectSlot {
     PatternSequence *patterns;
     unsigned char unknown_000c[0xc];
     double x, y, vx, vy, ax, ay;
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;
@@ -145,7 +145,7 @@ struct SecondaryEffectSpawn {
     unsigned short type;
     unsigned char unknown_0006[2];
     double x, y;
-    char flag0018;
+    char direction;
     unsigned char unknown_0019[3];
     int facing;
     char group;
@@ -166,9 +166,9 @@ public:
 // Shared nonpolymorphic pose base; field names use Secondary-relative offsets.
 class SecondaryPose {
 public:
-    unsigned short field0008;
-    unsigned short field000a;
-    unsigned short field000c;
+    unsigned short actionState;
+    unsigned short animationFrame;
+    unsigned short frameTick;
     unsigned char unknown_000e[0x2];
     PatternSequence * patterns;
     IUnknown ** surfaces;
@@ -382,7 +382,7 @@ struct EffectSlot {
     unsigned char unknown_0006[0x12];
     double x, y, vx, vy;
     unsigned char unknown_0038[0x10];
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;

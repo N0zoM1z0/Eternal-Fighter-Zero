@@ -587,7 +587,7 @@ void Scene9::PrepareResults()
         secondary[0]->positionX = 480.0;
         secondary[0]->positionY = -240.0;
         secondary[0]->facing = -1;
-        secondary[0]->field0008 = 47;
+        secondary[0]->actionState = 47;
         secondary[0]->ResetPose();
         secondary[0]->ResetFrame();
         secondary[0]->field30bc = 0;
@@ -600,7 +600,7 @@ void Scene9::PrepareResults()
         secondary[1]->positionX = 480.0;
         secondary[1]->positionY = -240.0;
         secondary[1]->facing = -1;
-        secondary[1]->field0008 = 47;
+        secondary[1]->actionState = 47;
         secondary[1]->ResetPose();
         secondary[1]->ResetFrame();
         secondary[1]->field30bc = 0;

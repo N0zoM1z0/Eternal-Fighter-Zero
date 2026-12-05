@@ -328,7 +328,7 @@ void Context::EmitEffect(EffectSpawn *spawn)
     effects[field1380].tick = 0;
     effects[field1380].x = spawn->x;
     effects[field1380].y = spawn->y;
-    effects[field1380].flag0048 = spawn->flag0018;
+    effects[field1380].direction = spawn->direction;
     effects[field1380].facing = spawn->facing;
     effects[field1380].group = spawn->group;
     effects[field1380].palette = spawn->palette;

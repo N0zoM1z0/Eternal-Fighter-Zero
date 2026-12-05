@@ -139,8 +139,8 @@ void Character15::Slot07()
                     effects[i].x = positionX;
                     effects[i].y = positionY;
                 }
-                if (!((((field0008 == 0x102) || (field0008 == 0x106)) &&
-                    ((field0008 != 0x106 || (field000a >= 6)))) ||
+                if (!((((actionState == 0x102) || (actionState == 0x106)) &&
+                    ((actionState != 0x106 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -161,9 +161,9 @@ void Character15::Slot07()
                     effects[i].x = positionX;
                     effects[i].y = positionY;
                 }
-                if (!(((((field0008 == 0x101) || (field0008 == 0x100)) ||
-                    (field0008 == 0x107)) &&
-                    ((field0008 != 0x107 || (field000a >= 6)))) ||
+                if (!(((((actionState == 0x101) || (actionState == 0x100)) ||
+                    (actionState == 0x107)) &&
+                    ((actionState != 0x107 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -184,8 +184,8 @@ void Character15::Slot07()
                     effects[i].x = positionX;
                     effects[i].y = positionY;
                 }
-                if (!((((field0008 == 0x103) || (field0008 == 0x108)) &&
-                    ((field0008 != 0x108 || (field000a >= 6)))) ||
+                if (!((((actionState == 0x103) || (actionState == 0x108)) &&
+                    ((actionState != 0x108 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -206,8 +206,8 @@ void Character15::Slot07()
                     effects[i].x = positionX;
                     effects[i].y = positionY;
                 }
-                if (!((((field0008 == 0x104) || (field0008 == 0x109)) &&
-                    ((field0008 != 0x109 || (field000a >= 6)))) ||
+                if (!((((actionState == 0x104) || (actionState == 0x109)) &&
+                    ((actionState != 0x109 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -228,8 +228,8 @@ void Character15::Slot07()
                     effects[i].x = positionX;
                     effects[i].y = positionY;
                 }
-                if (!((((field0008 == 0x105) || (field0008 == 0x10a)) &&
-                    ((field0008 != 0x10a || (field000a >= 6)))) ||
+                if (!((((actionState == 0x105) || (actionState == 0x10a)) &&
+                    ((actionState != 0x10a || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -262,7 +262,7 @@ void Character15::Slot07()
                     spawn.y = (double)(int)(((int(effects[i].y)) + 0x32) - (((unsigned short)RandomRange(0, 100))));
                     spawn.group = 2;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     field3174[i] = 0xf;
                 }
@@ -329,13 +329,13 @@ void Character15::Slot07()
                         spawn.y = (double)(int)(((int(positionY)) + -0x50) - (((unsigned short)RandomRange(0, 0x32))));
                         spawn.group = 2;
                         spawn.layer = 1;
-                        spawn.flag0018 = (unsigned char)facing;
+                        spawn.direction = (unsigned char)facing;
                         EmitLocalEffect(&spawn);
                         field3174[i] = 0xc;
                     }
                 }
-                if (!(((field0008 == 0x132) &&
-                    ((field0008 != 0x132 || (field000a >= 6)))) ||
+                if (!(((actionState == 0x132) &&
+                    ((actionState != 0x132 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -362,14 +362,14 @@ void Character15::Slot07()
                         spawn.y = (double)(int)(((int(positionY)) + -0x32) - (((unsigned short)RandomRange(0, 0x32))));
                         spawn.group = 2;
                         spawn.layer = 1;
-                        spawn.flag0018 = (unsigned char)facing;
+                        spawn.direction = (unsigned char)facing;
                         EmitLocalEffect(&spawn);
                         field3174[i] = 0xc;
                     }
                 }
-                if (!((((((field0008 == 0x12f) || (field0008 == 0x130)) ||
-                    (field0008 == 0x131)) || (field0008 == 0x133)) &&
-                    ((field0008 != 0x133 || (field000a >= 6)))) ||
+                if (!((((((actionState == 0x12f) || (actionState == 0x130)) ||
+                    (actionState == 0x131)) || (actionState == 0x133)) &&
+                    ((actionState != 0x133 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -397,13 +397,13 @@ void Character15::Slot07()
                         spawn.y = (double)(int)(((int(positionY)) + -0x14) - (((unsigned short)RandomRange(0, 0x32))));
                         spawn.group = 2;
                         spawn.layer = 1;
-                        spawn.flag0018 = (unsigned char)facing;
+                        spawn.direction = (unsigned char)facing;
                         EmitLocalEffect(&spawn);
                         field3174[i] = 0xc;
                     }
                 }
-                if (!((((field0008 == 0x134) || (field0008 == 0x134)) &&
-                    ((field0008 != 0x134 || (field000a >= 6)))) ||
+                if (!((((actionState == 0x134) || (actionState == 0x134)) &&
+                    ((actionState != 0x134 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -431,13 +431,13 @@ void Character15::Slot07()
                         spawn.y = (double)(int)(((int(positionY)) + 0x19) - (((unsigned short)RandomRange(0, 0x32))));
                         spawn.group = 2;
                         spawn.layer = 1;
-                        spawn.flag0018 = (unsigned char)facing;
+                        spawn.direction = (unsigned char)facing;
                         EmitLocalEffect(&spawn);
                         field3174[i] = 0xc;
                     }
                 }
-                if (!((((field0008 == 0x135) || (field0008 == 0x135)) &&
-                    ((field0008 != 0x135 || (field000a >= 6)))) ||
+                if (!((((actionState == 0x135) || (actionState == 0x135)) &&
+                    ((actionState != 0x135 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -465,13 +465,13 @@ void Character15::Slot07()
                         spawn.y = (double)(int)(((int(positionY)) + 0x14) - (((unsigned short)RandomRange(0, 0x32))));
                         spawn.group = 2;
                         spawn.layer = 1;
-                        spawn.flag0018 = (unsigned char)facing;
+                        spawn.direction = (unsigned char)facing;
                         EmitLocalEffect(&spawn);
                         field3174[i] = 0xc;
                     }
                 }
-                if (!((((field0008 == 0x136) || (field0008 == 0x136)) &&
-                    ((field0008 != 0x136 || (field000a >= 6)))) ||
+                if (!((((actionState == 0x136) || (actionState == 0x136)) &&
+                    ((actionState != 0x136 || (animationFrame >= 6)))) ||
                     (effects[i].frame >= 26))) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
@@ -488,13 +488,13 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1a1:
-                if (field0008 != 312 && field0008 != 313 && field0008 != 314 && effects[i].frame < 26) {
+                if (actionState != 312 && actionState != 313 && actionState != 314 && effects[i].frame < 26) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
                     effects[i].field0084 = 0;
                     break;
                 }
-                if (field0008 != 312 && field0008 != 313 && field0008 != 314 && effects[i].frame < 26) {
+                if (actionState != 312 && actionState != 313 && actionState != 314 && effects[i].frame < 26) {
                     effects[i].tick = 0;
                     effects[i].frame = 0x1a;
                     effects[i].field0084 = 0;
@@ -504,14 +504,14 @@ void Character15::Slot07()
                     effects[i].field0084 = 1;
                     ++field3174[i];
                 }
-                if ((field000a < 10) &&
+                if ((animationFrame < 10) &&
                     (effects[i].frame < 0x1a)) {
                     effects[i].x =
                     (double)(facing * 0xf) + positionX;
                     effects[i].y =
                     positionY - 148.0;
                 }
-                if ((field000a == 0xb) &&
+                if ((animationFrame == 0xb) &&
                     (effects[i].frame < 0x1a)) {
                     effects[i].x =
                     (double)((int)facing << 4) + positionX;
@@ -519,14 +519,14 @@ void Character15::Slot07()
                     positionY - 147.0;
                     effects[i].field0084 = 0;
                 }
-                if ((field000a == 0xc) &&
+                if ((animationFrame == 0xc) &&
                     (effects[i].frame < 0x1a)) {
                     effects[i].x =
                     (double)(facing * 0x68) + positionX;
                     effects[i].y =
                     positionY - 54.0;
                 }
-                if (((0xc < field000a) && (field000a < 0x12)
+                if (((0xc < animationFrame) && (animationFrame < 0x12)
                     ) && (effects[i].frame < 0x1a)) {
                     effects[i].x =
                     (double)(facing * 0x68) + positionX;
@@ -902,8 +902,8 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1ad:
-                if (((field0008 == 0x138) || (field0008 == 0x139)) ||
-                    (field0008 == 0x13a)) {
+                if (((actionState == 0x138) || (actionState == 0x139)) ||
+                    (actionState == 0x13a)) {
                     effects[i].x =
                     (double)(facing * 0xf) + positionX;
                     effects[i].y =
@@ -1047,7 +1047,7 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1b3:
-                if (field0008 == 0x13e) {
+                if (actionState == 0x13e) {
                     effects[i].x =
                     (double)(facing * 5) + positionX;
                     effects[i].y =
@@ -1077,7 +1077,7 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1b5:
-                if ((field0008 < 0x111) || (0x113 < field0008)) {
+                if ((actionState < 0x111) || (0x113 < actionState)) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -1098,7 +1098,7 @@ void Character15::Slot07()
                 spawn.y = (double)((int(positionY)) + -0x32) + effects[i].vy;
                 spawn.group = 2;
                 spawn.layer = 1;
-                spawn.flag0018 = (unsigned char)facing;
+                spawn.direction = (unsigned char)facing;
                 EmitLocalEffect(&spawn);
                 effects[i].vx = 0.0;
                 effects[i].vy = 0.0;
@@ -1112,7 +1112,7 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1b6:
-                if ((field0008 < 0x114) || (0x116 < field0008)) {
+                if ((actionState < 0x114) || (0x116 < actionState)) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -1133,7 +1133,7 @@ void Character15::Slot07()
                 spawn.y = (double)((int(positionY)) + -0x32) + effects[i].vy;
                 spawn.group = 2;
                 spawn.layer = 1;
-                spawn.flag0018 = (unsigned char)facing;
+                spawn.direction = (unsigned char)facing;
                 EmitLocalEffect(&spawn);
                 effects[i].vx = 0.0;
                 effects[i].vy = 0.0;
@@ -1189,7 +1189,7 @@ void Character15::Slot07()
                     spawn.y = (double)(int)(((int(effects[i].y)) + 0x32) - (((unsigned short)RandomRange(0, 100))));
                     spawn.group = 2;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                 }
                 ++effects[i].tick;
@@ -1221,7 +1221,7 @@ void Character15::Slot07()
                     spawn.y = (double)(int)(((int(effects[i].y)) + 0x32) - (((unsigned short)RandomRange(0, 100))));
                     spawn.group = 2;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                 }
                 ++effects[i].tick;
@@ -1241,7 +1241,7 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1bc:
-                if ((field0008 < 0x111) || (0x113 < field0008)) {
+                if ((actionState < 0x111) || (0x113 < actionState)) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -1262,7 +1262,7 @@ void Character15::Slot07()
                 spawn.y = (double)((int(positionY)) + -0x32) + effects[i].vy;
                 spawn.group = 2;
                 spawn.layer = 1;
-                spawn.flag0018 = (unsigned char)facing;
+                spawn.direction = (unsigned char)facing;
                 EmitLocalEffect(&spawn);
                 effects[i].vx = 0.0;
                 effects[i].vy = 0.0;
@@ -1276,7 +1276,7 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1bd:
-                if ((field0008 < 0x114) || (0x116 < field0008)) {
+                if ((actionState < 0x114) || (0x116 < actionState)) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -1297,7 +1297,7 @@ void Character15::Slot07()
                 spawn.y = (double)((int(positionY)) + -0x32) + effects[i].vy;
                 spawn.group = 2;
                 spawn.layer = 1;
-                spawn.flag0018 = (unsigned char)facing;
+                spawn.direction = (unsigned char)facing;
                 EmitLocalEffect(&spawn);
                 effects[i].vx = 0.0;
                 effects[i].vy = 0.0;
@@ -1314,7 +1314,7 @@ void Character15::Slot07()
                 effects[i].vx = -0.02;
                 effects[i].field008c = 30000;
                 ++effects[i].tick;
-                if (field0008 != 0x57) {
+                if (actionState != 0x57) {
                     RemoveLocalEffect((short)i);
                 }
                 if (effects[i].tick >= frameDuration) {
@@ -1327,76 +1327,76 @@ void Character15::Slot07()
                 }
                 break;
             case 0x1f0:
-                if ((field0008 != 83 && field0008 != 84 && field0008 != 85 && field0008 != 86) || (field0008 == 83 && field000a > 1) || (field0008 == 84 && field000a > 1)) {
+                if ((actionState != 83 && actionState != 84 && actionState != 85 && actionState != 86) || (actionState == 83 && animationFrame > 1) || (actionState == 84 && animationFrame > 1)) {
                     spawn.type = 0x1f1;
                     spawn.x = (double)((int(positionX)) + facing * 0x17);
                     spawn.y = (double)((int(positionY)) + -4);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f1;
                     spawn.x = (double)((int(positionX)) - facing * 4);
                     spawn.y = (double)((int(positionY)) + -6);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f1;
                     spawn.x = (double)((int(positionX)) - facing * 0xe);
                     spawn.y = (double)((int(positionY)) + -0x1a);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f1;
                     spawn.x = (double)(int(positionX));
                     spawn.y = (double)(int(positionY));
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f1;
                     spawn.x = (double)((int(positionX)) + facing * 0x1e);
                     spawn.y = (double)((int(positionY)) + -0x28);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f1;
                     spawn.x = (double)((int(positionX)) - facing * 0x19);
                     spawn.y = (double)((int(positionY)) + -0x50);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f2;
                     spawn.x = (double)((int(positionX)) - facing * 0x23);
                     spawn.y = (double)((int(positionY)) + -0x2a);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f2;
                     spawn.x = (double)((int(positionX)) - facing * 0x12);
                     spawn.y = (double)((int(positionY)) + -0x14);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f2;
                     spawn.x = (double)((int(positionX)) + facing * 2);
                     spawn.y = (double)((int(positionY)) + -0x41);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     spawn.type = 0x1f2;
                     spawn.x = (double)((int(positionX)) + facing * 0x10);
                     spawn.y = (double)((int(positionY)) + -0x50);
                     spawn.group = 0;
                     spawn.layer = 1;
-                    spawn.flag0018 = (unsigned char)facing;
+                    spawn.direction = (unsigned char)facing;
                     EmitLocalEffect(&spawn);
                     pendingContextSoundSlot = 0x22;
                     RemoveLocalEffect((short)i);

@@ -82,8 +82,8 @@ void Character16::Slot04()
        ((((*(double *)(param_1 + 0x46) >= 500.0 && (1 < (int)param_1[0x5a])) &&
          (param_1[0x5a] != 6)) || (('\0' < *(char *)(param_1 + 0x48) && (1 < (int)param_1[0x5a])))))
        ) && ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
-     (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
-      ((SecondarySequence *)param_1[0x59])[0xa7].field0000)) {
+     (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
+      ((SecondarySequence *)param_1[0x59])[0xa7].cancelRank)) {
     ResetPose();
     ClearBufferedButtons();
     *(undefined2 *)(param_1 + 2) = 0xa7;
@@ -97,7 +97,7 @@ void Character16::Slot04()
         ((*(short *)(param_1 + 0x52) >= 3000 &&
          (((*(double *)(param_1 + 10) == 0.0 && (param_1[0x5a] != 6)) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
-       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
         *(short *)(param_1[0x59] + 0x9f0))) {
       ResetPose();
       ClearBufferedButtons();
@@ -110,7 +110,7 @@ void Character16::Slot04()
            ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
         (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
-       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
         *(short *)(param_1[0x59] + 0x9b8))) {
       ResetPose();
       ClearBufferedButtons();
@@ -123,7 +123,7 @@ void Character16::Slot04()
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x9b8))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -138,7 +138,7 @@ void Character16::Slot04()
         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x9a8))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -150,7 +150,7 @@ void Character16::Slot04()
         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x970))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -163,7 +163,7 @@ void Character16::Slot04()
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
        ((((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x968))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -176,7 +176,7 @@ void Character16::Slot04()
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
-       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
         *(short *)(param_1[0x59] + 0x960))) {
       ResetPose();
       ClearBufferedButtons();
@@ -188,7 +188,7 @@ void Character16::Slot04()
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
-       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
         *(short *)(param_1[0x59] + 0x998))) {
       ResetPose();
       ClearBufferedButtons();
@@ -201,7 +201,7 @@ void Character16::Slot04()
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
        ((((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x988))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -214,7 +214,7 @@ void Character16::Slot04()
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
-       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
         *(short *)(param_1[0x59] + 0x978))) {
       ResetPose();
       ClearBufferedButtons();
@@ -227,7 +227,7 @@ void Character16::Slot04()
         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x858))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -239,7 +239,7 @@ void Character16::Slot04()
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
-       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
         *(short *)(param_1[0x59] + 0x848))) {
       ResetPose();
       ClearBufferedButtons();
@@ -250,7 +250,7 @@ void Character16::Slot04()
          ) && ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x838))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -262,7 +262,7 @@ void Character16::Slot04()
            (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0 &&
             (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)
                ) || (*(ushort *)(param_1 + 2) < 200)) &&
-             (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+             (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
               *(short *)(param_1[0x59] + 0x808))))))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -274,7 +274,7 @@ void Character16::Slot04()
             ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x800))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -285,7 +285,7 @@ void Character16::Slot04()
          ) && ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x7e8))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -298,7 +298,7 @@ void Character16::Slot04()
        (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0 &&
         (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
           (*(ushort *)(param_1 + 2) < 200)) &&
-         (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+         (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
           *(short *)(param_1[0x59] + 0x830))))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -310,7 +310,7 @@ void Character16::Slot04()
              ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
             ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6))
              || (*(ushort *)(param_1 + 2) < 200)))) &&
-           (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+           (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
             *(short *)(param_1[0x59] + 0x828))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -322,7 +322,7 @@ void Character16::Slot04()
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
         ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)))) &&
-       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
         *(short *)(param_1[0x59] + 0x820))) {
       ResetPose();
       ClearBufferedButtons();
@@ -335,7 +335,7 @@ void Character16::Slot04()
        (((*(double *)(param_1 + 10) == 0.0 &&
          ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
           (*(ushort *)(param_1 + 2) < 200)))) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x7e0))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -347,7 +347,7 @@ void Character16::Slot04()
          (*(double *)(param_1 + 10) == 0.0)))) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x7d8))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -359,7 +359,7 @@ void Character16::Slot04()
         (*(double *)(param_1 + 10) == 0.0)) &&
        (((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
          (*(ushort *)(param_1 + 2) < 200)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 2000))))) {
       ResetPose();
       ClearBufferedButtons();
@@ -370,7 +370,7 @@ void Character16::Slot04()
   if (((((int)param_1[0x57] < 3) && (*(short *)((int)param_1 + 0x262) == 6)) &&
       (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0 &&
        (((*(double *)(param_1 + 10) < 0.0 && (*(unsigned char *)((int)param_1 + 0x15a) < 1)) &&
-        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
          *(short *)(param_1[0x59] + 0x70))))))) &&
      ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
       (*(ushort *)(param_1 + 2) < 200)))) {
@@ -395,8 +395,8 @@ void Character16::Slot04()
                     *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8) &&
                    ((int)*(char *)(param_1 + 0x14) == ((1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) * -1)))
                   )) &&
-           (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
-            ((SecondarySequence *)param_1[0x59])[0xa5].field0000)) &&
+           (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
+            ((SecondarySequence *)param_1[0x59])[0xa5].cancelRank)) &&
           (((*(ushort *)(param_1 + 2) != 0xaa && (*(double *)(param_1 + 10) < (-40.0))) &&
            ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
          ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
@@ -416,8 +416,8 @@ void Character16::Slot04()
              (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1))) ||
            ((0.0 == *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8)
             && ((int)*(char *)(param_1 + 0x14) == 1 - ((int)*(short *)((int)param_1 + 0x262) << 1))))) &&
-          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
-            ((SecondarySequence *)param_1[0x59])[0xa6].field0000 &&
+          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
+            ((SecondarySequence *)param_1[0x59])[0xa6].cancelRank &&
            ((*(ushort *)(param_1 + 2) != 0xaa &&
             ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))))) &&
          (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
@@ -440,8 +440,8 @@ void Character16::Slot04()
            || ((0.0 ==
                 *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8) &&
                ((int)*(char *)(param_1 + 0x14) == ((1 - ((int)*(short *)((int)param_1 + 0x262) << 1)) * -1)))))
-          && (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
-              ((SecondarySequence *)param_1[0x59])[0xa3].field0000)) &&
+          && (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
+              ((SecondarySequence *)param_1[0x59])[0xa3].cancelRank)) &&
          ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6)) ||
           (*(ushort *)(param_1 + 2) < 200)))) {
         if (*(ushort *)(param_1 + 2) != 0xa3) {
@@ -458,8 +458,8 @@ void Character16::Slot04()
             (double)(1 - ((int)*(short *)((int)param_1 + 0x262) << 1))) ||
           ((0.0 == *(double *)(*(int *)param_1[0x1e] + 0x20) - *(double *)(param_1 + 8) &&
            ((int)*(char *)(param_1 + 0x14) == 1 - ((int)*(short *)((int)param_1 + 0x262) << 1))))) &&
-         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
-           ((SecondarySequence *)param_1[0x59])[0xa4].field0000 &&
+         ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
+           ((SecondarySequence *)param_1[0x59])[0xa4].cancelRank &&
           ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) && (param_1[0x5a] != 6))
            || (*(ushort *)(param_1 + 2) < 200)))))) {
         if (*(ushort *)(param_1 + 2) != 0xa4) {
@@ -476,7 +476,7 @@ void Character16::Slot04()
   if (((*(char *)((int)param_1 + 0x18a) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 0x10) != 0)) ||
      ((*(byte *)((int)param_1 + 0x1a9) & 0x10) != 0)) {
     if (*(double *)(param_1 + 10) < 0.0) {
-      if (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+      if (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
               *(short *)(param_1[0x59] + 0x678) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0) &&
           ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) &&
@@ -489,7 +489,7 @@ void Character16::Slot04()
     }
     if ((((*(char *)((int)param_1 + 0x189) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 4) != 0)) ||
         ((*(byte *)((int)param_1 + 0x1a9) & 4) != 0)) &&
-       (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+       (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
           *(short *)(param_1[0x59] + 0x660) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
         (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
@@ -501,7 +501,7 @@ void Character16::Slot04()
     }
     if (((((*(char *)((int)param_1 + 0x189) == '\0') || ((*(byte *)(param_1 + 0x6a) & 4) == 0)) ||
          ((*(byte *)((int)param_1 + 0x1a9) & 4) == 0)) &&
-        ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
           *(short *)(param_1[0x59] + 0x640) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
        (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
@@ -515,7 +515,7 @@ void Character16::Slot04()
   if (((*(char *)((int)param_1 + 0x18b) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 0x20) != 0)) ||
      ((*(byte *)((int)param_1 + 0x1a9) & 0x20) != 0)) {
     if (*(double *)(param_1 + 10) < 0.0) {
-      if (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+      if (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
               *(short *)(param_1[0x59] + 0x680) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0) &&
           ((((*(ushort *)(param_1 + 2) >= 200 && ((int)param_1[0x5a] >= 2)) &&
@@ -528,7 +528,7 @@ void Character16::Slot04()
     }
     if (((((*(char *)((int)param_1 + 0x189) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 4) != 0)) ||
          ((*(byte *)((int)param_1 + 0x1a9) & 4) != 0)) &&
-        ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+        ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
           *(short *)(param_1[0x59] + 0x668) &&
          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
        (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
@@ -540,7 +540,7 @@ void Character16::Slot04()
     }
     if (((*(char *)((int)param_1 + 0x189) == '\0') || ((*(byte *)(param_1 + 0x6a) & 4) == 0)) ||
        ((*(byte *)((int)param_1 + 0x1a9) & 4) == 0)) {
-      if ((((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+      if ((((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
              *(short *)(param_1[0x59] + 0x648)) &&
            ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
           (((-70.0) < *(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) &&
@@ -552,7 +552,7 @@ void Character16::Slot04()
         *(undefined2 *)(param_1 + 2) = 0xc9;
         return;
       }
-      if (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+      if (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
             *(short *)(param_1[0x59] + 0x650)) &&
           ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
          (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
@@ -575,7 +575,7 @@ void Character16::Slot04()
           (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) <
            100.0) &&
           (*(double *)(*(int *)param_1[0x1e] + 0x28) < 0.0) &&
-          (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+          (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
            *(short *)(param_1[0x59] + 0x780)) &&
           ((*(ushort *)(*(int *)param_1[0x1e] + 8) < 0x32) ||
            (*(ushort *)(*(int *)param_1[0x1e] + 8) > 0x9c)) &&
@@ -587,7 +587,7 @@ void Character16::Slot04()
         *(undefined2 *)(param_1 + 2) = 0xf0;
         return;
       }
-      else if (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+      else if (((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
                  *(short *)(param_1[0x59] + 0x688)) &&
                 ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)) &&
                (((*(ushort *)(param_1 + 2) >= 200 &&
@@ -601,7 +601,7 @@ void Character16::Slot04()
     else {
       if (((((*(char *)((int)param_1 + 0x189) == '\x01') || ((*(byte *)(param_1 + 0x6a) & 4) != 0))
            || ((*(byte *)((int)param_1 + 0x1a9) & 4) != 0)) &&
-          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+          ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
             *(short *)(param_1[0x59] + 0x670) &&
            ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0)))) &&
          (((*(ushort *)(param_1 + 2) >= 200 && (((int)param_1[0x5a] >= 2 && (param_1[0x5a] != 6)))) ||
@@ -619,7 +619,7 @@ void Character16::Slot04()
              (-30.0)) &&
             (*(double *)(param_1 + 8) - *(double *)(*(int *)param_1[0x1e] + 0x20) <
              30.0) &&
-            (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+            (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
              *(short *)(param_1[0x59] + 0x6e0)) &&
             (*(double *)(*(int *)param_1[0x1e] + 0x28) == 0.0) &&
             ((*(ushort *)(*(int *)param_1[0x1e] + 8) < 0x32) ||
@@ -632,7 +632,7 @@ void Character16::Slot04()
           *(undefined2 *)(param_1 + 2) = 0xdc;
         }
         else if (
-            (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].field0002 <=
+            (((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].cancelThreshold <=
              *(short *)(param_1[0x59] + 0x658)) &&
             ((((SecondarySequence *)param_1[0x59])[*(ushort *)(param_1 + 2)].data[*(ushort *)((int)param_1 + 10)].frameFlags & 8) > 0) &&
             (((*(ushort *)(param_1 + 2) >= 200 &&
@@ -754,7 +754,7 @@ void Character16::Slot08()
         (*opponentSlot)->field015c = 0;
     }
     if ((health <= 0 || (*opponentSlot)->health <= 0) && field0160 > 0) {
-        if (field0008 != 319)
+        if (actionState != 319)
             contextOwner->FadeMusic(0,10000);
         field0160 = 0;
         field3160 = 0;
@@ -820,7 +820,7 @@ void Character16::Slot08()
                 field0160 = 0;
             }
         }
-        if (field0008 > 49 && field0008 < 150) {
+        if (actionState > 49 && actionState < 150) {
             if ((*opponentSlot)->field0160 == 0 ||
                 (*opponentSlot)->field0160 == 4)
                 contextOwner->FadeMusic(0,10000);

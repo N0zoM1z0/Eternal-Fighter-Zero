@@ -2,6 +2,7 @@
 #ifndef EFZ_ENGINE_H
 #define EFZ_ENGINE_H
 #include <windows.h>
+#include <stddef.h>
 #include <unknwn.h>
 #include <ddraw.h>
 #include <dsound.h>
@@ -104,7 +105,7 @@ struct SecondaryFrame {
 };
 class SecondarySequence {
 public:
-    short field0000, field0002;
+    short cancelRank, cancelThreshold;
     SecondaryFrame *data;
     SecondarySequence();
     ~SecondarySequence();
@@ -133,7 +134,7 @@ struct SecondaryEffectSlot {
     PatternSequence *patterns;
     unsigned char unknown_000c[0xc];
     double x, y, vx, vy, ax, ay;
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;
@@ -156,7 +157,7 @@ struct SecondaryEffectSpawn {
     int owner;
     unsigned short type;
     double x, y;
-    char flag0018;
+    char direction;
     int facing;
     char group;
     unsigned char layer;
@@ -166,6 +167,8 @@ struct SecondaryEffectSpawn {
     SurfaceRect bounds;
 };
 typedef char SecondaryEffectSpawnLayout[(sizeof(SecondaryEffectSpawn) == 0x48) ? 1 : -1];
+typedef char SecondarySequenceLayout[(sizeof(SecondarySequence) == 0x8) ? 1 : -1];
+typedef char SecondaryEffectSlotLayout[(sizeof(SecondaryEffectSlot) == 0x98 && offsetof(SecondaryEffectSlot, direction) == 0x48) ? 1 : -1];
 class CharacterStatistics {
 public:
     int values[8];
@@ -175,9 +178,9 @@ public:
 // Shared nonpolymorphic pose base; field names use Secondary-relative offsets.
 class SecondaryPose {
 public:
-    unsigned short field0008;
-    unsigned short field000a;
-    unsigned short field000c; // target reads this frame counter with MOVZX
+    unsigned short actionState;
+    unsigned short animationFrame;
+    unsigned short frameTick; // target reads this frame counter with MOVZX
 
     unsigned char unknown_000e[0x2];
     PatternSequence * patterns;
@@ -196,6 +199,7 @@ public:
     int field0060;
     unsigned char unknown_0064[0x14];
 };
+typedef char SecondaryPoseLayout[(sizeof(SecondaryPose) == 0x70 && offsetof(SecondaryPose, actionState) == 0x00 && offsetof(SecondaryPose, animationFrame) == 0x02 && offsetof(SecondaryPose, frameTick) == 0x04) ? 1 : -1];
 class Secondary : public SecondaryPose {
 public:
     virtual void ResetPose();
@@ -415,7 +419,7 @@ struct EffectSlot {
     unsigned char unknown_0006[0x12];
     double x, y, vx, vy;
     unsigned char unknown_0038[0x10];
-    char flag0048;
+    char direction;
     unsigned char unknown_0049[3];
     int facing;
     char group;

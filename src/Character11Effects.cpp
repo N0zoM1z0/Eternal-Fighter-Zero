@@ -31,7 +31,7 @@ void Character11::Slot07()
                     effect.y = (double)((int)(positionY));
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x192;
                     EmitLocalEffect(&effect);
@@ -286,7 +286,7 @@ void Character11::Slot07()
                         effect.type = 0x19a;
                         effect.x = (double)((int)(effects[i].x));
                         effect.y = (double)(((int)(effects[i].y)) + 0xa0);
-                        effect.flag0018 = (char)facing;
+                        effect.direction = (char)facing;
                         effect.group = 2;
                         effect.layer = 1;
                         effect.owner = 1;
@@ -296,7 +296,7 @@ void Character11::Slot07()
                         effect.type = 0x199;
                         effect.x = (double)((int)(effects[i].x));
                         effect.y = 0.0;
-                        effect.flag0018 = (char)facing;
+                        effect.direction = (char)facing;
                         effect.group = 2;
                         effect.layer = 1;
                         effect.owner = 1;
@@ -371,28 +371,28 @@ void Character11::Slot07()
                     effect.type = 0x19e;
                     effect.x = (double)((int)(effects[i].x));
                     effect.y = (double)(((int)(effects[i].y)) - 0xf);
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 0;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                     effect.type = 0x19f;
                     effect.x = (double)((int)(effects[i].x));
                     effect.y = (double)(((int)(effects[i].y)) + 0xf);
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 0;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a0;
                     effect.x = (double)(((int)(effects[i].x)) + 0xf);
                     effect.y = (double)((int)(effects[i].y));
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 0;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1a1;
                     effect.x = (double)(((int)(effects[i].x)) - 0xf);
                     effect.y = (double)((int)(effects[i].y));
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 0;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
@@ -569,9 +569,9 @@ void Character11::Slot07()
             case 0x1a6:
                 if (((effects[i].frame == 3) && (effects[i].tick == 0x1e)) && (effects[i].y == 0.0)) {
                     effect.type = 0x19a;
-                    effect.x = (double)(((int)(effects[i].x)) - (char)effects[i].flag0048 * 0xf);
+                    effect.x = (double)(((int)(effects[i].x)) - (char)effects[i].direction * 0xf);
                     effect.y = -556.0;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 2;
                     effect.layer = 1;
                     effect.owner = 1;
@@ -580,9 +580,9 @@ void Character11::Slot07()
                 }
                 if (((effects[i].frame == 3) && (effects[i].tick == 0x27)) && (effects[i].y == 0.0)) {
                     effect.type = 0x19a;
-                    effect.x = (double)(((int)(effects[i].x)) + (char)effects[i].flag0048 * 6);
+                    effect.x = (double)(((int)(effects[i].x)) + (char)effects[i].direction * 6);
                     effect.y = -564.0;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 2;
                     effect.layer = 1;
                     effect.owner = 1;
@@ -591,9 +591,9 @@ void Character11::Slot07()
                 }
                 if (((effects[i].frame == 3) && (effects[i].tick == 0x30)) && (effects[i].y == 0.0)) {
                     effect.type = 0x19a;
-                    effect.x = (double)(((int)(effects[i].x)) - (char)effects[i].flag0048 * 0x24);
+                    effect.x = (double)(((int)(effects[i].x)) - (char)effects[i].direction * 0x24);
                     effect.y = -560.0;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 2;
                     effect.layer = 1;
                     effect.owner = 1;
@@ -639,9 +639,9 @@ void Character11::Slot07()
                 }
                 if (field3258[i] < 0) {
                     effect.type = 0x1a3;
-                    effect.x = (double)(((int)(effects[i].x)) + (char)effects[i].flag0048 * 0x28);
+                    effect.x = (double)(((int)(effects[i].x)) + (char)effects[i].direction * 0x28);
                     effect.y = (double)((int)(effects[i].y));
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 2;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
@@ -679,9 +679,9 @@ void Character11::Slot07()
                 contextOwner->EmitEffect(&effect);
                 if (field3258[i] < 0) {
                     effect.type = 0x1a3;
-                    effect.x = (double)(((int)(effects[i].x)) + (char)effects[i].flag0048 * 0x28);
+                    effect.x = (double)(((int)(effects[i].x)) + (char)effects[i].direction * 0x28);
                     effect.y = (double)((int)(effects[i].y));
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.group = 2;
                     effect.layer = 1;
                     EmitLocalEffect(&effect);
@@ -692,7 +692,7 @@ void Character11::Slot07()
                         effect.y = 0.0;
                         effect.group = 0;
                         effect.layer = 1;
-                        effect.facing = (int)((char)effects[i].flag0048 == -1);
+                        effect.facing = (int)((char)effects[i].direction == -1);
                         contextOwner->EmitEffect(&effect);
                         field3358[i] = 3;
                     }
@@ -749,7 +749,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -766,7 +766,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -783,7 +783,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -800,7 +800,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -817,7 +817,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -869,7 +869,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -886,7 +886,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -903,7 +903,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -920,7 +920,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -937,7 +937,7 @@ void Character11::Slot07()
                 if (field3148 == 1.0) {
                     RemoveLocalEffect((short)i);
                     (*opponentSlot)->ResetPose();
-                    (*opponentSlot)->field0008 = 0x79;
+                    (*opponentSlot)->actionState = 0x79;
                 }
                 break;
 
@@ -954,7 +954,7 @@ void Character11::Slot07()
                         effect.type = 0x1bb;
                         effect.x = (double)((int)((*opponentSlot)->positionX));
                         effect.y = 0.0;
-                        effect.flag0018 = (char)facing;
+                        effect.direction = (char)facing;
                         effect.layer = 1;
                         effect.group = 2;
                         EmitLocalEffect(&effect);
@@ -1015,7 +1015,7 @@ void Character11::Slot07()
 
             case 0x1c6:
                 effects[i].frame = 0;
-                if (field000a == 4) {
+                if (animationFrame == 4) {
                     effects[i].frame = 1;
                 }
                 ++effects[i].tick;
@@ -1027,7 +1027,7 @@ void Character11::Slot07()
                         effects[i].frame = 0;
                     }
                 }
-                if ((field0008 != 0xdd) || (4 < field000a)) {
+                if ((actionState != 0xdd) || (4 < animationFrame)) {
                     RemoveLocalEffect((short)i);
                 }
                 break;
@@ -1036,7 +1036,7 @@ void Character11::Slot07()
                 if ((effects[i].frame == 0) && (effects[i].tick == 0)) {
                     effects[i].field0084 = 2;
                 }
-                if (field0008 != 0x144 || (field0008 == 0x144 && field000a > 5)) {
+                if (actionState != 0x144 || (actionState == 0x144 && animationFrame > 5)) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -1078,7 +1078,7 @@ void Character11::Slot07()
             case 0x1bd:
                 effects[i].x = positionX;
                 effects[i].y = positionY - 50.0;
-                if (field0008 != 0xfc || (field0008 == 0xfc && field000a > 5)) {
+                if (actionState != 0xfc || (actionState == 0xfc && animationFrame > 5)) {
                     RemoveLocalEffect((short)i);
                     break;
                 }
@@ -1208,7 +1208,7 @@ void Character11::Slot07()
                     effect.type = 0x1a6;
                     effect.x = (double)((int)(effects[i].x));
                     effect.y = -3.0;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.layer = 0;
                     effect.group = 0;
                     effect.owner = 1;
@@ -1218,7 +1218,7 @@ void Character11::Slot07()
                     effect.type = 0x1a6;
                     effect.x = (double)(((int)(effects[i].x)) + (char)facing * 0x1b);
                     effect.y = 0.0;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.layer = 0;
                     effect.group = 0;
                     effect.owner = 1;
@@ -1228,7 +1228,7 @@ void Character11::Slot07()
                     effect.type = 0x1a6;
                     effect.x = (double)(((int)(effects[i].x)) + (char)facing * 9);
                     effect.y = 4.0;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.layer = 0;
                     effect.group = 0;
                     effect.owner = 1;
@@ -1267,7 +1267,7 @@ void Character11::Slot07()
                     effect.type = 0x1c7;
                     effect.x = (double)(int)((((int)(effects[i].x)) + 0x1e) - ((unsigned short)RandomRange(0,0x50)));
                     effect.y = (double)(int)((((int)(effects[i].y)) + 0x14) - ((unsigned short)RandomRange(0,0x28)));
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     effect.layer = 1;
                     effect.group = 2;
                     EmitLocalEffect(&effect);
@@ -1297,7 +1297,7 @@ void Character11::Slot07()
                 effects[i].vx = -0.02;
                 effects[i].field008c = 30000;
                 ++effects[i].tick;
-                if (field0008 != 0x57) {
+                if (actionState != 0x57) {
                     RemoveLocalEffect((short)i);
                 }
                 if (effects[i].tick >= frameDuration) {
@@ -1311,77 +1311,77 @@ void Character11::Slot07()
                 break;
 
             case 0x1f0:
-                if ((field0008 != 0x53 && field0008 != 0x54 && field0008 != 0x55 && field0008 != 0x56) ||
-                (field0008 == 0x53 && field000a > 1) || (field0008 == 0x54 && field000a > 1)) {
+                if ((actionState != 0x53 && actionState != 0x54 && actionState != 0x55 && actionState != 0x56) ||
+                (actionState == 0x53 && animationFrame > 1) || (actionState == 0x54 && animationFrame > 1)) {
                     effect.type = 0x1f1;
                     effect.x = (double)(((int)(positionX)) + (char)facing * 0x17);
                     effect.y = (double)(((int)(positionY)) - 4);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)(((int)(positionX)) - (char)facing * 4);
                     effect.y = (double)(((int)(positionY)) - 6);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)(((int)(positionX)) - (char)facing * 0xe);
                     effect.y = (double)(((int)(positionY)) - 0x1a);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)((int)(positionX));
                     effect.y = (double)((int)(positionY));
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)(((int)(positionX)) + (char)facing * 0x1e);
                     effect.y = (double)(((int)(positionY)) - 0x28);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f1;
                     effect.x = (double)(((int)(positionX)) - (char)facing * 0x19);
                     effect.y = (double)(((int)(positionY)) - 0x50);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)(((int)(positionX)) - (char)facing * 0x23);
                     effect.y = (double)(((int)(positionY)) - 0x2a);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)(((int)(positionX)) - (char)facing * 0x12);
                     effect.y = (double)(((int)(positionY)) - 0x14);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)(((int)(positionX)) + (char)facing * 2);
                     effect.y = (double)(((int)(positionY)) - 0x41);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     effect.type = 0x1f2;
                     effect.x = (double)(((int)(positionX)) + (char)facing * 0x10);
                     effect.y = (double)(((int)(positionY)) - 0x50);
                     effect.group = 0;
                     effect.layer = 1;
-                    effect.flag0018 = (char)facing;
+                    effect.direction = (char)facing;
                     EmitLocalEffect(&effect);
                     pendingContextSoundSlot = 0x22;
                     RemoveLocalEffect((short)i);

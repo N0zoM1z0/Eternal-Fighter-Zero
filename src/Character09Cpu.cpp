@@ -23,52 +23,52 @@ void Character09::Slot05()
     guardInputFrames = 0;
     if ((float)(unsigned short)RandomRange(0, 1000) <
         25.0f * field00a8 + (positionY < 0.0 ? 1 : 0) * 30 * field00a8 +
-        (float)((field3114 == 3) * 400) + (float)((field0008 == 0xaa ? 1 : 0) * 300))
+        (float)((field3114 == 3) * 400) + (float)((actionState == 0xaa ? 1 : 0) * 300))
     {
         guardInputFrames = 0x3c;
     }
     if ((double)(unsigned short)RandomRange(0, 2000) <
         ((double)(throwInvulnerabilityFrames > 0) * 4.0 + 1.0) * 8.0 * field00a8 *
-        ((field0008 > 149 && field0008 < 157 ? 1 : 0) * 2 + 1)) {
+        ((actionState > 149 && actionState < 157 ? 1 : 0) * 2 + 1)) {
         guardInputFrames = 0x3c;
     }
-    if (((float)(unsigned short)RandomRange(0, 1000) < 40.0f * field00a8) && (199 < field0008)) {
+    if (((float)(unsigned short)RandomRange(0, 1000) < 40.0f * field00a8) && (199 < actionState)) {
         guardInputFrames = 0x3c;
     }
     if ((attackWasGuarded == 1) && (field3114 == 2)) {
         guardInputFrames = 0x1e;
-        if (field0008 < 200) {
+        if (actionState < 200) {
             field3114 = 0;
         }
         return;
     }
-    if ((*opponentSlot)->field0008 == 0x60) { return; }
+    if ((*opponentSlot)->actionState == 0x60) { return; }
     distance.forward = ((*opponentSlot)->positionX - positionX) * facing;
     distance.vertical = fabs(positionY - (*opponentSlot)->positionY);
-    if (!( ((field0008 < 0x32) || (0x96 < field0008)) ||
-        ((unsigned short)field000c != 0) )) {
+    if (!( ((actionState < 0x32) || (0x96 < actionState)) ||
+        ((unsigned short)frameTick != 0) )) {
         if ((float)(unsigned short)RandomRange(0, 100) < 8.0f * field00a8) {
             field3114 = 3;
         } else { field3114 = 0; }
         inputX = 1 - ((unsigned short)RandomRange(0, 100) < 50) * 2;
         buttonPulse[3] = (double)(unsigned short)RandomRange(0, 0xf0) < distance.vertical;
         buttonPulse[3] = (double)(unsigned short)RandomRange(0, 0x140) < distance.forward;
-        if ((((199 < (*opponentSlot)->field0008) &&
-            ((*opponentSlot)->field0008 < 0xfa)) &&
-            ((*opponentSlot)->field000a < 3)) &&
+        if ((((199 < (*opponentSlot)->actionState) &&
+            ((*opponentSlot)->actionState < 0xfa)) &&
+            ((*opponentSlot)->animationFrame < 3)) &&
             ((distance.vertical < 100.0 && (distance.forward < 150.0)))) {
             buttonPulse[3] = 0;
         }
         return;
     }
-    if (((field0008 >= 4 && field0008 <= 6) ||
-        (field0008 >= 10 && field0008 <= 12)) && positionY == 0.0) { return; }
-    if ((*opponentSlot)->field0008 >= 50 && (*opponentSlot)->field0008 < 150 &&
-        field0008 == 264 && remainingHitCount > 1) { return; }
-    if ((field0008 == 0xa8) && ((unsigned short)field000c < 6)) {
-        if (((*opponentSlot)->field0008 != 200) &&
-            (((((*opponentSlot)->field0008 != 0xcc &&
-            ((*opponentSlot)->field0008 < 0xfa)) &&
+    if (((actionState >= 4 && actionState <= 6) ||
+        (actionState >= 10 && actionState <= 12)) && positionY == 0.0) { return; }
+    if ((*opponentSlot)->actionState >= 50 && (*opponentSlot)->actionState < 150 &&
+        actionState == 264 && remainingHitCount > 1) { return; }
+    if ((actionState == 0xa8) && ((unsigned short)frameTick < 6)) {
+        if (((*opponentSlot)->actionState != 200) &&
+            (((((*opponentSlot)->actionState != 0xcc &&
+            ((*opponentSlot)->actionState < 0xfa)) &&
             ((*opponentSlot)->positionY == 0.0)) &&
             ((*opponentSlot)->remainingHitCount == 0)))) {
             if ((distance.forward < 40.0) &&
@@ -94,10 +94,10 @@ void Character09::Slot05()
         // Shared opponent collision-result follow-up. Only the
         // first 40..90 window is present in Sayuri's original tree.
         // This Sayuri-specific collision gate precedes the 40..90 response.
-        if (((*opponentSlot)->field0008 == 0xc9 ||
-              (*opponentSlot)->field0008 == 0xca ||
-              (*opponentSlot)->field0008 == 0xcd) &&
-            (*opponentSlot)->field0008 < 0xfa &&
+        if (((*opponentSlot)->actionState == 0xc9 ||
+              (*opponentSlot)->actionState == 0xca ||
+              (*opponentSlot)->actionState == 0xcd) &&
+            (*opponentSlot)->actionState < 0xfa &&
             (*opponentSlot)->positionY == 0.0 &&
             (*opponentSlot)->remainingHitCount == 0) {
             if (distance.forward > 40.0 && distance.forward < 90.0 &&
@@ -109,7 +109,7 @@ void Character09::Slot05()
         }
     }
     // Sayuri's 0xA8/0xA9 state has its own graded special commands.
-    if (field0008 == 0xa8 || field0008 == 0xa9) {
+    if (actionState == 0xa8 || actionState == 0xa9) {
         if (distance.forward < 80.0) {
             if ((float)(unsigned short)RandomRange(0, 100) < field00a8 * 1.0f &&
                 field0118 > 500.0) {
@@ -165,8 +165,8 @@ void Character09::Slot05()
         }
     }
     // Sayuri's AA-state aerial hit confirms have five ordered outcomes.
-    if (field0008 == 0xaa && (unsigned short)field000a == 1 &&
-        (unsigned short)field000c == 0) {
+    if (actionState == 0xaa && (unsigned short)animationFrame == 1 &&
+        (unsigned short)frameTick == 0) {
         if ((float)(unsigned short)RandomRange(0, 100) < field00a8 * 5.0f) {
             field3114 = 3;
             return;
@@ -201,9 +201,9 @@ void Character09::Slot05()
         }
     }
     // Grounded reaction to an opponent entering a long attack action.
-    if (((*opponentSlot)->field0008 == 0xa8 ||
-         (*opponentSlot)->field0008 == 0xa9 ||
-         (*opponentSlot)->field0008 == 0xaa) &&
+    if (((*opponentSlot)->actionState == 0xa8 ||
+         (*opponentSlot)->actionState == 0xa9 ||
+         (*opponentSlot)->actionState == 0xaa) &&
         positionY == 0.0 &&
         (float)(unsigned short)RandomRange(0, 100) < 15.0f * field00a8 &&
         field3114 != 2 && (*opponentSlot)->hitstunFrames == 0) {
@@ -231,9 +231,9 @@ void Character09::Slot05()
         }
     }
     // Airborne reaction to the same opponent attack states.
-    if (((*opponentSlot)->field0008 == 0xa8 ||
-         (*opponentSlot)->field0008 == 0xa9 ||
-         (*opponentSlot)->field0008 == 0xaa) &&
+    if (((*opponentSlot)->actionState == 0xa8 ||
+         (*opponentSlot)->actionState == 0xa9 ||
+         (*opponentSlot)->actionState == 0xaa) &&
         positionY < 0.0 &&
         (float)(unsigned short)RandomRange(0, 100) < 15.0f * field00a8 &&
         field3114 != 2 && (*opponentSlot)->hitstunFrames == 0) {
@@ -248,9 +248,9 @@ void Character09::Slot05()
         }
     }
     // CPU state recovery, state 4 steering and state 5/6/7 transitions.
-    if (field3114 > 0 && field0008 > 49 && field0008 < 158)
+    if (field3114 > 0 && actionState > 49 && actionState < 158)
         field3114 = 0;
-    if (field3114 == 1 && field0008 < 200)
+    if (field3114 == 1 && actionState < 200)
         field3114 = 0;
     if (field3114 == 2 && attackWasGuarded != 1) {
         field3114 = 0;
@@ -259,20 +259,20 @@ void Character09::Slot05()
     if (field3114 == 4) {
         inputY = -1;
         inputX = (unsigned short)RandomRange(0, 2) - 1;
-        if (field0008 == 4 || field0008 == 5 || field0008 == 6) {
+        if (actionState == 4 || actionState == 5 || actionState == 6) {
             recognizedCommand = facing == 1;
-            if (field0008 == 0xa5)
+            if (actionState == 0xa5)
                 field3114 = 0;
             inputY = 0;
             inputX = 0;
             return;
         }
     }
-    if (field3114 == 5 && field0008 < 50) {
+    if (field3114 == 5 && actionState < 50) {
         field3114 = 6;
         return;
     }
-    if (field3114 == 6 && field0008 == 9) {
+    if (field3114 == 6 && actionState == 9) {
         field3114 = 0;
         buttonPulse[1] = 1;
         return;
@@ -291,7 +291,7 @@ void Character09::Slot05()
         (float)(unsigned short)RandomRange(0, 100) < field00a8 * 25.0f &&
         field3114 != 1 && field3114 != 2) {
         field3110 = (unsigned short)RandomRange(0, 1000);
-        if (field0008 == 0xc8) {
+        if (actionState == 0xc8) {
             if ((*opponentSlot)->positionY < 0.0 && field3110 < 300) {
                 buttonPulse[1] = 1;
                 inputY = 1;
@@ -331,7 +331,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xc9) {
+        if (actionState == 0xc9) {
             if ((*opponentSlot)->positionY < 0.0 &&
                 field3110 < 200 && attackCollisionResult == 3) {
                 recognizedCommand = 0x1e;
@@ -377,7 +377,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xca) {
+        if (actionState == 0xca) {
             if ((*opponentSlot)->positionY < 0.0 &&
                 field3110 < 200 && attackCollisionResult == 3) {
                 recognizedCommand = 0x1e;
@@ -407,7 +407,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xcb) {
+        if (actionState == 0xcb) {
             if ((*opponentSlot)->positionY < 0.0 &&
                 field3110 < 250 && attackCollisionResult == 3) {
                 recognizedCommand = 0x0a;
@@ -437,7 +437,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xcc) {
+        if (actionState == 0xcc) {
             if ((*opponentSlot)->positionY < 0.0 && field3110 < 300) {
                 buttonPulse[1] = 1;
                 inputY = 1;
@@ -472,7 +472,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xcd) {
+        if (actionState == 0xcd) {
             if ((*opponentSlot)->positionY < 0.0 &&
                 field3110 < 200 && attackCollisionResult == 3) {
                 recognizedCommand = 0x1e;
@@ -514,7 +514,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xce) {
+        if (actionState == 0xce) {
             if ((*opponentSlot)->positionY < 0.0 &&
                 field3110 < 250 && attackCollisionResult == 3) {
                 recognizedCommand = 0x0a;
@@ -561,7 +561,7 @@ void Character09::Slot05()
             }
         }
 
-        if (field0008 == 0xcf) {
+        if (actionState == 0xcf) {
             if ((*opponentSlot)->positionY < 0.0 && field3110 < 300) {
                 buttonPulse[1] = 1;
                 return;
@@ -583,7 +583,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xd0) {
+        if (actionState == 0xd0) {
             if (field3110 > 60 && field3110 < 300) {
                 buttonPulse[2] = 1;
                 return;
@@ -597,7 +597,7 @@ void Character09::Slot05()
                 return;
             }
         }
-        if (field0008 == 0xd1) {
+        if (actionState == 0xd1) {
             if (velocityY < 0.0 && field3110 < 300) {
                 recognizedCommand = 0x28;
                 return;
@@ -613,7 +613,7 @@ void Character09::Slot05()
         field3110 = (unsigned short)RandomRange(0, 1000);
         if (positionY == 0.0) {
             if ((*opponentSlot)->positionY == 0.0 &&
-                (*opponentSlot)->field0008 != 99) {
+                (*opponentSlot)->actionState != 99) {
                 if (distance.forward < 40.0 &&
                     (*opponentSlot)->positionY == 0.0 &&
                     field3110 < 5) {
@@ -649,19 +649,19 @@ void Character09::Slot05()
                     return;
                 }
                 if (distance.forward < 80.0 && field3110 < 48 &&
-                    field3110 > 45 && (*opponentSlot)->field0008 > 199) {
+                    field3110 > 45 && (*opponentSlot)->actionState > 199) {
                     recognizedCommand = 0x14;
                     return;
                 }
                 if (distance.forward < 80.0 &&
                     field3110 < 53 && field3110 > 50 &&
-                    (*opponentSlot)->field0008 > 199 && meter >= 2000) {
+                    (*opponentSlot)->actionState > 199 && meter >= 2000) {
                     recognizedCommand = (unsigned short)RandomRange(0, 2) + 0xab;
                     return;
                 }
                 if (distance.forward > 220.0 &&
                     field3110 < 55 && field3110 > 53 &&
-                    (*opponentSlot)->field0008 > 199 && meter >= 3000) {
+                    (*opponentSlot)->actionState > 199 && meter >= 3000) {
                     recognizedCommand = 0x62;
                     return;
                 }
@@ -690,7 +690,7 @@ void Character09::Slot05()
                 }
                 if ((*opponentSlot)->velocityY > 0.0) {
                     if (distance.forward < 80.0 && distance.vertical < 120.0 &&
-                        field3110 < ((*opponentSlot)->field0008 > 199) * 15 + 5) {
+                        field3110 < ((*opponentSlot)->actionState > 199) * 15 + 5) {
                         recognizedCommand = 0x14;
                         return;
                     }
@@ -760,11 +760,11 @@ void Character09::Slot05()
     }
     // This common continuation is reached both when the 25x generic AI
     // probability fails and after all its candidate decisions fall through.
-    if (field0008 < 50 &&
-        (((*opponentSlot)->field0008 > 149 &&
-          (*opponentSlot)->field0008 < 156) ||
-         ((*opponentSlot)->field0008 > 49 &&
-          (*opponentSlot)->field0008 < 59)) &&
+    if (actionState < 50 &&
+        (((*opponentSlot)->actionState > 149 &&
+          (*opponentSlot)->actionState < 156) ||
+         ((*opponentSlot)->actionState > 49 &&
+          (*opponentSlot)->actionState < 59)) &&
         positionY == 0.0 &&
         (float)(unsigned short)RandomRange(0, 100) < 1.0f * field00a8) {
         if (distance.forward < 100.0)

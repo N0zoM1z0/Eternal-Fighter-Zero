@@ -6,9 +6,9 @@ SurfaceRect Scene3::TransformPoseBox(const SecondaryPose *pose, const SurfaceRec
     short offsetX;
     {
         SurfaceRect result;
-        offsetX = pose->patterns[pose->field0008].frames[pose->field000a].u;
+        offsetX = pose->patterns[pose->actionState].frames[pose->animationFrame].u;
         {
-            short offsetY = pose->patterns[pose->field0008].frames[pose->field000a].v;
+            short offsetY = pose->patterns[pose->actionState].frames[pose->animationFrame].v;
             if (pose->facing == 1) {
                 result.top = (int)(pose->positionY - offsetY + box->top);
                 result.bottom = (int)(pose->positionY - offsetY + box->bottom);

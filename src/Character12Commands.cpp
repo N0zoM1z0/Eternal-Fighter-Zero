@@ -175,7 +175,7 @@ void Character12::Slot02()
         if (((buttons & 0x0f) == 4) && (stage == 3)) stage = 4;
         if (((buttons & 0x0f) == 0) && (stage == 2)) stage = 3;
         if (((buttons & 0x0f) == 4) && (stage == 1)) stage = 2;
-        if (((buttons & 0x0f) == 0) && (stage == 0) && (field0008 == 0x60)) stage = 1;
+        if (((buttons & 0x0f) == 0) && (stage == 0) && (actionState == 0x60)) stage = 1;
     }
 
     stage = 0;
