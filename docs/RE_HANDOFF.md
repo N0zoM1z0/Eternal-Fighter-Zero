@@ -27,7 +27,11 @@ compiled by the Professional compiler. Matching the header needs that
 compiler (not available) and 39 TU merges; the `.rdata` order and `/GS`
 settings allow as few as 38 objects, so which merges are real is not
 determined by the image bytes (KB "Original TU partition").
-Runtime comparison is the next phase.
+Runtime traces of both EXEs under Wine are identical on every path that runs
+without game data, through the same crash in `Context::Load` when
+`system\effect\effect.pat` is missing (method and results in the
+product-link README). Deeper runtime comparison needs the game data files,
+which are not an input here.
 
 ## Working rules and entry points
 

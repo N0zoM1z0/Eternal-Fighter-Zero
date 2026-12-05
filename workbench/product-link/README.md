@@ -84,12 +84,47 @@ Data-only LIBCMT members (`seccook`, `cmiscdat`, `nlsdata1`, `nlsdata2`,
 order, so `link_product.py` roots each beside the member the original data
 places it next to (`DATA_BEFORE`/`DATA_AFTER`). Several members carry empty
 16-aligned `.data` sections whose padding fixes the exact neighbour. With
-that, every LIBCMT `.data` contribution sits at its original address and
-initialized `.data` differs only in 11 pointers into `.bss`. `.bss` (positions from code operands,
+that, every LIBCMT `.data` contribution sits at its original address.
+`.bss` (positions from code operands,
 `data-map.json`) also matches: `_newmode`, `nlsdata2` and `nlsdata3` are
 rooted too, and the original Input object's 16 bytes between
 `enumeratingInput` and `enumeratedJoysticks`, which no instruction or data
 references, are the provisional `unknown_007B127C[16]` in `src/Input.cpp`
 (operator decision, 2026-12-05; explicitly zero-initialized, as VC7.1 emits
-uninitialized definitions ahead of initialized ones). Then `.data`/`.bss`
-order, the CodeView GUID and timestamps (per-build values).
+uninitialized definitions ahead of initialized ones). The sections are then
+identical; only the timestamps, the CodeView GUID and the Rich header differ.
+
+## Runtime comparison (2026-12-05)
+
+The loaded images differ only in data that no code reads: the PE
+`TimeDateStamp`, the Rich header (so `e_lfanew` 0x100 vs 0x108) and the debug
+directory timestamp/GUID. Every other header field and every section byte is
+equal. A runtime trace confirms this on the path that needs no game data (only
+`EFZ.exe` is an input; no game data is available).
+
+Method: a separate probe prefix (`scripts/shared_runtime.py --prefix
+.analysis/runtime-prefix`), Xvfb at 640x480x16, the EXE copied to the same
+`EFZ.exe` path for both runs, and `WINEDEBUG=+pid,+relay,+seh` with
+`HKCU\Software\Wine\Debug` `RelayFromInclude=EFZ.exe` and heap/string
+helpers added to `RelayExclude`. Compare only the game process's calls that
+return into the image (0x4xxxxx-0x7xxxxx), per thread, with time-query return
+values masked; drop the CPU-speed calibration loop at 0x405060-0x4050C0 and
+the frame thread's own pacing (0x401850-0x401A00).
+
+- Without a virtual desktop, the 320x240 display mode change fails after
+  `DirectDrawCreate` and the game shows its `ERROR` message box. Both EXEs
+  produce the same 503 main-thread call/return lines (equal arguments and
+  return values),
+  and screenshots at 5, 10 and 20 s are pixel-identical.
+- With a Wine virtual desktop (`HKCU\Software\Wine\Explorer` `Desktop`, and
+  `AeDebug` `Debugger` removed so a crash exits), the game also initializes
+  DirectInput (HID enumeration, `key.ini`), probes the character `.dat` files
+  and opens `system\effect\effect.pat`. `Context::Load` then fails on the
+  missing file: `GetFileSize` returns -1 and the code writes through a null
+  pointer at 0x00406F9A. Both EXEs produce the same 453 main-thread
+  call/return lines (all arguments and return values equal) and raise the same access violation (same
+  address and fault information). The frame thread's calls are equal up to the
+  first timer-dependent wait; after that, only the iteration count differs.
+
+Exercising scenes, battles and replays needs the game's data files, which are
+not an input of this repository.
