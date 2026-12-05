@@ -35,24 +35,31 @@ call linking, data placement or runtime "open", this file supersedes them.
   merges that the image does not determine (KB "Original TU partition": the
   `.rdata` order, `/GS` settings and inline-function placement allow as few as
   38 objects).
-- **Runtime.** Without game assets, both EXEs produce identical relay traces
-  through startup, DirectInput setup and the same crash in `Context::Load`
-  on the missing `system\effect\effect.pat`. Method and results are in the
-  product-link README.
+- **Runtime.** Both EXEs were compared headlessly under isolated Wine/Xvfb
+  without assets (identical startup, DirectInput setup and null-pointer crash
+  in `Context::Load` on missing `system\effect\effect.pat`) and with the
+  supplied `_reference/game-assets` across title, Config and Replay menus,
+  Practice character/stage select and live battle, and deterministic playback
+  of a recorded 7,420-byte 2P combat replay (`replay\data1-1.rep`). All static
+  screens are pixel-identical (`0` differing pixels), every unique API call
+  site matches across every scenario (115 / 126 / 131 / 137 sites), every
+  opened file matches in order except the random `system\nl\nl*.dat` loading
+  splash, and both EXEs exit cleanly (`exit_code = 232`). Method and results
+  are in the product-link README.
 
 ## Next actions
 
-1. Runtime comparison with the supplied assets: copy `_reference/game-assets`
-   next to `EFZ.exe` in a run directory and compare the original and rebuilt
-   EXEs (title, menus, a battle, replays) with the trace method from the
-   product-link README. Use a separate probe prefix under `.analysis/`, one
-   CPU, nice 10 and bounded runs; delete large traces afterwards.
-2. Rich header object count: the Standard Edition compiler is now pinned and
-   reproduces all 12 Rich `(prod_id, build)` rows in order (`e_lfanew = 0x100`).
-   Only the `(0x62, 3077)` count (`191 -> 152`) remains open and needs TU merges
-   backed by new evidence; `merge.sh` does a merge with affected-unit replay
-   (see the product-link README).
-3. Portability starts after the runtime baseline is established.
+1. **Portability.** With exact codegen (618/618), byte-identical sections in
+   `EFZ-rebuilt.exe`, the genuine Standard Edition compiler pinned, and a
+   passing headless runtime baseline with game assets, the reconstruction is
+   ready for portability planning and implementation (platform/graphics/input/
+   audio abstraction and modern compiler/OS builds) once scoped by the
+   operator.
+2. **Rich header object count (optional).** The Standard Edition compiler is
+   pinned and reproduces all 12 Rich `(prod_id, build)` rows in order
+   (`e_lfanew = 0x100`). Only the `(0x62, 3077)` count (`191 -> 152`) remains
+   open and needs TU merges backed by new evidence; `merge.sh` does a merge
+   with affected-unit replay (see the product-link README).
 
 ## Working rules and entry points
 

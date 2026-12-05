@@ -120,7 +120,40 @@ These runs used an empty working directory, without the game assets:
   thread's calls are equal up to the first timer-dependent wait; after that,
   only the iteration count differs.
 
-Next: repeat the comparison with the supplied game assets
-(`_reference/game-assets`, copied next to `EFZ.exe` in the run directory) to
-cover the title screen, menus and scenes. The README title image was
-captured this way with the original EXE.
+With the supplied game assets (`_reference/game-assets`, copied next to
+`EFZ.exe` in an isolated run directory under `.analysis/`, with `KEY.ini`
+active profile byte `0x9c` set to `0` for P2 keyboard arrows + `Z/X/C/V` and
+`1` for 2P replay recording; `ntdll.*` and `kernelbase.*` added to
+`RelayExclude` to keep traces bounded; all runs headless in private Xvfb
+`640x480x16 -nolisten tcp`, one CPU, nice 10; probe prefix and traces deleted
+afterwards):
+
+- **Title screen and clean exit.** Both EXEs complete `Context::Load`, render
+  the title screen pixel-identically (`0` differing pixels out of 307,200),
+  open the same 106 files in the same order, execute the same 115 unique API
+  call sites (with 60,375 consecutive identical relay Call/Ret events up to the
+  idle title loop) and matching SEH counts (6 vs 6), and exit cleanly on
+  `Escape` (`exit_code = 232`).
+- **Menus (Title -> Config -> Title -> Replay browser -> Title -> Exit).** All
+  6 captured screens (Title, cursor on Config, Config menu, Config navigation,
+  return to Title, and Replay browser) are pixel-identical (`0` differing
+  pixels). Both EXEs open the same 193 files in order (including all 81
+  `replay\data*.rep` slot probes), execute the same 126 unique call sites, log
+  6 SEH events each, and exit cleanly via the Title `EXIT` menu
+  (`exit_code = 232`).
+- **Character select, stage select and battle (Practice mode).** Portrait-locked
+  character select (Mizuka Nagamori vs Akane Satomura) and stage select are
+  pixel-identical (`0` differing pixels). Both EXEs load and render the live
+  battle scene, open 233 files (232 identical; the only difference is the
+  `srand(timeGetTime())`-selected `system\nl\nl*.dat` loading illustration),
+  and execute the same 131 unique API call sites.
+- **Replay recording and deterministic playback.** A 7,420-byte 2P combat
+  replay (`replay\data1-1.rep`, featuring Mizuka landing a 3-hit 1,118-damage
+  combo on Akane) was recorded and played back in both EXEs. In full-speed
+  playback, both EXEs show pixel-identical populated Replay Browser (`DATA 1`),
+  submenu and post-playback return screens (`0` differing pixels), play the
+  entire replay through live combat to exhaustion, and exit cleanly
+  (`exit_code = 232`, 55.53 s vs 55.52 s). In relay-traced playback, both EXEs
+  open 388 files (386 identical; differing only in the 2 opens of the random
+  `system\nl\nl*.dat` splash), execute the same 137 unique API call sites, and
+  exit cleanly (`exit_code = 232`, 42.05 s vs 41.96 s).

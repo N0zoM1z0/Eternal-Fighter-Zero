@@ -67,14 +67,15 @@ character owner. Their full code, owned tables and original-bound relocations
 have strict receipts in `docs/evidence/`.
 
 The [whole-product link](workbench/product-link/README.md) links all `src/`
-objects with the pinned CRT and SDK libraries. `.text`, `.data` and `.rsrc`
-are byte-identical to the target; `.rdata` differs only in the debug
-timestamp and CodeView GUID, and the headers only in the timestamp and the
-Rich header (the original was built by the Visual C++ .NET 2003 Standard
-Edition compiler as 152 objects; the original TU partition is not
-determined by the image). Runtime traces of both executables match on the
-paths exercised so far; a comparison with the game assets (kept privately in
-`_reference/game-assets`) is next. The sole canonical code input is
+objects with the pinned VC7.1 Standard Edition compiler, CRT and SDK
+libraries. `.text`, `.data` and `.rsrc` are byte-identical to the target;
+`.rdata` differs only in the debug timestamp and CodeView GUID, and the headers
+only in `TimeDateStamp` and the Rich header object count (`e_lfanew = 0x100`,
+all 12 Rich `(prod_id, build)` rows match in order; the original 152-object TU
+partition is not determined by the image). Headless runtime traces and
+screenshots of both executables match with the supplied game assets (kept
+privately in `_reference/game-assets`) across title, menus, character select,
+live battle and deterministic replay playback. The sole canonical code input is
 `resources/EFZ.exe`.
 
 ## Setup
