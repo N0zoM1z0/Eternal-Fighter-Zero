@@ -67,6 +67,15 @@ import re as _re
 _crt = ROOT / "build/product/crt-order.json"
 _map = ROOT / "build/product/crt-publics.json"
 crt_roots = []
+DATA_BEFORE = {"LIBCMT:tzset.obj": ["___dnames"]}          # timeset.obj (.rdata)
+# (common, genexcep, strncpy, strcspn and llmul carry empty 16-aligned .data;
+# the original padding puts the data-only members after them.)
+DATA_AFTER = {"LIBCMT:secchk.obj": ["___security_cookie"],  # seccook.obj (.data)
+              "LIBCMT:genexcep.obj": ["__cfltcvt_tab"],     # cmiscdat.obj (.data)
+              "LIBCMT:strncpy.obj": ["___mb_cur_max"],      # nlsdata1.obj (.data)
+              "LIBCMT:lconv.obj": ["___lc_clike"],          # nlsdata2.obj (.data)
+              "LIBCMT:tzset.obj": ["__lpdays"],             # days.obj (.data)
+              "LIBCMT:llmul.obj": ["__pow10pos"]}           # constpow.obj (.data)
 if _crt.exists() and _map.exists():
     _publics = _json.loads(_map.read_text())  # member -> public symbols (from an earlier map)
     _pubset = {s for v in _publics.values() for s in v}
@@ -79,11 +88,9 @@ if _crt.exists() and _map.exists():
         _root = _root or next((s for s in _syms if s in _pubset), None)
         _root = _root or next(iter(_publics.get(_mems[0], [])), None)
         if _root:
-            # Data-only members have no code address; the original .rdata
-            # places timeset.obj (day/month names) just before tzset.obj.
-            if _mems[0] == "LIBCMT:tzset.obj":
-                crt_roots.append("___dnames")
-            crt_roots.append(_root)
+            # Data-only members have no code address; root each one next to
+            # the member the original data places it beside.
+            crt_roots += DATA_BEFORE.get(_mems[0], []) + [_root] + DATA_AFTER.get(_mems[0], [])
 args = ["/nologo", "/subsystem:windows", "/machine:x86", "/fixed", "/filealign:4096",
         "/opt:noicf", "/opt:noref", "/debug", "/incremental:no", "/pdb:" + winpath(out / "EFZ.pdb"),
         "/pdbaltpath:D:\\nonotaro\\works\\EFZ\\EFZ.pdb", "/safeseh",

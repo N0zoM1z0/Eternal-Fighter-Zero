@@ -75,5 +75,14 @@ SDK copy provides (PlatformSDK: 556 GUIDs; the Nov 2008 SDK splits members).
 Everything after it in `.rdata` matches at +0x60 except the `.data` cookie
 pointer and the CodeView GUID, once the data-only `timeset.obj` is rooted
 before `tzset.obj` and `__load_config_used` is included after the CRT roots.
-Each link starts from a fresh PDB (CodeView age 1, as in the original). Then `.data`/`.bss`
+Each link starts from a fresh PDB (CodeView age 1, as in the original).
+
+Data-only LIBCMT members (`seccook`, `cmiscdat`, `nlsdata1`, `nlsdata2`,
+`days`, `constpow`, `timeset`) have no code address in the recovered member
+order, so `link_product.py` roots each beside the member the original data
+places it next to (`DATA_BEFORE`/`DATA_AFTER`). Several members carry empty
+16-aligned `.data` sections whose padding fixes the exact neighbour. With
+that, every LIBCMT `.data` contribution sits at its original address and
+initialized `.data` differs only in pointers: 102 into `.rdata` (+0x60, the
+dxguid revision) and 11 into `.bss`. Then `.data`/`.bss`
 order, the CodeView GUID and timestamps (per-build values).
