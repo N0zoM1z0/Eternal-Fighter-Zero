@@ -24,16 +24,16 @@ void Character16::InitializeState()
     field3158 = 0;
     field315c = 0;
     field3160 = 0;
-    field2ad0[0] = -6;
-    field2af8[0] = -72;
-    field2ad0[1] = -22;
-    field2af8[1] = 0;
-    field2ad0[2] = 12;
-    field2af8[2] = -14;
-    field2ad0[3] = 22;
-    field2af8[3] = -19;
-    field2ad0[4] = 27;
-    field2af8[4] = -41;
+    grabAnchorOffsetX[0] = -6;
+    grabAnchorOffsetY[0] = -72;
+    grabAnchorOffsetX[1] = -22;
+    grabAnchorOffsetY[1] = 0;
+    grabAnchorOffsetX[2] = 12;
+    grabAnchorOffsetY[2] = -14;
+    grabAnchorOffsetX[3] = 22;
+    grabAnchorOffsetY[3] = -19;
+    grabAnchorOffsetX[4] = 27;
+    grabAnchorOffsetY[4] = -41;
     for (int i = 0; i < 64; ++i) {
         field3164[i] = 0;
         field3264[i] = 0;
@@ -681,7 +681,7 @@ void Character16::Slot01()
                 }
                 videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);
             }
-            if (field0160 > 0) {
+            if (statusEffectLevel > 0) {
                 frame = patterns[40].frames[field3154];
                 if (field3160 > 0) frame = patterns[40].frames[10];
                 source = MakeSurfaceRect(0, 0, frame.width, frame.height);
@@ -753,10 +753,10 @@ void Character16::Slot08()
         field3148 = 0;
         (*opponentSlot)->movementRestrictionLevel = 0;
     }
-    if ((health <= 0 || (*opponentSlot)->health <= 0) && field0160 > 0) {
+    if ((health <= 0 || (*opponentSlot)->health <= 0) && statusEffectLevel > 0) {
         if (actionState != 319)
             contextOwner->FadeMusic(0,10000);
-        field0160 = 0;
+        statusEffectLevel = 0;
         field3160 = 0;
         field315c = 0;
         field3158 = 0;
@@ -768,8 +768,8 @@ void Character16::Slot08()
         if (field3148 <= 0)
             (*opponentSlot)->movementRestrictionLevel = 0;
     }
-    if (field0160 > 0) {
-        field3154 += 4 - field0160;
+    if (statusEffectLevel > 0) {
+        field3154 += 4 - statusEffectLevel;
         if (field3160 == 0) {
             if (field3154 > 9) {
                 field3154 -= 10;
@@ -792,22 +792,22 @@ void Character16::Slot08()
                 field314c == 32 || field314c == 34 || field314c == 36) {
                 if (field314c >= 36) {
                     field314c = 0;
-                    if ((*opponentSlot)->field0160 == 0 ||
-                        (*opponentSlot)->field0160 == 4 ||
-                        ((*opponentSlot)->field0160 != 0 && player == 0))
+                    if ((*opponentSlot)->statusEffectLevel == 0 ||
+                        (*opponentSlot)->statusEffectLevel == 4 ||
+                        ((*opponentSlot)->statusEffectLevel != 0 && player == 0))
                         pendingCharacterSoundSlot = 15;
                 }
-                if ((*opponentSlot)->field0160 == 0 ||
-                    (*opponentSlot)->field0160 == 4)
+                if ((*opponentSlot)->statusEffectLevel == 0 ||
+                    (*opponentSlot)->statusEffectLevel == 4)
                     hitstunFrames = 1;
             }
             ++field314c;
         }
         if (field3160 > 0) {
             if (field3160 == 1) {
-                field0160 = 4;
-                if ((*opponentSlot)->field0160 == 0 ||
-                    (*opponentSlot)->field0160 == 4)
+                statusEffectLevel = 4;
+                if ((*opponentSlot)->statusEffectLevel == 0 ||
+                    (*opponentSlot)->statusEffectLevel == 4)
                     contextOwner->FadeMusic(0,10000);
                 pendingCharacterSoundSlot = 18;
             }
@@ -817,14 +817,14 @@ void Character16::Slot08()
                 field315c = 0;
                 field3158 = 0;
                 field3154 = 0;
-                field0160 = 0;
+                statusEffectLevel = 0;
             }
         }
         if (actionState > 49 && actionState < 150) {
-            if ((*opponentSlot)->field0160 == 0 ||
-                (*opponentSlot)->field0160 == 4)
+            if ((*opponentSlot)->statusEffectLevel == 0 ||
+                (*opponentSlot)->statusEffectLevel == 4)
                 contextOwner->FadeMusic(0,10000);
-            field0160 = 0;
+            statusEffectLevel = 0;
             field3160 = 0;
             field315c = 0;
             field3158 = 0;

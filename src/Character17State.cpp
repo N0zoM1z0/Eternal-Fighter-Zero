@@ -3643,8 +3643,8 @@ void Character17::Slot06() {
         return;
 
     case 249:
-        field013e = 0x1e;
-        (*opponentSlot)->field013e = 0x1e;
+        invisibleFrames = 0x1e;
+        (*opponentSlot)->invisibleFrames = 0x1e;
         dashMomentumFlag = 0;
         if ((((animationFrame < 9) && (animationFrame > 2)) && (velocityY = velocityY + gravity, (positionY + velocityY > 0.0)))) {
             positionY = 0.0;

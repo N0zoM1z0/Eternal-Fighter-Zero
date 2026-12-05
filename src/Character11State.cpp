@@ -3667,8 +3667,8 @@ void Character11::Slot06()
             effect.group = '\x02';
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
-            positionX = (*opponentSlot)->positionX - (double)((int)(*opponentSlot)->field2ad0[0] * (int)(char)facing);
-            positionY = (double)((*opponentSlot)->field2af8[0] + 0x39) + positionY;
+            positionX = (*opponentSlot)->positionX - (double)((int)(*opponentSlot)->grabAnchorOffsetX[0] * (int)(char)facing);
+            positionY = (double)((*opponentSlot)->grabAnchorOffsetY[0] + 0x39) + positionY;
             return;
         }
         else {
@@ -3692,8 +3692,8 @@ void Character11::Slot06()
     case 221:
         if ((animationFrame == 0) && (frameTick == 0)) {
             (*opponentSlot)->actionState = 0x6b;
-            positionX = (*opponentSlot)->positionX - (double)((int)(*opponentSlot)->field2ad0[0] * (int)(char)facing);
-            positionY = (double)((*opponentSlot)->field2af8[0] + 0x39) + positionY;
+            positionX = (*opponentSlot)->positionX - (double)((int)(*opponentSlot)->grabAnchorOffsetX[0] * (int)(char)facing);
+            positionY = (double)((*opponentSlot)->grabAnchorOffsetY[0] + 0x39) + positionY;
             attackCollisionResult = 0;
         }
         if (((field3138 > 600 && animationFrame == 3) || (*opponentSlot)->health <= 0) && animationFrame < 5) {

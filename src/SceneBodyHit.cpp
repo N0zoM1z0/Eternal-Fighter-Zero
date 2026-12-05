@@ -73,7 +73,7 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 first->attackCollisionResult = 2;
                                 first->attackCollisionResult = 6;
                                 second->attackCollisionResult = 6;
-                            } else if ((((second->attackWasGuarded != 0) && (second->guardInputFrames >= 0x1e)) && ((second->field013a == 0) && ((second->GuardInput(&work.firstFrame) != 0) && ((work.firstFrame.attackFlags & 0x80) == 0))))) {
+                            } else if ((((second->attackWasGuarded != 0) && (second->guardInputFrames >= 0x1e)) && ((second->guardDisabledFrames == 0) && ((second->GuardInput(&work.firstFrame) != 0) && ((work.firstFrame.attackFlags & 0x80) == 0))))) {
                                 first->attackCollisionResult = 2;
                                 first->meter += work.firstFrame.guardMeterGain;
                                 --first->remainingHitCount;
@@ -250,13 +250,13 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                         second->airActionGauge = 360.0f;
                                     }
                                 }
-                                second->field0154 = 0;
+                                second->lastHitWasEffect = 0;
                                 effect.type = 2;
                                 effect.palette = 3;
                                 contextOwner->EmitEffect(&effect);
                             } else {
-                                if (((work.secondFrame.frameFlags & 4) == 0 && second->field0138 == 0) ||
-                                    (((work.secondFrame.frameFlags & 4) > 0 || second->field0138 > 0) && (work.firstFrame.attackFlags & 0x100) > 0) ||
+                                if (((work.secondFrame.frameFlags & 4) == 0 && second->superArmorFrames == 0) ||
+                                    (((work.secondFrame.frameFlags & 4) > 0 || second->superArmorFrames > 0) && (work.firstFrame.attackFlags & 0x100) > 0) ||
                                     (work.firstFrame.attackFlags & 0x40) > 0) {
                                     if (second->positionY >= 0.0) {
                                         if (work.firstFrame.groundHitState > 0) {
@@ -297,7 +297,7 @@ void Scene3::ResolveBodyHit(Secondary *first, Secondary *second,
                                 if (first->comboHitCount == 0) {
                                     second->damageTrailHealth = second->health;
                                 }
-                                first->field0144 = (((work.firstFrame.attackFlags & 0x2000) > 0) && ((work.secondFrame.frameFlags & 0x2000) > 0)) ? 1 : 0;
+                                first->unconsumedHitFlag0144 = (((work.firstFrame.attackFlags & 0x2000) > 0) && ((work.secondFrame.frameFlags & 0x2000) > 0)) ? 1 : 0;
                                 second->health -= (int)(work.firstFrame.damage * first->DamageFactor() * second->HealthFactor() * first->ComboFactor());
                                 second->airActionLockFrames = (short)(work.firstFrame.airActionLockFrames * (first->comboDamageScale / 10000.0 * 0.8));
                                 second->airActionDisabled = (unsigned int)((work.firstFrame.attackFlags & 0x400) > 0);

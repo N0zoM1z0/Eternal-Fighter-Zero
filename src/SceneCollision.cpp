@@ -21,8 +21,8 @@ void Scene3::DispatchCollisions()
     pass.second.facing = secondary[1]->facing;
     pass.firstResult = TestBodyInteraction(secondary[0], secondary[1], &pass.first, &pass.second);
     pass.secondResult = TestBodyInteraction(secondary[1], secondary[0], &pass.second, &pass.first);
-    secondary[0]->field0144 = 0;
-    secondary[1]->field0144 = 0;
+    secondary[0]->unconsumedHitFlag0144 = 0;
+    secondary[1]->unconsumedHitFlag0144 = 0;
     pass.i = secondary[0]->effectRead;
     while (pass.i != secondary[0]->effectWrite) {
         pass.j = secondary[1]->effectRead;

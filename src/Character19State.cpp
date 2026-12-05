@@ -4902,8 +4902,8 @@ void Character19::Slot06()
     case 249:
         {
             if ((this->animationFrame == 0) && (this->frameTick == 0)) {
-                    this->field00dc = 4;
-                    this->field00de = 0xec;
+                    this->unconsumedState00DC = 4;
+                    this->unconsumedState00DE = 0xec;
                     this->velocityX = 0.0;
                     this->remainingHitCount = 1;
                     this->guardInputFrames = 0;

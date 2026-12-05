@@ -6063,8 +6063,8 @@ void Character09::Slot06()
             actionState = 0x13c;
             (*opponentSlot)->hitstopFrames = 0x1e;
             (*opponentSlot)->actionState = 0x6b;
-            positionX = (*opponentSlot)->positionX + (double)(((*opponentSlot)->field2ad0[0] + 0xf) * (int)(char)facing);
-            positionY = (*opponentSlot)->positionY + 46.0 + (double)(int)(*opponentSlot)->field2af8[0];
+            positionX = (*opponentSlot)->positionX + (double)(((*opponentSlot)->grabAnchorOffsetX[0] + 0xf) * (int)(char)facing);
+            positionY = (*opponentSlot)->positionY + 46.0 + (double)(int)(*opponentSlot)->grabAnchorOffsetY[0];
             (*opponentSlot)->facing = -(char)facing;
             effect.type = 0;
             effect.x = (double)(int)positionX;

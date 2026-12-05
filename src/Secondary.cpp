@@ -164,12 +164,12 @@ Secondary::Secondary(Secondary **opponent, Context *context, Video *video, Input
     surfaces = 0;
     patterns = new PatternSequence[505];
     sequences = new SecondarySequence[505];
-    field30c8 = 0;
-    field30cc = 0;
-    field30d0 = 0;
-    field30d4 = 0;
-    field30d8 = 0;
-    field30e8 = 0;
+    scoreLow = 0;
+    scoreHigh = 0;
+    scoreMultiplier = 0;
+    maxComboHits = 0;
+    maxComboDamage = 0;
+    resourcesLoaded = 0;
 }
 
 Secondary::~Secondary()
@@ -200,8 +200,8 @@ void Secondary::InitializeState()
     actionState = 0;
     animationFrame = 0;
     frameTick = 0;
-    field30bc = 0;
-    field30c4 = 0;
+    tintFrames = 0;
+    screenFlashFrames = 0;
     health = 9999;
     damageTrailHealth = 9999;
     animatedHealth = 9999;
@@ -215,13 +215,13 @@ void Secondary::InitializeState()
     guardInputFrames = 0;
     guardInputLatched = 0;
     roundsWon = 0;
-    field0138 = 0;
-    field013a = 0;
+    superArmorFrames = 0;
+    guardDisabledFrames = 0;
     hitInvulnerabilityFrames = 0;
-    field013e = 0;
+    invisibleFrames = 0;
     koDelayFrames = 0;
     movementRestrictionLevel = 0;
-    field0160 = 0;
+    statusEffectLevel = 0;
     attackCollisionResult = 0;
     hitstopFrames = 0;
     airActionGauge = 0;
@@ -231,7 +231,7 @@ void Secondary::InitializeState()
     comboDamageScale = 10000.0;
     comboDamageScaleDisplay = 10000.0;
     attackWasGuarded = 0;
-    field0180 = 1.0;
+    defenseScale = 1.0;
     actionBufferedInput = 0;
     stateGroupCBufferedInput = 0;
     recognizedCommand = 99;
@@ -245,13 +245,13 @@ void Secondary::InitializeState()
     trail.position = 0;
     trail.pending = 0;
     trail.held = 0;
-    field30f0 = 0;
-    field30ec = 0;
+    hudAnimationTick = 0;
+    practiceIcTarget = 0;
     blendMode = 0;
     castShadow = 1;
-    field30dc = 0;
-    field30d4 = 0;
-    field30d8 = 0;
+    accumulatedWinHealth = 0;
+    maxComboHits = 0;
+    maxComboDamage = 0;
 }
 
 void Secondary::ResetPose()
@@ -295,15 +295,15 @@ void Secondary::DispatchState()
             Slot03();
             outgoingPushbackVelocityX = 0.0;
             (*opponentSlot)->outgoingPushbackVelocityX = 0.0;
-            if (field30ec != 0 && (*opponentSlot)->actionState < 50) {
+            if (practiceIcTarget != 0 && (*opponentSlot)->actionState < 50) {
                 meter = 3000;
-                health = field30ee;
-                if (field30ec > 0) {
-                    if (field30ec < 1000) {
-                        icGauge = field30ec;
+                health = practiceHealthTarget;
+                if (practiceIcTarget > 0) {
+                    if (practiceIcTarget < 1000) {
+                        icGauge = practiceIcTarget;
                         icActive = 0;
                     } else {
-                        icGauge = 2000 - field30ec;
+                        icGauge = 2000 - practiceIcTarget;
                         icActive = 1;
                     }
                 }
@@ -375,14 +375,14 @@ void Secondary::UpdateTimers()
         if (throwInvulnerabilityFrames > 0) --throwInvulnerabilityFrames;
         else throwInvulnerabilityFrames = 0;
         if ((sequences[actionState].data[animationFrame].frameFlags & 0x40) > 0) throwInvulnerabilityFrames = 27;
-        if (field0138 > 0) --field0138;
-        else field0138 = 0;
-        if (field013a > 0) --field013a;
-        else field013a = 0;
+        if (superArmorFrames > 0) --superArmorFrames;
+        else superArmorFrames = 0;
+        if (guardDisabledFrames > 0) --guardDisabledFrames;
+        else guardDisabledFrames = 0;
         if (hitInvulnerabilityFrames > 0) --hitInvulnerabilityFrames;
         else hitInvulnerabilityFrames = 0;
-        if (field013e > 0) --field013e;
-        else field013e = 0;
+        if (invisibleFrames > 0) --invisibleFrames;
+        else invisibleFrames = 0;
         if (koDelayFrames > 0) --koDelayFrames;
         else koDelayFrames = 0;
         icGauge = double((IsStateGroupA() + 1) * (IsStateGroupB() == 0 && icActive == 0)
@@ -404,16 +404,16 @@ void Secondary::UpdateTimers()
             if (i >= 64) i = 0;
         }
         if ((*opponentSlot)->IsStateGroupB() != 0) {
-            field30e4 = 900;
-            field30e0 = 12;
+            scoreDecayTimer = 900;
+            scoreDecayStep = 12;
         }
         if (((*opponentSlot)->actionState < 50 || (*opponentSlot)->actionState >= 200)
         && contextOwner->effectFlag1350 == 0 && contextOwner->counter1354 == 0) {
-            if (field30e4 > 0) --field30e4;
+            if (scoreDecayTimer > 0) --scoreDecayTimer;
             else {
-                if (field30e0 > 1) --field30e0;
-                if (field30d0 > 0) --field30d0;
-                field30e4 = field30e0 * 5 * 3;
+                if (scoreDecayStep > 1) --scoreDecayStep;
+                if (scoreMultiplier > 0) --scoreMultiplier;
+                scoreDecayTimer = scoreDecayStep * 5 * 3;
             }
         }
     }
@@ -422,8 +422,8 @@ void Secondary::UpdateTimers()
     else if (meter > 3000) meter = 3000;
     if (icGauge < 0.0) icGauge = 0.0;
     else if (icGauge > 1000.0) icGauge = 1000.0;
-    --field30f0;
-    if (field30f0 <= 0) field30f0 = 12600;
+    --hudAnimationTick;
+    if (hudAnimationTick <= 0) hudAnimationTick = 12600;
     if (comboDisplayTimer > 0 && comboHitCount == 0) --comboDisplayTimer;
 }
 
@@ -438,7 +438,7 @@ char Secondary::CollisionSide()
 
 int Secondary::CanGuard(const SecondaryFrame *attack, const SecondaryFrame *defense)
 {
-    if (field013a > 0) return 0;
+    if (guardDisabledFrames > 0) return 0;
     if ((attack->attackFlags & 0x80) > 0) return 0;
     if ((defense->frameFlags & 0x10) == 0) return 0;
     if ((attack->attackFlags & 4) == 0 && positionY < 0.0 && guardInputFrames < 30) return 0;
@@ -499,7 +499,7 @@ double Secondary::DamageFactor()
 
 double Secondary::HealthFactor()
 {
-    return (health * 0.5 / 10000.0 + 0.5) * field0180;
+    return (health * 0.5 / 10000.0 + 0.5) * defenseScale;
 }
 
 double Secondary::ComboFactor()
@@ -519,26 +519,26 @@ void Secondary::ApplyDamage(int damage, double scaling)
     comboDisplayHitCount = comboHitCount;
     comboDisplayTimer = 180;
     comboDamage = (*opponentSlot)->damageTrailHealth - (*opponentSlot)->health;
-    if (comboHitCount > field30d4) field30d4 = comboHitCount;
-    if (comboDamage > field30d8) field30d8 = comboDamage;
-    ++field30d0;
-    AddScore((damage / 100) * field30d0 * field30d4 * comboHitCount);
+    if (comboHitCount > maxComboHits) maxComboHits = comboHitCount;
+    if (comboDamage > maxComboDamage) maxComboDamage = comboDamage;
+    ++scoreMultiplier;
+    AddScore((damage / 100) * scoreMultiplier * maxComboHits * comboHitCount);
 }
 
 void Secondary::AwardComboScore(const SecondaryFrame *attack)
 {
-    if (comboHitCount > field30d4) field30d4 = comboHitCount;
-    if (comboDamage > field30d8) field30d8 = comboDamage;
-    ++field30d0;
-    AddScore((attack->damage / 100) * field30d0 * field30d4 * comboHitCount);
+    if (comboHitCount > maxComboHits) maxComboHits = comboHitCount;
+    if (comboDamage > maxComboDamage) maxComboDamage = comboDamage;
+    ++scoreMultiplier;
+    AddScore((attack->damage / 100) * scoreMultiplier * maxComboHits * comboHitCount);
 }
 
 void Secondary::AddScore(unsigned int amount)
 {
-    field30c8 += amount;
-    while (field30c8 >= 100000000) {
-        field30c8 -= 100000000;
-        ++field30cc;
+    scoreLow += amount;
+    while (scoreLow >= 100000000) {
+        scoreLow -= 100000000;
+        ++scoreHigh;
     }
 }
 
@@ -589,19 +589,19 @@ void Secondary::SetHorizontalShake(int magnitude, int hold)
 
 void Secondary::SetCharacterTint(unsigned char value, int duration)
 {
-    tint30b8 = value;
-    field30bc = duration;
+    tintColor = value;
+    tintFrames = duration;
     if (contextOwner->frameRateSetting == 0) {
-        field30bc = field30bc / 2;
+        tintFrames = tintFrames / 2;
     }
 }
 
 void Secondary::SetTint(unsigned char value, int duration)
 {
-    field30c0 = value;
-    field30c4 = duration;
+    screenFlashColor = value;
+    screenFlashFrames = duration;
     if (contextOwner->frameRateSetting == 0) {
-        field30c4 = field30c4 / 2;
+        screenFlashFrames = screenFlashFrames / 2;
     }
     contextOwner->field0f33 = player;
 }
@@ -610,11 +610,11 @@ void Secondary::LoadResources()
 {
     char path[32];
     char digits[8];
-    if (field30e8 == 0) {
+    if (resourcesLoaded == 0) {
         LoadImages();
         LoadPatterns();
         LoadSounds();
-        field30e8 = 1;
+        resourcesLoaded = 1;
     } else {
         if (true) {
             if (contextOwner->alternateStyle[player] != 0) {
@@ -977,15 +977,15 @@ void Secondary::Render(int offsetX, int offsetY)
                     destination.right = frame.width + destination.left;
                     destination.bottom = frame.height + destination.top;
                     if (destination.top < 240) {
-                        if (field30bc == 0) {
+                        if (tintFrames == 0) {
                             if (blendMode == 3) videoOwner->DrawCharacterSpecial(destination, surfaces[frame.texture], source, colorKey, facing == -1);
                             else if (blendMode > 0) videoOwner->DrawBlendedSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1, blendMode - 1);
                             else videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, facing == -1);
                         } else {
-                            videoOwner->DrawCharacterTint(destination, surfaces[frame.texture], source, colorKey, facing == -1, tint30b8);
-                            --field30bc;
+                            videoOwner->DrawCharacterTint(destination, surfaces[frame.texture], source, colorKey, facing == -1, tintColor);
+                            --tintFrames;
                         }
-                    } else if (field013e == 0) {
+                    } else if (invisibleFrames == 0) {
                         frame = patterns[49].frames[0];
                         source.left = 0;
                         source.top = 0;

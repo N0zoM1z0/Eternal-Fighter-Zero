@@ -70,7 +70,7 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                             work.slot->collisionState = 2;
                             first->attackCollisionResult = 6;
                             second->attackCollisionResult = 6;
-                        } else if (((second->attackWasGuarded != 0) && (((second->guardInputFrames >= 0x1e) && (second->field013a == 0)) && (second->GuardInput(work.attack) != 0))) && ((work.attack->attackFlags & 0x80) == 0)) {
+                        } else if (((second->attackWasGuarded != 0) && (((second->guardInputFrames >= 0x1e) && (second->guardDisabledFrames == 0)) && (second->GuardInput(work.attack) != 0))) && ((work.attack->attackFlags & 0x80) == 0)) {
                             work.slot->collisionState = 2;
                             first->meter += work.attack->guardMeterGain;
                             --work.slot->remainingHitCount;
@@ -257,15 +257,15 @@ void Scene3::ResolveEffectHit(Secondary *first, Secondary *second, int index, Ba
                                     second->airActionGauge = 360.0f;
                                 }
                             }
-                            second->field0154 = 1;
+                            second->lastHitWasEffect = 1;
                             effect.type = 2;
                             effect.palette = 3;
                             contextOwner->EmitEffect(&effect);
                         } else {
                             if ((((work.defense->frameFlags & 4) == 0) &&
-                                (second->field0138 == 0)) ||
+                                (second->superArmorFrames == 0)) ||
                                 (((((work.defense->frameFlags & 4) > 0 ||
-                                (0 < second->field0138)) &&
+                                (0 < second->superArmorFrames)) &&
                                 ((work.attack->attackFlags & 0x100) > 0)) ||
                                 ((work.attack->attackFlags & 0x40) > 0)))) {
                                 if (second->positionY >= 0.0) {
@@ -450,8 +450,8 @@ void Scene3::ResolveEffectPair(Secondary *first, Secondary *second, int firstInd
                     if ((work.defense->frameFlags & 0x2000) > 0) {
                         // This path overwrites the live effect frame with the character frame.
                         *work.defense = second->sequences[second->actionState].data[second->animationFrame];
-                        if (((work.defense->frameFlags & 4) == 0 && second->field0138 == 0) ||
-                            (((work.defense->frameFlags & 4) > 0 || second->field0138 > 0) && (work.attack->attackFlags & 0x100) > 0) ||
+                        if (((work.defense->frameFlags & 4) == 0 && second->superArmorFrames == 0) ||
+                            (((work.defense->frameFlags & 4) > 0 || second->superArmorFrames > 0) && (work.attack->attackFlags & 0x100) > 0) ||
                             (work.attack->attackFlags & 0x40) > 0) {
                             if (second->positionY >= 0.0) {
                                 if (work.attack->groundHitState > 0) {
@@ -583,8 +583,8 @@ void Scene3::ResolveBodyEffect(Secondary *first, Secondary *second, BattleCollis
                     if ((boxes.defense.frameFlags & 0x2000) > 0) {
                         // Body attacks replace only the local defense copy.
                         boxes.defense = secondPose->frame;
-                        if (((boxes.defense.frameFlags & 4) == 0 && second->field0138 == 0) ||
-                            (((boxes.defense.frameFlags & 4) > 0 || second->field0138 > 0) && (work.attack->attackFlags & 0x100) > 0) ||
+                        if (((boxes.defense.frameFlags & 4) == 0 && second->superArmorFrames == 0) ||
+                            (((boxes.defense.frameFlags & 4) > 0 || second->superArmorFrames > 0) && (work.attack->attackFlags & 0x100) > 0) ||
                             (work.attack->attackFlags & 0x40) > 0) {
                             if (second->positionY >= 0.0) {
                                 if (work.attack->groundHitState > 0) {

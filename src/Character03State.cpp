@@ -3602,8 +3602,8 @@ void Character03::Slot06()
         return;
 
     case 249: // Original block 0x005F223A: airborne throw and landing impact
-        field013e = 30;
-        (*opponentSlot)->field013e = 30;
+        invisibleFrames = 30;
+        (*opponentSlot)->invisibleFrames = 30;
         dashMomentumFlag = 0;
         if (animationFrame == 0 && frameTick == 0) {
             velocityX = -2.5;

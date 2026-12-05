@@ -3563,7 +3563,7 @@ void Character15::Slot06()
         }
         break;
     case 249:
-        field013e = 2;
+        invisibleFrames = 2;
         if (animationFrame < 6) {
             SetHorizontalOffset(0x32,3);
             SetHorizontalShake(0x32,3);

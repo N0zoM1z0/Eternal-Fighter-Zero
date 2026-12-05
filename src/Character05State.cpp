@@ -3054,8 +3054,8 @@ void Character05::Slot06()
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
             positionX =
             (*opponentSlot)->positionX -
-            (double)((int)(*opponentSlot)->field2ad0[0] * (int)facing);
-            positionY = (double)((*opponentSlot)->field2af8[0] + 0x1e);
+            (double)((int)(*opponentSlot)->grabAnchorOffsetX[0] * (int)facing);
+            positionY = (double)((*opponentSlot)->grabAnchorOffsetY[0] + 0x1e);
         }
         if ((animationFrame == 3) && ((unsigned short)frameTick == 0)) {
             (*opponentSlot)->actionState = 0x3b;
@@ -3280,7 +3280,7 @@ void Character05::Slot06()
         }
         break;
     case 249:
-        field013e = 2;
+        invisibleFrames = 2;
         if (animationFrame < 0xb) {
             if ((positionX > 6100.0) && (facing == '\x01')) {
                 positionX = 6100.0;
@@ -3444,9 +3444,9 @@ void Character05::Slot06()
             (*opponentSlot)->actionState = 0x6b;
             ResetPose();
             actionState = 0xfd;
-            positionY = (double)(field2af8[0] + 0x32);
+            positionY = (double)(grabAnchorOffsetY[0] + 0x32);
             positionX =
-            (*opponentSlot)->positionX + (-field2ad0[0] - 0x14) * facing;
+            (*opponentSlot)->positionX + (-grabAnchorOffsetX[0] - 0x14) * facing;
             effect.type = 0;
             effect.x = (double)((int(positionX)) + facing * 7);
             effect.y = (double)((int(positionY)) + -0x2c);
@@ -3507,9 +3507,9 @@ void Character05::Slot06()
             (*opponentSlot)->actionState = 0x6b;
             ResetPose();
             actionState = 0xfd;
-            positionY = (double)(field2af8[0] + 0x32);
+            positionY = (double)(grabAnchorOffsetY[0] + 0x32);
             positionX =
-            (*opponentSlot)->positionX + (-field2ad0[0] - 0x14) * facing;
+            (*opponentSlot)->positionX + (-grabAnchorOffsetX[0] - 0x14) * facing;
             effect.type = 0;
             effect.x = (double)((int(positionX)) + facing * 7);
             effect.y = (double)((int(positionY)) + -0x2c);
@@ -3585,9 +3585,9 @@ void Character05::Slot06()
             ResetPose();
             ResetFrame();
             actionState = 0xfe;
-            positionY = (double)(field2af8[0] + 0x32);
+            positionY = (double)(grabAnchorOffsetY[0] + 0x32);
             positionX =
-            (*opponentSlot)->positionX + (-field2ad0[0] - 0x14) * facing;
+            (*opponentSlot)->positionX + (-grabAnchorOffsetX[0] - 0x14) * facing;
             effect.type = 0;
             effect.x = (double)((int(positionX)) + facing * 7);
             effect.y = (double)((int(positionY)) + -0x2c);
@@ -3649,7 +3649,7 @@ void Character05::Slot06()
             }
             if (((*opponentSlot)->CollisionSide()) == '\0') {
                 (*opponentSlot)->positionX =
-                (double)((field2ad0[0] + 0x14) * (int)facing) +
+                (double)((grabAnchorOffsetX[0] + 0x14) * (int)facing) +
                 positionX;
             }
         }
@@ -3717,7 +3717,7 @@ void Character05::Slot06()
             }
             if (((*opponentSlot)->CollisionSide()) == '\0') {
                 (*opponentSlot)->positionX =
-                (double)((field2ad0[0] + 0x14) * (int)facing) +
+                (double)((grabAnchorOffsetX[0] + 0x14) * (int)facing) +
                 positionX;
             }
         }
@@ -4525,9 +4525,9 @@ void Character05::Slot06()
             ResetPose();
             ResetFrame();
             actionState = 0x113;
-            positionY = (double)(field2af8[0] + 0x32);
+            positionY = (double)(grabAnchorOffsetY[0] + 0x32);
             positionX =
-            (*opponentSlot)->positionX + (-field2ad0[0] - 0x14) * facing;
+            (*opponentSlot)->positionX + (-grabAnchorOffsetX[0] - 0x14) * facing;
             effect.type = 0;
             effect.x = (double)((int(positionX)) + facing * 7);
             effect.y = (double)((int(positionY)) + -0x2c);
@@ -4976,9 +4976,9 @@ void Character05::Slot06()
             if (animationFrame == 1) {
                 positionX =
                 (*opponentSlot)->positionX -
-                (double)((int)(*opponentSlot)->field2ad0[0] * (int)facing);
+                (double)((int)(*opponentSlot)->grabAnchorOffsetX[0] * (int)facing);
                 positionY =
-                ((*opponentSlot)->positionY + (double)(int)(*opponentSlot)->field2af8[0]) - 20.0;
+                ((*opponentSlot)->positionY + (double)(int)(*opponentSlot)->grabAnchorOffsetY[0]) - 20.0;
             }
             if (animationFrame >= frameCount) {
                 animationFrame = animationFrame + -2;
@@ -5566,12 +5566,12 @@ void Character05::Slot06()
             ResetPose();
             ResetFrame();
             actionState = 0x131;
-            positionY = (double)(field2af8[0] + 0x32);
+            positionY = (double)(grabAnchorOffsetY[0] + 0x32);
             positionX =
-            (*opponentSlot)->positionX + (-field2ad0[0] - 0x14) * facing;
+            (*opponentSlot)->positionX + (-grabAnchorOffsetX[0] - 0x14) * facing;
             effect.type = 0;
-            effect.x = (double)((int((*opponentSlot)->positionX)) + field2ad0[0]);
-            effect.y = (double)((int((*opponentSlot)->positionY)) + field2af8[0]);
+            effect.x = (double)((int((*opponentSlot)->positionX)) + grabAnchorOffsetX[0]);
+            effect.y = (double)((int((*opponentSlot)->positionY)) + grabAnchorOffsetY[0]);
             effect.group = 2;
             effect.layer = 1;
             contextOwner->EmitEffect(&effect);
@@ -5786,7 +5786,7 @@ void Character05::Slot06()
     case 307:
         (*opponentSlot)->SetHorizontalShake(0x32,3);
         contextOwner->SetSceneTimer(0xf);
-        field013e = 2;
+        invisibleFrames = 2;
         if ((*opponentSlot)->actionState == 99) {
             (*opponentSlot)->frameTick = 0;
         }
@@ -6208,7 +6208,7 @@ void Character05::Slot06()
         }
         break;
     case 311:
-        field013e = 2;
+        invisibleFrames = 2;
         if (animationFrame < 0xe) {
             if (positionX > 580.0) {
                 positionX = 580.0;
@@ -6370,7 +6370,7 @@ void Character05::Slot06()
         }
         break;
     case 312:
-        field013e = 2;
+        invisibleFrames = 2;
         if (animationFrame < 0x19) {
             if (positionX > 580.0) {
                 positionX = 580.0;
@@ -6563,7 +6563,7 @@ void Character05::Slot06()
         }
         break;
     case 313:
-        field013e = 2;
+        invisibleFrames = 2;
         contextOwner->SetSceneTimer(0xf);
         if (animationFrame < 0x19) {
             if (positionX > 580.0) {

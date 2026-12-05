@@ -3635,8 +3635,8 @@ void Character00::UpdateAlternateState() {
         return;
 
     case 249:
-        field013e = 0x1e;
-        (*opponentSlot)->field013e = 0x1e;
+        invisibleFrames = 0x1e;
+        (*opponentSlot)->invisibleFrames = 0x1e;
         SetHorizontalShake(0x32,3);
         if ((animationFrame == 0) && (frameTick == 0)) {
             ResetFrame();

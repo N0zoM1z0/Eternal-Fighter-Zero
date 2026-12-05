@@ -411,12 +411,12 @@ void Scene9::Slot0()
              (52, 353, 74, 18), contextOwner->colorKey);
         DRAW((298, 187, 11, 17), resultSurface,
              (178, 456, 11, 17), contextOwner->colorKey);
-        DrawResultNumber(296, 186, secondary[(char)contextOwner->selectedPlayer]->field30d0);
-        DrawResultNumber(310, 215, secondary[(char)contextOwner->selectedPlayer]->field30c8);
-        if (secondary[(char)contextOwner->selectedPlayer]->field30cc > 0) {
-            DrawResultNumber(198, 215, secondary[(char)contextOwner->selectedPlayer]->field30cc);
+        DrawResultNumber(296, 186, secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier);
+        DrawResultNumber(310, 215, secondary[(char)contextOwner->selectedPlayer]->scoreLow);
+        if (secondary[(char)contextOwner->selectedPlayer]->scoreHigh > 0) {
+            DrawResultNumber(198, 215, secondary[(char)contextOwner->selectedPlayer]->scoreHigh);
             for (int digit = 1; digit < 8; ++digit) {
-                if ((double)secondary[(char)contextOwner->selectedPlayer]->field30c8 / IntegerPowerAsDouble(10, 8 - digit) < 1.0) {
+                if ((double)secondary[(char)contextOwner->selectedPlayer]->scoreLow / IntegerPowerAsDouble(10, 8 - digit) < 1.0) {
                     DrawResultNumber(digit * 14 + 198, 215, 0);
                 }
             }
@@ -525,29 +525,29 @@ void Scene9::PrepareResults()
         }
     }
     if (contextOwner->gameMode == 2) {
-        healthBonus = (unsigned)secondary[(char)contextOwner->selectedPlayer]->field30dc / 100;
-        secondary[(char)contextOwner->selectedPlayer]->field30d0 += healthBonus;
-        comboBonus = secondary[(char)contextOwner->selectedPlayer]->field30d4 << 1;
-        secondary[(char)contextOwner->selectedPlayer]->field30d0 += comboBonus;
-        damageBonus = secondary[(char)contextOwner->selectedPlayer]->field30d8 / 100;
-        secondary[(char)contextOwner->selectedPlayer]->field30d0 += damageBonus;
+        healthBonus = (unsigned)secondary[(char)contextOwner->selectedPlayer]->accumulatedWinHealth / 100;
+        secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier += healthBonus;
+        comboBonus = secondary[(char)contextOwner->selectedPlayer]->maxComboHits << 1;
+        secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier += comboBonus;
+        damageBonus = secondary[(char)contextOwner->selectedPlayer]->maxComboDamage / 100;
+        secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier += damageBonus;
         winBonus = (char)contextOwner->flag1358 * 50 *
                    (secondary[1 - (char)contextOwner->selectedPlayer]->roundsWon == 0);
-        secondary[(char)contextOwner->selectedPlayer]->field30d0 += winBonus;
+        secondary[(char)contextOwner->selectedPlayer]->scoreMultiplier += winBonus;
         secondary[(char)contextOwner->selectedPlayer]->statistics.Read(
             secondary[(char)contextOwner->selectedPlayer]->resourceName);
         if ((unsigned)secondary[(char)contextOwner->selectedPlayer]->statistics.values[4] <
-            secondary[(char)contextOwner->selectedPlayer]->field30cc) {
+            secondary[(char)contextOwner->selectedPlayer]->scoreHigh) {
             secondary[(char)contextOwner->selectedPlayer]->statistics.values[3] =
-                secondary[(char)contextOwner->selectedPlayer]->field30c8;
+                secondary[(char)contextOwner->selectedPlayer]->scoreLow;
             secondary[(char)contextOwner->selectedPlayer]->statistics.values[4] =
-                secondary[(char)contextOwner->selectedPlayer]->field30cc;
+                secondary[(char)contextOwner->selectedPlayer]->scoreHigh;
         } else if ((unsigned)secondary[(char)contextOwner->selectedPlayer]->statistics.values[4] ==
-            secondary[(char)contextOwner->selectedPlayer]->field30cc &&
+            secondary[(char)contextOwner->selectedPlayer]->scoreHigh &&
             (unsigned)secondary[(char)contextOwner->selectedPlayer]->statistics.values[3] <
-            secondary[(char)contextOwner->selectedPlayer]->field30c8) {
+            secondary[(char)contextOwner->selectedPlayer]->scoreLow) {
             secondary[(char)contextOwner->selectedPlayer]->statistics.values[3] =
-                secondary[(char)contextOwner->selectedPlayer]->field30c8;
+                secondary[(char)contextOwner->selectedPlayer]->scoreLow;
         }
         secondary[(char)contextOwner->selectedPlayer]->statistics.Write(
             secondary[(char)contextOwner->selectedPlayer]->resourceName);
@@ -555,18 +555,18 @@ void Scene9::PrepareResults()
     if ((char)contextOwner->damageScaleSetting == 2) {
         if (contextOwner->cpuPlayer[0] == 0) {
             secondary[0]->statistics.Read(secondary[0]->resourceName);
-            if ((unsigned)secondary[0]->statistics.values[6] < secondary[0]->field30d4)
-                secondary[0]->statistics.values[6] = secondary[0]->field30d4;
-            if ((unsigned)secondary[0]->statistics.values[7] < secondary[0]->field30d8)
-                secondary[0]->statistics.values[7] = secondary[0]->field30d8;
+            if ((unsigned)secondary[0]->statistics.values[6] < secondary[0]->maxComboHits)
+                secondary[0]->statistics.values[6] = secondary[0]->maxComboHits;
+            if ((unsigned)secondary[0]->statistics.values[7] < secondary[0]->maxComboDamage)
+                secondary[0]->statistics.values[7] = secondary[0]->maxComboDamage;
             secondary[0]->statistics.Write(secondary[0]->resourceName);
         }
         if (contextOwner->cpuPlayer[1] == 0) {
             secondary[1]->statistics.Read(secondary[1]->resourceName);
-            if ((unsigned)secondary[1]->statistics.values[6] < secondary[1]->field30d4)
-                secondary[1]->statistics.values[6] = secondary[1]->field30d4;
-            if ((unsigned)secondary[1]->statistics.values[7] < secondary[1]->field30d8)
-                secondary[1]->statistics.values[7] = secondary[1]->field30d8;
+            if ((unsigned)secondary[1]->statistics.values[6] < secondary[1]->maxComboHits)
+                secondary[1]->statistics.values[6] = secondary[1]->maxComboHits;
+            if ((unsigned)secondary[1]->statistics.values[7] < secondary[1]->maxComboDamage)
+                secondary[1]->statistics.values[7] = secondary[1]->maxComboDamage;
             secondary[1]->statistics.Write(secondary[1]->resourceName);
         }
     }
@@ -590,7 +590,7 @@ void Scene9::PrepareResults()
         secondary[0]->actionState = 47;
         secondary[0]->ResetPose();
         secondary[0]->ResetFrame();
-        secondary[0]->field30bc = 0;
+        secondary[0]->tintFrames = 0;
         secondary[0]->trail.pending = 0;
         secondary[0]->trail.held = 0;
         secondary[0]->blendMode = 0;
@@ -603,7 +603,7 @@ void Scene9::PrepareResults()
         secondary[1]->actionState = 47;
         secondary[1]->ResetPose();
         secondary[1]->ResetFrame();
-        secondary[1]->field30bc = 0;
+        secondary[1]->tintFrames = 0;
         secondary[1]->trail.pending = 0;
         secondary[1]->trail.held = 0;
         secondary[1]->blendMode = 0;

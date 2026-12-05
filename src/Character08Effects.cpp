@@ -1254,7 +1254,7 @@ void Character08::Slot07()
                 }
                 break;
             case 0x1ba:
-                field013e = 3;
+                invisibleFrames = 3;
                 if (6 < effects[i].frame) {
                     (*opponentSlot)->SetHorizontalShake(0x32,3);
                 }

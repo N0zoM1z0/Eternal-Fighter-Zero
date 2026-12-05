@@ -16,16 +16,16 @@ Input *input, Audio *audio, char player)
     field314c = 0;
     field3150 = 0;
     field3154 = 0;
-    field2ad0[0] = -4;
-    field2af8[0] = -57;
-    field2ad0[1] = 18;
-    field2af8[1] = 0;
-    field2ad0[2] = 21;
-    field2af8[2] = -12;
-    field2ad0[3] = 18;
-    field2af8[3] = -15;
-    field2ad0[4] = 38;
-    field2af8[4] = -39;
+    grabAnchorOffsetX[0] = -4;
+    grabAnchorOffsetY[0] = -57;
+    grabAnchorOffsetX[1] = 18;
+    grabAnchorOffsetY[1] = 0;
+    grabAnchorOffsetX[2] = 21;
+    grabAnchorOffsetY[2] = -12;
+    grabAnchorOffsetX[3] = 18;
+    grabAnchorOffsetY[3] = -15;
+    grabAnchorOffsetX[4] = 38;
+    grabAnchorOffsetY[4] = -39;
     commandCount = 5;
     commands[0] = 1;
     // The original constructor writes command slot 1 twice.

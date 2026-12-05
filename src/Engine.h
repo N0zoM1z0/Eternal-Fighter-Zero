@@ -251,8 +251,8 @@ public:
     double knockbackVelocityX, knockbackVelocityY;
     int outgoingPushbackActive;
     unsigned char unknown_00d4[8];
-    short field00dc;
-    unsigned char field00de;
+    short unconsumedState00DC;
+    unsigned char unconsumedState00DE;
     unsigned char unknown_00df[0x15];
     short comboDisplayHitCount;
     unsigned char unknown_00f6[0x2];
@@ -275,25 +275,25 @@ public:
     char throwInvulnerabilityFrames;
     unsigned char unknown_0131[3];
     float airActionGauge;
-    short field0138;
-    short field013a;
+    short superArmorFrames;
+    short guardDisabledFrames;
     short hitInvulnerabilityFrames;
-    short field013e;
+    short invisibleFrames;
     short koDelayFrames;
     unsigned char unknown_0142[2];
-    int field0144;
+    int unconsumedHitFlag0144;
     short meter;
     short hitstopFrames;
     short hitstunFrames;
     short guardInputFrames;
     int guardInputLatched;
-    int field0154;
+    int lastHitWasEffect;
     char dashMomentumFlag;
     unsigned char airDashCount;
     unsigned char airActionCount;
     unsigned char unknown_015b[0x1];
     int movementRestrictionLevel;
-    int field0160;
+    int statusEffectLevel;
     SecondarySequence * sequences;
     int attackCollisionResult;
     short remainingHitCount;
@@ -302,7 +302,7 @@ public:
     short comboHitCount;
     unsigned char unknown_0176[0x2];
     double comboDamageScale;
-    double field0180;
+    double defenseScale;
     char inputX, inputY, buttonPulse[4];
     unsigned char unknown_018e[2];
     int buttonHeld[4];
@@ -328,29 +328,29 @@ public:
     int effectOwner[64];
     int effectActive[64];
     SecondaryEffectSlot effects[64];
-    short field2ad0[5];
+    short grabAnchorOffsetX[5];
     unsigned char unknown_2ada[0x1e];
-    short field2af8[5];
+    short grabAnchorOffsetY[5];
     unsigned char unknown_2b02[0xbe];
     SecondaryTrail trail;
-    char tint30b8;
+    char tintColor;
     unsigned char unknown_30b9[3];
-    int field30bc;
-    unsigned char field30c0;
+    int tintFrames;
+    unsigned char screenFlashColor;
     unsigned char unknown_30c1[3];
-    int field30c4;
-    unsigned int field30c8;
-    unsigned int field30cc;
-    unsigned int field30d0;
-    unsigned int field30d4;
-    unsigned int field30d8;
-    int field30dc;
-    unsigned int field30e0;
-    unsigned int field30e4;
-    int field30e8;
-    short field30ec;
-    short field30ee;
-    int field30f0;
+    int screenFlashFrames;
+    unsigned int scoreLow;
+    unsigned int scoreHigh;
+    unsigned int scoreMultiplier;
+    unsigned int maxComboHits;
+    unsigned int maxComboDamage;
+    int accumulatedWinHealth;
+    unsigned int scoreDecayStep;
+    unsigned int scoreDecayTimer;
+    int resourcesLoaded;
+    short practiceIcTarget;
+    short practiceHealthTarget;
+    int hudAnimationTick;
     char commandCount;
     char commands[20];
     unsigned char unknown_3109[7];
@@ -405,7 +405,20 @@ typedef char SecondaryCoreLayout[(
     offsetof(Secondary, roundsWon) == 0x00ac &&
     offsetof(Secondary, icGauge) == 0x0118 &&
     offsetof(Secondary, icActive) == 0x0120 &&
+    offsetof(Secondary, superArmorFrames) == 0x0138 &&
+    offsetof(Secondary, guardDisabledFrames) == 0x013a &&
+    offsetof(Secondary, invisibleFrames) == 0x013e &&
     offsetof(Secondary, movementRestrictionLevel) == 0x015c &&
+    offsetof(Secondary, defenseScale) == 0x0180 &&
+    offsetof(Secondary, grabAnchorOffsetX) == 0x2ad0 &&
+    offsetof(Secondary, grabAnchorOffsetY) == 0x2af8 &&
+    offsetof(Secondary, tintColor) == 0x30b8 &&
+    offsetof(Secondary, screenFlashColor) == 0x30c0 &&
+    offsetof(Secondary, scoreLow) == 0x30c8 &&
+    offsetof(Secondary, scoreHigh) == 0x30cc &&
+    offsetof(Secondary, scoreMultiplier) == 0x30d0 &&
+    offsetof(Secondary, resourcesLoaded) == 0x30e8 &&
+    offsetof(Secondary, hudAnimationTick) == 0x30f0 &&
     offsetof(Secondary, cpuDecisionRoll) == 0x3110 &&
     offsetof(Secondary, cpuBehaviorState) == 0x3114
 ) ? 1 : -1];

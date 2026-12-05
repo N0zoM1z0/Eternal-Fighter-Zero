@@ -3512,7 +3512,7 @@ void Character08::Slot06()
 
       break;
     case 249:
-      field013e = 2;
+      invisibleFrames = 2;
       if (((animationFrame == 2) && (frameTick == 0)) &&
          (field3138 == 8)) {
         ApplyDamage(0x44c,500.0);
@@ -5415,7 +5415,7 @@ void Character08::Slot06()
       }
       break;
     case 319:
-      field013e = 3;
+      invisibleFrames = 3;
       if (animationFrame < 2) {
         SetTint(0xb0,3);
       }

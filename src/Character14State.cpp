@@ -6028,7 +6028,7 @@ void Character14::Slot06() {
             ResetPose();
             ResetFrame();
             actionState = 0x142;
-            field013e = 3;
+            invisibleFrames = 3;
             koDelayFrames = 3;
             return;
         }
@@ -6062,7 +6062,7 @@ void Character14::Slot06() {
         return;
 
     case 322:
-        field013e = 3;
+        invisibleFrames = 3;
         if (field313c == 0) {
             (*opponentSlot)->koDelayFrames = 3;
         }
@@ -6203,7 +6203,7 @@ void Character14::Slot06() {
             }
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 0;
-                field013e = 0;
+                invisibleFrames = 0;
                 FaceOpponent();
                 ResetPose();
             }

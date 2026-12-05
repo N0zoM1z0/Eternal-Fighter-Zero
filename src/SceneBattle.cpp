@@ -190,7 +190,7 @@ void Scene3::Slot0()
     contextOwner->RenderEffects(field045c, field0460, 1);
     contextOwner->RenderEffects(field045c, field0460, 2);
     contextOwner->RenderEffects(field045c, field0460, 3);
-    if (contextOwner->blob != 0 && secondary[0]->field30c4 == 0 && secondary[1]->field30c4 == 0 && contextOwner->state14278 == 0) {
+    if (contextOwner->blob != 0 && secondary[0]->screenFlashFrames == 0 && secondary[1]->screenFlashFrames == 0 && contextOwner->state14278 == 0) {
         contextOwner->blob->Render(field045c, field0460, 1);
     }
     if (contextOwner->state1420c == 0) {
@@ -356,7 +356,7 @@ void Scene3::UpdateRound()
                 contextOwner->counter1354 = 1;
                 if (contextOwner->effectSelector < 9) ++contextOwner->effectSelector;
             } else if (secondary[0]->health <= 0 && secondary[0]->koDelayFrames == 0) {
-                secondary[1]->field30dc += secondary[1]->health;
+                secondary[1]->accumulatedWinHealth += secondary[1]->health;
                 if (secondary[1]->roundsWon < (char)contextOwner->roundsToWin - 1) {
                     ++secondary[1]->roundsWon;
                     secondary[0]->hitstunFrames += 180;
@@ -383,7 +383,7 @@ void Scene3::UpdateRound()
                     contextOwner->matchWinner = 1;
                 }
             } else if (secondary[1]->health <= 0 && secondary[1]->koDelayFrames == 0) {
-                secondary[0]->field30dc += secondary[0]->health;
+                secondary[0]->accumulatedWinHealth += secondary[0]->health;
                 if (secondary[0]->roundsWon < (char)contextOwner->roundsToWin - 1) {
                     ++secondary[0]->roundsWon;
                     secondary[0]->hitstunFrames += 180;
@@ -442,19 +442,19 @@ void Scene3::PollKeyboard()
             field0574 += 5;
             if (field0574 > 2000) field0574 = 0;
             field0576 = 9999;
-            secondary[0]->field30ec = field0574;
-            secondary[1]->field30ec = field0574;
-            secondary[0]->field30ee = field0576;
-            secondary[1]->field30ee = field0576;
+            secondary[0]->practiceIcTarget = field0574;
+            secondary[1]->practiceIcTarget = field0574;
+            secondary[0]->practiceHealthTarget = field0576;
+            secondary[1]->practiceHealthTarget = field0576;
         } else if ((state[DIK_F5] & 0x80) && battleKeyHeld == 0 && contextOwner->gameMode != 0 && contextOwner->gameMode != 2 && contextOwner->gameMode != 6) {
             if (field0574 == 1000) {
                 if (field0576 == 3332) field0574 = 2000;
                 else field0576 = 3332;
             } else field0574 = 1000;
-            secondary[0]->field30ec = field0574;
-            secondary[1]->field30ec = field0574;
-            secondary[0]->field30ee = field0576;
-            secondary[1]->field30ee = field0576;
+            secondary[0]->practiceIcTarget = field0574;
+            secondary[1]->practiceIcTarget = field0574;
+            secondary[0]->practiceHealthTarget = field0576;
+            secondary[1]->practiceHealthTarget = field0576;
             battleKeyHeld = 1;
         }
         if (contextOwner->gameMode == 1) {
@@ -476,10 +476,10 @@ void Scene3::PollKeyboard()
         if (field0574 == 2000) {
             field0574 = 0;
             field0576 = 9999;
-            secondary[0]->field30ec = field0574;
-            secondary[1]->field30ec = field0574;
-            secondary[0]->field30ee = field0576;
-            secondary[1]->field30ee = field0576;
+            secondary[0]->practiceIcTarget = field0574;
+            secondary[1]->practiceIcTarget = field0574;
+            secondary[0]->practiceHealthTarget = field0576;
+            secondary[1]->practiceHealthTarget = field0576;
             secondary[0]->health = 9999;
             secondary[1]->health = 9999;
         }
@@ -507,10 +507,10 @@ void Scene3::PollKeyboard()
                 field0574 = 1000;
                 field0576 = 9999;
             }
-            secondary[0]->field30ec = field0574;
-            secondary[1]->field30ec = field0574;
-            secondary[0]->field30ee = field0576;
-            secondary[1]->field30ee = field0576;
+            secondary[0]->practiceIcTarget = field0574;
+            secondary[1]->practiceIcTarget = field0574;
+            secondary[0]->practiceHealthTarget = field0576;
+            secondary[1]->practiceHealthTarget = field0576;
         } else if (contextOwner->replayMode == 2 && field0588 == 0) {
             contextOwner->replayFile.WriteWord(field0574);
             contextOwner->replayFile.WriteWord(field0576);
@@ -589,8 +589,8 @@ void Scene3::ResetReplay()
         contextOwner->ResetState();
         (*secondarySlotA)->LoadResources();
         (*secondarySlotB)->LoadResources();
-        secondary[0]->field30ec = field0574;
-        secondary[1]->field30ec = field0574;
+        secondary[0]->practiceIcTarget = field0574;
+        secondary[1]->practiceIcTarget = field0574;
         contextOwner->effectFlag1350 = 1;
         field0440 = 0;
         field0444 = -50;

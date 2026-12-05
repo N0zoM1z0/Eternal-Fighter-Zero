@@ -3384,7 +3384,7 @@ void Character06::Slot06() {
                     (*opponentSlot)->positionX = positionX;
                 }
                 if (animationFrame == 2) {
-                    positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->field2ad0[1]) * (int)facing);
+                    positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->grabAnchorOffsetX[1]) * (int)facing);
                 }
                 if ((animationFrame == 7) && ((int)field3138 < 3)) {
                     animationFrame -= 2;
@@ -5020,7 +5020,7 @@ void Character06::Slot06() {
                 (*opponentSlot)->positionX = positionX;
             }
             if (animationFrame == 2) {
-                positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->field2ad0[1]) * (int)(char)facing);
+                positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->grabAnchorOffsetX[1]) * (int)(char)facing);
             }
             if ((animationFrame == 6) && (field3138 == 0)) {
                 animationFrame = 7;
@@ -5144,7 +5144,7 @@ void Character06::Slot06() {
                 (*opponentSlot)->positionX = positionX;
             }
             if (animationFrame == 2) {
-                positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->field2ad0[1]) * (int)(char)facing);
+                positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->grabAnchorOffsetX[1]) * (int)(char)facing);
             }
             if ((animationFrame == 6) && (field3138 == 0)) {
                 animationFrame = 7;
@@ -5289,7 +5289,7 @@ void Character06::Slot06() {
                 (*opponentSlot)->positionX = positionX;
             }
             if (animationFrame == 2) {
-                positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->field2ad0[1]) * (int)(char)facing);
+                positionX = (*opponentSlot)->positionX + (double)((-0x11 - (*opponentSlot)->grabAnchorOffsetX[1]) * (int)(char)facing);
             }
             if ((animationFrame == 6) && (field3138 == 0)) {
                 animationFrame = 7;

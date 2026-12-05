@@ -3608,8 +3608,8 @@ void Character02::Slot06()
 
     case 249: // Native state at 0x006FCBB4
         if ((animationFrame == 0) && (frameTick == 0)) {
-            field00dc = 4;
-            field00de = 0xec;
+            unconsumedState00DC = 4;
+            unconsumedState00DE = 0xec;
             velocityX = 0.0;
             remainingHitCount = 1;
             guardInputFrames = 0;
@@ -5643,7 +5643,7 @@ void Character02::Slot06()
             if ((positionX < 80.0) && ((char)facing == -1)) {
                 positionX = 80.0;
             }
-            (*opponentSlot)->positionX = (double)(((short)field2ad0[2] + 0x47) * (int)(char)facing) + positionX;
+            (*opponentSlot)->positionX = (double)(((short)grabAnchorOffsetX[2] + 0x47) * (int)(char)facing) + positionX;
             (*opponentSlot)->positionY = 0.0;
             actionState = 0x138;
             return;
@@ -5668,22 +5668,22 @@ void Character02::Slot06()
 
     case 312: // Native state at 0x00702C14
         if (animationFrame == 1) {
-            (*opponentSlot)->positionX = (double)(((short)field2ad0[2] + 0x3c) * (int)(char)facing) + positionX;
-            (*opponentSlot)->positionY = (positionY - 13.0) - (double)(int)(short)field2af8[2];
+            (*opponentSlot)->positionX = (double)(((short)grabAnchorOffsetX[2] + 0x3c) * (int)(char)facing) + positionX;
+            (*opponentSlot)->positionY = (positionY - 13.0) - (double)(int)(short)grabAnchorOffsetY[2];
             (*opponentSlot)->actionState = 0x6b;
             (*opponentSlot)->ResetPose();
             (*opponentSlot)->ResetFrame();
         }
         if (animationFrame == 2) {
-            (*opponentSlot)->positionX = (double)((field2ad0[3] + 0x2e) * (int)(char)facing) + positionX;
-            (*opponentSlot)->positionY = (positionY - 16.0) - (double)(int)field2af8[3];
+            (*opponentSlot)->positionX = (double)((grabAnchorOffsetX[3] + 0x2e) * (int)(char)facing) + positionX;
+            (*opponentSlot)->positionY = (positionY - 16.0) - (double)(int)grabAnchorOffsetY[3];
             (*opponentSlot)->actionState = 0x6e;
             (*opponentSlot)->ResetPose();
             (*opponentSlot)->ResetFrame();
         }
         if (animationFrame == 3) {
-            (*opponentSlot)->positionX = (double)(((short)field2ad0[4] + 0x1a) * (int)(char)facing) + positionX;
-            (*opponentSlot)->positionY = (positionY - 41.0) - (double)(int)(short)field2af8[4];
+            (*opponentSlot)->positionX = (double)(((short)grabAnchorOffsetX[4] + 0x1a) * (int)(char)facing) + positionX;
+            (*opponentSlot)->positionY = (positionY - 41.0) - (double)(int)(short)grabAnchorOffsetY[4];
             (*opponentSlot)->actionState = 0x6f;
             (*opponentSlot)->ResetPose();
             (*opponentSlot)->ResetFrame();

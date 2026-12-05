@@ -916,13 +916,13 @@ void Character06::Slot07()
             case 0x1a1:
                 field3150 = field3150 - 1;
                 hitstunFrames = 0x4b0;
-                (*opponentSlot)->field013a = 1;
+                (*opponentSlot)->guardDisabledFrames = 1;
                 hitInvulnerabilityFrames = 1;
                 meter = 0;
                 (*opponentSlot)->koDelayFrames = 2;
                 if (field3150 == 0) {
                     hitstunFrames = 0;
-                    (*opponentSlot)->field013a = 0;
+                    (*opponentSlot)->guardDisabledFrames = 0;
                     RemoveLocalEffect((short)i);
                     pendingContextSoundSlot = 0x16;
                     (*opponentSlot)->actionState = 0x3b;

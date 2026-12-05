@@ -3441,8 +3441,8 @@ void Character16::Slot06()
 
     case 249: // Native state at 0x0071B989
         if ((animationFrame == 0) && (frameTick == 0)) {
-            field00dc = 4;
-            field00de = 0xec;
+            unconsumedState00DC = 4;
+            unconsumedState00DE = 0xec;
             velocityX = 0.0;
             remainingHitCount = 1;
             guardInputFrames = 0;
@@ -5128,7 +5128,7 @@ void Character16::Slot06()
                 ++field3138;
             }
             if (animationFrame == 8) {
-                field0160 = 1;
+                statusEffectLevel = 1;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 0;
@@ -5174,7 +5174,7 @@ void Character16::Slot06()
                 ++field3138;
             }
             if (animationFrame == 8) {
-                field0160 = 2;
+                statusEffectLevel = 2;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 0;
@@ -5221,7 +5221,7 @@ void Character16::Slot06()
                 ++field3138;
             }
             if (animationFrame == 8) {
-                field0160 = 3;
+                statusEffectLevel = 3;
             }
             if (animationFrame >= timing.animationFrameCount) {
                 actionState = 0;

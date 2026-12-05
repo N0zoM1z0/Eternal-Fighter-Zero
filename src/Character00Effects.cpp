@@ -643,17 +643,17 @@ void Character00::Slot07() {
                 break;
 
             case 0x1af:
-                field0138 = 2;
-                field013a = 2;
+                superArmorFrames = 2;
+                guardDisabledFrames = 2;
                 C00->field3148 = C00->field3148 + -1;
                 StartTrail(1);
-                field0180 = 0.5;
+                defenseScale = 0.5;
                 if (C00->field3148 <= 0) {
                     C00->field3148 = 0;
                     RemoveLocalEffect((short)i);
-                    field0138 = 0;
-                    field013a = 0;
-                    field0180 = 1.0;
+                    superArmorFrames = 0;
+                    guardDisabledFrames = 0;
+                    defenseScale = 1.0;
                     break;
                 }
                 else {

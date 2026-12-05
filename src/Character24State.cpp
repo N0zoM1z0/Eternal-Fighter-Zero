@@ -3787,8 +3787,8 @@ void Character24::Slot06()
         break;
     case 249:
         if ((animationFrame == 0) && ((unsigned short)frameTick == 0)) {
-            field00dc = 4;
-            field00de = 0xec;
+            unconsumedState00DC = 4;
+            unconsumedState00DE = 0xec;
             velocityX = 0.0;
             remainingHitCount = 1;
             guardInputFrames = 0;
@@ -5550,7 +5550,7 @@ void Character24::Slot06()
         }
         break;
     case 315:
-        field013e = 3;
+        invisibleFrames = 3;
         if ((*opponentSlot)->actionState == 99) {
             (*opponentSlot)->frameTick = 0;
         }

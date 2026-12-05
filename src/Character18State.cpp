@@ -6240,7 +6240,7 @@ void Character18::Slot06() {
         return;
 
     case 315:
-        field013e = 3;
+        invisibleFrames = 3;
         if ((0xb < animationFrame) && (attackCollisionResult == 3)) {
             (*opponentSlot)->airActionDisabled = 1;
         }

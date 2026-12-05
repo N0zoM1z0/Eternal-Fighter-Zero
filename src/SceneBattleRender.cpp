@@ -65,19 +65,19 @@ void Scene3::RenderBackground()
     }
     work.destination = MakeSurfaceRect(work.x, work.y, 320, 240);
     work.source = MakeSurfaceRect(work.horizontal, work.vertical, 320, 240);
-    if (secondary[0]->field30c4 > 0 && secondary[1]->field30c4 > 0) {
-        if (contextOwner->field0f33 == 0) videoOwner->FillRectangle(work.source, secondary[0]->field30c0);
-        else videoOwner->FillRectangle(work.source, secondary[1]->field30c0);
+    if (secondary[0]->screenFlashFrames > 0 && secondary[1]->screenFlashFrames > 0) {
+        if (contextOwner->field0f33 == 0) videoOwner->FillRectangle(work.source, secondary[0]->screenFlashColor);
+        else videoOwner->FillRectangle(work.source, secondary[1]->screenFlashColor);
         if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) {
-            --secondary[0]->field30c4;
-            --secondary[1]->field30c4;
+            --secondary[0]->screenFlashFrames;
+            --secondary[1]->screenFlashFrames;
         }
-    } else if (secondary[0]->field30c4 > 0) {
-        videoOwner->FillRectangle(work.source, secondary[0]->field30c0);
-        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[0]->field30c4;
-    } else if (secondary[1]->field30c4 > 0) {
-        videoOwner->FillRectangle(work.source, secondary[1]->field30c0);
-        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[1]->field30c4;
+    } else if (secondary[0]->screenFlashFrames > 0) {
+        videoOwner->FillRectangle(work.source, secondary[0]->screenFlashColor);
+        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[0]->screenFlashFrames;
+    } else if (secondary[1]->screenFlashFrames > 0) {
+        videoOwner->FillRectangle(work.source, secondary[1]->screenFlashColor);
+        if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --secondary[1]->screenFlashFrames;
     } else if (contextOwner->state14278 > 0) {
         videoOwner->DrawSurface(work.source, contextOwner->extraB, work.destination, 0, 0);
         if (secondary[0]->hitstunFrames == 0 && secondary[1]->hitstunFrames == 0) --contextOwner->state14278;
@@ -149,7 +149,7 @@ void Scene3::RenderHealthBars()
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         } else {
             if (work.width > 0) {
-                work.source = MakeSurfaceRect(0x78 - work.width, ((secondary[0]->field30f0 % 0x24) / 0x12) * 6 + 0x4f, work.width, 6);
+                work.source = MakeSurfaceRect(0x78 - work.width, ((secondary[0]->hudAnimationTick % 0x24) / 0x12) * 6 + 0x4f, work.width, 6);
                 work.destination = MakeSurfaceRect(0x8a - work.width, 0x12, work.width, 6);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             }
@@ -168,7 +168,7 @@ void Scene3::RenderHealthBars()
         } else {
             if (work.width > 0) {
                 // The original right-side low-health source rectangle is eight pixels high.
-                work.source = MakeSurfaceRect(0x78, ((secondary[1]->field30f0 % 0x24) / 0x12) * 6 + 0x4f, work.width, 8);
+                work.source = MakeSurfaceRect(0x78, ((secondary[1]->hudAnimationTick % 0x24) / 0x12) * 6 + 0x4f, work.width, 8);
                 work.destination = MakeSurfaceRect(0xb6, 0x12, work.width, 6);
                 videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
             }
@@ -259,7 +259,7 @@ void Scene3::RenderHud()
             work.source = MakeSurfaceRect(0x30, 0x94, 0x18, 0x18);
             work.destination = MakeSurfaceRect(6, 0xd1, 0x18, 0x18);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-            work.source = MakeSurfaceRect(0x6c - work.width, ((secondary[0]->field30f0 % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
+            work.source = MakeSurfaceRect(0x6c - work.width, ((secondary[0]->hudAnimationTick % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
             work.destination = MakeSurfaceRect(0x8c - work.width, 0xe0, work.width, 4);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
@@ -286,7 +286,7 @@ void Scene3::RenderHud()
             work.source = MakeSurfaceRect(0x30, 0x94, 0x18, 0x18);
             work.destination = MakeSurfaceRect(0x122, 0xd1, 0x18, 0x18);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
-            work.source = MakeSurfaceRect(0x6c, ((secondary[1]->field30f0 % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
+            work.source = MakeSurfaceRect(0x6c, ((secondary[1]->hudAnimationTick % 0x5a) / 0x12) * 4 + 0x7f, work.width, 4);
             work.destination = MakeSurfaceRect(0xb4, 0xe0, work.width, 4);
             videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
         }
@@ -303,7 +303,7 @@ void Scene3::RenderHud()
             }
         } else {
             work.width = (int)(60.0 * secondary[0]->icGauge / 1000.0);
-            work.source = MakeSurfaceRect(0x3c - work.width, ((secondary[0]->field30f0 % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
+            work.source = MakeSurfaceRect(0x3c - work.width, ((secondary[0]->hudAnimationTick % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
         }
         work.destination = MakeSurfaceRect(0x8b - work.width, 0xe8, work.width, 2);
         videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);
@@ -320,7 +320,7 @@ void Scene3::RenderHud()
             }
         } else {
             work.width = (int)(60.0 * secondary[1]->icGauge / 1000.0);
-            work.source = MakeSurfaceRect(0x3c, ((secondary[1]->field30f0 % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
+            work.source = MakeSurfaceRect(0x3c, ((secondary[1]->hudAnimationTick % 0x5a) / 0x12) * 2 + 0x68, work.width, 2);
         }
         work.destination = MakeSurfaceRect(0xb5, 0xe8, work.width, 2);
         videoOwner->DrawSurface(work.destination, contextOwner->extraC, work.source, contextOwner->colorKey, 0);

@@ -12,10 +12,10 @@ Character18::Character18(Secondary **opponent, Context *context, Video *video,
     field313c = 0;
     field3140 = 0;
     field3144 = 0;
-    field2ad0[0] = -13;
-    field2af8[0] = -60;
-    field2ad0[1] = 14;
-    field2af8[1] = 0;
+    grabAnchorOffsetX[0] = -13;
+    grabAnchorOffsetY[0] = -60;
+    grabAnchorOffsetX[1] = 14;
+    grabAnchorOffsetY[1] = 0;
     field3448 = 0;
     field344c = 0;
     field3450 = 0;

@@ -141,3 +141,36 @@ Append-only record of semantic and readability batches on the
   `SceneBattleRender`, `Character08StateUpdate`, `Character06Effects`,
   `Character01Effects`) + `link_product.py` + `compare_image.py -v` -> 0
   differing bytes in `.text`, `.data`, `.rsrc`.
+
+### Batch 5: Remaining `Secondary` combat, scoring, tint, practice, and grab-anchor fields — 2026-12-05
+
+- Scope: `src/Engine.h`, `workbench/shiori-state/Engine.h`, and 71 `src/*.cpp`
+  files (774 replacements). Closes every provisional `fieldXXXX`/`flagXXXX`/
+  `tintXXXX` member on `Secondary` in `src/Engine.h`.
+- Observed & corroborated:
+  - `grabAnchorOffsetX[5]` / `grabAnchorOffsetY[5]` (`+0x2ad0`, `+0x2af8`):
+    per-character throw/grab target attachment offsets (`Character05State.cpp`).
+  - `superArmorFrames` (`+0x0138`), `guardDisabledFrames` (`+0x013a`),
+    `invisibleFrames` (`+0x013e`): frame timers decremented in `UpdateTimers`,
+    checked in hit/guard/render paths.
+  - `defenseScale` (`+0x0180`): multiplied in `Secondary::HealthFactor()`.
+  - `statusEffectLevel` (`+0x0160`): Akiko curse/debuff level (`0..4`).
+  - `unconsumedState00DC`/`unconsumedState00DE` (`+0x00dc`/`+0x00de`),
+    `unconsumedHitFlag0144` (`+0x0144`), `lastHitWasEffect` (`+0x0154`):
+    write-only state/hit flags named strictly to their observed writes.
+  - `tintColor`/`tintFrames` (`+0x30b8`/`+0x30bc`),
+    `screenFlashColor`/`screenFlashFrames` (`+0x30c0`/`+0x30c4`): character tint
+    and full-screen flash color/duration (`SetTint`, `SetCharacterTint`,
+    `SceneBattleRender`).
+  - `scoreLow`/`scoreHigh` (`+0x30c8`/`+0x30cc`), `scoreMultiplier` (`+0x30d0`),
+    `maxComboHits`/`maxComboDamage` (`+0x30d4`/`+0x30d8`),
+    `accumulatedWinHealth` (`+0x30dc`), `scoreDecayStep`/`scoreDecayTimer`
+    (`+0x30e0`/`+0x30e4`): match scoring and `Scene9` bonus screen fields.
+  - `resourcesLoaded` (`+0x30e8`), `practiceIcTarget`/`practiceHealthTarget`
+    (`+0x30ec`/`+0x30ee`), `hudAnimationTick` (`+0x30f0`).
+- Layout assertions expanded: `SecondaryCoreLayout` now asserts 20 member
+  offsets plus `sizeof(Secondary) == 0x3138`.
+- Debt impact: `12,018` -> `11,244` occurrences (`300` -> `273` distinct;
+  `-87.5%` cumulative).
+- Verification: 8-TU smoke compile + `link_product.py` + `compare_image.py -v`
+  -> 0 differing bytes in `.text`, `.data`, `.rsrc`.
