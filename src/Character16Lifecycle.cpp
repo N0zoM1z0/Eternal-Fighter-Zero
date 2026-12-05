@@ -734,10 +734,10 @@ void Character16::Slot01()
                     frame = patterns[42].frames[0];
                     source = MakeSurfaceRect(0, 0, frame.width, frame.height);
                     if (player == 0) {
-                        destination = MakeSurfaceRect(0x1f + (int)(field3160 * 0.001) - frame.u,
+                        destination = MakeSurfaceRect(0x1f + (int)(field3160 * 0.1) - frame.u,
                                                       0xb9 - frame.v, frame.width, frame.height);
                     } else {
-                        destination = MakeSurfaceRect(0xda - (int)(field3160 * 0.001) - frame.u,
+                        destination = MakeSurfaceRect(0xda - (int)(field3160 * 0.1) - frame.u,
                                                       0xb9 - frame.v, frame.width, frame.height);
                     }
                     videoOwner->DrawSurface(destination, surfaces[frame.texture], source, colorKey, 0);

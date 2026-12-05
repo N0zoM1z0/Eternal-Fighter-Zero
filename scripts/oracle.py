@@ -57,6 +57,17 @@ def replay_relocations(code: bytes, actual: list[dict], declared: list[dict], ad
     return bytes(relocated), expected
 
 
+def verify_literal_bindings(declared: list[dict], read) -> None:
+    """A floating-literal COMDAT name spells its value: its bound destination
+    must hold exactly those bytes (read(address, size) gives target bytes)."""
+    for row in declared:
+        symbol = row["symbol"]
+        if symbol.startswith("__real@"):
+            value = bytes.fromhex(symbol[7:])[::-1]
+            if len(value) not in (4, 8, 10) or read(number(row["target"]), len(value)) != value:
+                raise ValueError(f"literal {symbol} is bound to a destination holding another value")
+
+
 def complete_compare(code: bytes, original: bytes, actual: list[dict], declared: list[dict], address: int) -> dict:
     if not code or len(code) != len(original):
         raise ValueError("complete object and target extents must have identical positive sizes")
@@ -116,6 +127,7 @@ def compare_unit(name: str) -> dict:
     receipt = verify_receipt(name, unit, path)
     code, relocations = object_function(path, unit["symbol"])
     address = number(unit["target_address"])
+    verify_literal_bindings(unit.get("relocations", []), lambda at, size: target_bytes(original, at, size))
     report = complete_compare(code, target_bytes(original, address, unit["size"]),
                               relocations, unit.get("relocations", []), address)
     code_size, tables = contribution_layout(unit)

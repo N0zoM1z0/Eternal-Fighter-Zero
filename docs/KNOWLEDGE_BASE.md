@@ -2610,7 +2610,9 @@ frames selected by `field3154`, `field3158` and `field315c`; pattern 41's
 frame 0/1; and, while `field3160` is active, pattern 42's timed overlay.
 During the timed state, each pattern-40 selection is overridden by frame 10
 and pattern 41 switches to frame 1. The last overlay uses the original x87
-`field3160 * 0.001` conversion and mirrored player-dependent placement.
+`field3160 * 0.1` conversion (the 0.1 double at 0x00787FB0; an earlier
+ledger bound it as 0.001, caught by the product link) and mirrored
+player-dependent placement.
 Each layer uses its own source rectangle and player-dependent destination
 rectangle before calling `Video::DrawSurface`.
 

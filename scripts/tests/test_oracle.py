@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common
 from coff import coff_object, object_function
-from oracle import complete_compare, replay_relocations, verify_receipt
+from oracle import complete_compare, replay_relocations, verify_literal_bindings, verify_receipt
 
 
 def binding(offset=0, kind="DIR32", symbol="_global", target=0x790100):
@@ -53,6 +53,17 @@ def object_with_bss_fixture():
 
 
 class ExactOracleTests(unittest.TestCase):
+    def test_literal_bindings_must_hold_the_named_value(self):
+        image = {0x787FB0: bytes.fromhex("9a9999999999b93f"), 0x7894B8: bytes.fromhex("0000b443")}
+        read = lambda at, size: image.get(at, b"\0" * size)[:size]
+        verify_literal_bindings([binding(symbol="__real@3fb999999999999a", target=0x787FB0),
+                                 binding(symbol="__real@43b40000", target=0x7894B8),
+                                 binding(symbol="_global", target=0x790100)], read)
+        with self.assertRaisesRegex(ValueError, "another value"):
+            verify_literal_bindings([binding(symbol="__real@3f50624dd2f1a9fc", target=0x787FB0)], read)
+        with self.assertRaisesRegex(ValueError, "another value"):
+            verify_literal_bindings([binding(symbol="__real@43b40000", target=0x787FB0)], read)
+
     def test_replays_all_addends_without_masking(self):
         rows = [binding(), binding(4, "REL32", "_callee", 0x405000)]
         code = struct.pack("<II", 12, 0xFFFFFFFC)

@@ -151635,16 +151635,16 @@ evidence = "Original EFZ.exe REL32 operand resolves to Video::DrawSurface at 0x0
 [[units.character-16-slot01.relocations]]
 offset = 3525
 type = "DIR32"
-symbol = "__real@3f50624dd2f1a9fc"
+symbol = "__real@3fb999999999999a"
 target = 0x00787FB0
-evidence = "Original x87 FMUL absolute operand resolves to the 0.001 double constant at 0x00787FB0."
+evidence = "Original x87 FMUL absolute operand resolves to the 0.1 double constant at 0x00787FB0."
 
 [[units.character-16-slot01.relocations]]
 offset = 3671
 type = "DIR32"
-symbol = "__real@3f50624dd2f1a9fc"
+symbol = "__real@3fb999999999999a"
 target = 0x00787FB0
-evidence = "Original x87 FMUL absolute operand resolves to the 0.001 double constant at 0x00787FB0."
+evidence = "Original x87 FMUL absolute operand resolves to the 0.1 double constant at 0x00787FB0."
 
 [[units.character-16-slot01.relocations]]
 offset = 3530
