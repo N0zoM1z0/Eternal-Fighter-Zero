@@ -7,6 +7,7 @@ map (/SUBSYSTEM:WINDOWS, fixed base 0x400000, file alignment 0x1000, /DEBUG,
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -21,13 +22,19 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from native_build import TOOL_ROOT, run_tool, winpath  # noqa: E402
 
-DDRAW = (ROOT / "../../th08/archive/external/references-external-20260731/20260730/"
-         "hourglass-win32/src/external/lib/ddraw.lib").resolve()
+DDRAW = Path(os.environ.get(
+    "EFZ_DDRAW_LIB",
+    str(ROOT / "../../th08/archive/external/references-external-20260731/20260730/"
+        "hourglass-win32/src/external/lib/ddraw.lib"),
+)).resolve()
 # dxguid.lib of the DirectX SDK Summer 2004 (archive.org item dxsdk_sum2004,
 # dxsdk_sum2004.exe md5 dc2645e3a811268ca2b11fcae3ef241b, nested dxsdk.exe
 # Lib/dxguid.lib): its dxguid.obj holds the original's 550 GUIDs in order and
 # carries the original's 13.10.4035 C++ comp.id (Rich header).
-DXGUID = (ROOT / "../../external/dxsdk-2004/sum2004/dxguid.lib").resolve()
+DXGUID = Path(os.environ.get(
+    "EFZ_DXGUID_LIB",
+    str(ROOT / "../../external/dxsdk-2004/sum2004/dxguid.lib"),
+)).resolve()
 import hashlib as _hashlib  # noqa: E402
 if _hashlib.sha256(DXGUID.read_bytes()).hexdigest() != "42a1585a635968c65ab9d03b8bcd3e61e72bcf821bed1c1a0a34456480522d47":
     raise SystemExit("unexpected dxguid.lib")

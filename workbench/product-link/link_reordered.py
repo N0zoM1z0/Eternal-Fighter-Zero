@@ -11,6 +11,7 @@ without touching build/product/EFZ-rebuilt.exe.
 """
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -23,14 +24,22 @@ from native_build import TOOL_ROOT, run_tool, verify_toolchain, winpath  # noqa:
 
 verify_toolchain()
 
-DDRAW = (ROOT / "../../th08/archive/external/references-external-20260731/20260730/"
-         "hourglass-win32/src/external/lib/ddraw.lib").resolve()
-DXGUID = (ROOT / "../../external/dxsdk-2004/sum2004/dxguid.lib").resolve()
+DDRAW = Path(os.environ.get(
+    "EFZ_DDRAW_LIB",
+    str(ROOT / "../../th08/archive/external/references-external-20260731/20260730/"
+        "hourglass-win32/src/external/lib/ddraw.lib"),
+)).resolve()
+DXGUID = Path(os.environ.get(
+    "EFZ_DXGUID_LIB",
+    str(ROOT / "../../external/dxsdk-2004/sum2004/dxguid.lib"),
+)).resolve()
 if hashlib.sha256(DXGUID.read_bytes()).hexdigest() != "42a1585a635968c65ab9d03b8bcd3e61e72bcf821bed1c1a0a34456480522d47":
     raise SystemExit("unexpected dxguid.lib")
 
 out = ROOT / "build/product"
 logs = ROOT / ".analysis/product-link"
+out.mkdir(parents=True, exist_ok=True)
+logs.mkdir(parents=True, exist_ok=True)
 
 _first = {}
 for _u in load_units().values():
