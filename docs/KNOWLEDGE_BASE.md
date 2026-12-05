@@ -92,6 +92,16 @@ had no padding arrays: its gaps are natural alignment (same offsets and 0x48
 size). The battle background pointer is `BattleBackground *` (it has no
 destructor, so `delete` calls only `operator delete`).
 
+The remaining 191 -> 152 object count is not determined by the image. Compiling
+every TU with `/GS` shows 15 TUs that need it (their original functions have
+cookies) and 5 that forbid it (some function would gain a cookie); the rest
+have no buffer locals. With that and the `.rdata` constraint, a minimum-object
+partition over link order is 38 objects, so many partitions reach 152.
+Plain `.data`/`.bss`/`.rdata` alignment gives no further constraint (plain
+sections are 4/8-aligned and strings are 4-aligned within a TU as well), and
+per-function `.text` COMDATs are 16-aligned either way. The image bytes do not
+determine the TU partition; only the Rich count does.
+
 ## Configuration file access
 
 | Original extent, exclusive end | Reconstruction | Exact code bytes | Relocations |

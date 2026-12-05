@@ -24,9 +24,9 @@ and the game itself is 152 C++ objects with comp.id 0x62 `Utc1310_CPP_Std`:
 Visual C++ .NET 2003 **Standard Edition** (no optimizer, hence `/Od`
 everywhere), not LTCG (a `/GL` build gives 0x64). We have 191 game objects
 compiled by the Professional compiler. Matching the header needs that
-compiler (not available) and 39 TU merges; the `.rdata` order forces only 29
-boundaries (between characters and scene groups), so which of the 161
-allowed adjacent merges are real is not determined by the image bytes.
+compiler (not available) and 39 TU merges; the `.rdata` order and `/GS`
+settings allow as few as 38 objects, so which merges are real is not
+determined by the image bytes (KB "Original TU partition").
 Runtime comparison is the next phase.
 
 ## Working rules and entry points
